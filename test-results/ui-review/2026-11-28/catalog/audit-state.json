@@ -897,7 +897,7 @@
       "summary": "test-results/ui-review/2026-11-28/date-range-picker/summary.json"
     }
   ],
-  "phase": "finalizing",
+  "phase": "complete",
   "pause": {
     "recordedAt": "2026-11-29T01:07:15.807Z",
     "requestedReportLimit": 40,
@@ -913,5 +913,23 @@
       "sourceCommit": "7d51532e4ab8785c9ccca063079a47de7272f435"
     }
   ],
-  "componentAuditsCompletedAt": "2026-11-29T22:54:59.561Z"
+  "componentAuditsCompletedAt": "2026-11-29T22:54:59.561Z",
+  "evidencePublication": {
+    "commit": "aca05a8cf5479c5a78facbc5a3ae2b7953e281fd",
+    "branch": "qa-audit-evidence/2026-11-28",
+    "at": "2026-11-29T23:07:14.059078+00:00"
+  },
+  "completedAt": "2026-11-29T23:17:03.855003+00:00",
+  "completion": {
+    "componentReports": 77,
+    "independentInitialAuditors": 77,
+    "rawFindings": 228,
+    "consolidatedIssues": 129,
+    "verifiedIssues": 129,
+    "verifiedInlineAttachments": 340,
+    "backlogReceipt": "test-results/ui-review/2026-11-28/catalog/final-backlog-verification.json",
+    "finalReport": "test-results/ui-review/2026-11-28/consolidated-report.ru.md",
+    "publication": "Final report and verified Issue receipts accompany this completion snapshot on the dedicated evidence branch; images remain pinned to aca05a8cf5479c5a78facbc5a3ae2b7953e281fd.",
+    "unexecutedChecks": "Explicitly retained as UNVERIFIED in individual reports; canonical Linux32-test comparison retains30 PASS/2 cadence FAIL."
+  }
 }

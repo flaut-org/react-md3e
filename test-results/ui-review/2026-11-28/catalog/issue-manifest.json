@@ -1,0 +1,3328 @@
+[
+  {
+    "id": "QA-001",
+    "title": "[Button, NavigationItem] Preserve button semantics for custom non-native components",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: button",
+      "priority: P1",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-001.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/button/chromium-cache-control-v2-200.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button/chromium-cache-control-v2-200.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-polymorphic.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-polymorphic.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-poly-disabled-control.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-poly-disabled-control.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-002",
+    "title": "[Buttons] Keep constrained action labels readable in compact layouts and enlarged text",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: a11y",
+      "area: styling",
+      "component: button",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-002.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/button/chromium-cache-control-v2-200.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button/chromium-cache-control-v2-200.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/split-button/chromium-comparison.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/split-button/chromium-comparison.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/split-button/firefox-comparison.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/split-button/firefox-comparison.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/button/reconciled-label-200.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button/reconciled-label-200.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-100.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-100.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-200.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-200.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-label-selected-control.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/chromium-label-selected-control.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/toolbar/chromium-v3-same-width.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/toolbar/chromium-v3-same-width.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-003",
+    "title": "[Button] Reconcile documentation that denies implemented loading and link APIs",
+    "labels": [
+      "type: documentation",
+      "component: button",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-003.md",
+    "images": []
+  },
+  {
+    "id": "QA-004",
+    "title": "[Styling] Preserve ordinary native hidden semantics in styled DOM elements",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "area: styling",
+      "component: button",
+      "component: top-app-bar",
+      "priority: P2",
+      "status: confirmed",
+      "component: fab",
+      "component: icon-button",
+      "component: dialog",
+      "component: list",
+      "component: checkbox",
+      "component: switch",
+      "component: radio",
+      "component: text-field",
+      "component: snackbar",
+      "component: chip"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-004.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/surface/evidence/chromium-minimal-hidden.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/surface/evidence/chromium-minimal-hidden.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/button/chromium-native-hidden-v3.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button/chromium-native-hidden-v3.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/button/webkit-native-hidden-v3.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button/webkit-native-hidden-v3.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/app-bar/images/chromium-native-hidden-contract.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/app-bar/images/chromium-native-hidden-contract.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/shape/images/hidden-native-control.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/shape/images/hidden-native-control.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/skeleton/images/cross-browser-defect-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/skeleton/images/cross-browser-defect-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/avatar/images/chromium-minimal-hidden.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/avatar/images/chromium-minimal-hidden.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/badge/chromium-native-hidden.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/badge/chromium-native-hidden.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-005",
+    "title": "[Fab] Text icons are clipped when the root text size is enlarged",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "component: fab",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-005.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/fab/text-icon-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab/text-icon-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab/chromium-text-icons-100.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab/chromium-text-icons-100.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab/chromium-text-icons-200.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab/chromium-text-icons-200.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab/firefox-text-icons-200.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab/firefox-text-icons-200.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab/webkit-text-icons-200.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab/webkit-text-icons-200.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab/chromium-dark-rtl-compact-200.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab/chromium-dark-rtl-compact-200.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-006",
+    "title": "[Fab, ExtendedFab] Restore resting elevation during a held pointer press",
+    "labels": [
+      "type: bug",
+      "area: md3",
+      "area: visual",
+      "component: fab",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-006.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/fab/elevation-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab/elevation-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/extended-fab/shadow-color-primaryContainer-pressed.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/extended-fab/shadow-color-primaryContainer-pressed.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-007",
+    "title": "Fab disabled by a native fieldset still paints expanding press ripple",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "area: styling",
+      "component: fab",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-007.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/fab/native-fieldset-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab/native-fieldset-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab/native-fieldset-chromium-fieldset-fab-button-held.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab/native-fieldset-chromium-fieldset-fab-button-held.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab/native-fieldset-firefox-fieldset-fab-button-held.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab/native-fieldset-firefox-fieldset-fab-button-held.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab/native-fieldset-webkit-fieldset-fab-button-held.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab/native-fieldset-webkit-fieldset-fab-button-held.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-008",
+    "title": "[Motion] Provide intrinsic-size transition fallbacks for unsupported paths",
+    "labels": [
+      "type: enhancement",
+      "area: motion",
+      "area: styling",
+      "component: fab",
+      "priority: P2",
+      "status: needs discussion",
+      "component: navigation-rail"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-008.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/extended-fab/firefox-dense-native-frames.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/extended-fab/firefox-dense-native-frames.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/extended-fab/webkit-dense-native-frames.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/extended-fab/webkit-dense-native-frames.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab-menu/control-firefox-2-mouse-normal-native-entry.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab-menu/control-firefox-2-mouse-normal-native-entry.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab-menu-item/images/native-firefox-expressive-no-preference-v2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab-menu-item/images/native-firefox-expressive-no-preference-v2.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab-menu-item/images/native-chromium-expressive-no-preference-v2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab-menu-item/images/native-chromium-expressive-no-preference-v2.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-standard-normal-webkit.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-standard-normal-webkit.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-intrinsic.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-intrinsic.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-009",
+    "title": "[FabMenu] Keep the FAB menu popup attached to its trailing edge during width reveal",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: motion",
+      "area: expressive",
+      "component: fab",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-009.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/fab-menu/finding-entry-clipping.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab-menu/finding-entry-clipping.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab-menu/control-chromium-6-mouse-normal-native-entry.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab-menu/control-chromium-6-mouse-normal-native-entry.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab-menu/control-chromium-2-mouse-normal-native-entry.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab-menu/control-chromium-2-mouse-normal-native-entry.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab-menu/control-chromium-6-keyboard-normal-native-entry.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab-menu/control-chromium-6-keyboard-normal-native-entry.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-010",
+    "title": "[Portals] Resolve late container callbacks when overlays open",
+    "labels": [
+      "type: bug",
+      "area: theming",
+      "component: menu",
+      "component: fab",
+      "priority: P2",
+      "status: confirmed",
+      "component: navigation-drawer",
+      "component: dialog"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-010.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/fab-menu/finding-portal-container.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab-menu/finding-portal-container.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu/container-controls-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu/container-controls-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/search/images/chromium-minimal-custom-stable.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search/images/chromium-minimal-custom-stable.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/search/images/chromium-minimal-custom-stable-before.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search/images/chromium-minimal-custom-stable-before.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/portal-host-comparison.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/portal-host-comparison.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-picker/container-early.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-picker/container-early.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-picker/container-late.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-picker/container-late.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-range-picker/container-static-comparison.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-range-picker/container-static-comparison.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-range-picker/container-late-comparison.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-range-picker/container-late-comparison.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-011",
+    "title": "FabMenuItem clips long enlarged labels at rounded pill corners",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "area: a11y",
+      "component: fab",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-011.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/fab-menu-item/images/corner-comparison.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab-menu-item/images/corner-comparison.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-corner-control-default.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-corner-control-default.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-corner-overflow-visible-diagnostic.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-corner-overflow-visible-diagnostic.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-012",
+    "title": "[Menu] Keep keyboard focus distinguishable after pointer use in Firefox",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: menu",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-012.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-radio-item/images/focus-comparison-v4.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-radio-item/images/focus-comparison-v4.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-focus-control-keyboard.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-focus-control-keyboard.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-focus-control-pointer-then-Home.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-focus-control-pointer-then-Home.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/split-button/firefox-pointer-arrow.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/split-button/firefox-pointer-arrow.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/split-button/firefox-keyboard-end.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/split-button/firefox-keyboard-end.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-013",
+    "title": "Final month or year selection drops keyboard focus out of Calendar",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "area: motion",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-013.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/calendar/focus-month-before.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/calendar/focus-month-before.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/calendar/focus-month-after.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/calendar/focus-month-after.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-014",
+    "title": "[Calendar] Define safe rendering or length guidance for custom weekday captions",
+    "labels": [
+      "type: enhancement",
+      "area: visual",
+      "area: styling",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-014.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/calendar/geometry-long-weekdays.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/calendar/geometry-long-weekdays.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-015",
+    "title": "Clarify Calendar header height and navigation target dimensions",
+    "labels": [
+      "type: documentation",
+      "area: testing",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-015.md",
+    "images": []
+  },
+  {
+    "id": "QA-016",
+    "title": "[Calendar, RangeCalendar] Discard completed reduced-motion transition state",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-016.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/calendar/chromium-pref-reduced-completed-to-normal-native-0.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/calendar/chromium-pref-reduced-completed-to-normal-native-0.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/calendar/chromium-pref-reduced-completed-to-normal-native-2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/calendar/chromium-pref-reduced-completed-to-normal-native-2.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/calendar/firefox-pref-reduced-completed-to-normal-native-2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/calendar/firefox-pref-reduced-completed-to-normal-native-2.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/range-calendar/reduced-first-control1-65ms.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/range-calendar/reduced-first-control1-65ms.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/range-calendar/normal-first-control-65ms.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/range-calendar/normal-first-control-65ms.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-017",
+    "title": "[Calendars] Preserve 48 px effective date targets when displaying week numbers",
+    "labels": [
+      "type: bug",
+      "area: md3",
+      "area: a11y",
+      "area: visual",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-017.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/calendar/chromium-target-normal.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/calendar/chromium-target-normal.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/calendar/chromium-target-weeks.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/calendar/chromium-target-weeks.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-false-plus23.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-false-plus23.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-true-plus23.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-true-plus23.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-018",
+    "title": "[Calendars] Keep date text legible while selected fills change",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "area: visual",
+      "area: motion",
+      "area: styling",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-018.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/calendar-day/selection-normal-calendar-native-strip.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/calendar-day/selection-normal-calendar-native-strip.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/calendar-day/selection-reduced-calendar-native-strip.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/calendar-day/selection-reduced-calendar-native-strip.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/calendar-day/selection-normal-webkit-native-strip.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/calendar-day/selection-normal-webkit-native-strip.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/range-calendar/color-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/range-calendar/color-native-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-019",
+    "title": "CalendarDay accepts native submit/reset types but silently renders every type as button",
+    "labels": [
+      "type: bug",
+      "area: typescript",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-019.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/calendar-day/chromium-light-states.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/calendar-day/chromium-light-states.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-020",
+    "title": "Document non-color state feedback for standard IconButton toggles",
+    "labels": [
+      "type: documentation",
+      "area: a11y",
+      "component: icon-button",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-020.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-rest-light.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-rest-light.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-rest-dark.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-rest-dark.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-021",
+    "title": "Document Tooltip composition for web IconButton actions",
+    "labels": [
+      "type: documentation",
+      "area: a11y",
+      "component: icon-button",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-021.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/icon-button/firefox/investigation-tooltip-keyboard.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/icon-button/firefox/investigation-tooltip-keyboard.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-022",
+    "title": "Enlarged wrapped titles move compact AppBar controls outside the scroll panel",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: a11y",
+      "component: top-app-bar",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-022.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/app-bar/images/contact-boundaries.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/app-bar/images/contact-boundaries.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/app-bar/images/chromium-enlarged-tall-collapsed.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/app-bar/images/chromium-enlarged-tall-collapsed.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/app-bar/images/firefox-enlarged-tall-collapsed.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/app-bar/images/firefox-enlarged-tall-collapsed.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/app-bar/images/webkit-enlarged-tall-collapsed.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/app-bar/images/webkit-enlarged-tall-collapsed.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/app-bar/rerun-v2/images/webkit-enlarged-standard-controls-clipped.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/app-bar/rerun-v2/images/webkit-enlarged-standard-controls-clipped.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-023",
+    "title": "Investigate quick-return settling at the AppBar painted top edge",
+    "labels": [
+      "type: maintenance",
+      "area: motion",
+      "area: visual",
+      "component: top-app-bar",
+      "priority: P3",
+      "status: needs verification"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-023.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/app-bar/images/contact-native-video-gap.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/app-bar/images/contact-native-video-gap.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/app-bar/images/gap-paint-probe.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/app-bar/images/gap-paint-probe.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-024",
+    "title": "Keep focus inside a controlled Dialog when backdrop dismissal is vetoed",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: dialog",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-024.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog/veto-before-outside-click.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog/veto-before-outside-click.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog/veto-after-outside-click.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog/veto-after-outside-click.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-025",
+    "title": "[Overlays] Keep enlarged titles and footer actions reachable",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: a11y",
+      "area: styling",
+      "component: dialog",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-025.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog/enlarged-dialog-comparison.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog/enlarged-dialog-comparison.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog/enlarged-short-after-real-wheel.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog/enlarged-short-after-real-wheel.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog-title/images/chromium-long-control-scale-1.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog-title/images/chromium-long-control-scale-1.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog-title/images/chromium-mode-long-scale-2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog-title/images/chromium-mode-long-scale-2.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/short-large-text.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/short-large-text.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/short-after-wheel.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/short-after-wheel.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/short-after-keyboard.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/short-after-keyboard.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-026",
+    "title": "[Accessibility] Investigate unnamed WebKit focus guards in overlays",
+    "labels": [
+      "type: maintenance",
+      "area: a11y",
+      "component: dialog",
+      "component: tooltip",
+      "priority: P2",
+      "status: needs verification",
+      "upstream",
+      "component: navigation-drawer",
+      "component: menu"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-026.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog/webkit-no-preference-focus-investigation.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog/webkit-no-preference-focus-investigation.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/popover/images/webkit-basic-focus.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/popover/images/webkit-basic-focus.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/tooltip/investigation/webkit-rich-focused-settled.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tooltip/investigation/webkit-rich-focused-settled.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-027",
+    "title": "Make Dialog maxWidth documentation consistent with the supported public API",
+    "labels": [
+      "type: documentation",
+      "component: dialog",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-027.md",
+    "images": []
+  },
+  {
+    "id": "QA-028",
+    "title": "Default overflowing DialogContent cannot be scrolled with the keyboard",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: dialog",
+      "priority: P1",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-028.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog-content/images/chromium-component-keyboard.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog-content/images/chromium-component-keyboard.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog-content/images/chromium-component-wheel.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog-content/images/chromium-component-wheel.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog-content/images/chromium-focusable-keyboard.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog-content/images/chromium-focusable-keyboard.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog-content/images/firefox-component-keyboard.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog-content/images/firefox-component-keyboard.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog-content/images/webkit-component-keyboard-v2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog-content/images/webkit-component-keyboard-v2.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/dialog-content/images/webkit-focusable-keyboard-v2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/dialog-content/images/webkit-focusable-keyboard-v2.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-029",
+    "title": "Mouse-first selection leaves a stale List tab stop and prevents immediate Tab exit",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: list",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-029.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/list/images/focus-defect-webkit-alpha-mouse-first.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/list/images/focus-defect-webkit-alpha-mouse-first.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/list/images/focus-defect-chromium-delta-mouse-first.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/list/images/focus-defect-chromium-delta-mouse-first.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-030",
+    "title": "[Selection controls] Apply the documented reduced-motion policy to radio-dot pseudos",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "area: styling",
+      "component: list",
+      "priority: P3",
+      "status: confirmed",
+      "component: radio"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-030.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/list/images/native-motion-reduced-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/list/images/native-motion-reduced-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/list-item/images/reverified-reduced-radio-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/list-item/images/reverified-reduced-radio-native-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/radio/images/native-reduced-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/radio/images/native-reduced-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-031",
+    "title": "[ListItem, List] Supplementary text inputs become unreachable from the keyboard",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: list",
+      "priority: P1",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-031.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/list-item/images/input-keyboard-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/list-item/images/input-keyboard-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/list-item/images/input-keyboard-primary.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/list-item/images/input-keyboard-primary.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/list-item/images/input-keyboard-skipped.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/list-item/images/input-keyboard-skipped.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-032",
+    "title": "[Forms] Make interaction honor native disabled fieldsets",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: checkbox",
+      "component: switch",
+      "component: slider",
+      "priority: P1",
+      "status: confirmed",
+      "component: radio"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-032.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/checkbox/chromium-fieldset-control.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/checkbox/chromium-fieldset-control.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/switch/images/chromium-fieldset-pointer-mutated.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/switch/images/chromium-fieldset-pointer-mutated.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/slider/images/fieldset-pointer-proof.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/slider/images/fieldset-pointer-proof.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/radio/images/fieldset-disabled-pointer.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/radio/images/fieldset-disabled-pointer.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/search/images/chromium-v2-fieldset.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search/images/chromium-v2-fieldset.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-033",
+    "title": "Checkbox error states bypass the forced-colors system palette",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "area: styling",
+      "component: checkbox",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-033.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/checkbox/chromium-forced-colors.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/checkbox/chromium-forced-colors.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/checkbox/firefox-forced-colors.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/checkbox/firefox-forced-colors.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/checkbox/chromium-forced-native-controls.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/checkbox/chromium-forced-native-controls.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/checkbox/firefox-forced-native-controls.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/checkbox/firefox-forced-native-controls.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/checkbox/webkit-forced-native-controls.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/checkbox/webkit-forced-native-controls.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-034",
+    "title": "[Forms] Restore native reset defaults in uncontrolled selection controls",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: checkbox",
+      "component: radio",
+      "priority: P1",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-034.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/radio/images/reset-submits-alpha.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/radio/images/reset-submits-alpha.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/radio-group/proof-reset.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/radio-group/proof-reset.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/checkbox/native-reset-chromium-button.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/checkbox/native-reset-chromium-button.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/autocomplete/images/native-reset-comparison.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/autocomplete/images/native-reset-comparison.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-035",
+    "title": "A drag canceled by blur still toggles Switch on mouse release",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "component: switch",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-035.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/switch/images/blur-proof-1-short-drag.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/switch/images/blur-proof-1-short-drag.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/switch/images/blur-proof-2-canceled.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/switch/images/blur-proof-2-canceled.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/switch/images/blur-proof-3-release-toggle.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/switch/images/blur-proof-3-release-toggle.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-036",
+    "title": "[Forms] Add native reset support for uncontrolled Switch and Slider",
+    "labels": [
+      "type: feature",
+      "area: a11y",
+      "component: switch",
+      "component: slider",
+      "priority: P2",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-036.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-reset-button-after-reset.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-reset-button-after-reset.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/slider/images/chromium-native-reset-button.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/slider/images/chromium-native-reset-button.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-037",
+    "title": "Keep the built-in Slider caption readable near minimum-value indicators",
+    "labels": [
+      "type: enhancement",
+      "area: visual",
+      "component: slider",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-037.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/slider/images/next-minimum-label-occlusion.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/slider/images/next-minimum-label-occlusion.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/slider/images/touch-390.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/slider/images/touch-390.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/slider/images/stress-320.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/slider/images/stress-320.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-038",
+    "title": "[Slider] Avoid duplicate onChange work for the same emulated touch value",
+    "labels": [
+      "type: enhancement",
+      "area: performance",
+      "component: slider",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-038.md",
+    "images": []
+  },
+  {
+    "id": "QA-039",
+    "title": "[RadioGroup] Restore checked-option entry after focusing an unselected read-only radio",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: radio",
+      "status: confirmed",
+      "priority: P2"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-039.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/radio/images/readonly-keyboard-reentry-settled.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/radio/images/readonly-keyboard-reentry-settled.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/radio-group/proof-reentry.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/radio-group/proof-reentry.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-040",
+    "title": "Avatar initials wrap out of view inside ListItem when the root font is enlarged",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-040.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/avatar/enlargement-images/chromium-root200-direct-wrap.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/avatar/enlargement-images/chromium-root200-direct-wrap.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/avatar/enlargement-images/firefox-root200-direct-wrap.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/avatar/enlargement-images/firefox-root200-direct-wrap.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/avatar/enlargement-images/webkit-root200-direct-wrap.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/avatar/enlargement-images/webkit-root200-direct-wrap.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/avatar/enlargement-images/chromium-baseline.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/avatar/enlargement-images/chromium-baseline.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/avatar/enlargement-images/chromium-wrapper200.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/avatar/enlargement-images/chromium-wrapper200.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-041",
+    "title": "TextField labels overlap text start adornments wider than the fixed icon offset",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "component: text-field",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-041.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/chromium-fresh-desktop-outlined-rest.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/chromium-fresh-desktop-outlined-rest.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/chromium-fresh-desktop-filled-rest.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/chromium-fresh-desktop-filled-rest.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/firefox-fresh-desktop-outlined-rest.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/firefox-fresh-desktop-outlined-rest.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/webkit-fresh-desktop-outlined-rest.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/webkit-fresh-desktop-outlined-rest.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/chromium-fresh-mobile-320-rtl-large.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/chromium-fresh-mobile-320-rtl-large.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/chromium-wide-start-rest.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/chromium-wide-start-rest.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/firefox-wide-start-rest.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/firefox-wide-start-rest.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/webkit-wide-start-rest.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/webkit-wide-start-rest.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/chromium-wide-start-filled-focus.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/chromium-wide-start-filled-focus.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/boundary-v2-rtl-large.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/boundary-v2-rtl-large.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-field/narrow-resting-settled.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-field/narrow-resting-settled.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-field/narrow-focused-settled.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-field/narrow-focused-settled.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-042",
+    "title": "[TextField] Add optional character-count supporting text for length-limited fields",
+    "labels": [
+      "type: feature",
+      "component: text-field",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-042.md",
+    "images": []
+  },
+  {
+    "id": "QA-043",
+    "title": "Provide a documented select-field composition or TextField select mode",
+    "labels": [
+      "type: feature",
+      "component: text-field",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-043.md",
+    "images": []
+  },
+  {
+    "id": "QA-044",
+    "title": "[TextField] Consider bounded textarea autosizing with minRows and maxRows",
+    "labels": [
+      "type: enhancement",
+      "area: styling",
+      "component: text-field",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-044.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/production-fields.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/production-fields.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-045",
+    "title": "Reconcile documented TextField icon spacing with official MD3 measurements",
+    "labels": [
+      "type: enhancement",
+      "area: md3",
+      "area: styling",
+      "component: text-field",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-045.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/chromium-source-delta.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/chromium-source-delta.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/firefox-source-delta.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/firefox-source-delta.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/webkit-source-delta.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/webkit-source-delta.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-046",
+    "title": "Dynamic TextField error helper lacks alert or live-region semantics",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: text-field",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-046.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/chromium-source-delta.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/chromium-source-delta.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-047",
+    "title": "[Text fields] Preserve error colors while invalid fields are focused",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "area: md3",
+      "component: text-field",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-047.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/chromium-error-idle.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/chromium-error-idle.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/text-field/chromium-error-focused-outlined.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/text-field/chromium-error-focused-outlined.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/autocomplete/images/error-outlined-focused.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/autocomplete/images/error-outlined-focused.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/autocomplete/images/error-filled-focused.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/autocomplete/images/error-filled-focused.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-field/amended-DF08-focused-invalid.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-field/amended-DF08-focused-invalid.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-field/amended-DF08-blurred-invalid.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-field/amended-DF08-blurred-invalid.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-range-field/focused-invalid-range-v2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-range-field/focused-invalid-range-v2.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-range-field/blurred-invalid-range-v2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-range-field/blurred-invalid-range-v2.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-048",
+    "title": "Autocomplete documentation promises skipped disabled options but arrows highlight them",
+    "labels": [
+      "type: documentation",
+      "area: a11y",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-048.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/autocomplete/images/disabled-option-highlight.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/autocomplete/images/disabled-option-highlight.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-049",
+    "title": "[Autocomplete] Consider phasing option text fade to reduce overlap during early popup unfolding",
+    "labels": [
+      "type: enhancement",
+      "area: visual",
+      "area: motion",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-049.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/autocomplete/images/native-no-preference-0.60.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/autocomplete/images/native-no-preference-0.60.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/autocomplete/images/native-no-preference-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/autocomplete/images/native-no-preference-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-050",
+    "title": "Investigate a WebKit ResizeObserver loop during ordinary Popover content growth",
+    "labels": [
+      "type: maintenance",
+      "priority: P2",
+      "status: needs verification",
+      "area: performance"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-050.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/popover/images/webkit-public-grow-repeat.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/popover/images/webkit-public-grow-repeat.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/popover/images/webkit-bare-native-grow-repeat.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/popover/images/webkit-bare-native-grow-repeat.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-051",
+    "title": "Investigate Firefox native-frame paint bands during Popover entry",
+    "labels": [
+      "type: maintenance",
+      "priority: P3",
+      "status: needs verification",
+      "area: visual",
+      "area: motion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-051.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/popover/images/firefox-standard-edge-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/popover/images/firefox-standard-edge-native-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/popover/native-frames/firefox-standard-edge-1.08-sequential.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/popover/native-frames/firefox-standard-edge-1.08-sequential.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/popover/images/firefox-popover-no-recorder-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/popover/images/firefox-popover-no-recorder-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/popover/images/firefox-bare-no-recorder-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/popover/images/firefox-bare-no-recorder-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-052",
+    "title": "PopoverClose ignores its documented onClick.preventDefault cancellation",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-052.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-cancel-before.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/popover-close/chromium-isolated-cancel-before.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-cancel-after.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/popover-close/chromium-isolated-cancel-after.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-053",
+    "title": "[Surface] Define rounded-corner hit testing for clip=true in WebKit",
+    "labels": [
+      "type: enhancement",
+      "area: styling",
+      "area: visual",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-053.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/surface/evidence/webkit-corner-hit-target.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/surface/evidence/webkit-corner-hit-target.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-054",
+    "title": "Document that Surface native tag selection retains block layout",
+    "labels": [
+      "type: documentation",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-054.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/surface/evidence/chromium-minimal-hidden.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/surface/evidence/chromium-minimal-hidden.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/surface/evidence/webkit-minimal-hidden.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/surface/evidence/webkit-minimal-hidden.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-055",
+    "title": "Expose every supported Surface color in Storybook controls",
+    "labels": [
+      "type: documentation",
+      "area: storybook",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-055.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/surface/evidence/chromium-gallery-light.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/surface/evidence/chromium-gallery-light.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/surface/evidence/chromium-gallery-dark.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/surface/evidence/chromium-gallery-dark.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-056",
+    "title": "Card keeps hover elevation while its primary action is pressed",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "area: md3",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-056.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/card/images/pressed-state-comparison.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/card/images/pressed-state-comparison.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-057",
+    "title": "Document explicit hiding for decorative SVG children of a named Shape",
+    "labels": [
+      "type: documentation",
+      "area: a11y",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-057.md",
+    "images": []
+  },
+  {
+    "id": "QA-058",
+    "title": "WebKit loses typing and Enter while the Search query is still visibly closing",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y",
+      "area: motion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-058.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/search/images/webkit-exit-type-after.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search/images/webkit-exit-type-after.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/search/images/chromium-exit-type-after.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search/images/chromium-exit-type-after.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/search/images/webkit-closing-visible.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search/images/webkit-closing-visible.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-059",
+    "title": "Investigate the early width jump in WebKit Search expansion",
+    "labels": [
+      "type: maintenance",
+      "priority: P2",
+      "status: needs verification",
+      "area: motion",
+      "area: visual"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-059.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/search/images/native-sheet-webkit-docked-expressive-normal-1280.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search/images/native-sheet-webkit-docked-expressive-normal-1280.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/search/images/clean-native-sheet-webkit.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search/images/clean-native-sheet-webkit.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-060",
+    "title": "[Search] Investigate transient background focus under an uninterrupted rapid Tab burst",
+    "labels": [
+      "type: maintenance",
+      "priority: P3",
+      "status: needs verification",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-060.md",
+    "images": []
+  },
+  {
+    "id": "QA-061",
+    "title": "Define the docked Search height policy for short windows",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "area: md3",
+      "area: visual"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-061.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/search/images/webkit-boundary-short-edge.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search/images/webkit-boundary-short-edge.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-062",
+    "title": "Consider optional divided Search presentation for baseline Material compatibility",
+    "labels": [
+      "type: feature",
+      "priority: P3",
+      "status: needs discussion",
+      "area: md3"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-062.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/search/images/storybook-open.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search/images/storybook-open.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-063",
+    "title": "Search query resets even when a trusted reset-button event is cancelled",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-063.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-cancelled-reset-react.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-cancelled-reset-react.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-cancelled-reset-native.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-cancelled-reset-native.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-search-shared-cancelled-reset.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-search-shared-cancelled-reset.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-064",
+    "title": "Skeleton paints plain-text children and fails to reserve their intrinsic height",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-064.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/skeleton/images/cross-browser-defect-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/skeleton/images/cross-browser-defect-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-065",
+    "title": "Vertical Divider exceeds a definite-height icon row when inherited text size is larger",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "component: divider",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-065.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/divider/images/v4/chromium-font-and-insets.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/divider/images/v4/chromium-font-and-insets.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/divider/images/v4/firefox-font-and-insets.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/divider/images/v4/firefox-font-and-insets.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/divider/images/v4/webkit-font-and-insets.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/divider/images/v4/webkit-font-and-insets.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-066",
+    "title": "Vertical inset and middle Dividers overflow a definite-height non-flex container",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "component: divider",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-066.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/divider/images/v4/chromium-font-and-insets.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/divider/images/v4/chromium-font-and-insets.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/divider/images/v4/firefox-font-and-insets.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/divider/images/v4/firefox-font-and-insets.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/divider/images/v4/webkit-font-and-insets.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/divider/images/v4/webkit-font-and-insets.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-067",
+    "title": "Rich Tooltip collapses its body and lets overflowing actions intercept the trigger in short viewports",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: a11y",
+      "area: styling",
+      "component: tooltip",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-067.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/tooltip/boundary-proof/chromium-hover-open.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tooltip/boundary-proof/chromium-hover-open.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/tooltip/boundary-proof/chromium-after-wheel.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tooltip/boundary-proof/chromium-after-wheel.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/tooltip/boundary-proof/firefox-hover-open.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tooltip/boundary-proof/firefox-hover-open.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/tooltip/boundary-proof/webkit-hover-open.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tooltip/boundary-proof/webkit-hover-open.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/tooltip/boundary-control/chromium-adequate-height.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tooltip/boundary-control/chromium-adequate-height.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/tooltip/supplement/chromium-overlap-click.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tooltip/supplement/chromium-overlap-click.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/tooltip/boundary-comparison.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tooltip/boundary-comparison.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-068",
+    "title": "Consider removing dangling aria-describedby references while plain Tooltip is unmounted",
+    "labels": [
+      "type: enhancement",
+      "area: a11y",
+      "component: tooltip",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-068.md",
+    "images": []
+  },
+  {
+    "id": "QA-069",
+    "title": "Investigate WebKit ResizeObserver loop errors when rich Tooltip content expands",
+    "labels": [
+      "type: maintenance",
+      "area: performance",
+      "component: tooltip",
+      "priority: P3",
+      "status: needs verification"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-069.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/tooltip/chromium/dynamic-content.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tooltip/chromium/dynamic-content.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-070",
+    "title": "Non-native Collapsible triggers lose button semantics and keyboard activation",
+    "labels": [
+      "type: bug",
+      "priority: P1",
+      "status: confirmed",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-070.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/collapsible/images/finding-non-native-trigger-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/collapsible/images/finding-non-native-trigger-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-071",
+    "title": "A consumer trigger ID breaks the default Collapsible panel accessible name",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-071.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/collapsible/images/finding-custom-id-name-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/collapsible/images/finding-custom-id-name-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-072",
+    "title": "[ButtonGroup] Pressing a middle standard button resizes a nonadjacent button",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: motion",
+      "area: visual",
+      "component: button"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-072.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-standard-expressive-normal-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/chromium-standard-expressive-normal-native-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-standard-expressive-normal-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/firefox-standard-expressive-normal-native-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-standard-expressive-normal-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/webkit-standard-expressive-normal-native-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-073",
+    "title": "[ButtonGroup] Resolve standard spacing and connected inner corners from size",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: md3",
+      "area: styling",
+      "component: button"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-073.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry-light.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry-light.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-074",
+    "title": "Action-only ButtonGroup contradicts the documented roving keyboard model",
+    "labels": [
+      "type: documentation",
+      "area: a11y",
+      "component: button",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-074.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-none-mode-focus.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/chromium-none-mode-focus.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-075",
+    "title": "[ButtonGroup] Connected selection corners jump because the spring animates to9999px",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: motion",
+      "area: visual",
+      "component: button"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-075.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-radius-control-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/chromium-radius-control-native-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-radius-control-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/firefox-radius-control-native-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-radius-control-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/webkit-radius-control-native-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-076",
+    "title": "Connected ButtonGroup ignores the accepted square outer shape",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: styling",
+      "area: visual",
+      "component: button"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-076.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-square-connected.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/chromium-square-connected.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-077",
+    "title": "Connected ButtonGroup suppresses the prescribed pressed corner shape",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: md3",
+      "area: motion",
+      "component: button"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-077.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-radius-control-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/chromium-radius-control-native-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-radius-control-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/firefox-radius-control-native-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-radius-control-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group/artifacts/webkit-radius-control-native-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-078",
+    "title": "Named ButtonGroupButton submitters discard the supplied value",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: button"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-078.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-chromium.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-chromium.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-firefox.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-firefox.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-webkit.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-webkit.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-079",
+    "title": "[SegmentedButton, ButtonSegment] Investigate WebKit pointer-origin reverse Tab exit with native radio and checkbox roles",
+    "labels": [
+      "type: maintenance",
+      "priority: P3",
+      "status: needs verification",
+      "area: a11y",
+      "component: button",
+      "upstream"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-079.md",
+    "images": []
+  },
+  {
+    "id": "QA-080",
+    "title": "[SegmentedButton] Provide a readable overflow strategy for enlarged labels in constrained segmented groups",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "area: visual",
+      "area: a11y",
+      "component: button"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-080.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/segmented-button/stress-320.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/segmented-button/stress-320.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/segmented-button/stress-900.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/segmented-button/stress-900.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/segmented-button/touch-320.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/segmented-button/touch-320.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-081",
+    "title": "Cap the default wide BottomSheet at the MD3 maximum width",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: md3",
+      "area: visual"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-081.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/storybook-desktop.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/storybook-desktop.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/desktop-open.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/desktop-open.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-082",
+    "title": "[Sheets] Prevent initial focus from scrolling the positioning viewport",
+    "labels": [
+      "type: bug",
+      "priority: P1",
+      "status: confirmed",
+      "area: motion",
+      "area: styling"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-082.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/raster-native-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-focus-control-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/raster-focus-control-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/side-sheet/native-motion-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/side-sheet/native-motion-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/side-sheet/native-webkit-focus-115.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/side-sheet/native-webkit-focus-115.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-083",
+    "title": "[Sheets] Preserve screen-edge coverage during expressive motion",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: motion",
+      "area: visual"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-083.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-focus-control-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/raster-focus-control-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/native/chromium-0p9.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/native/chromium-0p9.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/side-sheet/native-motion-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/side-sheet/native-motion-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/side-sheet/native-chromium-focus-075.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/side-sheet/native-chromium-focus-075.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-084",
+    "title": "Use the specified 28px top corners for standard BottomSheet",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: md3",
+      "area: visual"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-084.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/standard-inline-open.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/standard-inline-open.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-085",
+    "title": "Preserve the BottomSheet drag-handle affordance in forced colors",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: visual",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-085.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/handle-active.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/handle-active.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/forced-colors.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/forced-colors.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-086",
+    "title": "[BottomSheet] Support sheet snap heights with an accessible non-dragging handle action",
+    "labels": [
+      "type: feature",
+      "priority: P2",
+      "status: needs discussion",
+      "area: md3",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-086.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/bottom-sheet/images/compact-constrained.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/bottom-sheet/images/compact-constrained.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-087",
+    "title": "Offer an opt-in swipe-to-open region for BottomSheet",
+    "labels": [
+      "type: feature",
+      "priority: P3",
+      "status: needs discussion",
+      "area: md3"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-087.md",
+    "images": []
+  },
+  {
+    "id": "QA-088",
+    "title": "[Direction] Refresh inherited interaction direction after HTML dir changes",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: tabs",
+      "area: a11y",
+      "area: styling"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-088.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/tabs/images/chromium-live-ltr-to-rtl-settled.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tabs/images/chromium-live-ltr-to-rtl-settled.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/tabs/images/webkit-live-rtl-to-ltr-settled.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tabs/images/webkit-live-rtl-to-ltr-settled.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/side-sheet/chromium-dynamic-rtl-control.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/side-sheet/chromium-dynamic-rtl-control.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-live-inherited-rtl.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-live-inherited-rtl.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-089",
+    "title": "Long snackbar actions collapse the message and push dismissal outside the viewport",
+    "labels": [
+      "type: bug",
+      "priority: P1",
+      "status: confirmed",
+      "component: snackbar",
+      "area: visual",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-089.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/snackbar/boundary-long-action.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/snackbar/boundary-long-action.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-090",
+    "title": "Snackbar supporting text inherits browser heading size, weight, and margins",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: snackbar",
+      "area: md3",
+      "area: styling"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-090.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/snackbar/storybook-action.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/snackbar/storybook-action.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/snackbar/typography-simple.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/snackbar/typography-simple.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/snackbar/production-next.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/snackbar/production-next.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-091",
+    "title": "[Snackbar] Changing autoHideDuration discards active hover and focus pauses",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: snackbar",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-091.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/snackbar/timer-focused-before.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/snackbar/timer-focused-before.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/snackbar/timer-focused-after.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/snackbar/timer-focused-after.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-092",
+    "title": "Short viewports clip enlarged Snackbar text above the screen without a recovery path",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: snackbar",
+      "area: a11y",
+      "area: visual"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-092.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/snackbar/webkit-short-enlarged.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/snackbar/webkit-short-enlarged.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/snackbar/short-height-normalized-title-control.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/snackbar/short-height-normalized-title-control.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-093",
+    "title": "Document the keyboard shortcut for reaching Snackbar actions",
+    "labels": [
+      "type: documentation",
+      "priority: P3",
+      "status: needs discussion",
+      "component: snackbar",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-093.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/snackbar/chromium-keyboard-focus.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/snackbar/chromium-keyboard-focus.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-094",
+    "title": "[Indicators] Keep percentage circular sizes square in rectangular parents",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: progress",
+      "area: visual",
+      "area: styling"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-094.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/loading-indicator/chromium-isolated-boundaries.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/loading-indicator/chromium-isolated-boundaries.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/loading-indicator/firefox-isolated-boundaries.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/loading-indicator/firefox-isolated-boundaries.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/loading-indicator/webkit-isolated-boundaries.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/loading-indicator/webkit-isolated-boundaries.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/progress-indicator/chromium-targeted.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/progress-indicator/chromium-targeted.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-095",
+    "title": "LoadingIndicator color variables are ignored by secondary and tertiary variants",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: theming",
+      "component: progress"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-095.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/loading-indicator/chromium-isolated-boundaries.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/loading-indicator/chromium-isolated-boundaries.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/loading-indicator/firefox-isolated-boundaries.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/loading-indicator/firefox-isolated-boundaries.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/loading-indicator/webkit-isolated-boundaries.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/loading-indicator/webkit-isolated-boundaries.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-096",
+    "title": "[ProgressIndicator] Low nonzero linear progress collapses below the MD3 startup dot",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: md3",
+      "area: visual",
+      "component: progress"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-096.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/progress-indicator/chromium-targeted.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/progress-indicator/chromium-targeted.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/progress-indicator/matrix-first.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/progress-indicator/matrix-first.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-097",
+    "title": "[ProgressIndicator] Wavy linear indicators paint solid rectangles in WebKit",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: visual",
+      "component: progress",
+      "upstream"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-097.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/progress-indicator/webkit-matrix.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/progress-indicator/webkit-matrix.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/progress-indicator/webkit-native-motion-sheet.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/progress-indicator/webkit-native-motion-sheet.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/progress-indicator/webkit-motion-reduced.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/progress-indicator/webkit-motion-reduced.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/progress-indicator/webkit-mask-controls-v2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/progress-indicator/webkit-mask-controls-v2.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/progress-indicator/chromium-mask-controls-v2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/progress-indicator/chromium-mask-controls-v2.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-098",
+    "title": "Returning false to veto outside dismissal loses menu focus and repeats close callbacks",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: menu",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-098.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/menu/firefox-cancel-close-return.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu/firefox-cancel-close-return.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu/firefox-cancel-close-prevent.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu/firefox-cancel-close-prevent.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-099",
+    "title": "[Menu] Tab dismissal reports focusOut instead of the public tabKeyDown close reason",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: menu",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-099.md",
+    "images": []
+  },
+  {
+    "id": "QA-100",
+    "title": "[Menu] Investigate Firefox native-video frames with missing popup surface bands during unfolding",
+    "labels": [
+      "type: maintenance",
+      "area: testing",
+      "area: visual",
+      "area: motion",
+      "component: menu",
+      "priority: P2",
+      "status: needs verification"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-100.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/menu/firefox-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu/firefox-native-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu/native-frames-firefox/frame-023.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu/native-frames-firefox/frame-023.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu/native-frames-firefox/frame-025.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu/native-frames-firefox/frame-025.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu/native-frames-firefox/frame-028.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu/native-frames-firefox/frame-028.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu/firefox-video-browser-0.92.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu/firefox-video-browser-0.92.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu/firefox-paint-normal-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu/firefox-paint-normal-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu/firefox-paint-reduced-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu/firefox-paint-reduced-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-101",
+    "title": "Consider a context-menu trigger API for pointer and keyboard contextual actions",
+    "labels": [
+      "type: feature",
+      "component: menu",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-101.md",
+    "images": []
+  },
+  {
+    "id": "QA-102",
+    "title": "Consider a horizontal command-menu layout with an explicit web interaction contract",
+    "labels": [
+      "type: feature",
+      "component: menu",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-102.md",
+    "images": []
+  },
+  {
+    "id": "QA-103",
+    "title": "Consider an explicit Material 3 baseline menu appearance for incremental migrations",
+    "labels": [
+      "type: feature",
+      "component: menu",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-103.md",
+    "images": []
+  },
+  {
+    "id": "QA-104",
+    "title": "Clarify pointer-open initial focus against Material Menu accessibility guidance",
+    "labels": [
+      "type: maintenance",
+      "area: a11y",
+      "component: menu",
+      "priority: P3",
+      "status: needs verification"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-104.md",
+    "images": []
+  },
+  {
+    "id": "QA-105",
+    "title": "[Menu items] Preserve readable labels when shortcuts and text grow",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: menu",
+      "area: visual",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-105.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-default.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-default.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-item/images/firefox-320-text200-default.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-item/images/firefox-320-text200-default.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-item/images/webkit-320-text200-default.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-item/images/webkit-320-text200-default.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-item/images/chromium-normal-default.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-item/images/chromium-normal-default.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-shortcut-short.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-shortcut-short.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/layout-finding-contact-v2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/layout-finding-contact-v2.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v5.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v5.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-106",
+    "title": "[MenuItem] Investigate visible-text and accessible-name mismatches for supporting and trailing slots",
+    "labels": [
+      "type: maintenance",
+      "priority: P3",
+      "status: needs verification",
+      "area: a11y",
+      "component: menu"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-106.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-item/images/axe-slot-isolation.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-item/images/axe-slot-isolation.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-107",
+    "title": "[MenuCheckboxItem] Preserve label contrast during vibrant checkbox selection color changes",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "area: visual",
+      "area: motion",
+      "component: menu"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-107.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/vibrant-color-contact-v2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/vibrant-color-contact-v2.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/paint-control-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/paint-control-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-108",
+    "title": "[MenuRadioItem, MenuRadioGroup] Clarify value-change veto versus default menu radio dismissal",
+    "labels": [
+      "type: documentation",
+      "priority: P3",
+      "status: needs discussion",
+      "component: menu"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-108.md",
+    "images": []
+  },
+  {
+    "id": "QA-109",
+    "title": "[MenuRadioGroup] Investigate stretched menu group captions in WebKit native motion recordings",
+    "labels": [
+      "type: maintenance",
+      "priority: P2",
+      "status: needs verification",
+      "area: motion",
+      "area: visual",
+      "component: menu"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-109.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-radio-group/images/paint-repeat-webkit-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-radio-group/images/paint-repeat-webkit-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-radio-group/images/native-webkit-normal-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-radio-group/images/native-webkit-normal-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-radio-group/native-frames/webkit-normal/frame-031.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-radio-group/native-frames/webkit-normal/frame-031.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-radio-group/images/webkit-paint-screenshot-90ms.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-radio-group/images/webkit-paint-screenshot-90ms.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-110",
+    "title": "[MenuGroup] Long localized group captions introduce two-dimensional scrolling in compact menus",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: visual",
+      "area: a11y",
+      "component: menu"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-110.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-reflow-final.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-group/artifacts/contact-reflow-final.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-followup-unbroken.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-followup-unbroken.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-111",
+    "title": "Shift+Tab exits only the active submenu and leaves the menu tree open",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y",
+      "component: menu"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-111.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-112",
+    "title": "A repeated hover request bypasses MenuSubmenu preventDefault cancellation",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: menu"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-112.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-113",
+    "title": "[MenuSubmenu] Clarify controlled submenu coordination when its parent menu closes",
+    "labels": [
+      "type: documentation",
+      "priority: P3",
+      "status: needs discussion",
+      "component: menu"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-113.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/menu-submenu/artifacts/holdOpen-orphan-child.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/menu-submenu/artifacts/holdOpen-orphan-child.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-114",
+    "title": "[Tabs, TabList] Secondary tab indicator paints outside its owning row during expressive selection",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "component: tabs",
+      "area: visual",
+      "area: motion"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-114.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/tabs/images/native-control-chromium-secondary-no-preference-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tabs/images/native-control-chromium-secondary-no-preference-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/tabs/images/native-control-firefox-secondary-no-preference-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tabs/images/native-control-firefox-secondary-no-preference-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/tabs/images/native-webkit-secondary-peak-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tabs/images/native-webkit-secondary-peak-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-115",
+    "title": "[Tabs] Consider opt-in touch swipe navigation between fixed tab panels",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "component: tabs",
+      "area: md3"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-115.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/tabs/images/chromium-touch-swipe-unchanged.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tabs/images/chromium-touch-swipe-unchanged.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-116",
+    "title": "Fieldset-disabled Tabs retain enabled colors and hover/press feedback",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: visual",
+      "area: styling",
+      "component: tabs"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-116.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/tab/chromium-interop-inherited-disabled-press.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tab/chromium-interop-inherited-disabled-press.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-117",
+    "title": "Custom TabPanel IDs break tab-to-panel ARIA links",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y",
+      "component: tabs",
+      "upstream"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-117.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/tab-panel/artifacts/custom-panel-id-dom-evidence.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/tab-panel/artifacts/custom-panel-id-dom-evidence.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-118",
+    "title": "[NavigationBar] Inline navigation can hide its leading destination outside the scrollable range",
+    "labels": [
+      "type: bug",
+      "priority: P1",
+      "status: confirmed",
+      "component: navigation-bar",
+      "area: visual",
+      "area: a11y",
+      "area: styling"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-118.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-bar/artifacts/overflow-comparison-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-bar/artifacts/overflow-comparison-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-long-ltr.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-long-ltr.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-long-rtl.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-long-rtl.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-short-five-2x-auto600.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-short-five-2x-auto600.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-bar/artifacts/firefox-inline-long-rtl-home-unreachable.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-bar/artifacts/firefox-inline-long-rtl-home-unreachable.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-bar/artifacts/webkit-auto-five-scaled-home-unreachable.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-bar/artifacts/webkit-auto-five-scaled-home-unreachable.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-119",
+    "title": "[NavigationRail] Restore full-row hit targets for expanded content indicators",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: navigation-rail",
+      "area: md3",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-119.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/pointer.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/pointer.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/touch.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/touch.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-120",
+    "title": "[NavigationDrawer] Baseline drawer labels wrap instead of following the MD3 single-line label guidance",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: navigation-drawer",
+      "area: md3"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-120.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/chromium-long.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/chromium-long.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/chromium-variant-standard-long.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/chromium-variant-standard-long.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/navigation-drawer/artifacts-v1/chromium-compact-long-large.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/navigation-drawer/artifacts-v1/chromium-compact-long-large.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-121",
+    "title": "Default compact Chip actions do not meet the official independent 48 by 48 target guidance",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: chip",
+      "area: md3",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-121.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/chip/images/chromium-remove-hover-v2.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/chip/images/chromium-remove-hover-v2.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-122",
+    "title": "[Chip] Clarify and validate the full delete-slot interaction responsibility",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "component: chip",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-122.md",
+    "images": []
+  },
+  {
+    "id": "QA-123",
+    "title": "[Toolbar] Expressive FAB collapse expands the reserved flow frame and shifts following content",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: styling"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-123.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/toolbar/reserved-flow-measurements.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/toolbar/reserved-flow-measurements.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/toolbar/fab-expressive-native-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/toolbar/fab-expressive-native-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/toolbar/reverify-chromium-native-poses.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/toolbar/reverify-chromium-native-poses.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/toolbar/reverify-firefox-native-poses.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/toolbar/reverify-firefox-native-poses.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/toolbar/reverify-webkit-native-poses.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/toolbar/reverify-webkit-native-poses.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-124",
+    "title": "Constrained vertical floating Toolbar clips focused actions instead of creating a local scrollport",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-124.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/toolbar/vertical-boundary-chromium-160.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/toolbar/vertical-boundary-chromium-160.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/toolbar/vertical-boundary-firefox-160.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/toolbar/vertical-boundary-firefox-160.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/toolbar/vertical-boundary-webkit-160.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/toolbar/vertical-boundary-webkit-160.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/toolbar/layout-6.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/toolbar/layout-6.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-125",
+    "title": "Menu and ToolbarOverflow invoke ancestor click handlers twice for one menu-item click",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: menu"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-125.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/toolbar-overflow/event-count-summary.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/toolbar-overflow/event-count-summary.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-126",
+    "title": "[Date inputs] Honor cancellation of native form resets",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-126.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/date-field/reset-discrimination-before.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-field/reset-discrimination-before.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-field/reset-discrimination-after.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-field/reset-discrimination-after.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-range-field/cancel-reset-comparison.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-range-field/cancel-reset-comparison.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-picker/cancelled-reset-after.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-picker/cancelled-reset-after.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-range-picker/cancelled-reset.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-range-picker/cancelled-reset.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-127",
+    "title": "[Date inputs] Offer optional unmasked and delimiter-tolerant entry",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "area: a11y"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-127.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/date-field/storybook-entry.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-field/storybook-entry.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-range-field/native-motion-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-range-field/native-motion-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-range-picker/incomplete-multi-input.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-range-picker/incomplete-multi-input.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-128",
+    "title": "[TextField, DateRangeField] Investigate label and entry-hint overlap during focus motion",
+    "labels": [
+      "type: maintenance",
+      "priority: P3",
+      "status: needs verification",
+      "area: styling",
+      "component: text-field"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-128.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/date-range-field/focus-comparison-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-range-field/focus-comparison-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-range-field/native-motion-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-range-field/native-motion-contact.png"
+      }
+    ]
+  },
+  {
+    "id": "QA-129",
+    "title": "[Date pickers] Preserve full-size calendar targets in compact presentations",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: md3",
+      "area: a11y",
+      "area: styling"
+    ],
+    "milestone": "1.0.0 stable release",
+    "bodyFile": "test-results/ui-review/2026-11-28/issues/QA-129.md",
+    "images": [
+      {
+        "file": "test-results/ui-review/2026-11-28/date-picker/compact-320-targets.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-picker/compact-320-targets.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-picker/cross-compact-contact.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-picker/cross-compact-contact.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-range-picker/narrow-320-effective-targets.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-range-picker/narrow-320-effective-targets.png"
+      },
+      {
+        "file": "test-results/ui-review/2026-11-28/date-range-picker/touch-320-narrow-target.png",
+        "url": "https://raw.githubusercontent.com/flaut-org/react-md3e/aca05a8cf5479c5a78facbc5a3ae2b7953e281fd/test-results/ui-review/2026-11-28/date-range-picker/touch-320-narrow-target.png"
+      }
+    ]
+  }
+]

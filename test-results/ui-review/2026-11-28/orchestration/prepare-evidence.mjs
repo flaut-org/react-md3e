@@ -180,6 +180,16 @@ const readme = `# Independent react-md3e UI QA evidence\n\nAudit started 2026-11
 
 fs.writeFileSync(path.join(stage, 'README.md'), readme);
 
+const journalFile = `${root}/catalog/created-issues.json`;
+const journal = fs.existsSync(journalFile) ? JSON.parse(fs.readFileSync(journalFile, 'utf8')) : [];
+const findingCount = JSON.parse(fs.readFileSync(`${root}/catalog/consolidated-findings.json`, 'utf8')).length;
+
+if (state.components.every((component) => component.status === 'reported') && journal.length === findingCount && journal.every((issue) => issue.verified)) {
+  const finalLinks = `\n## Complete audit and verified backlog\n\nAll 77 public React components were independently audited. The 228 reviewed source findings were consolidated into ${journal.length} individually verified GitHub Issues.\n\n[Full Russian report: component results, every Issue, categories, severity, methodology and limitations](${root}/consolidated-report.ru.md) · [Creation and verification journal](${root}/catalog/created-issues.json) · [Final backlog verification](${root}/catalog/final-backlog-verification.json)\n`;
+
+  fs.appendFileSync(path.join(stage, 'README.md'), finalLinks);
+}
+
 if (!fs.existsSync(path.join(stage, '.git'))) {
   execFileSync('git', ['init', '--initial-branch=qa-audit-evidence/2026-11-28', stage], { stdio: 'pipe' });
 }

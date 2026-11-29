@@ -9,3 +9,9 @@ All PASS claims are scoped to actually executed checks. UNVERIFIED scenarios, so
 Publication preserves independently viewed component captures, directly referenced finding images, selected readable official-source excerpts, native recordings and raw observations. Explicit local-only whole-reference images are retained locally with their exact official URLs and source facts recorded. Redundant uninspected individual capture frames are retained locally; viewed contact sheets and source recordings provide the durable visual evidence. Full external-source downloads are also retained locally; exact official URLs and revisions remain in reports. The exclusion manifest records these publication choices.
 
 For reproduction, use a checkout of the audited source, install its pinned toolchain/dependencies, build the public package, and retrieve the relevant diagnostic directory from this branch at the same relative path. The diagnostic Vite config in orchestration serves the repository root. Read each independent report for its exact commands and environment; this evidence-only branch is not a buildable product checkout.
+
+## Complete audit and verified backlog
+
+All 77 public React components were independently audited. The 228 reviewed source findings were consolidated into 129 individually verified GitHub Issues.
+
+[Full Russian report: component results, every Issue, categories, severity, methodology and limitations](test-results/ui-review/2026-11-28/consolidated-report.ru.md) · [Creation and verification journal](test-results/ui-review/2026-11-28/catalog/created-issues.json) · [Final backlog verification](test-results/ui-review/2026-11-28/catalog/final-backlog-verification.json)
