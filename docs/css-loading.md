@@ -55,7 +55,7 @@ The emitted maps and their Node equivalents are checked against each other at or
 locations. Repeated Vite consumer builds check deterministic assets and CSS order.
 
 Custom `themeToCss` output should follow the default scope in the cascade. Prefer a distinct custom
-class such as `.brand-theme` on ThemeProvider (or a more specific selector) instead of depending on
+class such as `.brand-theme` through `ThemeProvider slotProps.root.className` (or a more specific selector) instead of depending on
 framework chunk order for equal-specificity overrides. Application-authored component overrides
 likewise need deliberate specificity/layer ordering. No runtime rules, registry, style insertion,
 DOM styling engine or extra hydration is introduced.

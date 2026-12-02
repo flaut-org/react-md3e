@@ -15,7 +15,11 @@ export default function Page() {
     <main data-fixture="package-consumer">
       <h1>Material 3 Expressive</h1>
       <p>The built package is imported from a React Server Component.</p>
-      <ThemeProvider theme={forest} colorScheme="light" className="fixture-card" data-testid="custom-light">
+      <ThemeProvider
+        theme={forest}
+        colorScheme="light"
+        slotProps={{ root: { 'className': 'fixture-card', 'data-testid': 'custom-light' } }}
+      >
         <h2>Server-created forest theme</h2>
         <div className="fixture-row">
           <Button data-testid="server-button" shape="square">
@@ -24,20 +28,36 @@ export default function Page() {
           <Button variant="tonal">Learn more</Button>
           <Button variant="outlined">Later</Button>
         </div>
-        <ThemeProvider colorScheme="dark" className="fixture-card" data-testid="nested-dark">
+        <ThemeProvider
+          colorScheme="dark"
+          slotProps={{ root: { 'className': 'fixture-card', 'data-testid': 'nested-dark' } }}
+        >
           <Button>Nested dark theme</Button>
         </ThemeProvider>
       </ThemeProvider>
-      <ThemeProvider theme={forest} colorScheme="dark" className="fixture-card" data-testid="custom-dark">
+      <ThemeProvider
+        theme={forest}
+        colorScheme="dark"
+        slotProps={{ root: { 'className': 'fixture-card', 'data-testid': 'custom-dark' } }}
+      >
         <Button>Dark forest theme</Button>
       </ThemeProvider>
-      <ThemeProvider className="fixture-card forest-static" colorScheme="light" data-testid="static-theme">
+      <ThemeProvider
+        colorScheme="light"
+        slotProps={{ root: { 'className': 'fixture-card forest-static', 'data-testid': 'static-theme' } }}
+      >
         <Button>Build-time CSS theme</Button>
       </ThemeProvider>
-      <ThemeProvider colorScheme="system" className="fixture-card" data-testid="system-theme">
+      <ThemeProvider
+        colorScheme="system"
+        slotProps={{ root: { 'className': 'fixture-card', 'data-testid': 'system-theme' } }}
+      >
         <Button>System preference</Button>
       </ThemeProvider>
-      <ThemeProvider colorScheme="light" className="fixture-card" data-testid="size-examples">
+      <ThemeProvider
+        colorScheme="light"
+        slotProps={{ root: { 'className': 'fixture-card', 'data-testid': 'size-examples' } }}
+      >
         <div className="fixture-row">
           {(['extraSmall', 'small', 'medium', 'large', 'extraLarge'] as const).map((size) => (
             <Button key={size} size={size}>

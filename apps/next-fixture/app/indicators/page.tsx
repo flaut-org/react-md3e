@@ -7,7 +7,7 @@ const theme = createTheme({ sourceColor: '#9a91e0', motionScheme: 'standard' });
 
 export default function IndicatorsPage() {
   return (
-    <ThemeProvider theme={theme} colorScheme="light" data-testid="indicator-theme">
+    <ThemeProvider theme={theme} colorScheme="light" slotProps={{ root: { 'data-testid': 'indicator-theme' } }}>
       <main>
         <h1>MD3 loading and progress indicators</h1>
         <section>
@@ -61,7 +61,7 @@ export default function IndicatorsPage() {
           ))}
         </section>
         <IndicatorDemo />
-        <ThemeProvider theme={theme} colorScheme="dark" data-testid="dark-indicator-theme">
+        <ThemeProvider theme={theme} colorScheme="dark" slotProps={{ root: { 'data-testid': 'dark-indicator-theme' } }}>
           <h2>Dark theme and RTL</h2>
           <LoadingIndicator variant="contained" aria-label="Dark loading" data-testid="dark-loading" />
           <ProgressIndicator value={30} dir="rtl" aria-label="RTL progress" data-testid="rtl-progress" />

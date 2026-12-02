@@ -171,7 +171,7 @@ export default function ComponentsPage() {
           <span id="external-icon-label">Externally named icon</span>
           <IconButton aria-labelledby="external-icon-label">{icon}</IconButton>
         </section>
-        <ThemeProvider theme={forest} colorScheme="dark" data-testid="icons-dark">
+        <ThemeProvider theme={forest} colorScheme="dark" slotProps={{ root: { 'data-testid': 'icons-dark' } }}>
           <AppBar title="Dark collection" position="static" />
           <AppBar variant="search" position="static" data-testid="bar-search-dark">
             <Search label="Dark collection search">

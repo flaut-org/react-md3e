@@ -7,6 +7,9 @@ algorithms. Do not import the generator into UI components.
 ThemeProvider is a context-free CSS scope. Its compiled styles contain default tokens; custom values
 can be applied with server-rendered style attributes or a generated stylesheet. CSS color-scheme and
 light-dark() select light/dark/system modes without JavaScript listeners. See `docs/theming.md`.
+Its public props are `children`, `theme`, `colorScheme`, `slots` and `slotProps`. Native scope props
+belong in `slotProps.root`; `slots.root` supports a forwarding replacement. The common types and
+prop composition are owned by `internal/slots` and introduce no client boundary.
 
 Typography includes 15 baseline and 15 emphasized styles with separate canonical CSS tokens.
 createTypography resolves/validates shared font stacks and per-role overrides only in server/build

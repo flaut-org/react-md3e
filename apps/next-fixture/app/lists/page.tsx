@@ -43,7 +43,7 @@ export default function ListsPage() {
         </section>
         <SelectionDemo />
         <ActionDemo />
-        <ThemeProvider theme={forest} colorScheme="dark" data-testid="list-dark-theme">
+        <ThemeProvider theme={forest} colorScheme="dark" slotProps={{ root: { 'data-testid': 'list-dark-theme' } }}>
           <List selectionMode="single" aria-label="Dark list" defaultValue="selected">
             <ListItem value="selected" primary="Dark selected row" />
             <ListItem value="other" primary="Dark unselected row" />

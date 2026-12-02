@@ -32,7 +32,7 @@ export default function Page() {
 }
 ```
 
-`ThemeProvider` is a regular div with a CSS scope. It has no hooks, context, client directive,
+By default, `ThemeProvider` renders a div with a CSS scope. It has no hooks, context, client directive,
 effect, or style insertion registry. In an RSC it renders HTML and CSS-variable values with no
 provider hydration. Passing a different `theme` into a client-rendered scope updates ordinary React
 style properties, not CSS rules.
@@ -41,6 +41,38 @@ style properties, not CSS rules.
 choose the corresponding values, including changes to the system preference. Nested providers reset
 the theme and select their own scheme. A provider without `theme` uses the compiled default Material
 theme.
+
+## ThemeProvider slots
+
+ThemeProvider exposes only `children`, `theme`, `colorScheme`, `slots` and `slotProps` at the top
+level. Pass native attributes, `className`, `style`, event handlers and `ref` through `slotProps.root`:
+
+```tsx
+<ThemeProvider
+  theme={theme}
+  colorScheme="light"
+  slotProps={{ root: { id: 'app-theme', className: 'app-theme', dir: 'rtl' } }}
+>
+  {children}
+</ThemeProvider>
+```
+
+The default root is a `div`. `slots.root` can replace it with a compatible HTML element or a React
+component accepting div-compatible props. A custom component must forward its props, children and
+ref to the actual scope element. Slot props retain the default div types; replacement-specific props
+and automatic polymorphic ref inference are not supported. For example, `slots={{ root: 'section' }}`
+changes the wrapper without adding a client boundary.
+
+The compiled theme class is retained alongside `slotProps.root.className`. Generated theme variables
+merge with `slotProps.root.style`, whose values take precedence. The component owns `data-md3-theme`,
+`data-color-scheme` and children. Slot prop types exclude children and raw HTML. Static slot
+objects work in RSC; handlers and callback refs belong in consumer client components. No React context,
+hooks or runtime CSS insertion are added by slot composition.
+
+Migration: move existing top-level DOM props into `slotProps.root`, including `className`, `style`,
+`id`, `dir`, `aria-*`, `data-*` and `ref`. Top-level DOM props are no longer accepted or forwarded.
+The `ThemeProviderSlots` and `ThemeProviderSlotProps` types are exported from the package root and
+`/theme-provider` alongside `ThemeProviderProps`.
 
 The color generator is exported separately from `/theme`; importing Button or ThemeProvider does not
 import it. Do not call `createTheme` in a client render or on each button render. Storybook receives
@@ -156,7 +188,7 @@ await writeFile('app/brand.css', themeToCss(theme, { selector: '.brand' }));
 ```
 
 Import that CSS after the library stylesheet, then use
-`<ThemeProvider className="brand" colorScheme="system">`. No theme object or color utility needs to
+`<ThemeProvider slotProps={{ root: { className: 'brand' } }} colorScheme="system">`. No theme object or color utility needs to
 reach the browser. The Next.js fixture exercises this path as well as a server-created inline theme.
 
 Modern browsers with CSS `light-dark()`, `color-mix()`, and `linear()` support are required. Browser

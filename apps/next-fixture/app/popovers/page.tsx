@@ -26,7 +26,7 @@ export default function PopoversPage() {
           <PassengerPickerDemo />
         </section>
         <PopoverDemo />
-        <ThemeProvider theme={forest} colorScheme="dark" data-testid="popover-dark-theme">
+        <ThemeProvider theme={forest} colorScheme="dark" slotProps={{ root: { 'data-testid': 'popover-dark-theme' } }}>
           <section>
             <h2>Nested dark theme</h2>
             <Popover aria-label="Dark options" trigger={<Button>Dark popover</Button>}>

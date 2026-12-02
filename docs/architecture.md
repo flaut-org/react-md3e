@@ -138,6 +138,8 @@ exports without aliases to source.
   evaluated during extraction and absent from the distributed UI runtime graph.
 - `src/internal/hooks`: private React hooks, including the input/geometry controller in
   `use-ripple.hook.ts`.
+- `src/internal/slots`: shared server-safe slot types and prop composition. ThemeProvider uses
+  semantic `slots.root` and `slotProps.root`; other component APIs migrate only when requested.
 - `src/internal/ripple`: geometry measurement helper and extracted ripple styles.
 - `src/styles/style-object.types.ts`: author-time CSS property, variable, nesting, and keyframe
   types.
@@ -203,7 +205,7 @@ Public exports:
 | `/date-picker`       | DatePicker and presentation/callback types                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `/date-range-picker` | DateRangePicker and props                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `/range-calendar`    | RangeCalendar and range/position types                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `/theme-provider`    | ThemeProvider and ThemeProviderProps; automatic scope CSS, independent of the generator                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `/theme-provider`    | ThemeProvider and its props/slot types; automatic scope CSS, independent of the generator                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `/theme`             | createTheme, themeToCss, and generation/token types                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `/styles.css`        | Optional compatibility stylesheet for the entire catalog; components load their CSS automatically                                                                                                                                                                                                                                                                                                                                                                                               |
 
@@ -241,7 +243,9 @@ not claim that path is validated by the current class-based components.
 
 ## Theme and runtime behavior
 
-ThemeProvider renders a div containing a compiled CSS scope. A server-created theme can provide
+ThemeProvider renders a div by default containing a compiled CSS scope. Its own props stay at the
+top level; `slots.root` replaces the scope element and `slotProps.root` supplies its native props,
+classes, styles and ref through the shared internal slot contract. A server-created theme can provide
 values in its style attribute; static `themeToCss` export can deliver those values in a stylesheet
 instead. No context, registry, effect, or CSS rule insertion is involved.
 

@@ -71,7 +71,7 @@ export default function ToolbarsPage() {
         </div>
         <ToolbarDemo />
       </ThemeProvider>
-      <ThemeProvider theme={dynamic} colorScheme="dark" data-testid="dynamic-theme">
+      <ThemeProvider theme={dynamic} colorScheme="dark" slotProps={{ root: { 'data-testid': 'dynamic-theme' } }}>
         <h2>Dynamic dark theme</h2>
         <Toolbar
           variant="floating"

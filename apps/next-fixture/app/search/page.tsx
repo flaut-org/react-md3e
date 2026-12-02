@@ -18,7 +18,7 @@ export default function SearchPage() {
             <p className="search-example-message">Server-created results</p>
           </Search>
         </section>
-        <ThemeProvider theme={forest} colorScheme="dark" data-testid="search-dark-theme">
+        <ThemeProvider theme={forest} colorScheme="dark" slotProps={{ root: { 'data-testid': 'search-dark-theme' } }}>
           <section>
             <h2>Nested dark theme</h2>
             <Search label="Dark search">

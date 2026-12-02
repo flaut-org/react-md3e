@@ -22,7 +22,7 @@ export default function FieldsPage() {
           </div>
         </section>
         <FieldsDemo />
-        <ThemeProvider theme={forest} colorScheme="dark" data-testid="dark-fields">
+        <ThemeProvider theme={forest} colorScheme="dark" slotProps={{ root: { 'data-testid': 'dark-fields' } }}>
           <div className="fixture-row">
             <TextField label="Dark name" defaultValue="Morgan" />
             <Autocomplete label="Dark destination" options={['Oslo', 'Rome', 'Kyiv']} defaultValue="Oslo" />

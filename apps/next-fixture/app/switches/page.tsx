@@ -18,7 +18,7 @@ const close = (
 
 export default function SwitchesPage() {
   return (
-    <ThemeProvider colorScheme="light" data-testid="switch-theme">
+    <ThemeProvider colorScheme="light" slotProps={{ root: { 'data-testid': 'switch-theme' } }}>
       <main>
         <h1>Material Switch</h1>
         <section>
@@ -42,9 +42,7 @@ export default function SwitchesPage() {
         <ThemeProvider
           theme={standard}
           colorScheme="dark"
-          dir="rtl"
-          className="fixture-card"
-          data-testid="rtl-switch-theme"
+          slotProps={{ root: { 'dir': 'rtl', 'className': 'fixture-card', 'data-testid': 'rtl-switch-theme' } }}
         >
           <h2>RTL, dark colors and standard motion</h2>
           <div className="fixture-row">

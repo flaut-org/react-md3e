@@ -39,7 +39,7 @@ export default function TabsPage() {
         </section>
         <TabsDemo />
       </ThemeProvider>
-      <ThemeProvider theme={standard} colorScheme="dark" data-testid="standard-tabs">
+      <ThemeProvider theme={standard} colorScheme="dark" slotProps={{ root: { 'data-testid': 'standard-tabs' } }}>
         <h2>Standard motion and dark colors</h2>
         <Tabs variant="secondary" defaultValue={0}>
           <TabList aria-label="Standard tabs">

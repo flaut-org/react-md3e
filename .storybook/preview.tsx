@@ -57,7 +57,7 @@ const preview: Preview = {
         <ThemeProvider
           theme={theme}
           colorScheme={context.globals.colorScheme as ColorSchemePreference}
-          className="story-surface"
+          slotProps={{ root: { className: 'story-surface' } }}
         >
           <Story />
         </ThemeProvider>

@@ -28,7 +28,7 @@ export default function DialogPage() {
             <p data-fixture="server-dialog-content">This dialog content was composed by a React Server Component.</p>
           }
         />
-        <ThemeProvider theme={forest} colorScheme="dark" data-testid="dark-dialog-scope">
+        <ThemeProvider theme={forest} colorScheme="dark" slotProps={{ root: { 'data-testid': 'dark-dialog-scope' } }}>
           <ScopedDialogDemo />
         </ThemeProvider>
         <Dialog open={false}>

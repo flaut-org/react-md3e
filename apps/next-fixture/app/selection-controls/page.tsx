@@ -42,7 +42,7 @@ export default function SelectionControlsPage() {
           </div>
         </section>
         <ControlsDemo />
-        <ThemeProvider theme={forest} colorScheme="dark" data-testid="dark-controls">
+        <ThemeProvider theme={forest} colorScheme="dark" slotProps={{ root: { 'data-testid': 'dark-controls' } }}>
           <div className="fixture-row">
             <label>
               <Checkbox defaultChecked /> Dark checkbox

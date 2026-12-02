@@ -27,7 +27,10 @@ export function MotionDemo({ themes }: { readonly themes: Readonly<Record<Motion
         <option value="expressive">Expressive</option>
         <option value="standard">Standard</option>
       </select>
-      <ThemeProvider theme={themes[scheme]} data-testid="motion-scope" className={styles.scope}>
+      <ThemeProvider
+        theme={themes[scheme]}
+        slotProps={{ root: { 'data-testid': 'motion-scope', 'className': styles.scope } }}
+      >
         <div className={styles.row}>
           <Button selected={expanded} onClick={() => setExpanded(!expanded)} data-testid="motion-button">
             Animate motion
@@ -46,7 +49,7 @@ export function MotionDemo({ themes }: { readonly themes: Readonly<Record<Motion
         <Collapsible trigger={<Button variant="text">Motion details</Button>}>
           <p>Spatial springs move shapes and dimensions. Effects springs fade and recolor without overshoot.</p>
         </Collapsible>
-        <ThemeProvider data-testid="nested-default-motion" className={styles.scope}>
+        <ThemeProvider slotProps={{ root: { 'data-testid': 'nested-default-motion', 'className': styles.scope } }}>
           <Button data-testid="nested-motion-button" variant="tonal">
             Nested default expressive theme
           </Button>

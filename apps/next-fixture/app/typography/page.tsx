@@ -71,14 +71,16 @@ export default function TypographyPage() {
           <ThemeProvider
             theme={forest}
             colorScheme="dark"
-            className="typography-example-pad"
-            data-testid="typography-dark"
+            slotProps={{ root: { 'className': 'typography-example-pad', 'data-testid': 'typography-dark' } }}
           >
             <Typography component="p" color="primary" emphasized data-testid="dark-text">
               Dark theme type
             </Typography>
           </ThemeProvider>
-          <ThemeProvider colorScheme="light" className="forest-static typography-example-pad">
+          <ThemeProvider
+            colorScheme="light"
+            slotProps={{ root: { className: 'forest-static typography-example-pad' } }}
+          >
             <Typography variant="bodyLarge" emphasized data-testid="static-type">
               Build-time theme CSS
             </Typography>

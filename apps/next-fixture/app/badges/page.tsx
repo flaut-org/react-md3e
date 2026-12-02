@@ -10,7 +10,7 @@ const mailIcon = (
 
 export default function BadgesPage() {
   return (
-    <ThemeProvider colorScheme="light" data-testid="badge-theme">
+    <ThemeProvider colorScheme="light" slotProps={{ root: { 'data-testid': 'badge-theme' } }}>
       <main>
         <h1>Material badges</h1>
         <section>
@@ -51,7 +51,10 @@ export default function BadgesPage() {
           <p>Visible counts belong in each destination’s accessible name; descriptions retain the full count.</p>
         </section>
         <BadgeDemo />
-        <ThemeProvider colorScheme="dark" dir="rtl" className="fixture-card" data-testid="rtl-badge-theme">
+        <ThemeProvider
+          colorScheme="dark"
+          slotProps={{ root: { 'dir': 'rtl', 'className': 'fixture-card', 'data-testid': 'rtl-badge-theme' } }}
+        >
           <h2>Dark theme and RTL</h2>
           <div className="fixture-row">
             <IconButton variant="standard" aria-label="RTL inbox, new notification">
