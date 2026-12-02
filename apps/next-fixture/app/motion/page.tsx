@@ -14,7 +14,9 @@ export default function MotionPage() {
   return (
     <main>
       <h1>MD3 motion schemes</h1>
-      <ThemeProvider className="standard-motion-static" data-testid="static-standard-motion">
+      <ThemeProvider
+        slotProps={{ root: { 'className': 'standard-motion-static', 'data-testid': 'static-standard-motion' } }}
+      >
         <Button data-testid="static-motion-button">Build-time standard motion</Button>
       </ThemeProvider>
       <MotionDemo themes={themes} />

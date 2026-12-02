@@ -46,7 +46,11 @@ export type {
 } from './components/range-calendar';
 export type { ButtonProps, ButtonLinkProps, ButtonVariant, ButtonSize, ButtonShape } from './components/button';
 export { ThemeProvider } from './theme/theme-provider/theme-provider.component';
-export type { ThemeProviderProps } from './theme/theme-provider/theme-provider.types';
+export type {
+  ThemeProviderProps,
+  ThemeProviderSlotProps,
+  ThemeProviderSlots,
+} from './theme/theme-provider/theme-provider.types';
 export type {
   Theme,
   ThemeOptions,

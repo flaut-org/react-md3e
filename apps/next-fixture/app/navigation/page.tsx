@@ -93,7 +93,7 @@ export default function NavigationPage() {
         </section>
         <NavigationDemo />
       </ThemeProvider>
-      <ThemeProvider colorScheme="dark" dir="rtl" data-testid="dark-navigation">
+      <ThemeProvider colorScheme="dark" slotProps={{ root: { 'dir': 'rtl', 'data-testid': 'dark-navigation' } }}>
         <NavigationBar aria-label="Dark RTL navigation" defaultValue="home" iconPosition="start">
           <NavigationItem value="home" icon="⌂">
             Home

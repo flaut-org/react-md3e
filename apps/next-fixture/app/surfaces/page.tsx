@@ -114,7 +114,7 @@ export default function SurfacesPage() {
             <img src="/card-landscape.svg" alt="" />
           </Shape>
         </section>
-        <ThemeProvider theme={forest} colorScheme="dark" data-testid="surfaces-dark">
+        <ThemeProvider theme={forest} colorScheme="dark" slotProps={{ root: { 'data-testid': 'surfaces-dark' } }}>
           <section className="surface-example-pad">
             <h2>Nested dark theme</h2>
             <Surface color="tertiaryContainer" className="surface-example-pad">

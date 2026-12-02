@@ -47,7 +47,10 @@ export const Schemes: Story = {
           <option value="expressive">Expressive</option>
           <option value="standard">Standard</option>
         </select>
-        <ThemeProvider theme={examples[scheme]} data-testid="motion-scope" className="theme-card">
+        <ThemeProvider
+          theme={examples[scheme]}
+          slotProps={{ root: { 'data-testid': 'motion-scope', 'className': 'theme-card' } }}
+        >
           <div className="story-row">
             <Button selected={selected} onClick={() => setSelected(!selected)}>
               Animate motion

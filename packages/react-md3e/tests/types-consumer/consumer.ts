@@ -116,7 +116,12 @@ import type { ToolbarProps, ToolbarOverflowAction } from '@flaut-travel/react-md
 
 const theme: Theme = createTheme({ sourceColor: '#386a20' });
 const buttonProps: ButtonProps = { variant: 'tonal', endIcon: '→', selected: true };
-const providerProps: ThemeProviderProps = { theme, colorScheme: 'dark' };
+const providerProps: ThemeProviderProps = {
+  theme,
+  colorScheme: 'dark',
+  slots: { root: 'section' },
+  slotProps: { root: { 'id': 'consumer-theme', 'className': 'consumer', 'data-testid': 'theme' } },
+};
 
 export const consumer = {
   Chip,

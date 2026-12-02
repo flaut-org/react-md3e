@@ -406,5 +406,35 @@
         "title": "[RIP-002] ripple growth measurement starts at insertion even when the test driver observes it late"
       }
     ]
+  },
+  {
+    "id": "TPS-001",
+    "component": "ThemeProvider",
+    "description": "Native and forwarding root slots retain generated CSS scope classes, token/style overrides, protected theme attributes and nested scopes in server HTML before hydration.",
+    "source": "docs/theming.md#themeprovider-slots",
+    "category": "rsc",
+    "method": "JavaScript-disabled Chromium checks of real root tags, native attributes, computed styles, content and nested scopes",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/theme/theme-provider/tests/theme-provider.browser.spec.ts",
+        "title": "[TPS-001] semantic and forwarding roots retain CSS scopes in server HTML without JavaScript"
+      }
+    ]
+  },
+  {
+    "id": "TPS-002",
+    "component": "ThemeProvider",
+    "description": "Client root slots forward callback refs with unmount cleanup and preserve once-only pointer and keyboard activation without hydration errors.",
+    "source": "docs/theming.md#themeprovider-slots",
+    "category": "behavioral",
+    "method": "Real pointer, Enter and Space activation, ref attachment/unmount/remount state and page error capture in Chromium",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/theme/theme-provider/tests/theme-provider.browser.spec.ts",
+        "title": "[TPS-002] client root slots forward refs, clean up and deliver each native activation once"
+      }
+    ]
   }
 ]

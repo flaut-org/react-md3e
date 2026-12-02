@@ -41,6 +41,14 @@ Framework-reserved filenames such as Next.js `page.tsx` and `layout.tsx` retain 
 static styles are an accepted integration path. Polymorphism and slot support must have a documented
 type and RSC serialization model.
 
+Shared slot types and server-safe prop composition live in `src/internal/slots`. Semantic names
+such as `root` describe a part's role rather than its default HTML tag. ThemeProvider uses this
+contract: its own props stay at the top level, `slots.root` replaces the wrapper, and
+`slotProps.root` accepts native props. Classes and styles merge with component defaults; required
+structural attributes remain component-owned. See [theming](theming.md#themeprovider-slots) and
+the [shared slot contract](../packages/react-md3e/src/internal/slots/README.md). Other components
+retain their documented native-prop conventions until explicitly migrated.
+
 Do not reproduce `.Mui*` classes or MD2 DOM structure as a hidden compatibility promise. Selectors
 tied to the old structure should be migrated in the consumer.
 

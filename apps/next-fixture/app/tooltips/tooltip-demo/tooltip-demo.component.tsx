@@ -216,7 +216,7 @@ export function TooltipDemo() {
             <Button>RTL rich tooltip</Button>
           </Tooltip>
         </div>
-        <ThemeProvider colorScheme="dark" data-testid="dark-tooltip-scope">
+        <ThemeProvider colorScheme="dark" slotProps={{ root: { 'data-testid': 'dark-tooltip-scope' } }}>
           <Tooltip title="Dark plain" enterDelay={30}>
             <Button>Dark plain tooltip</Button>
           </Tooltip>

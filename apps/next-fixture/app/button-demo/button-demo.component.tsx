@@ -10,7 +10,10 @@ export function ButtonDemo() {
   const [dark, setDark] = useState(false);
 
   return (
-    <ThemeProvider colorScheme={dark ? 'dark' : 'light'} data-testid="interactive-theme" className="fixture-card">
+    <ThemeProvider
+      colorScheme={dark ? 'dark' : 'light'}
+      slotProps={{ root: { 'data-testid': 'interactive-theme', 'className': 'fixture-card' } }}
+    >
       <h2>Base UI interaction and MD3 ripple</h2>
       <div className="fixture-row">
         <Button

@@ -24,7 +24,12 @@ export const BrandsAndSchemes: Story = {
       {Object.entries(themes).map(([name, theme]) => (
         <div key={name} className="story-row">
           {(['light', 'dark'] as const).map((mode) => (
-            <ThemeProvider key={mode} theme={theme as Theme} colorScheme={mode} className="theme-card">
+            <ThemeProvider
+              key={mode}
+              theme={theme as Theme}
+              colorScheme={mode}
+              slotProps={{ root: { className: 'theme-card' } }}
+            >
               <h2>
                 {name} / {mode}
               </h2>

@@ -217,7 +217,7 @@ export function EssentialsDemo() {
         >
           <p>Custom container</p>
         </BottomSheet>
-        <ThemeProvider colorScheme="dark" data-testid="dark-sheet-theme">
+        <ThemeProvider colorScheme="dark" slotProps={{ root: { 'data-testid': 'dark-sheet-theme' } }}>
           <SideSheet aria-label="Dark settings" trigger={<Button>Dark settings</Button>}>
             <p>Dark settings content</p>
           </SideSheet>

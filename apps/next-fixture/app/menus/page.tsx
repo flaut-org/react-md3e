@@ -71,7 +71,7 @@ export default function MenusPage() {
           </section>
         </ThemeProvider>
         <MenuDemo />
-        <ThemeProvider colorScheme="dark" data-testid="menu-dark-theme">
+        <ThemeProvider colorScheme="dark" slotProps={{ root: { 'data-testid': 'menu-dark-theme' } }}>
           <Menu trigger={<Button>Dark menu</Button>} variant="vibrant" data-testid="dark-menu">
             <MenuItem>Dark command</MenuItem>
             <MenuItem selected>Selected destination</MenuItem>
