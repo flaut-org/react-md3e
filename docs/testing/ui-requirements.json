@@ -1,5 +1,51 @@
 [
   {
+    "id": "ABT-002",
+    "component": "AppBar",
+    "description": "Scroll-state surface changes retain visible interpolation in both motion schemes without changing header geometry, and native root background overrides remain visible.",
+    "source": "docs/components/app-bar.md#measurements-and-theme",
+    "category": "motion",
+    "method": "Native real-clock color/animation recordings in both scroll directions, actual per-frame spatial constraints, and a native inline background override.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/app-bar/tests/app-bar-theme.browser.spec.ts",
+        "title": "[ABT-002] expressive scroll surface changes interpolate without moving the header"
+      },
+      {
+        "file": "packages/react-md3e/src/components/app-bar/tests/app-bar-theme.browser.spec.ts",
+        "title": "[ABT-002] standard scroll surface changes interpolate without moving the header"
+      }
+    ]
+  },
+  {
+    "id": "ABT-001",
+    "component": "AppBar",
+    "description": "Theme switches synchronize AppBar with matching surfaces without retaining a previous-scheme background or changing header geometry; nested themes stay independent.",
+    "source": "docs/components/app-bar.md#measurements-and-theme",
+    "category": "motion",
+    "method": "Real pointer theme switches in both directions and motion schemes, native rAF color samples and shared per-frame spatial constraints in normal and reduced motion.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/app-bar/tests/app-bar-theme.browser.spec.ts",
+        "title": "[ABT-001] expressive no-preference theme changes stay synchronized without geometry jumps"
+      },
+      {
+        "file": "packages/react-md3e/src/components/app-bar/tests/app-bar-theme.browser.spec.ts",
+        "title": "[ABT-001] expressive reduce theme changes stay synchronized without geometry jumps"
+      },
+      {
+        "file": "packages/react-md3e/src/components/app-bar/tests/app-bar-theme.browser.spec.ts",
+        "title": "[ABT-001] standard no-preference theme changes stay synchronized without geometry jumps"
+      },
+      {
+        "file": "packages/react-md3e/src/components/app-bar/tests/app-bar-theme.browser.spec.ts",
+        "title": "[ABT-001] standard reduce theme changes stay synchronized without geometry jumps"
+      }
+    ]
+  },
+  {
     "id": "DP-001",
     "component": "DatePicker",
     "description": "Date entry selects sections and advances after numeric entry without manually typed separators; deleting a section preserves other sections.",

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { AppBar, IconButton, Search } from '@flaut-travel/react-md3e';
 import { menuIcon, moreIcon, starIcon } from './example-icons';
+import { ThemeSwitchingAppBar } from './app-bar/theme-switching-app-bar/theme-switching-app-bar.component';
 
 const navigation = (
   <IconButton
@@ -102,6 +103,11 @@ export const WithSubtitle: Story = {
 };
 export const Centered: Story = { args: { titleAlign: 'center', title: 'Collection' } };
 export const Scrolled: Story = { args: { scrolled: true } };
+export const ThemeSwitching: Story = {
+  render: (_args, context) => (
+    <ThemeSwitchingAppBar motionScheme={context.globals.motionScheme === 'standard' ? 'standard' : 'expressive'} />
+  ),
+};
 export const RightToLeft: Story = {
   args: {
     title: 'المكتبة',

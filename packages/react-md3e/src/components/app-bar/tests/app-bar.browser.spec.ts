@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { createTheme } from '@flaut-travel/react-md3e/theme';
+import { readBackgroundColor } from './read-background-color.helper';
 
 const forest = createTheme({ sourceColor: '#386a20' });
 
@@ -16,7 +17,7 @@ test('AppBar follows theme typography, expressive heights, scrolled elevation, R
 
   const bar = page.getByTestId('server-app-bar');
 
-  await expect(bar).toHaveCSS('background-color', rgb(forest.schemes.light.surface));
+  await expect.poll(() => bar.evaluate(readBackgroundColor)).toBe(rgb(forest.schemes.light.surface));
   await expect(bar).toHaveCSS('position', 'static');
   await expect(bar.getByRole('button', { name: 'Navigation' })).toHaveCSS('color', rgb(forest.schemes.light.onSurface));
   await expect(bar.getByRole('button', { name: 'More', exact: true })).toHaveCSS(
@@ -43,10 +44,9 @@ test('AppBar follows theme typography, expressive heights, scrolled elevation, R
     'font-size',
     '28px',
   );
-  await expect(page.getByTestId('scrolled-bar')).toHaveCSS(
-    'background-color',
-    rgb(forest.schemes.light.surfaceContainer),
-  );
+  await expect
+    .poll(() => page.getByTestId('scrolled-bar').evaluate(readBackgroundColor))
+    .toBe(rgb(forest.schemes.light.surfaceContainer));
   await expect(page.getByTestId('scrolled-bar')).not.toHaveCSS('box-shadow', 'none');
 
   const centered = page.getByTestId('centered-bar');
