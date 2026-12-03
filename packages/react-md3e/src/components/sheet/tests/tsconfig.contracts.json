@@ -1,0 +1,6 @@
+{
+  "extends": "../../../../../../tsconfig.tooling.json",
+  "compilerOptions": { "skipLibCheck": false, "types": ["node", "react", "react-dom"] },
+  "include": [],
+  "files": ["sheet-contracts.fixture.tsx", "sheet-contracts.browser.spec.ts", "playwright.contracts.config.ts"]
+}

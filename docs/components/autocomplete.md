@@ -1,5 +1,9 @@
 # Autocomplete
 
+Native DOM props now belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/autocomplete.md) for the current
+own-prop contract, native routing, replacement parts and documented adaptations.
+
 Autocomplete selects values through the existing TextField. It uses Base UI Combobox for selection,
 virtual focus, keyboard navigation, form inputs, positioning and dismissal. Base UI's separately
 named Autocomplete is a text-suggestion primitive without selected-value state; that is a different
@@ -41,35 +45,35 @@ string label work by default; other object shapes require getOptionLabel. Supply
 stable IDs, particularly with duplicate display names. Use isOptionEqualToValue when externally
 recreated objects identify the same option.
 
-| Prop                                                 | Contract                                                                                               |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| options                                              | Available strings/objects; caller owns fetching, grouping policy and ordering                          |
-| multiple                                             | Enable array selection and removable input chips using the public Chip                                 |
-| value / defaultValue                                 | Single: option or null; multiple: option array. Omitted value is uncontrolled                          |
-| onChange(event, value, reason)                       | Native Event, typed selected value, selectOption/removeOption/clear                                    |
-| inputValue / defaultInputValue                       | Independent controlled / initial uncontrolled search text                                              |
-| onInputChange(event, text, reason)                   | Native Event, text and input/clear/selectOption/blur/reset                                             |
-| getOptionLabel / getOptionKey                        | Display string / stable React key                                                                      |
-| getOptionValue                                       | Form string; default string or object.value, then display label                                        |
-| getOptionDisabled / isOptionEqualToValue             | Per-option disabling / identity comparison (default Object.is)                                         |
-| filterOptions(options, state)                        | External filter receiving inputValue/getOptionLabel; its results replace local filtering               |
-| filterSelectedOptions                                | Omit selected values from suggestions, including with an empty query                                   |
-| renderInput(params)                                  | TextField composition; preserve id, slots, slotProps.htmlInput, inputRef and InputProps.ref/adornments |
-| renderOption(props, option, state)                   | Return a single element spreading supplied props/ref; state contains selected/inputValue/index         |
-| label/helperText/variant/error/placeholder/fullWidth | Shared TextField appearance and supporting text                                                        |
-| name/form/required                                   | Submit/validate selected values through Base UI's native hidden inputs                                 |
-| disabled/readOnly                                    | Reject interaction; readOnly keeps input focusable and chips unremovable                               |
-| disableClearable                                     | Hide the clear action; direct text editing still follows Base UI input behavior                        |
-| autoHighlight                                        | Automatically highlight the first matching option after typing                                         |
-| openOnFocus                                          | Open on focus; default false. Clicking the input opens suggestions                                     |
-| disableListWrap                                      | Stop arrow navigation at the list ends                                                                 |
-| open/defaultOpen/onOpen/onClose                      | Controlled/initial popup state and native-event callbacks                                              |
-| onClose reason                                       | escape/selectOption/blur/toggleInput                                                                   |
-| loading/loadingText/noOptionsText                    | Busy state and empty-list messages; loading text replaces the empty message                            |
-| clearText/openText/closeText                         | Accessible action labels; clearText also prefixes chip-removal names                                   |
-| container                                            | Optional HTMLElement or callback; default portal stays in the nearest CSS theme/parent portal          |
-| ref/inputRef                                         | Outer HTMLDivElement / visible input ref                                                               |
-| dir/className/style/native div props                 | Root composition and explicit direction                                                                |
+| Prop                                                            | Contract                                                                                               |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| options                                                         | Available strings/objects; caller owns fetching, grouping policy and ordering                          |
+| multiple                                                        | Enable array selection and removable input chips using the public Chip                                 |
+| value / defaultValue                                            | Single: option or null; multiple: option array. Omitted value is uncontrolled                          |
+| onChange(event, value, reason)                                  | Native Event, typed selected value, selectOption/removeOption/clear                                    |
+| inputValue / defaultInputValue                                  | Independent controlled / initial uncontrolled search text                                              |
+| onInputChange(event, text, reason)                              | Native Event, text and input/clear/selectOption/blur/reset                                             |
+| getOptionLabel / getOptionKey                                   | Display string / stable React key                                                                      |
+| getOptionValue                                                  | Form string; default string or object.value, then display label                                        |
+| getOptionDisabled / isOptionEqualToValue                        | Per-option disabling / identity comparison (default Object.is)                                         |
+| filterOptions(options, state)                                   | External filter receiving inputValue/getOptionLabel; its results replace local filtering               |
+| filterSelectedOptions                                           | Omit selected values from suggestions, including with an empty query                                   |
+| renderInput(params)                                             | TextField composition; preserve id, slots, slotProps.htmlInput, inputRef and InputProps.ref/adornments |
+| renderOption(props, option, state)                              | Return a single element spreading supplied props/ref; state contains selected/inputValue/index         |
+| label/helperText/variant/error/placeholder/fullWidth            | Shared TextField appearance and supporting text                                                        |
+| name/form/required                                              | Submit/validate selected values through Base UI's native hidden inputs                                 |
+| disabled/readOnly                                               | Reject interaction; readOnly keeps input focusable and chips unremovable                               |
+| disableClearable                                                | Hide the clear action; direct text editing still follows Base UI input behavior                        |
+| autoHighlight                                                   | Automatically highlight the first matching option after typing                                         |
+| openOnFocus                                                     | Open on focus; default false. Clicking the input opens suggestions                                     |
+| disableListWrap                                                 | Stop arrow navigation at the list ends                                                                 |
+| open/defaultOpen/onOpen/onClose                                 | Controlled/initial popup state and native-event callbacks                                              |
+| onClose reason                                                  | escape/selectOption/blur/toggleInput                                                                   |
+| loading/loadingText/noOptionsText                               | Busy state and empty-list messages; loading text replaces the empty message                            |
+| clearText/openText/closeText                                    | Accessible action labels; clearText also prefixes chip-removal names                                   |
+| container                                                       | Optional HTMLElement or callback; default portal stays in the nearest CSS theme/parent portal          |
+| slotProps.root.ref / inputRef                                   | Outer HTMLDivElement / visible input ref                                                               |
+| slotProps.root native div attributes/events/class/style/ref/dir | Root composition and explicit direction                                                                |
 
 Native change events are passed through rather than inventing React.ChangeEvent or exposing Base UI
 event-detail objects. Selected-value callbacks and query callbacks are independent. React generic

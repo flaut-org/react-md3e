@@ -4,16 +4,37 @@ import { AppBar, IconButton, Search } from '@flaut-travel/react-md3e';
 import { menuIcon, moreIcon, starIcon } from './example-icons';
 
 const navigation = (
-  <IconButton variant="standard" aria-label="Open navigation">
+  <IconButton
+    variant="standard"
+    slotProps={{
+      root: {
+        'aria-label': 'Open navigation',
+      },
+    }}
+  >
     {menuIcon}
   </IconButton>
 );
 const actions = (
   <>
-    <IconButton variant="standard" aria-label="Favorite">
+    <IconButton
+      variant="standard"
+      slotProps={{
+        root: {
+          'aria-label': 'Favorite',
+        },
+      }}
+    >
       {starIcon}
     </IconButton>
-    <IconButton variant="standard" aria-label="More options">
+    <IconButton
+      variant="standard"
+      slotProps={{
+        root: {
+          'aria-label': 'More options',
+        },
+      }}
+    >
       {moreIcon}
     </IconButton>
   </>
@@ -40,7 +61,6 @@ const meta = {
     navigationIcon: { control: false },
     actions: { control: false },
     children: { control: false },
-    ref: { table: { disable: true } },
   },
   decorators: [
     (Story) => (
@@ -82,7 +102,17 @@ export const WithSubtitle: Story = {
 };
 export const Centered: Story = { args: { titleAlign: 'center', title: 'Collection' } };
 export const Scrolled: Story = { args: { scrolled: true } };
-export const RightToLeft: Story = { args: { dir: 'rtl', title: 'المكتبة', subtitle: 'المجموعات المحفوظة' } };
+export const RightToLeft: Story = {
+  args: {
+    title: 'المكتبة',
+    subtitle: 'المجموعات المحفوظة',
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
+};
 export const CustomTitle: Story = { args: { children: <strong>Flaut · Discover a new journey</strong> } };
 export const SearchAppBar: Story = {
   args: {
@@ -99,7 +129,14 @@ export const CenteredSearch: Story = {
     variant: 'search',
     titleAlign: 'center',
     actions: (
-      <IconButton variant="standard" aria-label="More options">
+      <IconButton
+        variant="standard"
+        slotProps={{
+          root: {
+            'aria-label': 'More options',
+          },
+        }}
+      >
         {moreIcon}
       </IconButton>
     ),
@@ -109,7 +146,14 @@ export const CenteredSearch: Story = {
         leading={null}
         disableClearable
         trailing={
-          <IconButton variant="standard" aria-label="Voice search">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Voice search',
+              },
+            }}
+          >
             {starIcon}
           </IconButton>
         }

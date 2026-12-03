@@ -4,7 +4,7 @@ import type { TextFieldControl } from '@flaut-travel/react-md3e/text-field';
 
 export const field = (
   <TextField
-    ref={createRef<HTMLDivElement>()}
+    slotProps={{ root: { ref: createRef<HTMLDivElement>() } }}
     inputRef={createRef<TextFieldControl>()}
     label="Name"
     variant="filled"

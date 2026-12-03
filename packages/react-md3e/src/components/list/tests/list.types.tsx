@@ -1,15 +1,21 @@
 import { createRef } from 'react';
-import { List, ListItem } from '@flaut-travel/react-md3e';
-import type { ListProps } from '@flaut-travel/react-md3e';
+import { ListItem } from '../list-item/list-item.component';
+import { List } from '../list.component';
+import type { ListProps } from '../list.types';
 
 export const staticList = (
-  <List ref={createRef<HTMLUListElement>()}>
-    <ListItem primary="Read-only row" ref={createRef<HTMLLIElement>()} secondary="Details" lines={3} />
+  <List slotProps={{ root: { ref: createRef<HTMLUListElement>() } }}>
+    <ListItem primary="Read-only row" secondary="Details" lines={3} />
   </List>
 );
 
 export const single = (
-  <List selectionMode="single" aria-label="Language" defaultValue="en" onValueChange={(value) => value.toUpperCase()}>
+  <List
+    selectionMode="single"
+    slotProps={{ root: { 'aria-label': 'Language' } }}
+    defaultValue="en"
+    onValueChange={(value) => value.toUpperCase()}
+  >
     <ListItem value="en" primary="English" />
     <ListItem value="fr" primary="Français" />
   </List>
@@ -18,7 +24,7 @@ export const single = (
 export const multiple = (
   <List
     selectionMode="multiple"
-    aria-label="Interests"
+    slotProps={{ root: { 'aria-label': 'Interests' } }}
     defaultValue={['nature']}
     onValueChange={(values) => values.map((value) => value.toUpperCase())}
   >
@@ -33,14 +39,22 @@ export const staticSelection: ListProps = { value: 'en' };
 export const unnamed: ListProps = { selectionMode: 'single' };
 
 // @ts-expect-error Single selection accepts one value.
-export const invalidSingle: ListProps = { 'selectionMode': 'single', 'aria-label': 'Language', 'value': ['en'] };
+export const invalidSingle: ListProps = {
+  selectionMode: 'single',
+  slotProps: { root: { 'aria-label': 'Language' } },
+  value: ['en'],
+};
 
 // @ts-expect-error Multiple selection accepts an array.
-export const invalidMultiple: ListProps = { 'selectionMode': 'multiple', 'aria-label': 'Interests', 'value': 'nature' };
+export const invalidMultiple: ListProps = {
+  selectionMode: 'multiple',
+  slotProps: { root: { 'aria-label': 'Interests' } },
+  value: 'nature',
+};
 
 // @ts-expect-error Checkbox visuals do not describe a single selection.
 export const invalidIndicator: ListProps = {
-  'selectionMode': 'single',
-  'aria-label': 'Language',
-  'selectionIndicator': 'checkbox',
+  selectionMode: 'single',
+  slotProps: { root: { 'aria-label': 'Language' } },
+  selectionIndicator: 'checkbox',
 };

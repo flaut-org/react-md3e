@@ -7,4 +7,8 @@ export type {
   AutocompleteCloseReason,
   AutocompleteOptionState,
   AutocompleteRenderInputParams,
+  AutocompleteSlots,
+  AutocompleteSlotProps,
+  AutocompleteOwnerState,
+  AutocompleteChipSlotProps,
 } from './autocomplete.types';

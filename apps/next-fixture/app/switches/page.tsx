@@ -25,16 +25,51 @@ export default function SwitchesPage() {
           <h2>Server-rendered settings</h2>
           <div className="fixture-row">
             <label className={styles.setting}>
-              <Switch aria-label="Server notifications" data-testid="server-switch" /> Server notifications
+              <Switch
+                slotProps={{
+                  root: {
+                    'aria-label': 'Server notifications',
+                    'data-testid': 'server-switch',
+                  },
+                }}
+              />{' '}
+              Server notifications
             </label>
             <label className={styles.setting}>
-              <Switch aria-label="Server enabled" defaultChecked data-testid="server-checked-switch" /> Server enabled
+              <Switch
+                defaultChecked
+                slotProps={{
+                  root: {
+                    'aria-label': 'Server enabled',
+                    'data-testid': 'server-checked-switch',
+                  },
+                }}
+              />{' '}
+              Server enabled
             </label>
             <label className={styles.setting}>
-              <Switch aria-label="Selected icon" checkedIcon={check} /> Selected icon
+              <Switch
+                checkedIcon={check}
+                slotProps={{
+                  root: {
+                    'aria-label': 'Selected icon',
+                  },
+                }}
+              />{' '}
+              Selected icon
             </label>
             <label className={styles.setting}>
-              <Switch aria-label="Both icons" icon={close} checkedIcon={check} data-testid="icon-switch" /> Both icons
+              <Switch
+                icon={close}
+                checkedIcon={check}
+                slotProps={{
+                  root: {
+                    'aria-label': 'Both icons',
+                    'data-testid': 'icon-switch',
+                  },
+                }}
+              />{' '}
+              Both icons
             </label>
           </div>
         </section>
@@ -47,10 +82,27 @@ export default function SwitchesPage() {
           <h2>RTL, dark colors and standard motion</h2>
           <div className="fixture-row">
             <label className={styles.setting}>
-              <Switch aria-label="RTL notifications" data-testid="rtl-switch" /> RTL notifications
+              <Switch
+                slotProps={{
+                  root: {
+                    'aria-label': 'RTL notifications',
+                    'data-testid': 'rtl-switch',
+                  },
+                }}
+              />{' '}
+              RTL notifications
             </label>
             <label className={styles.setting}>
-              <Switch aria-label="RTL enabled" defaultChecked checkedIcon={check} /> RTL enabled
+              <Switch
+                defaultChecked
+                checkedIcon={check}
+                slotProps={{
+                  root: {
+                    'aria-label': 'RTL enabled',
+                  },
+                }}
+              />{' '}
+              RTL enabled
             </label>
           </div>
         </ThemeProvider>

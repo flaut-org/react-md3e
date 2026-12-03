@@ -5,48 +5,117 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRipple } from '../../internal/hooks/use-ripple.hook';
 import { rippleSurface } from '../../internal/ripple/ripple.styles';
 import { selectionControl, selectionRipple } from '../../internal/selection-control/selection-control.styles';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { SelectionIndicator } from '../selection-indicator/selection-indicator.component';
-import type { CheckboxProps } from './checkbox.types';
+import type { CheckboxOwnerState, CheckboxProps } from './checkbox.types';
 
 export function Checkbox({
-  disabled = false,
-  readOnly = false,
+  checked,
+  defaultChecked,
+  indeterminate = false,
+  disabled: disabledProp,
+  readOnly: readOnlyProp,
+  required: requiredProp,
   error = false,
   disableRipple = false,
+  name,
+  value,
+  form,
+  inputRef,
   onChange,
-  className,
-  ...props
+  slots = {},
+  slotProps = {},
 }: CheckboxProps) {
+  const { input } = slotProps;
+  const disabled = disabledProp ?? input?.disabled ?? false;
+  const readOnly = readOnlyProp ?? input?.readOnly ?? false;
+  const required = requiredProp ?? input?.required ?? false;
   const { ref: rippleRef, handlers } = useRipple(disabled || readOnly || disableRipple);
 
   return (
     <BaseCheckbox.Root
-      {...props}
+      checked={checked}
+      defaultChecked={defaultChecked}
+      indeterminate={indeterminate}
       disabled={disabled}
       readOnly={readOnly}
-      aria-invalid={error || props['aria-invalid']}
-      data-error={error}
-      data-md3-checkbox=""
-      className={[selectionControl, className].filter(Boolean).join(' ')}
-      onCheckedChange={(checked, details) => {
-        onChange?.(details.event, checked);
+      required={required}
+      name={name ?? input?.name}
+      value={value ?? input?.value}
+      form={form ?? input?.form}
+      id={input?.id}
+      inputRef={mergeSlotRefs(inputRef, input?.ref)}
+      className={selectionControl}
+      onCheckedChange={(nextChecked, details) => {
+        onChange?.(details.event, nextChecked);
 
         if (details.event.defaultPrevented) {
           details.cancel();
         }
       }}
-      render={(rootProps, state) => (
-        <span {...mergeProps<'span'>(state.disabled || state.readOnly ? {} : handlers, rootProps)}>
-          <span ref={rippleRef} className={[rippleSurface, selectionRipple].join(' ')} aria-hidden="true" />
+      render={(rootProps, state) => {
+        const ownerState: CheckboxOwnerState = {
+          checked: state.checked,
+          indeterminate: state.indeterminate,
+          disabled: state.disabled,
+          readOnly: state.readOnly,
+          required: state.required,
+          error,
+          disableRipple,
+        };
+        const rootSlotProps = resolveSlotProps(slotProps.root, ownerState);
+        const indicatorSlotProps = resolveSlotProps(slotProps.indicator, ownerState);
+        const rippleSlotProps = resolveSlotProps(slotProps.ripple, ownerState);
+        const mergedRootProps = mergeSlotProps<'span'>(
+          mergeProps<'span'>(state.disabled || state.readOnly ? {} : handlers, rootProps),
+          rootSlotProps,
+        );
+
+        return createSlotElement(
+          slots.root ?? 'span',
+          {
+            ...mergedRootProps,
+            'ref': mergeSlotRefs(rootProps.ref, rootSlotProps?.ref),
+            'role': 'checkbox',
+            'aria-checked': state.indeterminate ? 'mixed' : state.checked,
+            'aria-invalid': error ? true : (rootSlotProps?.['aria-invalid'] ?? rootProps['aria-invalid']),
+            'aria-labelledby':
+              rootSlotProps?.['aria-labelledby'] ??
+              (rootSlotProps?.['aria-label'] !== undefined ? undefined : rootProps['aria-labelledby']),
+            'aria-disabled': state.disabled || undefined,
+            'aria-readonly': state.readOnly || undefined,
+            'aria-required': state.required || undefined,
+            'tabIndex': state.disabled ? -1 : mergedRootProps.tabIndex,
+            'data-md3-checkbox': '',
+            'data-error': error,
+            'data-checked': !state.indeterminate && state.checked ? '' : undefined,
+            'data-unchecked': !state.indeterminate && !state.checked ? '' : undefined,
+            'data-indeterminate': state.indeterminate ? '' : undefined,
+            'data-disabled': state.disabled ? '' : undefined,
+            'data-readonly': state.readOnly ? '' : undefined,
+            'data-required': state.required ? '' : undefined,
+          },
+          createSlotElement(slots.ripple ?? 'span', {
+            ...mergeSlotProps<'span'>({ className: [rippleSurface, selectionRipple].join(' ') }, rippleSlotProps),
+            'ref': mergeSlotRefs(rippleRef, rippleSlotProps?.ref),
+            'aria-hidden': true,
+          }),
           <SelectionIndicator
             variant="checkbox"
             checked={state.checked}
             indeterminate={state.indeterminate}
             disabled={state.disabled}
             error={error}
-          />
-        </span>
-      )}
+            root={slots.indicator}
+            rootProps={indicatorSlotProps}
+          />,
+        );
+      }}
     />
   );
 }
+
+registerSlotComponent(Checkbox);

@@ -6,7 +6,8 @@ import { LoadingIndicator, ProgressIndicator } from '@flaut-travel/react-md3e';
 
 for (const Component of [LoadingIndicator, ProgressIndicator]) {
   test(`${Component.name} server markup has named progress semantics and a clamped finite range`, () => {
-    const render = (props) => renderToStaticMarkup(createElement(Component, { 'aria-label': 'Operation', ...props }));
+    const render = (props) =>
+      renderToStaticMarkup(createElement(Component, { slotProps: { root: { 'aria-label': 'Operation' } }, ...props }));
 
     assert.match(render({ value: -10 }), /aria-valuenow="0"/);
     assert.match(render({ value: 120 }), /aria-valuenow="100"/);
@@ -33,7 +34,16 @@ for (const Component of [LoadingIndicator, ProgressIndicator]) {
 
 test('ProgressIndicator validates mode/thickness and explicit indeterminate mode ignores a stale numeric value', () => {
   const render = (props) =>
-    renderToStaticMarkup(createElement(ProgressIndicator, { 'aria-label': 'Operation', ...props }));
+    renderToStaticMarkup(
+      createElement(ProgressIndicator, {
+        ...props,
+        slotProps: {
+          root: {
+            'aria-label': 'Operation',
+          },
+        },
+      }),
+    );
 
   assert.throws(() => render({ variant: 'determinate' }), /numeric value/);
   assert.throws(() => render({ thickness: 6 }), /4 or 8/);

@@ -20,11 +20,16 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof Chip>;
-
 export const Playground: Story = {};
 export const AllTypes: Story = {
   render: () => (
-    <ChipSet aria-label="Chip types">
+    <ChipSet
+      slotProps={{
+        root: {
+          'aria-label': 'Chip types',
+        },
+      }}
+    >
       <Chip kind="assist" label="Add to calendar" icon={starIcon} />
       <Chip kind="filter" label="Nonstop" defaultSelected />
       <Chip kind="input" label="Alex Morgan" avatar="AM" readOnly />
@@ -40,7 +45,13 @@ export const ReadOnlyInput: Story = {
 export const Suggestion: Story = { args: { kind: 'suggestion', label: 'Try nearby airports', icon: null } };
 export const Elevated: Story = {
   render: () => (
-    <ChipSet aria-label="Elevated chips">
+    <ChipSet
+      slotProps={{
+        root: {
+          'aria-label': 'Elevated chips',
+        },
+      }}
+    >
       <Chip kind="assist" label="Add to calendar" variant="elevated" icon={starIcon} />
       <Chip kind="filter" label="Baggage" variant="elevated" />
       <Chip kind="filter" label="Nonstop" variant="elevated" defaultSelected />
@@ -50,7 +61,13 @@ export const Elevated: Story = {
 };
 export const Expressive: Story = {
   render: () => (
-    <ChipSet aria-label="Expressive shape changes">
+    <ChipSet
+      slotProps={{
+        root: {
+          'aria-label': 'Expressive shape changes',
+        },
+      }}
+    >
       <Chip kind="filter" label="Baggage" shape="expressive" icon={starIcon} />
       <Chip kind="filter" label="Nonstop" shape="expressive" defaultSelected />
       <Chip kind="input" label="Select recipient" shape="expressive" defaultSelected={false} />
@@ -61,7 +78,14 @@ export const Removable: Story = { name: 'Input chips with removal', render: () =
 export const SingleSelection: Story = { render: () => <ExclusiveFilters /> };
 export const Disabled: Story = {
   render: () => (
-    <ChipSet aria-label="Disabled chips" disabled>
+    <ChipSet
+      disabled
+      slotProps={{
+        root: {
+          'aria-label': 'Disabled chips',
+        },
+      }}
+    >
       <Chip kind="assist" label="Add to calendar" icon={starIcon} />
       <Chip kind="filter" label="Nonstop" defaultSelected />
       <Chip kind="input" label="Alex Morgan" avatar="AM" readOnly />
@@ -71,7 +95,14 @@ export const Disabled: Story = {
 };
 export const RightToLeft: Story = {
   render: () => (
-    <ChipSet aria-label="RTL chips" dir="rtl">
+    <ChipSet
+      slotProps={{
+        root: {
+          'aria-label': 'RTL chips',
+          'dir': 'rtl',
+        },
+      }}
+    >
       <Chip kind="assist" label="إضافة تذكير" icon={starIcon} />
       <Chip kind="filter" label="بدون توقف" defaultSelected />
       <Chip kind="input" label="أليكس" avatar="A" readOnly />

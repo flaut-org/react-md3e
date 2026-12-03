@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { DateField, DateRangeField, DatePicker, ThemeProvider } from '@flaut-travel/react-md3e';
 import { DatePickerDemo } from './date-picker-demo/date-picker-demo.component';
+import { PickerFitDemo } from './picker-fit-demo/picker-fit-demo.component';
 
 export default function DatePickersPage() {
   return (
@@ -13,6 +14,7 @@ export default function DatePickersPage() {
           <DatePicker label="Server picker" defaultValue="2024-02-29" today="2024-02-29" />
         </section>
         <DatePickerDemo />
+        <PickerFitDemo />
         <Link href="/">Back to components</Link>
       </main>
     </ThemeProvider>

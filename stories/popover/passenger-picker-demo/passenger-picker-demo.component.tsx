@@ -17,13 +17,17 @@ export function PassengerPickerDemo() {
   return (
     <>
       <Popover
-        aria-label="Passengers and cabin"
         trigger={
           <Button variant="tonal">
             Passengers: {adults + children + infants} · {cabin}
           </Button>
         }
-        style={{ inlineSize: 360 }}
+        slotProps={{
+          paper: {
+            'aria-label': 'Passengers and cabin',
+            'style': { inlineSize: 360 },
+          },
+        }}
       >
         <div className="passenger-picker-content">
           <h2>Passengers</h2>
@@ -36,9 +40,13 @@ export function PassengerPickerDemo() {
               <div className="passenger-picker-counter">
                 <IconButton
                   variant="outlined"
-                  aria-label={`Decrease ${row.label.toLowerCase()}`}
                   disabled={row.count === row.minimum}
-                  onClick={() => row.setCount(row.count - 1)}
+                  slotProps={{
+                    root: {
+                      'aria-label': `Decrease ${row.label.toLowerCase()}`,
+                      'onClick': () => row.setCount(row.count - 1),
+                    },
+                  }}
                 >
                   <svg viewBox="0 0 24 24" focusable="false">
                     <path d="M5 11h14v2H5z" />
@@ -49,9 +57,13 @@ export function PassengerPickerDemo() {
                 </output>
                 <IconButton
                   variant="outlined"
-                  aria-label={`Increase ${row.label.toLowerCase()}`}
                   disabled={row.count === 9}
-                  onClick={() => row.setCount(row.count + 1)}
+                  slotProps={{
+                    root: {
+                      'aria-label': `Increase ${row.label.toLowerCase()}`,
+                      'onClick': () => row.setCount(row.count + 1),
+                    },
+                  }}
                 >
                   <svg viewBox="0 0 24 24" focusable="false">
                     <path d="M11 5h2v14h-2zM5 11h14v2H5z" />
@@ -61,7 +73,15 @@ export function PassengerPickerDemo() {
             </div>
           ))}
           <hr />
-          <RadioGroup aria-label="Cabin" value={cabin} onChange={(_event, next) => setCabin(next)}>
+          <RadioGroup
+            value={cabin}
+            onChange={(_event, next) => setCabin(next)}
+            slotProps={{
+              root: {
+                'aria-label': 'Cabin',
+              },
+            }}
+          >
             {['Economy', 'Premium economy', 'Business', 'First class'].map((option) => (
               <label key={option} className="passenger-picker-cabin">
                 <Radio value={option} />

@@ -1,6 +1,10 @@
 'use client';
 
-import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useMergedRefs } from '../../internal/hooks/use-merged-refs.hook';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { Calendar } from '../calendar/calendar.component';
 import {
   calendarBounds,
@@ -14,7 +18,12 @@ import { isInRange, selectRangeDate, toDateRange } from './range-calendar-date';
 import { rangeCalendarRoot } from './range-calendar.styles';
 import type { CalendarDayState, CalendarValueFormat } from '../calendar/calendar.types';
 import type { PlainDateRange } from './range-calendar-date';
-import type { RangeCalendarProps, RangePosition } from './range-calendar.types';
+import type {
+  RangeCalendarMonthState,
+  RangeCalendarOwnerState,
+  RangeCalendarProps,
+  RangePosition,
+} from './range-calendar.types';
 
 const emptyRange = [null, null] as const;
 const defaultPositions = ['start', 'end'] as const;
@@ -35,7 +44,7 @@ export function RangeCalendar<Format extends CalendarValueFormat = 'temporal'>({
   currentMonthCalendarPosition = 1,
   currentMonth,
   referenceDate,
-  'rangePosition': rangePositionProp,
+  rangePosition: rangePositionProp,
   defaultRangePosition = 'start',
   availableRangePositions = defaultPositions,
   onRangePositionChange,
@@ -52,18 +61,13 @@ export function RangeCalendar<Format extends CalendarValueFormat = 'temporal'>({
   readOnly = false,
   autoFocus = false,
   timezone,
-  'today': todayProp,
+  today: todayProp,
   locale = 'en-US',
   localeText,
   onMonthChange,
   slots,
   slotProps,
   classes,
-  ref,
-  className,
-  onPointerLeave,
-  style,
-  'aria-label': ariaLabel,
   minDate,
   maxDate,
   disablePast,
@@ -78,7 +82,6 @@ export function RangeCalendar<Format extends CalendarValueFormat = 'temporal'>({
   weekStartsOn,
   dayOfWeekFormatter,
   onFocusedViewChange,
-  ...rootProps
 }: RangeCalendarProps<Format>) {
   const calendarProps = {
     ...(shouldDisableMonth ? { shouldDisableMonth } : {}),
@@ -142,8 +145,27 @@ export function RangeCalendar<Format extends CalendarValueFormat = 'temporal'>({
   const suppressClick = useRef(false);
   const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { root: rootClass, ...panelClasses } = classes ?? {};
-
-  useImperativeHandle(ref, () => rootRef.current!, []);
+  const { root: Root, monthContainer: MonthContainer, ...calendarSlots } = slots ?? {};
+  const ownerState: RangeCalendarOwnerState = {
+    value: range,
+    currentMonth: firstMonth.add({ months: currentMonthCalendarPosition - 1 }),
+    firstMonth,
+    view,
+    calendars,
+    currentMonthCalendarPosition,
+    rangePosition,
+    disabled,
+    readOnly,
+    loading: Boolean(loading),
+    reduceAnimations: Boolean(reduceAnimations),
+    showDaysOutsideCurrentMonth: calendars === 1 && Boolean(showDaysOutsideCurrentMonth),
+    displayWeekNumber: Boolean(displayWeekNumber),
+    disableAutoMonthSwitching,
+    disableDragEditing,
+    dragging,
+  };
+  const rootProps = resolveSlotProps(slotProps?.root, ownerState);
+  const mergedRootRef = useMergedRefs(rootRef, rootProps?.ref);
 
   if (
     ![1, 2, 3].includes(calendars) ||
@@ -308,129 +330,146 @@ export function RangeCalendar<Format extends CalendarValueFormat = 'temporal'>({
       ? selectRangeDate(hoveredDate, range, dragPosition ?? rangePosition)
       : emptyRange;
 
-  return (
-    <div
-      {...rootProps}
-      ref={rootRef}
-      role="group"
-      aria-label={ariaLabel ?? localeText?.calendarLabel ?? 'Date range calendar'}
-      aria-disabled={disabled || undefined}
-      className={[rangeCalendarRoot, rootClass, className].filter(Boolean).join(' ')}
-      style={style}
-      data-md3-range-calendar=""
-      data-calendars={calendars}
-      data-range-position={rangePosition}
-      data-dragging={dragging}
-      onPointerLeave={(event) => {
-        onPointerLeave?.(event);
-        setHoveredDate(null);
-      }}
-    >
-      {Array.from({ length: calendars }, (_, index) => {
-        const month = firstMonth.add({ months: index });
+  return createSlotElement(
+    Root ?? 'div',
+    {
+      ...mergeSlotProps<'div'>(
+        {
+          'className': [rangeCalendarRoot, rootClass].filter(Boolean).join(' '),
+          'aria-label': localeText?.calendarLabel ?? 'Date range calendar',
+          'onPointerLeave': (event) => {
+            if (!event.defaultPrevented) {
+              setHoveredDate(null);
+            }
+          },
+        },
+        rootProps,
+      ),
+      'ref': mergedRootRef,
+      'role': 'group',
+      'aria-disabled': disabled || undefined,
+      'data-md3-range-calendar': '',
+      'data-calendars': calendars,
+      'data-range-position': rangePosition,
+      'data-dragging': dragging,
+    },
+    Array.from({ length: calendars }, (_, index) => {
+      const month = firstMonth.add({ months: index });
+      const monthState: RangeCalendarMonthState = { ...ownerState, currentMonth: month, calendarIndex: index };
 
-        return (
-          <Calendar
-            {...calendarProps}
-            key={index}
-            value={rangePosition === 'start' ? start : end}
-            aria-multiselectable
-            currentMonth={month}
-            focusedDate={panelFocus}
-            onFocusedDateChange={(day) => {
-              pendingFocus.current = true;
-              focusRequest.current = !sameMonth(day, month) ? day : null;
-              setFocusedDate(day);
-            }}
-            onMonthChange={(next) => {
-              const request = focusRequest.current;
+      return (
+        <Calendar
+          {...calendarProps}
+          key={index}
+          value={rangePosition === 'start' ? start : end}
+          currentMonth={month}
+          focusedDate={panelFocus}
+          onFocusedDateChange={(day) => {
+            pendingFocus.current = true;
+            focusRequest.current = !sameMonth(day, month) ? day : null;
+            setFocusedDate(day);
+          }}
+          onMonthChange={(next) => {
+            const request = focusRequest.current;
 
-              focusRequest.current = null;
+            focusRequest.current = null;
 
-              if (request && sameMonth(request, next)) {
-                if (!visible(next)) {
-                  setMonth(
-                    Temporal.PlainDate.compare(next, firstMonth) < 0 ? next : next.subtract({ months: calendars - 1 }),
-                    request,
-                  );
-                }
-              } else {
-                setMonth(next.subtract({ months: index }));
+            if (request && sameMonth(request, next)) {
+              if (!visible(next)) {
+                setMonth(
+                  Temporal.PlainDate.compare(next, firstMonth) < 0 ? next : next.subtract({ months: calendars - 1 }),
+                  request,
+                );
               }
-            }}
-            onChange={selectDay}
-            views={['day']}
-            view={view}
-            onViewChange={(next) => {
-              if (next === 'day') {
-                onViewChange?.(next);
-              }
-            }}
-            locale={locale}
-            {...(localeText ? { localeText } : {})}
-            {...(timezone ? { timezone } : {})}
-            today={today}
-            disabled={disabled}
-            readOnly={readOnly}
-            autoFocus={autoFocus && index === currentMonthCalendarPosition - 1}
-            shouldDisableDate={(day) => Boolean(shouldDisableDate?.(day, dragPosition ?? rangePosition))}
-            showDaysOutsideCurrentMonth={calendars === 1 && Boolean(showDaysOutsideCurrentMonth)}
-            {...(slots ? { slots } : {})}
-            {...(classes ? { classes: panelClasses } : {})}
-            slotProps={{
-              day: (state: CalendarDayState) => {
-                const extra = typeof slotProps?.day === 'function' ? slotProps.day(state) : slotProps?.day;
-                const inRange = isInRange(state.day, range);
-                const inPreview = isInRange(state.day, preview);
+            } else {
+              setMonth(next.subtract({ months: index }));
+            }
+          }}
+          onChange={selectDay}
+          views={['day']}
+          view={view}
+          onViewChange={(next) => {
+            if (next === 'day') {
+              onViewChange?.(next);
+            }
+          }}
+          locale={locale}
+          {...(localeText ? { localeText } : {})}
+          {...(timezone ? { timezone } : {})}
+          today={today}
+          disabled={disabled}
+          readOnly={readOnly}
+          autoFocus={autoFocus && index === currentMonthCalendarPosition - 1}
+          shouldDisableDate={(day) => Boolean(shouldDisableDate?.(day, dragPosition ?? rangePosition))}
+          showDaysOutsideCurrentMonth={calendars === 1 && Boolean(showDaysOutsideCurrentMonth)}
+          slots={{ ...calendarSlots, ...(MonthContainer ? { root: MonthContainer } : {}) }}
+          {...(classes ? { classes: panelClasses } : {})}
+          slotProps={{
+            root: resolveSlotProps(slotProps?.monthContainer, monthState) ?? {},
+            calendarHeader: resolveSlotProps(slotProps?.calendarHeader, monthState) ?? {},
+            grid: { ...resolveSlotProps(slotProps?.grid, monthState), 'aria-multiselectable': true },
+            viewTransitionContainer: resolveSlotProps(slotProps?.viewTransitionContainer, monthState) ?? {},
+            previousIconButton: resolveSlotProps(slotProps?.previousIconButton, monthState) ?? {},
+            nextIconButton: resolveSlotProps(slotProps?.nextIconButton, monthState) ?? {},
+            leftArrowIcon: resolveSlotProps(slotProps?.leftArrowIcon, monthState) ?? {},
+            rightArrowIcon: resolveSlotProps(slotProps?.rightArrowIcon, monthState) ?? {},
+            day: (state: CalendarDayState) => {
+              const inRange = isInRange(state.day, range);
+              const inPreview = isInRange(state.day, preview);
+              const rangeState = {
+                selected: Boolean(start?.equals(state.day) || end?.equals(state.day)),
+                isHighlighting: inRange,
+                isStartOfHighlighting: inRange && Boolean(start?.equals(state.day)),
+                isEndOfHighlighting: inRange && Boolean(end?.equals(state.day)),
+                isPreviewing: inPreview,
+                isStartOfPreviewing: inPreview && Boolean(preview[0]?.equals(state.day)),
+                isEndOfPreviewing: inPreview && Boolean(preview[1]?.equals(state.day)),
+              };
+              const extra = resolveSlotProps(slotProps?.day, { ...state, ...rangeState });
 
-                return {
-                  ...extra,
-                  selected: Boolean(start?.equals(state.day) || end?.equals(state.day)),
-                  isHighlighting: inRange,
-                  isStartOfHighlighting: inRange && Boolean(start?.equals(state.day)),
-                  isEndOfHighlighting: inRange && Boolean(end?.equals(state.day)),
-                  isPreviewing: inPreview,
-                  isStartOfPreviewing: inPreview && Boolean(preview[0]?.equals(state.day)),
-                  isEndOfPreviewing: inPreview && Boolean(preview[1]?.equals(state.day)),
-                  onPointerEnter: (event) => {
-                    extra?.onPointerEnter?.(event);
+              return {
+                ...extra,
+                ...rangeState,
+                onPointerEnter: (event) => {
+                  extra?.onPointerEnter?.(event);
 
-                    if (!event.defaultPrevented && !readOnly && !disabled) {
-                      setHoveredDate(state.disabled ? null : state.day);
+                  if (!event.defaultPrevented && !readOnly && !disabled) {
+                    setHoveredDate(state.disabled ? null : state.day);
 
-                      if (dragRef.current) {
-                        dragRef.current = { ...dragRef.current, over: state.day };
-                      }
+                    if (dragRef.current) {
+                      dragRef.current = { ...dragRef.current, over: state.day };
                     }
-                  },
-                  onPointerDown: (event) => {
-                    extra?.onPointerDown?.(event);
+                  }
+                },
+                onPointerDown: (event) => {
+                  extra?.onPointerDown?.(event);
 
-                    if (
-                      !event.defaultPrevented &&
-                      !disableDragEditing &&
-                      !disabled &&
-                      !readOnly &&
-                      event.button === 0 &&
-                      event.pointerType !== 'touch' &&
-                      start &&
-                      end &&
-                      (start.equals(state.day) || end.equals(state.day))
-                    ) {
-                      const position = start.equals(state.day) ? 'start' : 'end';
+                  if (
+                    !event.defaultPrevented &&
+                    !disableDragEditing &&
+                    !disabled &&
+                    !readOnly &&
+                    event.button === 0 &&
+                    event.pointerType !== 'touch' &&
+                    start &&
+                    end &&
+                    (start.equals(state.day) || end.equals(state.day))
+                  ) {
+                    const position = start.equals(state.day) ? 'start' : 'end';
 
-                      if (availableRangePositions.includes(position) && !shouldDisableDate?.(state.day, position)) {
-                        dragRef.current = { position, initial: state.day, over: state.day, range };
-                        setDragPosition(position);
-                      }
+                    if (availableRangePositions.includes(position) && !shouldDisableDate?.(state.day, position)) {
+                      dragRef.current = { position, initial: state.day, over: state.day, range };
+                      setDragPosition(position);
                     }
-                  },
-                };
-              },
-            }}
-          />
-        );
-      })}
-    </div>
+                  }
+                },
+              };
+            },
+          }}
+        />
+      );
+    }),
   );
 }
+
+registerSlotComponent(RangeCalendar, 'root');

@@ -18,7 +18,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
 export const InputMask: Story = {
   args: {
@@ -30,7 +29,17 @@ export const Filled: Story = { args: { variant: 'filled', defaultValue: '2024-02
 export const Outlined: Story = { args: { variant: 'outlined', defaultValue: '2024-02-29' } };
 export const Clearable: Story = { args: { clearable: true, defaultValue: '2024-02-29' } };
 export const Ukrainian: Story = { args: { locale: 'uk-UA', label: 'Дата', defaultValue: '2024-02-29' } };
-export const Arabic: Story = { args: { locale: 'ar-EG', dir: 'rtl', defaultValue: '2024-02-29' } };
+export const Arabic: Story = {
+  args: {
+    locale: 'ar-EG',
+    defaultValue: '2024-02-29',
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
+};
 export const ExplicitFormat: Story = { args: { format: 'yyyy-MM-dd', helperText: 'YYYY-MM-DD' } };
 export const Validation: Story = {
   args: {

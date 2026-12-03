@@ -1,8 +1,8 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
-import { Typography } from '@flaut-travel/react-md3e/typography';
-import type { TypographyProps } from '@flaut-travel/react-md3e/typography';
 import { createTheme } from '@flaut-travel/react-md3e/theme';
+import { Typography } from '../typography.component';
+import type { TypographyProps } from '../typography.types';
 
 function CustomLink({ to, children, ...props }: Omit<ComponentPropsWithRef<'a'>, 'href'> & { to: string }) {
   return (
@@ -13,7 +13,7 @@ function CustomLink({ to, children, ...props }: Omit<ComponentPropsWithRef<'a'>,
 }
 
 export const text = (
-  <Typography variant="bodyLarge" ref={createRef<HTMLSpanElement>()}>
+  <Typography variant="bodyLarge" slotProps={{ root: { ref: createRef<HTMLSpanElement>() } }}>
     Text
   </Typography>
 );
@@ -23,17 +23,22 @@ export const heading = (
   </Typography>
 );
 export const anchor = (
-  <Typography component="a" href="/" ref={createRef<HTMLAnchorElement>()} onClick={(event) => event.currentTarget.href}>
+  <Typography
+    component="a"
+    slotProps={{
+      root: { href: '/', ref: createRef<HTMLAnchorElement>(), onClick: (event) => event.currentTarget.href },
+    }}
+  >
     Link
   </Typography>
 );
 export const custom = (
-  <Typography component={CustomLink} to="/" ref={createRef<HTMLAnchorElement>()}>
+  <Typography component={CustomLink} slotProps={{ root: { to: '/', ref: createRef<HTMLAnchorElement>() } }}>
     Link
   </Typography>
 );
 export const label = (
-  <Typography component="label" htmlFor="email">
+  <Typography component="label" slotProps={{ root: { htmlFor: 'email' } }}>
     Email
   </Typography>
 );
@@ -44,15 +49,15 @@ export const themed = createTheme({
 export const oldVariant = <Typography variant="h1">Text</Typography>;
 // @ts-expect-error emphasis selects the paired style, rather than doubling the variant catalog.
 export const invalidVariant = <Typography variant="bodyLargeEmphasized">Text</Typography>;
-// @ts-expect-error native span does not accept href.
-export const defaultHref = <Typography href="/">Text</Typography>;
+// @ts-expect-error native span slot does not accept href.
+export const defaultHref = <Typography slotProps={{ root: { href: '/' } }}>Text</Typography>;
 
 const buttonRef = createRef<HTMLButtonElement>();
 
 // @ts-expect-error a button does not accept href.
-export const buttonHref: TypographyProps<'button'> = { href: '/' };
+export const buttonHref: TypographyProps<'button'> = { slotProps: { root: { href: '/' } } };
 // @ts-expect-error anchor refs must be anchor elements.
-export const invalidRef: TypographyProps<'a'> = { ref: buttonRef };
+export const invalidRef: TypographyProps<'a'> = { slotProps: { root: { ref: buttonRef } } };
 // @ts-expect-error required custom-component props must be preserved.
 export const missingCustomProp = <Typography component={CustomLink}>Text</Typography>;
 // @ts-expect-error native theme roles, rather than arbitrary color strings.

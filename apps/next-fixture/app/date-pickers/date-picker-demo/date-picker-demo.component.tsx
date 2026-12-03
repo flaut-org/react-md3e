@@ -70,7 +70,15 @@ export function DatePickerDemo() {
           onClose={() => setOpen(false)}
           today="2024-02-29"
         />
-        <Button onClick={() => setOpen(true)}>Open controlled picker</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setOpen(true),
+            },
+          }}
+        >
+          Open controlled picker
+        </Button>
         <DatePicker label="Responsive date" today="2024-02-29" />
       </section>
       <section aria-label="Range examples">
@@ -152,18 +160,50 @@ export function DatePickerDemo() {
             defaultValue={['2024-02-29', '2024-03-10']}
           />
           <DateField name="birthday" label="Form field" defaultValue="2024-02-29" today="2024-02-29" required />
-          <Button type="submit">Submit dates</Button>
-          <Button type="reset">Reset dates</Button>
+          <Button
+            slotProps={{
+              root: {
+                type: 'submit',
+              },
+            }}
+          >
+            Submit dates
+          </Button>
+          <Button
+            slotProps={{
+              root: {
+                type: 'reset',
+              },
+            }}
+          >
+            Reset dates
+          </Button>
         </form>
         <output data-testid="date-form-result">{submitted}</output>
       </section>
       <section aria-label="Nested picker">
-        <Button onClick={() => setParent(true)}>Open parent dialog</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setParent(true),
+            },
+          }}
+        >
+          Open parent dialog
+        </Button>
         <Dialog open={parent} onClose={() => setParent(false)} role="dialog">
           <DialogTitle>Booking</DialogTitle>
           <DialogContent>
             <DatePicker label="Nested date" variant="docked" today="2024-02-29" />
-            <Button onClick={() => setParent(false)}>Close booking</Button>
+            <Button
+              slotProps={{
+                root: {
+                  onClick: () => setParent(false),
+                },
+              }}
+            >
+              Close booking
+            </Button>
           </DialogContent>
         </Dialog>
       </section>

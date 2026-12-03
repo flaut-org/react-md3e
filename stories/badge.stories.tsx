@@ -24,7 +24,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
 export const Small: Story = { args: { variant: 'small', badgeContent: undefined } };
 export const Counts: Story = {
@@ -34,8 +33,12 @@ export const Counts: Story = {
         <span key={count}>
           <IconButton
             variant="standard"
-            aria-label={`Inbox, ${count > 999 ? '999+' : count} unread messages`}
-            aria-describedby={count > 999 ? `badge-story-count-${count}` : undefined}
+            slotProps={{
+              root: {
+                'aria-label': `Inbox, ${count > 999 ? '999+' : count} unread messages`,
+                'aria-describedby': count > 999 ? `badge-story-count-${count}` : undefined,
+              },
+            }}
           >
             <Badge badgeContent={count}>{mailIcon}</Badge>
           </IconButton>
@@ -54,7 +57,14 @@ export const Zero: Story = { args: { badgeContent: 0, showZero: true } };
 export const Standalone: Story = { args: { children: undefined, badgeContent: 12 } };
 export const InIconButton: Story = {
   render: () => (
-    <IconButton variant="standard" aria-label="Inbox, 7 unread messages">
+    <IconButton
+      variant="standard"
+      slotProps={{
+        root: {
+          'aria-label': 'Inbox, 7 unread messages',
+        },
+      }}
+    >
       <Badge badgeContent={7}>{mailIcon}</Badge>
     </IconButton>
   ),
@@ -62,10 +72,24 @@ export const InIconButton: Story = {
 export const RightToLeft: Story = {
   render: (args) => (
     <div dir="rtl" className="story-row">
-      <IconButton variant="standard" aria-label="Inbox, new notification">
+      <IconButton
+        variant="standard"
+        slotProps={{
+          root: {
+            'aria-label': 'Inbox, new notification',
+          },
+        }}
+      >
         <Badge variant="small">{mailIcon}</Badge>
       </IconButton>
-      <IconButton variant="standard" aria-label="Inbox, 7 unread messages">
+      <IconButton
+        variant="standard"
+        slotProps={{
+          root: {
+            'aria-label': 'Inbox, 7 unread messages',
+          },
+        }}
+      >
         <Badge {...args} />
       </IconButton>
     </div>

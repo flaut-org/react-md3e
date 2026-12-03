@@ -6,4 +6,10 @@ export type {
   FabMenuColor,
   FabMenuButtonProps,
   FabMenuPopupProps,
+  FabMenuOwnerState,
+  FabMenuSlots,
+  FabMenuSlotProps,
+  FabMenuItemOwnerState,
+  FabMenuItemSlots,
+  FabMenuItemSlotProps,
 } from './fab-menu.types';

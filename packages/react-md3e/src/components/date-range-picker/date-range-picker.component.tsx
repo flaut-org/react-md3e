@@ -3,6 +3,8 @@
 import { calendarValue } from '../calendar/calendar-date';
 import type { CalendarValueFormat } from '../calendar/calendar.types';
 import { DatePickerPanel } from '../date-picker-panel/date-picker-panel.component';
+import { pickerRangeCalendarSlots, pickerRangeCalendarSlotProps } from '../date-picker-panel/date-picker-panel-slots';
+import { registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { normalizeDates } from '../date-entry/date-entry-validation';
 import type { DateRangePickerProps } from './date-range-picker.types';
 import type { RangeCalendarValue } from '../range-calendar/range-calendar.types';
@@ -84,7 +86,8 @@ export function DateRangePicker<Format extends CalendarValueFormat = 'temporal'>
     ...(disableDragEditing !== undefined ? { disableDragEditing } : {}),
     ...(onMonthChange ? { onMonthChange } : {}),
     ...(weekStartsOn ? { weekStartsOn } : {}),
-    ...(slots ? { slots } : {}),
+    slots: pickerRangeCalendarSlots(slots),
+    slotProps: pickerRangeCalendarSlotProps(slotProps),
     ...(showDaysOutsideCurrentMonth !== undefined ? { showDaysOutsideCurrentMonth } : {}),
     ...(fixedWeekNumber ? { fixedWeekNumber } : {}),
     ...(displayWeekNumber !== undefined ? { displayWeekNumber } : {}),
@@ -128,6 +131,7 @@ export function DateRangePicker<Format extends CalendarValueFormat = 'temporal'>
       {...(fullScreen !== undefined ? { fullScreen } : {})}
       {...(container !== undefined ? { container } : {})}
       {...(reduceAnimations !== undefined ? { reduceAnimations } : {})}
+      {...(slots ? { slots } : {})}
       {...(slotProps ? { slotProps } : {})}
       onChange={(next, context) => onChange?.(output(next), context)}
       onAccept={(next, context) => onAccept?.(output(next), context)}
@@ -135,3 +139,5 @@ export function DateRangePicker<Format extends CalendarValueFormat = 'temporal'>
     />
   );
 }
+
+registerSlotComponent(DateRangePicker);

@@ -1,2 +1,2 @@
 export { Divider } from './divider.component';
-export type { DividerProps, DividerVariant } from './divider.types';
+export type { DividerOwnerState, DividerProps, DividerSlotProps, DividerSlots, DividerVariant } from './divider.types';

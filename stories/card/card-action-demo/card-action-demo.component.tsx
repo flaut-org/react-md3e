@@ -8,8 +8,21 @@ export function CardActionDemo() {
 
   return (
     <>
-      <Card variant="elevated" className="surface-example-card">
-        <CardActionArea onClick={() => setOpened((value) => value + 1)}>
+      <Card
+        variant="elevated"
+        slotProps={{
+          root: {
+            className: 'surface-example-card',
+          },
+        }}
+      >
+        <CardActionArea
+          slotProps={{
+            root: {
+              onClick: () => setOpened((value) => value + 1),
+            },
+          }}
+        >
           <CardMedia src={landscape} alt="" />
           <CardContent>
             <h2 className="surface-example-title">Mountain escape</h2>
@@ -17,7 +30,14 @@ export function CardActionDemo() {
           </CardContent>
         </CardActionArea>
         <CardActions>
-          <Button variant="text" onClick={() => setSaved((value) => value + 1)}>
+          <Button
+            variant="text"
+            slotProps={{
+              root: {
+                onClick: () => setSaved((value) => value + 1),
+              },
+            }}
+          >
             Save trip
           </Button>
         </CardActions>

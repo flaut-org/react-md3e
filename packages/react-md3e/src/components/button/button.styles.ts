@@ -212,9 +212,12 @@ const buttonRootStyles = {
     '&:focus-visible': {
       outlineColor: 'Highlight',
     },
-    "&[aria-pressed='true']": {
+    "&[aria-pressed='true']:not(:disabled):not([aria-disabled='true'])": {
+      // These paired system colors already honor the user's palette; UA text backplates can obscure nested labels.
+      forcedColorAdjust: 'none',
       background: 'Highlight',
       color: 'HighlightText',
+      boxShadow: 'none',
     },
   },
 } satisfies StyleObject;

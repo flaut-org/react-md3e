@@ -10,6 +10,8 @@ const rootStyles = {
   'padding': '12px',
   'color': color('onSurface'),
   'colorScheme': 'inherit',
+  '&[data-md3-calendar]': { minInlineSize: '360px' },
+  "&[data-md3-calendar][data-week-numbers='true']": { inlineSize: '408px', minInlineSize: '408px' },
   '& *, & *::before, & *::after': { boxSizing: 'border-box' },
   "&&[dir='rtl'] [data-calendar-arrow]": { transform: 'scaleX(-1)' },
   "&&[dir='ltr'] [data-calendar-arrow]": { transform: 'scaleX(1)' },

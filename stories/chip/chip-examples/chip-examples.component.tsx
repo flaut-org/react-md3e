@@ -5,7 +5,13 @@ export function InputChips() {
   const [recipients, setRecipients] = useState(['Alex Morgan', 'Sam Rivera', 'Robin Chen']);
 
   return (
-    <ChipSet aria-label="Email recipients">
+    <ChipSet
+      slotProps={{
+        root: {
+          'aria-label': 'Email recipients',
+        },
+      }}
+    >
       {recipients.map((label) => (
         <Chip
           kind="input"
@@ -23,7 +29,13 @@ export function ExclusiveFilters() {
   const [selected, setSelected] = useState<string | null>('Any stops');
 
   return (
-    <ChipSet aria-label="Number of stops">
+    <ChipSet
+      slotProps={{
+        root: {
+          'aria-label': 'Number of stops',
+        },
+      }}
+    >
       {['Any stops', 'Nonstop', 'One stop'].map((label) => (
         <Chip
           kind="filter"

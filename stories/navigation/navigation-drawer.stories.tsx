@@ -20,11 +20,10 @@ const meta = {
     ),
   ],
   args: {
-    'aria-label': 'Mail navigation',
-    'variant': 'standard',
-    'defaultValue': 'inbox',
-    'header': 'Mail',
-    'children': (
+    variant: 'standard',
+    defaultValue: 'inbox',
+    header: 'Mail',
+    children: (
       <>
         <NavigationItem
           value="inbox"
@@ -40,13 +39,25 @@ const meta = {
         <NavigationItem value="search" icon={<NavigationIcon kind="search" />}>
           Explore
         </NavigationItem>
-        <Divider variant="middle" style={{ marginBlock: 16 }} />
+        <Divider
+          variant="middle"
+          slotProps={{
+            root: {
+              style: { marginBlock: 16 },
+            },
+          }}
+        />
         <NavigationItem value="settings">Settings</NavigationItem>
         <NavigationItem value="unavailable" disabled>
           Unavailable
         </NavigationItem>
       </>
     ),
+    slotProps: {
+      root: {
+        'aria-label': 'Mail navigation',
+      },
+    },
   },
 } satisfies Meta<typeof NavigationDrawer>;
 
@@ -57,5 +68,15 @@ export const Modal: Story = {
   args: { ...meta.args, variant: 'modal', trigger: <Button>Open navigation drawer</Button> },
 };
 export const RightToLeft: Story = {
-  args: { ...meta.args, dir: 'rtl', variant: 'modal', trigger: <Button>Open RTL drawer</Button> },
+  args: {
+    ...meta.args,
+    variant: 'modal',
+    trigger: <Button>Open RTL drawer</Button>,
+    slotProps: {
+      root: {
+        'aria-label': 'Mail navigation',
+        'dir': 'rtl',
+      },
+    },
+  },
 };

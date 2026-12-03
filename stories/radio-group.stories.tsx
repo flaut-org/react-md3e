@@ -6,7 +6,15 @@ const meta = {
   title: 'Components/RadioGroup',
   component: RadioGroup,
   tags: ['autodocs'],
-  args: { 'aria-label': 'Cabin', 'defaultValue': 'economy', 'name': 'cabin' },
+  args: {
+    defaultValue: 'economy',
+    name: 'cabin',
+    slotProps: {
+      root: {
+        'aria-label': 'Cabin',
+      },
+    },
+  },
 } satisfies Meta<typeof RadioGroup>;
 
 export default meta;
@@ -27,7 +35,17 @@ export const Playground: Story = {
   ),
 };
 export const Horizontal: Story = { ...Playground, args: { row: true } };
-export const RightToLeft: Story = { ...Playground, args: { row: true, dir: 'rtl' } };
+export const RightToLeft: Story = {
+  ...Playground,
+  args: {
+    row: true,
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
+};
 export const ReadOnly: Story = { ...Playground, args: { readOnly: true } };
 export const Disabled: Story = { ...Playground, args: { disabled: true } };
 
@@ -36,7 +54,15 @@ function ControlledExample() {
 
   return (
     <>
-      <RadioGroup aria-label="Cabin" value={value} onChange={(_event, next) => setValue(next)}>
+      <RadioGroup
+        value={value}
+        onChange={(_event, next) => setValue(next)}
+        slotProps={{
+          root: {
+            'aria-label': 'Cabin',
+          },
+        }}
+      >
         <label>
           <Radio value="economy" /> Economy
         </label>

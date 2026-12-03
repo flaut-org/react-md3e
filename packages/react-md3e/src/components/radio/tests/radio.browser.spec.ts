@@ -29,6 +29,12 @@ test('group-level disabled/readOnly prevent both selection and ripple; enabled r
   const locked = page.getByRole('radio', { name: 'Read-only B' });
 
   await expect(disabled).toBeDisabled();
+  await expect(locked).not.toHaveAttribute('aria-readonly');
+  await expect(locked).toHaveAttribute('data-readonly', '');
+  await expect(page.getByRole('radiogroup', { name: 'Read-only radios', exact: true })).toHaveAttribute(
+    'aria-readonly',
+    'true',
+  );
   await disabled.evaluate((node) => (node as HTMLElement).click());
   await locked.click();
   await locked.focus();

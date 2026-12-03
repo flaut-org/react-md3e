@@ -1,7 +1,9 @@
 import { ListItemContent } from '../list-item-content/list-item-content.component';
 import { SelectionIndicator } from '../selection-indicator/selection-indicator.component';
 import { menuTrailing } from './menu-item-content.styles';
-import type { MenuItemContentProps } from './menu-item-content.types';
+import type { MenuItemContentAdapterProps } from './menu-item-content.types';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement } from '../../internal/slots/render-slot-element';
 
 export function MenuItemContent({
   children,
@@ -11,13 +13,37 @@ export function MenuItemContent({
   checked = false,
   labelId,
   descriptionId,
-}: MenuItemContentProps & { readonly checked?: boolean; readonly labelId?: string; readonly descriptionId?: string }) {
+  slots,
+  slotProps,
+}: MenuItemContentAdapterProps) {
   return (
     <ListItemContent
-      primary={<span id={labelId}>{children}</span>}
-      secondary={supportingText != null ? <span id={descriptionId}>{supportingText}</span> : undefined}
+      primary={createSlotElement(
+        slots?.label ?? 'span',
+        { ...slotProps?.label, id: labelId ?? slotProps?.label?.id },
+        children,
+      )}
+      secondary={
+        supportingText != null
+          ? createSlotElement(
+              slots?.supportingText ?? 'span',
+              { ...slotProps?.supportingText, id: descriptionId ?? slotProps?.supportingText?.id },
+              supportingText,
+            )
+          : undefined
+      }
       leading={checked ? <SelectionIndicator variant="checkmark" checked /> : leading}
-      trailing={trailing != null ? <span className={menuTrailing}>{trailing}</span> : undefined}
+      trailing={
+        trailing != null
+          ? createSlotElement(
+              slots?.trailing ?? 'span',
+              mergeSlotProps<'span'>({ className: menuTrailing }, slotProps?.trailing),
+              trailing,
+            )
+          : undefined
+      }
+      slots={slots?.leadingIcon ? { leading: slots.leadingIcon } : undefined}
+      slotProps={slotProps?.leadingIcon ? { leading: slotProps.leadingIcon } : undefined}
     />
   );
 }

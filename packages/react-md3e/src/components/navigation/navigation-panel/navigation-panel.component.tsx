@@ -2,10 +2,14 @@
 
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
+import { createElement, useId } from 'react';
 import type { ReactNode } from 'react';
 import { usePortalContainer } from '../../../internal/hooks/use-portal-container.hook';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { getSlotElementId, renderSlotElement, slotRender } from '../../../internal/slots/render-slot-element';
 import { sheetCloseReason } from '../../sheet/sheet.helpers';
-import type { NavigationModalOptions } from '../navigation.types';
+import { navigationPanelDirection } from '../navigation.helpers';
+import type { NavigationModalOptions, NavigationResolvedSlotProps, NavigationSlots } from '../navigation.types';
 import { navigationPortal, navigationBackdrop, navigationViewport, navigationPopup } from './navigation-panel.styles';
 
 type Props = NavigationModalOptions & {
@@ -14,6 +18,8 @@ type Props = NavigationModalOptions & {
   readonly 'aria-label': string | undefined;
   readonly 'aria-labelledby': string | undefined;
   readonly 'dir': string | undefined;
+  readonly 'slots'?: NavigationSlots | undefined;
+  readonly 'slotProps'?: NavigationResolvedSlotProps | undefined;
 };
 
 /** Base UI owns modal focus, scroll locking, dismissal, swipe and exit retention. */
@@ -33,17 +39,22 @@ export function NavigationPanel({
   disableSwipe = false,
   initialFocus,
   finalFocus,
+  slots,
+  slotProps,
   ...name
 }: Props) {
   const { anchorRef, host, direction } = usePortalContainer(container);
-  const resolvedDirection = dir ?? direction;
+  const generatedId = useId();
+  const resolvedDirection = navigationPanelDirection(dir, slotProps, direction);
   const edge = resolvedDirection === 'rtl' ? 'right' : 'left';
+  const triggerId = slotProps?.trigger?.id ?? getSlotElementId(trigger) ?? generatedId;
 
   return (
     <DirectionProvider direction={resolvedDirection === 'rtl' ? 'rtl' : 'ltr'}>
       <BaseDrawer.Root
         open={open}
         defaultOpen={defaultOpen}
+        triggerId={trigger ? triggerId : undefined}
         swipeDirection={edge}
         onOpenChangeComplete={onOpenChangeComplete}
         onOpenChange={(next, details) => {
@@ -67,28 +78,51 @@ export function NavigationPanel({
         }}
       >
         <span hidden ref={anchorRef} />
-        {trigger && <BaseDrawer.Trigger render={trigger} />}
+        {trigger && (
+          <BaseDrawer.Trigger
+            {...slotProps?.trigger}
+            id={triggerId}
+            disabled={slotProps?.trigger?.disabled ?? trigger.props.disabled}
+            render={(primitiveProps) => renderSlotElement(trigger, primitiveProps)}
+          />
+        )}
         <BaseDrawer.Portal
+          {...mergeSlotProps<'div'>({ className: navigationPortal }, slotProps?.portal)}
           container={host}
           keepMounted={keepMounted}
-          className={navigationPortal}
           dir={resolvedDirection}
+          render={slotRender(slots?.portal ? createElement(slots.portal) : undefined)}
         >
-          <BaseDrawer.Backdrop className={navigationBackdrop} data-md3-navigation-backdrop="" />
-          <BaseDrawer.Viewport className={navigationViewport} data-edge={edge}>
+          <BaseDrawer.Backdrop
+            {...mergeSlotProps<'div'>({ className: navigationBackdrop }, slotProps?.backdrop)}
+            data-md3-navigation-backdrop=""
+            render={slotRender(slots?.backdrop ? createElement(slots.backdrop) : undefined)}
+          />
+          <BaseDrawer.Viewport
+            {...mergeSlotProps<'div'>({ className: navigationViewport }, slotProps?.viewport)}
+            data-edge={edge}
+            render={slotRender(slots?.viewport ? createElement(slots.viewport) : undefined)}
+          >
             <BaseDrawer.Popup
+              {...mergeSlotProps<'div'>({ className: navigationPopup }, slotProps?.paper)}
               {...name}
               role="dialog"
               aria-modal="true"
               initialFocus={initialFocus ?? true}
               finalFocus={finalFocus ?? true}
               dir={resolvedDirection}
-              className={navigationPopup}
               data-md3-navigation-popup={kind}
               data-edge={edge}
               data-base-ui-swipe-ignore={disableSwipe ? '' : undefined}
+              render={slotRender(slots?.paper ? createElement(slots.paper) : undefined)}
             >
-              <BaseDrawer.Content data-md3-navigation-content="">{children}</BaseDrawer.Content>
+              <BaseDrawer.Content
+                {...slotProps?.content}
+                data-md3-navigation-content=""
+                render={slotRender(slots?.content ? createElement(slots.content) : undefined)}
+              >
+                {children}
+              </BaseDrawer.Content>
             </BaseDrawer.Popup>
           </BaseDrawer.Viewport>
         </BaseDrawer.Portal>

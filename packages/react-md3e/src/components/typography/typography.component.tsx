@@ -1,7 +1,9 @@
-import { createElement } from 'react';
 import type { ElementType } from 'react';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { typographyRoot } from './typography.styles';
-import type { TypographyProps } from './typography.types';
+import type { TypographyOwnerState, TypographyProps } from './typography.types';
 
 /** Semantic HTML and compiled type tokens; no hooks, context or client boundary. */
 export function Typography<C extends ElementType = 'span'>({
@@ -11,17 +13,36 @@ export function Typography<C extends ElementType = 'span'>({
   color = 'inherit',
   align = 'inherit',
   noWrap = false,
-  className,
-  ...props
+  children,
+  slots,
+  slotProps,
 }: TypographyProps<C>) {
-  return createElement(component ?? 'span', {
-    ...props,
-    'className': [typographyRoot, className].filter(Boolean).join(' '),
-    'data-md3-typography': '',
-    'data-variant': variant,
-    'data-emphasized': emphasized,
-    'data-color': color,
-    'data-align': align,
-    'data-no-wrap': noWrap,
-  });
+  const ownerState: TypographyOwnerState = {
+    component: component ?? 'span',
+    variant,
+    emphasized,
+    color,
+    align,
+    noWrap,
+  };
+  const rootProps = mergeSlotProps<ElementType>(
+    { className: typographyRoot },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
+
+  return createSlotElement(
+    slots?.root ?? component ?? 'span',
+    {
+      ...rootProps,
+      'data-md3-typography': '',
+      'data-variant': variant,
+      'data-emphasized': emphasized,
+      'data-color': color,
+      'data-align': align,
+      'data-no-wrap': noWrap,
+    },
+    children,
+  );
 }
+
+registerSlotComponent(Typography, 'root');

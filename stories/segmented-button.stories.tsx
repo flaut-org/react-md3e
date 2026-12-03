@@ -7,33 +7,44 @@ const frame: Decorator = (Story) => (
     <Story />
   </main>
 );
-
 const meta = {
   title: 'Components/SegmentedButton',
   component: SegmentedButton,
   tags: ['autodocs'],
   decorators: [frame],
   args: {
-    'aria-label': 'Calendar view',
-    'defaultValue': 'week',
-    'children': (
+    defaultValue: 'week',
+    children: (
       <>
         <ButtonSegment value="day">Day</ButtonSegment>
         <ButtonSegment value="week">Week</ButtonSegment>
         <ButtonSegment value="month">Month</ButtonSegment>
       </>
     ),
+    slotProps: {
+      root: {
+        'aria-label': 'Calendar view',
+      },
+    },
   },
 } satisfies Meta<typeof SegmentedButton>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
 export const Multiple: Story = { args: { selectionMode: 'multiple', defaultValue: ['day', 'week'] } };
 export const Disabled: Story = { args: { disabled: true } };
 export const FullWidth: Story = { args: { fullWidth: true } };
-export const RightToLeft: Story = { args: { dir: 'rtl' } };
+export const RightToLeft: Story = {
+  args: {
+    slotProps: {
+      root: {
+        'aria-label': 'Calendar view',
+        'dir': 'rtl',
+      },
+    },
+  },
+};
 export const Icons: Story = {
   args: {
     children: (
@@ -53,15 +64,43 @@ export const Icons: Story = {
 };
 export const IconOnly: Story = {
   args: {
-    'aria-label': 'Alignment',
-    'defaultValue': 'left',
-    'children': (
+    defaultValue: 'left',
+    children: (
       <>
-        <ButtonSegment value="left" icon="≡" aria-label="Align left" />
-        <ButtonSegment value="center" icon="≡" aria-label="Align center" />
-        <ButtonSegment value="right" icon="≡" aria-label="Align right" />
+        <ButtonSegment
+          value="left"
+          icon="≡"
+          slotProps={{
+            root: {
+              'aria-label': 'Align left',
+            },
+          }}
+        />
+        <ButtonSegment
+          value="center"
+          icon="≡"
+          slotProps={{
+            root: {
+              'aria-label': 'Align center',
+            },
+          }}
+        />
+        <ButtonSegment
+          value="right"
+          icon="≡"
+          slotProps={{
+            root: {
+              'aria-label': 'Align right',
+            },
+          }}
+        />
       </>
     ),
+    slotProps: {
+      root: {
+        'aria-label': 'Alignment',
+      },
+    },
   },
 };
 export const CustomIndicator: Story = { args: { selectedIcon: <span>◆</span> } };

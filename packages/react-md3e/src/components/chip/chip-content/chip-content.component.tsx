@@ -1,39 +1,77 @@
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { chipLeading, chipIconFrame, chipGlyph, chipLabel, chipAvatar, chipTrailing } from '../chip.styles';
-import type { ChipProps } from '../chip.types';
+import type { ChipOwnerState, ChipProps } from '../chip.types';
+
+type ChipContentProps = ChipProps & { readonly ownerState: ChipOwnerState };
 
 /** Passive slot presentation; CSS selects the checkmark without scaling or replacing label glyphs. */
-export function ChipContent({ label, kind, icon, avatar, trailingIcon, selectedIcon }: ChipProps) {
+export function ChipContent({
+  label,
+  kind,
+  icon,
+  avatar,
+  trailingIcon,
+  selectedIcon,
+  slots,
+  slotProps,
+  ownerState,
+}: ChipContentProps) {
+  const Label = slots?.label ?? 'span';
+  const LeadingIcon = (avatar != null ? slots?.avatar : slots?.icon) ?? 'span';
+  const SelectedIcon = slots?.selectedIcon ?? 'span';
+  const TrailingIcon = slots?.trailingIcon ?? 'span';
+  const leadingSlotProps = avatar != null ? slotProps?.avatar : slotProps?.icon;
+
   return (
     <>
       {(icon != null || avatar != null || kind === 'filter') && (
         <span className={chipLeading} data-md3-chip-leading="" aria-hidden="true">
           <span className={chipIconFrame}>
-            <span
-              className={avatar != null ? chipAvatar : chipGlyph}
+            <LeadingIcon
+              {...mergeSlotProps<'span'>(
+                { className: avatar != null ? chipAvatar : chipGlyph },
+                resolveSlotProps(leadingSlotProps, ownerState),
+              )}
               data-md3-chip-original-icon=""
               data-md3-chip-avatar={avatar != null ? '' : undefined}
             >
               {avatar ?? icon}
-            </span>
+            </LeadingIcon>
             {kind === 'filter' && (
-              <span className={chipGlyph} data-md3-chip-check="">
+              <SelectedIcon
+                {...mergeSlotProps<'span'>(
+                  { className: chipGlyph },
+                  resolveSlotProps(slotProps?.selectedIcon, ownerState),
+                )}
+                data-md3-chip-check=""
+              >
                 {selectedIcon ?? (
                   <svg viewBox="0 0 24 24" focusable="false">
                     <path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" strokeWidth="2.5" />
                   </svg>
                 )}
-              </span>
+              </SelectedIcon>
             )}
           </span>
         </span>
       )}
-      <span className={chipLabel} data-md3-chip-label="">
+      <Label
+        {...mergeSlotProps<'span'>({ className: chipLabel }, resolveSlotProps(slotProps?.label, ownerState))}
+        data-md3-chip-label=""
+      >
         {label}
-      </span>
+      </Label>
       {trailingIcon != null && (
-        <span className={chipTrailing} aria-hidden="true">
+        <TrailingIcon
+          {...mergeSlotProps<'span'>(
+            { className: chipTrailing },
+            resolveSlotProps(slotProps?.trailingIcon, ownerState),
+          )}
+          aria-hidden="true"
+        >
           {trailingIcon}
-        </span>
+        </TrailingIcon>
       )}
     </>
   );

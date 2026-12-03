@@ -15,14 +15,36 @@ export default function EssentialsPage() {
           <Skeleton width={200} height={24} />
           <Skeleton variant="rounded" width={200} height={80} animation="wave" />
           <Skeleton variant="circular" width={48} height={48} animation={false} />
-          <Skeleton width={200} data-testid="inert-skeleton">
+          <Skeleton
+            width={200}
+            slotProps={{
+              root: {
+                'data-testid': 'inert-skeleton',
+              },
+            }}
+          >
             <button type="button">Hidden skeleton action</button>
           </Skeleton>
         </section>
-        <Divider data-testid="horizontal-divider" variant="middle" />
+        <Divider
+          variant="middle"
+          slotProps={{
+            root: {
+              'data-testid': 'horizontal-divider',
+            },
+          }}
+        />
         <div className="essentials-divider-row">
           <span>Language</span>
-          <Divider orientation="vertical" flexItem data-testid="vertical-divider" />
+          <Divider
+            orientation="vertical"
+            flexItem
+            slotProps={{
+              root: {
+                'data-testid': 'vertical-divider',
+              },
+            }}
+          />
           <span>Currency</span>
         </div>
         <EssentialsDemo />

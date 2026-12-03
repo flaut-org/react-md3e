@@ -6,7 +6,15 @@ const meta = {
   title: 'Components/Calendar',
   component: Calendar,
   tags: ['autodocs'],
-  args: { 'defaultValue': '2026-11-18', 'today': '2026-11-18', 'aria-label': 'Choose a date' },
+  args: {
+    defaultValue: '2026-11-18',
+    today: '2026-11-18',
+    slotProps: {
+      root: {
+        'aria-label': 'Choose a date',
+      },
+    },
+  },
   parameters: {
     docs: {
       description: {
@@ -19,11 +27,18 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
 export const WithSurface: Story = {
   render: (args) => (
-    <Surface color="surfaceContainerHigh" shape="extraLarge" style={{ inlineSize: 'fit-content' }}>
+    <Surface
+      color="surfaceContainerHigh"
+      shape="extraLarge"
+      slotProps={{
+        root: {
+          style: { inlineSize: 'fit-content' },
+        },
+      }}
+    >
       <Calendar {...args} />
     </Surface>
   ),
@@ -38,7 +53,16 @@ export const FixedWeeks: Story = {
   args: { fixedWeekNumber: 6, showDaysOutsideCurrentMonth: true, displayWeekNumber: true },
 };
 export const Ukrainian: Story = { args: { locale: 'uk-UA' } };
-export const RightToLeft: Story = { args: { locale: 'ar-EG', dir: 'rtl' } };
+export const RightToLeft: Story = {
+  args: {
+    locale: 'ar-EG',
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
+};
 export const Validation: Story = {
   args: { minDate: '2026-11-10', maxDate: '2026-12-20', shouldDisableDate: (day) => day.dayOfWeek > 5 },
 };

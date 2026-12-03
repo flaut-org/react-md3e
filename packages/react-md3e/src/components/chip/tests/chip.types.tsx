@@ -3,14 +3,13 @@ import { Chip, ChipSet } from '@flaut-travel/react-md3e/chip';
 import type { ChipProps, InputChipProps } from '@flaut-travel/react-md3e';
 
 export const filters = (
-  <ChipSet aria-label="Filters">
+  <ChipSet slotProps={{ root: { 'aria-label': 'Filters' } }}>
     <Chip
       kind="filter"
       label="Nonstop"
       shape="expressive"
       onSelectedChange={(_event, selected) => selected}
-      ref={createRef<HTMLDivElement>()}
-      slotProps={{ action: { ref: createRef<HTMLButtonElement>() } }}
+      slotProps={{ root: { ref: createRef<HTMLDivElement>() }, action: { ref: createRef<HTMLButtonElement>() } }}
     />
   </ChipSet>
 );

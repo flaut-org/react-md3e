@@ -1,77 +1,119 @@
 'use client';
 
 import { createElement, useContext, useId } from 'react';
+import type { ElementType } from 'react';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRipple } from '../../../internal/hooks/use-ripple.hook';
-import { rippleSurface } from '../../../internal/ripple/ripple.styles';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { createSlotElement, renderSlotElement, slotRender } from '../../../internal/slots/render-slot-element';
+import type { SlotProps } from '../../../internal/slots/slots.types';
 import { MenuContext } from '../contexts/menu.context';
-import { MenuItemContent } from '../../menu-item-content/menu-item-content.component';
 import { clickMenuItem, menuTextValue } from '../menu.helpers';
-import { menuItem, menuItemBody } from '../../menu-item-content/menu-item-content.styles';
-import type { MenuItemProps, MenuCheckboxItemProps, MenuRadioItemProps } from '../menu.types';
+import { menuItem } from '../../menu-item-content/menu-item-content.styles';
+import { menuItemPresentation } from './menu-item-presentation';
+import type {
+  MenuItemProps,
+  MenuItemOwnerState,
+  MenuItemRootSlotProps,
+  MenuCheckboxItemProps,
+  MenuCheckboxItemOwnerState,
+  MenuRadioItemProps,
+  MenuRadioItemOwnerState,
+} from '../menu.types';
 
 type ControlProps =
   | (MenuItemProps & { readonly kind: 'action' })
   | (MenuCheckboxItemProps & { readonly kind: 'checkbox' })
   | (MenuRadioItemProps & { readonly kind: 'radio' });
 
-export function MenuItemControl({
-  kind,
-  disabled = false,
-  disableRipple = false,
-  closeOnClick,
-  textValue,
-  children,
-  leading,
-  trailing,
-  supportingText,
-  className,
-  onClick,
-  ...props
-}: ControlProps) {
+function nativeMenuItemProps(props: MenuItemRootSlotProps | undefined) {
+  const attributes = { ...props };
+  const protectedNames = [
+    'role',
+    'tabIndex',
+    'aria-disabled',
+    'aria-checked',
+    'aria-selected',
+    'data-disabled',
+    'data-highlighted',
+    'data-focus-visible',
+    'data-selected',
+    'data-checked',
+  ] as const;
+
+  for (const name of protectedNames) {
+    delete attributes[name];
+  }
+
+  return attributes;
+}
+
+/** Base UI registers these rows by refs/index; their resolved native slot owns an explicit DOM id. */
+function renderCheckableMenuItem(
+  attributes: object,
+  presentation: ReturnType<typeof menuItemPresentation>,
+  Root: ElementType | undefined,
+  checked: boolean,
+) {
+  const rootId = presentation.rootSlotProps?.id;
+
+  return renderSlotElement(
+    createSlotElement(
+      Root ?? 'div',
+      {
+        ...nativeMenuItemProps(presentation.rootSlotProps),
+        ...presentation.ariaProps,
+        'data-md3-menu-item': '',
+      },
+      presentation.content(checked),
+    ),
+    { ...attributes, ...(rootId === undefined ? {} : { id: rootId }) },
+  );
+}
+
+export function MenuItemControl({ kind, ...publicProps }: ControlProps) {
+  const { slots, slotProps, ...ownProps } = publicProps as MenuItemProps;
+  const {
+    disabled = false,
+    disableRipple = false,
+    closeOnClick,
+    textValue,
+    children,
+    leading,
+    trailing,
+    supportingText,
+    onClick,
+    ...props
+  } = ownProps;
   const context = useContext(MenuContext);
-  const labelId = useId();
-  const descriptionId = useId();
+  const generatedLabelId = useId();
+  const generatedDescriptionId = useId();
   const isDisabled = disabled || context.disabled;
   const { ref: rippleRef, handlers } = useRipple(isDisabled || disableRipple);
-  const content = (checked = false) => (
-    <>
-      <span ref={rippleRef} className={rippleSurface} aria-hidden="true" />
-      <span className={menuItemBody} data-md3-menu-item-body="">
-        <MenuItemContent
-          leading={leading}
-          trailing={trailing}
-          supportingText={supportingText}
-          checked={checked}
-          labelId={labelId}
-          descriptionId={descriptionId}
-        >
-          {children}
-        </MenuItemContent>
-      </span>
-    </>
-  );
-  const common = {
+  const primitiveProps = {
     ...mergeProps<'div'>(handlers, { onClick: (event) => clickMenuItem(event, onClick) }),
-    'className': [menuItem, className].filter(Boolean).join(' '),
+    'className': menuItem,
     'data-md3-menu-item': '',
     'disabled': isDisabled,
     'label': menuTextValue(children, textValue),
-    'aria-labelledby': props['aria-labelledby'] ?? (props['aria-label'] ? undefined : labelId),
-    'aria-describedby': props['aria-describedby'] ?? (supportingText != null ? descriptionId : undefined),
   };
 
   if (kind === 'checkbox') {
-    const { checked, defaultChecked, onChange, ref, ...itemProps } = props as MenuCheckboxItemProps;
+    const {
+      slots: checkboxSlots,
+      slotProps: checkboxSlotProps,
+      ...checkboxOwnProps
+    } = publicProps as MenuCheckboxItemProps;
+    const { checked, defaultChecked, onChange } = checkboxOwnProps;
 
     return (
       <BaseMenu.CheckboxItem
-        {...mergeProps<'div'>(common, itemProps)}
-        ref={ref}
+        {...primitiveProps}
         checked={checked}
         defaultChecked={defaultChecked}
         closeOnClick={closeOnClick ?? false}
+        nativeButton={checkboxSlots?.root === 'button'}
         onCheckedChange={(next, details) => {
           const prevented = details.event.defaultPrevented;
 
@@ -79,36 +121,98 @@ export function MenuItemControl({
             details.cancel();
           }
         }}
-        render={(attributes, state) => <div {...attributes}>{content(state.checked)}</div>}
+        render={(attributes, state) => {
+          const ownerState: MenuCheckboxItemOwnerState = {
+            ...checkboxOwnProps,
+            checked: state.checked,
+            disabled: state.disabled,
+            disableRipple,
+            closeOnClick: closeOnClick ?? false,
+          };
+          const presentation = menuItemPresentation({
+            ...checkboxOwnProps,
+            ownerState,
+            slots: checkboxSlots,
+            slotProps: checkboxSlotProps,
+            generatedLabelId,
+            generatedDescriptionId,
+            rippleRef,
+          });
+
+          return renderCheckableMenuItem(attributes, presentation, checkboxSlots?.root, state.checked);
+        }}
       />
     );
   }
 
   if (kind === 'radio') {
-    const { ref, value, ...itemProps } = props as MenuRadioItemProps;
+    const { slots: radioSlots, slotProps: radioSlotProps, ...radioOwnProps } = publicProps as MenuRadioItemProps;
 
     return (
       <BaseMenu.RadioItem
-        {...mergeProps<'div'>(common, itemProps)}
-        ref={ref}
-        value={value}
+        {...primitiveProps}
+        value={radioOwnProps.value}
         closeOnClick={closeOnClick ?? true}
-        render={(attributes, state) => <div {...attributes}>{content(state.checked)}</div>}
+        nativeButton={radioSlots?.root === 'button'}
+        render={(attributes, state) => {
+          const ownerState: MenuRadioItemOwnerState = {
+            ...radioOwnProps,
+            checked: state.checked,
+            disabled: state.disabled,
+            disableRipple,
+            closeOnClick: closeOnClick ?? true,
+          };
+          const presentation = menuItemPresentation({
+            ...radioOwnProps,
+            ownerState,
+            slots: radioSlots,
+            slotProps: radioSlotProps,
+            generatedLabelId,
+            generatedDescriptionId,
+            rippleRef,
+          });
+
+          return renderCheckableMenuItem(attributes, presentation, radioSlots?.root, state.checked);
+        }}
       />
     );
   }
 
-  const { selected = false, href, target, rel, download, ref, ...itemProps } = props as MenuItemProps;
+  const ownerState: MenuItemOwnerState = {
+    ...ownProps,
+    disabled: isDisabled,
+    disableRipple,
+    closeOnClick: closeOnClick ?? true,
+    selected: ownProps.selected ?? false,
+  };
+  const { rootSlotProps, content, ariaProps } = menuItemPresentation({
+    ...ownProps,
+    ownerState,
+    slots,
+    slotProps,
+    generatedLabelId,
+    generatedDescriptionId,
+    rippleRef,
+  });
+  const common = {
+    ...mergeSlotProps<'div'>(primitiveProps, nativeMenuItemProps(rootSlotProps) as SlotProps<'div'>),
+    ...ariaProps,
+    'data-md3-menu-item': '',
+  };
+
+  const { selected = false, href, target, rel, download } = props;
+  const Root = slots?.root ?? (href ? 'a' : undefined);
 
   return (
     <BaseMenu.Item
-      {...mergeProps<'div'>(common, itemProps)}
-      ref={ref}
+      {...common}
+      ref={rootSlotProps?.ref}
       closeOnClick={closeOnClick ?? true}
       data-selected={selected}
-      render={
-        href ? createElement('a', { href: isDisabled ? undefined : href, target, rel, download }, content()) : undefined
-      }
+      nativeButton={Root === 'button'}
+      render={slotRender(
+        Root ? createElement(Root, { href: isDisabled ? undefined : href, target, rel, download }) : undefined,
+      )}
     >
       {content()}
     </BaseMenu.Item>

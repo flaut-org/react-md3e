@@ -24,8 +24,24 @@ export function FabDemo() {
       <section>
         <h2>Extended and collapsed</h2>
         <div className="fixture-row">
-          <Button onClick={() => setExtended(!extended)}>Toggle extended label</Button>
-          <ExtendedFab startIcon={add} extended={extended} data-testid="collapsible-fab">
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setExtended(!extended),
+              },
+            }}
+          >
+            Toggle extended label
+          </Button>
+          <ExtendedFab
+            startIcon={add}
+            extended={extended}
+            slotProps={{
+              root: {
+                'data-testid': 'collapsible-fab',
+              },
+            }}
+          >
             Compose message
           </ExtendedFab>
         </div>
@@ -43,25 +59,76 @@ export function FabDemo() {
           }}
         >
           <div className="fixture-row">
-            <Fab type="submit" name="action" value="fab" ref={fabRef} aria-label="Submit floating action">
+            <Fab
+              slotProps={{
+                root: {
+                  'type': 'submit',
+                  'name': 'action',
+                  'value': 'fab',
+                  'ref': fabRef,
+                  'aria-label': 'Submit floating action',
+                },
+              }}
+            >
               {add}
             </Fab>
-            <ExtendedFab type="submit" name="action" value="extended" ref={extendedRef} startIcon={add}>
+            <ExtendedFab
+              startIcon={add}
+              slotProps={{
+                root: {
+                  type: 'submit',
+                  name: 'action',
+                  value: 'extended',
+                  ref: extendedRef,
+                },
+              }}
+            >
               Submit extended action
             </ExtendedFab>
-            <Fab href="/fabs?from=fab#fab-form" aria-label="Open floating destination">
+            <Fab
+              href="/fabs?from=fab#fab-form"
+              slotProps={{
+                root: {
+                  'aria-label': 'Open floating destination',
+                },
+              }}
+            >
               {add}
             </Fab>
             <ExtendedFab href="/fabs?from=extended#fab-form" startIcon={add}>
               Open extended destination
             </ExtendedFab>
-            <Fab disabled href="/unavailable" aria-label="Unavailable floating destination">
+            <Fab
+              disabled
+              href="/unavailable"
+              slotProps={{
+                root: {
+                  'aria-label': 'Unavailable floating destination',
+                },
+              }}
+            >
               {add}
             </Fab>
           </div>
         </form>
-        <Button onClick={() => fabRef.current?.focus()}>Focus floating action</Button>{' '}
-        <Button onClick={() => extendedRef.current?.focus()}>Focus extended action</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => fabRef.current?.focus(),
+            },
+          }}
+        >
+          Focus floating action
+        </Button>{' '}
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => extendedRef.current?.focus(),
+            },
+          }}
+        >
+          Focus extended action
+        </Button>
         <p>
           Last submitter: <span data-testid="fab-submission">{submissions}</span>
         </p>
@@ -73,13 +140,19 @@ export function FabDemo() {
             <input type="checkbox" checked={preventClose} onChange={(event) => setPreventClose(event.target.checked)} />
             Prevent Escape dismissal
           </label>
-          <Button onClick={() => setOpen(true)}>Open create actions</Button>
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setOpen(true),
+              },
+            }}
+          >
+            Open create actions
+          </Button>
         </div>
         <div style={{ position: 'relative', height: 460, border: '1px solid currentColor', marginBlock: 16 }}>
           <p style={{ padding: 24 }}>Create a related item using the floating action menu.</p>
           <FabMenu
-            data-testid="create-fab-menu"
-            style={{ position: 'absolute', insetInlineEnd: 24, insetBlockEnd: 24 }}
             label="Create item"
             closeLabel="Close create actions"
             icon={add}
@@ -94,6 +167,12 @@ export function FabDemo() {
               }
 
               return true;
+            }}
+            slotProps={{
+              root: {
+                'data-testid': 'create-fab-menu',
+                'style': { position: 'absolute', insetInlineEnd: 24, insetBlockEnd: 24 },
+              },
             }}
           >
             <FabMenuItem icon={add} onClick={() => setLastAction('Document')}>
@@ -110,7 +189,15 @@ export function FabDemo() {
             </FabMenuItem>
           </FabMenu>
         </div>
-        <Button onClick={() => setLastAction('After')}>After create actions</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setLastAction('After'),
+            },
+          }}
+        >
+          After create actions
+        </Button>
         <p>
           Last action: <span data-testid="fab-menu-action">{lastAction}</span>
         </p>

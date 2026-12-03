@@ -1,5 +1,10 @@
 # Date pickers and date entry
 
+See the [DateField](../slots/date-field.md), [DateRangeField](../slots/date-range-field.md),
+[DatePicker](../slots/date-picker.md) and [DateRangePicker](../slots/date-range-picker.md) slot APIs
+for native routing, callback state and Material UI compatibility. Picker `root`/`field` target the
+entry scope; use `calendarRoot` for the embedded calendar root.
+
 DatePicker and DateRangePicker combine the existing Calendar/RangeCalendar, TextField, Popover,
 Dialog, Typography, Divider, Button and IconButton. DateField and DateRangeField provide the same
 entry and validation behavior independently. All four are client components with server-rendered
@@ -55,34 +60,35 @@ can differ. Formatting and arithmetic are independent of DST and the host time z
 
 ## Public API
 
-| Props                                                    | Contract                                                                                            |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| value, defaultValue, valueFormat                         | Controlled/uncontrolled dates; same inputs and callback representation as Calendar                  |
-| onChange(value, context)                                 | Reports field or calendar drafts, clearing and cancellation restoration                             |
-| onAccept(value, context)                                 | Pickers only; reports final valid acceptance                                                        |
-| onError(error, value)                                    | Reports validation-code changes, including recovery to null                                         |
-| context                                                  | validationError, source (`field`, `calendar`, `clear`, `cancel`, `accept`), optional selectionState |
-| variant                                                  | Pickers: responsive (default), docked, modal; standalone fields use filled/outlined                 |
-| open, defaultOpen, onOpen, onClose                       | Controlled/uncontrolled picker visibility; onClose receives a reason                                |
-| closeOnSelect                                            | Defaults to true for docked, false for modal; false shows Cancel/OK in docked panels                |
-| defaultMode                                              | calendar (default) or input; modal header switches modes                                            |
-| fullScreen                                               | Overrides automatic modal full-screen layout; calendar fit still controls mode                      |
-| label, required, disabled, readOnly, autoFocus           | TextField conventions; readOnly permits calendar navigation                                         |
-| error, helperText, placeholder, inputRef, ref            | TextField presentation/native input ref; ref targets the field wrapper                              |
-| slotProps.textField                                      | Picker TextField appearance, adornments and native attributes, including filled/outlined            |
-| format, locale, localeText, timezone, today              | Entry/localization/date interpretation described above                                              |
-| minDate, maxDate                                         | Inclusive; Calendar defaults of 1900-01-01 and 2099-12-31                                           |
-| disablePast, disableFuture                               | Compared with the captured or supplied today                                                        |
-| shouldDisableDate, shouldDisableMonth, shouldDisableYear | Shared synchronous validation; coarse predicates receive first-of-month/year                        |
-| clearable                                                | Shows a localized clear action; required empty values cannot be accepted                            |
-| name, form                                               | Native form association; values submit as ISO strings                                               |
-| container                                                | Existing themed Dialog/Popover portal container contract                                            |
-| reduceAnimations                                         | Calendar and mode-entry opt-out; reduced-motion preferences also apply                              |
+| Props                                                        | Contract                                                                                            |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| value, defaultValue, valueFormat                             | Controlled/uncontrolled dates; same inputs and callback representation as Calendar                  |
+| onChange(value, context)                                     | Reports field or calendar drafts, clearing and cancellation restoration                             |
+| onAccept(value, context)                                     | Pickers only; reports final valid acceptance                                                        |
+| onError(error, value)                                        | Reports validation-code changes, including recovery to null                                         |
+| context                                                      | validationError, source (`field`, `calendar`, `clear`, `cancel`, `accept`), optional selectionState |
+| variant                                                      | Pickers: responsive (default), docked, modal; standalone fields use filled/outlined                 |
+| open, defaultOpen, onOpen, onClose                           | Controlled/uncontrolled picker visibility; onClose receives a reason                                |
+| closeOnSelect                                                | Defaults to true for docked, false for modal; false shows Cancel/OK in docked panels                |
+| defaultMode                                                  | calendar (default) or input; modal header switches modes                                            |
+| fullScreen                                                   | Overrides automatic modal full-screen layout; calendar fit still controls mode                      |
+| label, required, disabled, readOnly, autoFocus               | TextField conventions; readOnly permits calendar navigation                                         |
+| error, helperText, placeholder, inputRef, slotProps.root.ref | TextField presentation/native input ref; ref targets the field wrapper                              |
+| slotProps.textField                                          | TextField own appearance/adornments; native input props use its slotProps.htmlInput                 |
+| format, locale, localeText, timezone, today                  | Entry/localization/date interpretation described above                                              |
+| minDate, maxDate                                             | Inclusive; Calendar defaults of 1900-01-01 and 2099-12-31                                           |
+| disablePast, disableFuture                                   | Compared with the captured or supplied today                                                        |
+| shouldDisableDate, shouldDisableMonth, shouldDisableYear     | Shared synchronous validation; coarse predicates receive first-of-month/year                        |
+| clearable                                                    | Shows a localized clear action; required empty values cannot be accepted                            |
+| name, form                                                   | Native form association; values submit as ISO strings                                               |
+| container                                                    | Existing themed Dialog/Popover portal container contract                                            |
+| reduceAnimations                                             | Calendar and mode-entry opt-out; reduced-motion preferences also apply                              |
 
 DatePicker forwards Calendar's `views`, `view`, `openTo`, `onViewChange`, `onMonthChange`,
 `onYearChange`, `monthsPerRow`, `yearsPerRow`, `yearsOrder`, day `slots`/`slotProps.day`, week
 configuration, outside days, today highlighting and loading presentation. The Calendar day slot
-still must forward button refs, events, ARIA and tabIndex. Field slots do not replace the grid.
+still must forward button refs, events, ARIA and tabIndex. Field slots do not replace the grid. Native picker-part adaptations and popup/layout aliases are
+documented in the slot APIs; they do not imply MUI X's whole-component protocols.
 
 DateRangePicker and DateRangeField take two nullable endpoints. `fieldType` is single-input by default
 or multi-input. `startLabel`/`endLabel` override localized field labels. RangeCalendar's `rangePosition`,
@@ -146,7 +152,9 @@ and 480px height; other environments use modal. SSR uses a stable modal snapshot
 to matchMedia after hydration. The width condition uses the shared default breakpoint
 scale; runtime theme CSS overrides do not rewrite behavioral media conditions. Explicit variant
 overrides the pointer-based choice. A docked panel additionally needs room for every requested
-360px-wide month and the full 416px calendar height, actions when present, and viewport gutters.
+360px-wide month (408px with `displayWeekNumber`) and the full 416px calendar height, actions when
+present, and viewport gutters. Calendar-mode paper uses the same single-month footprint; a docked
+range retains the requested horizontal panel count.
 If that space is unavailable, even an explicit docked variant falls back to a modal.
 
 A range modal fills a compact viewport. A short viewport uses a full-screen modal; if even that
@@ -154,6 +162,11 @@ cannot fit a full calendar plus its header/actions, the picker uses input mode a
 calendar switch until space returns. `fullScreen` can override the automatic modal layout, but a
 constrained non-full-screen modal still uses input mode when its calendar cannot fit. These fit
 checks use the standard component dimensions and matchMedia, without measuring or scaling days.
+The modal fit query also accounts for Dialog's existing default-scale 24–56px gutters. A viewport
+narrower than a complete month uses input mode even with `fullScreen={true}`; the fullscreen surface
+still fills the viewport, including with week-number columns. Explicitly retaining
+a non-full-screen modal never permits its calendar to spill through the paper. Input-mode paper
+keeps the existing 360px default and native available-width cap.
 
 Popover owns positioning, viewport collision, scrolling updates, focus return and dismissal.
 Docked pickers use its shift strategy: the full panel moves within the viewport and can overlap
@@ -196,7 +209,7 @@ to `slotProps.textField.variant`. Use DateRangeField's fieldType instead of sepa
 MultiInput components. These features have no commercial tier or MUI runtime dependency.
 
 This is an intentionally bounded API. It has no adapter format language, sx, MUI theme overrides,
-field section DOM/selectedSections API, arbitrary toolbar/action-bar/desktop-paper slots, shortcuts,
+field section DOM/selectedSections API, MUI whole-component transition/trap-focus protocols, shortcuts,
 alternate calendar systems, time selection or Android lazy-list gestures. onClose receives a reason,
 not a MUI event. Invalid typed dates report null plus a validation code, since Temporal cannot
 represent an Invalid Date. Calendar's existing callback signature stays unchanged.

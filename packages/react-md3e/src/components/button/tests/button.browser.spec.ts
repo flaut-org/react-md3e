@@ -129,3 +129,39 @@ test('Button demonstrations pass accessibility checks and respect reduced motion
   await page.emulateMedia({ forcedColors: 'active' });
   await expect(page.getByTestId('server-button')).toBeVisible();
 });
+
+test('[FCB-001] selected button labels retain distinct readable glyphs in the forced-color palette', async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
+  await page.goto('http://127.0.0.1:6106/iframe.html?id=components-button--forced-color-labels&viewMode=story');
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
+
+  const selected = page.getByTestId('forced-color-selected');
+  const label = page.getByTestId('forced-color-label');
+  const firstBounds = await label.boundingBox();
+
+  await expect(selected).toHaveAttribute('aria-pressed', 'true');
+  await expect(selected).toHaveAccessibleName('a');
+
+  const firstGlyph = await label.screenshot({ path: test.info().outputPath('forced-selected-a.png') });
+
+  await page.getByRole('button', { name: 'Change selected label', exact: true }).click();
+  await expect(selected).toHaveAccessibleName('o');
+
+  const secondBounds = await label.boundingBox();
+  const secondGlyph = await label.screenshot({ path: test.info().outputPath('forced-selected-o.png') });
+
+  expect(secondBounds).toEqual(firstBounds);
+  // Equal-width characters must produce different actual ink, rather than the same opaque backplate.
+  expect(secondGlyph.equals(firstGlyph)).toBe(false);
+  await selected.press('ArrowRight');
+  await expect(page.getByRole('button', { name: 'Other', exact: true })).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(selected).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('button', { name: 'Other', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Unavailable', exact: true })).toBeDisabled();
+  await page.screenshot({ path: test.info().outputPath('forced-color-selected-group.png') });
+});

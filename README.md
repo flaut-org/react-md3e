@@ -21,7 +21,13 @@ import { Button, Checkbox, ThemeProvider } from '@flaut-travel/react-md3e';
 
 <ThemeProvider>
   <Button>Continue</Button>
-  <Checkbox aria-label="Accept terms" />
+  <Checkbox
+    slotProps={{
+      root: {
+        'aria-label': 'Accept terms',
+      },
+    }}
+  />
 </ThemeProvider>;
 ```
 
@@ -29,6 +35,11 @@ Production bundlers retain used component styles and their dependencies. Next We
 require `experimental.optimizePackageImports`; component subpaths (including `/theme-provider`),
 Turbopack and Vite need no such setting. See [CSS loading](docs/css-loading.md)
 for tree-shaking, native Node compatibility and migration from explicit stylesheet imports.
+
+Components declare their own props plus `slots`/`slotProps`. Native HTML attributes, DOM events,
+className, style and ref belong in a native slot, usually `slotProps.root`. The
+[slot guide](docs/slots/README.md) lists each component's parts, native prop targets and Material UI
+compatibility differences.
 
 ## Component support
 

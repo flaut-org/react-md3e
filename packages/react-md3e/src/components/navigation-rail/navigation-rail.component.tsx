@@ -1,6 +1,10 @@
 import { Navigation } from '../navigation/navigation.component';
+import { resolveNavigationSlotProps } from '../navigation/navigation.helpers';
+import type { NavigationModalOptions } from '../navigation/navigation.types';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { navigationRail } from './navigation-rail.styles';
-import type { NavigationRailProps } from './navigation-rail.types';
+import type { NavigationRailOwnerState, NavigationRailProps } from './navigation-rail.types';
 
 export function NavigationRail({
   variant = 'standard',
@@ -9,25 +13,94 @@ export function NavigationRail({
   hideWhenCollapsed = false,
   alignment = 'start',
   indicator = 'content',
-  className,
-  ...props
+  children,
+  header,
+  footer,
+  value,
+  defaultValue,
+  onChange,
+  slots,
+  slotProps,
+  ...modalOptions
 }: NavigationRailProps) {
   if (appearance === 'baseline' && expanded) {
     throw new TypeError('Baseline navigation rails do not expand. Use the expressive appearance.');
   }
 
+  const modal = variant === 'modal';
+  const modalProps: NavigationModalOptions = modal ? modalOptions : {};
+  const ownerState: NavigationRailOwnerState = {
+    children,
+    header,
+    footer,
+    value,
+    defaultValue,
+    onChange,
+    variant,
+    appearance,
+    expanded: expanded || modal,
+    hideWhenCollapsed,
+    alignment,
+    indicator,
+    open: modalProps.open,
+    defaultOpen: modalProps.defaultOpen,
+    trigger: modalProps.trigger,
+    onOpenChange: modalProps.onOpenChange,
+    onOpenChangeComplete: modalProps.onOpenChangeComplete,
+    onClose: modalProps.onClose,
+    keepMounted: modalProps.keepMounted ?? false,
+    disableEscapeKeyDown: modalProps.disableEscapeKeyDown ?? false,
+    disableSwipe: modalProps.disableSwipe ?? false,
+    container: modalProps.container,
+    initialFocus: modalProps.initialFocus,
+    finalFocus: modalProps.finalFocus,
+  };
+  const resolved = resolveNavigationSlotProps(slotProps, ownerState, {
+    modal,
+    header: header != null,
+    footer: footer != null,
+    trigger: Boolean(modalProps.trigger),
+  });
+  const rootProps = mergeSlotProps<'nav'>({ className: navigationRail }, resolved.root);
+
   return (
     <Navigation
-      {...props}
       kind="rail"
-      modal={variant === 'modal'}
-      className={[navigationRail, className].filter(Boolean).join(' ')}
-      data-variant={variant}
-      data-appearance={appearance}
-      data-expanded={expanded || variant === 'modal'}
-      data-hide-when-collapsed={hideWhenCollapsed}
-      data-alignment={alignment}
-      data-indicator={indicator}
-    />
+      modal={modal}
+      value={value}
+      defaultValue={defaultValue}
+      onChange={onChange}
+      header={header}
+      footer={footer}
+      open={modalProps.open}
+      defaultOpen={modalProps.defaultOpen}
+      trigger={modalProps.trigger}
+      onOpenChange={modalProps.onOpenChange}
+      onOpenChangeComplete={modalProps.onOpenChangeComplete}
+      onClose={modalProps.onClose}
+      keepMounted={modalProps.keepMounted}
+      disableEscapeKeyDown={modalProps.disableEscapeKeyDown}
+      disableSwipe={modalProps.disableSwipe}
+      container={modalProps.container}
+      initialFocus={modalProps.initialFocus}
+      finalFocus={modalProps.finalFocus}
+      slots={slots}
+      slotProps={{
+        ...resolved,
+        root: {
+          ...rootProps,
+          'data-variant': variant,
+          'data-appearance': appearance,
+          'data-expanded': expanded || modal,
+          'data-hide-when-collapsed': hideWhenCollapsed,
+          'data-alignment': alignment,
+          'data-indicator': indicator,
+        },
+      }}
+    >
+      {children}
+    </Navigation>
   );
 }
+
+registerSlotComponent(NavigationRail, 'root');

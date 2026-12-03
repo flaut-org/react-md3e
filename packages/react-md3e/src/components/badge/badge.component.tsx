@@ -1,5 +1,8 @@
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { badgeRoot, badgeIndicator } from './badge.styles';
-import type { BadgeProps } from './badge.types';
+import type { BadgeOwnerState, BadgeProps } from './badge.types';
 
 const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 
@@ -27,32 +30,43 @@ export function Badge({
   max = 999,
   showZero = false,
   invisible = false,
+  slots,
   slotProps,
-  className,
-  ...props
 }: BadgeProps) {
   const label = variant === 'large' ? formatLabel(badgeContent, max) : '';
   const hidden =
     invisible || (variant === 'large' && (!label || (typeof badgeContent === 'number' && label === '0' && !showZero)));
+  const anchored = children != null && typeof children !== 'boolean';
+  const ownerState: BadgeOwnerState = { badgeContent, variant, max, showZero, invisible, label, hidden, anchored };
+  const rootProps = mergeSlotProps<'span'>({ className: badgeRoot }, resolveSlotProps(slotProps?.root, ownerState));
+  const badgeProps = mergeSlotProps<'span'>(
+    { className: badgeIndicator },
+    resolveSlotProps(slotProps?.badge, ownerState),
+  );
 
-  return (
-    <span
-      {...props}
-      className={[badgeRoot, className].filter(Boolean).join(' ')}
-      data-md3-badge=""
-      data-anchored={children != null && typeof children !== 'boolean'}
-    >
-      {children}
-      <span
-        {...slotProps?.badge}
-        className={[badgeIndicator, slotProps?.badge?.className].filter(Boolean).join(' ')}
-        aria-hidden="true"
-        data-md3-badge-indicator=""
-        data-variant={variant}
-        data-invisible={hidden}
-      >
-        {label}
-      </span>
-    </span>
+  return createSlotElement(
+    slots?.root ?? 'span',
+    {
+      ...rootProps,
+      'dangerouslySetInnerHTML': undefined,
+      'data-md3-badge': '',
+      'data-anchored': anchored,
+    },
+    children,
+    createSlotElement(
+      slots?.badge ?? 'span',
+      {
+        ...badgeProps,
+        'dangerouslySetInnerHTML': undefined,
+        'tabIndex': slots?.badge ? -1 : undefined,
+        'aria-hidden': true,
+        'data-md3-badge-indicator': '',
+        'data-variant': variant,
+        'data-invisible': hidden,
+      },
+      label,
+    ),
   );
 }
+
+registerSlotComponent(Badge, 'root');

@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { TextField, Surface } from '@flaut-travel/react-md3e';
+
+test('TF-SLOT-ROOT registered root and input-container replacements retain native decorations and field associations', () => {
+  const html = renderToStaticMarkup(
+    createElement(TextField, {
+      label: 'Destination',
+      helperText: 'Choose a destination',
+      slots: { root: Surface, input: Surface },
+      slotProps: {
+        root: { 'id': 'destination-field', 'className': 'consumer-field', 'data-slot-target': 'root' },
+        input: { 'className': 'consumer-container', 'data-slot-target': 'container' },
+        htmlInput: { id: 'destination-control', defaultValue: 'Lisbon' },
+      },
+    }),
+  );
+
+  assert.equal((html.match(/data-md3-surface=""/g) ?? []).length, 2);
+  assert.match(html, /id="destination-field"/);
+  assert.match(html, /class="[^"]*consumer-field[^"]*"/);
+  assert.match(html, /class="[^"]*consumer-container[^"]*"/);
+  assert.match(html, /data-slot-target="root"/);
+  assert.match(html, /data-slot-target="container"/);
+  assert.match(html, /data-md3-text-field=""/);
+  assert.match(html, /data-md3-field-container=""/);
+  assert.match(html, /<input[^>]*id="destination-control"/);
+  assert.match(html, /value="Lisbon"/);
+  assert.match(html, /for="destination-control"/);
+  assert.match(html, /aria-describedby="destination-control-helper"/);
+  assert.match(html, /id="destination-control-helper"/);
+  assert.match(html, /Choose a destination/);
+  assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
+});

@@ -5,4 +5,8 @@ export type {
   ProgressIndicatorVariant,
   ProgressIndicatorAppearance,
   ProgressIndicatorColor,
+  ProgressIndicatorOwnerState,
+  ProgressIndicatorSlots,
+  ProgressIndicatorSlotProps,
+  ProgressIndicatorRootSlotProps,
 } from './progress-indicator.types';

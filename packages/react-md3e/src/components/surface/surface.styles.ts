@@ -16,6 +16,7 @@ const rootStyles = {
   'backgroundColor': color('surface'),
   'color': color('onSurface'),
   'boxShadow': 'none',
+  '&[hidden]:not([hidden="until-found"])': { display: 'none' },
   "&[data-shape='none']": { borderRadius: 0 },
   "&[data-shape='extraSmall']": { borderRadius: 'var(--md-sys-shape-corner-extra-small, 4px)' },
   "&[data-shape='small']": { borderRadius: 'var(--md-sys-shape-corner-small, 8px)' },

@@ -1,5 +1,8 @@
 # ProgressIndicator
 
+The [slot contract](../slots/progress-indicator.md) describes existing SVG/native parts,
+owner-state callbacks and Material UI naming. Native root attributes belong in `slotProps.root`.
+
 A passive MD3 progress display with linear/circular geometry and flat/wavy appearances. It renders
 in RSC and streamed content, using SVG and precompiled CSS. No hooks, client context, observers,
 SVG path sampling or animation engine run in the browser. Progress normalization happens during
@@ -8,9 +11,33 @@ React rendering; it is ordinary value/ARIA handling, not runtime CSS rule genera
 ```tsx
 import { ProgressIndicator } from '@flaut-travel/react-md3e';
 
-<ProgressIndicator value={40} aria-label="Uploading files" />;
-<ProgressIndicator type="circular" appearance="wavy" value={40} aria-label="Uploading files" />;
-<ProgressIndicator variant="indeterminate" appearance="wavy" aria-label="Preparing upload" />;
+<ProgressIndicator
+  value={40}
+  slotProps={{
+    root: {
+      'aria-label': 'Uploading files',
+    },
+  }}
+/>;
+<ProgressIndicator
+  type="circular"
+  appearance="wavy"
+  value={40}
+  slotProps={{
+    root: {
+      'aria-label': 'Uploading files',
+    },
+  }}
+/>;
+<ProgressIndicator
+  variant="indeterminate"
+  appearance="wavy"
+  slotProps={{
+    root: {
+      'aria-label': 'Preparing upload',
+    },
+  }}
+/>;
 ```
 
 Use LoadingIndicator for short waits where measured progress is unavailable. Use ProgressIndicator
@@ -22,7 +49,16 @@ Combine `type="linear"`, `appearance="wavy"` and `variant="indeterminate"` to sh
 instead of flat bars. No value is needed:
 
 ```tsx
-<ProgressIndicator type="linear" appearance="wavy" variant="indeterminate" aria-label="Searching for flights" />
+<ProgressIndicator
+  type="linear"
+  appearance="wavy"
+  variant="indeterminate"
+  slotProps={{
+    root: {
+      'aria-label': 'Searching for flights',
+    },
+  }}
+/>
 ```
 
 Precompiled styles load automatically from the component import.
@@ -46,7 +82,7 @@ reduced motion keeps a visible static wave. Colors inherit from ThemeProvider.
 
 Explicit determinate mode requires a numeric value. Finite values are clamped; NaN, infinities,
 invalid ranges and unsupported thicknesses are rejected. The root span forwards ref, DOM props,
-className and style. Linear container height is 4/8px flat or 10/14px wavy. Linear values are actual viewport percentages; track gaps stay 4px and wave tiles stay 40px
+className and style from `slotProps.root`. Linear container height is 4/8px flat or 10/14px wavy. Linear values are actual viewport percentages; track gaps stay 4px and wave tiles stay 40px
 (20px indeterminate) regardless of width. Circular SVG stroke, wavelength and gap scale with diameter.
 This is an explicit responsive web adaptation of native dp measurements.
 
@@ -59,8 +95,8 @@ progress to retain a stable empty/complete state.
 
 ## Accessibility and server boundaries
 
-Provide aria-label or aria-labelledby; the TypeScript contract requires a name or explicit
-aria-hidden={true} for decorative use. Indeterminate mode omits aria-valuenow, while determinate
+Provide aria-label or aria-labelledby in `slotProps.root`; the TypeScript contract requires a name
+or explicit `aria-hidden: true` in that slot for decorative use. Indeterminate mode omits aria-valuenow, while determinate
 mode reports the clamped value and actual min/max. aria-valuetext can supply localized text.
 The component creates no live region and is not interactive/focusable by default. Apply aria-busy
 and loading announcements to the relevant application region rather than announcing every frame.
@@ -73,7 +109,7 @@ fallbacks render without hydration. There are no keyboard/focus interactions to 
 
 Active ink uses primary and the remaining track uses secondaryContainer. ThemeProvider supplies
 light/dark/nested colors. CSS overrides are `--md-progress-active-color`,
-`--md-progress-track-color`, and `--md-progress-size`. Component style/size props can override layout.
+`--md-progress-track-color`, and `--md-progress-size`. `slotProps.root.style` and the own size prop can override layout.
 Value changes transition linear widths and circular dash ranges through the theme's fast effects curve.
 
 Linear waves use precompiled tiled SVG masks moved by native CSS. Circular waves are sampled

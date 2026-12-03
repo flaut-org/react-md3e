@@ -1,12 +1,17 @@
 'use client';
 
-import { useContext, useId } from 'react';
+import { createElement, useContext, useId } from 'react';
 import { Collapsible } from '@base-ui/react/collapsible';
 import { useListActionNavigation } from '../../../../internal/hooks/use-list-action-navigation.hook';
+import { mergeSlotProps } from '../../../../internal/slots/merge-slot-props';
+import { mergeSlotRefs } from '../../../../internal/slots/merge-slot-refs';
+import { createSlotElement, renderSlotElement } from '../../../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../../../internal/slots/resolve-slot-props';
 import { ListSelectionContext } from '../../contexts/list-selection.context';
 import { ListItemContent } from '../../../list-item-content/list-item-content.component';
 import { getListItemLines } from '../../../list-item-content/get-list-item-lines.helper';
 import { listItem } from '../list-item.styles';
+import { listItemContentSlotProps } from '../list-item-slots';
 import { ActionListControl } from './action-list-control/action-list-control.component';
 import {
   listActionRow,
@@ -15,7 +20,7 @@ import {
   listExpandPanel,
   listExpandContent,
 } from './action-list-item.styles';
-import type { ActionListItemProps, ExpandableListItemProps } from '../list-item.types';
+import type { ActionListItemProps, ExpandableListItemProps, ListItemOwnerState } from '../list-item.types';
 
 export function ActionListItem({
   action,
@@ -34,89 +39,115 @@ export function ActionListItem({
   trailingKind,
   lines,
   divider = false,
-  className,
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
-  'aria-describedby': ariaDescribedBy,
-  ...domProps
+  slots,
+  slotProps,
 }: ActionListItemProps | ExpandableListItemProps) {
   const group = useContext(ListSelectionContext);
   const generatedId = useId();
   const navigationRef = useListActionNavigation();
   const content = { primary, secondary, overline, children, leading, leadingKind, trailing, trailingKind, lines };
-  const triggerId = `${domProps.id ?? generatedId}-trigger`;
-  const panelId = expansion?.panelProps?.id ?? `${domProps.id ?? generatedId}-panel`;
-  const primaryAction = {
-    'aria-label': ariaLabel,
-    'aria-labelledby': ariaLabelledBy,
-    'aria-describedby': ariaDescribedBy,
-    ...action,
-    ...(expansion ? { id: triggerId } : {}),
+  const initialState: ListItemOwnerState = {
+    kind: expansion ? 'expandable' : 'action',
+    value: undefined,
+    lines: getListItemLines(content),
+    divider,
+    disabled,
+    readOnly: false,
+    disableRipple,
+    selected: false,
+    expanded: false,
   };
 
   if (group) {
     throw new TypeError('Action and expandable ListItem rows require a List without selection.');
   }
 
-  const row = (
-    <div
-      ref={navigationRef}
-      className={listActionRow}
-      data-md3-list-item-actions=""
-      data-lines={getListItemLines(content)}
-    >
-      {leadingAction != null && (
-        <span className={listActionSlot} data-action-position="start" inert={disabled}>
-          {leadingAction}
-        </span>
-      )}
+  const renderRow = (ownerState: ListItemOwnerState, triggerId?: string, panelId?: string) => {
+    const rowProps = resolveSlotProps(slotProps?.actionRow, ownerState);
+    const indicator = expansion
+      ? createSlotElement(
+          slots?.expansionIndicator ?? 'span',
+          {
+            ...mergeSlotProps<'span'>(
+              { className: listExpandIcon },
+              resolveSlotProps(slotProps?.expansionIndicator, ownerState),
+            ),
+            'aria-hidden': true,
+            'data-md3-list-expand-icon': '',
+          },
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="m7.41 8.59 4.59 4.58 4.59-4.58L18 10l-6 6-6-6z" />
+          </svg>,
+        )
+      : undefined;
+
+    return createSlotElement(
+      slots?.actionRow ?? 'div',
+      {
+        ...mergeSlotProps<'div'>({ className: listActionRow }, rowProps),
+        'ref': mergeSlotRefs(navigationRef, rowProps?.ref),
+        'data-md3-list-item-actions': '',
+        'data-lines': ownerState.lines,
+      },
+      leadingAction != null &&
+        createSlotElement(
+          slots?.leadingAction ?? 'span',
+          {
+            ...mergeSlotProps<'span'>(
+              { className: listActionSlot },
+              resolveSlotProps(slotProps?.leadingAction, ownerState),
+            ),
+            'data-action-position': 'start',
+            'inert': disabled,
+          },
+          leadingAction,
+        ),
       <ActionListControl
-        action={primaryAction}
+        action={expansion ? { id: triggerId } : action}
         expanding={Boolean(expansion)}
-        controlsId={expansion ? panelId : undefined}
+        controlsId={panelId}
         disabled={disabled}
         disableRipple={disableRipple}
+        ownerState={ownerState}
+        slots={slots}
+        slotProps={slotProps}
       >
         <ListItemContent
           {...content}
-          indicator={
-            expansion ? (
-              <span className={listExpandIcon} aria-hidden="true" data-md3-list-expand-icon="">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="m7.41 8.59 4.59 4.58 4.59-4.58L18 10l-6 6-6-6z" />
-                </svg>
-              </span>
-            ) : undefined
-          }
+          slots={slots}
+          slotProps={listItemContentSlotProps(slotProps, ownerState)}
+          indicator={indicator}
         />
-      </ActionListControl>
-      {trailingAction != null && (
-        <span className={listActionSlot} data-action-position="end" inert={disabled}>
-          {trailingAction}
-        </span>
-      )}
-    </div>
-  );
-  const attributes = {
-    'className': [listItem, className].filter(Boolean).join(' '),
+      </ActionListControl>,
+      trailingAction != null &&
+        createSlotElement(
+          slots?.secondaryAction ?? 'span',
+          {
+            ...mergeSlotProps<'span'>(
+              { className: listActionSlot },
+              resolveSlotProps(slotProps?.secondaryAction, ownerState),
+            ),
+            'data-action-position': 'end',
+            'inert': disabled,
+          },
+          trailingAction,
+        ),
+    );
+  };
+  const rootAttributes = {
     'data-md3-list-item': '',
     'data-actionable': 'true',
     'data-divider': divider,
-    'data-lines': getListItemLines(content),
+    'data-lines': initialState.lines,
     'data-disabled': disabled,
   } as const;
 
   if (expansion) {
-    const { panelProps = {} } = expansion;
-
     return (
       <Collapsible.Root
-        render={<li {...domProps} />}
-        {...attributes}
         open={expansion.open}
         defaultOpen={expansion.defaultOpen}
         disabled={disabled}
-        data-expandable="true"
         onOpenChange={(open, details) => {
           const prevented = details.event.defaultPrevented;
 
@@ -127,25 +158,74 @@ export function ActionListItem({
             details.cancel();
           }
         }}
-      >
-        {row}
-        <Collapsible.Panel
-          {...panelProps}
-          id={panelId}
-          keepMounted={expansion.keepMounted}
-          className={[listExpandPanel, panelProps.className].filter(Boolean).join(' ')}
-          data-md3-list-expand-panel=""
-          render={(props, state) => <div {...props} inert={!state.open} aria-hidden={!state.open || undefined} />}
-        >
-          <div className={listExpandContent}>{expansion.content}</div>
-        </Collapsible.Panel>
-      </Collapsible.Root>
+        render={(attributes, state) => {
+          const ownerState = { ...initialState, expanded: state.open };
+          const rootProps = mergeSlotProps<'li'>(
+            { className: listItem },
+            resolveSlotProps(slotProps?.root, ownerState),
+          );
+          const legacyPanelProps = expansion.panelProps ?? {};
+          const panelSlotProps = resolveSlotProps(slotProps?.expansionPanel, ownerState);
+          const panelProps = mergeSlotProps<'div'>(
+            mergeSlotProps<'div'>({ className: listExpandPanel }, legacyPanelProps),
+            panelSlotProps,
+          );
+          const triggerId = `${rootProps.id ?? generatedId}-trigger`;
+          const panelId = panelProps.id ?? `${rootProps.id ?? generatedId}-panel`;
+          const panel = (
+            <Collapsible.Panel
+              {...panelProps}
+              ref={mergeSlotRefs(legacyPanelProps.ref, panelSlotProps?.ref)}
+              id={panelId}
+              keepMounted={expansion.keepMounted}
+              data-md3-list-expand-panel=""
+              render={(panelAttributes, panelState) =>
+                renderSlotElement(
+                  createElement(slots?.expansionPanel ?? 'div', {
+                    'inert': !panelState.open,
+                    'aria-hidden': !panelState.open || undefined,
+                  }),
+                  panelAttributes,
+                )
+              }
+            >
+              {createSlotElement(
+                slots?.expansionContent ?? 'div',
+                mergeSlotProps<'div'>(
+                  { className: listExpandContent },
+                  resolveSlotProps(slotProps?.expansionContent, ownerState),
+                ),
+                expansion.content,
+              )}
+            </Collapsible.Panel>
+          );
+
+          return renderSlotElement(
+            createElement(
+              slots?.root ?? 'li',
+              {
+                ...rootProps,
+                ...rootAttributes,
+                'data-expandable': 'true',
+                'data-open': state.open ? '' : undefined,
+                'data-closed': state.open ? undefined : '',
+              },
+              renderRow(ownerState, triggerId, panelId),
+              panel,
+            ),
+            attributes,
+          );
+        }}
+      />
     );
   }
 
-  return (
-    <li {...domProps} {...attributes}>
-      {row}
-    </li>
+  return createSlotElement(
+    slots?.root ?? 'li',
+    {
+      ...mergeSlotProps<'li'>({ className: listItem }, resolveSlotProps(slotProps?.root, initialState)),
+      ...rootAttributes,
+    },
+    renderRow(initialState),
   );
 }

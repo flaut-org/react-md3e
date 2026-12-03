@@ -12,4 +12,13 @@ export type {
   ToolbarScrollTarget,
   ToolbarOverflowProps,
   ToolbarOverflowAction,
+  ToolbarOwnerState,
+  ToolbarSlots,
+  ToolbarSlotProps,
+  ToolbarRootSlotProps,
+  ToolbarControlsSlotProps,
+  ToolbarOverflowOwnerState,
+  ToolbarOverflowActionOwnerState,
+  ToolbarOverflowSlots,
+  ToolbarOverflowSlotProps,
 } from './toolbar.types';

@@ -1,4 +1,5 @@
-import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import type { SlotPropsMap, Slots } from '../../internal/slots/slots.types';
 
 export type AppBarVariant = 'search' | 'small' | 'mediumFlexible' | 'largeFlexible';
 export type AppBarPosition = 'fixed' | 'absolute' | 'sticky' | 'static' | 'relative';
@@ -6,7 +7,28 @@ export type AppBarTitleAlign = 'start' | 'center';
 export type AppBarScrollBehavior = 'none' | 'pinned' | 'enterAlways' | 'exitUntilCollapsed';
 export type AppBarScrollTarget = HTMLElement | Window | (() => HTMLElement | Window | null);
 
-export interface AppBarProps extends Omit<ComponentPropsWithRef<'header'>, 'title'> {
+interface AppBarElements {
+  readonly root: 'header';
+  readonly navigationIcon: 'div';
+  readonly actions: 'div';
+  readonly title: 'div';
+  readonly subtitle: 'div';
+}
+
+export type AppBarSlots = Slots<AppBarElements>;
+
+/** Configuration state; automatic scroll progress stays in the private DOM controller. */
+export interface AppBarOwnerState extends Omit<AppBarProps, 'slots' | 'slotProps'> {
+  readonly variant: AppBarVariant;
+  readonly position: AppBarPosition;
+  readonly titleAlign: AppBarTitleAlign;
+  readonly scrollBehavior: AppBarScrollBehavior;
+  readonly hasSubtitle: boolean;
+}
+
+export type AppBarSlotProps = SlotPropsMap<AppBarElements, AppBarOwnerState>;
+
+export interface AppBarProps {
   readonly title?: ReactNode;
   readonly subtitle?: ReactNode;
   readonly navigationIcon?: ReactNode;
@@ -22,4 +44,6 @@ export interface AppBarProps extends Omit<ComponentPropsWithRef<'header'>, 'titl
   readonly scrollTarget?: AppBarScrollTarget;
   /** Overrides the automatically derived MD3 surface/elevation state. */
   readonly scrolled?: boolean | undefined;
+  readonly slots?: AppBarSlots;
+  readonly slotProps?: AppBarSlotProps;
 }

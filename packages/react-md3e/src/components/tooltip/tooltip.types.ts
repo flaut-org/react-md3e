@@ -1,4 +1,5 @@
-import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
+import type { SlotProps, SlotPropsMap, SlotPropsValue, Slots } from '../../internal/slots/slots.types';
 
 export type TooltipPlacement =
   | 'top'
@@ -15,7 +16,7 @@ export type TooltipPlacement =
   | 'right-end';
 export type TooltipVariant = 'plain' | 'rich';
 
-interface CommonTooltipProps extends Omit<ComponentPropsWithRef<'div'>, 'title' | 'children' | 'role' | 'aria-modal'> {
+interface CommonTooltipProps {
   /** Rendered by React without string conversion. Empty content disables the tooltip; zero is visible. */
   readonly title: ReactNode;
   /** One element forwarding its received props and ref. Give the trigger its own accessible name. */
@@ -35,7 +36,66 @@ interface CommonTooltipProps extends Omit<ComponentPropsWithRef<'div'>, 'title' 
   readonly offset?: number;
   readonly disabled?: boolean;
   readonly container?: HTMLElement | null | (() => HTMLElement | null);
+  /** Portal, positioned wrapper, popup, caret and Material content wrappers. */
+  readonly slots?: TooltipSlots;
 }
+
+interface TooltipElements {
+  readonly root: 'div';
+  readonly popper: 'div';
+  readonly tooltip: 'div';
+  readonly arrow: 'div';
+  readonly headline: 'div';
+  readonly body: 'div';
+  readonly actions: 'div';
+}
+
+interface TooltipPropElements extends TooltipElements {
+  readonly trigger: 'button';
+}
+
+/** The child element is the trigger replacement API. The transition remains CSS-owned. */
+export type TooltipSlots = Slots<TooltipElements>;
+
+/** Current accepted state and resolved own defaults; primitive lifecycle details stay private. */
+export type TooltipOwnerState = Omit<
+  CommonTooltipProps,
+  | 'slots'
+  | 'open'
+  | 'disabled'
+  | 'placement'
+  | 'enterDelay'
+  | 'leaveDelay'
+  | 'enterTouchDelay'
+  | 'leaveTouchDelay'
+  | 'disableTouchListener'
+  | 'arrow'
+  | 'offset'
+> & {
+  readonly variant: TooltipVariant;
+  readonly headline?: ReactNode;
+  readonly actions?: ReactNode;
+  readonly open: boolean;
+  readonly disabled: boolean;
+  readonly persistent: boolean;
+  readonly placement: TooltipPlacement;
+  readonly enterDelay: number;
+  readonly leaveDelay: number;
+  readonly enterTouchDelay: number;
+  readonly leaveTouchDelay: number;
+  readonly disableTouchListener: boolean;
+  readonly disableInteractive: boolean;
+  readonly disableHoverablePopup: boolean;
+  readonly arrow: boolean;
+  readonly offset: number;
+};
+
+/** The plain/rich variant owns popup semantics. Raw accessible naming attributes belong here. */
+export type TooltipTooltipSlotProps = Omit<SlotProps<'div'>, 'role' | 'aria-modal'>;
+
+export type TooltipSlotProps = Omit<SlotPropsMap<TooltipPropElements, TooltipOwnerState>, 'tooltip'> & {
+  readonly tooltip?: SlotPropsValue<TooltipTooltipSlotProps, TooltipOwnerState>;
+};
 
 interface PlainTooltipProps {
   readonly variant?: 'plain';
@@ -46,12 +106,18 @@ interface PlainTooltipProps {
   readonly headline?: never;
   readonly actions?: never;
   readonly persistent?: never;
+  readonly slotProps?: TooltipSlotProps;
 }
 
+type AccessibleName =
+  | { readonly 'aria-label': string; readonly 'aria-labelledby'?: string }
+  | { readonly 'aria-label'?: string; readonly 'aria-labelledby': string };
+type NamedTooltipSlotProps = Omit<TooltipSlotProps, 'tooltip'> & {
+  readonly tooltip: SlotPropsValue<TooltipTooltipSlotProps & AccessibleName, TooltipOwnerState>;
+};
 type RichTooltipName =
-  | { readonly 'headline': ReactNode; readonly 'aria-label'?: string; readonly 'aria-labelledby'?: string }
-  | { readonly 'headline'?: ReactNode; readonly 'aria-label': string; readonly 'aria-labelledby'?: string }
-  | { readonly 'headline'?: ReactNode; readonly 'aria-label'?: string; readonly 'aria-labelledby': string };
+  | { readonly headline: ReactNode; readonly slotProps?: TooltipSlotProps }
+  | { readonly headline?: ReactNode; readonly slotProps: NamedTooltipSlotProps };
 
 type RichTooltipProps = RichTooltipName & {
   readonly variant: 'rich';

@@ -1,11 +1,35 @@
-import type { ComponentPropsWithRef, ReactElement } from 'react';
+import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
+import type { SlotPropsMap, Slots } from '../../internal/slots/slots.types';
 
-export interface CollapsibleProps extends Omit<ComponentPropsWithRef<'div'>, 'onChange'> {
+interface CollapsibleElements {
+  readonly root: 'div';
+  readonly wrapper: 'div';
+  readonly wrapperInner: 'div';
+}
+
+export interface CollapsibleOwnerState {
+  readonly open: boolean;
+  readonly disabled: boolean;
+  readonly keepMounted: boolean;
+}
+
+export type CollapsibleSlots = Slots<CollapsibleElements>;
+export type CollapsibleSlotProps = SlotPropsMap<
+  CollapsibleElements & { readonly trigger: 'button' },
+  CollapsibleOwnerState
+>;
+
+export interface CollapsibleProps {
+  readonly children?: ReactNode;
   readonly open?: boolean;
   readonly defaultOpen?: boolean;
   readonly onOpenChange?: (open: boolean, event: Event) => void | boolean;
+  /** A native button or a component forwarding native button props and ref. */
   readonly trigger?: ReactElement;
   readonly disabled?: boolean;
   readonly keepMounted?: boolean;
+  /** Legacy panel decorations. New wrapper slot props take ordinary-attribute precedence. */
   readonly panelProps?: ComponentPropsWithRef<'div'>;
+  readonly slots?: CollapsibleSlots;
+  readonly slotProps?: CollapsibleSlotProps;
 }

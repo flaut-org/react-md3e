@@ -1,5 +1,9 @@
 # Dialog
 
+Native DOM props now belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/dialog.md) for the current
+own-prop contract, native routing, replacement parts and documented adaptations.
+
 A controlled MD3 modal built on Base UI Dialog. Compose the familiar DialogTitle, DialogContent,
 DialogContentText, and DialogActions parts. The modal owns focus and dismissal behavior; its CSS is
 compiled at build time and inherits ThemeProvider tokens without client theme context.
@@ -15,17 +19,39 @@ export function SaveCollection() {
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Save collection</Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setOpen(true),
+          },
+        }}
+      >
+        Save collection
+      </Button>
       <Dialog open={open} onClose={() => setOpen(false)}>
         <DialogTitle>Save this collection?</DialogTitle>
         <DialogContent>
           <DialogContentText>Keep your favorite journeys together.</DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button variant="text" onClick={() => setOpen(false)}>
+          <Button
+            variant="text"
+            slotProps={{
+              root: {
+                onClick: () => setOpen(false),
+              },
+            }}
+          >
             Cancel
           </Button>
-          <Button variant="text" onClick={() => setOpen(false)}>
+          <Button
+            variant="text"
+            slotProps={{
+              root: {
+                onClick: () => setOpen(false),
+              },
+            }}
+          >
             Save
           </Button>
         </DialogActions>
@@ -41,19 +67,19 @@ than adding English text or an implicit close control.
 
 ## API
 
-| Dialog prop                                        | Contract                                                                                                        |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `open`                                             | Required controlled boolean                                                                                     |
-| `onClose(event, reason)`                           | Request to close, with native Event and backdropClick / escapeKeyDown                                           |
-| `fullScreen`                                       | Full viewport layout; default false; use for compact-screen tasks                                               |
-| `fullWidth`                                        | Fill the available width up to the MD3 maximum; default false                                                   |
-| `scroll`                                           | paper (default): content scrolls, title/actions remain pinned; body: portal viewport scrolls                    |
-| `keepMounted`                                      | Retain hidden DOM and form state after closing; default false                                                   |
-| `disableEscapeKeyDown`                             | Suppress Escape close requests; default false                                                                   |
-| `initialFocus`, `finalFocus`                       | Boolean or React ref to an HTMLElement; default Base UI focus behavior                                          |
-| `container`                                        | Portal host HTMLElement or callback returning one; null selects the default scope                               |
-| `role`                                             | alertdialog by default for basic prompts, dialog for full-screen tasks; explicitly choose dialog for rich forms |
-| `ref`, `className`, `style`, native div/ARIA props | Apply to the popup surface                                                                                      |
+| Dialog prop                                                  | Contract                                                                                                        |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `open`                                                       | Required controlled boolean                                                                                     |
+| `onClose(event, reason)`                                     | Request to close, with native Event and backdropClick / escapeKeyDown                                           |
+| `fullScreen`                                                 | Full viewport layout; default false; use for compact-screen tasks                                               |
+| `fullWidth`                                                  | Fill the available width up to the MD3 maximum; default false                                                   |
+| `scroll`                                                     | paper (default): content scrolls, title/actions remain pinned; body: portal viewport scrolls                    |
+| `keepMounted`                                                | Retain hidden DOM and form state after closing; default false                                                   |
+| `disableEscapeKeyDown`                                       | Suppress Escape close requests; default false                                                                   |
+| `initialFocus`, `finalFocus`                                 | Boolean or React ref to an HTMLElement; default Base UI focus behavior                                          |
+| `container`                                                  | Portal host HTMLElement or callback returning one; null selects the default scope                               |
+| `role`                                                       | alertdialog by default for basic prompts, dialog for full-screen tasks; explicitly choose dialog for rich forms |
+| `slotProps.paper` native attributes, events, class/style/ref | Apply to the popup surface                                                                                      |
 
 `onClose` never changes `open` for the consumer. Ignore a request to veto it, or update application
 state to close. Explicit Cancel, Save, or close-icon actions update state themselves, as in MUI;
@@ -66,14 +92,14 @@ they do not synthesize a backdrop or Escape reason. The modal always has `aria-m
 | DialogContentText | Native p registered as the accessible description                                                                |
 | DialogActions     | Trailing actions, 8px gap; wrapped/stacked layouts place the confirming action visually above dismissive actions |
 
-Parts accept native DOM props, className/style, and React 19 refs. Render one DialogTitle and one
+Parts accept native DOM props, className/style, and React 19 refs through their `slotProps.root`. Render one DialogTitle and one
 short DialogContentText description per modal, or supply explicit aria-label / aria-labelledby /
 aria-describedby on Dialog. Use ordinary paragraphs and sections for additional or complex content
 so it is not announced as one long description. DialogTitle's icon is decorative, 24px, and uses
 secondary; with an icon the basic headline is centered.
 
 Place dismissive actions before confirming actions in DOM order. Actions wrap onto reversed rows
-when space is insufficient; stacked forces that vertical layout for longer labels. There are no MUI maxWidth breakpoint aliases, slots/slotProps, transition components, runtime
+when space is insufficient; stacked forces that vertical layout for longer labels. There are no MUI maxWidth breakpoint aliases, transition components, runtime
 sx, non-modal mode, or gesture handling in this implementation.
 
 ## Theme, portal, and server boundary

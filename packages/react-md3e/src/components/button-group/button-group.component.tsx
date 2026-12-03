@@ -3,9 +3,12 @@
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { useInheritedDirection } from '../../internal/hooks/use-inherited-direction.hook';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { ButtonGroupContext } from './contexts/button-group.context';
 import { buttonGroupRoot } from './button-group.styles';
-import type { ButtonGroupProps } from './button-group.types';
+import type { ButtonGroupOwnerState, ButtonGroupProps } from './button-group.types';
 
 const values = (value: string | readonly string[] | null | undefined) =>
   typeof value === 'string' ? [value] : (value ?? []);
@@ -18,21 +21,40 @@ export function ButtonGroup({
   allowEmpty = false,
   fullWidth = false,
   orientation = 'horizontal',
-  className,
+  children,
+  slots,
+  slotProps,
   ...props
 }: ButtonGroupProps) {
-  const { selectionMode = 'single', value, defaultValue, onChange, ...domProps } = props;
-  const { anchorRef, direction } = useInheritedDirection(domProps.dir);
+  const { selectionMode = 'single', value, defaultValue, onChange } = props;
+  const ownerState: ButtonGroupOwnerState = {
+    children,
+    variant,
+    size,
+    buttonVariant,
+    disabled,
+    allowEmpty,
+    fullWidth,
+    orientation,
+    selectionMode,
+    value,
+    defaultValue,
+    onChange,
+  };
+  const rootProps = mergeSlotProps<'div'>(
+    { className: buttonGroupRoot },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
+  const { anchorRef, direction } = useInheritedDirection(rootProps.dir);
   const config = { size, variant: buttonVariant, disabled, selectionMode };
   const attributes = {
-    'className': [buttonGroupRoot, className].filter(Boolean).join(' '),
     'data-md3-button-group': '',
     'data-group-variant': variant,
     'data-orientation': orientation,
     'data-full-width': fullWidth,
   } as const;
 
-  if (!domProps['aria-label']?.trim() && !domProps['aria-labelledby']?.trim()) {
+  if (!rootProps['aria-label']?.trim() && !rootProps['aria-labelledby']?.trim()) {
     throw new TypeError('ButtonGroup requires an accessible name.');
   }
 
@@ -41,16 +63,26 @@ export function ButtonGroup({
       <span hidden ref={anchorRef} />
       <ButtonGroupContext value={config}>
         {selectionMode === 'none' ? (
-          <div {...domProps} {...attributes} role="group" />
+          createSlotElement(slots?.root ?? 'div', { ...rootProps, ...attributes, role: 'group' }, children)
         ) : (
           <ToggleGroup
-            {...domProps}
+            {...rootProps}
             {...attributes}
             value={value === undefined ? undefined : values(value)}
             defaultValue={values(defaultValue)}
             multiple={selectionMode === 'multiple'}
             disabled={disabled}
             orientation={orientation}
+            render={(primitiveProps, state) =>
+              createSlotElement(slots?.root ?? 'div', {
+                ...primitiveProps,
+                ...attributes,
+                'role': 'group',
+                'data-disabled': state.disabled ? '' : undefined,
+                'data-multiple': state.multiple ? '' : undefined,
+                'data-orientation': state.orientation,
+              })
+            }
             onValueChange={(next, details) => {
               if (!allowEmpty && selectionMode === 'single' && next.length === 0) {
                 details.cancel();
@@ -71,9 +103,13 @@ export function ButtonGroup({
                 }
               }
             }}
-          />
+          >
+            {children}
+          </ToggleGroup>
         )}
       </ButtonGroupContext>
     </DirectionProvider>
   );
 }
+
+registerSlotComponent(ButtonGroup);

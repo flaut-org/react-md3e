@@ -1,0 +1,18 @@
+.root {
+  display: grid;
+  gap: 32px;
+  max-inline-size: 640px;
+  margin-block: 32px 48px;
+  padding-inline: 24px;
+}
+
+.scaled {
+  --md-sys-typescale-label-large-size: 28px;
+  --md-sys-typescale-label-large-line-height: 40px;
+
+  inline-size: 280px;
+}
+
+.unlabelled {
+  padding-block-start: 64px;
+}

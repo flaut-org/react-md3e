@@ -1,7 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import type { ReactNode } from 'react';
+import type { ElementType, ReactNode } from 'react';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { createSlotElement } from '../../../internal/slots/render-slot-element';
+import type { SlotProps } from '../../../internal/slots/slots.types';
 import { calendarTransition } from '../calendar.styles';
 
 interface CalendarTransitionProps {
@@ -9,6 +12,8 @@ interface CalendarTransitionProps {
   readonly order: number;
   readonly reduceAnimations: boolean;
   readonly className?: string | undefined;
+  readonly root?: ElementType | undefined;
+  readonly rootProps?: SlotProps<'div'> | undefined;
   readonly children: ReactNode;
 }
 
@@ -18,6 +23,8 @@ export function CalendarTransition({
   order,
   reduceAnimations,
   className,
+  root,
+  rootProps,
   children,
 }: CalendarTransitionProps) {
   const [frame, setFrame] = useState({
@@ -43,31 +50,31 @@ export function CalendarTransition({
     });
   }
 
-  return (
-    <div
-      className={[calendarTransition, className].filter(Boolean).join(' ')}
-      data-direction={frame.direction}
-      data-reduce={reduceAnimations}
-      data-active={frame.active}
-      data-md3-calendar-transition=""
-      role="presentation"
-    >
-      {frame.previous && (
-        <div key={`previous-${frame.key}`} data-calendar-previous="" inert aria-hidden="true">
-          {frame.previous}
-        </div>
-      )}
-      <div
-        key={transitionKey}
-        data-calendar-current=""
-        onAnimationEnd={(event) => {
-          if (event.target === event.currentTarget && event.animationName.startsWith('md3-calendar-enter')) {
-            setFrame((current) => ({ ...current, previous: null, active: false }));
-          }
-        }}
-      >
-        {children}
+  return createSlotElement(
+    root ?? 'div',
+    {
+      ...mergeSlotProps<'div'>({ className: [calendarTransition, className].filter(Boolean).join(' ') }, rootProps),
+      'data-direction': frame.direction,
+      'data-reduce': reduceAnimations,
+      'data-active': frame.active,
+      'data-md3-calendar-transition': '',
+      'role': 'presentation',
+    },
+    frame.previous && (
+      <div key={`previous-${frame.key}`} data-calendar-previous="" inert aria-hidden="true">
+        {frame.previous}
       </div>
-    </div>
+    ),
+    <div
+      key={transitionKey}
+      data-calendar-current=""
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget && event.animationName.startsWith('md3-calendar-enter')) {
+          setFrame((current) => ({ ...current, previous: null, active: false }));
+        }
+      }}
+    >
+      {children}
+    </div>,
   );
 }

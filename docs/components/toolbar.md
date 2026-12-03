@@ -1,5 +1,9 @@
 # Toolbar
 
+The [Toolbar slot contract](../slots/toolbar.md) and
+[ToolbarOverflow slot contract](../slots/toolbar-overflow.md) describe native targets,
+owner-state callbacks, existing replacement parts and Material UI adaptations.
+
 Toolbar implements MD3 Expressive docked and floating action panels. Import `Toolbar` and
 `ToolbarOverflow` from the root or `/toolbar`. CSS loads automatically; `/toolbar/styles.css`
 is the compatibility entry. It is independent of AppBar and does not add MUI's AppBar spacer.
@@ -8,8 +12,22 @@ Existing AppBar APIs are unchanged. The library has no separate BottomAppBar API
 ```tsx
 import { Toolbar, IconButton, Divider, Button, Fab } from '@flaut-travel/react-md3e';
 
-<Toolbar aria-label="Document actions" primaryAction={<Button>Publish</Button>}>
-  <IconButton variant="standard" aria-label="Undo">
+<Toolbar
+  primaryAction={<Button>Publish</Button>}
+  slotProps={{
+    root: {
+      'aria-label': 'Document actions',
+    },
+  }}
+>
+  <IconButton
+    variant="standard"
+    slotProps={{
+      root: {
+        'aria-label': 'Undo',
+      },
+    }}
+  >
     ↶
   </IconButton>
   <Divider orientation="vertical" flexItem />
@@ -20,13 +38,42 @@ import { Toolbar, IconButton, Divider, Button, Fab } from '@flaut-travel/react-m
   variant="floating"
   color="vibrant"
   orientation="vertical"
-  aria-label="Canvas tools"
-  fab={<Fab aria-label="Create">+</Fab>}
+  fab={
+    <Fab
+      slotProps={{
+        root: {
+          'aria-label': 'Create',
+        },
+      }}
+    >
+      +
+    </Fab>
+  }
+  slotProps={{
+    root: {
+      'aria-label': 'Canvas tools',
+    },
+  }}
 >
-  <IconButton variant="standard" aria-label="Draw">
+  <IconButton
+    variant="standard"
+    slotProps={{
+      root: {
+        'aria-label': 'Draw',
+      },
+    }}
+  >
     D
   </IconButton>
-  <IconButton variant="tonal" selected aria-label="Select">
+  <IconButton
+    variant="tonal"
+    selected
+    slotProps={{
+      root: {
+        'aria-label': 'Select',
+      },
+    }}
+  >
     S
   </IconButton>
 </Toolbar>;
@@ -54,9 +101,11 @@ import { Toolbar, IconButton, Divider, Button, Fab } from '@flaut-travel/react-m
 | `scrollTarget`                      | Element/window or resolver returning either after hydration. Defaults to nearest vertically scrolling ancestor, then window.                                         |
 | `scrollThreshold`                   | Positive finite directional distance, default 40px from AndroidX                                                                                                     |
 | `keyboardNavigation`, `loopFocus`   | Both true by default. False navigation renders a passive named `group` with ordinary native tab order.                                                               |
-| Native props/ref                    | Div attributes, accessible name, `dir`, className, style, event handlers and outer placement-frame ref                                                               |
+| `slotProps.root` native props/ref   | Div attributes, accessible name, `dir`, className, style, event handlers and outer placement-frame ref                                                               |
 
-Supply a nonempty `aria-label` or `aria-labelledby`. Both TypeScript variants reject incompatible
+Supply a nonempty `aria-label` or `aria-labelledby` in `slotProps.root`; its name is routed to the
+actual inner toolbar/group. `slotProps.controls` decorates that interactive node directly.
+Both TypeScript variants reject incompatible
 docked/floating props. Runtime validation also rejects vertical docked panels, invalid thresholds
 and collapsed/collapse-on-scroll panels without a persistent primary action or FAB.
 
@@ -64,7 +113,11 @@ For viewport overlays use `position="fixed"`. For editor/panel overlays use `pos
 inside a positioned parent. Use static docked panels in documents, tables and editor layouts.
 Sticky top/bottom placement follows native CSS sticky rules. Horizontal floating panels leave 16px and vertical panels 24px around
 their containing block and account for top/bottom safe areas. CSS max sizes prevent their surface
-from filling the viewport; constrained vertical surfaces scroll locally. Extremely small parents
+from filling the viewport. Floating action groups retain their natural size instead of squeezing
+controls or painting their labels over adjacent groups. The existing surface scrolls locally when
+the expanded composition cannot fit, in either orientation and direction; keyboard focus reveals
+the corresponding control without scrolling the document. `ToolbarOverflow` still measures its own
+host against the available surface width to distribute actions into its menu. Extremely small parents
 must still accommodate an accessible 48px control plus padding. The application owns overlap
 between multiple overlays, z-index coordination and space reserved for fixed docked panels.
 
@@ -134,7 +187,14 @@ roles and contrast levels. No client color calculations or theme provider hooks 
 ## Overflow
 
 ```tsx
-<Toolbar variant="floating" aria-label="Document commands">
+<Toolbar
+  variant="floating"
+  slotProps={{
+    root: {
+      'aria-label': 'Document commands',
+    },
+  }}
+>
   <ToolbarOverflow
     label="More commands"
     actions={[
@@ -142,7 +202,14 @@ roles and contrast levels. No client color calculations or theme provider hooks 
         id: 'share',
         priority: 2,
         control: (
-          <Button variant="text" onClick={share}>
+          <Button
+            variant="text"
+            slotProps={{
+              root: {
+                onClick: share,
+              },
+            }}
+          >
             Share
           </Button>
         ),

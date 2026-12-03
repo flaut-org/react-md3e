@@ -1,5 +1,8 @@
 # Tabs
 
+See the [Tabs](../slots/tabs.md), [TabList](../slots/tab-list.md), [Tab](../slots/tab.md) and
+[TabPanel](../slots/tab-panel.md) slot APIs for native props, callback state and Material UI adaptations.
+
 Material 3 primary and secondary tabs organize related content at the same level. The same geometry
 works with Material You and Expressive themes; the existing theme's motion scheme controls indicator
 springs. Import the family from the root or `/tabs` with automatic CSS loading, including ThemeProvider defaults.
@@ -8,7 +11,13 @@ springs. Import the family from the root or `/tabs` with automatic CSS loading, 
 import { Tabs, TabList, Tab, TabPanel } from '@flaut-travel/react-md3e/tabs';
 
 <Tabs defaultValue="flights">
-  <TabList aria-label="Travel search">
+  <TabList
+    slotProps={{
+      root: {
+        'aria-label': 'Travel search',
+      },
+    }}
+  >
     <Tab value="flights">Flights</Tab>
     <Tab value="hotels">Hotels</Tab>
   </TabList>
@@ -35,15 +44,15 @@ import { Tabs, TabList, Tab, TabPanel } from '@flaut-travel/react-md3e/tabs';
 | TabPanel | `value`                     | Required matching tab value.                                                                                                                      |
 | TabPanel | `keepMounted`               | false; inactive content unmounts. With true, it stays in the DOM with hidden semantics and retains local state.                                   |
 
-All parts accept native attributes, className, style and refs to their div/button elements. Tab
-always renders a type=button, so it does not submit a surrounding form. TabList requires aria-label
+Native attributes, className, style and refs belong in each part's `slotProps.root` (or the
+corresponding interior slot). Tab always renders a type=button, so it does not submit a surrounding form. TabList requires aria-label
 or aria-labelledby. Icon-only tabs require one of those names as well. Selection, panel roles and
 relationships belong to the components. Use explicit values for initial SSR selection; do not rely
 on registration fallback when a selected panel must appear before hydration.
 
 Base UI owns controlled/uncontrolled selection, roving focus, arrows, Home/End, disabled-item focus without activation,
 automatic fallback when a selected tab disappears or becomes disabled, and tab/panel ID relationships.
-Automatic fallback notifications cannot be canceled. User onClick/onFocus handlers can prevent Base
+Automatic fallback notifications cannot be canceled. Native onClick/onFocus handlers in `slotProps.root` can prevent Base
 UI activation. Prefer manual activation for slow or fetched content. The consumer owns data loading,
 routing and URL synchronization. Labels, panels and values must be composed within the same Tabs;
 nested Tabs keep independent selection and presentation. Keep Tab children inside their TabList.
@@ -60,7 +69,11 @@ Fixed rows truncate long labels; use scrollable rows to preserve longer labels a
 Tabs/TabList/Tab/TabPanel are interactive client entries with server-rendered markup and can be
 composed from RSC, including server/streamed panel children. Initial server markup has a static
 selected underline (24px primary fallback); Base UI's measured shared indicator replaces it after
-hydration. Panel ARIA associations settle when Base UI registers the parts. ThemeProvider stays
+hydration. Panel ARIA associations settle when Base UI registers the parts. Tab accepts a static root ID
+before registration; live root callbacks cannot change it. Base UI 1.9 always registers its own panel
+ID, so TabPanel rejects custom root IDs. Use data-testid/ref or a child-owned anchor for application
+targets; explicit panel aria-labelledby/aria-label remain supported. See the slot documents for this
+version-specific limit. ThemeProvider stays
 server-compatible. Geometry measurements set only a label-width variable; Base UI measures tab
 geometry. ResizeObserver tracks font/label width changes. Selection and focus reveal overflow only
 inside the owning list, avoiding ancestor page scrolling.

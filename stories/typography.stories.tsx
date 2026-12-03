@@ -51,7 +51,6 @@ const meta = {
       ],
     },
     align: { control: 'select', options: ['inherit', 'start', 'end', 'left', 'right', 'center', 'justify'] },
-    ref: { table: { disable: true } },
   },
   parameters: {
     docs: {
@@ -107,11 +106,25 @@ export const Emphasized: Story = { args: { variant: 'titleMedium', emphasized: t
 export const Truncated: Story = {
   args: {
     noWrap: true,
-    className: 'typography-truncated',
     children: 'A long destination name that should be truncated when the available width is limited.',
+    slotProps: {
+      root: {
+        className: 'typography-truncated',
+      },
+    },
   },
 };
-export const RightToLeft: Story = { args: { dir: 'rtl', align: 'start', children: 'ابحث عن رحلتك القادمة' } };
+export const RightToLeft: Story = {
+  args: {
+    align: 'start',
+    children: 'ابحث عن رحلتك القادمة',
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
+};
 export const Inherited: Story = {
   render: () => (
     <Typography component="p" variant="titleMedium">

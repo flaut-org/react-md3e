@@ -1,11 +1,15 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
-import { useMergedRefs } from '../../internal/hooks/use-merged-refs.hook';
+import type { MouseEvent, ReactNode } from 'react';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { SlotElement } from '../../internal/slots/slot-element.component';
 import { DateEntryInput } from './date-entry-input/date-entry-input.component';
 import type { TextFieldControl, TextFieldProps } from '../text-field';
-import { IconButton } from '../icon-button';
+import { DateEntryClearButton } from './date-entry-clear-button/date-entry-clear-button.component';
+import { mergeDateEntryFieldProps } from './date-entry-field-props';
+import type { DateEntryOwnerState, DateEntrySlots, DateEntrySlotProps } from './date-entry-slots.types';
 import { calendarBounds } from '../calendar/calendar-date';
 import type { RangePosition } from '../range-calendar/range-calendar.types';
 import { createDateFormat } from './date-entry-format';
@@ -34,8 +38,12 @@ export interface DateEntryProps {
   readonly startName?: string | undefined;
   readonly endName?: string | undefined;
   readonly clearable?: boolean | undefined;
+  /** Owner-supplied trailing control retained after consumer adornments. */
+  readonly trailingContent?: ReactNode;
   readonly onReset?: (() => void) | undefined;
   readonly resetKey?: number;
+  readonly slots?: DateEntrySlots | undefined;
+  readonly slotProps?: DateEntrySlotProps | undefined;
 }
 
 export function DateEntry({
@@ -53,8 +61,11 @@ export function DateEntry({
   startName,
   endName,
   clearable = false,
+  trailingContent,
   onReset,
   resetKey = 0,
+  slots = {},
+  slotProps = {},
 }: DateEntryProps) {
   const locale = rules.locale ?? 'en-US';
   const formatter = useMemo(() => createDateFormat(locale, format), [locale, format]);
@@ -73,14 +84,37 @@ export function DateEntry({
   }));
   const firstInput = useRef<TextFieldControl>(null);
   const secondInput = useRef<TextFieldControl>(null);
-  const mergedInput = useMergedRefs(firstInput, fieldProps.inputRef);
   const [initialToday] = useState(() => calendarBounds(rules).today);
   const stableRules = { ...rules, today: rules.today ?? initialToday };
   const valueError = validateDates(values, stableRules, fieldProps.required, shouldDisableDate);
   const parseError = editing.errors.find(Boolean) ?? null;
   const validationError = parseError ?? valueError;
   const message = validationError ? text.error(validationError, formatter.placeholder) : '';
-  const { name, ref, className, inputRef, InputProps, ...native } = fieldProps;
+  const { name, inputRef, ...native } = fieldProps;
+  const ownerState: DateEntryOwnerState = {
+    value: values[0] ?? null,
+    values,
+    position: 'start',
+    index: 0,
+    fieldType: multi ? 'multi-input' : 'single-input',
+    locale,
+    format: formatter.placeholder,
+    disabled: native.disabled ?? false,
+    readOnly: native.readOnly ?? false,
+    required: native.required ?? false,
+    fullWidth: native.fullWidth ?? false,
+    clearable,
+    error: Boolean(native.error || validationError),
+    validationError,
+  };
+  const rootProps = resolveSlotProps(slotProps.root, ownerState);
+  const lastIndex = editing.raw.length - 1;
+  const clearState: DateEntryOwnerState = {
+    ...ownerState,
+    index: lastIndex,
+    position: lastIndex === 0 ? 'start' : 'end',
+    value: values[lastIndex] ?? null,
+  };
 
   if (editing.key !== key || editing.formatKey !== formatKey) {
     const keepRaw = editing.publishedKey === key && editing.formatKey === formatKey;
@@ -131,76 +165,118 @@ export function DateEntry({
     setEditing({ key, formatKey, raw, errors, publishedKey: datesKey(next) });
     onValuesChange(next, { validationError: errors.find(Boolean) ?? error, source });
   };
+  const clearButtonProps =
+    clearable && !native.disabled && !native.readOnly ? resolveSlotProps(slotProps.clearButton, clearState) : undefined;
+  const clearIconProps =
+    clearable && !native.disabled && !native.readOnly ? resolveSlotProps(slotProps.clearIcon, clearState) : undefined;
   const clear =
     clearable && !native.disabled && !native.readOnly ? (
-      <IconButton
-        variant="standard"
-        aria-label={text.clear}
-        onClick={() => {
-          update(multi ? ['', ''] : [''], 'clear');
-          firstInput.current?.focus();
+      <SlotElement
+        elementType={slots.clearButton ?? DateEntryClearButton}
+        nativeProps={{
+          ...clearButtonProps,
+          'aria-label': clearButtonProps?.['aria-label'] ?? text.clear,
+          'onClick': (event: MouseEvent<HTMLButtonElement>) => {
+            clearButtonProps?.onClick?.(event);
+
+            if (!event.defaultPrevented) {
+              update(multi ? ['', ''] : [''], 'clear');
+              firstInput.current?.focus();
+            }
+          },
+          'type': 'button',
         }}
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
+        <SlotElement
+          elementType={slots.clearIcon ?? 'svg'}
+          nativeProps={{
+            ...mergeSlotProps<'svg'>({ viewBox: '0 0 24 24' }, clearIconProps),
+            'aria-hidden': true,
+            'focusable': false,
+            ...(clearIconProps?.tabIndex !== undefined ? { tabIndex: -1 } : {}),
+          }}
+        >
           <path
             fill="currentColor"
             d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"
           />
-        </svg>
-      </IconButton>
+        </SlotElement>
+      </SlotElement>
     ) : null;
 
   return (
-    <div
-      ref={ref}
-      dir={native.dir}
-      className={[dateEntryRoot, className].filter(Boolean).join(' ')}
-      data-md3-date-entry=""
-      data-full-width={native.fullWidth}
+    <SlotElement
+      elementType={slots.root ?? 'div'}
+      nativeProps={{
+        ...mergeSlotProps<'div'>({ className: dateEntryRoot }, rootProps),
+        'data-md3-date-entry': '',
+        'data-full-width': native.fullWidth,
+      }}
     >
-      {editing.raw.map((raw, index) => (
-        <DateEntryInput
-          key={index === 0 ? 'start' : 'end'}
-          raw={raw}
-          format={formatter}
-          range={values.length === 2 && !multi}
-          onRawChange={(next) => update(editing.raw.map((current, position) => (position === index ? next : current)))}
-          fieldProps={{
-            ...native,
-            id: native.id && multi ? `${native.id}-${index}` : native.id,
-            inputRef: index === 0 ? mergedInput : secondInput,
-            label: multi
-              ? [startLabel ?? text.start, endLabel ?? text.end][index]
-              : (native.label ?? (values.length === 2 ? text.chooseRange : text.chooseDate)),
-            autoFocus: native.autoFocus && index === 0,
-            inputMode: native.inputMode ?? (values.length === 1 || multi ? 'numeric' : 'text'),
-            placeholder:
-              native.placeholder ??
-              (values.length === 2 && !multi
-                ? `${formatter.placeholder} – ${formatter.placeholder}`
-                : formatter.placeholder),
-            error: native.error || validationError !== null,
-            helperText: validationError ? <span role="status">{message}</span> : native.helperText,
-            InputProps: {
-              ...InputProps,
-              endAdornment:
-                index === editing.raw.length - 1 ? (
-                  <>
-                    {clear}
-                    {InputProps?.endAdornment}
-                  </>
-                ) : undefined,
-            },
-            onBlur: (event) => {
-              native.onBlur?.(event);
+      {editing.raw.map((raw, index) => {
+        const state: DateEntryOwnerState = {
+          ...ownerState,
+          index,
+          position: index === 0 ? 'start' : 'end',
+          value: values[index] ?? null,
+        };
+        const textFieldProps = resolveSlotProps(slotProps.textField, state);
+        const field = mergeDateEntryFieldProps(
+          { ...native, ...(index === 0 && inputRef ? { inputRef } : {}) },
+          textFieldProps,
+        );
 
-              if (!event.defaultPrevented && !editing.errors.some(Boolean)) {
+        return (
+          <DateEntryInput
+            key={index === 0 ? 'start' : 'end'}
+            raw={raw}
+            format={formatter}
+            range={values.length === 2 && !multi}
+            textField={slots.textField}
+            clearContent={index === lastIndex ? clear : null}
+            trailingContent={index === lastIndex ? trailingContent : null}
+            internalInputRef={index === 0 ? firstInput : secondInput}
+            idSuffix={multi ? `-${index}` : ''}
+            onRawChange={(next) =>
+              update(editing.raw.map((current, position) => (position === index ? next : current)))
+            }
+            onBlur={() => {
+              if (!editing.errors.some(Boolean)) {
                 setEditing((previous) => ({ ...previous, raw: display() }));
               }
-            },
-          }}
-        />
-      ))}
+            }}
+            fieldProps={{
+              ...field,
+              disabled: native.disabled,
+              required: native.required,
+              readOnly: native.readOnly,
+              form: native.form,
+              label: multi
+                ? ([startLabel, endLabel][index] ?? textFieldProps?.label ?? [text.start, text.end][index])
+                : (field.label ?? (values.length === 2 ? text.chooseRange : text.chooseDate)),
+              autoFocus: field.autoFocus && index === 0,
+              placeholder:
+                field.placeholder ??
+                (values.length === 2 && !multi
+                  ? `${formatter.placeholder} – ${formatter.placeholder}`
+                  : formatter.placeholder),
+              error: field.error || validationError !== null,
+              helperText: validationError ? <span role="status">{message}</span> : field.helperText,
+              InputProps: {
+                ...field.InputProps,
+                endAdornment:
+                  index === lastIndex ? (
+                    <>
+                      {clear}
+                      {field.InputProps?.endAdornment}
+                      {trailingContent}
+                    </>
+                  ) : undefined,
+              },
+            }}
+          />
+        );
+      })}
       {values.map((day, index) => (
         <input
           key={index === 0 ? 'start' : 'end'}
@@ -217,6 +293,6 @@ export function DateEntry({
           value={day?.toString() ?? ''}
         />
       ))}
-    </div>
+    </SlotElement>
   );
 }

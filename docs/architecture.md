@@ -138,8 +138,11 @@ exports without aliases to source.
   evaluated during extraction and absent from the distributed UI runtime graph.
 - `src/internal/hooks`: private React hooks, including the input/geometry controller in
   `use-ripple.hook.ts`.
-- `src/internal/slots`: shared server-safe slot types and prop composition. ThemeProvider uses
-  semantic `slots.root` and `slotProps.root`; other component APIs migrate only when requested.
+- `src/internal/slots`: shared server-safe slot types, owner-state resolution, native prop merging
+  and React 19 ref composition. Public components expose their own props plus semantic `slots` and
+  `slotProps`; native props belong to a named slot. An internal composition adapter routes Base UI
+  native props into another library component's registered native slot without changing its public
+  API. See [component slots](slots/README.md) for the inventory and compatibility boundaries.
 - `src/internal/ripple`: geometry measurement helper and extracted ripple styles.
 - `src/styles/style-object.types.ts`: author-time CSS property, variable, nesting, and keyframe
   types.
@@ -247,7 +250,7 @@ ThemeProvider renders a div by default containing a compiled CSS scope. Its own 
 top level; `slots.root` replaces the scope element and `slotProps.root` supplies its native props,
 classes, styles and ref through the shared internal slot contract. A server-created theme can provide
 values in its style attribute; static `themeToCss` export can deliver those values in a stylesheet
-instead. No context, registry, effect, or CSS rule insertion is involved.
+instead. No theme context, style registry, effect, or CSS rule insertion is involved.
 
 CSS color-scheme and light-dark select modes. DOM attributes and pseudo-classes select Button
 states, sizes, and shapes. A sampled Expressive spring is compiled to CSS linear; it does not

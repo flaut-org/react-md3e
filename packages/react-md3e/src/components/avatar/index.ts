@@ -1,2 +1,11 @@
 export { Avatar } from './avatar.component';
-export type { AvatarProps, AvatarSize, AvatarVariant } from './avatar.types';
+export type {
+  AvatarFallbackSlotProps,
+  AvatarImgSlotProps,
+  AvatarOwnerState,
+  AvatarProps,
+  AvatarSize,
+  AvatarSlotProps,
+  AvatarSlots,
+  AvatarVariant,
+} from './avatar.types';

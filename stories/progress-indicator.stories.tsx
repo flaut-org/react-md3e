@@ -6,12 +6,16 @@ const meta = {
   component: ProgressIndicator,
   tags: ['autodocs'],
   args: {
-    'aria-label': 'Operation progress',
-    'type': 'linear',
-    'appearance': 'flat',
-    'value': 40,
-    'thickness': 4,
-    'color': 'primary',
+    type: 'linear',
+    appearance: 'flat',
+    value: 40,
+    thickness: 4,
+    color: 'primary',
+    slotProps: {
+      root: {
+        'aria-label': 'Operation progress',
+      },
+    },
   },
   argTypes: {
     type: { control: 'inline-radio', options: ['linear', 'circular'] },
@@ -19,7 +23,6 @@ const meta = {
     variant: { control: 'select', options: [undefined, 'determinate', 'indeterminate'] },
     value: { control: { type: 'range', min: 0, max: 100 } },
     thickness: { control: 'inline-radio', options: [4, 8] },
-    ref: { table: { disable: true } },
   },
   parameters: {
     docs: {
@@ -50,4 +53,13 @@ export const WavyLinearIndeterminate: Story = {
   },
 };
 export const Thick: Story = { args: { appearance: 'wavy', thickness: 8 } };
-export const RightToLeft: Story = { args: { dir: 'rtl' } };
+export const RightToLeft: Story = {
+  args: {
+    slotProps: {
+      root: {
+        'aria-label': 'Operation progress',
+        'dir': 'rtl',
+      },
+    },
+  },
+};

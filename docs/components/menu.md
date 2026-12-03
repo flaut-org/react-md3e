@@ -38,7 +38,7 @@ triggerClick, focusOut, itemClick, tabKeyDown and programmatic. Returning false 
 the native callback event cancels a request. Direct controlled prop updates do not synthesize events.
 
 The popup is named by its trigger by default; aria-label/aria-labelledby can supply a separate name.
-Native div attributes, ref, style and className apply to the popup. The menu owns its role.
+Native div attributes, ref, style and className in `slotProps.paper` apply to the popup. The menu owns its role.
 
 `placement` defaults to bottom-start and accepts top/bottom/left/right, optionally suffixed
 -start/-end. Start/end follow direction. `offset` defaults to 4px, `collisionPadding` to 8px and
@@ -69,7 +69,7 @@ Hidden retained content is excluded from keyboard navigation and the accessibili
   with direct MenuGroup/MenuRadioGroup children for separate surfaces with a transparent gap.
 - MenuSubmenu accepts label, optional leading/textValue, disabled, controlled/uncontrolled open
   state and the same open/close callbacks. It inherits variant/density and can override them.
-  Its popup accepts native div props/ref and the shared container/position/focus options. Submenus
+  Its popup accepts native div props/ref through `slotProps.paper` and the shared container/position/focus options. Submenus
   open at inline-end with collision handling; their arrow follows direction.
 
 Menu items must perform one action. Do not put additional buttons, fields or switches inside an
@@ -89,7 +89,13 @@ Submenus use their own standard layout by default and can opt into grouped separ
 
 ```tsx
 <Menu trigger={<Button>Vertical menu with gap</Button>} layout="grouped">
-  <MenuGroup aria-label="Main actions">
+  <MenuGroup
+    slotProps={{
+      root: {
+        'aria-label': 'Main actions',
+      },
+    }}
+  >
     <MenuItem leading="◎">Item 1</MenuItem>
     <MenuItem leading="▣" trailing="⌘C">
       Item 2
@@ -98,7 +104,13 @@ Submenus use their own standard layout by default and can opt into grouped separ
       Item 3
     </MenuItem>
   </MenuGroup>
-  <MenuGroup aria-label="More actions">
+  <MenuGroup
+    slotProps={{
+      root: {
+        'aria-label': 'More actions',
+      },
+    }}
+  >
     <MenuSubmenu label="Item 4" leading="☁">
       <MenuItem>Send to device</MenuItem>
     </MenuSubmenu>

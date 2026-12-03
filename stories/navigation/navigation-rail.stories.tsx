@@ -19,7 +19,15 @@ const meta = {
       </main>
     ),
   ],
-  args: { 'aria-label': 'Primary destinations', 'defaultValue': 'home', 'children': <NavigationItems /> },
+  args: {
+    defaultValue: 'home',
+    children: <NavigationItems />,
+    slotProps: {
+      root: {
+        'aria-label': 'Primary destinations',
+      },
+    },
+  },
 } satisfies Meta<typeof NavigationRail>;
 
 export default meta;

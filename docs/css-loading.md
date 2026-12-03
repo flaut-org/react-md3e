@@ -11,7 +11,13 @@ export default function Page() {
   return (
     <ThemeProvider colorScheme="light">
       <Button>Continue</Button>
-      <Checkbox aria-label="Accept terms" />
+      <Checkbox
+        slotProps={{
+          root: {
+            'aria-label': 'Accept terms',
+          },
+        }}
+      />
     </ThemeProvider>
   );
 }

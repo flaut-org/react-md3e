@@ -1,5 +1,9 @@
 # Skeleton
 
+Native DOM props belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/skeleton.md) for replacement parts,
+owner-state callbacks, native routing and the explicit own-prop contract.
+
 A decorative loading placeholder, available from the root or `/skeleton`. It is a Server Component:
 no hooks, hydration, or style calculation. MD3 does not specify a separate Skeleton catalog; this is
 a web loading utility using the theme's `onSurface` tint and corner roles.
@@ -9,7 +13,7 @@ a web loading utility using the theme's `onSurface` tint and corner roles.
 ```
 
 `variant`: `text` (default), `rectangular`, `rounded`, `circular`. `animation`: `pulse` (default),
-`wave`, or `false`. `width`/`height` accept native CSS sizing values. Native span attributes and ref
+`wave`, or `false`. `width`/`height` accept native CSS sizing values. Native span attributes and ref in `slotProps.root`
 are supported. Sizing uses ordinary inline width/height, with no generated rules. Other styling is
 precompiled; reduced motion disables animation and forced colors preserves the boundary.
 

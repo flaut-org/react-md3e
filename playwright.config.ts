@@ -8,7 +8,8 @@ export default defineConfig({
   outputDir: 'test-results/browser',
   forbidOnly: true,
   retries: 0,
-  workers: 2,
+  // CI shards already run in parallel; motion sampling must not compete with another browser worker.
+  workers: process.env.CI ? 1 : 2,
   reporter: [
     ['list'],
     ['html', { outputFolder: 'playwright-report/browser', open: 'never' }],

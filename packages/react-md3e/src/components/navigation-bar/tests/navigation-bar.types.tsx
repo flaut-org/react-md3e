@@ -9,17 +9,16 @@ function RouterLink({ children, ...props }: ComponentPropsWithRef<'a'>) {
 
 export const navigationTypes = (
   <NavigationBar
-    aria-label="Primary"
     defaultValue={0}
-    ref={createRef<HTMLElement>()}
+    slotProps={{ root: { 'aria-label': 'Primary', 'ref': createRef<HTMLElement>() } }}
     onChange={(event, value: NavigationValue) => {
       event.preventDefault();
 
       return value !== 'locked';
     }}
   >
-    <NavigationItem value={0} ref={createRef<HTMLButtonElement>()} label="Home" />
-    <NavigationItem href="/saved" ref={createRef<HTMLAnchorElement>()} selected>
+    <NavigationItem value={0} slotProps={{ root: { ref: createRef<HTMLButtonElement>() } }} label="Home" />
+    <NavigationItem href="/saved" slotProps={{ root: { ref: createRef<HTMLAnchorElement>() } }} selected>
       Saved
     </NavigationItem>
     <NavigationItem component={RouterLink} href="/account" value="account">
@@ -34,5 +33,7 @@ export const missingNavigationName = <NavigationBar />;
 export const ambiguousNavigationItem: NavigationItemProps = { selected: true, value: 'home' };
 // @ts-expect-error Buttons remain navigation actions, not form submitters.
 export const submitNavigationItem = <NavigationItem type="submit">Home</NavigationItem>;
-// @ts-expect-error Do not silently alias legacy BottomNavigation variants.
-export const legacyNavigationVariant = <NavigationBar aria-label="Primary" variant="contained" />;
+export const legacyNavigationVariant = (
+  // @ts-expect-error Do not silently alias legacy BottomNavigation variants.
+  <NavigationBar slotProps={{ root: { 'aria-label': 'Primary' } }} variant="contained" />
+);

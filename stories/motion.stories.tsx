@@ -30,7 +30,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Schemes: Story = {
   render: function Render() {
     const [scheme, setScheme] = useState<MotionScheme>('expressive');
@@ -52,7 +51,14 @@ export const Schemes: Story = {
           slotProps={{ root: { 'data-testid': 'motion-scope', 'className': 'theme-card' } }}
         >
           <div className="story-row">
-            <Button selected={selected} onClick={() => setSelected(!selected)}>
+            <Button
+              selected={selected}
+              slotProps={{
+                root: {
+                  onClick: () => setSelected(!selected),
+                },
+              }}
+            >
               Animate motion
             </Button>
             <Shape variant={selected ? 'sunny' : 'circle'} />

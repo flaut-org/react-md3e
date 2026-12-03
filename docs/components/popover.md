@@ -1,5 +1,9 @@
 # Popover
 
+Native DOM props now belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/popover.md) for the current
+own-prop contract, native routing, replacement parts and documented adaptations.
+
 Popover is an anchored interactive panel built on Base UI Popover. It can contain fields, counters,
 radio groups, or other application content. Its surface uses Material 3 theme roles and precompiled
 CSS. PopoverClose is an optional Button composition part that requests closure of its parent.
@@ -19,7 +23,14 @@ import { Button, Popover, PopoverClose, TextField } from '@flaut-travel/react-md
 
 export default function Page() {
   return (
-    <Popover trigger={<Button variant="tonal">Travel preferences</Button>} aria-label="Travel preferences">
+    <Popover
+      trigger={<Button variant="tonal">Travel preferences</Button>}
+      slotProps={{
+        paper: {
+          'aria-label': 'Travel preferences',
+        },
+      }}
+    >
       <TextField label="Booking note" fullWidth />
       <PopoverClose variant="text">Done</PopoverClose>
     </Popover>
@@ -35,29 +46,29 @@ trigger stays disabled even when the Popover disabled prop is false.
 
 ## Public API
 
-| Prop                                                           | Behavior                                                                                                     |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `trigger`                                                      | Required button React element, owning the interaction and default positioning anchor                         |
-| `aria-label` / `aria-labelledby`                               | At least one nonempty accessible name is required for the popup dialog                                       |
-| `open`, `defaultOpen`                                          | Controlled or initially open uncontrolled state; closed by default                                           |
-| `onOpenChange(open, event)`                                    | Opening/closing request with its native Event; controlled consumers update open themselves                   |
-| `onClose(event, reason)`                                       | Called before onOpenChange for closing requests                                                              |
-| `placement`                                                    | top/bottom/left/right, optionally suffixed -start/-end; default bottom-start                                 |
-| `offset`                                                       | Gap between anchor and surface, default 8px                                                                  |
-| `collisionPadding`                                             | Viewport collision inset, default 8px                                                                        |
-| `collisionStrategy`                                            | flip (default) chooses the opposite side; shift moves the panel within the viewport, allowing anchor overlap |
-| `positionMethod`                                               | fixed by default; absolute is available for an appropriate containing block                                  |
-| `anchorEl`                                                     | Optional Element, ref, or callback for a separate positioning anchor; trigger is still required              |
-| `container`                                                    | Optional portal HTMLElement or callback returning one; null uses the default scope                           |
-| `matchAnchorWidth`                                             | Match positioning anchor width, constrained to available space; default false                                |
-| `disablePadding`                                               | Remove the default 16px surface inset; default false                                                         |
-| `initialFocus`, `finalFocus`                                   | Boolean or HTMLElement ref; otherwise Base UI chooses initial focus and returns it appropriately             |
-| `disabled`                                                     | Disable trigger activation; default false                                                                    |
-| `modal`                                                        | Contain focus and lock page scrolling; default false                                                         |
-| `keepMounted`                                                  | Preserve hidden browser DOM/state after closing; default false                                               |
-| `disableEscapeKeyDown`                                         | Suppress Escape closing requests; default false                                                              |
-| `closeText`                                                    | Accessible modal fallback-close label, default Close popover; localize when modal is true                    |
-| `children`, `ref`, `className`, `style`, native div/ARIA props | Apply to the popup surface; role is always dialog                                                            |
+| Prop                                                                     | Behavior                                                                                                     |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `trigger`                                                                | Required button React element, owning the interaction and default positioning anchor                         |
+| `slotProps.paper` aria-label / aria-labelledby                           | At least one nonempty accessible name is required for the popup dialog                                       |
+| `open`, `defaultOpen`                                                    | Controlled or initially open uncontrolled state; closed by default                                           |
+| `onOpenChange(open, event)`                                              | Opening/closing request with its native Event; controlled consumers update open themselves                   |
+| `onClose(event, reason)`                                                 | Called before onOpenChange for closing requests                                                              |
+| `placement`                                                              | top/bottom/left/right, optionally suffixed -start/-end; default bottom-start                                 |
+| `offset`                                                                 | Gap between anchor and surface, default 8px                                                                  |
+| `collisionPadding`                                                       | Viewport collision inset, default 8px                                                                        |
+| `collisionStrategy`                                                      | flip (default) chooses the opposite side; shift moves the panel within the viewport, allowing anchor overlap |
+| `positionMethod`                                                         | fixed by default; absolute is available for an appropriate containing block                                  |
+| `anchorEl`                                                               | Optional Element, ref, or callback for a separate positioning anchor; trigger is still required              |
+| `container`                                                              | Optional portal HTMLElement or callback returning one; null uses the default scope                           |
+| `matchAnchorWidth`                                                       | Match positioning anchor width, constrained to available space; default false                                |
+| `disablePadding`                                                         | Remove the default 16px surface inset; default false                                                         |
+| `initialFocus`, `finalFocus`                                             | Boolean or HTMLElement ref; otherwise Base UI chooses initial focus and returns it appropriately             |
+| `disabled`                                                               | Disable trigger activation; default false                                                                    |
+| `modal`                                                                  | Contain focus and lock page scrolling; default false                                                         |
+| `keepMounted`                                                            | Preserve hidden browser DOM/state after closing; default false                                               |
+| `disableEscapeKeyDown`                                                   | Suppress Escape closing requests; default false                                                              |
+| `closeText`                                                              | Accessible modal fallback-close label, default Close popover; localize when modal is true                    |
+| `children`, `slotProps.paper` native attributes, events, class/style/ref | Apply to the popup surface; role is always dialog                                                            |
 
 Start/end alignment follows text direction. Base UI flips or shifts the actual placement when the
 requested side has insufficient room. The popup scrolls internally when content exceeds available
@@ -89,9 +100,13 @@ export function Preferences() {
   return (
     <Popover
       trigger={<Button>Preferences</Button>}
-      aria-label="Preferences"
       open={open}
       onOpenChange={(next) => setOpen(next)}
+      slotProps={{
+        paper: {
+          'aria-label': 'Preferences',
+        },
+      }}
     >
       <p>Application-owned interactive content.</p>
       <PopoverClose variant="text">Done</PopoverClose>
@@ -105,7 +120,7 @@ appearance is the same as Button (filled); specify text for a trailing text acti
 the parent state contract and works without a consumer state hook in uncontrolled popovers. Use it
 inside Popover; its click handler can preventDefault to cancel that close action.
 
-The API deliberately has no MUI anchorOrigin/transformOrigin mapping, slots, runtime sx, hover
+The API deliberately has no MUI anchorOrigin/transformOrigin mapping, runtime sx, hover
 activation, arbitrary virtual anchors, or public positioning-engine types. anchorEl changes geometry;
 it does not replace the trigger or its focus/ARIA relationship.
 

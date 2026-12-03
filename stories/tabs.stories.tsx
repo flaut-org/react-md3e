@@ -16,7 +16,13 @@ const meta = {
     defaultValue: 'flights',
     children: (
       <>
-        <TabList aria-label="Travel">
+        <TabList
+          slotProps={{
+            root: {
+              'aria-label': 'Travel',
+            },
+          }}
+        >
           <Tab value="flights">Flights</Tab>
           <Tab value="hotels">Hotels</Tab>
           <Tab value="cars" disabled>
@@ -33,15 +39,28 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Primary: Story = {};
 export const Secondary: Story = { args: { variant: 'secondary' } };
-export const RightToLeft: Story = { args: { dir: 'rtl' } };
+export const RightToLeft: Story = {
+  args: {
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
+};
 export const Icons: Story = {
   args: {
     children: (
       <>
-        <TabList aria-label="Media">
+        <TabList
+          slotProps={{
+            root: {
+              'aria-label': 'Media',
+            },
+          }}
+        >
           <Tab value="flights" icon="▣">
             Video
           </Tab>
@@ -63,9 +82,31 @@ export const IconOnly: Story = {
   args: {
     children: (
       <>
-        <TabList aria-label="Media view">
-          <Tab value="flights" icon="▣" aria-label="Grid" />
-          <Tab value="hotels" icon="≡" aria-label="List" />
+        <TabList
+          slotProps={{
+            root: {
+              'aria-label': 'Media view',
+            },
+          }}
+        >
+          <Tab
+            value="flights"
+            icon="▣"
+            slotProps={{
+              root: {
+                'aria-label': 'Grid',
+              },
+            }}
+          />
+          <Tab
+            value="hotels"
+            icon="≡"
+            slotProps={{
+              root: {
+                'aria-label': 'List',
+              },
+            }}
+          />
         </TabList>
         <TabPanel value="flights">Grid view</TabPanel>
         <TabPanel value="hotels">List view</TabPanel>
@@ -76,10 +117,17 @@ export const IconOnly: Story = {
 export const Scrollable: Story = {
   args: {
     defaultValue: 0,
-    style: { maxWidth: 480 },
     children: (
       <>
-        <TabList aria-label="Destinations" scrollable selectionFollowsFocus>
+        <TabList
+          scrollable
+          selectionFollowsFocus
+          slotProps={{
+            root: {
+              'aria-label': 'Destinations',
+            },
+          }}
+        >
           {Array.from({ length: 10 }, (_, index) => (
             <Tab key={index} value={index}>
               Destination {index + 1}
@@ -93,5 +141,10 @@ export const Scrollable: Story = {
         ))}
       </>
     ),
+    slotProps: {
+      root: {
+        style: { maxWidth: 480 },
+      },
+    },
   },
 };

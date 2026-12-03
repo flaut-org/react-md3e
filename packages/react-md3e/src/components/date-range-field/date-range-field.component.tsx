@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { calendarValue } from '../calendar/calendar-date';
 import type { CalendarValueFormat } from '../calendar/calendar.types';
 import { DateEntry } from '../date-entry/date-entry.component';
@@ -35,6 +36,8 @@ export function DateRangeField<Format extends CalendarValueFormat = 'temporal'>(
   shouldDisableDate,
   shouldDisableMonth,
   shouldDisableYear,
+  slots,
+  slotProps,
   ...fieldProps
 }: DateRangeFieldProps<Format>) {
   const [uncontrolled, setUncontrolled] = useState(() => normalizeDates(defaultValue, timezone));
@@ -62,6 +65,8 @@ export function DateRangeField<Format extends CalendarValueFormat = 'temporal'>(
       values={dates}
       rules={rules}
       fieldProps={fieldProps}
+      slots={slots}
+      slotProps={slotProps}
       format={format}
       localeText={localeText}
       clearable={clearable}
@@ -98,3 +103,5 @@ export function DateRangeField<Format extends CalendarValueFormat = 'temporal'>(
     />
   );
 }
+
+registerSlotComponent(DateRangeField);

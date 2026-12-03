@@ -1,5 +1,15 @@
 # Button
 
+In forced-color mode, selected buttons use the paired `Highlight`/`HighlightText` system colors.
+Those controls preserve that palette through nested label spans without browser text backplates
+obscuring the glyphs. Disabled controls retain `GrayText`. The focused adjustment follows
+[CSS Color Adjustment](https://www.w3.org/TR/css-color-adjust-1/#forced-color-adjust-prop): automatic
+recoloring is disabled only where the component already supplies the user's system-color pair.
+
+Native DOM props now belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/button.md) for the current
+own-prop contract, native routing, replacement parts and documented adaptations.
+
 Button composes `@base-ui/react/button` and adds MD3 Expressive appearance, shape motion, and a
 bounded press ripple. It is a client component because Base UI and the ripple need interaction
 logic. Server Components may import it; HTML is server-rendered and the button then hydrates. The
@@ -18,20 +28,20 @@ ThemeProvider; use a provider for scoped or system-mode themes.
 
 ## API
 
-| Prop                                   | Values / behavior                                                                   |
-| -------------------------------------- | ----------------------------------------------------------------------------------- |
-| `variant`                              | filled (default), tonal, outlined, text, elevated                                   |
-| `size`                                 | extraSmall, small (default), medium, large, extraLarge                              |
-| `shape`                                | round (default), square                                                             |
-| `selected`                             | Controlled toggle state; omit for an ordinary button. Not supported by text buttons |
-| `startIcon`, `endIcon`                 | Decorative leading/trailing icons, hidden from assistive technology                 |
-| `disableRipple`                        | Disable press animation; keyboard focus ring remains. Default false                 |
-| `type`                                 | Native type; defaults to button to avoid accidental form submission                 |
-| `disabled`, `ref`, DOM and event props | Native button behavior; React 19 ref forwarding                                     |
-| `className`, `style`                   | Normal React composition                                                            |
+| Prop                                               | Values / behavior                                                                   |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `variant`                                          | filled (default), tonal, outlined, text, elevated                                   |
+| `size`                                             | extraSmall, small (default), medium, large, extraLarge                              |
+| `shape`                                            | round (default), square                                                             |
+| `selected`                                         | Controlled toggle state; omit for an ordinary button. Not supported by text buttons |
+| `startIcon`, `endIcon`                             | Decorative leading/trailing icons, hidden from assistive technology                 |
+| `disableRipple`                                    | Disable press animation; keyboard focus ring remains. Default false                 |
+| `slotProps.root.type`                              | Native type; defaults to button to avoid accidental form submission                 |
+| `disabled`, `slotProps.root`                       | Native button behavior; React 19 ref forwarding                                     |
+| `slotProps.root.className`, `slotProps.root.style` | Normal React composition                                                            |
 
-There is no MD2 `contained` alias, runtime `sx`, synthetic loading UI, link polymorphism, or
-component-specific theme override registry in this implementation.
+There is no MD2 `contained` alias, runtime `sx` or component-specific theme override registry.
+Loading and link composition are documented below.
 
 Toggle state is owned by the consumer:
 
@@ -43,7 +53,15 @@ import { Button } from '@flaut-travel/react-md3e';
 export function FavoriteButton() {
   const [selected, setSelected] = useState(false);
   return (
-    <Button variant="tonal" selected={selected} onClick={() => setSelected(!selected)}>
+    <Button
+      variant="tonal"
+      selected={selected}
+      slotProps={{
+        root: {
+          onClick: () => setSelected(!selected),
+        },
+      }}
+    >
       Favorite
     </Button>
   );
@@ -137,7 +155,7 @@ web loading state, not an implementation of the separate Expressive LoadingIndic
 
 `href` renders a native anchor with link semantics. `component="a"` is supported, as are custom
 routing links such as `component={Link}` with href. Custom components must forward DOM attributes,
-events and refs. Native button/link props and refs follow the selected component's TypeScript type.
+events and refs. Native button/link props and refs in `slotProps.root` follow the selected component's TypeScript type.
 Disabled/loading links remove href, expose aria-disabled and leave the tab order. Import
 ButtonLinkProps for the native href shorthand, or ButtonProps<typeof Link> for a routing component.
 

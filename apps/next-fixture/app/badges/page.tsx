@@ -16,16 +16,60 @@ export default function BadgesPage() {
         <section>
           <h2>Small and large</h2>
           <div className="fixture-row">
-            <IconButton variant="standard" aria-label="Inbox, new notification">
-              <Badge data-testid="small-badge">{mailIcon}</Badge>
-            </IconButton>
-            <IconButton variant="standard" aria-label="Inbox, 7 unread messages">
-              <Badge badgeContent={7} data-testid="large-badge">
+            <IconButton
+              variant="standard"
+              slotProps={{
+                root: {
+                  'aria-label': 'Inbox, new notification',
+                },
+              }}
+            >
+              <Badge
+                slotProps={{
+                  root: {
+                    'data-testid': 'small-badge',
+                  },
+                }}
+              >
                 {mailIcon}
               </Badge>
             </IconButton>
-            <IconButton variant="standard" aria-label="Inbox, 999+ unread messages" aria-describedby="overflow-count">
-              <Badge badgeContent={1250} data-testid="overflow-badge">
+            <IconButton
+              variant="standard"
+              slotProps={{
+                root: {
+                  'aria-label': 'Inbox, 7 unread messages',
+                },
+              }}
+            >
+              <Badge
+                badgeContent={7}
+                slotProps={{
+                  root: {
+                    'data-testid': 'large-badge',
+                  },
+                }}
+              >
+                {mailIcon}
+              </Badge>
+            </IconButton>
+            <IconButton
+              variant="standard"
+              slotProps={{
+                root: {
+                  'aria-label': 'Inbox, 999+ unread messages',
+                  'aria-describedby': 'overflow-count',
+                },
+              }}
+            >
+              <Badge
+                badgeContent={1250}
+                slotProps={{
+                  root: {
+                    'data-testid': 'overflow-badge',
+                  },
+                }}
+              >
                 {mailIcon}
               </Badge>
             </IconButton>
@@ -37,16 +81,45 @@ export default function BadgesPage() {
         <section>
           <h2>Zero, text and standalone badges</h2>
           <div className="fixture-row">
-            <Badge badgeContent={0} data-testid="hidden-zero">
+            <Badge
+              badgeContent={0}
+              slotProps={{
+                root: {
+                  'data-testid': 'hidden-zero',
+                },
+              }}
+            >
               {mailIcon}
             </Badge>
-            <Badge badgeContent={0} showZero data-testid="visible-zero">
+            <Badge
+              badgeContent={0}
+              showZero
+              slotProps={{
+                root: {
+                  'data-testid': 'visible-zero',
+                },
+              }}
+            >
               {mailIcon}
             </Badge>
-            <Badge badgeContent="New" data-testid="text-badge">
+            <Badge
+              badgeContent="New"
+              slotProps={{
+                root: {
+                  'data-testid': 'text-badge',
+                },
+              }}
+            >
               {mailIcon}
             </Badge>
-            <Badge badgeContent={12} data-testid="standalone-badge" />
+            <Badge
+              badgeContent={12}
+              slotProps={{
+                root: {
+                  'data-testid': 'standalone-badge',
+                },
+              }}
+            />
           </div>
           <p>Visible counts belong in each destination’s accessible name; descriptions retain the full count.</p>
         </section>
@@ -57,11 +130,40 @@ export default function BadgesPage() {
         >
           <h2>Dark theme and RTL</h2>
           <div className="fixture-row">
-            <IconButton variant="standard" aria-label="RTL inbox, new notification">
-              <Badge data-testid="rtl-small-badge">{mailIcon}</Badge>
+            <IconButton
+              variant="standard"
+              slotProps={{
+                root: {
+                  'aria-label': 'RTL inbox, new notification',
+                },
+              }}
+            >
+              <Badge
+                slotProps={{
+                  root: {
+                    'data-testid': 'rtl-small-badge',
+                  },
+                }}
+              >
+                {mailIcon}
+              </Badge>
             </IconButton>
-            <IconButton variant="standard" aria-label="RTL inbox, 7 unread messages">
-              <Badge badgeContent={7} data-testid="rtl-large-badge">
+            <IconButton
+              variant="standard"
+              slotProps={{
+                root: {
+                  'aria-label': 'RTL inbox, 7 unread messages',
+                },
+              }}
+            >
+              <Badge
+                badgeContent={7}
+                slotProps={{
+                  root: {
+                    'data-testid': 'rtl-large-badge',
+                  },
+                }}
+              >
                 {mailIcon}
               </Badge>
             </IconButton>

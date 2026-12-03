@@ -28,25 +28,58 @@ export function IndicatorDemo() {
         <LoadingIndicator
           variant="contained"
           value={progress}
-          aria-label="Controlled loading"
-          data-testid="controlled-loading"
+          slotProps={{
+            root: {
+              'aria-label': 'Controlled loading',
+              'data-testid': 'controlled-loading',
+            },
+          }}
         />
         <ProgressIndicator
           type="circular"
           appearance="wavy"
           value={progress}
-          aria-label="Controlled circular progress"
-          data-testid="controlled-circular"
+          slotProps={{
+            root: {
+              'aria-label': 'Controlled circular progress',
+              'data-testid': 'controlled-circular',
+            },
+          }}
         />
-        <Button onClick={() => setValue(100)}>Complete operation</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setValue(100),
+            },
+          }}
+        >
+          Complete operation
+        </Button>
       </div>
       <ProgressIndicator
         appearance="wavy"
         value={progress}
-        aria-label="Controlled linear progress"
-        data-testid="controlled-linear"
+        slotProps={{
+          root: {
+            'aria-label': 'Controlled linear progress',
+            'data-testid': 'controlled-linear',
+          },
+        }}
       />
-      <Button loading loadingIndicator={<LoadingIndicator size={20} color="inherit" aria-hidden />}>
+      <Button
+        loading
+        loadingIndicator={
+          <LoadingIndicator
+            size={20}
+            color="inherit"
+            slotProps={{
+              root: {
+                'aria-hidden': true,
+              },
+            }}
+          />
+        }
+      >
         Custom loading button
       </Button>
     </section>

@@ -30,7 +30,14 @@ export const WithQuery: Story = { args: { defaultValue: 'Paris' } };
 export const TrailingAction: Story = {
   args: {
     trailing: (
-      <IconButton variant="standard" aria-label="Voice search">
+      <IconButton
+        variant="standard"
+        slotProps={{
+          root: {
+            'aria-label': 'Voice search',
+          },
+        }}
+      >
         🎙
       </IconButton>
     ),

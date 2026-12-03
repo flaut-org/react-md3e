@@ -1,5 +1,4 @@
 import './switch.stories.css';
-
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Switch } from '@flaut-travel/react-md3e';
 import { SwitchControlledDemo } from './switch-controlled-demo/switch-controlled-demo.component';
@@ -18,7 +17,13 @@ const meta = {
   title: 'Components/Switch',
   component: Switch,
   tags: ['autodocs'],
-  args: { 'aria-label': 'Notifications' },
+  args: {
+    slotProps: {
+      root: {
+        'aria-label': 'Notifications',
+      },
+    },
+  },
   parameters: {
     docs: {
       description: {
@@ -31,7 +36,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
 export const Checked: Story = { args: { defaultChecked: true } };
 export const SelectedIcon: Story = { args: { defaultChecked: true, checkedIcon: check } };

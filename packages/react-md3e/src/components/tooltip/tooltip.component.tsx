@@ -1,6 +1,6 @@
 'use client';
 
-import { cloneElement, useId } from 'react';
+import { createElement, useId } from 'react';
 import type { ComponentPropsWithRef, ReactElement } from 'react';
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
 import { Popover as BasePopover } from '@base-ui/react/popover';
@@ -8,6 +8,14 @@ import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { usePortalContainer } from '../../internal/hooks/use-portal-container.hook';
 import { useMergedRefs } from '../../internal/hooks/use-merged-refs.hook';
 import { useTooltipController } from '../../internal/hooks/use-tooltip-controller.hook';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import {
+  createSlotElement,
+  getSlotElementId,
+  renderSlotElement,
+  slotRender,
+} from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { hasTooltipContent } from './tooltip.helpers';
 import {
   tooltipPortal,
@@ -18,50 +26,47 @@ import {
   tooltipActions,
   tooltipArrow,
 } from './tooltip.styles';
-import type { TooltipProps } from './tooltip.types';
+import type { TooltipOwnerState, TooltipProps } from './tooltip.types';
 
-export function Tooltip({
-  title,
-  children,
-  open,
-  defaultOpen,
-  onOpenChange,
-  variant = 'plain',
-  headline,
-  actions,
-  persistent = false,
-  placement = variant === 'rich' ? 'bottom-start' : 'top',
-  enterDelay = 500,
-  leaveDelay = 100,
-  enterTouchDelay = 700,
-  leaveTouchDelay = 1500,
-  disableTouchListener = false,
-  disableInteractive,
-  disableHoverablePopup = false,
-  arrow = false,
-  offset = 4,
-  disabled = false,
-  container,
-  dir,
-  className,
-  ref,
-  ...props
-}: TooltipProps) {
+export function Tooltip(inProps: TooltipProps) {
+  const { slots, slotProps, ...ownProps } = inProps;
+  const {
+    title,
+    children,
+    open,
+    defaultOpen,
+    onOpenChange,
+    variant = 'plain',
+    headline,
+    actions,
+    persistent = false,
+    placement = variant === 'rich' ? 'bottom-start' : 'top',
+    enterDelay = 500,
+    leaveDelay = 100,
+    enterTouchDelay = 700,
+    leaveTouchDelay = 1500,
+    disableTouchListener = false,
+    disableInteractive,
+    disableHoverablePopup = false,
+    arrow = false,
+    offset = 4,
+    disabled = false,
+    container,
+  } = ownProps;
   const generatedId = useId();
-  const popupId = props.id ?? generatedId;
   const child = children as ReactElement<Pick<ComponentPropsWithRef<'button'>, 'id' | 'aria-describedby'>>;
-  const triggerId = child.props.id ?? `${generatedId}-trigger`;
   const rich = variant === 'rich';
   const hasHeadline = hasTooltipContent(headline);
   const hasActions = hasTooltipContent(actions);
   const isDisabled = disabled || !hasTooltipContent(title);
+  const isNoninteractive = !rich && (disableInteractive ?? disableHoverablePopup);
   const {
     isOpen,
     requestChange,
     popupRef: internalPopupRef,
     setTriggerRef,
     clearTimers,
-    triggerProps,
+    triggerProps: controllerTriggerProps,
     onTriggerFocus,
     hasFocus,
   } = useTooltipController({
@@ -75,33 +80,84 @@ export function Tooltip({
     rich,
     persistent,
   });
-  const popupRef = useMergedRefs(ref, internalPopupRef);
-  const trigger = cloneElement(child, {
-    'aria-describedby':
-      [child.props['aria-describedby'], !isDisabled && popupId].filter(Boolean).join(' ') || undefined,
-  });
+  const ownerState: TooltipOwnerState = {
+    ...ownProps,
+    variant,
+    open: isOpen,
+    disabled: isDisabled,
+    persistent,
+    placement,
+    enterDelay,
+    leaveDelay,
+    enterTouchDelay,
+    leaveTouchDelay,
+    disableTouchListener,
+    disableInteractive: isNoninteractive,
+    disableHoverablePopup: isNoninteractive,
+    arrow,
+    offset,
+  };
+  const rootSlotProps = resolveSlotProps(slotProps?.root, ownerState);
+  const popperSlotProps = resolveSlotProps(slotProps?.popper, ownerState);
+  const tooltipSlotProps = resolveSlotProps(slotProps?.tooltip, ownerState);
+  const triggerSlotProps = resolveSlotProps(slotProps?.trigger, ownerState);
+  const arrowSlotProps = resolveSlotProps(slotProps?.arrow, ownerState);
+  const headlineSlotProps = resolveSlotProps(slotProps?.headline, ownerState);
+  const bodySlotProps = resolveSlotProps(slotProps?.body, ownerState);
+  const actionsSlotProps = resolveSlotProps(slotProps?.actions, ownerState);
+  const popupId = tooltipSlotProps?.id ?? generatedId;
+  const triggerId = triggerSlotProps?.id ?? getSlotElementId(child) ?? `${generatedId}-trigger`;
+  const headlineId = headlineSlotProps?.id ?? `${popupId}-headline`;
+  const popupRef = useMergedRefs(tooltipSlotProps?.ref, internalPopupRef);
+  const triggerRef = useMergedRefs(triggerSlotProps?.ref, setTriggerRef);
   const { anchorRef, host, direction } = usePortalContainer(container, isOpen);
   const [side, edge] = placement.split('-');
   const align = edge ?? 'center';
-  const resolvedDirection = dir ?? direction;
+  const resolvedDirection =
+    tooltipSlotProps?.dir ?? popperSlotProps?.dir ?? rootSlotProps?.dir ?? triggerSlotProps?.dir ?? direction;
+  const rootProps = mergeSlotProps<'div'>({ className: tooltipPortal, dir: resolvedDirection }, rootSlotProps);
+  const popperProps = mergeSlotProps<'div'>({ className: tooltipPositioner }, popperSlotProps);
+  const popupProps = mergeSlotProps<'div'>(
+    {
+      className: tooltipPopup,
+      dir: resolvedDirection,
+      ...(rich ? { onPointerDown: () => clearTimers() } : {}),
+    },
+    tooltipSlotProps,
+  );
+  const triggerProps = mergeSlotProps<'button'>(
+    { ...controllerTriggerProps, ...(rich ? { onFocus: onTriggerFocus } : {}) },
+    triggerSlotProps,
+  );
+  const arrowProps = mergeSlotProps<'div'>({ className: tooltipArrow }, arrowSlotProps);
+  const headlineProps = mergeSlotProps<'div'>({ className: tooltipHeadline }, headlineSlotProps);
+  const bodyProps = mergeSlotProps<'div'>({ className: tooltipBody }, bodySlotProps);
+  const actionsProps = mergeSlotProps<'div'>({ className: tooltipActions }, actionsSlotProps);
   const positionerProps = {
+    ...popperProps,
     'side': side as 'top' | 'bottom' | 'left' | 'right',
     'align': align as 'start' | 'end' | 'center',
     'sideOffset': offset + (arrow ? 8 : 0),
     'collisionPadding': 8,
     'positionMethod': 'fixed' as const,
-    'className': tooltipPositioner,
     'data-variant': variant,
+    'render': slotRender(slots?.popper ? createElement(slots.popper) : undefined),
   };
-  const popupProps = {
-    ...props,
-    'id': popupId,
-    'ref': popupRef,
-    'className': [tooltipPopup, className].filter(Boolean).join(' '),
-    'dir': resolvedDirection,
-    'data-md3-tooltip': '',
-    'data-variant': variant,
-  };
+  const content = (
+    <>
+      {rich &&
+        hasHeadline &&
+        createSlotElement(
+          slots?.headline ?? 'div',
+          { ...headlineProps, 'id': headlineId, 'data-md3-tooltip-headline': '' },
+          headline,
+        )}
+      {createSlotElement(slots?.body ?? 'div', { ...bodyProps, 'data-md3-tooltip-body': '' }, title)}
+      {rich &&
+        hasActions &&
+        createSlotElement(slots?.actions ?? 'div', { ...actionsProps, 'data-md3-tooltip-actions': '' }, actions)}
+    </>
+  );
   const handleChange = (
     next: boolean,
     details: BaseTooltip.Root.ChangeEventDetails | BasePopover.Root.ChangeEventDetails,
@@ -115,15 +171,16 @@ export function Tooltip({
     } else if (!requestChange(next, details.event)) {
       details.cancel();
     } else if (rich && next && details.reason === 'trigger-hover') {
-      // Base UI's hover-open transition disables its nonmodal focus manager, leaving its trigger
-      // Tab guard without a content target. Open through our controlled state instead; initialFocus
-      // remains false, while Base UI can manage the later keyboard transition into this dialog.
+      // Cancel the primitive hover transition after accepting controlled state so its nonmodal
+      // focus manager remains active for a subsequent keyboard transition into rich actions.
       details.cancel();
     }
   };
 
-  if (rich && !hasHeadline && !props['aria-label']?.trim() && !props['aria-labelledby']?.trim()) {
-    throw new TypeError('Rich Tooltip requires a non-empty headline, aria-label or aria-labelledby.');
+  if (rich && !hasHeadline && !popupProps['aria-label']?.trim() && !popupProps['aria-labelledby']?.trim()) {
+    throw new TypeError(
+      'Rich Tooltip requires a non-empty headline or aria-label/aria-labelledby in slotProps.tooltip.',
+    );
   }
 
   if (rich) {
@@ -133,41 +190,41 @@ export function Tooltip({
           <span hidden ref={anchorRef} />
           <BasePopover.Trigger
             {...triggerProps}
-            ref={setTriggerRef}
+            ref={triggerRef}
             id={triggerId}
-            render={child}
+            render={(primitiveProps) => renderSlotElement(child, primitiveProps)}
             nativeButton={typeof child.type !== 'string' || child.type === 'button'}
             openOnHover={!persistent && !isDisabled}
             delay={enterDelay}
             closeDelay={leaveDelay}
-            onFocus={onTriggerFocus}
           />
-          <BasePopover.Portal container={host} className={tooltipPortal} dir={resolvedDirection}>
+          <BasePopover.Portal
+            {...rootProps}
+            container={host}
+            render={slotRender(slots?.root ? createElement(slots.root) : undefined)}
+          >
             <BasePopover.Positioner {...positionerProps}>
               <BasePopover.Popup
                 {...popupProps}
+                ref={popupRef}
+                id={popupId}
                 role="dialog"
-                aria-labelledby={props['aria-labelledby'] ?? (hasHeadline ? `${popupId}-headline` : undefined)}
+                aria-modal={undefined}
+                aria-labelledby={popupProps['aria-labelledby'] ?? (hasHeadline ? headlineId : undefined)}
                 initialFocus={false}
-                onPointerDown={(event) => {
-                  clearTimers();
-                  props.onPointerDown?.(event);
-                }}
+                data-md3-tooltip=""
+                data-variant={variant}
+                render={slotRender(slots?.tooltip ? createElement(slots.tooltip) : undefined)}
               >
-                {arrow && <BasePopover.Arrow className={tooltipArrow} data-variant={variant} />}
-                {hasHeadline && (
-                  <div id={`${popupId}-headline`} className={tooltipHeadline} data-md3-tooltip-headline="">
-                    {headline}
-                  </div>
+                {arrow && (
+                  <BasePopover.Arrow
+                    {...arrowProps}
+                    aria-hidden="true"
+                    data-variant={variant}
+                    render={slotRender(slots?.arrow ? createElement(slots.arrow) : undefined)}
+                  />
                 )}
-                <div className={tooltipBody} data-md3-tooltip-body="">
-                  {title}
-                </div>
-                {hasActions && (
-                  <div className={tooltipActions} data-md3-tooltip-actions="">
-                    {actions}
-                  </div>
-                )}
+                {content}
               </BasePopover.Popup>
             </BasePopover.Positioner>
           </BasePopover.Portal>
@@ -182,27 +239,47 @@ export function Tooltip({
         open={isOpen}
         triggerId={triggerId}
         disabled={isDisabled}
-        disableHoverablePopup={disableInteractive ?? disableHoverablePopup}
+        disableHoverablePopup={isNoninteractive}
         onOpenChange={handleChange}
       >
         <span hidden ref={anchorRef} />
         <BaseTooltip.Trigger
           {...triggerProps}
-          ref={setTriggerRef}
+          ref={triggerRef}
           id={triggerId}
-          render={trigger}
+          aria-describedby={
+            [triggerProps['aria-describedby'], !isDisabled && popupId].filter(Boolean).join(' ') || undefined
+          }
+          render={(primitiveProps) => renderSlotElement(child, primitiveProps)}
           delay={enterDelay}
           closeDelay={leaveDelay}
         />
-        <BaseTooltip.Portal container={host} className={tooltipPortal} dir={resolvedDirection}>
+        <BaseTooltip.Portal
+          {...rootProps}
+          container={host}
+          render={slotRender(slots?.root ? createElement(slots.root) : undefined)}
+        >
           <BaseTooltip.Positioner {...positionerProps}>
             <BaseTooltip.Popup
               {...popupProps}
+              ref={popupRef}
+              id={popupId}
               role="tooltip"
-              data-disable-interactive={disableInteractive ?? disableHoverablePopup}
+              aria-modal={undefined}
+              data-md3-tooltip=""
+              data-variant={variant}
+              data-disable-interactive={isNoninteractive}
+              render={slotRender(slots?.tooltip ? createElement(slots.tooltip) : undefined)}
             >
-              {arrow && <BaseTooltip.Arrow className={tooltipArrow} data-variant={variant} />}
-              <div className={tooltipBody}>{title}</div>
+              {arrow && (
+                <BaseTooltip.Arrow
+                  {...arrowProps}
+                  aria-hidden="true"
+                  data-variant={variant}
+                  render={slotRender(slots?.arrow ? createElement(slots.arrow) : undefined)}
+                />
+              )}
+              {content}
             </BaseTooltip.Popup>
           </BaseTooltip.Positioner>
         </BaseTooltip.Portal>

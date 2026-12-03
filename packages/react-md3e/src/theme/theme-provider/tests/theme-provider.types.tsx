@@ -1,7 +1,13 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
-import { ThemeProvider } from '@flaut-travel/react-md3e/theme-provider';
-import type { ThemeProviderProps, ThemeProviderSlotProps, ThemeProviderSlots } from '@flaut-travel/react-md3e';
+import { ThemeProvider } from '../theme-provider.component';
+import type {
+  ThemeProviderOwnerState,
+  ThemeProviderProps,
+  ThemeProviderSlotProps,
+  ThemeProviderSlots,
+} from '../theme-provider.types';
+import type { ColorSchemePreference, Theme } from '../../theme.types';
 
 function Root(props: ComponentPropsWithRef<'div'>) {
   return <div {...props} />;
@@ -27,6 +33,35 @@ export const provider = (
 );
 export const semanticRoot = <ThemeProvider slots={{ root: 'section' }} />;
 export const ownProps = { colorScheme: 'dark', children: 'Content' } satisfies ThemeProviderProps;
+export const callbackProps = {
+  root: (state) => {
+    const ownerState: ThemeProviderOwnerState = state;
+    const theme: Theme | undefined = state.theme;
+    const scheme: ColorSchemePreference = state.colorScheme;
+
+    return {
+      'data-scheme': scheme,
+      'data-has-theme': theme !== undefined,
+      'title': ownerState.colorScheme,
+      'ref': createRef<HTMLDivElement>(),
+      'onClick': (event) => event.currentTarget.focus(),
+    };
+  },
+} satisfies ThemeProviderSlotProps;
+export const callbackProvider = <ThemeProvider slotProps={callbackProps} />;
+
+function RequiredRoot({ required, ...props }: ComponentPropsWithRef<'div'> & { readonly required: string }) {
+  return <div {...props} data-required={required} />;
+}
+
+// ElementType replacement acceptance does not infer or supply replacement-specific required props.
+// The consumer must configure them in a forwarding adapter before using the root at runtime.
+export const broadReplacementTypes = { root: RequiredRoot } satisfies ThemeProviderSlots;
+export const configuredReplacement = (
+  <ThemeProvider
+    slots={{ root: (props: ComponentPropsWithRef<'div'>) => <RequiredRoot {...props} required="configured" /> }}
+  />
+);
 
 // @ts-expect-error Native props belong to slotProps.root.
 export const topLevelId = <ThemeProvider id="theme" />;
@@ -46,5 +81,15 @@ export const invalidChildren = <ThemeProvider slotProps={{ root: { children: 'Ov
 export const invalidNativeProp = <ThemeProvider slotProps={{ root: { type: 'email' } }} />;
 // @ts-expect-error The default div ref is preserved by the public contract.
 export const invalidRef = <ThemeProvider slotProps={{ root: { ref: createRef<SVGSVGElement>() } }} />;
-// @ts-expect-error A replacement requiring extra props cannot fulfill the root contract.
-export const invalidReplacement = <ThemeProvider slots={{ root: (_props: { required: string }) => null }} />;
+export const invalidRawHtml: ThemeProviderSlotProps = {
+  root: {
+    // @ts-expect-error Raw HTML cannot replace the component-owned content.
+    dangerouslySetInnerHTML: { __html: 'Override' },
+  },
+};
+// @ts-expect-error Slot callbacks receive the documented owner state, not arbitrary component props.
+export const invalidCallbackState = <ThemeProvider slotProps={{ root: (state) => ({ id: state.open }) }} />;
+export const topLevelAria: ThemeProviderProps = {
+  // @ts-expect-error Native ARIA belongs to slotProps.root; object assignment checks dashed names.
+  'aria-label': 'Scope',
+};

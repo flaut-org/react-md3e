@@ -68,9 +68,9 @@ secondaryContainer/onSecondaryContainer for inactive track/stops. Disabled activ
 
 `orientation` is horizontal (default) or vertical. Horizontal sliders fill their container, including
 24px target space at each end; vertical sliders default to 240px and accept a CSS height through
-style/className. Material recommends horizontal range sliders to reduce cognitive load. Native
-div attributes, style, className and ref belong to the root. There is no public composition or Base
-UI part API.
+`slotProps.root.style`/className. Material recommends horizontal range sliders to reduce cognitive load.
+Native div attributes, style, className and ref belong in `slotProps.root`. Existing native parts
+are customizable through the [slot API](../slots/slider.md); Base UI primitives remain private.
 
 `marks` is false by default, true for every step, or an array of `{ value, label? }` entries. Custom
 marks are visual references; step still controls snapping. Avoid crowded stop scales. Automatic
@@ -83,6 +83,13 @@ labels. Auto shows one range label at a time; on intentionally allows both. The 
 minimum pill and inverseSurface/inverseOnSurface colors. `valueLabelFormat(value,index)` customizes
 its content. `locale` (default en-US) and `format` provide deterministic Intl.NumberFormat output.
 Use getAriaValueText(value,index) to customize the spoken value independently of visible JSX.
+
+Horizontal sliders with an owned visible `label` reserve the value pill's full block space between
+that label and the control in auto/on modes. The reservation includes the 44px minimum or a larger
+themed label line-height plus padding, so the pill cannot cover its own label. Auto reserves the
+same space while hidden; focusing the control does not shift its layout. Off mode and vertical
+side pills retain their existing layout. Consumer-authored value-label geometry remains the
+application's responsibility.
 
 An optional decorative `icon` is supported only by standard medium/large/extraLarge sliders, with
 24/24/32px sizes. CSS container queries move it to the inactive segment when the active segment is

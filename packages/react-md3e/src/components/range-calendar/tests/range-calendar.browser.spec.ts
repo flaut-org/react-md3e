@@ -15,7 +15,7 @@ test('preview dash lengths stay uniform across cell boundaries and fractional ce
   await calendar.scrollIntoViewIfNeeded();
   await day(calendar, '2024-02-02').click();
 
-  for (const width of [360, 335, 320]) {
+  for (const width of [360, 335, 320, 397.5, 417.25]) {
     await calendar
       .locator('[data-md3-calendar]')
       .evaluate((node, size) => node.style.setProperty('inline-size', `${size}px`), width);
@@ -29,6 +29,17 @@ test('preview dash lengths stay uniform across cell boundaries and fractional ce
         return { x: box.x - table.x, y: box.y - table.y, width: box.width, height: box.height };
       });
     const before = await geometry();
+    const calendarBounds = await calendar.locator('[data-md3-calendar]').boundingBox();
+
+    expect(calendarBounds).not.toBeNull();
+    expect(Math.abs(calendarBounds!.width - Math.max(360, width))).toBeLessThanOrEqual(0.5);
+    expect(before.width).toBeGreaterThanOrEqual(47.5);
+
+    if (width > 360) {
+      expect(Number.isInteger(before.width), 'The dash stress scenario must exercise an actual fractional cell').toBe(
+        false,
+      );
+    }
 
     await target.hover();
     expect(await geometry()).toEqual(before);

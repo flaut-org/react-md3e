@@ -8,7 +8,15 @@ export default function SegmentedButtonsPage() {
         <h1>Segmented buttons</h1>
         <section>
           <h2>Server composition</h2>
-          <SegmentedButton aria-label="Calendar view" defaultValue="week" data-testid="server-segments">
+          <SegmentedButton
+            defaultValue="week"
+            slotProps={{
+              root: {
+                'aria-label': 'Calendar view',
+                'data-testid': 'server-segments',
+              },
+            }}
+          >
             <ButtonSegment value="day">Day</ButtonSegment>
             <ButtonSegment value="week">Week</ButtonSegment>
             <ButtonSegment value="month">Month</ButtonSegment>

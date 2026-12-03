@@ -19,8 +19,8 @@ export const menu = (
     onOpenChange={(_open, event) => event.preventDefault()}
     onClose={() => false}
     fabProps={{ ref: (element) => element?.focus(), disableRipple: true }}
-    menuProps={{ offset: 8, modal: false, ref: (element) => element?.focus() }}
-    ref={(element) => element?.focus()}
+    menuProps={{ offset: 8, modal: false, slotProps: { paper: { ref: (element) => element?.focus() } } }}
+    slotProps={{ root: { ref: (element) => element?.focus() } }}
   />
 );
 export const standalone = <StandaloneFabMenu {...props} defaultOpen />;

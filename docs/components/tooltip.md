@@ -7,16 +7,28 @@ general interactive panels belong in Popover.
 
 ```tsx
 <Tooltip title={<>Delete <strong>selected items</strong></>}>
-  <IconButton aria-label="Delete">…</IconButton>
+  <IconButton slotProps={{
+    root: {
+        "aria-label": "Delete"
+    }
+}}>…</IconButton>
 </Tooltip>
 
 <Tooltip
   variant="rich"
   headline="Baggage allowance"
   title={<Typography variant="bodyMedium">Carry-on baggage: 8 kg.</Typography>}
-  actions={<Button variant="text" onClick={reviewAllowance}>Review allowance</Button>}
+  actions={<Button variant="text" slotProps={{
+    root: {
+        "onClick": reviewAllowance
+    }
+}}>Review allowance</Button>}
 >
-  <IconButton aria-label="Baggage information">…</IconButton>
+  <IconButton slotProps={{
+    root: {
+        "aria-label": "Baggage information"
+    }
+}}>…</IconButton>
 </Tooltip>
 ```
 

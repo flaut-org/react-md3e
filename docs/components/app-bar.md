@@ -1,5 +1,8 @@
 # AppBar
 
+See the [slot API and Material UI compatibility notes](../slots/app-bar.md) for native root
+props, owner-state callbacks and the existing MD3 content wrapper slots.
+
 A server-compatible MD3 Expressive top app bar. It renders a native header, uses precompiled CSS,
 and requires no hydration in its default static mode when rendered from RSC. Opt-in automatic
 scrolling adds a private client subscription; layout, labels and actions still render on the server.
@@ -14,7 +17,14 @@ import { AppBar, IconButton } from '@flaut-travel/react-md3e';
   variant="mediumFlexible"
   position="static"
   actions={
-    <IconButton aria-label="Add to collection" variant="standard">
+    <IconButton
+      variant="standard"
+      slotProps={{
+        root: {
+          'aria-label': 'Add to collection',
+        },
+      }}
+    >
       +
     </IconButton>
   }
@@ -26,18 +36,18 @@ this static layout; its interactive children use the relevant primitives.
 
 ## API
 
-| Prop                 | Values / behavior                                                      |
-| -------------------- | ---------------------------------------------------------------------- |
-| `variant`            | small (default), search, mediumFlexible, largeFlexible                 |
-| `title`, `subtitle`  | React nodes; appearance follows the corresponding MD3 type roles       |
-| `navigationIcon`     | Leading navigation control; typically a standard IconButton            |
-| `actions`            | Trailing action controls; the guidelines recommend one or two          |
-| `titleAlign`         | start (default), center                                                |
-| `position`           | fixed (default), absolute, sticky, static, relative                    |
-| `scrolled`           | Surface/elevation override; automatically derived with scroll behavior |
-| `children`           | Custom title-area content; Search composition for the search variant   |
-| `ref`, DOM props     | Native header props, including dir, aria attributes, and React 19 ref  |
-| `className`, `style` | Standard React composition                                             |
+| Prop                                               | Values / behavior                                                      |
+| -------------------------------------------------- | ---------------------------------------------------------------------- |
+| `variant`                                          | small (default), search, mediumFlexible, largeFlexible                 |
+| `title`, `subtitle`                                | React nodes; appearance follows the corresponding MD3 type roles       |
+| `navigationIcon`                                   | Leading navigation control; typically a standard IconButton            |
+| `actions`                                          | Trailing action controls; the guidelines recommend one or two          |
+| `titleAlign`                                       | start (default), center                                                |
+| `position`                                         | fixed (default), absolute, sticky, static, relative                    |
+| `scrolled`                                         | Surface/elevation override; automatically derived with scroll behavior |
+| `children`                                         | Custom title-area content; Search composition for the search variant   |
+| `slotProps.root` native attributes/ref             | Native header props, including dir, aria attributes, and React 19 ref  |
+| `slotProps.root.className`, `slotProps.root.style` | Standard React composition                                             |
 
 MD3 Expressive replaces older medium/large bars with **mediumFlexible/largeFlexible**. Centered
 layout is an alignment option rather than a separate obsolete variant. No MD2 variant aliases or
@@ -122,7 +132,7 @@ immediately. Search continues to own its dialog and focus restoration.
 Automatic behaviors reserve the expanded height in an outer positioning frame. The native header
 shrinks within that space, preserving document scroll range and avoiding scroll-anchor feedback or
 content jumps. The unused portion does not intercept pointer events. Native `ref`, DOM attributes,
-className and style continue to target the actual header; the frame owns fixed/sticky positioning.
+className and style in `slotProps.root` target the actual header; the frame owns fixed/sticky positioning.
 An inactive frame is layout-transparent, so enabling, disabling or changing a behavior at runtime
 preserves the header and children. Before JavaScript, the expanded server layout remains usable.
 
@@ -139,12 +149,26 @@ import { AppBar, IconButton, Search } from '@flaut-travel/react-md3e';
   variant="search"
   position="sticky"
   navigationIcon={
-    <IconButton aria-label="Open navigation" variant="standard">
+    <IconButton
+      variant="standard"
+      slotProps={{
+        root: {
+          'aria-label': 'Open navigation',
+        },
+      }}
+    >
       ☰
     </IconButton>
   }
   actions={
-    <IconButton aria-label="More options" variant="standard">
+    <IconButton
+      variant="standard"
+      slotProps={{
+        root: {
+          'aria-label': 'More options',
+        },
+      }}
+    >
       ⋮
     </IconButton>
   }

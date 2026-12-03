@@ -1,7 +1,12 @@
+import { createElement } from 'react';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { Button } from '../button/button.component';
 import { Menu } from '../menu/menu.component';
+import { resolveSplitButtonSlots, splitButtonPrimaryClick } from './split-button-slots';
+import { SplitButtonMenuTrigger } from './split-button-menu-trigger/split-button-menu-trigger.component';
 import { splitButtonRoot, splitButtonAction, splitButtonMenuButton, splitButtonChevron } from './split-button.styles';
-import type { SplitButtonProps } from './split-button.types';
+import type { SplitButtonOwnerState, SplitButtonProps } from './split-button.types';
 
 /** Passive composition: Button and Menu retain their own interaction/client boundaries. */
 export function SplitButton({
@@ -23,71 +28,111 @@ export function SplitButton({
   defaultOpen,
   onOpenChange,
   onClose,
-  className,
-  dir,
-  ...props
+  slots,
+  slotProps,
 }: SplitButtonProps) {
-  const unavailable = disabled || loading;
-  const primaryLabel = buttonProps?.['aria-label'] ?? (typeof children === 'string' ? children : undefined);
+  const ownerState: SplitButtonOwnerState = {
+    children,
+    menu,
+    menuButtonLabel,
+    variant,
+    size,
+    startIcon,
+    disabled,
+    loading,
+    fullWidth,
+    disableRipple,
+    ...(onClick ? { onClick } : {}),
+    ...(buttonProps ? { buttonProps } : {}),
+    ...(menuButtonProps ? { menuButtonProps } : {}),
+    ...(menuProps ? { menuProps } : {}),
+    ...(open !== undefined ? { open } : {}),
+    ...(defaultOpen !== undefined ? { defaultOpen } : {}),
+    ...(onOpenChange ? { onOpenChange } : {}),
+    ...(onClose ? { onClose } : {}),
+  };
+  const resolved = resolveSplitButtonSlots(slots, slotProps, ownerState);
+  const primaryLabel = resolved.primary['aria-label'] ?? (typeof children === 'string' ? children : undefined);
+  const primaryProps = {
+    ...mergeSlotProps<'button'>({ className: splitButtonAction }, resolved.primary),
+    'onClick': splitButtonPrimaryClick(resolved.primary.onClick, onClick),
+    'data-md3-split-action': '',
+  };
+  const trailingProps = {
+    ...mergeSlotProps<'button'>({ className: splitButtonMenuButton }, resolved.trailing),
+    'type': 'button' as const,
+    'aria-label': menuButtonLabel,
+    'aria-labelledby': undefined,
+    'data-md3-split-menu-button': '',
+  };
+  const iconProps = {
+    ...mergeSlotProps<'svg'>({ className: splitButtonChevron }, resolved.icon),
+    'viewBox': '0 0 24 24',
+    'aria-hidden': true,
+    'focusable': false,
+    'tabIndex': resolved.icon?.tabIndex === undefined ? undefined : -1,
+  };
 
   if (!menuButtonLabel.trim()) {
     throw new TypeError('SplitButton requires a menuButtonLabel describing the related choices.');
   }
 
-  return (
-    <div
-      {...props}
-      dir={dir}
-      role="group"
-      aria-label={props['aria-label'] ?? (props['aria-labelledby'] ? undefined : primaryLabel)}
-      className={[splitButtonRoot, className].filter(Boolean).join(' ')}
-      data-md3-split-button=""
-      data-size={size}
-      data-full-width={fullWidth}
-    >
-      <Button
-        {...buttonProps}
-        onClick={onClick}
-        variant={variant}
-        size={size}
-        startIcon={startIcon}
-        disabled={unavailable || Boolean(buttonProps?.disabled)}
-        loading={loading}
-        disableRipple={disableRipple}
-        className={[splitButtonAction, buttonProps?.className].filter(Boolean).join(' ')}
-        data-md3-split-action=""
-      >
-        {children}
-      </Button>
-      <Menu
-        placement="bottom-end"
-        {...menuProps}
-        dir={dir}
-        {...(open !== undefined && { open })}
-        {...(defaultOpen !== undefined && { defaultOpen })}
-        {...(onOpenChange && { onOpenChange })}
-        {...(onClose && { onClose })}
-        disabled={unavailable}
-        trigger={
-          <Button
-            {...menuButtonProps}
-            type="button"
-            variant={variant}
-            size={size}
-            disabled={unavailable || Boolean(menuButtonProps?.disabled)}
-            disableRipple={disableRipple}
-            aria-label={menuButtonLabel}
-            className={[splitButtonMenuButton, menuButtonProps?.className].filter(Boolean).join(' ')}
-            data-md3-split-menu-button=""
-          >
-            <svg className={splitButtonChevron} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="m7 10 5 5 5-5" />
-            </svg>
-          </Button>
-        }
-      >
-        {menu}
-      </Menu>
-    </div>
+  return createSlotElement(
+    slots?.root ?? 'div',
+    {
+      ...mergeSlotProps<'div'>({ className: splitButtonRoot }, resolved.root),
+      'role': 'group',
+      'aria-label': resolved.root?.['aria-label'] ?? (resolved.root?.['aria-labelledby'] ? undefined : primaryLabel),
+      'data-md3-split-button': '',
+      'data-size': size,
+      'data-full-width': fullWidth,
+    },
+    createElement(
+      Button,
+      {
+        variant,
+        size,
+        ...(startIcon === undefined ? {} : { startIcon }),
+        disabled: resolved.actionDisabled,
+        loading,
+        disableRipple,
+        ...(resolved.href === undefined ? {} : { href: resolved.href }),
+        ...(resolved.loadingIndicator === undefined ? {} : { loadingIndicator: resolved.loadingIndicator }),
+        slots: resolved.primarySlots,
+        slotProps: { ...resolved.primaryProps, root: primaryProps },
+      },
+      children,
+    ),
+    createElement(
+      Menu,
+      {
+        placement: 'bottom-end',
+        ...resolved.menuOptions,
+        ...(open !== undefined ? { open } : {}),
+        ...(defaultOpen !== undefined ? { defaultOpen } : {}),
+        ...(onOpenChange ? { onOpenChange } : {}),
+        ...(onClose ? { onClose } : {}),
+        disabled: resolved.trailingDisabled,
+        slots: resolved.menuSlots,
+        slotProps: resolved.menuSlotProps,
+        trigger: createElement(
+          SplitButtonMenuTrigger,
+          {
+            buttonProps: {
+              variant,
+              size,
+              disabled: resolved.trailingDisabled,
+              disableRipple,
+              slots: slots?.menuButton ? { root: slots.menuButton } : {},
+              slotProps: { root: trailingProps },
+            },
+          },
+          createSlotElement(slots?.icon ?? 'svg', iconProps, <path d="m7 10 5 5 5-5" />),
+        ),
+      },
+      menu,
+    ),
   );
 }
+
+registerSlotComponent(SplitButton);

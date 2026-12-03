@@ -15,13 +15,36 @@ export function ShapeMorphDemo() {
           variant={variant}
           morph={morph}
           size={size}
-          aria-label="Morphing illustration"
-          data-testid="morphing-shape"
+          slotProps={{
+            root: {
+              'aria-label': 'Morphing illustration',
+              'data-testid': 'morphing-shape',
+            },
+          }}
         />
-        <Shape variant={variant} morph={morph} size={size} aria-label="Morphing landscape" data-testid="morphing-image">
+        <Shape
+          variant={variant}
+          morph={morph}
+          size={size}
+          slotProps={{
+            root: {
+              'aria-label': 'Morphing landscape',
+              'data-testid': 'morphing-image',
+            },
+          }}
+        >
           <img src={landscape} alt="" />
         </Shape>
-        <Shape variant={variant} morph={false} size={size} data-testid="morph-target" />
+        <Shape
+          variant={variant}
+          morph={false}
+          size={size}
+          slotProps={{
+            root: {
+              'data-testid': 'morph-target',
+            },
+          }}
+        />
       </div>
       <label className="shape-morph-field">
         Shape target
@@ -34,22 +57,64 @@ export function ShapeMorphDemo() {
         </select>
       </label>
       <div className="shape-morph-actions">
-        <Button variant="tonal" onClick={() => setVariant('circle')}>
+        <Button
+          variant="tonal"
+          slotProps={{
+            root: {
+              onClick: () => setVariant('circle'),
+            },
+          }}
+        >
           Circle
         </Button>
-        <Button variant="tonal" onClick={() => setVariant('flower')}>
+        <Button
+          variant="tonal"
+          slotProps={{
+            root: {
+              onClick: () => setVariant('flower'),
+            },
+          }}
+        >
           Flower
         </Button>
-        <Button variant="tonal" onClick={() => setVariant('heart')}>
+        <Button
+          variant="tonal"
+          slotProps={{
+            root: {
+              onClick: () => setVariant('heart'),
+            },
+          }}
+        >
           Heart
         </Button>
-        <Button variant="tonal" onClick={() => setVariant('pixelTriangle')}>
+        <Button
+          variant="tonal"
+          slotProps={{
+            root: {
+              onClick: () => setVariant('pixelTriangle'),
+            },
+          }}
+        >
           Pixel triangle
         </Button>
-        <Button variant="outlined" onClick={() => setMorph((enabled) => !enabled)}>
+        <Button
+          variant="outlined"
+          slotProps={{
+            root: {
+              onClick: () => setMorph((enabled) => !enabled),
+            },
+          }}
+        >
           {morph ? 'Disable morphing' : 'Enable morphing'}
         </Button>
-        <Button variant="text" onClick={() => setSize((current) => (current === 'large' ? 'small' : 'large'))}>
+        <Button
+          variant="text"
+          slotProps={{
+            root: {
+              onClick: () => setSize((current) => (current === 'large' ? 'small' : 'large')),
+            },
+          }}
+        >
           Toggle shape size
         </Button>
       </div>

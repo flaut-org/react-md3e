@@ -1,6 +1,6 @@
 import { test, expect } from '../../../../tests/browser/ui-quality/storybook';
 
-test('[DP-005] range preview dashes across adjacent days and fractional cell widths', async ({ page, story }) => {
+test('[DP-005] range preview dashes across adjacent days and constrained widths', async ({ page, story }) => {
   await page.setViewportSize({ width: 1000, height: 720 });
   await story('qa-datepicker--range-preview');
   await page.getByRole('button', { name: /Choose date range/ }).click();

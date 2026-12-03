@@ -75,10 +75,18 @@ export const sliderRoot = css`
   ${rootStyles}
 `;
 
+const valueLabelTypography = typography('labelLarge');
+const valueLabelBlockSize = `max(44px, calc(${valueLabelTypography.lineHeight} + 16px))`;
+
 const labelStyles = {
   ...typography('labelLarge'),
   'color': color('onSurface'),
   'marginBlockEnd': 8,
+  // Reserve the full value-pill envelope before focus so automatic feedback never covers its own label.
+  '&:is([data-md3-slider][data-orientation="horizontal"] > *):has(+ [data-md3-slider-control] [data-md3-slider-value-label])':
+    {
+      marginBlockEnd: `calc(${valueLabelBlockSize} + 20px + (var(--_handle-size) - max(48px, var(--_handle-size))) / 2)`,
+    },
   '@media (forced-colors: active)': { color: 'CanvasText' },
 } satisfies StyleObject;
 
@@ -256,7 +264,7 @@ export const sliderHandle = css`
 `;
 
 const valueStyles = {
-  ...typography('labelLarge'),
+  ...valueLabelTypography,
   '@property --md3e-slider-value-scale': { syntax: '"<number>"', inherits: 'false', initialValue: 0 },
   '--md3e-slider-value-scale': '0',
   'position': 'absolute',

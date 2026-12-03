@@ -1,5 +1,8 @@
 # LoadingIndicator
 
+See the [slot contract](../slots/loading-indicator.md) for root/rotor/shape replacements,
+owner-state callbacks and the required nested accessible-name contract.
+
 An MD3 Expressive indicator for short operations, typically under five seconds. The indeterminate
 form cycles through seven official silhouettes: softBurst, cookie9Sided, pentagon, pill, sunny,
 cookie4Sided and oval. A numeric value selects the determinate circle-to-soft-burst morph.
@@ -7,9 +10,29 @@ cookie4Sided and oval. A numeric value selects the determinate circle-to-soft-bu
 ```tsx
 import { LoadingIndicator } from '@flaut-travel/react-md3e';
 
-<LoadingIndicator aria-label="Loading flights" />;
-<LoadingIndicator variant="contained" aria-label="Updating results" />;
-<LoadingIndicator value={45} aria-label="Preparing preview" />;
+<LoadingIndicator
+  slotProps={{
+    root: {
+      'aria-label': 'Loading flights',
+    },
+  }}
+/>;
+<LoadingIndicator
+  variant="contained"
+  slotProps={{
+    root: {
+      'aria-label': 'Updating results',
+    },
+  }}
+/>;
+<LoadingIndicator
+  value={45}
+  slotProps={{
+    root: {
+      'aria-label': 'Preparing preview',
+    },
+  }}
+/>;
 ```
 
 ThemeProvider loads its defaults automatically, or component token fallbacks apply without a provider.
@@ -28,10 +51,11 @@ hooks or client directive and works in RSC and streamed Suspense fallbacks befor
 | color     | primary (default), secondary, tertiary, inherit | Theme role or inherited ink; contained secondary/tertiary use matching container pairs |
 
 Finite values are clamped to the range. NaN, infinities, invalid ranges and overflowing ranges are
-rejected. `ref`, `className`, `style`, DOM attributes and events forward to the root span. A numeric
+rejected. `ref`, `className`, `style`, DOM attributes and events belong in `slotProps.root` and
+forward to the root span. A numeric
 value changes the actual morph and its accessible value; it does not imply measured time remaining.
 
-Provide `aria-label` or `aria-labelledby`. Use `aria-hidden={true}` for a decorative indicator whose
+Provide `aria-label` or `aria-labelledby` in `slotProps.root`. Use `slotProps={{ root: { 'aria-hidden': true } }}` for a decorative indicator whose
 surrounding control/region already announces loading. The type contract requires one of these.
 The root uses progressbar semantics; indeterminate mode omits aria-valuenow. No live region is
 created, so frequent updates do not produce duplicate announcements. Manage aria-busy on the
@@ -85,7 +109,20 @@ colors use system colors and a contained boundary. The component is never focusa
 A Button can opt into this indicator through its existing loadingIndicator prop:
 
 ```tsx
-<Button loading loadingIndicator={<LoadingIndicator size={20} color="inherit" aria-hidden />}>
+<Button
+  loading
+  loadingIndicator={
+    <LoadingIndicator
+      size={20}
+      color="inherit"
+      slotProps={{
+        root: {
+          'aria-hidden': true,
+        },
+      }}
+    />
+  }
+>
   Save journey
 </Button>
 ```

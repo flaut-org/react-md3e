@@ -8,17 +8,18 @@ const desktopQuery = `(pointer: fine) and (hover: hover) and (min-width: ${defau
 const compactQuery = `(width < ${defaultBreakpoints.sm}px), (height < 480px)`;
 const serverSnapshot = () => '0/0/1/1/1';
 
-export function usePickerMedia(panels = 1, actions = false) {
-  // Keep complete 360×416 calendar panels. These are behavioral fit checks, not theme/style observers.
+export function usePickerMedia(panels = 1, actions = false, calendarWidth = 360) {
+  // Calendar's optional eighth column adds 48px. Dialog gutters follow its existing default-scale CSS.
+  // These are behavioral fit checks, not theme/style observers.
   const media = useMemo(
     () => [
       desktopQuery,
       compactQuery,
-      `(width >= ${panels * 360 + 16}px) and (height >= ${416 + (actions ? 62 : 0) + 16}px)`,
-      '(height >= 598px)',
-      '(height >= 646px)',
+      `(width >= ${panels * calendarWidth + 16}px) and (height >= ${416 + (actions ? 62 : 0) + 16}px)`,
+      `(width >= ${calendarWidth}px) and (height >= 598px)`,
+      `(width >= ${calendarWidth + 48}px) and (height >= calc(598px + 2 * clamp(24px, calc(24px + 100vi - ${defaultBreakpoints.sm}px), 56px)))`,
     ],
-    [panels, actions],
+    [panels, actions, calendarWidth],
   );
   const subscribe = useCallback(
     (callback: () => void) => {

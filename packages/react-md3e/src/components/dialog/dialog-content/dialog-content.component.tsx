@@ -1,13 +1,20 @@
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { dialogContent } from './dialog-content.styles';
 import type { DialogContentProps } from './dialog-content.types';
 
-export function DialogContent({ dividers = false, className, ...props }: DialogContentProps) {
-  return (
-    <div
-      {...props}
-      className={[dialogContent, className].filter(Boolean).join(' ')}
-      data-md3-dialog-content=""
-      data-dividers={dividers}
-    />
+export function DialogContent({ children, dividers = false, slots, slotProps }: DialogContentProps) {
+  const rootProps = mergeSlotProps<'div'>(
+    { className: dialogContent },
+    resolveSlotProps(slotProps?.root, { children, dividers }),
+  );
+
+  return createSlotElement(
+    slots?.root ?? 'div',
+    { ...rootProps, 'data-md3-dialog-content': '', 'data-dividers': dividers },
+    children,
   );
 }
+
+registerSlotComponent(DialogContent);

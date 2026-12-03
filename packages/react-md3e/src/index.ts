@@ -1,8 +1,25 @@
 export { Button } from './components/button';
 export { Fab } from './components/fab';
-export type { FabProps, FabLinkProps, FabSize, FabColor } from './components/fab';
+export type {
+  FabProps,
+  FabLinkProps,
+  FabSize,
+  FabColor,
+  FabOwnerState,
+  FabSlots,
+  FabRootSlotProps,
+  FabSlotProps,
+} from './components/fab';
 export { ExtendedFab } from './components/extended-fab';
-export type { ExtendedFabProps, ExtendedFabLinkProps, ExtendedFabSize } from './components/extended-fab';
+export type {
+  ExtendedFabProps,
+  ExtendedFabLinkProps,
+  ExtendedFabSize,
+  ExtendedFabOwnerState,
+  ExtendedFabSlots,
+  ExtendedFabRootSlotProps,
+  ExtendedFabSlotProps,
+} from './components/extended-fab';
 export { FabMenu, FabMenuItem } from './components/fab-menu';
 export type {
   FabMenuProps,
@@ -10,6 +27,12 @@ export type {
   FabMenuColor,
   FabMenuButtonProps,
   FabMenuPopupProps,
+  FabMenuOwnerState,
+  FabMenuSlots,
+  FabMenuSlotProps,
+  FabMenuItemOwnerState,
+  FabMenuItemSlots,
+  FabMenuItemSlotProps,
 } from './components/fab-menu';
 export { SplitButton } from './components/split-button';
 export type {
@@ -19,6 +42,10 @@ export type {
   SplitButtonActionProps,
   SplitButtonMenuButtonProps,
   SplitButtonMenuProps,
+  SplitButtonOwnerState,
+  SplitButtonPopupOwnerState,
+  SplitButtonSlots,
+  SplitButtonSlotProps,
 } from './components/split-button';
 export { Calendar, CalendarDay } from './components/calendar';
 export type {
@@ -36,6 +63,12 @@ export type {
   CalendarSlotProps,
   CalendarClasses,
   CalendarLocaleText,
+  CalendarDaySlotElements,
+  CalendarDaySlots,
+  CalendarDayComponentSlotProps,
+  CalendarOwnerState,
+  CalendarChoiceState,
+  CalendarSlotElements,
 } from './components/calendar';
 export { RangeCalendar } from './components/range-calendar';
 export type {
@@ -43,8 +76,22 @@ export type {
   RangeCalendarInput,
   RangeCalendarValue,
   RangePosition,
+  RangeCalendarOwnerState,
+  RangeCalendarMonthState,
+  RangeCalendarSlotElements,
+  RangeCalendarSlots,
+  RangeCalendarSlotProps,
 } from './components/range-calendar';
-export type { ButtonProps, ButtonLinkProps, ButtonVariant, ButtonSize, ButtonShape } from './components/button';
+export type {
+  ButtonProps,
+  ButtonLinkProps,
+  ButtonVariant,
+  ButtonSize,
+  ButtonShape,
+  ButtonOwnerState,
+  ButtonSlots,
+  ButtonSlotProps,
+} from './components/button';
 export { ThemeProvider } from './theme/theme-provider/theme-provider.component';
 export type {
   ThemeProviderProps,
@@ -74,6 +121,10 @@ export type {
   IconButtonSize,
   IconButtonShape,
   IconButtonWidth,
+  IconButtonOwnerState,
+  IconButtonSlots,
+  IconButtonRootSlotProps,
+  IconButtonSlotProps,
 } from './components/icon-button';
 export { AppBar } from './components/app-bar';
 export type {
@@ -83,6 +134,9 @@ export type {
   AppBarTitleAlign,
   AppBarScrollBehavior,
   AppBarScrollTarget,
+  AppBarSlots,
+  AppBarOwnerState,
+  AppBarSlotProps,
 } from './components/app-bar';
 export { Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions } from './components/dialog';
 export type {
@@ -95,6 +149,21 @@ export type {
   DialogScroll,
   DialogContainer,
   DialogFocusTarget,
+  DialogSlots,
+  DialogOwnerState,
+  DialogSlotProps,
+  DialogTitleOwnerState,
+  DialogTitleSlots,
+  DialogTitleSlotProps,
+  DialogContentOwnerState,
+  DialogContentSlots,
+  DialogContentSlotProps,
+  DialogContentTextOwnerState,
+  DialogContentTextSlots,
+  DialogContentTextSlotProps,
+  DialogActionsOwnerState,
+  DialogActionsSlots,
+  DialogActionsSlotProps,
 } from './components/dialog';
 export { List, ListItem } from './components/list';
 export type {
@@ -112,11 +181,30 @@ export type {
   SingleSelectListProps,
   MultiSelectListProps,
   ListItemContentProps,
+  ListOwnerState,
+  ListSlots,
+  ListSlotProps,
+  ListItemOwnerState,
+  ListItemSlots,
+  ListItemActionSlotProps,
+  ListItemSlotProps,
 } from './components/list';
 export { Checkbox } from './components/checkbox';
-export type { CheckboxProps } from './components/checkbox';
+export type {
+  CheckboxProps,
+  CheckboxOwnerState,
+  CheckboxSlots,
+  CheckboxInputSlotProps,
+  CheckboxSlotProps,
+} from './components/checkbox';
 export { Switch } from './components/switch';
-export type { SwitchProps } from './components/switch';
+export type {
+  SwitchProps,
+  SwitchOwnerState,
+  SwitchSlots,
+  SwitchInputSlotProps,
+  SwitchSlotProps,
+} from './components/switch';
 export { Slider } from './components/slider';
 export type {
   SliderProps,
@@ -126,15 +214,35 @@ export type {
   SliderRange,
   SliderMark,
   SliderValueLabelDisplay,
+  SliderOwnerState,
+  SliderTrackOwnerState,
+  SliderThumbOwnerState,
+  SliderMarkOwnerState,
+  SliderSlots,
+  SliderSlotProps,
 } from './components/slider';
 export { Radio } from './components/radio';
-export type { RadioProps } from './components/radio';
+export type { RadioProps, RadioOwnerState, RadioSlots, RadioInputSlotProps, RadioSlotProps } from './components/radio';
 export { RadioGroup } from './components/radio-group';
-export type { RadioGroupProps } from './components/radio-group';
+export type {
+  RadioGroupProps,
+  RadioGroupOwnerState,
+  RadioGroupSlots,
+  RadioGroupSlotProps,
+} from './components/radio-group';
 export { Avatar } from './components/avatar';
-export type { AvatarProps, AvatarSize, AvatarVariant } from './components/avatar';
+export type {
+  AvatarProps,
+  AvatarSize,
+  AvatarVariant,
+  AvatarOwnerState,
+  AvatarSlots,
+  AvatarImgSlotProps,
+  AvatarFallbackSlotProps,
+  AvatarSlotProps,
+} from './components/avatar';
 export { Badge } from './components/badge';
-export type { BadgeProps, BadgeVariant } from './components/badge';
+export type { BadgeProps, BadgeVariant, BadgeOwnerState, BadgeSlots, BadgeSlotProps } from './components/badge';
 export { TextField } from './components/text-field';
 export type {
   TextFieldProps,
@@ -143,6 +251,11 @@ export type {
   TextFieldInputProps,
   TextFieldContainerProps,
   TextFieldSlots,
+  TextFieldOwnerState,
+  TextFieldInputSlotProps,
+  TextFieldInputLabelSlotProps,
+  TextFieldHtmlInputSlotProps,
+  TextFieldSlotProps,
 } from './components/text-field';
 export { Autocomplete } from './components/autocomplete';
 export type {
@@ -153,6 +266,10 @@ export type {
   AutocompleteCloseReason,
   AutocompleteOptionState,
   AutocompleteRenderInputParams,
+  AutocompleteSlots,
+  AutocompleteChipSlotProps,
+  AutocompleteSlotProps,
+  AutocompleteOwnerState,
 } from './components/autocomplete';
 export { Popover, PopoverClose } from './components/popover';
 export type {
@@ -163,6 +280,13 @@ export type {
   PopoverAnchor,
   PopoverFocusTarget,
   PopoverCloseProps,
+  PopoverSlots,
+  PopoverOwnerState,
+  PopoverPaperSlotProps,
+  PopoverSlotProps,
+  PopoverCloseOwnerState,
+  PopoverCloseSlots,
+  PopoverCloseSlotProps,
 } from './components/popover';
 export { Surface } from './components/surface';
 export type {
@@ -172,6 +296,9 @@ export type {
   SurfaceColor,
   SurfaceElevation,
   SurfaceVariant,
+  SurfaceOwnerState,
+  SurfaceSlots,
+  SurfaceSlotProps,
 } from './components/surface';
 export { Card, CardContent, CardActions, CardMedia, CardActionArea } from './components/card';
 export type {
@@ -181,9 +308,32 @@ export type {
   CardActionsProps,
   CardMediaProps,
   CardActionAreaProps,
+  CardOwnerState,
+  CardSlots,
+  CardSlotProps,
+  CardContentOwnerState,
+  CardContentSlots,
+  CardContentSlotProps,
+  CardActionsOwnerState,
+  CardActionsSlots,
+  CardActionsSlotProps,
+  CardMediaOwnerState,
+  CardMediaSlots,
+  CardMediaSlotProps,
+  CardActionAreaOwnerState,
+  CardActionAreaSlots,
+  CardActionAreaSlotProps,
 } from './components/card';
 export { Shape, shapeVariants } from './components/shape';
-export type { ShapeProps, ShapeVariant, ShapeSize, ShapeColor } from './components/shape';
+export type {
+  ShapeProps,
+  ShapeVariant,
+  ShapeSize,
+  ShapeColor,
+  ShapeOwnerState,
+  ShapeSlots,
+  ShapeSlotProps,
+} from './components/shape';
 export { Search, SearchBar } from './components/search';
 export type {
   SearchProps,
@@ -194,47 +344,126 @@ export type {
   SearchCloseReason,
   SearchContainer,
   SearchViewProps,
+  SearchSlots,
+  SearchOwnerState,
+  SearchSlotProps,
+  SearchBarSlots,
+  SearchBarOwnerState,
+  SearchBarSlotProps,
 } from './components/search';
 
 export { Typography } from './components/typography';
-export type { TypographyProps, TypographyVariant, TypographyColor, TypographyAlign } from './components/typography';
+export type {
+  TypographyProps,
+  TypographyVariant,
+  TypographyColor,
+  TypographyAlign,
+  TypographyOwnerState,
+  TypographySlots,
+  TypographySlotProps,
+} from './components/typography';
 
 export { Skeleton } from './components/skeleton';
-export type { SkeletonProps, SkeletonVariant } from './components/skeleton';
+export type {
+  SkeletonProps,
+  SkeletonVariant,
+  SkeletonOwnerState,
+  SkeletonSlots,
+  SkeletonSlotProps,
+} from './components/skeleton';
 
 export { Divider } from './components/divider';
-export type { DividerProps, DividerVariant } from './components/divider';
+export type {
+  DividerProps,
+  DividerVariant,
+  DividerOwnerState,
+  DividerSlots,
+  DividerSlotProps,
+} from './components/divider';
 
 export { Tooltip } from './components/tooltip';
-export type { TooltipProps, TooltipPlacement, TooltipVariant } from './components/tooltip';
+export type {
+  TooltipProps,
+  TooltipPlacement,
+  TooltipVariant,
+  TooltipSlots,
+  TooltipOwnerState,
+  TooltipTooltipSlotProps,
+  TooltipSlotProps,
+} from './components/tooltip';
 
 export { Collapsible } from './components/collapsible';
-export type { CollapsibleProps } from './components/collapsible';
+export type {
+  CollapsibleProps,
+  CollapsibleOwnerState,
+  CollapsibleSlots,
+  CollapsibleSlotProps,
+} from './components/collapsible';
 
 export { ButtonGroup, ButtonGroupButton } from './components/button-group';
-export type { ButtonGroupProps, ButtonGroupButtonProps, ButtonGroupVariant } from './components/button-group';
+export type {
+  ButtonGroupProps,
+  ButtonGroupButtonProps,
+  ButtonGroupVariant,
+  ButtonGroupOwnerState,
+  ButtonGroupSlots,
+  ButtonGroupRootSlotProps,
+  ButtonGroupSlotProps,
+  ButtonGroupButtonOwnerState,
+  ButtonGroupButtonSlots,
+  ButtonGroupButtonSlotProps,
+} from './components/button-group';
 
 export { SegmentedButton, ButtonSegment } from './components/segmented-button';
 export type {
   SegmentedButtonProps,
   SegmentedButtonCommonProps,
   ButtonSegmentProps,
+  SegmentedButtonOwnerState,
+  SegmentedButtonSlots,
+  SegmentedButtonRootSlotProps,
+  SegmentedButtonSlotProps,
+  ButtonSegmentOwnerState,
+  ButtonSegmentSlots,
+  ButtonSegmentSlotProps,
 } from './components/segmented-button';
 
 export { BottomSheet } from './components/bottom-sheet';
-export type { BottomSheetProps, BottomSheetCloseReason } from './components/bottom-sheet';
+export type {
+  BottomSheetProps,
+  BottomSheetCloseReason,
+  BottomSheetOwnerState,
+  BottomSheetSlots,
+  BottomSheetSlotProps,
+} from './components/bottom-sheet';
 
 export { SideSheet } from './components/side-sheet';
-export type { SideSheetProps, SideSheetCloseReason } from './components/side-sheet';
+export type {
+  SideSheetProps,
+  SideSheetCloseReason,
+  SideSheetOwnerState,
+  SideSheetSlots,
+  SideSheetSlotProps,
+} from './components/side-sheet';
 
 export { Snackbar } from './components/snackbar';
-export type { SnackbarProps, SnackbarCloseReason } from './components/snackbar';
+export type {
+  SnackbarProps,
+  SnackbarCloseReason,
+  SnackbarOwnerState,
+  SnackbarSlots,
+  SnackbarSlotProps,
+} from './components/snackbar';
 
 export { LoadingIndicator } from './components/loading-indicator';
 export type {
   LoadingIndicatorProps,
   LoadingIndicatorVariant,
   LoadingIndicatorColor,
+  LoadingIndicatorOwnerState,
+  LoadingIndicatorSlots,
+  LoadingIndicatorRootSlotProps,
+  LoadingIndicatorSlotProps,
 } from './components/loading-indicator';
 export { ProgressIndicator } from './components/progress-indicator';
 export type {
@@ -243,6 +472,10 @@ export type {
   ProgressIndicatorVariant,
   ProgressIndicatorAppearance,
   ProgressIndicatorColor,
+  ProgressIndicatorOwnerState,
+  ProgressIndicatorSlots,
+  ProgressIndicatorRootSlotProps,
+  ProgressIndicatorSlotProps,
 } from './components/progress-indicator';
 
 export {
@@ -269,21 +502,111 @@ export type {
   MenuGroupProps,
   MenuDividerProps,
   MenuSubmenuProps,
+  MenuPopupSlots,
+  MenuPopupSlotProps,
+  MenuSlots,
+  MenuOwnerState,
+  MenuSlotProps,
+  MenuItemSlots,
+  MenuItemRootSlotProps,
+  MenuItemOwnerState,
+  MenuItemSlotProps,
+  MenuCheckboxItemSlots,
+  MenuCheckboxItemOwnerState,
+  MenuCheckboxItemSlotProps,
+  MenuRadioItemSlots,
+  MenuRadioItemOwnerState,
+  MenuRadioItemSlotProps,
+  MenuRadioGroupSlots,
+  MenuRadioGroupOwnerState,
+  MenuRadioGroupSlotProps,
+  MenuGroupSlots,
+  MenuGroupOwnerState,
+  MenuGroupSlotProps,
+  MenuDividerOwnerState,
+  MenuDividerSlots,
+  MenuDividerSlotProps,
+  MenuSubmenuSlots,
+  MenuSubmenuOwnerState,
+  MenuSubmenuSlotProps,
 } from './components/menu';
 
 export { Tabs, TabList, Tab, TabPanel } from './components/tabs';
-export type { TabsProps, TabListProps, TabProps, TabPanelProps, TabValue } from './components/tabs';
+export type {
+  TabsProps,
+  TabListProps,
+  TabProps,
+  TabPanelProps,
+  TabValue,
+  TabsOwnerState,
+  TabsSlots,
+  TabsSlotProps,
+  TabListOwnerState,
+  TabListIndicatorOwnerState,
+  TabListSlots,
+  TabListSlotProps,
+  TabOwnerState,
+  TabSlots,
+  TabRootSlotProps,
+  TabSlotProps,
+  TabPanelOwnerState,
+  TabPanelSlots,
+  TabPanelRootSlotProps,
+  TabPanelSlotProps,
+} from './components/tabs';
 export { NavigationBar } from './components/navigation-bar';
-export type { NavigationBarProps } from './components/navigation-bar';
+export type {
+  NavigationBarProps,
+  NavigationBarSlots,
+  NavigationBarRootSlotProps,
+  NavigationBarOwnerState,
+  NavigationBarSlotProps,
+} from './components/navigation-bar';
 export { NavigationRail } from './components/navigation-rail';
-export type { NavigationRailProps, NavigationRailCloseReason } from './components/navigation-rail';
+export type {
+  NavigationRailProps,
+  NavigationRailCloseReason,
+  NavigationRailOwnerState,
+  NavigationRailSlots,
+  NavigationRailSlotProps,
+  NavigationRailRootSlotProps,
+  NavigationRailPaperSlotProps,
+} from './components/navigation-rail';
 export { NavigationDrawer } from './components/navigation-drawer';
-export type { NavigationDrawerProps, NavigationDrawerCloseReason } from './components/navigation-drawer';
+export type {
+  NavigationDrawerProps,
+  NavigationDrawerCloseReason,
+  NavigationDrawerOwnerState,
+  NavigationDrawerSlots,
+  NavigationDrawerSlotProps,
+  NavigationDrawerRootSlotProps,
+  NavigationDrawerPaperSlotProps,
+} from './components/navigation-drawer';
 export { NavigationItem } from './components/navigation-item/navigation-item.component';
-export type { NavigationItemProps, NavigationItemLinkProps } from './components/navigation-item/navigation-item.types';
+export type {
+  NavigationItemProps,
+  NavigationItemLinkProps,
+  NavigationItemOwnerState,
+  NavigationItemSlots,
+  NavigationItemSlotProps,
+} from './components/navigation-item/navigation-item.types';
 export type { NavigationValue } from './components/navigation/navigation.types';
 export { Chip, ChipSet } from './components/chip';
-export type { ChipProps, ChipKind, ChipVariant, ChipShape, ChipSetProps, InputChipProps } from './components/chip';
+export type {
+  ChipProps,
+  ChipKind,
+  ChipVariant,
+  ChipShape,
+  ChipSetProps,
+  InputChipProps,
+  ChipOwnerState,
+  ChipSlots,
+  ChipSlotProps,
+  ChipSetOwnerState,
+  ChipSetSlots,
+  ChipSetRootSlotProps,
+  ChipSetSlotProps,
+} from './components/chip';
 export { Toolbar, ToolbarOverflow } from './components/toolbar';
 export type {
   ToolbarProps,
@@ -297,6 +620,15 @@ export type {
   ToolbarScrollTarget,
   ToolbarOverflowProps,
   ToolbarOverflowAction,
+  ToolbarOwnerState,
+  ToolbarSlots,
+  ToolbarRootSlotProps,
+  ToolbarControlsSlotProps,
+  ToolbarSlotProps,
+  ToolbarOverflowOwnerState,
+  ToolbarOverflowActionOwnerState,
+  ToolbarOverflowSlots,
+  ToolbarOverflowSlotProps,
 } from './components/toolbar';
 
 export { DateField } from './components/date-field';
@@ -305,15 +637,35 @@ export type {
   DateChangeContext,
   DateValidationError,
   DatePickerLocaleText,
+  DateFieldOwnerState,
+  DateFieldSlots,
+  DateFieldSlotProps,
+  DateFieldTextFieldSlotProps,
 } from './components/date-field';
 export { DateRangeField } from './components/date-range-field';
-export type { DateRangeFieldProps } from './components/date-range-field';
+export type {
+  DateRangeFieldProps,
+  DateRangeFieldOwnerState,
+  DateRangeFieldSlots,
+  DateRangeFieldSlotProps,
+  DateRangeFieldTextFieldSlotProps,
+} from './components/date-range-field';
 export { DatePicker } from './components/date-picker';
 export type {
   DatePickerProps,
   DatePickerVariant,
   DatePickerCloseReason,
   DatePickerPresentationProps,
+  DatePickerOwnerState,
+  DatePickerSlots,
+  DatePickerSlotProps,
 } from './components/date-picker';
 export { DateRangePicker } from './components/date-range-picker';
-export type { DateRangePickerProps } from './components/date-range-picker';
+export type {
+  DateRangePickerProps,
+  DateRangePickerOwnerState,
+  DateRangePickerSlots,
+  DateRangePickerSlotProps,
+} from './components/date-range-picker';
+
+export type { ThemeProviderOwnerState } from './theme/theme-provider';

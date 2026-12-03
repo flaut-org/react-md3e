@@ -1,4 +1,4 @@
-import { Tooltip } from '@flaut-travel/react-md3e/tooltip';
+import { Tooltip } from '../tooltip.component';
 
 export const hint = (
   <Tooltip title="Help" placement="bottom-start" onOpenChange={(_open, event) => event.preventDefault()}>
@@ -19,7 +19,7 @@ export const rich = (
   </Tooltip>
 );
 export const namedRich = (
-  <Tooltip variant="rich" aria-label="Details" title={<div>Details</div>} persistent>
+  <Tooltip variant="rich" slotProps={{ tooltip: { 'aria-label': 'Details' } }} title={<div>Details</div>} persistent>
     <button type="button">Open</button>
   </Tooltip>
 );

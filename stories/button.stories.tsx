@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Button } from '@flaut-travel/react-md3e';
+import { Button, ButtonGroup, ButtonGroupButton } from '@flaut-travel/react-md3e';
 
 const meta = {
   title: 'Components/Button',
@@ -20,7 +20,6 @@ const meta = {
     startIcon: { control: false },
     endIcon: { control: false },
     disableRipple: { control: 'boolean' },
-    ref: { table: { disable: true } },
   },
   parameters: {
     docs: {
@@ -34,9 +33,7 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
-
 export const Variants: Story = {
   render: () => (
     <div className="story-row">
@@ -48,7 +45,6 @@ export const Variants: Story = {
     </div>
   ),
 };
-
 export const Sizes: Story = {
   render: () => (
     <div className="story-row">
@@ -60,7 +56,6 @@ export const Sizes: Story = {
     </div>
   ),
 };
-
 export const Shapes: Story = {
   render: () => (
     <div className="story-row">
@@ -73,7 +68,6 @@ export const Shapes: Story = {
     </div>
   ),
 };
-
 export const LeadingIcon: Story = {
   args: {
     children: 'Add to collection',
@@ -84,7 +78,6 @@ export const LeadingIcon: Story = {
     ),
   },
 };
-
 export const TrailingIcon: Story = {
   args: {
     children: 'Continue',
@@ -95,7 +88,6 @@ export const TrailingIcon: Story = {
     ),
   },
 };
-
 export const BothIcons: Story = {
   args: {
     startIcon: LeadingIcon.args?.startIcon,
@@ -103,9 +95,7 @@ export const BothIcons: Story = {
     children: 'Add and continue',
   },
 };
-
 export const WithoutRipple: Story = { args: { disableRipple: true } };
-
 export const Disabled: Story = {
   render: () => (
     <div className="story-row">
@@ -122,7 +112,15 @@ function ToggleExample() {
   const [selected, setSelected] = useState(false);
 
   return (
-    <Button variant="tonal" selected={selected} onClick={() => setSelected(!selected)}>
+    <Button
+      variant="tonal"
+      selected={selected}
+      slotProps={{
+        root: {
+          onClick: () => setSelected(!selected),
+        },
+      }}
+    >
       Favorite
     </Button>
   );
@@ -130,6 +128,34 @@ function ToggleExample() {
 
 export const Toggle: Story = { render: () => <ToggleExample /> };
 
+function ForcedColorLabelsExample() {
+  const [label, setLabel] = useState('a');
+
+  return (
+    <div className="story-row">
+      <ButtonGroup defaultValue="selected" slotProps={{ root: { 'aria-label': 'Forced color choice' } }}>
+        <ButtonGroupButton
+          value="selected"
+          slotProps={{
+            root: { 'data-testid': 'forced-color-selected' },
+            label: { 'data-testid': 'forced-color-label', 'style': { fontFamily: 'monospace', fontSize: 24 } },
+          }}
+        >
+          {label}
+        </ButtonGroupButton>
+        <ButtonGroupButton value="other">Other</ButtonGroupButton>
+        <ButtonGroupButton value="disabled" disabled>
+          Unavailable
+        </ButtonGroupButton>
+      </ButtonGroup>
+      <button type="button" onClick={() => setLabel((current) => (current === 'a' ? 'o' : 'a'))}>
+        Change selected label
+      </button>
+    </div>
+  );
+}
+
+export const ForcedColorLabels: Story = { render: () => <ForcedColorLabelsExample /> };
 export const Loading: Story = { args: { loading: true, children: 'Find flights' } };
 export const LinkButton: Story = { render: () => <Button href="/articles">All articles</Button> };
 export const FullWidth: Story = { args: { fullWidth: true } };

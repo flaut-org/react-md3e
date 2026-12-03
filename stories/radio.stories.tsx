@@ -5,10 +5,24 @@ const meta = {
   title: 'Components/Radio',
   component: Radio,
   tags: ['autodocs'],
-  args: { 'value': 'economy', 'aria-label': 'Economy' },
+  args: {
+    value: 'economy',
+    slotProps: {
+      root: {
+        'aria-label': 'Economy',
+      },
+    },
+  },
   decorators: [
     (Story) => (
-      <RadioGroup aria-label="Cabin" defaultValue="economy">
+      <RadioGroup
+        defaultValue="economy"
+        slotProps={{
+          root: {
+            'aria-label': 'Cabin',
+          },
+        }}
+      >
         <Story />
         <label>
           <Radio value="business" /> Business

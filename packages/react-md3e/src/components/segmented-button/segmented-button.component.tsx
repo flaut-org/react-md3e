@@ -4,9 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { useInheritedDirection } from '../../internal/hooks/use-inherited-direction.hook';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { SegmentedButtonContext } from './contexts/segmented-button.context';
 import { segmentedButtonRoot } from './segmented-button.styles';
-import type { SegmentedButtonProps } from './segmented-button.types';
+import type { SegmentedButtonOwnerState, SegmentedButtonProps } from './segmented-button.types';
 
 const toValues = (value: string | readonly string[] | null | undefined): string[] =>
   typeof value === 'string' ? [value] : [...(value ?? [])];
@@ -21,16 +24,42 @@ export function SegmentedButton({
   selectedIcon,
   name,
   form,
-  className,
   children,
+  slots,
+  slotProps,
   ...props
 }: SegmentedButtonProps) {
-  const { selectionMode = 'single', value, defaultValue, onChange, ...domProps } = props;
+  const { selectionMode = 'single', value, defaultValue, onChange } = props;
   const [internalValue, setInternalValue] = useState(() => toValues(defaultValue));
   const formAnchor = useRef<HTMLInputElement>(null);
-  const { anchorRef, direction } = useInheritedDirection(domProps.dir);
   const multiple = selectionMode === 'multiple';
+  const selectedValues = value === undefined ? internalValue : toValues(value);
+  const ownerState: SegmentedButtonOwnerState = {
+    children,
+    selectionMode,
+    value: multiple ? selectedValues : (selectedValues[0] ?? null),
+    defaultValue,
+    onChange,
+    disabled,
+    readOnly,
+    allowEmpty,
+    fullWidth,
+    hideSelectionIndicator,
+    selectedIcon,
+    name,
+    form,
+  };
+  const rootProps = mergeSlotProps<'div'>(
+    { className: segmentedButtonRoot },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
+  const { anchorRef, direction } = useInheritedDirection(rootProps.dir);
   const config = { disabled, readOnly, multiple, hideSelectionIndicator, selectedIcon, name, form };
+  const attributes = {
+    'data-md3-segmented-button': '',
+    'data-full-width': fullWidth,
+    'data-selection-mode': selectionMode,
+  } as const;
 
   useEffect(() => {
     const owner = formAnchor.current?.form;
@@ -59,7 +88,7 @@ export function SegmentedButton({
     };
   }, [defaultValue, form, value]);
 
-  if (!domProps['aria-label']?.trim() && !domProps['aria-labelledby']?.trim()) {
+  if (!rootProps['aria-label']?.trim() && !rootProps['aria-labelledby']?.trim()) {
     throw new TypeError('SegmentedButton requires a non-empty aria-label or aria-labelledby.');
   }
 
@@ -67,18 +96,30 @@ export function SegmentedButton({
     <DirectionProvider direction={direction === 'rtl' ? 'rtl' : 'ltr'}>
       <SegmentedButtonContext value={config}>
         <ToggleGroup
-          {...domProps}
+          {...rootProps}
+          {...attributes}
           role={multiple ? 'group' : 'radiogroup'}
           aria-disabled={disabled || undefined}
           aria-readonly={!multiple && readOnly ? true : undefined}
-          className={[segmentedButtonRoot, className].filter(Boolean).join(' ')}
-          data-md3-segmented-button=""
-          data-full-width={fullWidth}
-          data-selection-mode={selectionMode}
-          value={value === undefined ? internalValue : toValues(value)}
+          value={selectedValues}
+          defaultValue={undefined}
           multiple={multiple}
           disabled={disabled}
           orientation="horizontal"
+          render={(primitiveProps, state) =>
+            createSlotElement(slots?.root ?? 'div', {
+              ...primitiveProps,
+              ...attributes,
+              'role': multiple ? 'group' : 'radiogroup',
+              'aria-disabled': state.disabled || undefined,
+              'aria-readonly': !multiple && readOnly ? true : undefined,
+              'aria-orientation': undefined,
+              'aria-multiselectable': undefined,
+              'data-disabled': state.disabled ? '' : undefined,
+              'data-multiple': state.multiple ? '' : undefined,
+              'data-orientation': state.orientation,
+            })
+          }
           onValueChange={(next, details) => {
             if (readOnly || (!multiple && !allowEmpty && next.length === 0)) {
               details.cancel();
@@ -106,3 +147,5 @@ export function SegmentedButton({
     </DirectionProvider>
   );
 }
+
+registerSlotComponent(SegmentedButton);

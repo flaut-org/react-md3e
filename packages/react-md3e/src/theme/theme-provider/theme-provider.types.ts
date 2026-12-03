@@ -6,8 +6,13 @@ interface ThemeProviderElements {
   readonly root: 'div';
 }
 
+export interface ThemeProviderOwnerState {
+  readonly theme: Theme | undefined;
+  readonly colorScheme: ColorSchemePreference;
+}
+
 export type ThemeProviderSlots = Slots<ThemeProviderElements>;
-export type ThemeProviderSlotProps = SlotPropsMap<ThemeProviderElements>;
+export type ThemeProviderSlotProps = SlotPropsMap<ThemeProviderElements, ThemeProviderOwnerState>;
 
 export interface ThemeProviderProps {
   readonly children?: ReactNode;
@@ -15,6 +20,6 @@ export interface ThemeProviderProps {
   readonly colorScheme?: ColorSchemePreference;
   /** Replacement root forwarding div-compatible props, children and ref. Defaults to div. */
   readonly slots?: ThemeProviderSlots;
-  /** Native attributes, className, style, events and ref for the CSS scope. */
+  /** Native scope props, or a callback receiving the theme and normalized color scheme. */
   readonly slotProps?: ThemeProviderSlotProps;
 }

@@ -77,7 +77,7 @@ const actionStyles = {
   'background': 'transparent',
   'color': 'inherit',
   'cursor': 'pointer',
-  '& > svg': { inlineSize: 24, blockSize: 24, fill: 'none', stroke: 'currentColor', strokeWidth: 2 },
+  '& svg': { inlineSize: 24, blockSize: 24, fill: 'none', stroke: 'currentColor', strokeWidth: 2 },
   '&:focus-visible': { outline: `3px solid ${color('secondary')}`, outlineOffset: -3 },
   '&:disabled': { cursor: 'default', opacity: 0.38 },
   '@media (hover: hover)': {

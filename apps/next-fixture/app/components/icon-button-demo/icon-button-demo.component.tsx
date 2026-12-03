@@ -19,24 +19,59 @@ export function IconButtonDemo() {
     <section>
       <h2>Icon button interaction</h2>
       <div className="fixture-row">
-        <IconButton aria-label="Count icon clicks" ref={ref} onClick={() => setCount(count + 1)}>
-          {icon}
-        </IconButton>
-        <IconButton aria-label="Disabled icon action" disabled onClick={() => setCount(count + 1)}>
-          {icon}
-        </IconButton>
         <IconButton
-          aria-label="Toggle favorite"
-          variant="tonal"
-          selected={selected}
-          onClick={() => setSelected(!selected)}
+          slotProps={{
+            root: {
+              'aria-label': 'Count icon clicks',
+              'ref': ref,
+              'onClick': () => setCount(count + 1),
+            },
+          }}
         >
           {icon}
         </IconButton>
-        <IconButton aria-label="Focus first icon" variant="standard" onClick={() => ref.current?.focus()}>
+        <IconButton
+          disabled
+          slotProps={{
+            root: {
+              'aria-label': 'Disabled icon action',
+              'onClick': () => setCount(count + 1),
+            },
+          }}
+        >
           {icon}
         </IconButton>
-        <IconButton aria-label="Without icon ripple" disableRipple>
+        <IconButton
+          variant="tonal"
+          selected={selected}
+          slotProps={{
+            root: {
+              'aria-label': 'Toggle favorite',
+              'onClick': () => setSelected(!selected),
+            },
+          }}
+        >
+          {icon}
+        </IconButton>
+        <IconButton
+          variant="standard"
+          slotProps={{
+            root: {
+              'aria-label': 'Focus first icon',
+              'onClick': () => ref.current?.focus(),
+            },
+          }}
+        >
+          {icon}
+        </IconButton>
+        <IconButton
+          disableRipple
+          slotProps={{
+            root: {
+              'aria-label': 'Without icon ripple',
+            },
+          }}
+        >
           {icon}
         </IconButton>
       </div>
@@ -49,8 +84,23 @@ export function IconButtonDemo() {
           setSubmissions(submissions + 1);
         }}
       >
-        <IconButton aria-label="Normal icon button">{icon}</IconButton>
-        <IconButton aria-label="Submit icon form" type="submit">
+        <IconButton
+          slotProps={{
+            root: {
+              'aria-label': 'Normal icon button',
+            },
+          }}
+        >
+          {icon}
+        </IconButton>
+        <IconButton
+          slotProps={{
+            root: {
+              'aria-label': 'Submit icon form',
+              'type': 'submit',
+            },
+          }}
+        >
           {icon}
         </IconButton>
       </form>

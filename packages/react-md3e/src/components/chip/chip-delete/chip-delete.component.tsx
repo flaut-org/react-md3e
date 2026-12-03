@@ -1,10 +1,11 @@
 'use client';
 
 import type { SyntheticEvent } from 'react';
-import { mergeProps } from '@base-ui/react/merge-props';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { ChipControl } from '../chip-control/chip-control.component';
 import { chipDelete, chipGlyph } from '../chip.styles';
-import type { ChipProps } from '../chip.types';
+import type { ChipOwnerState, ChipProps } from '../chip.types';
 
 export function deleteChip(event: SyntheticEvent<HTMLElement>, onDelete: ChipProps['onDelete']) {
   const root = event.currentTarget.closest('[data-md3-chip]');
@@ -43,11 +44,16 @@ export function ChipDelete({
   slotProps,
   disabled,
   disableRipple,
-}: ChipProps) {
+  ownerState,
+}: ChipProps & { readonly ownerState: ChipOwnerState }) {
+  const DeleteIcon = slots?.deleteIcon ?? 'span';
+  const deleteProps = resolveSlotProps(slotProps?.deleteButton, ownerState);
+
   return (
     <ChipControl
-      {...mergeProps<'button'>(
+      {...mergeSlotProps<'button'>(
         {
+          className: chipDelete,
           onClick(event) {
             if (!event.defaultPrevented) {
               event.stopPropagation();
@@ -62,24 +68,27 @@ export function ChipDelete({
             }
           },
         },
-        slotProps?.deleteButton ?? {},
+        deleteProps,
       )}
-      className={[chipDelete, slotProps?.deleteButton?.className].filter(Boolean).join(' ')}
       type="button"
       iconButton
       control={slots?.deleteButton}
       disabled={disabled}
       disableRipple={disableRipple}
-      aria-label={deleteLabel ?? slotProps?.deleteButton?.['aria-label'] ?? `Remove ${label as string}`}
+      aria-label={deleteProps?.['aria-label'] ?? deleteLabel ?? `Remove ${label as string}`}
+      aria-disabled={disabled || undefined}
       data-md3-chip-delete=""
     >
-      <span className={chipGlyph} aria-hidden="true">
+      <DeleteIcon
+        {...mergeSlotProps<'span'>({ className: chipGlyph }, resolveSlotProps(slotProps?.deleteIcon, ownerState))}
+        aria-hidden="true"
+      >
         {deleteIcon ?? (
           <svg viewBox="0 0 24 24" focusable="false">
             <path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
         )}
-      </span>
+      </DeleteIcon>
     </ChipControl>
   );
 }

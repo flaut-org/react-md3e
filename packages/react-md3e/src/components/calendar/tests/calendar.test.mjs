@@ -125,3 +125,126 @@ test('package imports need no Temporal global until Calendar actually renders', 
 
   assert.match(output, /requires Temporal/);
 });
+
+test('calendar slots route native decorations and protect group/grid relationships during SSR', () => {
+  const states = [];
+  const html = renderToString(
+    createElement(Calendar, {
+      defaultValue: '2024-02-29',
+      today: '2024-02-29',
+      minDate: '2024-02-01',
+      slots: {
+        root: 'section',
+        calendarHeader: 'header',
+        grid: 'section',
+        viewTransitionContainer: 'article',
+        previousIconButton: 'button',
+        nextIconButton: 'button',
+        switchViewButton: 'button',
+        day: 'button',
+      },
+      classes: { root: 'calendar-legacy-root', header: 'calendar-legacy-header' },
+      slotProps: {
+        root: (state) => {
+          states.push(state);
+
+          return { 'aria-label': 'Departure', 'role': 'none', 'className': 'consumer-root', 'data-calendar': 'root' };
+        },
+        calendarHeader: { 'className': 'consumer-header', 'data-slot': 'header' },
+        grid: { 'aria-labelledby': 'wrong-heading', 'aria-multiselectable': true, 'data-slot': 'grid' },
+        viewTransitionContainer: { 'data-slot': 'pages', 'role': 'none' },
+        previousIconButton: { 'disabled': false, 'data-slot': 'previous' },
+        nextIconButton: { 'data-slot': 'next' },
+        day: ({ day }) => ({ 'data-day': day.day, 'selected': day.day === 20 }),
+      },
+    }),
+  );
+
+  assert.match(html, /^<section[^>]*role="group"[^>]*>/);
+  assert.match(html, /class="[^"]*calendar-legacy-root[^"]*"/);
+  assert.match(html, /class="[^"]*consumer-root[^"]*"/);
+  assert.match(html, /<header[^>]*data-slot="header"/);
+  assert.match(html, /<article[^>]*data-slot="pages"[^>]*role="presentation"/);
+  assert.match(html.match(/<button[^>]*data-slot="previous"[^>]*>/)?.[0] ?? '', /disabled=""/);
+  assert.match(html, /aria-multiselectable="true"/);
+  assert.doesNotMatch(html, /wrong-heading|ownerState|outsideCurrentMonth|currentMonth| selected="true"/);
+
+  const headingId = html.match(/<span id="([^"]+)" aria-live="polite"/)?.[1];
+
+  assert.ok(headingId);
+  assert.ok(html.includes(`aria-labelledby="${headingId}"`));
+  assert.equal(states.length, 1);
+  assert.equal(states[0].value.toString(), '2024-02-29');
+  assert.equal(states[0].currentMonth.toString(), '2024-02-01');
+  assert.equal(states[0].view, 'day');
+});
+
+test('month/year button callbacks receive individual state and cannot replace radio semantics or validation', () => {
+  for (const view of ['month', 'year']) {
+    const states = [];
+    const html = renderToString(
+      createElement(Calendar, {
+        defaultValue: '2024-02-29',
+        today: '2024-02-29',
+        minDate: '2023-01-01',
+        maxDate: '2025-12-31',
+        views: ['year', 'month', 'day'],
+        openTo: view,
+        shouldDisableMonth: (month) => month.month === 4,
+        shouldDisableYear: (year) => year.year === 2025,
+        slots: { monthButton: 'button', yearButton: 'button' },
+        slotProps: {
+          [view === 'month' ? 'monthButton' : 'yearButton']: (state) => {
+            states.push(state);
+
+            return {
+              'data-choice': state.date.toString(),
+              'role': 'none',
+              'aria-checked': false,
+              'disabled': false,
+              'tabIndex': 0,
+            };
+          },
+        },
+      }),
+    );
+    const choices = [...html.matchAll(/<button[^>]*data-choice="[^"]+"[^>]*>/g)].map((match) => match[0]);
+    const selected = choices.filter((button) => button.includes('aria-checked="true"'));
+    const unavailable = choices.find((button) =>
+      button.includes(view === 'month' ? 'data-choice="2024-04-01"' : 'data-choice="2025-02-01"'),
+    );
+
+    assert.equal(choices.length, view === 'month' ? 12 : 3);
+    assert.equal(selected.length, 1);
+    assert.equal(choices.filter((button) => button.includes('tabindex="0"')).length, 1);
+    assert.ok(choices.every((button) => button.includes('role="radio"')));
+    assert.match(unavailable, /disabled=""/);
+    assert.equal(states.length, choices.length);
+    assert.ok(states.every((state) => state.date instanceof Temporal.PlainDate && state.view === view));
+    assert.ok(states.some((state) => state.selected));
+    assert.ok(states.some((state) => state.disabled));
+  }
+});
+
+test('decorative icon slots receive SVG props without altering calendar-owned navigation', () => {
+  const Icon = (props) => createElement('svg', { ...props, 'data-custom-icon': '' });
+  const html = renderToString(
+    createElement(Calendar, {
+      defaultValue: '2024-02-29',
+      today: '2024-02-29',
+      slots: { leftArrowIcon: Icon, rightArrowIcon: Icon, switchViewIcon: Icon },
+      slotProps: {
+        leftArrowIcon: { 'aria-hidden': false, 'className': 'left-icon' },
+        rightArrowIcon: { title: 'Forward icon' },
+        switchViewIcon: { title: 'Switch icon' },
+      },
+    }),
+  );
+  const icons = [...html.matchAll(/<svg[^>]*data-custom-icon=""[^>]*>/g)].map((match) => match[0]);
+
+  assert.equal(icons.length, 3);
+  assert.ok(icons.every((icon) => icon.includes('aria-hidden="true"')));
+  assert.match(html, /class="left-icon"/);
+  assert.match(html, /aria-label="Previous month"/);
+  assert.match(html, /aria-label="Next month"/);
+});

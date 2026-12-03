@@ -1,8 +1,12 @@
 'use client';
 
 import { Button as BaseButton } from '@base-ui/react/button';
+import { createElement } from 'react';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { registerSlotComponent, slotRender } from '../../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { calendarDay } from '../calendar.styles';
-import type { CalendarDayProps } from '../calendar.types';
+import type { CalendarDayProps, CalendarDayState } from '../calendar.types';
 
 export function CalendarDay({
   day,
@@ -16,16 +20,33 @@ export function CalendarDay({
   isPreviewing,
   isStartOfPreviewing,
   isEndOfPreviewing,
-  className,
   children,
-  ...props
+  slots,
+  slotProps,
 }: CalendarDayProps) {
+  const ownerState: CalendarDayState = {
+    day,
+    selected,
+    today,
+    outsideCurrentMonth,
+    disabled,
+    ...(isHighlighting === undefined ? {} : { isHighlighting }),
+    ...(isStartOfHighlighting === undefined ? {} : { isStartOfHighlighting }),
+    ...(isEndOfHighlighting === undefined ? {} : { isEndOfHighlighting }),
+    ...(isPreviewing === undefined ? {} : { isPreviewing }),
+    ...(isStartOfPreviewing === undefined ? {} : { isStartOfPreviewing }),
+    ...(isEndOfPreviewing === undefined ? {} : { isEndOfPreviewing }),
+  };
+  const rootProps = mergeSlotProps<'button'>({ className: calendarDay }, resolveSlotProps(slotProps?.root, ownerState));
+  const Root = slots?.root;
+
   return (
     <BaseButton
-      {...props}
+      {...rootProps}
       type="button"
-      disabled={disabled}
-      className={[calendarDay, className].filter(Boolean).join(' ')}
+      disabled={disabled || rootProps.disabled}
+      nativeButton={!Root || Root === 'button' || typeof Root !== 'string'}
+      render={slotRender(Root ? createElement(Root) : undefined)}
       data-date={day.toString()}
       data-selected={selected}
       data-today={today}
@@ -41,3 +62,5 @@ export function CalendarDay({
     </BaseButton>
   );
 }
+
+registerSlotComponent(CalendarDay, 'root');

@@ -2,6 +2,8 @@ import { NavigationSelection } from './navigation-selection/navigation-selection
 import { NavigationPanel } from './navigation-panel/navigation-panel.component';
 import { navigationRoot, navigationHeader, navigationItems, navigationFooter } from './navigation.styles';
 import type { NavigationInternalProps } from './navigation.types';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement } from '../../internal/slots/render-slot-element';
 
 /** Native server layout; only the nested selection owner and individual controls hydrate. */
 export function Navigation({
@@ -12,7 +14,6 @@ export function Navigation({
   header,
   footer,
   children,
-  className,
   modal = false,
   open,
   defaultOpen,
@@ -26,28 +27,50 @@ export function Navigation({
   container,
   initialFocus,
   finalFocus,
-  ...props
+  slots,
+  slotProps,
 }: NavigationInternalProps) {
-  if (!props['aria-label']?.trim() && !props['aria-labelledby']?.trim()) {
+  const rootProps = mergeSlotProps<'nav'>({ className: navigationRoot }, slotProps.root);
+
+  if (!rootProps['aria-label']?.trim() && !rootProps['aria-labelledby']?.trim()) {
     throw new TypeError('Navigation requires a non-empty aria-label or aria-labelledby.');
   }
 
-  const content = (
-    <nav {...props} className={[navigationRoot, className].filter(Boolean).join(' ')} data-md3-navigation={kind}>
-      {header != null && (
-        <div className={navigationHeader} data-md3-navigation-header="">
-          {header}
-        </div>
-      )}
-      <div className={navigationItems} data-md3-navigation-items="">
-        {children}
-      </div>
-      {footer != null && (
-        <div className={navigationFooter} data-md3-navigation-footer="">
-          {footer}
-        </div>
-      )}
-    </nav>
+  const content = createSlotElement(
+    slots?.root ?? 'nav',
+    {
+      ...rootProps,
+      'role': 'navigation',
+      'data-md3-navigation': kind,
+    },
+    header != null
+      ? createSlotElement(
+          slots?.header ?? 'div',
+          {
+            ...mergeSlotProps<'div'>({ className: navigationHeader }, slotProps?.header),
+            'data-md3-navigation-header': '',
+          },
+          header,
+        )
+      : null,
+    createSlotElement(
+      slots?.items ?? 'div',
+      {
+        ...mergeSlotProps<'div'>({ className: navigationItems }, slotProps?.items),
+        'data-md3-navigation-items': '',
+      },
+      children,
+    ),
+    footer != null
+      ? createSlotElement(
+          slots?.footer ?? 'div',
+          {
+            ...mergeSlotProps<'div'>({ className: navigationFooter }, slotProps?.footer),
+            'data-md3-navigation-footer': '',
+          },
+          footer,
+        )
+      : null,
   );
 
   return (
@@ -55,9 +78,9 @@ export function Navigation({
       {modal ? (
         <NavigationPanel
           kind={kind}
-          aria-label={props['aria-label']}
-          aria-labelledby={props['aria-labelledby']}
-          dir={props.dir}
+          aria-label={rootProps['aria-label']}
+          aria-labelledby={rootProps['aria-labelledby']}
+          dir={rootProps.dir}
           open={open}
           defaultOpen={defaultOpen}
           trigger={trigger}
@@ -70,6 +93,8 @@ export function Navigation({
           container={container}
           initialFocus={initialFocus}
           finalFocus={finalFocus}
+          slots={slots}
+          slotProps={slotProps}
         >
           {content}
         </NavigationPanel>

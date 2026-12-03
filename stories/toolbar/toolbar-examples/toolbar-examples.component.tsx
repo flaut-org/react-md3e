@@ -6,32 +6,74 @@ export function ExpandableToolbarExample({ fab = false }: { readonly fab?: boole
 
   return (
     <div>
-      <Button variant="text" onClick={() => setExpanded((value) => !value)}>
+      <Button
+        variant="text"
+        slotProps={{
+          root: {
+            onClick: () => setExpanded((value) => !value),
+          },
+        }}
+      >
         Toggle toolbar
       </Button>
       <Toolbar
         variant="floating"
         color="vibrant"
-        aria-label="Canvas commands"
         expanded={expanded}
         onExpandedChange={setExpanded}
-        fab={fab ? <Fab aria-label="Create">+</Fab> : undefined}
+        fab={
+          fab ? (
+            <Fab
+              slotProps={{
+                root: {
+                  'aria-label': 'Create',
+                },
+              }}
+            >
+              +
+            </Fab>
+          ) : undefined
+        }
         primaryAction={
           fab ? undefined : (
             <IconButton
-              aria-label="Toggle commands"
-              aria-expanded={expanded}
-              onClick={() => setExpanded((value) => !value)}
+              slotProps={{
+                root: {
+                  'aria-label': 'Toggle commands',
+                  'aria-expanded': expanded,
+                  'onClick': () => setExpanded((value) => !value),
+                },
+              }}
             >
               +
             </IconButton>
           )
         }
+        slotProps={{
+          root: {
+            'aria-label': 'Canvas commands',
+          },
+        }}
       >
-        <IconButton aria-label="Edit" variant="standard">
+        <IconButton
+          variant="standard"
+          slotProps={{
+            root: {
+              'aria-label': 'Edit',
+            },
+          }}
+        >
           E
         </IconButton>
-        <IconButton aria-label="Draw" variant="tonal" selected>
+        <IconButton
+          variant="tonal"
+          selected
+          slotProps={{
+            root: {
+              'aria-label': 'Draw',
+            },
+          }}
+        >
           D
         </IconButton>
         <Button variant="text">Share</Button>
@@ -46,7 +88,14 @@ export function OverflowToolbarExample() {
   const actions = ['Copy', 'Paste', 'Share', 'Download', 'Archive'].map((label) => ({
     id: label,
     control: (
-      <Button variant="text" onClick={() => setMessage(label)}>
+      <Button
+        variant="text"
+        slotProps={{
+          root: {
+            onClick: () => setMessage(label),
+          },
+        }}
+      >
         {label}
       </Button>
     ),
@@ -55,11 +104,25 @@ export function OverflowToolbarExample() {
 
   return (
     <div>
-      <Button variant="text" onClick={() => setWide((value) => !value)}>
+      <Button
+        variant="text"
+        slotProps={{
+          root: {
+            onClick: () => setWide((value) => !value),
+          },
+        }}
+      >
         Resize parent
       </Button>
       <div style={{ width: wide ? 680 : 300, maxWidth: '100%', border: '1px dashed currentColor' }}>
-        <Toolbar variant="floating" aria-label="Responsive commands">
+        <Toolbar
+          variant="floating"
+          slotProps={{
+            root: {
+              'aria-label': 'Responsive commands',
+            },
+          }}
+        >
           <ToolbarOverflow label="More commands" actions={actions} />
         </Toolbar>
       </div>
@@ -80,18 +143,56 @@ export function ScrollToolbarExample({ behavior }: { readonly behavior: 'hide' |
         variant="floating"
         position="absolute"
         color="vibrant"
-        aria-label="Scroll commands"
         scrollBehavior={behavior}
         scrollTarget={() => scrollRef.current}
-        fab={behavior === 'collapse' ? <Fab aria-label="Create">+</Fab> : undefined}
+        fab={
+          behavior === 'collapse' ? (
+            <Fab
+              slotProps={{
+                root: {
+                  'aria-label': 'Create',
+                },
+              }}
+            >
+              +
+            </Fab>
+          ) : undefined
+        }
+        slotProps={{
+          root: {
+            'aria-label': 'Scroll commands',
+          },
+        }}
       >
-        <IconButton aria-label="Edit" variant="standard">
+        <IconButton
+          variant="standard"
+          slotProps={{
+            root: {
+              'aria-label': 'Edit',
+            },
+          }}
+        >
           E
         </IconButton>
-        <IconButton aria-label="Draw" variant="tonal" selected>
+        <IconButton
+          variant="tonal"
+          selected
+          slotProps={{
+            root: {
+              'aria-label': 'Draw',
+            },
+          }}
+        >
           D
         </IconButton>
-        <IconButton aria-label="Share" variant="standard">
+        <IconButton
+          variant="standard"
+          slotProps={{
+            root: {
+              'aria-label': 'Share',
+            },
+          }}
+        >
           S
         </IconButton>
       </Toolbar>

@@ -20,8 +20,21 @@ export default function TabsPage() {
       <ThemeProvider colorScheme="light">
         <section>
           <h2>Server composition</h2>
-          <Tabs defaultValue="flights" data-testid="server-tabs">
-            <TabList aria-label="Travel">
+          <Tabs
+            defaultValue="flights"
+            slotProps={{
+              root: {
+                'data-testid': 'server-tabs',
+              },
+            }}
+          >
+            <TabList
+              slotProps={{
+                root: {
+                  'aria-label': 'Travel',
+                },
+              }}
+            >
               <Tab value="flights">Flights</Tab>
               <Tab value="hotels">Hotels</Tab>
               <Tab value="cars" disabled>
@@ -42,7 +55,13 @@ export default function TabsPage() {
       <ThemeProvider theme={standard} colorScheme="dark" slotProps={{ root: { 'data-testid': 'standard-tabs' } }}>
         <h2>Standard motion and dark colors</h2>
         <Tabs variant="secondary" defaultValue={0}>
-          <TabList aria-label="Standard tabs">
+          <TabList
+            slotProps={{
+              root: {
+                'aria-label': 'Standard tabs',
+              },
+            }}
+          >
             <Tab value={0}>Overview</Tab>
             <Tab value={1}>Details</Tab>
           </TabList>

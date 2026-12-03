@@ -7,21 +7,24 @@ const frame: Decorator = (Story) => (
     <Story />
   </main>
 );
-
 const meta = {
   title: 'Components/SideSheet',
   component: SideSheet,
   tags: ['autodocs'],
   decorators: [frame],
   args: {
-    'aria-label': 'Settings',
-    'trigger': <Button>Open settings</Button>,
-    'header': (
+    trigger: <Button>Open settings</Button>,
+    header: (
       <Typography component="h2" variant="titleLarge">
         Settings
       </Typography>
     ),
-    'children': <TextField label="Setting" />,
+    children: <TextField label="Setting" />,
+    slotProps: {
+      paper: {
+        'aria-label': 'Settings',
+      },
+    },
   },
 } satisfies Meta<typeof SideSheet>;
 
@@ -29,5 +32,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const Standard: Story = { args: { variant: 'standard', defaultOpen: true } };
-export const RightToLeft: Story = { args: { dir: 'rtl' } };
+export const RightToLeft: Story = {
+  args: {
+    slotProps: {
+      paper: {
+        'aria-label': 'Settings',
+        'dir': 'rtl',
+      },
+    },
+  },
+};
 export const Start: Story = { args: { anchor: 'start' } };

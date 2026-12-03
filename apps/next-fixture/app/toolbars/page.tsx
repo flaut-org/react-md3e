@@ -1,6 +1,7 @@
 import { Toolbar, IconButton, Button, Divider, Fab, ThemeProvider } from '@flaut-travel/react-md3e';
 import { createTheme } from '@flaut-travel/react-md3e/theme';
 import { ToolbarDemo } from './toolbar-demo/toolbar-demo.component';
+import { ToolbarNarrowDemo } from './toolbar-narrow-demo/toolbar-narrow-demo.component';
 import styles from './toolbars.module.css';
 
 const material = createTheme();
@@ -11,8 +12,22 @@ export default function ToolbarsPage() {
     <main>
       <ThemeProvider theme={material} colorScheme="light">
         <h1>Material 3 Expressive toolbars</h1>
-        <Toolbar aria-label="Server docked tools" data-testid="server-docked">
-          <IconButton variant="standard" aria-label="Server undo">
+        <Toolbar
+          slotProps={{
+            root: {
+              'aria-label': 'Server docked tools',
+              'data-testid': 'server-docked',
+            },
+          }}
+        >
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Server undo',
+              },
+            }}
+          >
             U
           </IconButton>
           <Divider orientation="vertical" flexItem />
@@ -24,17 +39,52 @@ export default function ToolbarsPage() {
               key={color}
               variant="floating"
               color={color}
-              aria-label={`Server ${color} tools`}
-              data-testid={`server-${color}`}
+              slotProps={{
+                root: {
+                  'aria-label': `Server ${color} tools`,
+                  'data-testid': `server-${color}`,
+                },
+              }}
             >
-              <IconButton variant="standard" aria-label={`${color} undo`}>
+              <IconButton
+                variant="standard"
+                slotProps={{
+                  root: {
+                    'aria-label': `${color} undo`,
+                  },
+                }}
+              >
                 U
               </IconButton>
-              <IconButton variant="tonal" selected aria-label={`${color} selected`}>
+              <IconButton
+                variant="tonal"
+                selected
+                slotProps={{
+                  root: {
+                    'aria-label': `${color} selected`,
+                  },
+                }}
+              >
                 S
               </IconButton>
-              <IconButton aria-label={`${color} filled`}>F</IconButton>
-              <IconButton variant="tonal" selected={false} aria-label={`${color} unselected`}>
+              <IconButton
+                slotProps={{
+                  root: {
+                    'aria-label': `${color} filled`,
+                  },
+                }}
+              >
+                F
+              </IconButton>
+              <IconButton
+                variant="tonal"
+                selected={false}
+                slotProps={{
+                  root: {
+                    'aria-label': `${color} unselected`,
+                  },
+                }}
+              >
                 T
               </IconButton>
             </Toolbar>
@@ -43,54 +93,142 @@ export default function ToolbarsPage() {
         <Toolbar
           variant="floating"
           orientation="vertical"
-          aria-label="Server vertical tools"
-          data-testid="server-vertical"
+          slotProps={{
+            root: {
+              'aria-label': 'Server vertical tools',
+              'data-testid': 'server-vertical',
+            },
+          }}
         >
-          <IconButton variant="standard" aria-label="Vertical undo">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Vertical undo',
+              },
+            }}
+          >
             U
           </IconButton>
-          <IconButton variant="standard" aria-label="Vertical redo">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Vertical redo',
+              },
+            }}
+          >
             R
           </IconButton>
-          <IconButton variant="standard" aria-label="Vertical save">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Vertical save',
+              },
+            }}
+          >
             S
           </IconButton>
         </Toolbar>
-        <Toolbar dense shape="rounded" aria-label="Compact tools" data-testid="dense-toolbar">
+        <Toolbar
+          dense
+          shape="rounded"
+          slotProps={{
+            root: {
+              'aria-label': 'Compact tools',
+              'data-testid': 'dense-toolbar',
+            },
+          }}
+        >
           <Button variant="text">Compact action</Button>
         </Toolbar>
-        <Toolbar variant="floating" elevation={0} aria-label="Flat tools" data-testid="flat-toolbar">
+        <Toolbar
+          variant="floating"
+          elevation={0}
+          slotProps={{
+            root: {
+              'aria-label': 'Flat tools',
+              'data-testid': 'flat-toolbar',
+            },
+          }}
+        >
           <Button variant="text">Flat action</Button>
         </Toolbar>
         <div dir="rtl">
-          <Toolbar variant="floating" aria-label="RTL tools" data-testid="rtl-toolbar">
+          <Toolbar
+            variant="floating"
+            slotProps={{
+              root: {
+                'aria-label': 'RTL tools',
+                'data-testid': 'rtl-toolbar',
+              },
+            }}
+          >
             <Button>First RTL</Button>
             <Button>Second RTL</Button>
             <Button>Third RTL</Button>
           </Toolbar>
         </div>
         <ToolbarDemo />
+        <ToolbarNarrowDemo />
       </ThemeProvider>
       <ThemeProvider theme={dynamic} colorScheme="dark" slotProps={{ root: { 'data-testid': 'dynamic-theme' } }}>
         <h2>Dynamic dark theme</h2>
         <Toolbar
           variant="floating"
           color="vibrant"
-          aria-label="Dynamic tools"
-          data-testid="dynamic-toolbar"
-          fab={<Fab aria-label="Dynamic create">+</Fab>}
+          fab={
+            <Fab
+              slotProps={{
+                root: {
+                  'aria-label': 'Dynamic create',
+                },
+              }}
+            >
+              +
+            </Fab>
+          }
+          slotProps={{
+            root: {
+              'aria-label': 'Dynamic tools',
+              'data-testid': 'dynamic-toolbar',
+            },
+          }}
         >
-          <IconButton variant="standard" aria-label="Dynamic undo">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Dynamic undo',
+              },
+            }}
+          >
             U
           </IconButton>
-          <IconButton variant="tonal" selected aria-label="Dynamic selection">
+          <IconButton
+            variant="tonal"
+            selected
+            slotProps={{
+              root: {
+                'aria-label': 'Dynamic selection',
+              },
+            }}
+          >
             S
           </IconButton>
           <Button variant="text" disabled>
             Disabled dynamic
           </Button>
         </Toolbar>
-        <Button variant="tonal" data-testid="outside-toolbar">
+        <Button
+          variant="tonal"
+          slotProps={{
+            root: {
+              'data-testid': 'outside-toolbar',
+            },
+          }}
+        >
           Outside toolbar
         </Button>
       </ThemeProvider>

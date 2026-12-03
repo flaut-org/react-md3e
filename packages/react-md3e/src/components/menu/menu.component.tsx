@@ -1,35 +1,77 @@
 'use client';
 
-import { cloneElement, useId, useMemo } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { useInheritedDirection } from '../../internal/hooks/use-inherited-direction.hook';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { getSlotElementId, renderSlotElement } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { MenuContext } from './contexts/menu.context';
 import { MenuPopup } from './menu-popup/menu-popup.component';
 import { changeMenuOpen } from './menu.helpers';
 import { menuTrigger } from './menu.styles';
-import type { MenuProps } from './menu.types';
+import type { MenuOwnerState, MenuProps } from './menu.types';
 
-export function Menu({
-  trigger,
-  open,
-  defaultOpen,
-  onOpenChange,
-  onClose,
-  disabled = false,
-  loopFocus = true,
-  modal = true,
-  variant = 'standard',
-  density = 0,
-  placement = 'bottom-start',
-  anchorEl,
-  dir,
-  ...props
-}: MenuProps) {
+export function Menu(inProps: MenuProps) {
+  const { slots, slotProps, ...ownProps } = inProps;
+  const {
+    trigger,
+    open,
+    defaultOpen,
+    onOpenChange,
+    onClose,
+    disabled = false,
+    loopFocus = true,
+    modal = true,
+    variant = 'standard',
+    density = 0,
+    layout = 'standard',
+    placement = 'bottom-start',
+    offset = 4,
+    collisionPadding = 8,
+    positionMethod = 'fixed',
+    keepMounted = true,
+    anchorEl,
+    ...surfaceProps
+  } = ownProps;
   const id = useId();
-  const triggerId = trigger.props.id ?? id;
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
   const isDisabled = disabled || Boolean(trigger.props.disabled);
-  const { anchorRef, direction } = useInheritedDirection(dir);
+  const ownerState: MenuOwnerState = {
+    ...ownProps,
+    open: open ?? uncontrolledOpen,
+    disabled: isDisabled,
+    loopFocus,
+    modal,
+    variant,
+    density,
+    layout,
+    placement,
+    offset,
+    collisionPadding,
+    positionMethod,
+    keepMounted,
+  };
+  const triggerProps = mergeSlotProps<'button'>(
+    { className: menuTrigger },
+    resolveSlotProps(slotProps?.trigger, ownerState),
+  );
+  const popupSlotProps = {
+    root: resolveSlotProps(slotProps?.root, ownerState),
+    backdrop: resolveSlotProps(slotProps?.backdrop, ownerState),
+    positioner: resolveSlotProps(slotProps?.positioner, ownerState),
+    paper: resolveSlotProps(slotProps?.paper, ownerState),
+    list: resolveSlotProps(slotProps?.list, ownerState),
+  };
+  const triggerId = triggerProps.id ?? getSlotElementId(trigger) ?? id;
+  const { anchorRef, direction } = useInheritedDirection(
+    popupSlotProps.list?.dir ??
+      popupSlotProps.paper?.dir ??
+      popupSlotProps.positioner?.dir ??
+      popupSlotProps.root?.dir ??
+      triggerProps.dir,
+  );
   const [side, align = 'center'] = placement.split('-');
   const context = useMemo(() => ({ variant, density, disabled: isDisabled }), [variant, density, isDisabled]);
 
@@ -48,22 +90,35 @@ export function Menu({
           modal={modal}
           disabled={isDisabled}
           loopFocus={loopFocus}
-          onOpenChange={(next, details) =>
-            changeMenuOpen(next, details, { disabled: isDisabled, onOpenChange, onClose })
-          }
+          onOpenChange={(next, details) => {
+            changeMenuOpen(next, details, { disabled: isDisabled, onOpenChange, onClose });
+
+            if (!details.isCanceled) {
+              setUncontrolledOpen(next);
+            }
+          }}
         >
           <span hidden ref={anchorRef} />
           <BaseMenu.Trigger
+            {...triggerProps}
             id={triggerId}
             disabled={isDisabled}
-            className={menuTrigger}
-            render={cloneElement(trigger, { id: triggerId, disabled: isDisabled })}
+            aria-haspopup="menu"
+            aria-expanded={ownerState.open}
+            render={(primitiveProps) => renderSlotElement(trigger, primitiveProps)}
           />
           <MenuPopup
-            {...props}
-            dir={direction}
+            {...surfaceProps}
+            direction={direction}
             variant={variant}
             density={density}
+            layout={layout}
+            offset={offset}
+            collisionPadding={collisionPadding}
+            positionMethod={positionMethod}
+            keepMounted={keepMounted}
+            slots={slots}
+            slotProps={popupSlotProps}
             labelledBy={triggerId}
             anchorEl={anchorEl}
             side={side as 'top' | 'bottom' | 'left' | 'right'}

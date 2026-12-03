@@ -15,7 +15,7 @@ export const valid = (
     initialFocus={popup}
     finalFocus={false}
     container={() => document.body}
-    ref={popup}
+    slotProps={{ paper: { ref: popup } }}
     onClose={(event, reason) => {
       const typed: DialogCloseReason = reason;
 
@@ -24,13 +24,15 @@ export const valid = (
       return typed;
     }}
   >
-    <DialogTitle icon={<svg />} ref={createRef<HTMLHeadingElement>()}>
+    <DialogTitle icon={<svg />} slotProps={{ root: { ref: createRef<HTMLHeadingElement>() } }}>
       Save changes?
     </DialogTitle>
-    <DialogContent dividers ref={createRef<HTMLDivElement>()}>
-      <DialogContentText ref={createRef<HTMLParagraphElement>()}>Review your collection.</DialogContentText>
+    <DialogContent dividers slotProps={{ root: { ref: createRef<HTMLDivElement>() } }}>
+      <DialogContentText slotProps={{ root: { ref: createRef<HTMLParagraphElement>() } }}>
+        Review your collection.
+      </DialogContentText>
     </DialogContent>
-    <DialogActions stacked ref={createRef<HTMLDivElement>()}>
+    <DialogActions stacked slotProps={{ root: { ref: createRef<HTMLDivElement>() } }}>
       <Button>Save</Button>
     </DialogActions>
   </Dialog>

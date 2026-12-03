@@ -40,7 +40,16 @@ export default function SurfacesPage() {
           <h2>Server-rendered card variants</h2>
           <div className="surface-example-grid surface-card-grid" data-testid="card-variants">
             {(['filled', 'elevated', 'outlined'] as const).map((variant) => (
-              <Card component="article" key={variant} variant={variant} data-testid={`server-card-${variant}`}>
+              <Card
+                component="article"
+                key={variant}
+                variant={variant}
+                slotProps={{
+                  root: {
+                    'data-testid': `server-card-${variant}`,
+                  },
+                }}
+              >
                 <CardMedia src="/card-landscape.svg" alt="Mountain lake" />
                 <CardContent>
                   <h3 className="surface-example-title">{variant} card</h3>
@@ -66,8 +75,12 @@ export default function SurfacesPage() {
                 key={shape}
                 shape={shape}
                 color="secondaryContainer"
-                data-testid={`surface-${shape}`}
-                className="surface-example-pad"
+                slotProps={{
+                  root: {
+                    'data-testid': `surface-${shape}`,
+                    'className': 'surface-example-pad',
+                  },
+                }}
               >
                 {shape}
               </Surface>
@@ -78,20 +91,48 @@ export default function SurfacesPage() {
               <Surface
                 key={elevation}
                 elevation={elevation}
-                data-testid={`elevation-${elevation}`}
-                className="surface-example-pad"
+                slotProps={{
+                  root: {
+                    'data-testid': `elevation-${elevation}`,
+                    'className': 'surface-example-pad',
+                  },
+                }}
               >
                 Level {elevation}
               </Surface>
             ))}
           </div>
-          <Surface variant="outlined" data-testid="outlined-surface" className="surface-example-pad">
+          <Surface
+            variant="outlined"
+            slotProps={{
+              root: {
+                'data-testid': 'outlined-surface',
+                'className': 'surface-example-pad',
+              },
+            }}
+          >
             Outlined surface
           </Surface>
-          <Surface color="primary" data-testid="accent-surface" className="surface-example-pad">
+          <Surface
+            color="primary"
+            slotProps={{
+              root: {
+                'data-testid': 'accent-surface',
+                'className': 'surface-example-pad',
+              },
+            }}
+          >
             Primary surface and paired content
           </Surface>
-          <Surface clip data-testid="clipped-surface" className="surface-example-pad">
+          <Surface
+            clip
+            slotProps={{
+              root: {
+                'data-testid': 'clipped-surface',
+                'className': 'surface-example-pad',
+              },
+            }}
+          >
             Explicitly clipped content
           </Surface>
         </section>
@@ -105,22 +146,53 @@ export default function SurfacesPage() {
               </figure>
             ))}
           </div>
-          <Shape variant="flower" aria-label="Favorite illustration" data-testid="named-shape">
+          <Shape
+            variant="flower"
+            slotProps={{
+              root: {
+                'aria-label': 'Favorite illustration',
+                'data-testid': 'named-shape',
+              },
+            }}
+          >
             <svg viewBox="0 0 24 24" focusable="false">
               <path d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" />
             </svg>
           </Shape>
-          <Shape variant="clover4Leaf" size="large" aria-label="Scenic illustration" data-testid="image-shape">
+          <Shape
+            variant="clover4Leaf"
+            size="large"
+            slotProps={{
+              root: {
+                'aria-label': 'Scenic illustration',
+                'data-testid': 'image-shape',
+              },
+            }}
+          >
             <img src="/card-landscape.svg" alt="" />
           </Shape>
         </section>
         <ThemeProvider theme={forest} colorScheme="dark" slotProps={{ root: { 'data-testid': 'surfaces-dark' } }}>
           <section className="surface-example-pad">
             <h2>Nested dark theme</h2>
-            <Surface color="tertiaryContainer" className="surface-example-pad">
+            <Surface
+              color="tertiaryContainer"
+              slotProps={{
+                root: {
+                  className: 'surface-example-pad',
+                },
+              }}
+            >
               Dark surface
             </Surface>
-            <Shape variant="heart" aria-label="Dark heart" />
+            <Shape
+              variant="heart"
+              slotProps={{
+                root: {
+                  'aria-label': 'Dark heart',
+                },
+              }}
+            />
             <Card variant="elevated">
               <CardContent>Dark card</CardContent>
             </Card>

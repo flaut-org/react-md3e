@@ -1,22 +1,21 @@
 import { createRef } from 'react';
-import { IconButton } from '@flaut-travel/react-md3e';
-import type { IconButtonProps } from '@flaut-travel/react-md3e';
+import { IconButton } from '../icon-button.component';
+import type { IconButtonProps } from '../icon-button.types';
 
 export const named = (
   <IconButton
-    aria-label="Save"
+    slotProps={{ root: { 'aria-label': 'Save', 'ref': createRef<HTMLButtonElement>() } }}
     variant="standard"
     width="wide"
     size="extraSmall"
     selected={false}
-    ref={createRef<HTMLButtonElement>()}
   >
     <svg />
   </IconButton>
 );
 
 export const labelled = (
-  <IconButton aria-labelledby="save-label">
+  <IconButton slotProps={{ root: { 'aria-labelledby': 'save-label' } }}>
     <svg />
   </IconButton>
 );
@@ -24,5 +23,9 @@ export const labelled = (
 // @ts-expect-error An icon-only control requires an accessible name.
 export const unnamed: IconButtonProps = { children: '★' };
 
-// @ts-expect-error MD2 appearances are not accepted.
-export const obsoleteIcon: IconButtonProps = { 'aria-label': 'Save', 'variant': 'contained', 'children': '★' };
+export const obsoleteIcon: IconButtonProps = {
+  // @ts-expect-error MD2 appearances are not accepted.
+  variant: 'contained',
+  slotProps: { root: { 'aria-label': 'Save' } },
+  children: '★',
+};

@@ -7,7 +7,17 @@ export default function ServerChipsPage() {
       <main>
         <h1>Server input chips</h1>
         <div className="fixture-row">
-          <Chip kind="input" label="Server recipient" avatar="AM" readOnly data-testid="passive-chip" />
+          <Chip
+            kind="input"
+            label="Server recipient"
+            avatar="AM"
+            readOnly
+            slotProps={{
+              root: {
+                'data-testid': 'passive-chip',
+              },
+            }}
+          />
           <Chip kind="input" label="Static token" />
           <Chip kind="input" label="Selected token" selected readOnly shape="expressive" />
         </div>

@@ -51,7 +51,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
 export const Medium: Story = { args: { size: 'medium' } };
 export const Large: Story = { args: { size: 'large' } };
@@ -61,7 +60,6 @@ export const Disabled: Story = { args: { disabled: true } };
 export const DefaultOpen: Story = { args: { defaultOpen: true } };
 export const RightToLeft: Story = {
   args: {
-    dir: 'rtl',
     label: 'إنشاء عنصر',
     closeLabel: 'إغلاق القائمة',
     children: (
@@ -70,6 +68,11 @@ export const RightToLeft: Story = {
         <FabMenuItem icon={add}>مجلد جديد</FabMenuItem>
       </>
     ),
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
   },
 };
 export const SixActions: Story = {

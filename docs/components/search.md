@@ -1,5 +1,9 @@
 # Search and SearchBar
 
+Native DOM props belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/search.md) for replacement parts,
+owner-state callbacks, native routing and the explicit own-prop contract.
+
 Search implements Material 3 Expressive **contained** search: a persistent round bar and a separate
 rounded results surface. `SearchBar` is its independently usable input. Both compose Base UI and
 render their bars on the server; interactive behavior hydrates. Styles and springs are compiled CSS,
@@ -27,16 +31,26 @@ export function DestinationSearch() {
       onOpenChange={(next) => setOpen(next)}
       statusText={`${results.length} destinations`}
     >
-      <List aria-label="Destinations">
+      <List
+        slotProps={{
+          root: {
+            'aria-label': 'Destinations',
+          },
+        }}
+      >
         {results.map((city) => (
           <ListItem
             key={city}
             primary={
               <Button
                 variant="text"
-                onClick={() => {
-                  setQuery(city);
-                  setOpen(false);
+                slotProps={{
+                  root: {
+                    onClick: () => {
+                      setQuery(city);
+                      setOpen(false);
+                    },
+                  },
                 }}
               >
                 {city}
@@ -70,7 +84,7 @@ See [AppBar](app-bar.md) for its spacing, alignment and scrolled colors.
 | `leading`, `trailing`            | React content; default decorative search glyph, or `leading={null}` to omit it     |
 | `disableClearable`, `clearText`  | Hide query clear action or localize its accessible label                           |
 | `inputProps`                     | Native input attributes/events except owned type, role, value, naming and state    |
-| `inputRef`                       | Native persistent input ref; root `ref` targets the enclosing div                  |
+| `inputRef`                       | Native persistent input ref; `slotProps.root.ref` targets the enclosing div        |
 
 The bar is 56px tall, full-round, with bodyLarge input and surfaceContainerHigh/onSurface roles.
 Its default width is 360px; it can shrink in narrow containers. Give actions accessible names and

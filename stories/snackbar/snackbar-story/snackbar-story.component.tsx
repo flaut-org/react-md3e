@@ -7,7 +7,15 @@ export function SnackbarStory(props: SnackbarProps) {
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Show notification</Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setOpen(true),
+          },
+        }}
+      >
+        Show notification
+      </Button>
       <Snackbar {...props} open={open} onClose={() => setOpen(false)} />
     </>
   );

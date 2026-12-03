@@ -8,13 +8,17 @@ const meta = {
   component: IconButton,
   tags: ['autodocs'],
   args: {
-    'aria-label': 'Favorite',
-    'children': starIcon,
-    'variant': 'filled',
-    'size': 'small',
-    'shape': 'round',
-    'width': 'default',
-    'disabled': false,
+    children: starIcon,
+    variant: 'filled',
+    size: 'small',
+    shape: 'round',
+    width: 'default',
+    disabled: false,
+    slotProps: {
+      root: {
+        'aria-label': 'Favorite',
+      },
+    },
   },
   argTypes: {
     variant: { control: 'select', options: ['filled', 'tonal', 'outlined', 'standard'] },
@@ -24,7 +28,6 @@ const meta = {
     selected: { control: 'boolean' },
     disableRipple: { control: 'boolean' },
     children: { control: false },
-    ref: { table: { disable: true } },
   },
   parameters: {
     docs: {
@@ -43,7 +46,15 @@ export const Variants: Story = {
   render: () => (
     <div className="story-row">
       {(['filled', 'tonal', 'outlined', 'standard'] as const).map((variant) => (
-        <IconButton key={variant} aria-label={variant} variant={variant}>
+        <IconButton
+          key={variant}
+          variant={variant}
+          slotProps={{
+            root: {
+              'aria-label': variant,
+            },
+          }}
+        >
           {starIcon}
         </IconButton>
       ))}
@@ -54,7 +65,15 @@ export const Sizes: Story = {
   render: () => (
     <div className="story-row">
       {(['extraSmall', 'small', 'medium', 'large', 'extraLarge'] as const).map((size) => (
-        <IconButton key={size} aria-label={size} size={size}>
+        <IconButton
+          key={size}
+          size={size}
+          slotProps={{
+            root: {
+              'aria-label': size,
+            },
+          }}
+        >
           {starIcon}
         </IconButton>
       ))}
@@ -65,7 +84,16 @@ export const Widths: Story = {
   render: () => (
     <div className="story-row">
       {(['narrow', 'default', 'wide'] as const).map((width) => (
-        <IconButton key={width} aria-label={width} width={width} size="medium">
+        <IconButton
+          key={width}
+          width={width}
+          size="medium"
+          slotProps={{
+            root: {
+              'aria-label': width,
+            },
+          }}
+        >
           {starIcon}
         </IconButton>
       ))}
@@ -75,10 +103,26 @@ export const Widths: Story = {
 export const Shapes: Story = {
   render: () => (
     <div className="story-row">
-      <IconButton aria-label="Round" shape="round" size="medium">
+      <IconButton
+        shape="round"
+        size="medium"
+        slotProps={{
+          root: {
+            'aria-label': 'Round',
+          },
+        }}
+      >
         {starIcon}
       </IconButton>
-      <IconButton aria-label="Square" shape="square" size="medium">
+      <IconButton
+        shape="square"
+        size="medium"
+        slotProps={{
+          root: {
+            'aria-label': 'Square',
+          },
+        }}
+      >
         {starIcon}
       </IconButton>
     </div>
@@ -88,7 +132,16 @@ export const Disabled: Story = {
   render: () => (
     <div className="story-row">
       {(['filled', 'tonal', 'outlined', 'standard'] as const).map((variant) => (
-        <IconButton key={variant} aria-label={variant} variant={variant} disabled>
+        <IconButton
+          key={variant}
+          variant={variant}
+          disabled
+          slotProps={{
+            root: {
+              'aria-label': variant,
+            },
+          }}
+        >
           {starIcon}
         </IconButton>
       ))}
@@ -100,7 +153,16 @@ function ToggleExample() {
   const [selected, setSelected] = useState(false);
 
   return (
-    <IconButton aria-label="Favorite" variant="tonal" selected={selected} onClick={() => setSelected(!selected)}>
+    <IconButton
+      variant="tonal"
+      selected={selected}
+      slotProps={{
+        root: {
+          'aria-label': 'Favorite',
+          'onClick': () => setSelected(!selected),
+        },
+      }}
+    >
       {starIcon}
     </IconButton>
   );
@@ -112,7 +174,15 @@ export const LabelledBy: Story = {
   render: () => (
     <div className="story-row">
       <span id="favorite-label">Favorite collection</span>
-      <IconButton aria-labelledby="favorite-label">{starIcon}</IconButton>
+      <IconButton
+        slotProps={{
+          root: {
+            'aria-labelledby': 'favorite-label',
+          },
+        }}
+      >
+        {starIcon}
+      </IconButton>
     </div>
   ),
 };

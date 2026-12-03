@@ -14,21 +14,57 @@ export function AppBarScrollDemo() {
   return (
     <section>
       <h2>Explicit scroll target and runtime changes</h2>
-      <Button onClick={() => setEnabled((value) => !value)}>Toggle scroll behavior</Button>
-      <Button onClick={() => setScrolled((value) => (value === undefined ? false : undefined))}>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setEnabled((value) => !value),
+          },
+        }}
+      >
+        Toggle scroll behavior
+      </Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setScrolled((value) => (value === undefined ? false : undefined)),
+          },
+        }}
+      >
         Toggle surface override
       </Button>
-      <Button onClick={() => headerRef.current?.setAttribute('data-ref-checked', 'true')}>Check header ref</Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => headerRef.current?.setAttribute('data-ref-checked', 'true'),
+          },
+        }}
+      >
+        Check header ref
+      </Button>
       <AppBar
         title="External scrolling"
         variant="mediumFlexible"
         position="static"
-        ref={headerRef}
         scrollBehavior={enabled ? 'exitUntilCollapsed' : 'none'}
         scrollTarget={() => scrollRef.current}
         scrolled={scrolled}
-        data-testid="external-scroll-bar"
-        actions={<Button onClick={() => setCount((value) => value + 1)}>Count {count}</Button>}
+        actions={
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setCount((value) => value + 1),
+              },
+            }}
+          >
+            Count {count}
+          </Button>
+        }
+        slotProps={{
+          root: {
+            'ref': headerRef,
+            'data-testid': 'external-scroll-bar',
+          },
+        }}
       />
       <div className={styles.panel} data-testid="external-scroll-target" ref={scrollRef}>
         <div className={styles.content}>A different element owns this scroll position.</div>

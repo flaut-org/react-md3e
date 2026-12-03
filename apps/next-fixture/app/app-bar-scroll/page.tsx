@@ -3,12 +3,26 @@ import { AppBarScrollDemo } from './app-bar-scroll-demo/app-bar-scroll-demo.comp
 import styles from './app-bar-scroll.module.css';
 
 const navigation = (
-  <IconButton aria-label="Open navigation" variant="standard">
+  <IconButton
+    variant="standard"
+    slotProps={{
+      root: {
+        'aria-label': 'Open navigation',
+      },
+    }}
+  >
     ←
   </IconButton>
 );
 const actions = (
-  <IconButton aria-label="Save collection" variant="standard">
+  <IconButton
+    variant="standard"
+    slotProps={{
+      root: {
+        'aria-label': 'Save collection',
+      },
+    }}
+  >
     +
   </IconButton>
 );
@@ -24,7 +38,11 @@ export default function AppBarScrollPage() {
         variant="largeFlexible"
         position="sticky"
         scrollBehavior="exitUntilCollapsed"
-        data-testid="window-scroll-bar"
+        slotProps={{
+          root: {
+            'data-testid': 'window-scroll-bar',
+          },
+        }}
       />
       <main className={styles.windowContent}>
         <h2>Automatic app bar scrolling</h2>
@@ -42,7 +60,11 @@ export default function AppBarScrollPage() {
               variant={variant}
               position="sticky"
               scrollBehavior="exitUntilCollapsed"
-              data-testid={`scroll-bar-${variant}`}
+              slotProps={{
+                root: {
+                  'data-testid': `scroll-bar-${variant}`,
+                },
+              }}
             />
             <div className={styles.content}>
               <Button>Collection action</Button>
@@ -56,14 +78,27 @@ export default function AppBarScrollPage() {
             scrollBehavior="enterAlways"
             navigationIcon={navigation}
             actions={actions}
-            data-testid="enter-bar"
+            slotProps={{
+              root: {
+                'data-testid': 'enter-bar',
+              },
+            }}
           />
           <div className={styles.content}>
             <a href="#window-top">Scrollable results</a>
           </div>
         </section>
         <section className={styles.panel} data-testid="scroll-search">
-          <AppBar variant="search" position="sticky" scrollBehavior="enterAlways" data-testid="scroll-search-bar">
+          <AppBar
+            variant="search"
+            position="sticky"
+            scrollBehavior="enterAlways"
+            slotProps={{
+              root: {
+                'data-testid': 'scroll-search-bar',
+              },
+            }}
+          >
             <Search label="Search scrolling collection">
               <p>Search results in scrolling app bar</p>
             </Search>
@@ -77,7 +112,11 @@ export default function AppBarScrollPage() {
             variant="largeFlexible"
             position="sticky"
             scrollBehavior="enterAlways"
-            data-testid="enter-large-bar"
+            slotProps={{
+              root: {
+                'data-testid': 'enter-large-bar',
+              },
+            }}
           />
           <div className={styles.content}>Flexible quick return content</div>
         </section>
@@ -87,7 +126,11 @@ export default function AppBarScrollPage() {
             variant="mediumFlexible"
             position="sticky"
             scrollBehavior="pinned"
-            data-testid="pinned-bar"
+            slotProps={{
+              root: {
+                'data-testid': 'pinned-bar',
+              },
+            }}
           />
           <div className={styles.content}>Pinned content</div>
         </section>
@@ -98,11 +141,15 @@ export default function AppBarScrollPage() {
             variant="largeFlexible"
             position="sticky"
             titleAlign="center"
-            dir="rtl"
             navigationIcon={navigation}
             actions={actions}
             scrollBehavior="exitUntilCollapsed"
-            data-testid="centered-scroll-bar"
+            slotProps={{
+              root: {
+                'dir': 'rtl',
+                'data-testid': 'centered-scroll-bar',
+              },
+            }}
           />
           <div className={styles.content}>Centered RTL content</div>
         </section>

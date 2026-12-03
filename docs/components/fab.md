@@ -1,10 +1,18 @@
 # Floating action buttons
 
+See the [Fab](../slots/fab.md), [ExtendedFab](../slots/extended-fab.md),
+[FabMenu](../slots/fab-menu.md) and [FabMenuItem](../slots/fab-menu-item.md) slot APIs.
+Generic native attributes/events/class/style/ref belong to the corresponding slot.
+
 `Fab`, `ExtendedFab`, `FabMenu` and its `FabMenuItem` actions implement the Material 3 Expressive
 floating action family. Import from the root or `/fab`, `/extended-fab` and `/fab-menu`. Styles and their dependencies load automatically from the component imports.
 
 ```tsx
-<Fab aria-label="Create document"><AddIcon /></Fab>
+<Fab slotProps={{
+    root: {
+        "aria-label": "Create document"
+    }
+}}><AddIcon /></Fab>
 <ExtendedFab startIcon={<EditIcon />}>Compose</ExtendedFab>
 <FabMenu label="Create" closeLabel="Close create menu" icon={<AddIcon />}>
   <FabMenuItem icon={<DocumentIcon />}>Document</FabMenuItem>
@@ -30,7 +38,7 @@ current specification's 36px, correcting the older AndroidX token's 32px TODO.
 tertiary or legacy surface. Container names are explicit and are not aliases for tone colors.
 `lowered` changes resting/hover elevation from 3/4 to 1/2. Focus and press retain resting elevation;
 the rounded rectangle does not morph on press. Disabled styling, native refs/forms, `href`,
-target/rel/download and ripple reuse Button. Fab requires aria-label or aria-labelledby; its icon
+target/rel/download and ripple reuse Button. Fab requires aria-label or aria-labelledby in slotProps.root; its icon
 is decorative. Tooltip composes separately. Applications own placement and scroll behavior.
 Use one primary floating action per screen, normally at the bottom trailing edge with 16px margins
 (24px on larger windows). FAB menus group related actions rather than primary navigation.
@@ -65,9 +73,9 @@ also be composed directly with Fab as its trigger.
 
 `open`, `defaultOpen`, `onOpenChange` and `onClose` follow Menu's cancelable native-event contract.
 `label` names the closed toggle and popup; `closeLabel` (default "Close menu") names the expanded
-toggle. `fabProps` supplies native button props/ref and disableRipple; the toggle always has
+toggle. `slotProps.fab` decorates the toggle; legacy `fabProps` retains native button props/ref and disableRipple; the toggle always has
 type="button". `menuProps` supplies remaining popup options, including naming, container, offset,
-collision padding, keepMounted, modal and finalFocus. Native div props/ref apply to the wrapper.
+collision padding, keepMounted, modal and finalFocus. Native div props/ref apply to the wrapper through `slotProps.root`.
 Actions use FabMenuItem's native link and cancelable onClick support, not nested menus or settings
 controls. Item disabled state and disableRipple remain independently available.
 Disabled items remain discoverable by keyboard and cannot activate, following Menu's behavior.

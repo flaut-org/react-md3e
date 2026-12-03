@@ -254,3 +254,19 @@ test('Storybook consumes the public tabs entry and CSS', async ({ page }) => {
   await expect(page.getByRole('tabpanel')).toHaveText('Find a hotel');
   await expect(page.locator('[data-md3-tab-indicator]')).toHaveCSS('height', '3px');
 });
+
+test('TAS-001 a compatible custom indicator stays decorative in the tablist accessibility tree', async ({ page }) => {
+  await page.goto('/tabs');
+
+  const list = page.getByRole('tablist', { name: 'Controlled', exact: true });
+  const marker = list.locator('[data-custom-tab-indicator]');
+
+  await expect(marker).toHaveAttribute('aria-hidden', 'true');
+  await expect(marker).not.toHaveAttribute('tabindex');
+  await list.getByRole('tab', { name: 'Two', exact: true }).click();
+  await expect(marker).toHaveAttribute('aria-hidden', 'true');
+
+  const results = await new AxeBuilder({ page }).include('[role="tablist"][aria-label="Controlled"]').analyze();
+
+  expect(results.violations).toEqual([]);
+});

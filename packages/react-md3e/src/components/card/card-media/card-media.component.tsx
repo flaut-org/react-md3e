@@ -1,8 +1,20 @@
+import { createSlotElement, registerSlotComponent } from '../../../internal/slots/render-slot-element';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { cardMedia } from './card-media.styles';
-import type { CardMediaProps } from './card-media.types';
+import type { CardMediaOwnerState, CardMediaProps } from './card-media.types';
 
-export function CardMedia({ className, alt, ...props }: CardMediaProps) {
-  return (
-    <img {...props} alt={alt} className={[cardMedia, className].filter(Boolean).join(' ')} data-md3-card-media="" />
-  );
+export function CardMedia({ alt, src, srcSet, slots, slotProps }: CardMediaProps) {
+  const ownerState: CardMediaOwnerState = { alt, src, srcSet };
+  const rootProps = resolveSlotProps(slotProps?.root, ownerState);
+
+  return createSlotElement(slots?.root ?? 'img', {
+    ...mergeSlotProps<'img'>({ className: cardMedia }, rootProps),
+    alt,
+    ...(src !== undefined ? { src } : {}),
+    ...(srcSet !== undefined ? { srcSet } : {}),
+    'data-md3-card-media': '',
+  });
 }
+
+registerSlotComponent(CardMedia);

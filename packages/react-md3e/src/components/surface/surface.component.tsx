@@ -1,6 +1,8 @@
-import { createElement } from 'react';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { surfaceRoot } from './surface.styles';
-import type { SurfaceElement, SurfaceProps } from './surface.types';
+import type { SurfaceElement, SurfaceOwnerState, SurfaceProps } from './surface.types';
 
 /** A CSS-only surface. No client boundary, context or theme calculations are needed. */
 export function Surface<C extends SurfaceElement = 'div'>({
@@ -10,17 +12,29 @@ export function Surface<C extends SurfaceElement = 'div'>({
   elevation = 0,
   variant = 'filled',
   clip = false,
-  className,
-  ...props
+  children,
+  slots,
+  slotProps,
 }: SurfaceProps<C>) {
-  return createElement(component ?? 'div', {
-    ...props,
-    'className': [surfaceRoot, className].filter(Boolean).join(' '),
-    'data-md3-surface': '',
-    'data-shape': shape,
-    'data-color': color,
-    'data-elevation': elevation,
-    'data-surface-variant': variant,
-    'data-clip': clip,
-  });
+  const ownerState: SurfaceOwnerState = { component: component ?? 'div', shape, color, elevation, variant, clip };
+  const rootProps = mergeSlotProps<SurfaceElement>(
+    { className: surfaceRoot },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
+
+  return createSlotElement(
+    slots?.root ?? component ?? 'div',
+    {
+      ...rootProps,
+      'data-md3-surface': '',
+      'data-shape': shape,
+      'data-color': color,
+      'data-elevation': elevation,
+      'data-surface-variant': variant,
+      'data-clip': clip,
+    },
+    children,
+  );
 }
+
+registerSlotComponent(Surface, 'root');

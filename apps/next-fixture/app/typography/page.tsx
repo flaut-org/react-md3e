@@ -27,44 +27,153 @@ export default function TypographyPage() {
         <section aria-label="Type scale" className="typography-gallery">
           {roles.map((variant) => (
             <div key={variant} className="typography-example-row">
-              <Typography component="p" variant={variant} data-testid={`type-${variant}`}>
+              <Typography
+                component="p"
+                variant={variant}
+                slotProps={{
+                  root: {
+                    'data-testid': `type-${variant}`,
+                  },
+                }}
+              >
                 {variant}
               </Typography>
-              <Typography component="p" variant={variant} emphasized data-testid={`type-${variant}-emphasized`}>
+              <Typography
+                component="p"
+                variant={variant}
+                emphasized
+                slotProps={{
+                  root: {
+                    'data-testid': `type-${variant}-emphasized`,
+                  },
+                }}
+              >
                 {variant} emphasized
               </Typography>
             </div>
           ))}
         </section>
         <section>
-          <Typography component="h2" variant="titleLarge" data-testid="semantic-heading">
+          <Typography
+            component="h2"
+            variant="titleLarge"
+            slotProps={{
+              root: {
+                'data-testid': 'semantic-heading',
+              },
+            }}
+          >
             A second-level section
           </Typography>
-          <Typography component="p" variant="bodyLarge" data-testid="rich-text">
+          <Typography
+            component="p"
+            variant="bodyLarge"
+            slotProps={{
+              root: {
+                'data-testid': 'rich-text',
+              },
+            }}
+          >
             Choose <strong>direct flights</strong>, travel <em>today</em>, <b>bold</b> and <i>italic</i>.
-            <Typography component="span" variant="inherit" data-testid="inherited-text">
+            <Typography
+              component="span"
+              variant="inherit"
+              slotProps={{
+                root: {
+                  'data-testid': 'inherited-text',
+                },
+              }}
+            >
               {' '}
               Inherited metrics.
             </Typography>
           </Typography>
-          <Typography component="strong" variant="labelLarge" emphasized data-testid="semantic-strong">
+          <Typography
+            component="strong"
+            variant="labelLarge"
+            emphasized
+            slotProps={{
+              root: {
+                'data-testid': 'semantic-strong',
+              },
+            }}
+          >
             Important label
           </Typography>
-          <Typography component="em" variant="bodySmall" data-testid="semantic-em">
+          <Typography
+            component="em"
+            variant="bodySmall"
+            slotProps={{
+              root: {
+                'data-testid': 'semantic-em',
+              },
+            }}
+          >
             An emphasized word
           </Typography>
-          <Typography component={Link} href="/" variant="bodyLarge" color="primary" data-testid="custom-link">
+          <Typography
+            component={Link}
+            variant="bodyLarge"
+            color="primary"
+            slotProps={{
+              root: {
+                'href': '/',
+                'data-testid': 'custom-link',
+              },
+            }}
+          >
             Return home
           </Typography>
-          <Typography component="p" noWrap className="typography-truncated" data-testid="truncated-text">
+          <Typography
+            component="p"
+            noWrap
+            slotProps={{
+              root: {
+                'className': 'typography-truncated',
+                'data-testid': 'truncated-text',
+              },
+            }}
+          >
             A long destination name that should be truncated while remaining available in the DOM.
           </Typography>
-          <Typography component="p" align="end" data-testid="logical-alignment" dir="rtl">
+          <Typography
+            component="p"
+            align="end"
+            slotProps={{
+              root: {
+                'data-testid': 'logical-alignment',
+                'dir': 'rtl',
+              },
+            }}
+          >
             محاذاة النص
           </Typography>
-          <Surface color="primaryContainer" className="typography-example-pad">
-            <Typography data-testid="inherited-color">Inherited surface content color</Typography>
-            <Typography component="p" color="onPrimaryContainer" data-testid="explicit-color">
+          <Surface
+            color="primaryContainer"
+            slotProps={{
+              root: {
+                className: 'typography-example-pad',
+              },
+            }}
+          >
+            <Typography
+              slotProps={{
+                root: {
+                  'data-testid': 'inherited-color',
+                },
+              }}
+            >
+              Inherited surface content color
+            </Typography>
+            <Typography
+              component="p"
+              color="onPrimaryContainer"
+              slotProps={{
+                root: {
+                  'data-testid': 'explicit-color',
+                },
+              }}
+            >
               Explicit theme color
             </Typography>
           </Surface>
@@ -73,7 +182,16 @@ export default function TypographyPage() {
             colorScheme="dark"
             slotProps={{ root: { 'className': 'typography-example-pad', 'data-testid': 'typography-dark' } }}
           >
-            <Typography component="p" color="primary" emphasized data-testid="dark-text">
+            <Typography
+              component="p"
+              color="primary"
+              emphasized
+              slotProps={{
+                root: {
+                  'data-testid': 'dark-text',
+                },
+              }}
+            >
               Dark theme type
             </Typography>
           </ThemeProvider>
@@ -81,7 +199,15 @@ export default function TypographyPage() {
             colorScheme="light"
             slotProps={{ root: { className: 'forest-static typography-example-pad' } }}
           >
-            <Typography variant="bodyLarge" emphasized data-testid="static-type">
+            <Typography
+              variant="bodyLarge"
+              emphasized
+              slotProps={{
+                root: {
+                  'data-testid': 'static-type',
+                },
+              }}
+            >
               Build-time theme CSS
             </Typography>
           </ThemeProvider>

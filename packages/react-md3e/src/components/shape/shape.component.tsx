@@ -1,5 +1,8 @@
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { shapeRoot } from './shape.styles';
-import type { ShapeProps } from './shape.types';
+import type { ShapeOwnerState, ShapeProps } from './shape.types';
 
 /** Build-time expressive contours; CSS handles morphing without a client boundary. */
 export function Shape({
@@ -7,22 +10,28 @@ export function Shape({
   morph = true,
   size = 'medium',
   color = 'primaryContainer',
-  className,
-  ...props
+  children,
+  slots,
+  slotProps,
 }: ShapeProps) {
-  const named = Boolean(props['aria-label']?.trim() || props['aria-labelledby']?.trim());
+  const ownerState: ShapeOwnerState = { variant, morph, size, color };
+  const rootProps = mergeSlotProps<'div'>({ className: shapeRoot }, resolveSlotProps(slotProps?.root, ownerState));
+  const named = Boolean(rootProps['aria-label']?.trim() || rootProps['aria-labelledby']?.trim());
 
-  return (
-    <div
-      {...props}
-      className={[shapeRoot, className].filter(Boolean).join(' ')}
-      data-md3-shape=""
-      data-variant={variant}
-      data-morph={morph}
-      data-size={size}
-      data-color={color}
-      role={named ? 'img' : undefined}
-      aria-hidden={props['aria-hidden'] ?? (!named || undefined)}
-    />
+  return createSlotElement(
+    slots?.root ?? 'div',
+    {
+      ...rootProps,
+      'data-md3-shape': '',
+      'data-variant': variant,
+      'data-morph': morph,
+      'data-size': size,
+      'data-color': color,
+      'role': named ? 'img' : undefined,
+      'aria-hidden': rootProps['aria-hidden'] ?? (!named || undefined),
+    },
+    children,
   );
 }
+
+registerSlotComponent(Shape, 'root');

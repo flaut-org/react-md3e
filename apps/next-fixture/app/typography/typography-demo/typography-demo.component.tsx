@@ -14,27 +14,44 @@ export function TypographyDemo() {
       <Typography component="h2" variant="titleLarge">
         Client composition
       </Typography>
-      <Typography ref={textRef} variant="labelLarge" emphasized={emphasized} data-testid="toggled-type">
+      <Typography
+        variant="labelLarge"
+        emphasized={emphasized}
+        slotProps={{
+          root: {
+            'ref': textRef,
+            'data-testid': 'toggled-type',
+          },
+        }}
+      >
         Updated through attributes
       </Typography>
       <Typography
         component="a"
-        href="#typography-target"
-        ref={linkRef}
         color="primary"
-        data-testid="typed-link"
-        onClick={(event) => {
-          event.preventDefault();
-          setFollowed(true);
+        slotProps={{
+          root: {
+            'href': '#typography-target',
+            'ref': linkRef,
+            'data-testid': 'typed-link',
+            'onClick': (event) => {
+              event.preventDefault();
+              setFollowed(true);
+            },
+          },
         }}
       >
         Native link action
       </Typography>
       <Button
-        onClick={() => {
-          setEmphasized((value) => !value);
-          textRef.current?.setAttribute('data-ref-checked', 'true');
-          linkRef.current?.setAttribute('data-ref-checked', 'true');
+        slotProps={{
+          root: {
+            onClick: () => {
+              setEmphasized((value) => !value);
+              textRef.current?.setAttribute('data-ref-checked', 'true');
+              linkRef.current?.setAttribute('data-ref-checked', 'true');
+            },
+          },
         }}
       >
         Toggle emphasis

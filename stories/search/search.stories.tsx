@@ -22,7 +22,6 @@ const meta = {
     container: { control: false },
     viewProps: { control: false },
     inputProps: { control: false },
-    ref: { table: { disable: true } },
   },
   parameters: {
     docs: {
@@ -62,8 +61,17 @@ export const ArbitraryResults: Story = {
   },
 };
 export const RightToLeft: Story = {
-  args: { dir: 'rtl', label: 'البحث', backText: 'رجوع', clearText: 'مسح', emptyText: 'نتائج البحث' },
+  args: {
+    label: 'البحث',
+    backText: 'رجوع',
+    clearText: 'مسح',
+    emptyText: 'نتائج البحث',
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
 };
-
 export const InitiallyOpen: Story = { args: { defaultOpen: true } };
 export const SubmissionCancelled: Story = { args: { onSearch: () => false } };

@@ -1,2 +1,2 @@
 export { RadioGroup } from './radio-group.component';
-export type { RadioGroupProps } from './radio-group.types';
+export type { RadioGroupProps, RadioGroupSlots, RadioGroupSlotProps, RadioGroupOwnerState } from './radio-group.types';

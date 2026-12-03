@@ -6,4 +6,8 @@ export type {
   SplitButtonActionProps,
   SplitButtonMenuButtonProps,
   SplitButtonMenuProps,
+  SplitButtonOwnerState,
+  SplitButtonPopupOwnerState,
+  SplitButtonSlots,
+  SplitButtonSlotProps,
 } from './split-button.types';

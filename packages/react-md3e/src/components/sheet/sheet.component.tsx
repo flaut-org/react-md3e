@@ -1,17 +1,26 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { createElement, useId, useState } from 'react';
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { usePortalContainer } from '../../internal/hooks/use-portal-container.hook';
-import { sheetCloseReason } from './sheet.helpers';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
+import {
+  createSlotElement,
+  getSlotElementId,
+  renderSlotElement,
+  slotRender,
+} from '../../internal/slots/render-slot-element';
+import { resolveSheetLayout, resolveSheetSlotProps, sheetCloseReason, sheetRootSlot } from './sheet.helpers';
 import { SheetPanel } from './sheet-panel/sheet-panel.component';
 import { sheetPortal, sheetBackdrop, sheetViewport, sheetInline } from './sheet.styles';
-import type { SheetInternalProps } from './sheet.types';
+import type { SheetInternalProps, SheetOwnerState } from './sheet.types';
 
 /** Shared interaction owner for both public sheet components. */
 export function Sheet({
-  edge,
+  edge: initialEdge,
+  logicalAnchor,
   variant = 'modal',
   open,
   defaultOpen,
@@ -22,34 +31,102 @@ export function Sheet({
   keepMounted = false,
   disableEscapeKeyDown = false,
   disableSwipe = false,
+  showCloseButton = true,
+  showDragHandle = false,
+  closeText = 'Close sheet',
+  header,
+  actions,
+  children,
+  initialFocus,
+  finalFocus,
   container,
   dir,
-  ...props
+  slots,
+  slotProps,
 }: SheetInternalProps) {
   const { anchorRef, host, direction } = usePortalContainer(container);
   const generatedId = useId();
   const [inlineHost, setInlineHost] = useState<HTMLDivElement | null>(null);
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
   const modal = variant === 'modal';
-  const resolvedDirection = dir ?? direction;
+  const initialOwnerState: SheetOwnerState = {
+    open: open ?? uncontrolledOpen,
+    variant,
+    edge: initialEdge,
+    keepMounted,
+    disableEscapeKeyDown,
+    disableSwipe,
+    showCloseButton,
+    showDragHandle,
+    closeText,
+    header,
+    actions,
+    children,
+  };
+  const resolved = resolveSheetSlotProps(slotProps, initialOwnerState);
+  const Root = sheetRootSlot(slots, modal);
+  const {
+    rootNativeProps,
+    portalNativeProps,
+    direction: resolvedDirection,
+    ownerState,
+  } = resolveSheetLayout(resolved, initialOwnerState, { logicalAnchor, dir, inheritedDirection: direction });
+  const { edge } = ownerState;
+  const triggerId = resolved.trigger?.id ?? getSlotElementId(trigger) ?? generatedId;
   const panel = (
-    <SheetPanel {...props} edge={edge} variant={variant} dir={resolvedDirection} disableSwipe={disableSwipe} />
+    <SheetPanel
+      ownerState={ownerState}
+      slots={slots}
+      slotProps={resolved}
+      direction={resolvedDirection}
+      initialFocus={initialFocus}
+      finalFocus={finalFocus}
+    />
   );
-
   const content = modal ? (
-    <BaseDrawer.Portal container={host} keepMounted={keepMounted} className={sheetPortal} dir={resolvedDirection}>
-      <BaseDrawer.Backdrop className={sheetBackdrop} data-md3-sheet-backdrop="" />
-      <BaseDrawer.Viewport className={sheetViewport} data-edge={edge}>
+    <BaseDrawer.Portal
+      {...mergeSlotProps<'div'>({ className: sheetPortal }, portalNativeProps)}
+      container={host}
+      keepMounted={keepMounted}
+      dir={resolvedDirection}
+      render={slotRender(Root ? createElement(Root) : undefined)}
+    >
+      <BaseDrawer.Backdrop
+        {...mergeSlotProps<'div'>({ className: sheetBackdrop }, resolved.backdrop)}
+        data-md3-sheet-backdrop=""
+        render={slotRender(slots?.backdrop ? createElement(slots.backdrop) : undefined)}
+      />
+      <BaseDrawer.Viewport
+        {...mergeSlotProps<'div'>({ className: sheetViewport }, resolved.viewport)}
+        data-edge={edge}
+        render={slotRender(slots?.viewport ? createElement(slots.viewport) : undefined)}
+      >
         {panel}
       </BaseDrawer.Viewport>
     </BaseDrawer.Portal>
   ) : (
-    <div ref={setInlineHost} className={sheetInline}>
-      {inlineHost && (
-        <BaseDrawer.Portal container={inlineHost} keepMounted={keepMounted} className={sheetInline}>
-          <BaseDrawer.Viewport className={sheetInline}>{panel}</BaseDrawer.Viewport>
+    createSlotElement(
+      Root ?? 'div',
+      {
+        ...mergeSlotProps<'div'>({ className: sheetInline }, rootNativeProps),
+        ref: mergeSlotRefs(setInlineHost, rootNativeProps.ref),
+      },
+      inlineHost && (
+        <BaseDrawer.Portal
+          {...mergeSlotProps<'div'>({ className: sheetInline }, portalNativeProps)}
+          container={inlineHost}
+          keepMounted={keepMounted}
+          render={slotRender(slots?.portal ? createElement(slots.portal) : undefined)}
+        >
+          <BaseDrawer.Viewport
+            {...mergeSlotProps<'div'>({ className: sheetInline }, resolved.viewport)}
+            render={slotRender(slots?.viewport ? createElement(slots.viewport) : undefined)}
+          >
+            {panel}
+          </BaseDrawer.Viewport>
         </BaseDrawer.Portal>
-      )}
-    </div>
+      ),
+    )
   );
 
   return (
@@ -58,6 +135,7 @@ export function Sheet({
         open={open}
         defaultOpen={defaultOpen}
         modal={modal}
+        triggerId={trigger ? triggerId : undefined}
         disablePointerDismissal={!modal}
         swipeDirection={edge === 'bottom' ? 'down' : edge}
         onOpenChangeComplete={onOpenChangeComplete}
@@ -79,10 +157,21 @@ export function Sheet({
               details.cancel();
             }
           }
+
+          if (!details.isCanceled) {
+            setUncontrolledOpen(next);
+          }
         }}
       >
         <span hidden ref={anchorRef} />
-        {trigger && <BaseDrawer.Trigger render={trigger} id={generatedId} />}
+        {trigger && (
+          <BaseDrawer.Trigger
+            {...resolved.trigger}
+            id={triggerId}
+            disabled={resolved.trigger?.disabled ?? trigger.props.disabled}
+            render={(primitiveProps) => renderSlotElement(trigger, primitiveProps)}
+          />
+        )}
         {edge === 'bottom' ? (
           <BaseDrawer.VirtualKeyboardProvider>{content}</BaseDrawer.VirtualKeyboardProvider>
         ) : (

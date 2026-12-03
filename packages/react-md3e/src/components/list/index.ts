@@ -7,6 +7,9 @@ export type {
   ReadOnlyListProps,
   SingleSelectListProps,
   MultiSelectListProps,
+  ListOwnerState,
+  ListSlots,
+  ListSlotProps,
 } from './list.types';
 export type {
   ListControlPosition,
@@ -21,4 +24,8 @@ export type {
   ExpandableListItemProps,
   ListItemActionProps,
   ListItemExpansionProps,
+  ListItemOwnerState,
+  ListItemSlots,
+  ListItemActionSlotProps,
+  ListItemSlotProps,
 } from './list-item/list-item.types';

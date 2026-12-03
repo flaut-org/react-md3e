@@ -65,12 +65,16 @@
     "description": "Hover-preview dashed borders have uniform dash/gap lengths across intermediate-day joins, including fractional cell widths.",
     "source": "docs/testing/ui-quality.md#web-specific-design-contracts",
     "category": "visual",
-    "method": "Strict popup screenshots at 360/335/320px; existing per-pixel dash-run regression remains in browser suite",
+    "method": "Strict popup screenshots for requested360/335/320px widths (native360px minimum retained); actual fractional-cell pixel dash-run checks at397.5/417.25px with geometry preconditions in the browser suite",
     "status": "UNVERIFIED",
     "tests": [
       {
         "file": "packages/react-md3e/src/components/date-range-picker/tests/date-range-picker.visual.spec.ts",
-        "title": "[DP-005] range preview dashes across adjacent days and fractional cell widths"
+        "title": "[DP-005] range preview dashes across adjacent days and constrained widths"
+      },
+      {
+        "file": "packages/react-md3e/src/components/range-calendar/tests/range-calendar.browser.spec.ts",
+        "title": "preview dash lengths stay uniform across cell boundaries and fractional cell widths"
       }
     ]
   },
@@ -434,6 +438,524 @@
       {
         "file": "packages/react-md3e/src/theme/theme-provider/tests/theme-provider.browser.spec.ts",
         "title": "[TPS-002] client root slots forward refs, clean up and deliver each native activation once"
+      }
+    ]
+  },
+  {
+    "id": "SWS-009",
+    "component": "Switch",
+    "description": "Explicit root aria-label overrides synthesized native htmlFor labeling, while explicit aria-labelledby has precedence over aria-label after slot migration.",
+    "source": "docs/slots/switch.md",
+    "category": "accessibility",
+    "method": "Real Chromium accessible-name assertions with both label paths, static/callback root props and explicit labelledby precedence",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/switch/tests/switch-slots.browser.spec.ts",
+        "title": "SW-SLOT-09 explicit root names override synthesized native labels with aria-labelledby precedence"
+      }
+    ]
+  },
+  {
+    "id": "SLA-001",
+    "component": "Public component catalog",
+    "description": "Every inventoried public UI component publishes explicit own props, slots and slotProps without broad native HTML inheritance.",
+    "source": "docs/component-api.md",
+    "category": "functional",
+    "method": "TypeScript consumer inspection of all built public declarations and per-component official MUI provenance documents",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/tests/slots/slots-api.test.mjs",
+        "command": "npm run test:unit",
+        "title": "publishes slots/slotProps and explicit own props without generic DOM inheritance"
+      }
+    ]
+  },
+  {
+    "id": "CDS-001",
+    "component": "CalendarDay",
+    "description": "A registered CalendarDay replacement preserves Calendar-owned roving tabIndex and current-date ARIA while composing native day handlers and refs with its root slot callback.",
+    "source": "docs/slots/calendar-day.md",
+    "category": "keyboard",
+    "method": "Retained source SSR regression with conflicting root tabIndex/current-date attributes and parent-owned native values, handler order and composed ref cleanup assertions",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/calendar/calendar-day/tests/calendar-day-slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "CD-I01/CD-X01 CalendarDay bridge composes native handlers and refs through its root callback"
+      }
+    ]
+  },
+  {
+    "id": "RCS-001",
+    "component": "RangeCalendar",
+    "description": "Registered component replacements preserve React element keys and static children without introducing missing-key warnings into Calendar header/grid and range panel composition.",
+    "source": "docs/slots/range-calendar.md",
+    "category": "integration",
+    "method": "Retained Node source-render console-warning assertion for registered Surface replacements and nested range panel/grid/transition targets",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/range-calendar/tests/range-calendar-slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "RC-S03/RC-S07 registered own-prop roots preserve native range/panel/grid/transition targets"
+      }
+    ]
+  },
+  {
+    "id": "LIS-001",
+    "component": "ListItem",
+    "description": "Reduced-motion radio selection indicators immediately agree with selected state in both selection directions, without the more specific radio pseudo-element rule restoring an opacity transition.",
+    "source": "docs/slots/list-item.md",
+    "category": "motion",
+    "method": "Fresh WyW CSS extraction and real Chromium alternating selections; assert zero pseudo-element transition duration, zero running animations and exact selected/deselected opacity.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/selection-indicator/tests/selection-indicator-motion.browser.spec.ts",
+        "title": "LI-SLOT-03 reduced radio indicators immediately match selection in both directions with extracted CSS"
+      }
+    ]
+  },
+  {
+    "id": "MCS-001",
+    "component": "MenuCheckboxItem",
+    "description": "A live root-slot callback can choose the checkbox menu item native ID without losing primitive focus registration, checked semantics or generated name/description associations.",
+    "source": "docs/slots/menu-checkbox-item.md",
+    "category": "accessibility",
+    "method": "Retained before-fix mismatch and real Chromium explicit-ID, keyboard focus, accessible name/description and checked-state assertions with the same expectations after correction.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/menu/menu-checkbox-item/tests/menu-checkbox-item-slots.browser.spec.ts",
+        "title": "MCI-ID-01 callback root IDs reach the native checkbox while focus and ARIA relationships survive"
+      }
+    ]
+  },
+  {
+    "id": "RCS-002",
+    "component": "Public component catalog",
+    "description": "Cached native slot adapters preserve renderer-owned element keys without reading React reserved props.key, leaking key into native props or emitting reserved-prop warnings.",
+    "source": "docs/component-api.md",
+    "category": "integration",
+    "method": "Real React keyed element props passed through the cached registered-root adapter with an exact zero-console-error oracle, native payload and child identity assertions; retained before-fix warning log.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/internal/slots/tests/slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "cached JSX slot adapters preserve native content without reading React reserved key props"
+      }
+    ]
+  },
+  {
+    "id": "DFS-001",
+    "component": "DateField",
+    "description": "Real DateField slot callbacks resolve once per mounted part, including clearIcon, while native input label/helper IDs and owner-rendered clear contents remain coherent.",
+    "source": "docs/slots/date-field.md",
+    "category": "behavioral",
+    "method": "Retained source SSR regression with exact per-part callback counts, input/label/helper association checks and protected clear-icon state; original duplicate callback failure retained.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/date-field/tests/date-field-slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "DFS-02/05/07 all real slots retain owned content and nested input associations"
+      }
+    ]
+  },
+  {
+    "id": "DRS-001",
+    "component": "DateRangeField",
+    "description": "Position-specific textField slot labels name start and end range inputs, while explicit startLabel/endLabel retain precedence over slot labels and locale defaults.",
+    "source": "docs/slots/date-range-field.md",
+    "category": "accessibility",
+    "method": "Retained before-fix label mismatch followed by unchanged source SSR assertions for both positional callbacks and explicit label precedence.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/date-range-field/tests/date-range-field-slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "DRF-S06 position-specific textField callback labels name both native range inputs"
+      }
+    ]
+  },
+  {
+    "id": "FMS-001",
+    "component": "FabMenu",
+    "description": "The actual registered FAB toggle ID follows explicit fab-slot ID, then legacy Menu trigger ID, then legacy fabProps ID precedence, without losing native trigger associations.",
+    "source": "docs/slots/fab-menu.md",
+    "category": "accessibility",
+    "method": "Retained before-fix source-render mismatch and unchanged exact native button ID assertions across slot and legacy precedence paths.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/fab-menu/tests/fab-menu-slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "FM-S08 explicit fab IDs and legacy Menu trigger IDs register the actual toggle"
+      }
+    ]
+  },
+  {
+    "id": "CLS-001",
+    "component": "Collapsible",
+    "description": "A legacy custom panelProps.id already matches the trigger aria-controls in server HTML before Base UI layout-effect ID registration.",
+    "source": "docs/slots/collapsible.md",
+    "category": "accessibility",
+    "method": "Retained source SSR failure with custom ID and unchanged exact trigger-controls/panel-ID assertions after the adapter supplies coherent identities.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/collapsible/tests/collapsible-slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "CLS-ID-01 legacy custom panel IDs match trigger controls in server HTML"
+      }
+    ]
+  },
+  {
+    "id": "CLS-002",
+    "component": "Collapsible",
+    "description": "Panel slot style composition retains Base UI initial animation suppression, keeping its initial-mount lifecycle metadata coherent with measurement and later transitions.",
+    "source": "docs/slots/collapsible.md",
+    "category": "motion",
+    "method": "Retained source style-metadata regression. Actual normal/reduced intermediate geometry and native animation frames require separate browser evidence.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/collapsible/tests/collapsible-slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "CLS-MOUNT-01 panel styles retain Base UI initial animation suppression"
+      }
+    ]
+  },
+  {
+    "id": "DPS-001",
+    "component": "DatePicker",
+    "description": "Nested textField input adornments preserve the owner clear button, consumer adornment and picker opener in clear/user/open order.",
+    "source": "docs/slots/date-picker.md",
+    "category": "integration",
+    "method": "Retained before-fix missing opener source render followed by the unchanged native button/content ordering regression, with DateField and RangeField source regressions repeated after shared integration.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/date-picker/tests/date-picker-slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "DPS-S03 nested input adornments preserve clear, consumer content and picker opener"
+      }
+    ]
+  },
+  {
+    "id": "SPS-001",
+    "component": "SplitButton",
+    "description": "New SplitButton paper/list slot attributes override legacy Menu popup aliases while preserving actual Menu state, composed native refs and trigger registration IDs.",
+    "source": "docs/slots/split-button.md",
+    "category": "integration",
+    "method": "Retained source alias-precedence regression asserting legacy native, legacy paper/list and new paper/list ordering with unchanged actual native target IDs.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/split-button/tests/split-button-slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "SP-S04/06/07 popup adapters retain Menu state, alias precedence and trigger registration IDs"
+      }
+    ]
+  },
+  {
+    "id": "SSS-001",
+    "component": "SideSheet",
+    "description": "Logical SideSheet anchor resolves one physical edge for panel, viewport and swipe from the nearest actual native direction, including a standard inner portal overriding an outer root/docked direction.",
+    "source": "docs/slots/side-sheet.md",
+    "category": "rtl",
+    "method": "Retained pre-fix LTR/RTL source-adapter mismatch and exact direction/edge precedence regression after one callback-resolution pass; actual browser geometry and swipe require independent evidence.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/side-sheet/tests/side-sheet-slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "SS-G1 native direction priority includes viewport, effective root alias, trigger and inherited scope"
+      }
+    ]
+  },
+  {
+    "id": "TIS-001",
+    "component": "Shared slots",
+    "description": "Composed popup and expansion triggers preserve a static registered child native-slot ID, use an explicit parent trigger-slot ID coherently, and never evaluate child owner-state callbacks to inspect identities.",
+    "source": "docs/slots/README.md",
+    "category": "integration",
+    "method": "Built-package real React SSR trigger identity regressions across Menu, Popover, Tooltip, Collapsible, BottomSheet, SideSheet and NavigationDrawer, plus shared callback-lifecycle checks; browser associations require independent verification.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/internal/slots/tests/slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "TIS-001 static native trigger IDs are inspected without invoking owner-state callbacks"
+      }
+    ]
+  },
+  {
+    "id": "TBS-001",
+    "component": "Toolbar",
+    "description": "A registered controls replacement preserves the actual Base UI toolbar role, explicit orientation, children and native event/ref transport without undefined slot fields erasing primitive semantics.",
+    "source": "docs/slots/toolbar.md",
+    "category": "integration",
+    "method": "Retained source SSR/native adapter regression against the actual Base UI Toolbar and registered own-prop replacement; actual mounted ref/focus/keyboard lifecycle requires browser evidence.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/toolbar/tests/toolbar-slots.test.mjs",
+        "command": "npm run test:unit",
+        "title": "TB-SLOT-04/05/08 registered controls retain the actual Base UI toolbar role, orientation, refs and children"
+      }
+    ]
+  },
+  {
+    "id": "HDS-001",
+    "component": "Surface",
+    "description": "Native hidden state suppresses layout and painting when Surface is a kept-mounted Menu backdrop, before opening and after dismissal; visible open state and trigger focus still work.",
+    "source": "docs/slots/surface.md",
+    "category": "integration",
+    "method": "Actual compiled CSS, hidden attribute, display, native client rectangles and open/dismiss keyboard sequence on a registered Surface backdrop.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/menu/tests/menu-slots.browser.spec.ts",
+        "title": "HDS-001 a kept closed Menu never paints a registered Surface backdrop"
+      }
+    ]
+  },
+  {
+    "id": "TAS-001",
+    "component": "TabList",
+    "description": "A compatible custom indicator remains decorative, absent from sequential focus and the tablist accessibility tree, without causing aria-required-children violations.",
+    "source": "docs/slots/tab-list.md",
+    "category": "accessibility",
+    "method": "Production Next custom forwarding-span indicator, actual native attributes after selection and an axe scan scoped to the owned tablist.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/tabs/tests/tabs.browser.spec.ts",
+        "title": "TAS-001 a compatible custom indicator stays decorative in the tablist accessibility tree"
+      }
+    ]
+  },
+  {
+    "id": "SHS-001",
+    "component": "BottomSheet/SideSheet",
+    "description": "Modal sheets can travel outward past their viewport edge during spring entry/exit, but cannot detach inward and expose a strip at the anchoring edge, including interrupted entry.",
+    "source": "docs/motion.md",
+    "category": "motion",
+    "method": "Shared real-clock native-frame rectangle recorder and anchored spatial constraints across normal/reduced entry, exit and Escape reversal; verify cadence/completeness and inspect native frames.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/sheet/tests/sheet-contracts.browser.spec.ts",
+        "title": "[SHS-001] modal sheet entry and exit keep their anchoring edge covered in normal and reduced motion"
+      },
+      {
+        "file": "packages/react-md3e/src/components/sheet/tests/sheet-contracts.browser.spec.ts",
+        "title": "[SHS-001] interrupted modal sheet entry preserves attachment while Escape reverses the spring"
+      }
+    ]
+  },
+  {
+    "id": "SHS-002",
+    "component": "BottomSheet/SideSheet",
+    "description": "Compatible native and forwarding closeButton replacements retain IconButton geometry and glyph sizing, actual native refs, keyboard dismissal, consumer cancellation and button form semantics.",
+    "source": "docs/slots/bottom-sheet.md",
+    "category": "integration",
+    "method": "Actual compiled default/native/custom close control rectangles and glyphs, refs/cleanup, real Enter input, veto and form-submission probes.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/sheet/tests/sheet-contracts.browser.spec.ts",
+        "title": "[SHS-002] close root replacements preserve IconButton geometry, native refs, keyboard and cancellation"
+      }
+    ]
+  },
+  {
+    "id": "SLS-001",
+    "component": "Slider",
+    "description": "Owned visible labels remain readable above horizontal auto/persistent value feedback throughout its opening envelope, without focus-driven layout shifts; compact off/unlabelled/vertical paths remain stable.",
+    "source": "docs/components/slider.md",
+    "category": "visual",
+    "method": "Native label/value-pill/control rectangles, real keys, shared paired rAF recording and native frames across sizes, default/forwarding roots, scaled RTL and normal/reduced motion.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/slider/tests/slider-label-clearance.browser.spec.ts",
+        "title": "[SLS-001] persistent value feedback leaves owned labels readable in every size and scaled RTL text"
+      },
+      {
+        "file": "packages/react-md3e/src/components/slider/tests/slider-label-clearance.browser.spec.ts",
+        "title": "[SLS-001] automatic default and forwarding slots reserve the full opening envelope without layout shifts"
+      },
+      {
+        "file": "packages/react-md3e/src/components/slider/tests/slider-label-clearance.browser.spec.ts",
+        "title": "[SLS-001] off, unlabelled and vertical feedback keep their existing compact layout"
+      }
+    ]
+  },
+  {
+    "id": "CTS-001",
+    "component": "Calendar/RangeCalendar",
+    "description": "Constrained calendars retain 48px day targets within their minimum 360px footprint (408px with week numbers), reveal roving focus through native horizontal scrolling and wrap range panels without overlap.",
+    "source": "docs/components/calendar.md",
+    "category": "accessibility",
+    "method": "Actual compiled default/native/forwarding day rectangles in constrained native scrollers, real LTR/RTL roving keys, document-scroll stability and week-number range panel geometry.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/calendar/tests/calendar-targets.browser.spec.ts",
+        "title": "CTS-001 constrained native and forwarding Calendar roots preserve 48px day targets"
+      },
+      {
+        "file": "packages/react-md3e/src/components/calendar/tests/calendar-targets.browser.spec.ts",
+        "title": "CTS-001 roving calendar focus reveals constrained columns without moving the document"
+      },
+      {
+        "file": "packages/react-md3e/src/components/calendar/tests/calendar-targets.browser.spec.ts",
+        "title": "CTS-001 week-number range panels wrap without shrinking or overlapping"
+      }
+    ]
+  },
+  {
+    "id": "PCF-001",
+    "component": "DatePicker/DateRangePicker",
+    "description": "Picker fit preserves complete 360/408px calendar footprints and actual Dialog gutters, falls back to input when needed, and keeps range panel layout and draft state coherent across resize.",
+    "source": "docs/components/date-pickers.md",
+    "category": "integration",
+    "method": "Real popup/input mode and day/paper rectangles across viewport width and gutter boundaries, week numbers, range docked/modal, explicit fullscreen choices and resize draft preservation in normal/reduced motion.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/date-picker/tests/picker-calendar-fit.browser.spec.ts",
+        "title": "[PCF-001] modal picker fit respects complete day targets and Dialog gutters"
+      },
+      {
+        "file": "packages/react-md3e/src/components/date-picker/tests/picker-calendar-fit.browser.spec.ts",
+        "title": "[PCF-001] week-number range pickers count complete docked panels and stack modal panels"
+      },
+      {
+        "file": "packages/react-md3e/src/components/date-picker/tests/picker-calendar-fit.browser.spec.ts",
+        "title": "[PCF-001] resizing between input fallback and a complete calendar preserves the draft"
+      }
+    ]
+  },
+  {
+    "id": "TNS-001",
+    "component": "Toolbar",
+    "description": "Constrained floating toolbar actions retain distinct painted text and native hit targets, reveal real LTR/RTL roving focus through native scrolling, and preserve independent FAB/collapsed actions.",
+    "source": "docs/components/toolbar.md",
+    "category": "integration",
+    "method": "Actual clipped control/text rectangles, native elementFromPoint hit grids, real arrow navigation and exact center-activation counters at320px viewport/240px parent, default/forwarding roots and normal/reduced motion.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/toolbar/tests/toolbar-narrow.browser.spec.ts",
+        "title": "TNS-001 floating actions retain distinct paint, hit targets and RTL/LTR focus reveal"
+      },
+      {
+        "file": "packages/react-md3e/src/components/toolbar/tests/toolbar-narrow.browser.spec.ts",
+        "title": "TNS-001 reduced-motion floating actions retain distinct paint, hit targets and RTL/LTR focus reveal"
+      },
+      {
+        "file": "packages/react-md3e/src/components/toolbar/tests/toolbar-narrow.browser.spec.ts",
+        "title": "TNS-001 collapsed narrow forwarding toolbar retains its independent FAB action"
+      }
+    ]
+  },
+  {
+    "id": "RAS-001",
+    "component": "Radio/RadioGroup",
+    "description": "Read-only radios remain unchangeable and preserve native group behavior without unsupported aria-readonly on individual radio roles; the radiogroup exposes its read-only state.",
+    "source": "https://www.w3.org/TR/wai-aria-1.2/#radio",
+    "category": "accessibility",
+    "method": "Production selection-control fixture, actual native roles and attributes, keyboard activation and full axe accessibility scan.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/radio/tests/radio.browser.spec.ts",
+        "title": "group-level disabled/readOnly prevent both selection and ripple; enabled radios show ripple"
+      },
+      {
+        "file": "packages/react-md3e/src/components/checkbox/tests/checkbox.browser.spec.ts",
+        "title": "checkbox SSR, streaming, Storybook themes, forced colors and accessible labeling are supported"
+      }
+    ]
+  },
+  {
+    "id": "ACS-001",
+    "component": "Autocomplete",
+    "description": "The owned popup indicator glyph remains visibly stroked with complete 24px geometry when a compatible native-root replacement introduces inner wrappers; popup opening and selection retain accessible names and input focus.",
+    "source": "docs/slots/autocomplete.md",
+    "category": "visual",
+    "method": "Production Storybook library-Button popupIndicator, actual glyph rectangles and computed fill/stroke, viewed native screenshot, real popup activation and keyboard selection.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-slots.browser.spec.ts",
+        "title": "Autocomplete composes an own-prop-only library Button as its popup indicator"
+      }
+    ]
+  },
+  {
+    "id": "PCF-002",
+    "component": "DatePicker/DateRangePicker",
+    "description": "Explicit fullscreen modal pickers occupy the complete viewport surface even with week-number columns and compatible paper replacements; embedded calendar targets remain complete.",
+    "source": "docs/components/date-pickers.md",
+    "category": "layout",
+    "method": "Actual role=dialog bounds against viewport edges at420/840 widths, both picker families, default/forwarding layout slots, normal/reduced motion and viewed native surface screenshots.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/date-picker/tests/picker-calendar-fit.browser.spec.ts",
+        "title": "[PCF-002] fullscreen week-number pickers fill the viewport through default and forwarding paper slots"
+      }
+    ]
+  },
+  {
+    "id": "FCB-001",
+    "component": "Button/ButtonGroupButton",
+    "description": "Selected buttons retain readable nested text glyphs and native selection/disabled behavior while using the user’s forced-color palette; distinct equal-width characters must not collapse into the same opaque text backplate.",
+    "source": "https://www.w3.org/TR/css-color-adjust-1/#forced-color-adjust-prop",
+    "category": "accessibility",
+    "method": "Production Storybook forced-colors consumer, native equal-width a/o label screenshots compared for distinct actual ink, real roving/Space selection and disabled checks; visually inspect captures.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/button/tests/button.browser.spec.ts",
+        "title": "[FCB-001] selected button labels retain distinct readable glyphs in the forced-color palette"
+      }
+    ]
+  },
+  {
+    "id": "SHS-003",
+    "component": "BottomSheet/SideSheet",
+    "description": "Autofocus does not scroll the positioning viewport or cancel the actual sheet entry translation; normal entry has genuine interior travel distinct from endpoint jitter while edges and final bounds remain anchored.",
+    "source": "https://www.w3.org/TR/css-overflow-3/#overflow-properties",
+    "category": "motion",
+    "method": "Native actual rectangles, at least three genuine interior poses in separate travel bins, exact positioning viewport scroll zero and native frame review for auto/fixed bottom sheets, forwarding slots and positive right-side entry.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/sheet/tests/sheet-contracts.browser.spec.ts",
+        "title": "[SHS-003] autofocus preserves genuine interior sheet entry poses without scrolling the positioning viewport"
       }
     ]
   }

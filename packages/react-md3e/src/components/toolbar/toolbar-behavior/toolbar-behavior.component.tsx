@@ -1,11 +1,16 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
-import type { ComponentPropsWithoutRef, FocusEvent } from 'react';
+import { createElement, useLayoutEffect, useRef, useState } from 'react';
+import type { ElementType, FocusEvent, ReactNode } from 'react';
 import { Toolbar as BaseToolbar } from '@base-ui/react/toolbar';
+import { useMergedRefs } from '../../../internal/hooks/use-merged-refs.hook';
+import { slotRender } from '../../../internal/slots/render-slot-element';
+import { SlotElement } from '../../../internal/slots/slot-element.component';
+import type { SlotProps } from '../../../internal/slots/slots.types';
 import { ToolbarContext } from '../contexts/toolbar.context';
-import { navigateToolbar, observeToolbarFocus, updateToolbarVisibility } from './toolbar-focus';
+import { observeToolbarFocus, updateToolbarVisibility } from './toolbar-focus';
 import { observeToolbarScroll, resolveToolbarScrollTarget } from './toolbar-scroll';
+import { mergeToolbarBehaviorProps } from './toolbar-behavior.helpers';
 import type {
   ToolbarOrientation,
   ToolbarScrollBehavior,
@@ -13,7 +18,10 @@ import type {
   FloatingToolbarProps,
 } from '../toolbar.types';
 
-interface ToolbarBehaviorProps extends ComponentPropsWithoutRef<'div'> {
+interface ToolbarBehaviorProps {
+  readonly children?: ReactNode;
+  readonly nativeProps: SlotProps<'div'>;
+  readonly root: ElementType | undefined;
   readonly orientation: ToolbarOrientation;
   readonly keyboardNavigation: boolean;
   readonly loopFocus: boolean;
@@ -35,9 +43,12 @@ export function ToolbarBehavior({
   scrollBehavior,
   scrollTarget,
   scrollThreshold,
-  ...props
+  nativeProps,
+  root: Root,
+  children,
 }: ToolbarBehaviorProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const controlRef = useMergedRefs(ref, nativeProps.ref);
   const [internal, setInternal] = useState(defaultExpanded);
   const [hidden, setHidden] = useState(false);
   const isHidden = scrollBehavior === 'hide' && hidden;
@@ -131,15 +142,16 @@ export function ToolbarBehavior({
 
   useLayoutEffect(() => () => subscription.current?.dispose(), []);
 
-  const attributes = {
-    ...props,
-    'ref': ref,
-    'data-expanded': expanded,
-    'data-hidden': isHidden,
-    'tabIndex': -1,
-    'onFocusCapture': (event: FocusEvent<HTMLDivElement>) => {
+  const attributes = mergeToolbarBehaviorProps(nativeProps, {
+    expanded,
+    isHidden,
+    keyboardNavigation,
+    orientation,
+    loopFocus,
+    onFocusCapture: (event: FocusEvent<HTMLDivElement>) => {
       // A keyboard/assistive user can reach every secondary action after scroll-driven collapse.
       if (
+        !event.defaultPrevented &&
         !expanded &&
         controlled === undefined &&
         event.target instanceof HTMLElement &&
@@ -152,23 +164,29 @@ export function ToolbarBehavior({
         }
       }
     },
-  };
+  });
 
   return (
     <ToolbarContext value={{ expanded, orientation }}>
       {keyboardNavigation ? (
         <BaseToolbar.Root
           {...attributes}
+          ref={controlRef}
+          render={slotRender(Root ? createElement(Root) : undefined)}
+          role="toolbar"
+          aria-orientation={orientation}
           orientation={orientation}
           loopFocus={loopFocus}
-          onKeyDown={(event) => {
-            // Preserve text editing, nested widgets, and inert-aware navigation for arbitrary ReactNode controls.
-            event.preventBaseUIHandler();
-            navigateToolbar(event.currentTarget, event.nativeEvent, orientation, loopFocus);
-          }}
-        />
+        >
+          {children}
+        </BaseToolbar.Root>
       ) : (
-        <div {...attributes} role="group" />
+        <SlotElement
+          elementType={Root ?? 'div'}
+          nativeProps={{ ...attributes, 'ref': controlRef, 'role': 'group', 'aria-orientation': undefined }}
+        >
+          {children}
+        </SlotElement>
       )}
     </ToolbarContext>
   );

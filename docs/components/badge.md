@@ -1,5 +1,9 @@
 # Badge
 
+Native DOM props belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/badge.md) for replacement parts,
+owner-state callbacks, native routing and the explicit own-prop contract.
+
 Badge displays a small notification dot or a large count/status label. It is available from the
 package root and `/badge`, with automatic precompiled CSS loading. It is a passive Server
 Component with no hooks, client directive, runtime style generation or additional dependency.
@@ -10,7 +14,14 @@ import { Badge, IconButton } from '@flaut-travel/react-md3e';
 
 export function Inbox() {
   return (
-    <IconButton variant="standard" aria-label="Inbox, 12 unread messages">
+    <IconButton
+      variant="standard"
+      slotProps={{
+        root: {
+          'aria-label': 'Inbox, 12 unread messages',
+        },
+      }}
+    >
       <Badge badgeContent={12}>
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path fill="currentColor" d="M3 4h18v16H3zm2 3v2l7 4 7-4V7l-7 4z" />
@@ -30,16 +41,16 @@ adjacent text; use a small badge when space is limited. Without children, the ba
 
 ## API
 
-| Prop                                           | Contract                                                                                               |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `children`                                     | Anchor content, normally an icon; omit for a standalone badge                                          |
-| `badgeContent`                                 | Number or localized string; null/undefined means no label                                              |
-| `variant`                                      | Material `small` or `large`; inferred as large when content is supplied, small otherwise               |
-| `max`                                          | Largest numeric count before `+`, default 999; floored and limited to 0–999; non-finite values use 999 |
-| `showZero`                                     | Display a numeric zero; false by default                                                               |
-| `invisible`                                    | Hide the indicator while preserving its anchor; false by default                                       |
-| `slotProps.badge`                              | Native span attributes, className, style and ref for the decorative indicator                          |
-| `ref`, `className`, `style`, native span props | Apply to the outer span                                                                                |
+| Prop                                                | Contract                                                                                               |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `children`                                          | Anchor content, normally an icon; omit for a standalone badge                                          |
+| `badgeContent`                                      | Number or localized string; null/undefined means no label                                              |
+| `variant`                                           | Material `small` or `large`; inferred as large when content is supplied, small otherwise               |
+| `max`                                               | Largest numeric count before `+`, default 999; floored and limited to 0–999; non-finite values use 999 |
+| `showZero`                                          | Display a numeric zero; false by default                                                               |
+| `invisible`                                         | Hide the indicator while preserving its anchor; false by default                                       |
+| `slotProps.badge`                                   | Native span attributes, className, style and ref for the decorative indicator                          |
+| `slotProps.root` native span props, class/style/ref | Apply to the outer span                                                                                |
 
 Small badges ignore label content. Large badges have a 16px minimum height/width, 4px inline padding
 and labelSmall typography. Small badges are 6px circles. Both use full corners and error/onError

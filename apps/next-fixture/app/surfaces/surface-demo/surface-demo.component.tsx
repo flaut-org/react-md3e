@@ -35,16 +35,23 @@ export function SurfaceDemo() {
       >
         <Card
           component="article"
-          ref={cardRef}
           variant="elevated"
           dragged={dragged}
-          data-testid="action-card"
-          className="surface-example-card"
+          slotProps={{
+            root: {
+              'ref': cardRef,
+              'data-testid': 'action-card',
+              'className': 'surface-example-card',
+            },
+          }}
         >
           <CardActionArea
-            ref={actionRef}
-
-            onClick={() => setOpened((value) => value + 1)}
+            slotProps={{
+              root: {
+                ref: actionRef,
+                onClick: () => setOpened((value) => value + 1),
+              },
+            }}
           >
             <CardMedia src="/card-landscape.svg" alt="" />
             <CardContent>
@@ -53,35 +60,93 @@ export function SurfaceDemo() {
             </CardContent>
           </CardActionArea>
           <CardActions>
-            <Button variant="text" onClick={() => setSaved((value) => value + 1)}>
+            <Button
+              variant="text"
+              slotProps={{
+                root: {
+                  onClick: () => setSaved((value) => value + 1),
+                },
+              }}
+            >
               Save trip
             </Button>
           </CardActions>
         </Card>
-        <Button type="submit">Submit booking</Button>
+        <Button
+          slotProps={{
+            root: {
+              type: 'submit',
+            },
+          }}
+        >
+          Submit booking
+        </Button>
       </form>
       <p data-testid="surface-action-count">
         Opened: {opened}; Saved: {saved}; Submitted: {submitted}
       </p>
-      <Button onClick={() => setDragged((value) => !value)}>Toggle drag appearance</Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setDragged((value) => !value),
+          },
+        }}
+      >
+        Toggle drag appearance
+      </Button>
       <div className="surface-example-grid">
-        <Card data-testid="disabled-card">
-          <CardActionArea disabled onClick={() => setOpened((value) => value + 1)}>
+        <Card
+          slotProps={{
+            root: {
+              'data-testid': 'disabled-card',
+            },
+          }}
+        >
+          <CardActionArea
+            disabled
+            slotProps={{
+              root: {
+                onClick: () => setOpened((value) => value + 1),
+              },
+            }}
+          >
             <CardContent>Unavailable journey</CardContent>
           </CardActionArea>
         </Card>
         <Card>
-          <CardActionArea disableRipple onClick={() => setOpened((value) => value + 1)}>
+          <CardActionArea
+            disableRipple
+            slotProps={{
+              root: {
+                onClick: () => setOpened((value) => value + 1),
+              },
+            }}
+          >
             <CardContent>No ripple journey</CardContent>
           </CardActionArea>
         </Card>
         <Card>
-          <CardActionArea href="#booking-details" ref={linkRef}>
+          <CardActionArea
+            href="#booking-details"
+            slotProps={{
+              root: {
+                ref: linkRef,
+              },
+            }}
+          >
             <CardContent>Read mountain guide</CardContent>
           </CardActionArea>
         </Card>
         <Card>
-          <CardActionArea href="#unavailable" disabled onClick={() => setOpened((value) => value + 1)}>
+          <CardActionArea
+            href="#unavailable"
+            disabled
+            slotProps={{
+              root: {
+                onClick: () => setOpened((value) => value + 1),
+              },
+            }}
+          >
             <CardContent>Unavailable guide</CardContent>
           </CardActionArea>
         </Card>
@@ -93,16 +158,37 @@ export function SurfaceDemo() {
           </CardContent>
         </Card>
       </div>
-      <Surface ref={surfaceRef} data-testid="surface-ref" className="surface-example-pad">
-        <Shape ref={shapeRef} variant="flower" aria-label="Ref illustration" data-testid="shape-ref" />
+      <Surface
+        slotProps={{
+          root: {
+            'ref': surfaceRef,
+            'data-testid': 'surface-ref',
+            'className': 'surface-example-pad',
+          },
+        }}
+      >
+        <Shape
+          variant="flower"
+          slotProps={{
+            root: {
+              'ref': shapeRef,
+              'aria-label': 'Ref illustration',
+              'data-testid': 'shape-ref',
+            },
+          }}
+        />
       </Surface>
       <Button
-        onClick={() => {
-          surfaceRef.current?.setAttribute('data-ref-checked', 'true');
-          shapeRef.current?.setAttribute('data-ref-checked', 'true');
-          cardRef.current?.setAttribute('data-ref-checked', 'true');
-          actionRef.current?.setAttribute('data-ref-checked', 'true');
-          linkRef.current?.setAttribute('data-ref-checked', 'true');
+        slotProps={{
+          root: {
+            onClick: () => {
+              surfaceRef.current?.setAttribute('data-ref-checked', 'true');
+              shapeRef.current?.setAttribute('data-ref-checked', 'true');
+              cardRef.current?.setAttribute('data-ref-checked', 'true');
+              actionRef.current?.setAttribute('data-ref-checked', 'true');
+              linkRef.current?.setAttribute('data-ref-checked', 'true');
+            },
+          },
         }}
       >
         Check surface refs

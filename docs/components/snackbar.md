@@ -1,5 +1,8 @@
 # Snackbar
 
+See the [slot contract](../slots/snackbar.md) for root/content targets, real replacement parts,
+owner-state callbacks and Material UI adaptations. Native toast attributes belong in `slotProps.content`.
+
 Transient messages on [Base UI Toast](https://base-ui.com/react/components/toast), exported from the
 root or `/snackbar`. Each Snackbar owns a Toast provider; no mandatory application provider is needed.
 
@@ -10,7 +13,14 @@ root or `/snackbar`. Each Snackbar owns a Toast provider; no mandatory applicati
   onClose={() => setSaved(false)}
   autoHideDuration={6000}
   action={
-    <Button variant="text" onClick={undo}>
+    <Button
+      variant="text"
+      slotProps={{
+        root: {
+          onClick: undo,
+        },
+      }}
+    >
       Undo
     </Button>
   }

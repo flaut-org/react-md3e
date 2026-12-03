@@ -1,5 +1,9 @@
 # Switch
 
+Native DOM props now belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/switch.md) for the current
+own-prop contract, native routing, replacement parts and documented adaptations.
+
 Switch toggles an immediate, standalone setting. It composes Base UI Switch for checked state,
 keyboard activation, labels, native form participation and accessibility. Import it from the package
 root or `/switch`, with automatic CSS loading.
@@ -34,18 +38,18 @@ options. The component does not own a label, supporting text or application side
 
 ## API
 
-| Prop                                                | Contract                                                                            |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `checked` / `defaultChecked`                        | Controlled or initial uncontrolled boolean state                                    |
-| `onChange(event, checked)`                          | Native DOM Event and next boolean; event.preventDefault() vetoes the change         |
-| `disabled`                                          | Prevent changes and keyboard focus; disabled Material colors                        |
-| `readOnly`                                          | Prevent changes, retaining focus and the current appearance                         |
-| `required`, `name`, `value`, `form`                 | Native checkbox input validation, submission and external form association          |
-| `icon` / `checkedIcon`                              | Optional decorative content inside the unselected/selected handle, sized to 16px    |
-| `disableRipple`                                     | Suppress press ink while retaining state layers, handle feedback and keyboard focus |
-| `ref` / `inputRef`                                  | Visible HTMLSpanElement / native HTMLInputElement                                   |
-| `id`                                                | Applied to the native input for htmlFor label association                           |
-| Native span attributes, events, className and style | Apply to the visible role=switch control                                            |
+| Prop                                                               | Contract                                                                            |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| `checked` / `defaultChecked`                                       | Controlled or initial uncontrolled boolean state                                    |
+| `onChange(event, checked)`                                         | Native DOM Event and next boolean; event.preventDefault() vetoes the change         |
+| `disabled`                                                         | Prevent changes and keyboard focus; disabled Material colors                        |
+| `readOnly`                                                         | Prevent changes, retaining focus and the current appearance                         |
+| `required`, `name`, `value`, `form`                                | Native checkbox input validation, submission and external form association          |
+| `icon` / `checkedIcon`                                             | Optional decorative content inside the unselected/selected handle, sized to 16px    |
+| `disableRipple`                                                    | Suppress press ink while retaining state layers, handle feedback and keyboard focus |
+| `slotProps.root.ref` / `inputRef`                                  | Visible HTMLSpanElement / native HTMLInputElement                                   |
+| `slotProps.input.id`                                               | Applied to the native input for htmlFor label association                           |
+| slotProps.root native span attributes, events, className and style | Apply to the visible role=switch control                                            |
 
 Prop conventions follow Checkbox and familiar MUI names. onChange receives Base UI's native Event,
 not a fabricated React.ChangeEvent. Base UI event details and render primitives remain private.

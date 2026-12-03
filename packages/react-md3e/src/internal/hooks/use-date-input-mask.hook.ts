@@ -12,14 +12,14 @@ import type {
 } from 'react';
 import { createDateMask } from '../../components/date-entry/date-entry-mask';
 import type { DateFormat } from '../../components/date-entry/date-entry-format';
-import type { TextFieldControl, TextFieldProps } from '../../components/text-field';
+import type { TextFieldControl, TextFieldInputProps } from '../../components/text-field';
 
 interface DateInputMaskProps {
   readonly raw: string;
   readonly format: DateFormat;
   readonly range: boolean;
   readonly input: RefObject<TextFieldControl | null>;
-  readonly native: TextFieldProps;
+  readonly native: Pick<TextFieldInputProps, 'disabled' | 'readOnly'>;
   readonly onChange: (raw: string) => void;
 }
 
@@ -101,8 +101,6 @@ export function useDateInputMask({ raw, format, range, input, native, onChange }
     }
   };
   const keyDown = (event: KeyboardEvent<TextFieldControl>) => {
-    native.onKeyDown?.(event);
-
     if (
       event.defaultPrevented ||
       native.readOnly ||
@@ -168,6 +166,10 @@ export function useDateInputMask({ raw, format, range, input, native, onChange }
     }
   };
   const change = (event: ChangeEvent<TextFieldControl>) => {
+    if (event.defaultPrevented || native.readOnly || native.disabled) {
+      return;
+    }
+
     const inputEvent = event.nativeEvent as InputEvent;
 
     if (!event.target.value) {
@@ -194,8 +196,6 @@ export function useDateInputMask({ raw, format, range, input, native, onChange }
     }
   };
   const paste = (event: ClipboardEvent<TextFieldControl>) => {
-    native.onPaste?.(event);
-
     if (!event.defaultPrevented && !native.readOnly && !native.disabled) {
       event.preventDefault();
 
@@ -217,8 +217,6 @@ export function useDateInputMask({ raw, format, range, input, native, onChange }
     onChange: change,
     onPaste: paste,
     onCut: (event: ClipboardEvent<TextFieldControl>) => {
-      native.onCut?.(event);
-
       if (!event.defaultPrevented && !native.readOnly && !native.disabled) {
         event.preventDefault();
         event.clipboardData.setData(
@@ -232,8 +230,6 @@ export function useDateInputMask({ raw, format, range, input, native, onChange }
       }
     },
     onFocus: (event: FocusEvent<TextFieldControl>) => {
-      native.onFocus?.(event);
-
       if (!event.defaultPrevented) {
         firstClick.current = !raw;
         setFocused(true);
@@ -241,26 +237,26 @@ export function useDateInputMask({ raw, format, range, input, native, onChange }
       }
     },
     onClick: (event: MouseEvent<TextFieldControl>) => {
-      native.onClick?.(event);
-
       if (!event.defaultPrevented) {
         select(firstClick.current ? 0 : mask.locate(view.sections, event.currentTarget.selectionStart ?? 0));
         firstClick.current = false;
       }
     },
-    onBlur: (event: FocusEvent<TextFieldControl>) => {
+    onBlur: () => {
       setFocused(false);
       typing.current = { index: -1, buffer: '' };
-      native.onBlur?.(event);
     },
     onCompositionStart: (event: CompositionEvent<TextFieldControl>) => {
-      native.onCompositionStart?.(event);
-      setComposing(true);
+      if (!event.defaultPrevented) {
+        setComposing(true);
+      }
     },
     onCompositionEnd: (event: CompositionEvent<TextFieldControl>) => {
-      native.onCompositionEnd?.(event);
       setComposing(false);
-      replaceText(event.currentTarget.value);
+
+      if (!event.defaultPrevented && !native.readOnly && !native.disabled) {
+        replaceText(event.currentTarget.value);
+      }
     },
   };
 }

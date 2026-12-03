@@ -1,13 +1,13 @@
 import { createRef } from 'react';
-import { Slider } from '@flaut-travel/react-md3e/slider';
-import type { SliderProps, SliderRange, SliderMark } from '@flaut-travel/react-md3e';
+import { Slider } from '../slider.component';
+import type { SliderProps, SliderRange, SliderMark } from '../slider.types';
 
 export const single = (
   <Slider
     label="Volume"
     defaultValue={40}
     onChange={(_event, value, index) => value.toFixed(index) === '0'}
-    ref={createRef<HTMLDivElement>()}
+    slotProps={{ root: { ref: createRef<HTMLDivElement>() } }}
     inputRef={createRef<HTMLInputElement>()}
   />
 );

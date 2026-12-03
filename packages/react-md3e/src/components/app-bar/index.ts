@@ -6,4 +6,7 @@ export type {
   AppBarTitleAlign,
   AppBarScrollBehavior,
   AppBarScrollTarget,
+  AppBarSlots,
+  AppBarSlotProps,
+  AppBarOwnerState,
 } from './app-bar.types';

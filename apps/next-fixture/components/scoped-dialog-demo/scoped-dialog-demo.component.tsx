@@ -8,14 +8,37 @@ export function ScopedDialogDemo() {
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Open dark scoped dialog</Button>
-      <Dialog open={open} onClose={() => setOpen(false)} data-testid="scoped-dialog">
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setOpen(true),
+          },
+        }}
+      >
+        Open dark scoped dialog
+      </Button>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        slotProps={{
+          paper: {
+            'data-testid': 'scoped-dialog',
+          },
+        }}
+      >
         <DialogTitle>Dark collection</DialogTitle>
         <DialogContent>
           <DialogContentText>The portal inherits the enclosing server-created theme.</DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button variant="text" onClick={() => setOpen(false)}>
+          <Button
+            variant="text"
+            slotProps={{
+              root: {
+                onClick: () => setOpen(false),
+              },
+            }}
+          >
             Close dark dialog
           </Button>
         </DialogActions>

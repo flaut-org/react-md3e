@@ -8,12 +8,13 @@ const { distributeToolbarActions } = await import(
   new URL('../../../../dist/node/components/toolbar/toolbar-overflow/toolbar-overflow.helpers.js', import.meta.url)
 );
 
-const render = (props) => renderToStaticMarkup(createElement(Toolbar, { 'aria-label': 'Tools', ...props }, 'Content'));
+const render = (props) =>
+  renderToStaticMarkup(createElement(Toolbar, { slotProps: { root: { 'aria-label': 'Tools' } }, ...props }, 'Content'));
 
 test('server layout preserves native attributes, content, slots and passive group semantics', () => {
   const html = render({
     keyboardNavigation: false,
-    id: 'tools',
+    slotProps: { root: { 'aria-label': 'Tools', 'id': 'tools' } },
     leading: 'Leading',
     trailing: 'Trailing',
     primaryAction: 'Primary',
@@ -38,7 +39,7 @@ test('collapsed server markup makes secondary content inert before hydration', (
 });
 
 test('missing labels, unsupported docked orientation and inaccessible collapse configurations fail early', () => {
-  assert.throws(() => render({ 'aria-label': '' }), /non-empty/);
+  assert.throws(() => render({ slotProps: { root: { 'aria-label': '' } } }), /non-empty/);
   assert.throws(() => render({ variant: 'docked', orientation: 'vertical' }), /horizontal/);
   assert.throws(() => render({ variant: 'floating', defaultExpanded: false }), /primaryAction or fab/);
   assert.throws(() => render({ variant: 'floating', scrollBehavior: 'collapse' }), /primaryAction or fab/);

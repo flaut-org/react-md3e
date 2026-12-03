@@ -1,12 +1,15 @@
 import { createRef } from 'react';
-import { Tabs, TabList, Tab, TabPanel } from '@flaut-travel/react-md3e/tabs';
-import type { TabsProps, TabProps, TabListProps, TabPanelProps, TabValue } from '@flaut-travel/react-md3e';
+import { TabList } from '../tab-list/tab-list.component';
+import { Tabs } from '../tabs.component';
+import { Tab } from '../tab/tab.component';
+import { TabPanel } from '../tab-panel/tab-panel.component';
+import type { TabsProps, TabProps, TabPanelProps, TabListProps, TabValue } from '../tabs.types';
 
 export const composition = (
   <Tabs
     variant="primary"
     defaultValue="one"
-    ref={createRef<HTMLDivElement>()}
+    slotProps={{ root: { ref: createRef<HTMLDivElement>() } }}
     onChange={(event, value) => {
       event.preventDefault();
 
@@ -15,13 +18,24 @@ export const composition = (
       return next === 'one';
     }}
   >
-    <TabList aria-label="View" scrollable selectionFollowsFocus ref={createRef<HTMLDivElement>()}>
-      <Tab value="one" label="One" icon="◇" iconPosition="start" badge="2" ref={createRef<HTMLButtonElement>()} />
+    <TabList
+      scrollable
+      selectionFollowsFocus
+      slotProps={{ root: { 'aria-label': 'View', 'ref': createRef<HTMLDivElement>() } }}
+    >
+      <Tab
+        value="one"
+        label="One"
+        icon="◇"
+        iconPosition="start"
+        badge="2"
+        slotProps={{ root: { ref: createRef<HTMLButtonElement>() } }}
+      />
       <Tab value={2} disableRipple>
         Two
       </Tab>
     </TabList>
-    <TabPanel value="one" keepMounted ref={createRef<HTMLDivElement>()}>
+    <TabPanel value="one" keepMounted slotProps={{ root: { ref: createRef<HTMLDivElement>() } }}>
       First
     </TabPanel>
     <TabPanel value={2}>Second</TabPanel>

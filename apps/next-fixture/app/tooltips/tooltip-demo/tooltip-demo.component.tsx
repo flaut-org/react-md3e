@@ -64,8 +64,12 @@ export function TooltipDemo() {
         <Tooltip
           variant="rich"
           title={<p>Carry-on baggage: 8 kg. Checked baggage: 23 kg.</p>}
-          aria-label="Baggage details"
           enterDelay={30}
+          slotProps={{
+            tooltip: {
+              'aria-label': 'Baggage details',
+            },
+          }}
         >
           <Button>Rich tooltip</Button>
         </Tooltip>
@@ -78,7 +82,14 @@ export function TooltipDemo() {
           title={<Typography variant="bodyMedium">Select the allowance that suits your journey.</Typography>}
           actions={
             <>
-              <Button variant="text" onClick={() => setCount((value) => value + 1)}>
+              <Button
+                variant="text"
+                slotProps={{
+                  root: {
+                    onClick: () => setCount((value) => value + 1),
+                  },
+                }}
+              >
                 Add baggage
               </Button>
               <a href="#baggage-information">Learn more</a>
@@ -117,16 +128,27 @@ export function TooltipDemo() {
             <>
               <Button
                 variant="text"
-                onClick={() => {
-                  setTimeout(() => {
-                    setExpanded((value) => !value);
-                    setCount((value) => value + 1);
-                  }, 80);
+                slotProps={{
+                  root: {
+                    onClick: () => {
+                      setTimeout(() => {
+                        setExpanded((value) => !value);
+                        setCount((value) => value + 1);
+                      }, 80);
+                    },
+                  },
                 }}
               >
                 Update content
               </Button>
-              <Button variant="text" onClick={() => setHideDynamic(true)}>
+              <Button
+                variant="text"
+                slotProps={{
+                  root: {
+                    onClick: () => setHideDynamic(true),
+                  },
+                }}
+              >
                 Clear content
               </Button>
             </>
@@ -135,14 +157,35 @@ export function TooltipDemo() {
           onOpenChange={(next) => setDynamicOpen(next)}
           placement={placement}
           arrow
-          data-testid="dynamic-tooltip"
+          slotProps={{
+            tooltip: {
+              'data-testid': 'dynamic-tooltip',
+            },
+          }}
         >
-          <Button onClick={() => setDynamicOpen(true)}>Dynamic content</Button>
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setDynamicOpen(true),
+              },
+            }}
+          >
+            Dynamic content
+          </Button>
         </Tooltip>
         <Tooltip title={longText} enterDelay={30}>
           <Button>Long plain content</Button>
         </Tooltip>
-        <Tooltip variant="rich" title={longText} aria-label="Long baggage information" enterDelay={30}>
+        <Tooltip
+          variant="rich"
+          title={longText}
+          enterDelay={30}
+          slotProps={{
+            tooltip: {
+              'aria-label': 'Long baggage information',
+            },
+          }}
+        >
           <Button>Long rich content</Button>
         </Tooltip>
         <Tooltip title="Also available in the adjacent description" disableInteractive enterDelay={30} leaveDelay={80}>
@@ -154,7 +197,14 @@ export function TooltipDemo() {
           headline="New baggage feature"
           title="Choose baggage when booking."
           actions={
-            <Button variant="text" onClick={() => setCount((value) => value + 1)}>
+            <Button
+              variant="text"
+              slotProps={{
+                root: {
+                  onClick: () => setCount((value) => value + 1),
+                },
+              }}
+            >
               Try feature
             </Button>
           }
@@ -173,9 +223,25 @@ export function TooltipDemo() {
         <Tooltip title={emptyTitles[emptyIndex]} open>
           <Button>Empty tooltip</Button>
         </Tooltip>
-        <Button onClick={() => setEmptyIndex((value) => (value + 1) % emptyTitles.length)}>Next empty value</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setEmptyIndex((value) => (value + 1) % emptyTitles.length),
+            },
+          }}
+        >
+          Next empty value
+        </Button>
         <Tooltip title="Touch description" enterTouchDelay={100} leaveTouchDelay={150}>
-          <Button onClick={() => setCount((value) => value + 1)}>Touch plain</Button>
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setCount((value) => value + 1),
+              },
+            }}
+          >
+            Touch plain
+          </Button>
         </Tooltip>
         <Tooltip
           variant="rich"
@@ -183,7 +249,14 @@ export function TooltipDemo() {
           title="More details"
           enterTouchDelay={100}
           actions={
-            <Button variant="text" onClick={() => setCount((value) => value + 1)}>
+            <Button
+              variant="text"
+              slotProps={{
+                root: {
+                  onClick: () => setCount((value) => value + 1),
+                },
+              }}
+            >
               Touch action
             </Button>
           }
@@ -194,10 +267,26 @@ export function TooltipDemo() {
           <Button>Touch disabled</Button>
         </Tooltip>
         <Tooltip title="Inactive hint" disabled open>
-          <Button onClick={() => setCount((value) => value + 1)}>Disabled hint</Button>
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setCount((value) => value + 1),
+              },
+            }}
+          >
+            Disabled hint
+          </Button>
         </Tooltip>
         <Tooltip variant="rich" headline="Inactive rich hint" title="Hidden" disabled open>
-          <Button onClick={() => setCount((value) => value + 1)}>Disabled rich hint</Button>
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setCount((value) => value + 1),
+              },
+            }}
+          >
+            Disabled rich hint
+          </Button>
         </Tooltip>
         <Tooltip title="Custom host description" container={() => hostRef.current} enterDelay={30}>
           <Button>Custom host</Button>
@@ -211,7 +300,11 @@ export function TooltipDemo() {
             placement="bottom-start"
             enterDelay={30}
             arrow
-            data-testid="rtl-tooltip"
+            slotProps={{
+              tooltip: {
+                'data-testid': 'rtl-tooltip',
+              },
+            }}
           >
             <Button>RTL rich tooltip</Button>
           </Tooltip>
@@ -245,10 +338,42 @@ export function TooltipDemo() {
           <input type="checkbox" checked={cancelClose} onChange={(event) => setCancelClose(event.target.checked)} />
           Prevent rich dismissal
         </label>
-        <Button onClick={() => setDynamicOpen((value) => !value)}>Toggle dynamic tooltip</Button>
-        <Button onClick={() => setHideDynamic(false)}>Restore dynamic content</Button>
-        <Button onClick={() => setExpanded((value) => !value)}>Resize content externally</Button>
-        <Button onClick={() => setCount((value) => value + 1)}>Update context externally</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setDynamicOpen((value) => !value),
+            },
+          }}
+        >
+          Toggle dynamic tooltip
+        </Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setHideDynamic(false),
+            },
+          }}
+        >
+          Restore dynamic content
+        </Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setExpanded((value) => !value),
+            },
+          }}
+        >
+          Resize content externally
+        </Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setCount((value) => value + 1),
+            },
+          }}
+        >
+          Update context externally
+        </Button>
         <p data-testid="tooltip-count">{count}</p>
         <p id="baggage-information">Baggage information</p>
       </section>

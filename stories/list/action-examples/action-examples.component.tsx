@@ -33,7 +33,16 @@ export function MultiActionExample({ variant = 'segmented' }: { readonly variant
           secondary="Open details or save independently"
           action={{ onClick: () => setOpened(opened + 1) }}
           trailingAction={
-            <IconButton aria-label="Save Lisbon" variant="standard" selected={saved} onClick={() => setSaved(!saved)}>
+            <IconButton
+              variant="standard"
+              selected={saved}
+              slotProps={{
+                root: {
+                  'aria-label': 'Save Lisbon',
+                  'onClick': () => setSaved(!saved),
+                },
+              }}
+            >
               {starIcon}
             </IconButton>
           }
@@ -41,7 +50,15 @@ export function MultiActionExample({ variant = 'segmented' }: { readonly variant
         <ListItem
           primary="Download travel guide"
           action={{ onClick: () => setOpened(opened + 1) }}
-          leadingAction={<Checkbox aria-label="Keep guide offline" />}
+          leadingAction={
+            <Checkbox
+              slotProps={{
+                root: {
+                  'aria-label': 'Keep guide offline',
+                },
+              }}
+            />
+          }
         />
       </List>
       <p>
@@ -62,12 +79,24 @@ export function ExpandableExample({
 }) {
   const [open, setOpen] = useState(false);
   const content = nested ? (
-    <List aria-label="Regions">
+    <List
+      slotProps={{
+        root: {
+          'aria-label': 'Regions',
+        },
+      }}
+    >
       <ListItem
         primary="Portugal"
         expansion={{
           content: (
-            <List aria-label="Cities">
+            <List
+              slotProps={{
+                root: {
+                  'aria-label': 'Cities',
+                },
+              }}
+            >
               <ListItem primary="Lisbon" action={{ href: '#lisbon' }} />
               <ListItem primary="Porto" action={{ href: '#porto' }} />
             </List>
@@ -82,7 +111,14 @@ export function ExpandableExample({
   return (
     <>
       {controlled && (
-        <Button variant="text" onClick={() => setOpen(!open)}>
+        <Button
+          variant="text"
+          slotProps={{
+            root: {
+              onClick: () => setOpen(!open),
+            },
+          }}
+        >
           Toggle from outside
         </Button>
       )}

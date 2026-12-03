@@ -11,18 +11,20 @@ export function ExpandableRail({ dir = 'ltr' }: { readonly dir?: 'rtl' | 'ltr' }
   return (
     <div dir={dir} style={{ display: 'flex', blockSize: 600 }}>
       <NavigationRail
-        id="expandable-navigation"
-        aria-label="Expandable destinations"
         defaultValue="home"
         expanded={expanded}
         header={
           <>
             <IconButton
               variant="standard"
-              aria-label="Toggle navigation"
-              aria-expanded={expanded}
-              aria-controls="expandable-navigation"
-              onClick={() => setExpanded(!expanded)}
+              slotProps={{
+                root: {
+                  'aria-label': 'Toggle navigation',
+                  'aria-expanded': expanded,
+                  'aria-controls': 'expandable-navigation',
+                  'onClick': () => setExpanded(!expanded),
+                },
+              }}
             >
               <NavigationIcon kind="menu" />
             </IconButton>
@@ -31,6 +33,12 @@ export function ExpandableRail({ dir = 'ltr' }: { readonly dir?: 'rtl' | 'ltr' }
             </ExtendedFab>
           </>
         }
+        slotProps={{
+          root: {
+            'id': 'expandable-navigation',
+            'aria-label': 'Expandable destinations',
+          },
+        }}
       >
         <NavigationItems />
       </NavigationRail>

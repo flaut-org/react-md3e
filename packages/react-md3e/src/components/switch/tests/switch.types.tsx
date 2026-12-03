@@ -1,14 +1,13 @@
 import { createRef } from 'react';
-import { Switch } from '@flaut-travel/react-md3e/switch';
-import type { SwitchProps } from '@flaut-travel/react-md3e';
+import { Switch } from '../switch.component';
+import type { SwitchProps } from '../switch.types';
 
 export const props = { name: 'notifications', value: 'enabled', defaultChecked: true } satisfies SwitchProps;
 export const toggle = (
   <Switch
     {...props}
-    ref={createRef<HTMLSpanElement>()}
     inputRef={createRef<HTMLInputElement>()}
-    aria-label="Notifications"
+    slotProps={{ root: { 'ref': createRef<HTMLSpanElement>(), 'aria-label': 'Notifications' } }}
     checkedIcon={<svg viewBox="0 0 24 24" />}
     onChange={(event, checked) => {
       event.preventDefault();

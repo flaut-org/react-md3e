@@ -1,5 +1,9 @@
 # TextField
 
+Native DOM props now belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/text-field.md) for the current
+own-prop contract, native routing, replacement parts and documented adaptations.
+
 TextField provides MD3 filled and outlined fields. Autocomplete composes the same component through
 its input/container slots; labels, helper text, colors, adornments and outlines have one implementation.
 
@@ -25,29 +29,29 @@ export function Traveler() {
 }
 ```
 
-| Prop                                                        | Contract                                                                                        |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| variant                                                     | outlined (default) or filled; no standard/MD2 alias                                             |
-| label                                                       | Visible floating label; without one, supply aria-label or aria-labelledby                       |
-| helperText / error                                          | Supporting text linked by aria-describedby; error applies error roles and aria-invalid          |
-| value / defaultValue / onChange                             | Standard controlled/uncontrolled native input behavior; onChange is a React change event        |
-| disabled / readOnly / required                              | Native control restrictions/validation; only disabled omits the field from submission           |
-| name / form / type / autoComplete / native input attributes | Passed to the actual control; native constraints such as email, pattern and maxLength apply     |
-| multiline / rows                                            | Native textarea with a fixed initial number of rows (default 3) and vertical browser resizing   |
-| InputProps.startAdornment / endAdornment                    | Leading/trailing content; decorative icons should be aria-hidden                                |
-| InputProps.ref and native div props                         | Input container ref/events, separate from the whole field root                                  |
-| InputLabelProps.shrink                                      | Force a floating (true) or resting (false) label; omitted follows focus/value/autofill          |
-| inputProps / slotProps.htmlInput                            | Native control props; slotProps.htmlInput takes precedence over inputProps                      |
-| slots.input / slots.htmlInput                               | Replacement container/control components forwarding native props and refs; used by Autocomplete |
-| fullWidth                                                   | Fill available inline width; otherwise 280px, constrained by the parent                         |
-| ref / inputRef                                              | Outer HTMLDivElement / HTMLInputElement or HTMLTextAreaElement                                  |
-| className / style / dir                                     | Root styling/direction; native input events and ARIA target the control                         |
+| Prop                                                                 | Contract                                                                                        |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| variant                                                              | outlined (default) or filled; no standard/MD2 alias                                             |
+| label                                                                | Visible floating label; without one, supply aria-label or aria-labelledby                       |
+| helperText / error                                                   | Supporting text linked by aria-describedby; error applies error roles and aria-invalid          |
+| value / defaultValue / onChange                                      | Standard controlled/uncontrolled native input behavior; onChange is a React change event        |
+| disabled / readOnly / required                                       | Native control restrictions/validation; only disabled omits the field from submission           |
+| name / form / type / autoComplete / slotProps.htmlInput              | Passed to the actual control; native constraints such as email, pattern and maxLength apply     |
+| multiline / rows                                                     | Native textarea with a fixed initial number of rows (default 3) and vertical browser resizing   |
+| InputProps.startAdornment / endAdornment                             | Leading/trailing content; decorative icons should be aria-hidden                                |
+| InputProps.ref and native div props                                  | Input container ref/events, separate from the whole field root                                  |
+| InputLabelProps.shrink                                               | Force a floating (true) or resting (false) label; omitted follows focus/value/autofill          |
+| inputProps / slotProps.htmlInput                                     | Native control props; slotProps.htmlInput takes precedence over inputProps                      |
+| slots.root / input / htmlInput / inputLabel / formHelperText         | Replacement container/control components forwarding native props and refs; used by Autocomplete |
+| fullWidth                                                            | Fill available inline width; otherwise 280px, constrained by the parent                         |
+| slotProps.root.ref / inputRef                                        | Outer HTMLDivElement / HTMLInputElement or HTMLTextAreaElement                                  |
+| slotProps.root.className / slotProps.root.style / slotProps.root.dir | Root styling/direction; native input events and ARIA target the control                         |
 
 TextFieldInputProps and onChange use the input/textarea element union. Narrow the actual element if
 consumer code requires input-only methods. Ref composition supports object refs and React 19 callback
-cleanup. id identifies the input, not the outer root. Container/control slot components must forward
-refs and the supplied native input props. Reserve controlled value, id, disabled, required and
-readOnly for the field's own props.
+cleanup. `slotProps.htmlInput.id` identifies the input; `slotProps.root.id` identifies the wrapper. Container/control slot components must forward
+refs and the supplied native input props. Keep controlled value, disabled, required and
+readOnly in the field's explicit own props.
 
 Resting labels use a CSS grid area that truncates before trailing adornments, including
 multiple icon buttons, narrow RTL layouts and larger typography. This uses native layout without

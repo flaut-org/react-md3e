@@ -1,34 +1,22 @@
 'use client';
 
-import { useEffect, useId } from 'react';
+import { createElement, useEffect, useId } from 'react';
 import { Toast as BaseToast } from '@base-ui/react/toast';
-import { IconButton } from '../../icon-button/icon-button.component';
-import { snackbarPortal, snackbarViewport, snackbarRoot, snackbarMessage, snackbarActions } from '../snackbar.styles';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { slotRender } from '../../../internal/slots/render-slot-element';
+import { snackbarActionElement, snackbarContentProps } from '../snackbar-slots';
+import { snackbarPortal, snackbarViewport, snackbarMessage } from '../snackbar.styles';
 import type { SnackbarViewProps } from './snackbar-view.types';
 
-export function SnackbarView({
-  open,
-  message,
-  action,
-  priority = 'polite',
-  anchorOrigin = { vertical: 'bottom', horizontal: 'center' },
-  showCloseButton = false,
-  closeText = 'Close notification',
-  notificationsLabel = 'Notifications',
-  host,
-  close,
-  timer,
-  dir,
-  className,
-  onPointerEnter,
-  onPointerLeave,
-  onFocus,
-  onBlur,
-  onKeyDown,
-  ...props
-}: SnackbarViewProps) {
+export function SnackbarView({ ownerState, host, close, timer, dir, slots, slotProps }: SnackbarViewProps) {
+  const { open, message, priority, anchorOrigin, notificationsLabel } = ownerState;
   const id = useId();
+  const messageId = slotProps.message?.id ?? `${id}-message`;
   const { toasts, add, close: closeToast } = BaseToast.useToastManager();
+  const Portal = slots?.portal;
+  const Root = slots?.root;
+  const Content = slots?.content;
+  const Message = slots?.message;
 
   useEffect(() => {
     if (open) {
@@ -39,9 +27,20 @@ export function SnackbarView({
   }, [open, id, message, priority, add, closeToast]);
 
   return (
-    <BaseToast.Portal container={host} className={snackbarPortal} dir={dir}>
+    <BaseToast.Portal
+      {...mergeSlotProps<'div'>({ className: snackbarPortal }, slotProps.portal)}
+      container={host}
+      render={slotRender(Portal ? createElement(Portal) : undefined)}
+      dir={dir}
+    >
       <BaseToast.Viewport
-        className={snackbarViewport}
+        {...mergeSlotProps<'div'>({ className: snackbarViewport }, slotProps.root)}
+        render={slotRender(Root ? createElement(Root) : undefined)}
+        role="region"
+        tabIndex={-1}
+        aria-live="polite"
+        aria-atomic={false}
+        aria-relevant="additions text"
         aria-label={notificationsLabel}
         data-vertical={anchorOrigin.vertical}
         data-horizontal={anchorOrigin.horizontal}
@@ -49,61 +48,22 @@ export function SnackbarView({
       >
         {toasts.map((toast) => (
           <BaseToast.Root
-            {...props}
+            {...snackbarContentProps(slotProps.content, dir, timer, close)}
             key={toast.id}
             toast={toast}
             swipeDirection={[]}
-            role="group"
-            aria-modal={undefined}
-            className={[snackbarRoot, className].filter(Boolean).join(' ')}
-            data-md3-snackbar=""
-            dir={dir}
-            onPointerEnter={(event) => {
-              onPointerEnter?.(event);
-              timer.pause('pointer');
-            }}
-            onPointerLeave={(event) => {
-              onPointerLeave?.(event);
-              timer.resume('pointer');
-            }}
-            onFocus={(event) => {
-              onFocus?.(event);
-              timer.pause('focus');
-            }}
-            onBlur={(event) => {
-              onBlur?.(event);
-
-              if (!event.currentTarget.contains(event.relatedTarget)) {
-                timer.resume('focus');
-              }
-            }}
-            onKeyDown={(event) => {
-              onKeyDown?.(event);
-
-              if (!event.defaultPrevented && event.key === 'Escape') {
-                event.stopPropagation();
-                event.preventBaseUIHandler();
-                close(event.nativeEvent, 'escapeKeyDown');
-              }
-            }}
+            tabIndex={0}
+            aria-labelledby={messageId}
+            render={slotRender(Content ? createElement(Content) : undefined)}
           >
-            <BaseToast.Title className={snackbarMessage}>{toast.title}</BaseToast.Title>
-            {(action != null || showCloseButton) && (
-              <div className={snackbarActions}>
-                {action}
-                {showCloseButton && (
-                  <IconButton
-                    variant="standard"
-                    aria-label={closeText}
-                    onClick={(event) => close(event.nativeEvent, 'closeButtonClick')}
-                  >
-                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                      <path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" strokeWidth="2" />
-                    </svg>
-                  </IconButton>
-                )}
-              </div>
-            )}
+            <BaseToast.Title
+              {...mergeSlotProps<'h2'>({ className: snackbarMessage }, slotProps.message)}
+              id={messageId}
+              render={slotRender(Message ? createElement(Message) : undefined)}
+            >
+              {toast.title}
+            </BaseToast.Title>
+            {snackbarActionElement(ownerState, slots, slotProps, close)}
           </BaseToast.Root>
         ))}
       </BaseToast.Viewport>

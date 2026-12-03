@@ -1,4 +1,5 @@
-import { Button } from '@flaut-travel/react-md3e';
+import { Button } from '../button.component';
+import type { ButtonSlotProps } from '../button.types';
 
 export const valid = <Button variant="tonal" size="extraLarge" shape="square" selected />;
 // @ts-expect-error MD2 aliases are not part of the public API.
@@ -9,7 +10,10 @@ export const textToggle = <Button variant="text" selected />;
 export const icons = <Button startIcon={<svg />} endIcon={<svg />} disableRipple />;
 
 export const link = (
-  <Button href="/articles" target="_blank" ref={(element: HTMLAnchorElement | null) => element?.focus()}>
+  <Button
+    href="/articles"
+    slotProps={{ root: { target: '_blank', ref: (element: HTMLAnchorElement | null) => element?.focus() } }}
+  >
     Articles
   </Button>
 );
@@ -19,5 +23,9 @@ export const busy = (
     Search
   </Button>
 );
-// @ts-expect-error Native button refs cannot reference anchors.
-export const wrongRef = <Button ref={(element: HTMLAnchorElement | null) => element?.focus()} />;
+export const wrongRef: ButtonSlotProps = {
+  root: {
+    // @ts-expect-error Native button refs cannot reference anchors.
+    ref: (element: HTMLAnchorElement | null) => element?.focus(),
+  },
+};

@@ -7,7 +7,15 @@ export default function ServerToolbarPage() {
     <ThemeProvider colorScheme="light">
       <main>
         <h1>Server toolbar composition</h1>
-        <Toolbar keyboardNavigation={false} aria-label="Static toolbar" data-testid="passive-toolbar">
+        <Toolbar
+          keyboardNavigation={false}
+          slotProps={{
+            root: {
+              'aria-label': 'Static toolbar',
+              'data-testid': 'passive-toolbar',
+            },
+          }}
+        >
           <a href="#document">Open document</a>
           <Divider orientation="vertical" flexItem />
           <span id="document">Saved</span>
@@ -15,8 +23,12 @@ export default function ServerToolbarPage() {
         <Toolbar
           keyboardNavigation={false}
           variant="floating"
-          aria-label="Static floating toolbar"
-          data-testid="passive-floating-toolbar"
+          slotProps={{
+            root: {
+              'aria-label': 'Static floating toolbar',
+              'data-testid': 'passive-floating-toolbar',
+            },
+          }}
         >
           <span>Read only document</span>
         </Toolbar>
