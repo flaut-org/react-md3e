@@ -128,6 +128,11 @@ The local `npm run check` command remains the sequential full validation entry p
    saves the result before downstream jobs start. The key includes the runner OS/architecture, pinned
    Node version, `.npmrc`, lockfile and workspace manifests. Root and workspace-local `node_modules` directories
    are cached together, including workspace links. There are no partial-key fallbacks.
+   **Prepare Playwright runtime** then runs alongside the package build in the digest-pinned Playwright
+   Noble image, which already contains Chromium, FFmpeg and the system libraries. It prepares a separate
+   `node_modules-playwright-noble-v1` cache for that image, installing npm dependencies only on an exact
+   cache miss. Browser shards and UI quality checks wait for this job and restore its exact cache key;
+   they never reuse the host runner's native npm modules.
 2. **Build package** runs once and uploads `dist` plus generated theme JSON/CSS for this workflow run.
    Lint, public TypeScript consumers, package validation and unit tests require those built exports.
    Moving this build after unit tests would break a clean checkout. The unit runner discovers colocated
@@ -144,13 +149,14 @@ The local `npm run check` command remains the sequential full validation entry p
    it to verify configuration-free subpath CSS. Vite independently builds root, subpath, composition and lazy cases, asserts CSS
    dependency/size contracts, then rebuilds the root to check deterministic assets and ordering.
 6. **HTTP integration tests** run for both Next bundlers. Four **Playwright** shards per bundler run
-   against the corresponding Next artifact, shared Vite cases and Storybook preview. Each job installs
-   Chromium/system dependencies and runs `test:browser -- --shard=<index>/4`. The denominator stays four
-   even though the bundler matrix has eight jobs. Tests remain fully parallel with two workers per
+   against the corresponding Next artifact, shared Vite cases and Storybook preview inside the same
+   pinned Noble image. Each job restores the prepared npm cache and runs
+   `test:browser -- --shard=<index>/4`, without `playwright install` or `apt`. The denominator stays four
+   even though the bundler matrix has eight jobs. Tests remain fully parallel with one worker per CI
    shard. Matrix fail-fast is disabled so one failure does not cancel the other jobs. Browser suites
    reject focused tests and use zero retries locally and in CI; failures must be diagnosed directly.
 7. **UI visual and interaction checks** reuses the package and Storybook builds inside the digest-pinned
-   Playwright Noble Linux x64 container, with the pinned Node and a separate npm ci for its native tooling.
+   Playwright Noble Linux x64 container, with the pinned Node and the same prepared Noble npm cache.
    It compares checked-in baseline candidates without update flags and runs the fast motion/integration
    checks. **UI Quality Gate** always runs and requires that job to succeed. The baseline-approval
    workflow separately requires human signoff for changed baseline images at the current head:
@@ -167,6 +173,16 @@ verification. Build artifacts are scoped to the current workflow run, retained f
 replaced when their producer is rerun; downstream-only retries reuse the existing artifacts.
 Playwright shards always retain browser diagnostics and specification reports for seven days, with the shard index and run
 attempt in the artifact name to prevent collisions. The aggregate check waits for every shard.
+
+The container avoids both browser installation and per-shard system-package downloads. In
+[CI run 47154961382](https://github.com/flaut-org/react-md3e/actions/runs/47154961382/job/144429230842)
+on 2026-12-03, the slow shard spent 12min 5s downloading 35.1MB of Ubuntu packages at 48.4kB/s;
+Chromium, FFmpeg and the headless shell downloaded in about 8s. This identifies the Ubuntu package
+download as the delay, without establishing GitHub throttling. Sharing only browser binaries would
+leave that delay in every shard. Each runner still pulls the container image independently; the
+image is prebuilt, rather than an installation shared through a job's filesystem. See Playwright's
+[container CI example](https://playwright.dev/docs/ci#via-containers) and
+[browser caching limitations](https://playwright.dev/docs/ci#caching-browsers).
 
 The manual/weekly/`ui-extended` PR-label workflow exercises Chromium, Firefox and WebKit with normal
 and reduced motion plus Chromium touch input, then verifies isolated known-defect mutations. UI
