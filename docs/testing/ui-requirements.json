@@ -322,6 +322,81 @@
     ]
   },
   {
+    "id": "ACP-001",
+    "component": "Autocomplete",
+    "description": "Pointer hover on an enabled option shows a state layer without a keyboard focus outline, retains input focus and does not move option bounds or commit a value.",
+    "source": "docs/components/autocomplete.md#composition-and-interaction",
+    "category": "visual",
+    "method": "Real pointer hover and selection in light/dark Storybook consumers; computed state layer/outline, native row bounds, input focus/value and viewed screenshots.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-pointer-focus.browser.spec.ts",
+        "title": "[ACP-001] pointer hover has a state layer without a keyboard focus frame in both color schemes"
+      }
+    ]
+  },
+  {
+    "id": "ACP-002",
+    "component": "Autocomplete",
+    "description": "Keyboard virtual focus and a different pointer-hovered option remain visually distinct; DOM focus and active descendant stay on the keyboard path and Enter accepts the keyboard option.",
+    "source": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/#keyboardinteraction",
+    "category": "behavioral",
+    "method": "Real ArrowDown, hover and Enter sequence; paired focus/hover outlines, active descendant, unchanged row bounds, selected value and viewed screenshot.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-pointer-focus.browser.spec.ts",
+        "title": "[ACP-002] keyboard focus and independent pointer hover remain distinct before selecting"
+      }
+    ]
+  },
+  {
+    "id": "ACP-003",
+    "component": "Autocomplete",
+    "description": "A pointer click accepts the clicked option even while another option holds keyboard virtual focus.",
+    "source": "docs/components/autocomplete.md#composition-and-interaction",
+    "category": "functional",
+    "method": "Real keyboard highlight followed by click on a different row; input value and popup closure.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-pointer-focus.browser.spec.ts",
+        "title": "[ACP-003] pointer selection accepts the hovered option while another option has keyboard focus"
+      }
+    ]
+  },
+  {
+    "id": "ACP-004",
+    "component": "Autocomplete",
+    "description": "Automatic keyboard highlighting retains a visible focus outline through pointer hover under reduced motion and forced colors, without framing the hovered option.",
+    "source": "docs/components/autocomplete.md#theme-motion-and-server-behavior",
+    "category": "accessibility",
+    "method": "Emulated reduced-motion/forced-colors media, real input filtering and hover, separate outlines and Enter selection; viewed native screenshot.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-pointer-focus.browser.spec.ts",
+        "title": "[ACP-004] automatic keyboard highlight survives pointer hover in reduced motion and forced colors"
+      }
+    ]
+  },
+  {
+    "id": "ACP-005",
+    "component": "Autocomplete",
+    "description": "Opening a populated Autocomplete by pointer preserves selected styling without a keyboard focus frame, while subsequent keyboard navigation reveals the frame and pointer reopening removes it.",
+    "source": "docs/components/autocomplete.md#composition-and-interaction",
+    "category": "behavioral",
+    "method": "Real pointer opening of a defaultValue consumer, selected state and outline-style assertions, Arrow navigation and pointer reopening.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-pointer-focus.browser.spec.ts",
+        "title": "[ACP-005] pointer opening a selected value does not frame it before keyboard navigation"
+      }
+    ]
+  },
+  {
     "id": "DP-017",
     "component": "DatePicker",
     "description": "A fully opaque settled modal exposes accessible content without automated axe violations.",

@@ -71,6 +71,9 @@ const itemStyles = {
     'cursor': 'default',
   },
   '&[hidden]': { display: 'none' },
+  '@media (hover: hover)': {
+    '&:hover:not([data-disabled])::before': { opacity: 0.08 },
+  },
   '@media (prefers-reduced-motion: reduce)': { 'transition': 'none', '&::before': { transition: 'none' } },
   '@media (forced-colors: active)': {
     'forcedColorAdjust': 'none',
@@ -80,6 +83,14 @@ const itemStyles = {
       '--_list-icon': 'HighlightText',
       '--_list-supporting': 'HighlightText',
       'backgroundColor': 'Highlight',
+    },
+    '@media (hover: hover)': {
+      '&:hover:not([data-disabled])': {
+        '--_list-label': 'HighlightText',
+        '--_list-icon': 'HighlightText',
+        '--_list-supporting': 'HighlightText',
+        'backgroundColor': 'Highlight',
+      },
     },
     '&:focus-visible, &[data-focus-visible]': { outlineColor: 'Highlight' },
     '&[data-disabled]': { '--_list-label': 'GrayText', '--_list-icon': 'GrayText', '--_list-supporting': 'GrayText' },

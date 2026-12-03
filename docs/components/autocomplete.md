@@ -113,6 +113,16 @@ navigate and skip disabled options; Enter selects; Escape closes the suggestions
 Dialog; Tab leaves the control. Multiple selection keeps the popup open, and an empty input supports
 Backspace removal. Selected values are not replaced by arrow navigation alone.
 
+Pointer hover uses the shared Menu state layer without a keyboard focus frame or changing the
+keyboard active descendant. Keyboard navigation and automatic highlighting show the virtual focus
+frame while native focus stays on the input. Hovering another option preserves that keyboard
+position: Enter accepts the keyboard option, while clicking accepts the clicked option. Base UI's
+`highlightItemOnHover={false}` keeps these states separate; native hover CSS provides pointer feedback,
+including the system Highlight colors in forced-colors mode. Primitive keyboard notifications and
+input editing enable the virtual frame; opening a populated field by pointer does not turn the
+selected row's initial active-descendant state into a keyboard frame. This follows the requested
+m3e keyboard-versus-pointer distinction; Base UI still owns focus, highlighting and selection.
+
 Uncommitted search text resets to the selected label on close, or clears when nothing is selected.
 That is Base UI's selected-value behavior. Automatic cleanup reports reset, rather than a user clear.
 For remote search, control inputValue and handle onInputChange reasons deliberately. The fixture

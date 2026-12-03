@@ -116,6 +116,7 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
 
   const currentQuery = inputValue ?? query;
   const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
+  const [keyboardHighlight, setKeyboardHighlight] = useState(false);
   const currentOpen = !disabled && !readOnly && (open ?? internalOpen);
   const ownerState: AutocompleteOwnerState<T, Multiple> = {
     ...ownProps,
@@ -237,6 +238,10 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
       } else {
         inputGuard.accept(next);
         setQuery(next);
+
+        if (details.reason === 'input-change') {
+          setKeyboardHighlight(true);
+        }
       }
     }
   };
@@ -271,7 +276,10 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
           }
         },
         'onMouseUp': selectionHandlers.onMouseUp,
-        'onBlur': selectionHandlers.onBlur,
+        'onBlur': () => {
+          selectionHandlers.onBlur();
+          setKeyboardHighlight(false);
+        },
       },
     },
     InputProps: {
@@ -396,6 +404,12 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
         disabled={disabled}
         readOnly={readOnly}
         autoHighlight={autoHighlight}
+        highlightItemOnHover={false}
+        onItemHighlighted={(_option, details) => {
+          if (details.reason === 'keyboard') {
+            setKeyboardHighlight(true);
+          }
+        }}
         loopFocus={!disableListWrap}
         open={currentOpen}
         openOnInputClick
@@ -420,8 +434,18 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
 
           if (!wasPrevented && details.event.defaultPrevented) {
             details.cancel();
-          } else if (open === undefined) {
-            setInternalOpen(next);
+          } else {
+            if (next) {
+              const keyboardOpen =
+                details.event.type === 'keydown' ||
+                (details.event.type === 'click' && 'detail' in details.event && details.event.detail === 0);
+
+              setKeyboardHighlight(keyboardOpen);
+            }
+
+            if (open === undefined) {
+              setInternalOpen(next);
+            }
           }
         }}
       >
@@ -475,6 +499,7 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
                       index={index}
                       label={getOptionLabel(option)}
                       disabled={getOptionDisabled?.(option) ?? false}
+                      focusVisible={keyboardHighlight}
                       inputValue={currentQuery}
                       renderOption={renderOption}
                     />
