@@ -21,7 +21,14 @@ export function DestinationSearchDemo(props: Partial<SearchProps>) {
         onOpenChange={(next) => setOpen(next)}
         onSearch={(_event, next) => setSubmitted(next)}
         trailing={
-          <IconButton variant="standard" aria-label="Your profile">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Your profile',
+              },
+            }}
+          >
             <Avatar size="small" alt="Alex">
               A
             </Avatar>
@@ -30,16 +37,26 @@ export function DestinationSearchDemo(props: Partial<SearchProps>) {
         statusText={`${results.length} destinations`}
       >
         {results.length ? (
-          <List aria-label="Destinations">
+          <List
+            slotProps={{
+              root: {
+                'aria-label': 'Destinations',
+              },
+            }}
+          >
             {results.map((city) => (
               <ListItem
                 key={city}
                 primary={
                   <Button
                     variant="text"
-                    onClick={() => {
-                      setValue(city);
-                      setOpen(false);
+                    slotProps={{
+                      root: {
+                        onClick: () => {
+                          setValue(city);
+                          setOpen(false);
+                        },
+                      },
                     }}
                   >
                     {city}

@@ -1,8 +1,11 @@
-import type { ProgressIndicatorAppearance } from './progress-indicator.types';
+import type {
+  ProgressIndicatorOwnerState,
+  ProgressIndicatorSlotProps,
+  ProgressIndicatorSlots,
+} from './progress-indicator.types';
 
 export interface ProgressGraphicProps {
-  readonly appearance: ProgressIndicatorAppearance;
-  readonly thickness: 4 | 8;
-  readonly indeterminate: boolean;
-  readonly wave: boolean;
+  readonly ownerState: ProgressIndicatorOwnerState;
+  readonly slots?: ProgressIndicatorSlots | undefined;
+  readonly slotProps?: ProgressIndicatorSlotProps | undefined;
 }

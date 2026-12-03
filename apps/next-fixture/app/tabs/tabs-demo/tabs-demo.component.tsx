@@ -1,8 +1,13 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import type { ComponentPropsWithRef } from 'react';
 import { Tabs, TabList, Tab, TabPanel } from '@flaut-travel/react-md3e/tabs';
 import type { TabValue } from '@flaut-travel/react-md3e/tabs';
+
+function ForwardingIndicator(props: ComponentPropsWithRef<'span'>) {
+  return <span {...props} data-custom-tab-indicator="" />;
+}
 
 export function TabsDemo() {
   const [value, setValue] = useState<TabValue | null>('one');
@@ -22,14 +27,35 @@ export function TabsDemo() {
         <h2>Controlled and automatic activation</h2>
         <Tabs
           value={value}
-          ref={rootRef}
           onChange={(_event, next) => {
             setValue(next);
             setChanges((count) => count + 1);
           }}
+          slotProps={{
+            root: {
+              ref: rootRef,
+            },
+          }}
         >
-          <TabList aria-label="Controlled" selectionFollowsFocus ref={listRef}>
-            <Tab value="one" ref={tabRef} label="One" />
+          <TabList
+            selectionFollowsFocus
+            slots={{ indicator: ForwardingIndicator }}
+            slotProps={{
+              root: {
+                'aria-label': 'Controlled',
+                'ref': listRef,
+              },
+            }}
+          >
+            <Tab
+              value="one"
+              label="One"
+              slotProps={{
+                root: {
+                  ref: tabRef,
+                },
+              }}
+            />
             <Tab value="disabled" disabled>
               Unavailable
             </Tab>
@@ -38,7 +64,14 @@ export function TabsDemo() {
               Three
             </Tab>
           </TabList>
-          <TabPanel value="one" ref={panelRef}>
+          <TabPanel
+            value="one"
+            slotProps={{
+              root: {
+                ref: panelRef,
+              },
+            }}
+          >
             <input aria-label="Persistent input" defaultValue="saved" />
           </TabPanel>
           <TabPanel value="two" keepMounted>
@@ -74,8 +107,21 @@ export function TabsDemo() {
       </section>
       <section>
         <h2>Icons and secondary tabs</h2>
-        <Tabs defaultValue="video" data-testid="icon-tabs">
-          <TabList aria-label="Media">
+        <Tabs
+          defaultValue="video"
+          slotProps={{
+            root: {
+              'data-testid': 'icon-tabs',
+            },
+          }}
+        >
+          <TabList
+            slotProps={{
+              root: {
+                'aria-label': 'Media',
+              },
+            }}
+          >
             <Tab value="video" icon="▣">
               Video
             </Tab>
@@ -86,8 +132,22 @@ export function TabsDemo() {
           <TabPanel value="video">Videos</TabPanel>
           <TabPanel value="audio">Audio files</TabPanel>
         </Tabs>
-        <Tabs variant="secondary" defaultValue="summary" data-testid="secondary-tabs">
-          <TabList aria-label="Details">
+        <Tabs
+          variant="secondary"
+          defaultValue="summary"
+          slotProps={{
+            root: {
+              'data-testid': 'secondary-tabs',
+            },
+          }}
+        >
+          <TabList
+            slotProps={{
+              root: {
+                'aria-label': 'Details',
+              },
+            }}
+          >
             <Tab value="summary" icon="▣">
               Summary
             </Tab>
@@ -99,9 +159,31 @@ export function TabsDemo() {
           <TabPanel value="reviews">Reviews content</TabPanel>
         </Tabs>
         <Tabs defaultValue="grid">
-          <TabList aria-label="Display">
-            <Tab value="grid" icon="▣" aria-label="Grid" />
-            <Tab value="list" icon="≡" aria-label="List" />
+          <TabList
+            slotProps={{
+              root: {
+                'aria-label': 'Display',
+              },
+            }}
+          >
+            <Tab
+              value="grid"
+              icon="▣"
+              slotProps={{
+                root: {
+                  'aria-label': 'Grid',
+                },
+              }}
+            />
+            <Tab
+              value="list"
+              icon="≡"
+              slotProps={{
+                root: {
+                  'aria-label': 'List',
+                },
+              }}
+            />
           </TabList>
           <TabPanel value="grid">Grid view</TabPanel>
           <TabPanel value="list">List view</TabPanel>
@@ -109,8 +191,24 @@ export function TabsDemo() {
       </section>
       <section>
         <h2>Scrollable and inherited RTL</h2>
-        <Tabs defaultValue={0} style={{ maxWidth: 340 }} data-testid="scrollable-tabs">
-          <TabList aria-label="Scrollable" scrollable selectionFollowsFocus>
+        <Tabs
+          defaultValue={0}
+          slotProps={{
+            root: {
+              'style': { maxWidth: 340 },
+              'data-testid': 'scrollable-tabs',
+            },
+          }}
+        >
+          <TabList
+            scrollable
+            selectionFollowsFocus
+            slotProps={{
+              root: {
+                'aria-label': 'Scrollable',
+              },
+            }}
+          >
             {Array.from({ length: 12 }, (_, index) => (
               <Tab key={index} value={index}>
                 Destination {index + 1}
@@ -124,8 +222,24 @@ export function TabsDemo() {
           ))}
         </Tabs>
         <div dir="rtl">
-          <Tabs defaultValue={0} style={{ maxWidth: 340 }} data-testid="rtl-tabs">
-            <TabList aria-label="RTL destinations" scrollable selectionFollowsFocus>
+          <Tabs
+            defaultValue={0}
+            slotProps={{
+              root: {
+                'style': { maxWidth: 340 },
+                'data-testid': 'rtl-tabs',
+              },
+            }}
+          >
+            <TabList
+              scrollable
+              selectionFollowsFocus
+              slotProps={{
+                root: {
+                  'aria-label': 'RTL destinations',
+                },
+              }}
+            >
               {Array.from({ length: 8 }, (_, index) => (
                 <Tab key={index} value={index}>
                   RTL {index + 1}
@@ -143,7 +257,13 @@ export function TabsDemo() {
       <section>
         <h2>Cancellable changes and dynamic tabs</h2>
         <Tabs defaultValue="one" onChange={() => false}>
-          <TabList aria-label="Vetoed">
+          <TabList
+            slotProps={{
+              root: {
+                'aria-label': 'Vetoed',
+              },
+            }}
+          >
             <Tab value="one">Veto one</Tab>
             <Tab value="two">Veto two</Tab>
           </TabList>
@@ -151,7 +271,13 @@ export function TabsDemo() {
           <TabPanel value="two">Hidden veto content</TabPanel>
         </Tabs>
         <Tabs defaultValue="one" onChange={(event) => event.preventDefault()}>
-          <TabList aria-label="Prevented">
+          <TabList
+            slotProps={{
+              root: {
+                'aria-label': 'Prevented',
+              },
+            }}
+          >
             <Tab value="one">Prevent one</Tab>
             <Tab value="two">Prevent two</Tab>
           </TabList>
@@ -159,17 +285,43 @@ export function TabsDemo() {
           <TabPanel value="two">Hidden prevent content</TabPanel>
         </Tabs>
         <Tabs defaultValue="one">
-          <TabList aria-label="Click prevented">
+          <TabList
+            slotProps={{
+              root: {
+                'aria-label': 'Click prevented',
+              },
+            }}
+          >
             <Tab value="one">Click one</Tab>
-            <Tab value="two" onClick={(event) => event.preventDefault()}>
+            <Tab
+              value="two"
+              slotProps={{
+                root: {
+                  onClick: (event) => event.preventDefault(),
+                },
+              }}
+            >
               Click two
             </Tab>
           </TabList>
           <TabPanel value="one">Click content</TabPanel>
           <TabPanel value="two">Hidden click content</TabPanel>
         </Tabs>
-        <Tabs defaultValue="one" data-testid="dynamic-tabs">
-          <TabList aria-label="Dynamic">
+        <Tabs
+          defaultValue="one"
+          slotProps={{
+            root: {
+              'data-testid': 'dynamic-tabs',
+            },
+          }}
+        >
+          <TabList
+            slotProps={{
+              root: {
+                'aria-label': 'Dynamic',
+              },
+            }}
+          >
             {!removed && (
               <Tab value="one" disabled={disabled}>
                 {longLabel ? 'A much longer first label' : 'First'}
@@ -192,7 +344,14 @@ export function TabsDemo() {
           Change first label
         </button>
         <Tabs>
-          <TabList aria-label="Implicit selection" loopFocus={false}>
+          <TabList
+            loopFocus={false}
+            slotProps={{
+              root: {
+                'aria-label': 'Implicit selection',
+              },
+            }}
+          >
             <Tab value="disabled" disabled>
               Disabled initial
             </Tab>
@@ -203,13 +362,25 @@ export function TabsDemo() {
           <TabPanel value="last">Last implicit panel</TabPanel>
         </Tabs>
         <Tabs defaultValue="one">
-          <TabList aria-label="Nested parent">
+          <TabList
+            slotProps={{
+              root: {
+                'aria-label': 'Nested parent',
+              },
+            }}
+          >
             <Tab value="one">Parent one</Tab>
             <Tab value="two">Parent two</Tab>
           </TabList>
           <TabPanel value="one">
             <Tabs variant="secondary" defaultValue="child">
-              <TabList aria-label="Nested child">
+              <TabList
+                slotProps={{
+                  root: {
+                    'aria-label': 'Nested child',
+                  },
+                }}
+              >
                 <Tab value="child">Child</Tab>
                 <Tab value="other">Other child</Tab>
               </TabList>

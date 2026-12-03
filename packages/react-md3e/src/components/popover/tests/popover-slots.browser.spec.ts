@@ -1,0 +1,170 @@
+import { dirname, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, test } from '@playwright/test';
+import { build } from 'vite';
+
+const sourceDirectory = fileURLToPath(new URL('../../../', import.meta.url));
+const packageDirectory = fileURLToPath(new URL('../../../../', import.meta.url));
+const fixture = fileURLToPath(new URL('./popover-slots.fixture.tsx', import.meta.url));
+let script = '';
+let css = '';
+
+test.beforeAll(async () => {
+  const bundle = await build({
+    configFile: false,
+    logLevel: 'error',
+    define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+    plugins: [
+      {
+        name: 'popover-slot-existing-extracted-styles',
+        enforce: 'pre',
+        resolveId(source, importer) {
+          if (importer?.startsWith(sourceDirectory) && source.endsWith('.styles')) {
+            const path = resolve(dirname(importer), `${source}.js`);
+
+            return resolve(packageDirectory, 'dist', relative(sourceDirectory, path));
+          }
+
+          return undefined;
+        },
+      },
+    ],
+    build: {
+      write: false,
+      emptyOutDir: false,
+      minify: false,
+      lib: { entry: fixture, formats: ['iife'], name: 'PopoverSlotsFixture' },
+    },
+  });
+  const outputs = (Array.isArray(bundle) ? bundle : [bundle]).flatMap((entry) =>
+    'output' in entry ? entry.output : [],
+  );
+
+  for (const output of outputs) {
+    if (output.type === 'chunk' && output.isEntry) {
+      script = output.code;
+    }
+
+    if (output.type === 'asset' && output.fileName.endsWith('.css')) {
+      css += String(output.source);
+    }
+  }
+
+  expect(script).not.toBe('');
+  expect(css).not.toBe('');
+});
+
+test.beforeEach(async ({ page }) => {
+  await page.setContent('<!doctype html><html><body style="margin:0"><div id="root"></div></body></html>');
+  await page.addStyleTag({ content: css });
+  await page.addScriptTag({ content: script });
+});
+
+test('Popover slots keep actual portal and positioned paper, trigger composition, focus and ref cleanup', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  const trigger = page.getByRole('button', { name: 'Custom slot options', exact: true });
+
+  await trigger.press('Enter');
+
+  const paper = page.getByRole('dialog', { name: 'Slotted options', exact: true });
+
+  await expect(paper).toBeVisible();
+  await expect(paper.getByRole('textbox', { name: 'Option note' })).toBeFocused();
+  await expect(trigger).toHaveAttribute('aria-controls', 'popover-slot-paper');
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(trigger).toHaveAttribute('data-original-trigger', '');
+  await expect(paper).toHaveAttribute('data-owner-open', 'true');
+  await expect(paper).toHaveAttribute('data-md3-popover', '');
+  await expect(paper).toHaveAttribute('data-match-anchor-width', 'false');
+  await expect(paper).toHaveClass(/slot-paper-class/);
+  await expect(paper).toHaveCSS('outline-offset', '3px');
+  await expect(page.getByTestId('popover-slot-backdrop')).toHaveAttribute('aria-hidden', 'true');
+
+  for (const part of ['root', 'positioner'] as const) {
+    await expect(page.getByTestId(`popover-slot-${part}`)).toHaveAttribute('data-custom-popover-part', '');
+    await expect(page.getByTestId(`popover-slot-${part}`)).toHaveClass(new RegExp(`slot-${part}-class`));
+  }
+
+  expect(
+    await page.evaluate(() => {
+      const { nodes } = window.popoverSlotEvidence;
+
+      return {
+        sameTrigger: nodes.originalTrigger === nodes.trigger,
+        allAttached: Object.values(nodes).every((node) => node?.isConnected),
+        anatomy: nodes.paper?.parentElement === nodes.positioner && nodes.positioner?.parentElement === nodes.root,
+      };
+    }),
+  ).toEqual({ sameTrigger: true, allAttached: true, anatomy: true });
+  await expect(paper).toHaveCSS('opacity', '1');
+
+  const triggerBox = await trigger.boundingBox();
+  const paperBox = await paper.boundingBox();
+
+  expect(triggerBox).not.toBeNull();
+  expect(paperBox).not.toBeNull();
+  expect(paperBox!.y).toBeCloseTo(triggerBox!.y + triggerBox!.height + 8, 0);
+  await paper.screenshot({ path: test.info().outputPath('custom-popover.png') });
+  await page.keyboard.press('Escape');
+  await expect(paper).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  expect(await page.evaluate(() => window.popoverSlotEvidence.states.at(-1))).toBe('false:bottom-start:8:false');
+  expect(
+    await page.evaluate(() =>
+      ['root', 'backdrop', 'positioner', 'paper'].map((name) => window.popoverSlotEvidence.nodes[name]),
+    ),
+  ).toEqual([null, null, null, null]);
+  expect(errors).toEqual([]);
+});
+
+test('Popover trigger handlers compose and canceled dismissal preserves accepted owner state', async ({ page }) => {
+  await page.getByRole('button', { name: 'Custom slot options', exact: true }).click();
+
+  const paper = page.getByRole('dialog', { name: 'Slotted options', exact: true });
+
+  await expect(paper).toBeVisible();
+  expect(await page.evaluate(() => window.popoverSlotEvidence.events.slice(0, 2))).toEqual([
+    'original-trigger',
+    'slot-trigger',
+  ]);
+  await page.evaluate(() => {
+    window.popoverSlotEvidence.vetoClose = true;
+  });
+  await page.keyboard.press('Escape');
+  await expect(paper).toHaveAttribute('data-owner-open', 'true');
+  await page.evaluate(() => {
+    window.popoverSlotEvidence.vetoClose = false;
+  });
+  await page.getByTestId('popover-slot-backdrop').click({ position: { x: 4, y: 4 } });
+  await expect(paper).toHaveCount(0);
+  expect(await page.evaluate(() => window.popoverSlotEvidence.events.at(-1))).toBe('close:clickAway');
+});
+
+test('Popover default anatomy omits backdrop and the custom modal dismiss remains the actual close primitive', async ({
+  page,
+}) => {
+  await page.getByRole('button', { name: 'Default slot options', exact: true }).click();
+
+  const defaultPaper = page.getByRole('dialog', { name: 'Default options', exact: true });
+
+  await expect(defaultPaper).toBeVisible();
+  await expect(page.locator('[data-md3-popover-backdrop]')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Modal slot options', exact: true }).click();
+
+  const modalPaper = page.getByRole('dialog', { name: 'Modal slotted options', exact: true });
+
+  await expect(modalPaper).toHaveAttribute('aria-modal', 'true');
+  await expect(modalPaper.getByRole('textbox', { name: 'Modal note' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByTestId('popover-slot-dismiss')).toBeFocused();
+  await expect(page.getByTestId('popover-slot-dismiss')).toHaveAttribute('data-custom-popover-dismiss', '');
+  await page.keyboard.press('Enter');
+  await expect(modalPaper).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Modal slot options', exact: true })).toBeFocused();
+});

@@ -1,6 +1,10 @@
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { AvatarImage } from './avatar-image/avatar-image.component';
 import { avatarRoot } from './avatar.styles';
-import type { AvatarProps } from './avatar.types';
+import type { AvatarOwnerState, AvatarProps } from './avatar.types';
 
 export function Avatar({
   src,
@@ -9,10 +13,18 @@ export function Avatar({
   size = 'medium',
   variant = 'circular',
   imgProps,
-  className,
   children,
-  ...props
+  slots,
+  slotProps,
 }: AvatarProps) {
+  const hasImage = Boolean(src || srcSet);
+  const ownerState: AvatarOwnerState = { src, srcSet, alt, size, variant, hasImage };
+  const rootSlotProps = resolveSlotProps(slotProps?.root, ownerState);
+  const imageSlotProps = resolveSlotProps(slotProps?.img, ownerState);
+  const fallbackSlotProps = resolveSlotProps(slotProps?.fallback, ownerState);
+  const mergedRootProps = mergeSlotProps<'span'>({ className: avatarRoot }, rootSlotProps);
+  const imageProps = mergeSlotProps<'img'>(imgProps ?? {}, imageSlotProps);
+  const imageRef = mergeSlotRefs(imgProps?.ref, imageSlotProps?.ref);
   const fallback =
     children ??
     (Array.from(alt.trim())[0] || (
@@ -21,24 +33,44 @@ export function Avatar({
         <path d="M4 22v-2a8 8 0 0 1 16 0v2z" />
       </svg>
     ));
-  const accessibleName = props['aria-label'] ?? alt;
-  const named = Boolean(accessibleName || props['aria-labelledby']);
+  const accessibleName = mergedRootProps['aria-label'] ?? alt;
+  const named = Boolean(accessibleName || mergedRootProps['aria-labelledby']);
   const rootProps = {
-    ...props,
-    'className': [avatarRoot, className].filter(Boolean).join(' '),
+    ...mergedRootProps,
+    'dangerouslySetInnerHTML': undefined,
     'data-md3-avatar': '',
     'data-size': size,
     'data-variant': variant,
     'role': named ? 'img' : undefined,
     'aria-label': accessibleName || undefined,
-    'aria-hidden': props['aria-hidden'] ?? (!named || undefined),
+    'aria-hidden': mergedRootProps['aria-hidden'] ?? (!named || undefined),
   } as const;
 
-  return src || srcSet ? (
-    <AvatarImage {...rootProps} src={src} srcSet={srcSet} imgProps={imgProps}>
-      {fallback}
-    </AvatarImage>
-  ) : (
-    <span {...rootProps}>{fallback}</span>
-  );
+  if (hasImage) {
+    return (
+      <AvatarImage
+        src={src}
+        srcSet={srcSet}
+        slots={slots}
+        rootProps={rootProps}
+        imgProps={{ ...imageProps, ref: imageRef }}
+        fallbackProps={fallbackSlotProps}
+      >
+        {fallback}
+      </AvatarImage>
+    );
+  }
+
+  const content =
+    slots?.fallback || fallbackSlotProps
+      ? createSlotElement(
+          slots?.fallback ?? 'span',
+          { ...fallbackSlotProps, 'dangerouslySetInnerHTML': undefined, 'aria-hidden': true },
+          fallback,
+        )
+      : fallback;
+
+  return createSlotElement(slots?.root ?? 'span', rootProps, content);
 }
+
+registerSlotComponent(Avatar, 'root');

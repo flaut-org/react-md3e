@@ -8,9 +8,13 @@ const meta = {
   component: RangeCalendar,
   tags: ['autodocs'],
   args: {
-    'defaultValue': ['2026-11-18', '2026-12-04'],
-    'today': '2026-11-18',
-    'aria-label': 'Choose a date range',
+    defaultValue: ['2026-11-18', '2026-12-04'],
+    today: '2026-11-18',
+    slotProps: {
+      root: {
+        'aria-label': 'Choose a date range',
+      },
+    },
   },
   parameters: {
     docs: {
@@ -24,18 +28,34 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
 export const WithSurface: Story = {
   render: (args) => (
-    <Surface color="surfaceContainerHigh" shape="extraLarge" style={{ inlineSize: 'fit-content' }}>
+    <Surface
+      color="surfaceContainerHigh"
+      shape="extraLarge"
+      slotProps={{
+        root: {
+          style: { inlineSize: 'fit-content' },
+        },
+      }}
+    >
       <RangeCalendar {...args} />
     </Surface>
   ),
 };
 export const OneMonth: Story = { args: { calendars: 1 } };
 export const ThreeMonths: Story = { args: { calendars: 3, currentMonthCalendarPosition: 2 } };
-export const RightToLeft: Story = { args: { locale: 'ar-EG', dir: 'rtl' } };
+export const RightToLeft: Story = {
+  args: {
+    locale: 'ar-EG',
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
+};
 export const ReadOnly: Story = { args: { readOnly: true } };
 export const WithoutDragging: Story = { args: { disableDragEditing: true } };
 export const PositionValidation: Story = {

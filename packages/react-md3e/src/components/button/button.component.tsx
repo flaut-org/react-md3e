@@ -5,11 +5,15 @@ import { mergeProps } from '@base-ui/react/merge-props';
 
 import { createElement } from 'react';
 import type { ComponentPropsWithRef, ElementType, MouseEvent, ReactElement } from 'react';
+import { registerSlotComponent, slotRender, createSlotElement } from '../../internal/slots/render-slot-element';
 import { ButtonLoadingIndicator } from './button-loading-indicator/button-loading-indicator.component';
-import type { ButtonProps, ButtonLinkProps } from './button.types';
+import type { ButtonProps, ButtonLinkProps, ButtonOwnerState } from './button.types';
 import { buttonRoot, buttonIcon, buttonLabel } from './button.styles';
 import { rippleSurface } from '../../internal/ripple/ripple.styles';
 import { useRipple } from '../../internal/hooks/use-ripple.hook';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import type { SlotProps } from '../../internal/slots/slots.types';
 
 /** Base UI owns button semantics; our client behavior adds the MD3 press ripple. */
 export function Button(props: ButtonLinkProps): ReactElement;
@@ -17,6 +21,9 @@ export function Button<C extends ElementType = 'button'>(props: ButtonProps<C>):
 
 export function Button<C extends ElementType = 'button'>({
   component,
+  href,
+  slots,
+  slotProps,
   variant = 'filled',
   size = 'small',
   shape = 'round',
@@ -28,11 +35,11 @@ export function Button<C extends ElementType = 'button'>({
   loadingIndicator,
   fullWidth = false,
   disableRipple = false,
-  className,
   children,
-  type = 'button',
-  ...props
 }: ButtonProps<C> | ButtonLinkProps) {
+  const ownerState: ButtonOwnerState = { variant, size, shape, selected, disabled, loading, fullWidth, disableRipple };
+  const rootSlotProps = resolveSlotProps(slotProps?.root, ownerState);
+  const rootComponent = slots?.root ?? component;
   const { ref: rippleRef, handlers } = useRipple(disabled || loading || disableRipple);
 
   if (variant === 'text' && selected !== undefined) {
@@ -40,27 +47,50 @@ export function Button<C extends ElementType = 'button'>({
   }
 
   const unavailable = disabled || loading;
-  const link = ('href' in props && typeof props.href === 'string') || component === 'a';
-  const classNames = [buttonRoot, className].filter(Boolean).join(' ');
+  const rootProps = mergeSlotProps<'button'>(
+    { className: buttonRoot, ...(href === undefined ? {} : { href }) },
+    rootSlotProps as SlotProps<'button'> | undefined,
+  );
+  const link = ('href' in rootProps && typeof rootProps.href === 'string') || rootComponent === 'a';
   const content = (
     <>
       <span ref={rippleRef} className={rippleSurface} aria-hidden="true" />
-      {startIcon != null && (
-        <span className={buttonIcon} data-md3-icon="start" aria-hidden="true">
-          {startIcon}
-        </span>
+      {startIcon != null &&
+        createSlotElement(
+          slots?.startIcon ?? 'span',
+          {
+            ...mergeSlotProps<'span'>({ className: buttonIcon }, resolveSlotProps(slotProps?.startIcon, ownerState)),
+            'data-md3-icon': 'start',
+            'aria-hidden': true,
+          },
+          startIcon,
+        )}
+      {createSlotElement(
+        slots?.label ?? 'span',
+        mergeSlotProps<'span'>({ className: buttonLabel }, resolveSlotProps(slotProps?.label, ownerState)),
+        children,
       )}
-      <span className={buttonLabel}>{children}</span>
-      {endIcon != null && (
-        <span className={buttonIcon} data-md3-icon="end" aria-hidden="true">
-          {endIcon}
-        </span>
+      {endIcon != null &&
+        createSlotElement(
+          slots?.endIcon ?? 'span',
+          {
+            ...mergeSlotProps<'span'>({ className: buttonIcon }, resolveSlotProps(slotProps?.endIcon, ownerState)),
+            'data-md3-icon': 'end',
+            'aria-hidden': true,
+          },
+          endIcon,
+        )}
+      {loading && (
+        <ButtonLoadingIndicator
+          component={slots?.loadingIndicator ?? 'span'}
+          slotProps={resolveSlotProps(slotProps?.loadingIndicator, ownerState)}
+        >
+          {loadingIndicator}
+        </ButtonLoadingIndicator>
       )}
-      {loading && <ButtonLoadingIndicator>{loadingIndicator}</ButtonLoadingIndicator>}
     </>
   );
   const attributes = {
-    'className': classNames,
     'data-md3-button': '',
     'data-variant': variant,
     'data-size': size,
@@ -73,10 +103,10 @@ export function Button<C extends ElementType = 'button'>({
   } as const;
 
   if (link) {
-    const nativeProps: ComponentPropsWithRef<'a'> = mergeProps<'a'>(handlers, props as ComponentPropsWithRef<'a'>);
+    const nativeProps: ComponentPropsWithRef<'a'> = mergeProps<'a'>(handlers, rootProps as ComponentPropsWithRef<'a'>);
 
-    return createElement(
-      component ?? 'a',
+    return createSlotElement(
+      rootComponent ?? 'a',
       {
         ...nativeProps,
         ...attributes,
@@ -105,14 +135,16 @@ export function Button<C extends ElementType = 'button'>({
 
   return (
     <BaseButton
-      {...mergeProps<'button'>(handlers, props as ComponentPropsWithRef<'button'>)}
+      {...mergeProps<'button'>(handlers, rootProps)}
       {...attributes}
-      nativeButton={!component || component === 'button' || typeof component !== 'string'}
-      type={type as 'button' | 'submit' | 'reset'}
+      nativeButton={!rootComponent || rootComponent === 'button' || typeof rootComponent !== 'string'}
+      type={rootProps.type ?? 'button'}
       disabled={unavailable}
-      render={component ? createElement(component) : undefined}
+      render={slotRender(rootComponent ? createElement(rootComponent) : undefined)}
     >
       {content}
     </BaseButton>
   );
 }
+
+registerSlotComponent(Button, 'root', { selectedFromPressed: true });

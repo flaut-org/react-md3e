@@ -15,4 +15,10 @@ export type {
   CalendarSlotProps,
   CalendarClasses,
   CalendarLocaleText,
+  CalendarDaySlotElements,
+  CalendarDaySlots,
+  CalendarDayComponentSlotProps,
+  CalendarOwnerState,
+  CalendarChoiceState,
+  CalendarSlotElements,
 } from './calendar.types';

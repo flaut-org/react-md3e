@@ -36,12 +36,28 @@ export function BreakpointDialogDemo({ name }: { readonly name: string }) {
         <input type="checkbox" checked={fullScreen} onChange={(event) => setFullScreen(event.target.checked)} />
         {name} full screen
       </label>
-      <Button onClick={() => setOpen(true)}>Open {name} width dialog</Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setOpen(true),
+          },
+        }}
+      >
+        Open {name} width dialog
+      </Button>
       <Dialog {...widthProps} open={open} onClose={() => setOpen(false)} fullWidth={fullWidth} fullScreen={fullScreen}>
         <DialogTitle>{name} width dialog</DialogTitle>
         <DialogContent>Width follows the nearest CSS theme scope.</DialogContent>
         <DialogActions>
-          <Button onClick={() => setOpen(false)}>Close width dialog</Button>
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setOpen(false),
+              },
+            }}
+          >
+            Close width dialog
+          </Button>
         </DialogActions>
       </Dialog>
     </section>

@@ -6,4 +6,9 @@ export type {
   TextFieldInputProps,
   TextFieldContainerProps,
   TextFieldSlots,
+  TextFieldSlotProps,
+  TextFieldOwnerState,
+  TextFieldInputSlotProps,
+  TextFieldInputLabelSlotProps,
+  TextFieldHtmlInputSlotProps,
 } from './text-field.types';

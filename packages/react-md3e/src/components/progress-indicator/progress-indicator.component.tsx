@@ -1,9 +1,12 @@
 import type { CSSProperties } from 'react';
 import { indicatorState } from '../../internal/indicators/indicator-state';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { progressRoot } from './progress-indicator.styles';
 import { LinearProgress } from './linear-progress/linear-progress.component';
 import { CircularProgress } from './circular-progress/circular-progress.component';
-import type { ProgressIndicatorProps } from './progress-indicator.types';
+import type { ProgressIndicatorOwnerState, ProgressIndicatorProps } from './progress-indicator.types';
 
 /** A passive RSC progress display; no client context, observers or SVG generation during animation. */
 export function ProgressIndicator({
@@ -16,9 +19,8 @@ export function ProgressIndicator({
   thickness = 4,
   color = 'primary',
   size,
-  style,
-  className,
-  ...props
+  slots,
+  slotProps,
 }: ProgressIndicatorProps) {
   if (variant === 'determinate' && value == null) {
     throw new TypeError('Determinate progress requires a numeric value.');
@@ -36,33 +38,54 @@ export function ProgressIndicator({
     state.fraction === 0 ||
     (type === 'linear' ? state.fraction < 1 : state.fraction * 100 + gap * 2 < 100);
   const variables = { '--_progress': state.fraction * 100, '--_progress-gap': gap } as CSSProperties;
-  const graphic = {
+  const ownerState: ProgressIndicatorOwnerState = {
+    type,
+    variant: state.indeterminate ? 'indeterminate' : 'determinate',
     appearance,
+    color,
     thickness,
+    size,
+    value: state.current,
+    min: state.min,
+    max: state.max,
+    fraction: state.fraction,
     indeterminate: state.indeterminate,
     wave: state.indeterminate || (state.fraction > 0.1 && state.fraction < 0.95),
+    trackVisible,
   };
+  const rootProps = mergeSlotProps<'span'>(
+    {
+      className: progressRoot,
+      style: { ...variables, inlineSize: size, ...(type === 'circular' ? { blockSize: size } : {}) },
+    },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
 
-  return (
-    <span
-      {...props}
-      role="progressbar"
-      aria-valuemin={state.min}
-      aria-valuemax={state.max}
-      aria-valuenow={state.current}
-      className={[progressRoot, className].filter(Boolean).join(' ')}
-      data-md3-progress-indicator=""
-      data-type={type}
-      data-appearance={appearance}
-      data-color={color}
-      data-thickness={thickness}
-      data-indeterminate={state.indeterminate}
-      data-empty={!state.indeterminate && state.fraction === 0}
-      data-complete={!state.indeterminate && state.fraction === 1}
-      data-track-visible={trackVisible}
-      style={{ ...variables, inlineSize: size, ...(type === 'circular' ? { blockSize: size } : {}), ...style }}
-    >
-      {type === 'linear' ? <LinearProgress {...graphic} /> : <CircularProgress {...graphic} />}
-    </span>
+  return createSlotElement(
+    slots?.root ?? 'span',
+    {
+      ...rootProps,
+      'dangerouslySetInnerHTML': undefined,
+      'role': 'progressbar',
+      'aria-valuemin': state.min,
+      'aria-valuemax': state.max,
+      'aria-valuenow': state.current,
+      'data-md3-progress-indicator': '',
+      'data-type': type,
+      'data-appearance': appearance,
+      'data-color': color,
+      'data-thickness': thickness,
+      'data-indeterminate': state.indeterminate,
+      'data-empty': !state.indeterminate && state.fraction === 0,
+      'data-complete': !state.indeterminate && state.fraction === 1,
+      'data-track-visible': trackVisible,
+    },
+    type === 'linear' ? (
+      <LinearProgress ownerState={ownerState} slots={slots} slotProps={slotProps} />
+    ) : (
+      <CircularProgress ownerState={ownerState} slots={slots} slotProps={slotProps} />
+    ),
   );
 }
+
+registerSlotComponent(ProgressIndicator, 'root');

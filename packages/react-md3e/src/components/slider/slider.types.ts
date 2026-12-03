@@ -1,4 +1,5 @@
-import type { ComponentPropsWithRef, ReactNode, Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
+import type { SlotProps, SlotPropsValue, Slots } from '../../internal/slots/slots.types';
 
 export type SliderSize = 'extraSmall' | 'small' | 'medium' | 'large' | 'extraLarge';
 export type SliderVariant = 'standard' | 'centered' | 'range';
@@ -10,19 +11,73 @@ export interface SliderMark {
   readonly label?: ReactNode;
 }
 
-export interface SliderCommonProps extends Omit<
-  ComponentPropsWithRef<'div'>,
-  | 'children'
-  | 'defaultValue'
-  | 'onChange'
-  | 'role'
-  | 'dangerouslySetInnerHTML'
-  | 'aria-valuenow'
-  | 'aria-valuemin'
-  | 'aria-valuemax'
-  | 'aria-valuetext'
-  | 'aria-orientation'
-> {
+export interface SliderOwnerState {
+  readonly variant: SliderVariant;
+  readonly size: SliderSize;
+  readonly orientation: 'horizontal' | 'vertical';
+  readonly disabled: boolean;
+  readonly min: number;
+  readonly max: number;
+  readonly step: number;
+  readonly shiftStep: number;
+  readonly minStepsBetweenValues: number;
+  readonly marks: readonly SliderMark[];
+  readonly marked: boolean;
+  readonly values: readonly number[];
+  readonly activeThumbIndex: number;
+  readonly dragging: boolean;
+  readonly valueLabelDisplay: SliderValueLabelDisplay;
+}
+
+export interface SliderTrackOwnerState extends SliderOwnerState {
+  readonly index: number;
+  readonly part: 'before' | 'active' | 'after';
+  readonly from: number;
+  readonly to: number;
+  readonly active: boolean;
+}
+
+export interface SliderThumbOwnerState extends SliderOwnerState {
+  readonly index: number;
+  readonly value: number;
+  readonly active: boolean;
+  readonly focused: boolean;
+  readonly open: boolean;
+}
+
+export interface SliderMarkOwnerState extends SliderOwnerState {
+  readonly index: number;
+  readonly value: number;
+  readonly active: boolean;
+}
+
+interface SliderSlotElements {
+  readonly root: 'div';
+  readonly rail: 'span';
+  readonly track: 'span';
+  readonly thumb: 'div';
+  readonly input: 'input';
+  readonly mark: 'span';
+  readonly markLabel: 'span';
+  readonly valueLabel: 'span';
+}
+
+export type SliderSlots = Slots<SliderSlotElements>;
+
+export interface SliderSlotProps {
+  readonly root?: SlotPropsValue<SlotProps<'div'>, SliderOwnerState>;
+  /** Applied to each inactive split-track segment. */
+  readonly rail?: SlotPropsValue<SlotProps<'span'>, SliderTrackOwnerState>;
+  readonly track?: SlotPropsValue<SlotProps<'span'>, SliderTrackOwnerState>;
+  readonly thumb?: SlotPropsValue<SlotProps<'div'>, SliderThumbOwnerState>;
+  readonly input?: SlotPropsValue<SlotProps<'input'>, SliderThumbOwnerState>;
+  /** Applied to step/custom marks and Material's endpoint stop dots. */
+  readonly mark?: SlotPropsValue<SlotProps<'span'>, SliderMarkOwnerState>;
+  readonly markLabel?: SlotPropsValue<SlotProps<'span'>, SliderMarkOwnerState>;
+  readonly valueLabel?: SlotPropsValue<SlotProps<'span'>, SliderThumbOwnerState>;
+}
+
+export interface SliderCommonProps {
   readonly label?: ReactNode;
   readonly disabled?: boolean;
   readonly min?: number;
@@ -39,8 +94,10 @@ export interface SliderCommonProps extends Omit<
   readonly format?: Intl.NumberFormatOptions;
   readonly name?: string;
   readonly form?: string;
-  /** Ref to the first native range input; the component ref points to its root div. */
+  /** Ref to the first native range input. Root refs belong to slotProps.root. */
   readonly inputRef?: Ref<HTMLInputElement>;
+  readonly slots?: SliderSlots;
+  readonly slotProps?: SliderSlotProps;
 }
 
 interface SingleValueProps {

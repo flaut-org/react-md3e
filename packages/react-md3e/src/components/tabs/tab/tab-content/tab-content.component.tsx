@@ -1,23 +1,35 @@
 'use client';
 
 import { useLayoutEffect, useRef } from 'react';
-import type { ReactNode } from 'react';
+import { useMergedRefs } from '../../../../internal/hooks/use-merged-refs.hook';
+import { mergeSlotProps } from '../../../../internal/slots/merge-slot-props';
+import { createSlotElement } from '../../../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../../../internal/slots/resolve-slot-props';
+import { SlotElement } from '../../../../internal/slots/slot-element.component';
 import { revealTab } from '../../tabs-geometry';
 import { tabContent, tabIcon, tabLabel, tabBadge } from '../../tabs.styles';
+import type { TabOwnerState, TabSlotProps, TabSlots } from '../../tabs.types';
 
 export function TabContent({
-  active,
-  label,
-  icon,
-  badge,
+  ownerState,
+  slots,
+  slotProps,
 }: {
-  readonly active: boolean;
-  readonly label: ReactNode;
-  readonly icon: ReactNode;
-  readonly badge: ReactNode;
+  readonly ownerState: TabOwnerState;
+  readonly slots: TabSlots | undefined;
+  readonly slotProps: TabSlotProps | undefined;
 }) {
+  const { selected: active, label, icon, badge } = ownerState;
   const contentRef = useRef<HTMLSpanElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
+  const contentProps = resolveSlotProps(slotProps?.content, ownerState);
+  const iconProps = icon != null ? resolveSlotProps(slotProps?.icon, ownerState) : undefined;
+  const labelProps = label != null ? resolveSlotProps(slotProps?.label, ownerState) : undefined;
+  const badgeProps = badge != null ? resolveSlotProps(slotProps?.badge, ownerState) : undefined;
+  const contentNativeRef = useMergedRefs(contentRef, contentProps?.ref);
+  const labelNativeRef = useMergedRefs(labelRef, labelProps?.ref);
+  const contentKey: unknown = Object.getOwnPropertyDescriptor(contentProps ?? {}, 'key')?.value;
+  const labelKey: unknown = Object.getOwnPropertyDescriptor(labelProps ?? {}, 'key')?.value;
 
   useLayoutEffect(() => {
     const content = contentRef.current;
@@ -39,21 +51,50 @@ export function TabContent({
     }
 
     return undefined;
-  }, [active, label, icon]);
+  }, [active, label, icon, slots?.content, slots?.label, contentKey, labelKey]);
 
   return (
-    <span ref={contentRef} className={tabContent} data-md3-tab-content="">
-      {icon != null && (
-        <span className={tabIcon} aria-hidden="true">
-          {icon}
-        </span>
-      )}
+    <SlotElement
+      elementType={slots?.content ?? 'span'}
+      nativeProps={{
+        ...mergeSlotProps<'span'>({ className: tabContent }, contentProps),
+        'ref': contentNativeRef,
+        'data-md3-tab-content': '',
+        'tabIndex': slots?.content || contentProps?.tabIndex !== undefined ? -1 : undefined,
+      }}
+    >
+      {icon != null &&
+        createSlotElement(
+          slots?.icon ?? 'span',
+          {
+            ...mergeSlotProps<'span'>({ className: tabIcon }, iconProps),
+            'aria-hidden': true,
+            'tabIndex': slots?.icon || iconProps?.tabIndex !== undefined ? -1 : undefined,
+          },
+          icon,
+        )}
       {label != null && (
-        <span ref={labelRef} className={tabLabel} data-md3-tab-label="">
+        <SlotElement
+          elementType={slots?.label ?? 'span'}
+          nativeProps={{
+            ...mergeSlotProps<'span'>({ className: tabLabel }, labelProps),
+            'ref': labelNativeRef,
+            'data-md3-tab-label': '',
+            'tabIndex': slots?.label || labelProps?.tabIndex !== undefined ? -1 : undefined,
+          }}
+        >
           {label}
-        </span>
+        </SlotElement>
       )}
-      {badge != null && <span className={tabBadge}>{badge}</span>}
-    </span>
+      {badge != null &&
+        createSlotElement(
+          slots?.badge ?? 'span',
+          {
+            ...mergeSlotProps<'span'>({ className: tabBadge }, badgeProps),
+            tabIndex: slots?.badge || badgeProps?.tabIndex !== undefined ? -1 : undefined,
+          },
+          badge,
+        )}
+    </SlotElement>
   );
 }

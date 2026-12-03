@@ -1,5 +1,8 @@
 # Checkbox
 
+See the [slot API and Material UI compatibility notes](../slots/checkbox.md). Native visible-control
+props belong in `slotProps.root`; native label IDs belong in `slotProps.input.id`.
+
 Checkbox is a standalone MD3 form control built on Base UI Checkbox. List selection reuses its
 private SelectionIndicator presentation; a ListItem remains one listbox option, with no nested
 checkbox input or extra tab stop.
@@ -27,19 +30,19 @@ export function TravelUpdates() {
 }
 ```
 
-| Prop                           | Contract                                                                                                      |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| checked / defaultChecked       | Controlled / initial uncontrolled boolean state                                                               |
-| onChange(event, checked)       | Native DOM Event and next boolean; event.preventDefault() vetoes the change                                   |
-| indeterminate                  | Controlled mixed appearance and aria-checked=mixed; the consumer clears this flag after activation            |
-| disabled / readOnly            | Block changes; readOnly keeps the control focusable                                                           |
-| error                          | Error/onError colors and aria-invalid; supply an error message via aria-describedby                           |
-| required / name / value / form | Native hidden input validation, association and successful form values                                        |
-| disableRipple                  | Suppress press ripple; retain keyboard focus feedback                                                         |
-| ref / inputRef                 | Visible HTMLSpanElement / native HTMLInputElement                                                             |
-| id                             | Label association with the hidden input; native span events/style/className/ARIA apply to the visible control |
+| Prop                           | Contract                                                                                                         |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| checked / defaultChecked       | Controlled / initial uncontrolled boolean state                                                                  |
+| onChange(event, checked)       | Native DOM Event and next boolean; event.preventDefault() vetoes the change                                      |
+| indeterminate                  | Controlled mixed appearance and aria-checked=mixed; the consumer clears this flag after activation               |
+| disabled / readOnly            | Block changes; readOnly keeps the control focusable                                                              |
+| error                          | Error/onError colors and aria-invalid; supply an error message via aria-describedby                              |
+| required / name / value / form | Native hidden input validation, association and successful form values                                           |
+| disableRipple                  | Suppress press ripple; retain keyboard focus feedback                                                            |
+| slotProps.root.ref / inputRef  | Visible HTMLSpanElement / native HTMLInputElement                                                                |
+| slotProps.input.id             | Label association with the hidden input; slotProps.root events/style/className/ARIA apply to the visible control |
 
-Use a wrapping label, htmlFor/id, aria-label, or aria-labelledby. Labels are consumer composition;
+Use a wrapping label, htmlFor with slotProps.input.id, or root slot aria-label/aria-labelledby. Labels are consumer composition;
 there is no implicit label text prop. Unchecked and disabled fields are omitted from FormData.
 Indeterminate is a visual/ARIA state independent of checked, which determines submission. Keep
 application reset policy explicit with controlled state and the form's onReset when needed.

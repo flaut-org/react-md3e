@@ -1,5 +1,8 @@
 # Avatar
 
+See the [slot API and Material UI compatibility notes](../slots/avatar.md). Native props,
+className, style and ref belong in `slotProps.root`; image props use `slotProps.img`.
+
 Avatar owns the image/initials presentation previously embedded in the List leading slot. It is
 available from the package root and /avatar. List can allocate its avatar slot without owning the
 avatar's colors, shape, typography or image loading.
@@ -26,15 +29,15 @@ avatar, set alt="Alex Morgan". The visible avatar root owns one role=img accessi
 loading, failure and success; the inner img/fallback do not create duplicate names. Empty alt defaults
 to decorative aria-hidden=true. Explicit aria-hidden is respected; aria-label or aria-labelledby can supply the root name as well.
 
-| Prop                                        | Contract                                                                                      |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| children                                    | Fallback initials or icon, visible when src is absent or fails/loading                        |
-| src / srcSet                                | Image sources; Base UI Avatar manages their lifecycle                                         |
-| alt                                         | Root accessible name; empty means decorative                                                  |
-| size                                        | small=32px, medium=40px (default), large=56px                                                 |
-| variant                                     | circular (default), rounded (theme small corner), square                                      |
-| imgProps                                    | Native img props except src/srcSet/alt/children; supports loading, sizes, ref, onLoad/onError |
-| ref / className / style / native span props | Apply to the outer HTMLSpanElement                                                            |
+| Prop                                              | Contract                                                                                      |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| children                                          | Fallback initials or icon, visible when src is absent or fails/loading                        |
+| src / srcSet                                      | Image sources; Base UI Avatar manages their lifecycle                                         |
+| alt                                               | Root accessible name; empty means decorative                                                  |
+| size                                              | small=32px, medium=40px (default), large=56px                                                 |
+| variant                                           | circular (default), rounded (theme small corner), square                                      |
+| imgProps                                          | Native img props except src/srcSet/alt/children; supports loading, sizes, ref, onLoad/onError |
+| slotProps.root native span props, class/style/ref | Apply to the outer HTMLSpanElement                                                            |
 
 Without children, the first Unicode code point of trimmed alt is the fallback; with no name, a
 simple person silhouette is used. Small/large sizes and rounded/square variants are library

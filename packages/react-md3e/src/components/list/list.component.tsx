@@ -1,3 +1,4 @@
+import { registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { SelectableList } from './selectable-list/selectable-list.component';
 import { StaticList } from './static-list/static-list.component';
 import type { ListProps } from './list.types';
@@ -12,3 +13,5 @@ export function List(props: ListProps) {
     <StaticList {...props} />
   );
 }
+
+registerSlotComponent(List, 'root');

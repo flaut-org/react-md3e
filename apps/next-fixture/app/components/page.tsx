@@ -9,16 +9,37 @@ const icon = (
   </svg>
 );
 const navigation = (
-  <IconButton aria-label="Navigation" variant="standard">
+  <IconButton
+    variant="standard"
+    slotProps={{
+      root: {
+        'aria-label': 'Navigation',
+      },
+    }}
+  >
     {icon}
   </IconButton>
 );
 const actions = (
   <>
-    <IconButton aria-label="Save" variant="standard">
+    <IconButton
+      variant="standard"
+      slotProps={{
+        root: {
+          'aria-label': 'Save',
+        },
+      }}
+    >
       {icon}
     </IconButton>
-    <IconButton aria-label="More" variant="standard">
+    <IconButton
+      variant="standard"
+      slotProps={{
+        root: {
+          'aria-label': 'More',
+        },
+      }}
+    >
       {icon}
     </IconButton>
   </>
@@ -37,7 +58,11 @@ export default function ComponentsPage() {
         position="static"
         navigationIcon={navigation}
         actions={actions}
-        data-testid="server-app-bar"
+        slotProps={{
+          root: {
+            'data-testid': 'server-app-bar',
+          },
+        }}
       />
       <main>
         <section className="fixture-bars">
@@ -47,11 +72,22 @@ export default function ComponentsPage() {
             position="static"
             navigationIcon={navigation}
             actions={
-              <IconButton aria-label="Save" variant="standard">
+              <IconButton
+                variant="standard"
+                slotProps={{
+                  root: {
+                    'aria-label': 'Save',
+                  },
+                }}
+              >
                 {icon}
               </IconButton>
             }
-            data-testid="bar-search"
+            slotProps={{
+              root: {
+                'data-testid': 'bar-search',
+              },
+            }}
           >
             <Search label="Search collection" defaultValue="Saved query">
               <a href="#search-app-bar-result">Search app bar result</a>
@@ -63,14 +99,25 @@ export default function ComponentsPage() {
             position="static"
             navigationIcon={navigation}
             actions={actions}
-            data-testid="bar-search-centered"
+            slotProps={{
+              root: {
+                'data-testid': 'bar-search-centered',
+              },
+            }}
           >
             <Search
               label="Centered search"
               leading={null}
               disableClearable
               trailing={
-                <IconButton aria-label="Voice search" variant="standard">
+                <IconButton
+                  variant="standard"
+                  slotProps={{
+                    root: {
+                      'aria-label': 'Voice search',
+                    },
+                  }}
+                >
                   {icon}
                 </IconButton>
               }
@@ -78,16 +125,29 @@ export default function ComponentsPage() {
               <p>Centered search results</p>
             </Search>
           </AppBar>
-          <AppBar variant="search" position="static" scrolled data-testid="bar-search-scrolled">
+          <AppBar
+            variant="search"
+            position="static"
+            scrolled
+            slotProps={{
+              root: {
+                'data-testid': 'bar-search-scrolled',
+              },
+            }}
+          >
             <Search label="Scrolled search" />
           </AppBar>
           <AppBar
             variant="search"
             position="static"
-            dir="rtl"
             navigationIcon={navigation}
             actions={actions}
-            data-testid="bar-search-rtl"
+            slotProps={{
+              root: {
+                'dir': 'rtl',
+                'data-testid': 'bar-search-rtl',
+              },
+            }}
           >
             <Search label="RTL collection search">
               <p>RTL search results</p>
@@ -102,7 +162,11 @@ export default function ComponentsPage() {
                 position="static"
                 navigationIcon={navigation}
                 actions={actions}
-                data-testid={`bar-${variant}`}
+                slotProps={{
+                  root: {
+                    'data-testid': `bar-${variant}`,
+                  },
+                }}
               />
               <AppBar
                 title="Collection"
@@ -111,7 +175,11 @@ export default function ComponentsPage() {
                 position="static"
                 navigationIcon={navigation}
                 actions={actions}
-                data-testid={`bar-${variant}-subtitle`}
+                slotProps={{
+                  root: {
+                    'data-testid': `bar-${variant}-subtitle`,
+                  },
+                }}
               />
             </div>
           ))}
@@ -121,29 +189,59 @@ export default function ComponentsPage() {
             position="static"
             navigationIcon={navigation}
             actions={actions}
-            data-testid="centered-bar"
+            slotProps={{
+              root: {
+                'data-testid': 'centered-bar',
+              },
+            }}
           />
           <AppBar
             title="المكتبة"
-            dir="rtl"
             position="static"
             navigationIcon={navigation}
             actions={actions}
-            data-testid="rtl-bar"
+            slotProps={{
+              root: {
+                'dir': 'rtl',
+                'data-testid': 'rtl-bar',
+              },
+            }}
           />
-          <AppBar title="Scrolled" position="static" scrolled data-testid="scrolled-bar" />
+          <AppBar
+            title="Scrolled"
+            position="static"
+            scrolled
+            slotProps={{
+              root: {
+                'data-testid': 'scrolled-bar',
+              },
+            }}
+          />
           <AppBar
             title="A longer headline that can wrap across multiple lines without clipping the text"
             variant="largeFlexible"
             position="static"
-            data-testid="wrapping-bar"
+            slotProps={{
+              root: {
+                'data-testid': 'wrapping-bar',
+              },
+            }}
           />
         </section>
         <section>
           <h2>Icon sizes and widths</h2>
           <div className="fixture-row">
             {(['extraSmall', 'small', 'medium', 'large', 'extraLarge'] as const).map((size) => (
-              <IconButton key={size} size={size} aria-label={size} data-testid={`icon-${size}`}>
+              <IconButton
+                key={size}
+                size={size}
+                slotProps={{
+                  root: {
+                    'aria-label': size,
+                    'data-testid': `icon-${size}`,
+                  },
+                }}
+              >
                 {icon}
               </IconButton>
             ))}
@@ -154,8 +252,12 @@ export default function ComponentsPage() {
                 key={width}
                 size="medium"
                 width={width}
-                aria-label={`${width} width`}
-                data-testid={`icon-width-${width}`}
+                slotProps={{
+                  root: {
+                    'aria-label': `${width} width`,
+                    'data-testid': `icon-width-${width}`,
+                  },
+                }}
               >
                 {icon}
               </IconButton>
@@ -163,22 +265,55 @@ export default function ComponentsPage() {
           </div>
           <div className="fixture-row">
             {(['filled', 'tonal', 'outlined', 'standard'] as const).map((variant) => (
-              <IconButton key={variant} variant={variant} aria-label={variant} data-testid={`icon-${variant}`}>
+              <IconButton
+                key={variant}
+                variant={variant}
+                slotProps={{
+                  root: {
+                    'aria-label': variant,
+                    'data-testid': `icon-${variant}`,
+                  },
+                }}
+              >
                 {icon}
               </IconButton>
             ))}
           </div>
           <span id="external-icon-label">Externally named icon</span>
-          <IconButton aria-labelledby="external-icon-label">{icon}</IconButton>
+          <IconButton
+            slotProps={{
+              root: {
+                'aria-labelledby': 'external-icon-label',
+              },
+            }}
+          >
+            {icon}
+          </IconButton>
         </section>
         <ThemeProvider theme={forest} colorScheme="dark" slotProps={{ root: { 'data-testid': 'icons-dark' } }}>
           <AppBar title="Dark collection" position="static" />
-          <AppBar variant="search" position="static" data-testid="bar-search-dark">
+          <AppBar
+            variant="search"
+            position="static"
+            slotProps={{
+              root: {
+                'data-testid': 'bar-search-dark',
+              },
+            }}
+          >
             <Search label="Dark collection search">
               <p>Dark collection results</p>
             </Search>
           </AppBar>
-          <IconButton aria-label="Dark icon">{icon}</IconButton>
+          <IconButton
+            slotProps={{
+              root: {
+                'aria-label': 'Dark icon',
+              },
+            }}
+          >
+            {icon}
+          </IconButton>
         </ThemeProvider>
         <IconButtonDemo />
         <Link href="/streaming" prefetch={false}>

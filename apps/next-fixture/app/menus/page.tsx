@@ -1,5 +1,4 @@
 import {
-  Button,
   Menu,
   MenuItem,
   MenuDivider,
@@ -9,6 +8,7 @@ import {
   ThemeProvider,
 } from '@flaut-travel/react-md3e';
 import { createTheme } from '@flaut-travel/react-md3e/theme';
+import { ButtonTrigger } from '../../components/button-trigger/button-trigger.component';
 import { MenuDemo } from './menu-demo/menu-demo.component';
 
 const forest = createTheme({ sourceColor: '#386a20', typography: { plainFontFamily: 'Arial, sans-serif' } });
@@ -21,7 +21,14 @@ export default function MenusPage() {
         <h1>Material 3 Expressive menus</h1>
         <section>
           <h2>Server composition</h2>
-          <Menu trigger={<Button>Server menu</Button>} data-testid="server-menu">
+          <Menu
+            trigger={<ButtonTrigger>Server menu</ButtonTrigger>}
+            slotProps={{
+              paper: {
+                'data-testid': 'server-menu',
+              },
+            }}
+          >
             <MenuItem leading="☆" trailing="⌘K">
               Create document
             </MenuItem>
@@ -34,12 +41,22 @@ export default function MenusPage() {
           <section>
             <h2>Vertical menu with gap</h2>
             <Menu
-              trigger={<Button>Vertical menu with gap</Button>}
+              trigger={<ButtonTrigger>Vertical menu with gap</ButtonTrigger>}
               layout="grouped"
-              style={{ width: 216 }}
-              data-testid="gap-menu"
+              slotProps={{
+                paper: {
+                  'style': { width: 216 },
+                  'data-testid': 'gap-menu',
+                },
+              }}
             >
-              <MenuGroup aria-label="Main actions">
+              <MenuGroup
+                slotProps={{
+                  root: {
+                    'aria-label': 'Main actions',
+                  },
+                }}
+              >
                 <MenuItem leading="◎">Item 1</MenuItem>
                 <MenuItem leading="▣" trailing="⌘C">
                   Item 2
@@ -48,18 +65,36 @@ export default function MenusPage() {
                   Item 3
                 </MenuItem>
               </MenuGroup>
-              <MenuGroup aria-label="More actions">
-                <MenuSubmenu label="Item 4" leading="☁" data-testid="gap-submenu">
+              <MenuGroup
+                slotProps={{
+                  root: {
+                    'aria-label': 'More actions',
+                  },
+                }}
+              >
+                <MenuSubmenu
+                  label="Item 4"
+                  leading="☁"
+                  slotProps={{
+                    paper: {
+                      'data-testid': 'gap-submenu',
+                    },
+                  }}
+                >
                   <MenuItem>Send to device</MenuItem>
                   <MenuItem>Copy cloud link</MenuItem>
                 </MenuSubmenu>
               </MenuGroup>
             </Menu>
             <Menu
-              trigger={<Button>Vibrant menu with gap</Button>}
+              trigger={<ButtonTrigger>Vibrant menu with gap</ButtonTrigger>}
               layout="grouped"
               variant="vibrant"
-              data-testid="vibrant-gap-menu"
+              slotProps={{
+                paper: {
+                  'data-testid': 'vibrant-gap-menu',
+                },
+              }}
             >
               <MenuGroup label="View">
                 <MenuCheckboxItem defaultChecked>Show details</MenuCheckboxItem>
@@ -72,7 +107,15 @@ export default function MenusPage() {
         </ThemeProvider>
         <MenuDemo />
         <ThemeProvider colorScheme="dark" slotProps={{ root: { 'data-testid': 'menu-dark-theme' } }}>
-          <Menu trigger={<Button>Dark menu</Button>} variant="vibrant" data-testid="dark-menu">
+          <Menu
+            trigger={<ButtonTrigger>Dark menu</ButtonTrigger>}
+            variant="vibrant"
+            slotProps={{
+              paper: {
+                'data-testid': 'dark-menu',
+              },
+            }}
+          >
             <MenuItem>Dark command</MenuItem>
             <MenuItem selected>Selected destination</MenuItem>
           </Menu>

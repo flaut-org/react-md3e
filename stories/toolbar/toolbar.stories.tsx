@@ -20,16 +20,45 @@ import {
 
 const actions = (
   <>
-    <IconButton aria-label="Undo" variant="standard">
+    <IconButton
+      variant="standard"
+      slotProps={{
+        root: {
+          'aria-label': 'Undo',
+        },
+      }}
+    >
       ↶
     </IconButton>
-    <IconButton aria-label="Redo" variant="standard">
+    <IconButton
+      variant="standard"
+      slotProps={{
+        root: {
+          'aria-label': 'Redo',
+        },
+      }}
+    >
       ↷
     </IconButton>
-    <IconButton aria-label="Bold" variant="tonal" selected>
+    <IconButton
+      variant="tonal"
+      selected
+      slotProps={{
+        root: {
+          'aria-label': 'Bold',
+        },
+      }}
+    >
       B
     </IconButton>
-    <IconButton aria-label="Share" variant="standard">
+    <IconButton
+      variant="standard"
+      slotProps={{
+        root: {
+          'aria-label': 'Share',
+        },
+      }}
+    >
       S
     </IconButton>
   </>
@@ -38,7 +67,15 @@ const meta = {
   title: 'Components/Toolbar',
   component: Toolbar,
   tags: ['autodocs'],
-  args: { 'aria-label': 'Editor actions', 'variant': 'docked', 'children': actions },
+  args: {
+    variant: 'docked',
+    children: actions,
+    slotProps: {
+      root: {
+        'aria-label': 'Editor actions',
+      },
+    },
+  },
   argTypes: {
     color: { control: 'select', options: ['standard', 'vibrant'] },
     variant: { control: 'select', options: ['docked', 'floating'] },
@@ -60,7 +97,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Docked: Story = {};
 export const DockedStandard: Story = { args: { color: 'standard' } };
 export const DockedVibrant: Story = { args: { color: 'vibrant' } };
@@ -71,11 +107,25 @@ export const DockedWithGroupedActions: Story = {
   args: {
     children: (
       <>
-        <IconButton aria-label="Undo" variant="standard">
+        <IconButton
+          variant="standard"
+          slotProps={{
+            root: {
+              'aria-label': 'Undo',
+            },
+          }}
+        >
           ↶
         </IconButton>
         <Divider orientation="vertical" flexItem />
-        <ButtonGroup aria-label="Text styles" variant="standard">
+        <ButtonGroup
+          variant="standard"
+          slotProps={{
+            root: {
+              'aria-label': 'Text styles',
+            },
+          }}
+        >
           <ButtonGroupButton value="bold">Bold</ButtonGroupButton>
           <ButtonGroupButton value="italic">Italic</ButtonGroupButton>
           <ButtonGroupButton value="underline">Underline</ButtonGroupButton>
@@ -104,7 +154,20 @@ export const VerticalFloating: Story = { args: { variant: 'floating', orientatio
 export const FloatingStandard: Story = { args: { variant: 'floating', color: 'standard' } };
 export const FloatingVibrant: Story = { args: { variant: 'floating', color: 'vibrant' } };
 export const HorizontalFloatingWithFab: Story = {
-  args: { variant: 'floating', fab: <Fab aria-label="Create">+</Fab> },
+  args: {
+    variant: 'floating',
+    fab: (
+      <Fab
+        slotProps={{
+          root: {
+            'aria-label': 'Create',
+          },
+        }}
+      >
+        +
+      </Fab>
+    ),
+  },
 };
 export const VerticalFloatingWithFab: Story = {
   args: {
@@ -112,7 +175,17 @@ export const VerticalFloatingWithFab: Story = {
     color: 'vibrant',
     orientation: 'vertical',
     fabPosition: 'start',
-    fab: <Fab aria-label="Create">+</Fab>,
+    fab: (
+      <Fab
+        slotProps={{
+          root: {
+            'aria-label': 'Create',
+          },
+        }}
+      >
+        +
+      </Fab>
+    ),
   },
 };
 export const FloatingWithOverflowMenu: Story = { render: () => <OverflowToolbarExample /> };
@@ -127,27 +200,71 @@ export const MixedComponents: Story = {
     children: (
       <>
         <Tooltip title="Undo">
-          <IconButton variant="standard" aria-label="Undo">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Undo',
+              },
+            }}
+          >
             ↶
           </IconButton>
         </Tooltip>
-        <Checkbox aria-label="Show marks" />
-        <Switch aria-label="Live preview" />
+        <Checkbox
+          slotProps={{
+            root: {
+              'aria-label': 'Show marks',
+            },
+          }}
+        />
+        <Switch
+          slotProps={{
+            root: {
+              'aria-label': 'Live preview',
+            },
+          }}
+        />
         <Divider orientation="vertical" flexItem />
         <Button variant="text">Preview</Button>
       </>
     ),
   },
 };
-export const Rtl: Story = { args: { variant: 'floating', dir: 'rtl' } };
+export const Rtl: Story = {
+  args: {
+    variant: 'floating',
+    slotProps: {
+      root: {
+        'aria-label': 'Editor actions',
+        'dir': 'rtl',
+      },
+    },
+  },
+};
 export const DisabledActions: Story = {
   args: {
     children: (
       <>
-        <IconButton aria-label="Undo" variant="standard">
+        <IconButton
+          variant="standard"
+          slotProps={{
+            root: {
+              'aria-label': 'Undo',
+            },
+          }}
+        >
           ↶
         </IconButton>
-        <IconButton disabled aria-label="Redo" variant="standard">
+        <IconButton
+          disabled
+          variant="standard"
+          slotProps={{
+            root: {
+              'aria-label': 'Redo',
+            },
+          }}
+        >
           ↷
         </IconButton>
         <Button disabled variant="text">

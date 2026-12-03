@@ -1,7 +1,10 @@
-import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
+import type { ComponentPropsWithRef, ElementType, ReactElement, ReactNode } from 'react';
+import type { SlotProps, SlotPropsMap, SlotPropsValue, Slots } from '../../internal/slots/slots.types';
+import type { InputChipProps } from '../chip/chip.types';
 import type {
   TextFieldProps,
   TextFieldSlots,
+  TextFieldSlotProps,
   TextFieldContainerProps,
   TextFieldInputProps,
 } from '../text-field/text-field.types';
@@ -15,16 +18,70 @@ export interface AutocompleteOptionState {
   readonly inputValue: string;
   readonly index: number;
 }
-export type AutocompleteRenderInputParams = TextFieldProps & {
+export type AutocompleteRenderInputParams = Omit<TextFieldProps, 'slots' | 'slotProps'> & {
   readonly id: string;
   readonly InputProps: TextFieldContainerProps;
-  readonly slots: Required<TextFieldSlots>;
-  readonly slotProps: { readonly htmlInput: TextFieldInputProps };
+  readonly slots: TextFieldSlots & Required<Pick<TextFieldSlots, 'input' | 'htmlInput'>>;
+  readonly slotProps: Omit<TextFieldSlotProps, 'htmlInput'> & { readonly htmlInput: TextFieldInputProps };
 };
-export type AutocompleteProps<T, Multiple extends boolean = false> = Omit<
-  ComponentPropsWithRef<'div'>,
-  'onChange' | 'defaultValue' | 'children'
+
+interface AutocompleteSlotElements {
+  readonly root: 'div';
+  readonly listbox: 'div';
+  readonly paper: 'div';
+  readonly popper: 'div';
+  readonly clearIndicator: 'button';
+  readonly popupIndicator: 'button';
+  readonly status: 'div';
+}
+
+export type AutocompleteSlots = Slots<AutocompleteSlotElements> & { readonly chip?: ElementType };
+export type AutocompleteChipSlotProps = SlotProps<'div'> &
+  Pick<
+    InputChipProps,
+    | 'variant'
+    | 'shape'
+    | 'icon'
+    | 'avatar'
+    | 'trailingIcon'
+    | 'deleteIcon'
+    | 'deleteLabel'
+    | 'disableRipple'
+    | 'dragged'
+    | 'onDelete'
+    | 'slotProps'
+  >;
+export type AutocompleteSlotProps<T, Multiple extends boolean = false> = SlotPropsMap<
+  AutocompleteSlotElements,
+  AutocompleteOwnerState<T, Multiple>
 > & {
+  readonly chip?: SlotPropsValue<AutocompleteChipSlotProps, AutocompleteOwnerState<T, Multiple>>;
+};
+export type AutocompleteOwnerState<T, Multiple extends boolean = false> = Omit<
+  AutocompleteProps<T, Multiple>,
+  'slots' | 'slotProps' | 'multiple' | 'value' | 'inputValue' | 'open'
+> & {
+  readonly multiple: boolean;
+  readonly value: AutocompleteValue<T, Multiple>;
+  readonly inputValue: string;
+  readonly open: boolean;
+  readonly variant: NonNullable<TextFieldProps['variant']>;
+  readonly error: boolean;
+  readonly fullWidth: boolean;
+  readonly disabled: boolean;
+  readonly readOnly: boolean;
+  readonly required: boolean;
+  readonly loading: boolean;
+  readonly disableClearable: boolean;
+  readonly clearOnEscape: boolean;
+  readonly selectOnFocus: boolean;
+  readonly autoHighlight: boolean;
+  readonly openOnFocus: boolean;
+  readonly disableListWrap: boolean;
+  readonly filterSelectedOptions: boolean;
+};
+
+export interface AutocompleteProps<T, Multiple extends boolean = false> {
   readonly options: readonly T[];
   readonly multiple?: Multiple;
   readonly value?: AutocompleteValue<NoInfer<T>, Multiple>;
@@ -78,4 +135,6 @@ export type AutocompleteProps<T, Multiple extends boolean = false> = Omit<
   readonly openText?: string;
   readonly closeText?: string;
   readonly container?: HTMLElement | null | (() => HTMLElement | null);
-};
+  readonly slots?: AutocompleteSlots;
+  readonly slotProps?: AutocompleteSlotProps<T, Multiple>;
+}

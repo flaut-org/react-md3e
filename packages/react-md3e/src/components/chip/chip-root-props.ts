@@ -1,44 +1,37 @@
+import { createElement } from 'react';
+import type { ReactNode } from 'react';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { renderSlotElement } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { chipRoot } from './chip.styles';
-import type { ChipProps } from './chip.types';
+import type { ChipOwnerState, ChipProps } from './chip.types';
+
+export function chipOwnerState(
+  props: ChipProps,
+  selected = props.selected ?? props.defaultSelected ?? false,
+): ChipOwnerState {
+  return {
+    kind: props.kind,
+    variant: props.variant ?? 'outlined',
+    shape: props.shape ?? 'standard',
+    selected,
+    disabled: props.disabled ?? false,
+    dragged: props.dragged ?? false,
+    disableRipple: props.disableRipple ?? false,
+    readOnly: props.readOnly ?? false,
+    removable: !props.readOnly && (props.removable ?? Boolean(props.onDelete)),
+  };
+}
 
 /** Shared static attributes; selection and deletion behavior belong to the interaction parts. */
-export function chipRootProps(props: ChipProps, selected = props.selected ?? props.defaultSelected ?? false) {
-  const {
-    kind,
-    label,
-    icon,
-    trailingIcon,
-    avatar,
-    variant = 'outlined',
-    shape = 'standard',
-    disabled = false,
-    dragged = false,
-    readOnly = false,
-    disableRipple,
-    onClick,
-    'selected': controlledSelected,
-    defaultSelected,
-    onSelectedChange,
-    selectedIcon,
-    onDelete,
-    removable = Boolean(onDelete),
-    deleteIcon,
-    deleteLabel,
-    slots,
-    slotProps,
-    type,
-    name,
-    value,
-    form,
-    className,
-    'aria-label': ariaLabel,
-    'aria-labelledby': ariaLabelledBy,
-    ...rootProps
-  } = props;
+export function chipRootProps(props: ChipProps, state = chipOwnerState(props)) {
+  const { kind, label, icon, trailingIcon, avatar } = props;
+  const { variant, shape, selected, disabled, dragged, readOnly, removable } = state;
+  const rootProps = mergeSlotProps<'div'>({ className: chipRoot }, resolveSlotProps(props.slotProps?.root, state));
+  const group = kind === 'input' || removable;
 
   return {
     ...rootProps,
-    'className': [chipRoot, className].filter(Boolean).join(' '),
     'data-md3-chip': '',
     'data-kind': kind,
     'data-variant': variant,
@@ -51,12 +44,14 @@ export function chipRootProps(props: ChipProps, selected = props.selected ?? pro
     'data-avatar': avatar != null,
     'data-leading-icon': icon != null || avatar != null,
     'data-trailing-icon': trailingIcon != null,
-    'role': rootProps.role ?? (kind === 'input' || removable ? 'group' : undefined),
-    'aria-label':
-      kind === 'input' || removable ? (ariaLabel ?? (typeof label === 'string' ? label : undefined)) : undefined,
-    'aria-labelledby': kind === 'input' || removable ? ariaLabelledBy : undefined,
+    'role': group ? 'group' : rootProps.role,
+    'aria-label': rootProps['aria-label'] ?? (group && typeof label === 'string' ? label : undefined),
     'aria-disabled': disabled || undefined,
   };
+}
+
+export function renderChipRoot(props: ChipProps, state: ChipOwnerState, children: ReactNode) {
+  return renderSlotElement(createElement(props.slots?.root ?? 'div', undefined, children), chipRootProps(props, state));
 }
 
 export function validateChip(props: ChipProps) {

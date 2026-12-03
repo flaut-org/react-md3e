@@ -1,10 +1,20 @@
 # BottomSheet
 
+See the [slot contract](../slots/bottom-sheet.md) for existing replacement parts, native prop
+routing and Material UI Drawer adaptations. Panel naming and native attributes use `slotProps.paper`.
+
 MD3 BottomSheet on [Base UI Drawer](https://base-ui.com/react/components/drawer), exported from the
 root and `/bottom-sheet`. BottomSheet and SideSheet share a private Sheet implementation for behavior.
 
 ```tsx
-<BottomSheet aria-label="Passengers" trigger={<Button>Passengers</Button>}>
+<BottomSheet
+  trigger={<Button>Passengers</Button>}
+  slotProps={{
+    paper: {
+      'aria-label': 'Passengers',
+    },
+  }}
+>
   <Typography>Passenger controls</Typography>
 </BottomSheet>
 ```
@@ -32,7 +42,9 @@ Its content scrolls independently. Base UI keyboard handling is scoped inside th
 Surfaces use theme roles surfaceContainerLow/onSurface. Portals inherit the nearest CSS theme scope.
 Triggers render on the server; both modal and standard panel bodies mount through Base UI Portal
 after hydration. This is a behavior boundary, with all appearance CSS compiled at build time.
-CSS transforms follow Base UI swipe geometry and use the same spring curve as other library motion;
+An extracted, registered private offset follows Base UI swipe geometry and uses the same spring
+curve as other library motion. The transform clamps inward offset after interpolation, keeping the
+anchoring edge covered while allowing outward entry/exit travel and swipe-release motion;
 reduced motion disables transitions and forced colors retains contrast. Nested panels and
 Autocomplete compose without closing their parent on the first Escape.
 

@@ -1,5 +1,9 @@
 # Shape
 
+Native DOM props belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/shape.md) for replacement parts,
+owner-state callbacks, native routing and the explicit own-prop contract.
+
 Shape renders the 35 decorative MD3 Expressive silhouettes, including cookies, flowers, clovers,
 hearts and pixel shapes. It is separate from [Surface](surface.md), which owns ordinary surfaces and
 rounded corners, and [Card](card.md), which builds content containers on Surface.
@@ -17,7 +21,15 @@ export function Decorations() {
   return (
     <>
       <Shape variant="cookie9Sided" color="tertiaryContainer" />
-      <Shape variant="flower" size="large" aria-label="Mountain lake illustration">
+      <Shape
+        variant="flower"
+        size="large"
+        slotProps={{
+          root: {
+            'aria-label': 'Mountain lake illustration',
+          },
+        }}
+      >
         <img src="/lake.jpg" alt="" />
       </Shape>
     </>
@@ -30,15 +42,15 @@ from the root and `/shape`. The example works in RSC, server HTML without JS and
 
 ## API and catalog
 
-| Prop                                             | Behavior                                                                                                   |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| `variant`                                        | One of the 35 official silhouettes; default cookie9Sided                                                   |
-| `morph`                                          | Animate variant changes on the same mounted element; default true. False selects the exact static SVG mask |
-| `size`                                           | small 40px, medium 80px or large 120px; default medium                                                     |
-| `color`                                          | Same named container/content pairs as Surface; default primaryContainer/onPrimaryContainer                 |
-| `aria-label` / `aria-labelledby`                 | Names a meaningful illustration and gives the wrapper role img                                             |
-| `children`                                       | Optional noninteractive image, decorative SVG or visual content, clipped by the silhouette                 |
-| `className`, `style`, native div props and `ref` | Apply to the wrapper; role is owned by Shape                                                               |
+| Prop                                               | Behavior                                                                                                   |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `variant`                                          | One of the 35 official silhouettes; default cookie9Sided                                                   |
+| `morph`                                            | Animate variant changes on the same mounted element; default true. False selects the exact static SVG mask |
+| `size`                                             | small 40px, medium 80px or large 120px; default medium                                                     |
+| `color`                                            | Same named container/content pairs as Surface; default primaryContainer/onPrimaryContainer                 |
+| `slotProps.root` aria-label / aria-labelledby      | Names a meaningful illustration and gives the wrapper role img                                             |
+| `children`                                         | Optional noninteractive image, decorative SVG or visual content, clipped by the silhouette                 |
+| `slotProps.root` native div props, class/style/ref | Apply to the wrapper; role is owned by Shape                                                               |
 
 The public shapeVariants readonly catalog uses camelCase versions of the official names:
 
@@ -54,7 +66,7 @@ theme's corner radii change. Static masks preserve the original cubic contours; 
 uses a dense polygon approximation of those same contours, with sharp-corner samples retained.
 
 Sizes are library conveniences rather than MD3 component measurements. Use a compiled class or
-native style for custom dimensions. The default aspect ratio is 1:1. SVG masking scales with the
+`slotProps.root.style` for custom dimensions. The default aspect ratio is 1:1. SVG masking scales with the
 box; use equal dimensions to preserve the standard silhouette. Direct img children fill the box
 with object-fit cover. Direct SVG children occupy 40% of the box and inherit the paired foreground.
 Theme color-scheme and container/onContainer roles inherit through ordinary CSS.
@@ -90,8 +102,23 @@ export function FavoriteIllustration() {
 
   return (
     <>
-      <Shape variant={favorite ? 'heart' : 'circle'} aria-label="Favorite illustration" />
-      <Button onClick={() => setFavorite((selected) => !selected)}>Change shape</Button>
+      <Shape
+        variant={favorite ? 'heart' : 'circle'}
+        slotProps={{
+          root: {
+            'aria-label': 'Favorite illustration',
+          },
+        }}
+      />
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setFavorite((selected) => !selected),
+          },
+        }}
+      >
+        Change shape
+      </Button>
     </>
   );
 }

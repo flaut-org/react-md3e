@@ -1,5 +1,4 @@
 import './standard.generated.css';
-
 import Link from 'next/link';
 import { Button, ThemeProvider } from '@flaut-travel/react-md3e';
 import { createTheme } from '@flaut-travel/react-md3e/theme';
@@ -17,7 +16,15 @@ export default function MotionPage() {
       <ThemeProvider
         slotProps={{ root: { 'className': 'standard-motion-static', 'data-testid': 'static-standard-motion' } }}
       >
-        <Button data-testid="static-motion-button">Build-time standard motion</Button>
+        <Button
+          slotProps={{
+            root: {
+              'data-testid': 'static-motion-button',
+            },
+          }}
+        >
+          Build-time standard motion
+        </Button>
       </ThemeProvider>
       <MotionDemo themes={themes} />
       <Link href="/">Back to components</Link>

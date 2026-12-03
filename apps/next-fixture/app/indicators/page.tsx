@@ -13,9 +13,32 @@ export default function IndicatorsPage() {
         <section>
           <h2>Loading</h2>
           <div className="fixture-row">
-            <LoadingIndicator aria-label="Loading results" data-testid="server-loading" />
-            <LoadingIndicator variant="contained" aria-label="Contained loading" data-testid="contained-loading" />
-            <LoadingIndicator value={50} aria-label="Loading preview" data-testid="determinate-loading" />
+            <LoadingIndicator
+              slotProps={{
+                root: {
+                  'aria-label': 'Loading results',
+                  'data-testid': 'server-loading',
+                },
+              }}
+            />
+            <LoadingIndicator
+              variant="contained"
+              slotProps={{
+                root: {
+                  'aria-label': 'Contained loading',
+                  'data-testid': 'contained-loading',
+                },
+              }}
+            />
+            <LoadingIndicator
+              value={50}
+              slotProps={{
+                root: {
+                  'aria-label': 'Loading preview',
+                  'data-testid': 'determinate-loading',
+                },
+              }}
+            />
           </div>
         </section>
         <section>
@@ -26,36 +49,56 @@ export default function IndicatorsPage() {
               <ProgressIndicator
                 value={35}
                 appearance={appearance}
-                aria-label={`${appearance} linear progress`}
-                data-testid={`${appearance}-linear`}
+                slotProps={{
+                  root: {
+                    'aria-label': `${appearance} linear progress`,
+                    'data-testid': `${appearance}-linear`,
+                  },
+                }}
               />
               <div className="fixture-row">
                 <ProgressIndicator
                   type="circular"
                   value={35}
                   appearance={appearance}
-                  aria-label={`${appearance} circular progress`}
-                  data-testid={`${appearance}-circular`}
+                  slotProps={{
+                    root: {
+                      'aria-label': `${appearance} circular progress`,
+                      'data-testid': `${appearance}-circular`,
+                    },
+                  }}
                 />
                 <ProgressIndicator
                   type="circular"
                   appearance={appearance}
-                  aria-label={`${appearance} circular loading`}
-                  data-testid={`${appearance}-circular-indeterminate`}
+                  slotProps={{
+                    root: {
+                      'aria-label': `${appearance} circular loading`,
+                      'data-testid': `${appearance}-circular-indeterminate`,
+                    },
+                  }}
                 />
                 <ProgressIndicator
                   type="circular"
                   value={60}
                   appearance={appearance}
                   thickness={8}
-                  aria-label={`${appearance} thick circular progress`}
+                  slotProps={{
+                    root: {
+                      'aria-label': `${appearance} thick circular progress`,
+                    },
+                  }}
                 />
               </div>
               <ProgressIndicator
                 appearance={appearance}
                 thickness={8}
-                aria-label={`${appearance} thick linear loading`}
-                data-testid={`${appearance}-linear-indeterminate`}
+                slotProps={{
+                  root: {
+                    'aria-label': `${appearance} thick linear loading`,
+                    'data-testid': `${appearance}-linear-indeterminate`,
+                  },
+                }}
               />
             </div>
           ))}
@@ -63,15 +106,65 @@ export default function IndicatorsPage() {
         <IndicatorDemo />
         <ThemeProvider theme={theme} colorScheme="dark" slotProps={{ root: { 'data-testid': 'dark-indicator-theme' } }}>
           <h2>Dark theme and RTL</h2>
-          <LoadingIndicator variant="contained" aria-label="Dark loading" data-testid="dark-loading" />
-          <ProgressIndicator value={30} dir="rtl" aria-label="RTL progress" data-testid="rtl-progress" />
+          <LoadingIndicator
+            variant="contained"
+            slotProps={{
+              root: {
+                'aria-label': 'Dark loading',
+                'data-testid': 'dark-loading',
+              },
+            }}
+          />
+          <ProgressIndicator
+            value={30}
+            slotProps={{
+              root: {
+                'dir': 'rtl',
+                'aria-label': 'RTL progress',
+                'data-testid': 'rtl-progress',
+              },
+            }}
+          />
         </ThemeProvider>
         <section>
           <h2>Boundaries and custom range</h2>
-          <ProgressIndicator value={0} aria-label="Empty progress" data-testid="empty-progress" />
-          <ProgressIndicator value={100} aria-label="Complete progress" data-testid="complete-progress" />
-          <ProgressIndicator value={25} min={10} max={50} aria-label="Custom range" data-testid="custom-range" />
-          <LoadingIndicator aria-hidden data-testid="decorative-loading" />
+          <ProgressIndicator
+            value={0}
+            slotProps={{
+              root: {
+                'aria-label': 'Empty progress',
+                'data-testid': 'empty-progress',
+              },
+            }}
+          />
+          <ProgressIndicator
+            value={100}
+            slotProps={{
+              root: {
+                'aria-label': 'Complete progress',
+                'data-testid': 'complete-progress',
+              },
+            }}
+          />
+          <ProgressIndicator
+            value={25}
+            min={10}
+            max={50}
+            slotProps={{
+              root: {
+                'aria-label': 'Custom range',
+                'data-testid': 'custom-range',
+              },
+            }}
+          />
+          <LoadingIndicator
+            slotProps={{
+              root: {
+                'aria-hidden': true,
+                'data-testid': 'decorative-loading',
+              },
+            }}
+          />
         </section>
         <Link href="/streaming">Streamed indicators</Link>
         <Link href="/">Back to components</Link>

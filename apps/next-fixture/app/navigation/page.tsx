@@ -16,7 +16,15 @@ async function StreamedDestination() {
   });
 
   return (
-    <NavigationItem value="streamed" icon="◇" data-testid="streamed-navigation-item">
+    <NavigationItem
+      value="streamed"
+      icon="◇"
+      slotProps={{
+        root: {
+          'data-testid': 'streamed-navigation-item',
+        },
+      }}
+    >
       Streamed destination
     </NavigationItem>
   );
@@ -30,10 +38,14 @@ export default function NavigationPage() {
         <section>
           <h2>Server composition</h2>
           <NavigationBar
-            aria-label="Server navigation"
             defaultValue="home"
             iconPosition="top"
-            data-testid="server-navigation"
+            slotProps={{
+              root: {
+                'aria-label': 'Server navigation',
+                'data-testid': 'server-navigation',
+              },
+            }}
           >
             <NavigationItem value="home" icon="⌂">
               Home
@@ -45,7 +57,16 @@ export default function NavigationPage() {
               <StreamedDestination />
             </Suspense>
           </NavigationBar>
-          <NavigationBar aria-label="Baseline bar" variant="baseline" defaultValue={0} data-testid="baseline-bar">
+          <NavigationBar
+            variant="baseline"
+            defaultValue={0}
+            slotProps={{
+              root: {
+                'aria-label': 'Baseline bar',
+                'data-testid': 'baseline-bar',
+              },
+            }}
+          >
             <NavigationItem value={0} icon="⌂">
               Home
             </NavigationItem>
@@ -55,7 +76,15 @@ export default function NavigationPage() {
           </NavigationBar>
         </section>
         <section style={{ display: 'flex', blockSize: 420, overflowX: 'auto' }}>
-          <NavigationRail aria-label="Server rail" defaultValue="home" data-testid="server-rail">
+          <NavigationRail
+            defaultValue="home"
+            slotProps={{
+              root: {
+                'aria-label': 'Server rail',
+                'data-testid': 'server-rail',
+              },
+            }}
+          >
             <NavigationItem value="home" icon="⌂">
               Home
             </NavigationItem>
@@ -64,10 +93,14 @@ export default function NavigationPage() {
             </NavigationItem>
           </NavigationRail>
           <NavigationRail
-            aria-label="Baseline rail"
             appearance="baseline"
             defaultValue="home"
-            data-testid="baseline-rail"
+            slotProps={{
+              root: {
+                'aria-label': 'Baseline rail',
+                'data-testid': 'baseline-rail',
+              },
+            }}
           >
             <NavigationItem value="home" icon="⌂">
               Home
@@ -78,10 +111,14 @@ export default function NavigationPage() {
           </NavigationRail>
           <NavigationDrawer
             variant="standard"
-            aria-label="Server drawer"
             header="Mail"
             defaultValue="inbox"
-            data-testid="server-drawer"
+            slotProps={{
+              root: {
+                'aria-label': 'Server drawer',
+                'data-testid': 'server-drawer',
+              },
+            }}
           >
             <NavigationItem value="inbox" icon="▣" badge="24">
               Inbox
@@ -94,7 +131,15 @@ export default function NavigationPage() {
         <NavigationDemo />
       </ThemeProvider>
       <ThemeProvider colorScheme="dark" slotProps={{ root: { 'dir': 'rtl', 'data-testid': 'dark-navigation' } }}>
-        <NavigationBar aria-label="Dark RTL navigation" defaultValue="home" iconPosition="start">
+        <NavigationBar
+          defaultValue="home"
+          iconPosition="start"
+          slotProps={{
+            root: {
+              'aria-label': 'Dark RTL navigation',
+            },
+          }}
+        >
           <NavigationItem value="home" icon="⌂">
             Home
           </NavigationItem>

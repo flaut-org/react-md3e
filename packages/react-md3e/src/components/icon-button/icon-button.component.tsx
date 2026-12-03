@@ -2,10 +2,14 @@
 
 import { Button as BaseButton } from '@base-ui/react/button';
 import { mergeProps } from '@base-ui/react/merge-props';
+import { createElement } from 'react';
 import { useRipple } from '../../internal/hooks/use-ripple.hook';
 import { rippleSurface } from '../../internal/ripple/ripple.styles';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { registerSlotComponent, slotRender } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { iconButtonRoot, iconButtonContainer, iconButtonIcon } from './icon-button.styles';
-import type { IconButtonProps } from './icon-button.types';
+import type { IconButtonOwnerState, IconButtonProps } from './icon-button.types';
 
 export function IconButton({
   variant = 'filled',
@@ -15,28 +19,30 @@ export function IconButton({
   selected,
   disabled = false,
   disableRipple = false,
-  type = 'button',
-  className,
   children,
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
-  ...props
+  slots,
+  slotProps,
 }: IconButtonProps) {
+  const ownerState: IconButtonOwnerState = { variant, size, shape, width, selected, disabled, disableRipple };
+  const rootSlotProps = resolveSlotProps(slotProps?.root, ownerState);
+  const rootProps = mergeSlotProps<'button'>({ className: iconButtonRoot }, rootSlotProps);
+  const Root = slots?.root;
   const { ref: rippleRef, handlers } = useRipple(disabled || disableRipple);
 
-  if (!ariaLabel?.trim() && !ariaLabelledBy?.trim()) {
-    throw new TypeError('IconButton requires a non-empty aria-label or aria-labelledby.');
+  if (!rootProps['aria-label']?.trim() && !rootProps['aria-labelledby']?.trim()) {
+    throw new TypeError('IconButton requires a non-empty aria-label or aria-labelledby in slotProps.root.');
   }
 
   return (
     <BaseButton
-      {...mergeProps<'button'>(handlers, props)}
-      type={type}
+      {...mergeProps<'button'>(handlers, rootProps)}
+      type={rootProps.type ?? 'button'}
       disabled={disabled}
-      aria-label={ariaLabel}
-      aria-labelledby={ariaLabelledBy}
+      aria-disabled={disabled || undefined}
       aria-pressed={selected}
-      className={[iconButtonRoot, className].filter(Boolean).join(' ')}
+      role="button"
+      nativeButton={!Root || Root === 'button' || typeof Root !== 'string'}
+      render={slotRender(Root ? createElement(Root) : undefined)}
       data-md3-icon-button=""
       data-variant={variant}
       data-size={size}
@@ -50,3 +56,5 @@ export function IconButton({
     </BaseButton>
   );
 }
+
+registerSlotComponent(IconButton, 'root', { selectedFromPressed: true });

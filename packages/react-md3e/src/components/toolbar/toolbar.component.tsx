@@ -1,6 +1,9 @@
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { ToolbarBehavior } from './toolbar-behavior/toolbar-behavior.component';
 import { toolbarRoot, toolbarControls, toolbarSurface, toolbarRegion, toolbarFab } from './toolbar.styles';
-import type { ToolbarProps } from './toolbar.types';
+import type { ToolbarOwnerState, ToolbarProps } from './toolbar.types';
 
 /** Server-owned layout and tokens; behavior is an independent, optional client boundary. */
 export function Toolbar({
@@ -28,10 +31,8 @@ export function Toolbar({
   scrollThreshold = 40,
   keyboardNavigation = true,
   loopFocus = true,
-  className,
-  'aria-label': label,
-  'aria-labelledby': labelledBy,
-  ...props
+  slots,
+  slotProps,
 }: ToolbarProps) {
   const initialExpanded = expanded ?? defaultExpanded;
   const interactive = keyboardNavigation || scrollBehavior !== 'none' || expanded !== undefined || !!onExpandedChange;
@@ -46,9 +47,31 @@ export function Toolbar({
   ) : (
     leading
   );
+  const ownerState: ToolbarOwnerState = {
+    variant,
+    color,
+    orientation,
+    position,
+    placement,
+    align,
+    fullWidth: variant === 'docked' && fullWidth,
+    shape,
+    dense,
+    elevation: variant === 'floating' ? elevation : 0,
+    fabPosition,
+    expanded: initialExpanded,
+    keyboardNavigation,
+    loopFocus,
+    scrollBehavior,
+    scrollThreshold,
+    hasFab,
+    hasPrimary,
+  };
+  const rootProps = mergeSlotProps<'div'>({ className: toolbarRoot }, resolveSlotProps(slotProps?.root, ownerState));
+  const { 'aria-label': label, 'aria-labelledby': labelledBy } = rootProps;
 
   if (!label?.trim() && !labelledBy?.trim()) {
-    throw new TypeError('Toolbar requires a non-empty aria-label or aria-labelledby.');
+    throw new TypeError('Toolbar requires a non-empty aria-label or aria-labelledby in slotProps.root.');
   }
 
   if (variant === 'docked' && orientation !== 'horizontal') {
@@ -67,104 +90,136 @@ export function Toolbar({
     throw new TypeError('Toolbar scrollThreshold must be a positive finite number.');
   }
 
+  const surfaceProps = mergeSlotProps<'div'>(
+    { className: toolbarSurface },
+    resolveSlotProps(slotProps?.surface, ownerState),
+  );
+  const controlsProps = mergeSlotProps<'div'>(
+    { className: toolbarControls },
+    resolveSlotProps(slotProps?.controls, ownerState),
+  );
   const content = (
     <>
-      <div
-        className={toolbarSurface}
-        data-md3-toolbar-surface=""
-        data-md3-toolbar-collapsible={hasFab ? '' : undefined}
-        data-has-primary={hasPrimary}
-        inert={hasFab && !initialExpanded}
-      >
-        {(leadingContent != null || hasPrimary) && (
-          <div
-            className={toolbarRegion}
-            data-md3-toolbar-region="leading"
-            data-md3-toolbar-collapsible=""
-            inert={!initialExpanded}
-          >
-            {leadingContent}
-          </div>
-        )}
-        {!hasPrimary && children != null && (
-          <div
-            className={toolbarRegion}
-            data-md3-toolbar-region="middle"
-            data-md3-toolbar-collapsible=""
-            inert={!initialExpanded}
-          >
-            {children}
-          </div>
-        )}
-        {hasPrimary && (
-          <div className={toolbarRegion} data-md3-toolbar-region="primary" data-md3-toolbar-persistent="">
-            {primaryAction}
-          </div>
-        )}
-        {trailing != null && (
-          <div
-            className={toolbarRegion}
-            data-md3-toolbar-region="trailing"
-            data-md3-toolbar-collapsible=""
-            inert={!initialExpanded}
-          >
-            {trailing}
-          </div>
-        )}
-      </div>
-      {hasFab && (
-        <div className={toolbarFab} data-md3-toolbar-fab="" data-md3-toolbar-persistent="">
-          {fab}
-        </div>
+      {createSlotElement(
+        slots?.surface ?? 'div',
+        {
+          ...surfaceProps,
+          'data-md3-toolbar-surface': '',
+          'data-md3-toolbar-collapsible': hasFab ? '' : undefined,
+          'data-has-primary': hasPrimary,
+          'inert': hasFab && !initialExpanded,
+        },
+        (leadingContent != null || hasPrimary) &&
+          createSlotElement(
+            slots?.leading ?? 'div',
+            {
+              ...mergeSlotProps<'div'>({ className: toolbarRegion }, resolveSlotProps(slotProps?.leading, ownerState)),
+              'data-md3-toolbar-region': 'leading',
+              'data-md3-toolbar-collapsible': '',
+              'inert': !initialExpanded,
+            },
+            leadingContent,
+          ),
+        !hasPrimary &&
+          children != null &&
+          createSlotElement(
+            slots?.middle ?? 'div',
+            {
+              ...mergeSlotProps<'div'>({ className: toolbarRegion }, resolveSlotProps(slotProps?.middle, ownerState)),
+              'data-md3-toolbar-region': 'middle',
+              'data-md3-toolbar-collapsible': '',
+              'inert': !initialExpanded,
+            },
+            children,
+          ),
+        hasPrimary &&
+          createSlotElement(
+            slots?.primaryAction ?? 'div',
+            {
+              ...mergeSlotProps<'div'>(
+                { className: toolbarRegion },
+                resolveSlotProps(slotProps?.primaryAction, ownerState),
+              ),
+              'data-md3-toolbar-region': 'primary',
+              'data-md3-toolbar-persistent': '',
+            },
+            primaryAction,
+          ),
+        trailing != null &&
+          createSlotElement(
+            slots?.trailing ?? 'div',
+            {
+              ...mergeSlotProps<'div'>({ className: toolbarRegion }, resolveSlotProps(slotProps?.trailing, ownerState)),
+              'data-md3-toolbar-region': 'trailing',
+              'data-md3-toolbar-collapsible': '',
+              'inert': !initialExpanded,
+            },
+            trailing,
+          ),
       )}
+      {hasFab &&
+        createSlotElement(
+          slots?.fab ?? 'div',
+          {
+            ...mergeSlotProps<'div'>({ className: toolbarFab }, resolveSlotProps(slotProps?.fab, ownerState)),
+            'data-md3-toolbar-fab': '',
+            'data-md3-toolbar-persistent': '',
+          },
+          fab,
+        )}
     </>
   );
   const attributes = {
-    'className': toolbarControls,
+    ...controlsProps,
     'data-md3-toolbar-controls': '',
     'data-expanded': initialExpanded,
     'aria-label': label,
     'aria-labelledby': labelledBy,
+    'aria-orientation': undefined,
   } as const;
 
-  return (
-    <div
-      {...props}
-      className={[toolbarRoot, className].filter(Boolean).join(' ')}
-      data-md3-toolbar=""
-      data-variant={variant}
-      data-color={color}
-      data-orientation={orientation}
-      data-position={position}
-      data-placement={placement}
-      data-align={align}
-      data-full-width={variant === 'docked' && fullWidth}
-      data-shape={shape}
-      data-dense={dense}
-      data-elevation={variant === 'floating' ? elevation : 0}
-      data-fab-position={fabPosition}
-      data-has-fab={hasFab}
-    >
-      {interactive ? (
-        <ToolbarBehavior
-          {...attributes}
-          orientation={orientation}
-          keyboardNavigation={keyboardNavigation}
-          loopFocus={loopFocus}
-          expanded={expanded}
-          defaultExpanded={defaultExpanded}
-          onExpandedChange={onExpandedChange}
-          scrollBehavior={scrollBehavior}
-          scrollTarget={scrollTarget}
-          scrollThreshold={scrollThreshold}
-        >
-          {content}
-        </ToolbarBehavior>
-      ) : (
-        <div {...attributes} role="group">
-          {content}
-        </div>
-      )}
-    </div>
+  return createSlotElement(
+    slots?.root ?? 'div',
+    {
+      ...rootProps,
+      'role': undefined,
+      'aria-label': undefined,
+      'aria-labelledby': undefined,
+      'aria-orientation': undefined,
+      'data-md3-toolbar': '',
+      'data-variant': variant,
+      'data-color': color,
+      'data-orientation': orientation,
+      'data-position': position,
+      'data-placement': placement,
+      'data-align': align,
+      'data-full-width': variant === 'docked' && fullWidth,
+      'data-shape': shape,
+      'data-dense': dense,
+      'data-elevation': variant === 'floating' ? elevation : 0,
+      'data-fab-position': fabPosition,
+      'data-has-fab': hasFab,
+    },
+    interactive ? (
+      <ToolbarBehavior
+        nativeProps={attributes}
+        root={slots?.controls}
+        orientation={orientation}
+        keyboardNavigation={keyboardNavigation}
+        loopFocus={loopFocus}
+        expanded={expanded}
+        defaultExpanded={defaultExpanded}
+        onExpandedChange={onExpandedChange}
+        scrollBehavior={scrollBehavior}
+        scrollTarget={scrollTarget}
+        scrollThreshold={scrollThreshold}
+      >
+        {content}
+      </ToolbarBehavior>
+    ) : (
+      createSlotElement(slots?.controls ?? 'div', { ...attributes, role: 'group', tabIndex: undefined }, content)
+    ),
   );
 }
+
+registerSlotComponent(Toolbar, 'root');

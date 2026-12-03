@@ -1,5 +1,9 @@
 # Typography
 
+Native DOM props belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/typography.md) for replacement parts,
+owner-state callbacks, native routing and the explicit own-prop contract.
+
 Typography renders native or custom React elements with precompiled MD3 text styles. The component
 has no hooks, theme context, client directive or style calculation. A static RSC use needs no
 component hydration; a consumer client component can use normal native events and React 19 refs.
@@ -32,15 +36,15 @@ Import the component/types from the package root or `/typography`; precompiled C
 
 ## API
 
-| Prop                                                  | Default     | Meaning                                                                   |
-| ----------------------------------------------------- | ----------- | ------------------------------------------------------------------------- |
-| `variant`                                             | `bodyLarge` | One of 15 MD3 roles below, or `inherit`                                   |
-| `component`                                           | `span`      | HTML tag or custom React component; independent of visual variant         |
-| `emphasized`                                          | false       | Select the role's emphasized token set; has no effect for variant inherit |
-| `color`                                               | `inherit`   | Any named MD3 ColorRole or inherited content color                        |
-| `align`                                               | `inherit`   | start, end, left, right, center, justify, inherit                         |
-| `noWrap`                                              | false       | white-space nowrap, hidden overflow and ellipsis                          |
-| `className`, `style`, `children`, native props, `ref` | —           | Forwarded to the chosen component; native attributes/ref types follow it  |
+| Prop                                                       | Default     | Meaning                                                                   |
+| ---------------------------------------------------------- | ----------- | ------------------------------------------------------------------------- |
+| `variant`                                                  | `bodyLarge` | One of 15 MD3 roles below, or `inherit`                                   |
+| `component`                                                | `span`      | HTML tag or custom React component; independent of visual variant         |
+| `emphasized`                                               | false       | Select the role's emphasized token set; has no effect for variant inherit |
+| `color`                                                    | `inherit`   | Any named MD3 ColorRole or inherited content color                        |
+| `align`                                                    | `inherit`   | start, end, left, right, center, justify, inherit                         |
+| `noWrap`                                                   | false       | white-space nowrap, hidden overflow and ellipsis                          |
+| `children`, `slotProps.root` native props, class/style/ref | —           | Forwarded to the chosen component; native attributes/ref types follow it  |
 
 The five visual role families are display, headline, title, body and label, each in Large/Medium/Small:
 `displayLarge` through `labelSmall`. Legacy MUI h1/body1/caption variants are intentionally absent.
@@ -49,7 +53,7 @@ Emphasized is a separate boolean, rather than another set of variant names.
 The component resets its own margin to zero and inherits color/alignment by default. It does not
 apply paragraph spacing, automatic heading levels, ARIA roles or tab stops. Use native h1–h6 in the
 appropriate document hierarchy; label styles do not automatically create an HTML label. Choose
-component="label" and htmlFor when labeling an input. A custom component must forward className and
+component="label" and slotProps.root.htmlFor when labeling an input. A custom component must forward className and
 applicable attributes/ref to its DOM node; its own RSC/client boundary still applies.
 
 Font family, size, line-height, weight and tracking come from the selected visual style. Changing

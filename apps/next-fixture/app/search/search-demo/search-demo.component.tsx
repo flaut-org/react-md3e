@@ -37,7 +37,6 @@ export function SearchDemo() {
           }}
         >
           <Search
-            ref={rootRef}
             inputRef={barRef}
             viewInputRef={viewRef}
             viewProps={{ id: 'destination-search-view', ref: popupRef }}
@@ -56,19 +55,34 @@ export function SearchDemo() {
             loading={loading}
             statusText={`${matches.length} destinations`}
             emptyText="No destinations found"
+            slotProps={{
+              root: {
+                ref: rootRef,
+              },
+            }}
           >
             {!loading &&
               (matches.length ? (
-                <List aria-label="Destinations">
+                <List
+                  slotProps={{
+                    root: {
+                      'aria-label': 'Destinations',
+                    },
+                  }}
+                >
                   {matches.map((city) => (
                     <ListItem
                       key={city}
                       primary={
                         <Button
                           variant="text"
-                          onClick={() => {
-                            setQuery(city);
-                            setOpen(false);
+                          slotProps={{
+                            root: {
+                              onClick: () => {
+                                setQuery(city);
+                                setOpen(false);
+                              },
+                            },
                           }}
                         >
                           {city}
@@ -83,16 +97,27 @@ export function SearchDemo() {
             <Button variant="text" disabled>
               Unavailable destination
             </Button>
-            <Button variant="text" onClick={() => setLoading((next) => !next)}>
+            <Button
+              variant="text"
+              slotProps={{
+                root: {
+                  onClick: () => setLoading((next) => !next),
+                },
+              }}
+            >
               Toggle loading
             </Button>
             <Button
               variant="text"
-              onClick={() => {
-                rootRef.current?.setAttribute('data-ref-checked', 'true');
-                barRef.current?.setAttribute('data-ref-checked', 'true');
-                viewRef.current?.setAttribute('data-ref-checked', 'true');
-                popupRef.current?.setAttribute('data-ref-checked', 'true');
+              slotProps={{
+                root: {
+                  onClick: () => {
+                    rootRef.current?.setAttribute('data-ref-checked', 'true');
+                    barRef.current?.setAttribute('data-ref-checked', 'true');
+                    viewRef.current?.setAttribute('data-ref-checked', 'true');
+                    popupRef.current?.setAttribute('data-ref-checked', 'true');
+                  },
+                },
               }}
             >
               Check search refs
@@ -104,8 +129,24 @@ export function SearchDemo() {
         <p data-testid="search-close-reason">{closeReason}</p>
         <p data-testid="search-submitted">{submitted}</p>
         <p data-testid="search-form-value">{formValue}</p>
-        <Button onClick={() => setOpen(true)}>Open search from code</Button>
-        <Button onClick={() => setQuery('Rome')}>Set query from code</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setOpen(true),
+            },
+          }}
+        >
+          Open search from code
+        </Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setQuery('Rome'),
+            },
+          }}
+        >
+          Set query from code
+        </Button>
       </section>
       <section data-testid="standalone-search">
         <h2>Standalone bar and native form</h2>
@@ -116,8 +157,24 @@ export function SearchDemo() {
           }}
         >
           <SearchBar label="Standalone search" name="q" defaultValue="Initial query" />
-          <Button type="submit">Submit standalone</Button>
-          <Button type="reset">Reset standalone</Button>
+          <Button
+            slotProps={{
+              root: {
+                type: 'submit',
+              },
+            }}
+          >
+            Submit standalone
+          </Button>
+          <Button
+            slotProps={{
+              root: {
+                type: 'reset',
+              },
+            }}
+          >
+            Reset standalone
+          </Button>
         </form>
         <SearchBar label="Read-only search" readOnly defaultValue="Paris" />
         <SearchBar label="Disabled search" disabled defaultValue="Rome" />
@@ -129,7 +186,15 @@ export function SearchDemo() {
           <Search label="Retained search" name="q" defaultValue="Initial" keepMounted>
             <TextField label="Retained note" defaultValue="My note" />
           </Search>
-          <Button type="reset">Reset retained</Button>
+          <Button
+            slotProps={{
+              root: {
+                type: 'reset',
+              },
+            }}
+          >
+            Reset retained
+          </Button>
         </form>
       </section>
       <section>
@@ -143,7 +208,15 @@ export function SearchDemo() {
             }
           }}
         >
-          <Button onClick={() => setProtectedView(false)}>Allow outside close</Button>
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setProtectedView(false),
+              },
+            }}
+          >
+            Allow outside close
+          </Button>
         </Search>
       </section>
       <section>
@@ -157,7 +230,14 @@ export function SearchDemo() {
         <Search label="Nested controls search">
           <Autocomplete label="Result filter" options={['Paris', 'Rome']} />
         </Search>
-        <Search label="RTL search" dir="rtl">
+        <Search
+          label="RTL search"
+          slotProps={{
+            root: {
+              dir: 'rtl',
+            },
+          }}
+        >
           <Button variant="text">نتيجة البحث</Button>
         </Search>
         <div ref={hostRef} data-testid="search-custom-container" />

@@ -16,21 +16,59 @@ export function OverlayStress() {
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Open booking</Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setOpen(true),
+          },
+        }}
+      >
+        Open booking
+      </Button>
       <Dialog open={open} onClose={() => setOpen(false)} role="dialog">
         <DialogTitle>Booking</DialogTitle>
         <DialogContent>
           <DatePicker label="Departure" variant="docked" today="2024-02-29" referenceDate="2024-02-29" />
-          <Popover trigger={<Button>More options</Button>} aria-label="Options">
-            <Popover trigger={<Button>Nested options</Button>} aria-label="Nested options">
+          <Popover
+            trigger={<Button>More options</Button>}
+            slotProps={{
+              paper: {
+                'aria-label': 'Options',
+              },
+            }}
+          >
+            <Popover
+              trigger={<Button>Nested options</Button>}
+              slotProps={{
+                paper: {
+                  'aria-label': 'Nested options',
+                },
+              }}
+            >
               <TextField label="Note" />
-              <Button onClick={() => setExpanded(!expanded)}>Change content</Button>
+              <Button
+                slotProps={{
+                  root: {
+                    onClick: () => setExpanded(!expanded),
+                  },
+                }}
+              >
+                Change content
+              </Button>
               {expanded && <p>Додаткові побажання для подорожі з пересадкою та розміщення всієї родини поруч.</p>}
               <PopoverClose>Close nested</PopoverClose>
             </Popover>
             <PopoverClose>Close options</PopoverClose>
           </Popover>
-          <Button onClick={() => setOpen(false)}>Close booking</Button>
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setOpen(false),
+              },
+            }}
+          >
+            Close booking
+          </Button>
         </DialogContent>
       </Dialog>
     </>

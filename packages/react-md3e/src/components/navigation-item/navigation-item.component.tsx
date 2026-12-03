@@ -3,29 +3,22 @@
 import { createElement, useContext } from 'react';
 import type { ComponentPropsWithRef, ElementType, KeyboardEvent, MouseEvent, ReactElement } from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
-import { mergeProps } from '@base-ui/react/merge-props';
 import { useRipple } from '../../internal/hooks/use-ripple.hook';
-import { rippleSurface } from '../../internal/ripple/ripple.styles';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent, slotRender } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { NavigationSelectionContext } from '../navigation/contexts/navigation.context';
+import { NavigationItemContent } from './navigation-item-content/navigation-item-content.component';
 import { moveNavigationFocus } from './navigation-item-focus';
-import {
-  navigationItem,
-  navigationItemSurface,
-  navigationItemIndicator,
-  navigationItemIcon,
-  navigationItemInlineLabel,
-  navigationItemBottomLabel,
-  navigationItemBadge,
-  navigationItemFocus,
-  navigationItemInlineFocus,
-} from './navigation-item.styles';
-import type { NavigationItemProps, NavigationItemLinkProps } from './navigation-item.types';
+import { navigationItem } from './navigation-item.styles';
+import type { NavigationItemLinkProps, NavigationItemOwnerState, NavigationItemProps } from './navigation-item.types';
 
 export function NavigationItem(props: NavigationItemLinkProps): ReactElement;
 export function NavigationItem<C extends ElementType = 'button'>(props: NavigationItemProps<C>): ReactElement;
 
 export function NavigationItem<C extends ElementType = 'button'>({
   component,
+  href,
   value,
   selected,
   label,
@@ -35,61 +28,52 @@ export function NavigationItem<C extends ElementType = 'button'>({
   children,
   disabled = false,
   disableRipple = false,
-  className,
-  ...props
+  slots,
+  slotProps,
 }: NavigationItemProps<C> | NavigationItemLinkProps) {
   const selection = useContext(NavigationSelectionContext);
-  const active = selected ?? (value !== undefined && selection?.value === value);
+  const active = Boolean(selected ?? (value !== undefined && selection?.value === value));
   const { ref: rippleRef, handlers } = useRipple(disabled || disableRipple);
   const text = label ?? children;
-  const link = ('href' in props && typeof props.href === 'string') || component === 'a';
-
-  const names: readonly unknown[] = [props['aria-label'], props['aria-labelledby']];
+  const link = typeof href === 'string' || component === 'a';
+  const ownerState: NavigationItemOwnerState = {
+    value,
+    selected: active,
+    disabled,
+    disableRipple,
+    label: text,
+    icon,
+    selectedIcon,
+    badge,
+    children,
+    component,
+    href,
+    link,
+  };
+  const rootProps = resolveSlotProps(slotProps?.root, ownerState);
+  const Root = slots?.root ?? component;
+  const names: readonly unknown[] = [rootProps?.['aria-label'], rootProps?.['aria-labelledby']];
   const named = names.some((name) => typeof name === 'string' && name.trim());
-  const labelValue: unknown = text;
 
-  if ((labelValue == null || (typeof labelValue === 'string' && !labelValue.trim())) && !named) {
-    throw new TypeError('An icon-only NavigationItem requires a non-empty aria-label or aria-labelledby.');
+  if ((text == null || (typeof text === 'string' && !text.trim())) && !named) {
+    throw new TypeError(
+      'An icon-only NavigationItem requires a non-empty aria-label or aria-labelledby in slotProps.root.',
+    );
   }
 
   const attributes = {
-    'className': [navigationItem, className].filter(Boolean).join(' '),
+    'className': navigationItem,
     'data-md3-navigation-item': '',
-    'data-selected': Boolean(active),
+    'data-selected': active,
     'data-with-icon': icon != null || selectedIcon != null,
     'data-with-label': text != null,
     'data-ripple': disableRipple ? 'disabled' : 'enabled',
     'aria-current': active ? 'page' : undefined,
+    'aria-pressed': undefined,
+    'aria-disabled': undefined,
   } as const;
   const content = (
-    <>
-      <span className={navigationItemFocus} data-md3-navigation-focus-ring="" aria-hidden="true" />
-      <span className={navigationItemSurface} data-md3-navigation-surface="">
-        <span className={navigationItemInlineFocus} data-md3-navigation-inline-focus-ring="" aria-hidden="true" />
-        <span className={navigationItemIndicator} data-md3-navigation-indicator="" aria-hidden="true" />
-        <span ref={rippleRef} className={rippleSurface} aria-hidden="true" />
-        {(icon != null || selectedIcon != null) && (
-          <span className={navigationItemIcon} data-md3-navigation-icon="" aria-hidden="true">
-            {active ? (selectedIcon ?? icon) : (icon ?? selectedIcon)}
-          </span>
-        )}
-        {text != null && (
-          <span className={navigationItemInlineLabel} data-md3-navigation-inline-label="">
-            <span>{text}</span>
-          </span>
-        )}
-        {badge != null && (
-          <span className={navigationItemBadge} data-md3-navigation-badge="">
-            {badge}
-          </span>
-        )}
-      </span>
-      {text != null && (
-        <span className={navigationItemBottomLabel} data-md3-navigation-bottom-label="" aria-hidden="true">
-          <span>{text}</span>
-        </span>
-      )}
-    </>
+    <NavigationItemContent ownerState={ownerState} slots={slots} slotProps={slotProps} rippleRef={rippleRef} />
   );
 
   function select(event: MouseEvent<HTMLElement>) {
@@ -111,14 +95,17 @@ export function NavigationItem<C extends ElementType = 'button'>({
   }
 
   if (link) {
-    const nativeProps: ComponentPropsWithRef<'a'> = mergeProps<'a'>(handlers, props as ComponentPropsWithRef<'a'>);
+    const nativeProps = mergeSlotProps<'a'>(handlers, rootProps);
+    const mergedProps = mergeSlotProps<'a'>(attributes, nativeProps);
 
-    return createElement(
-      component ?? 'a',
+    return createSlotElement(
+      Root ?? 'a',
       {
-        ...nativeProps,
+        ...mergedProps,
         ...attributes,
-        'href': disabled ? undefined : nativeProps.href,
+        'className': mergedProps.className,
+        'href': disabled ? undefined : (href ?? nativeProps.href),
+        'type': undefined,
         'role': disabled ? 'link' : undefined,
         'aria-disabled': disabled || undefined,
         'tabIndex': disabled ? -1 : nativeProps.tabIndex,
@@ -149,16 +136,19 @@ export function NavigationItem<C extends ElementType = 'button'>({
     );
   }
 
-  const nativeProps = mergeProps<'button'>(handlers, props as ComponentPropsWithRef<'button'>);
+  const nativeProps = mergeSlotProps<'button'>(handlers, rootProps as ComponentPropsWithRef<'button'>);
+  const mergedProps = mergeSlotProps<'button'>(attributes, nativeProps);
 
   return (
     <BaseButton
-      {...nativeProps}
+      {...mergedProps}
       {...attributes}
+      className={mergedProps.className}
+      role={undefined}
       type="button"
       disabled={disabled}
-      nativeButton={!component || component === 'button' || typeof component !== 'string'}
-      render={component ? createElement(component) : undefined}
+      nativeButton={!Root || Root === 'button' || typeof Root !== 'string'}
+      render={slotRender(Root ? createElement(Root) : undefined)}
       onClick={(event) => {
         nativeProps.onClick?.(event);
         select(event);
@@ -175,3 +165,5 @@ export function NavigationItem<C extends ElementType = 'button'>({
     </BaseButton>
   );
 }
+
+registerSlotComponent(NavigationItem);

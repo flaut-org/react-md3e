@@ -57,7 +57,10 @@ const styles = {
     '--_indicator-outline': `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
     '--_indicator-mark': color('surface'),
   },
-  '@media (prefers-reduced-motion: reduce)': { 'transition': 'none', '&::after': { transition: 'none' } },
+  '@media (prefers-reduced-motion: reduce)': {
+    'transition': 'none',
+    "&[data-indicator='radio']::after": { transition: 'none' },
+  },
   '@media (forced-colors: active)': {
     'forcedColorAdjust': 'none',
     '--_indicator-outline': 'CanvasText',

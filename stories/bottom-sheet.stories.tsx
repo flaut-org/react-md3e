@@ -7,21 +7,24 @@ const frame: Decorator = (Story) => (
     <Story />
   </main>
 );
-
 const meta = {
   title: 'Components/BottomSheet',
   component: BottomSheet,
   tags: ['autodocs'],
   decorators: [frame],
   args: {
-    'aria-label': 'Passengers',
-    'trigger': <Button>Open passengers</Button>,
-    'header': (
+    trigger: <Button>Open passengers</Button>,
+    header: (
       <Typography component="h2" variant="titleLarge">
         Passengers
       </Typography>
     ),
-    'children': <TextField label="Passenger note" />,
+    children: <TextField label="Passenger note" />,
+    slotProps: {
+      paper: {
+        'aria-label': 'Passengers',
+      },
+    },
   },
 } satisfies Meta<typeof BottomSheet>;
 

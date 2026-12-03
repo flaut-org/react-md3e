@@ -106,7 +106,6 @@ import { Button as StandaloneButton } from '@flaut-travel/react-md3e/button';
 import { AppBar as StandaloneAppBar } from '@flaut-travel/react-md3e/app-bar';
 import { IconButton as StandaloneIconButton } from '@flaut-travel/react-md3e/icon-button';
 import { createTheme, themeToCss } from '@flaut-travel/react-md3e/theme';
-
 import { Tabs, TabList, Tab, TabPanel } from '@flaut-travel/react-md3e/tabs';
 import { NavigationBar, NavigationItem } from '@flaut-travel/react-md3e/navigation-bar';
 import { NavigationRail } from '@flaut-travel/react-md3e/navigation-rail';
@@ -127,7 +126,14 @@ export const consumer = {
   Chip,
   ChipSet,
   chipProps: { kind: 'filter', label: 'Nonstop', shape: 'expressive', defaultSelected: true } satisfies ChipProps,
-  chipSetProps: { 'aria-label': 'Fare filters', 'orientation': 'horizontal' } satisfies ChipSetProps,
+  chipSetProps: {
+    orientation: 'horizontal',
+    slotProps: {
+      root: {
+        'aria-label': 'Fare filters',
+      },
+    },
+  } satisfies ChipSetProps,
   Switch,
   Slider,
   sliderProps: { label: 'Volume', value: 40, size: 'small', marks: true } satisfies SliderProps,
@@ -158,7 +164,15 @@ export const consumer = {
   } satisfies SplitButtonProps,
   SegmentedButton,
   ButtonSegment,
-  segmentedProps: { 'aria-label': 'View', 'defaultValue': 'week', 'name': 'view' } satisfies SegmentedButtonProps,
+  segmentedProps: {
+    defaultValue: 'week',
+    name: 'view',
+    slotProps: {
+      root: {
+        'aria-label': 'View',
+      },
+    },
+  } satisfies SegmentedButtonProps,
   segmentProps: { value: 'week', icon: '▦' } satisfies ButtonSegmentProps,
   BottomSheet,
   SideSheet,
@@ -171,13 +185,46 @@ export const consumer = {
     placement: 'bottom-start',
   } satisfies TooltipProps,
   collapsibleProps: { defaultOpen: true, keepMounted: true } satisfies CollapsibleProps,
-  groupProps: { 'selectionMode': 'multiple', 'value': ['one'], 'aria-label': 'Options' } satisfies ButtonGroupProps,
-  bottomProps: { 'aria-label': 'Options', 'showDragHandle': true, 'variant': 'modal' } satisfies BottomSheetProps,
-  sideProps: { 'aria-label': 'Options', 'anchor': 'start', 'variant': 'standard' } satisfies SideSheetProps,
+  groupProps: {
+    selectionMode: 'multiple',
+    value: ['one'],
+    slotProps: {
+      root: {
+        'aria-label': 'Options',
+      },
+    },
+  } satisfies ButtonGroupProps,
+  bottomProps: {
+    showDragHandle: true,
+    variant: 'modal',
+    slotProps: {
+      paper: {
+        'aria-label': 'Options',
+      },
+    },
+  } satisfies BottomSheetProps,
+  sideProps: {
+    anchor: 'start',
+    variant: 'standard',
+    slotProps: {
+      paper: {
+        'aria-label': 'Options',
+      },
+    },
+  } satisfies SideSheetProps,
   snackbarProps: { message: 'Saved', autoHideDuration: 6000 } satisfies SnackbarProps,
   linkProps: { href: '/articles', loading: true } satisfies ButtonLinkProps,
   Typography,
-  typographyProps: { variant: 'bodyLarge', emphasized: true, component: 'a', href: '/' } satisfies TypographyProps<'a'>,
+  typographyProps: {
+    variant: 'bodyLarge',
+    emphasized: true,
+    component: 'a',
+    slotProps: {
+      root: {
+        href: '/',
+      },
+    },
+  } satisfies TypographyProps<'a'>,
   typographyTokenRole: 'bodyLargeEmphasized' satisfies TypographyTokenRole,
   Search,
   SearchBar,
@@ -195,7 +242,6 @@ export const consumer = {
   surfaceProps: { shape: 'largeIncreased', elevation: 2, color: 'primaryContainer' } satisfies SurfaceProps,
   shapeProps: { variant: 'flower', color: 'tertiaryContainer' } satisfies ShapeProps,
   cardProps: { variant: 'elevated' } satisfies CardProps,
-
   Popover,
   PopoverClose,
   popoverPlacement: 'bottom-start' satisfies PopoverPlacement,
@@ -225,7 +271,15 @@ export const consumer = {
   avatarProps: { src: '/avatar.svg', alt: 'Alex', size: 'medium', variant: 'circular' } satisfies AvatarProps,
   List,
   ListItem,
-  listProps: { 'selectionMode': 'single', 'aria-label': 'Language', 'defaultValue': 'en' } satisfies ListProps,
+  listProps: {
+    selectionMode: 'single',
+    defaultValue: 'en',
+    slotProps: {
+      root: {
+        'aria-label': 'Language',
+      },
+    },
+  } satisfies ListProps,
   listItemProps: { value: 'en', primary: 'English', leadingKind: 'icon' } satisfies ListItemProps,
   listAction: { href: '/journey', target: '_blank' } satisfies ListItemActionProps,
   listExpansion: { content: 'Nested content', defaultOpen: true } satisfies ListItemExpansionProps,
@@ -240,7 +294,15 @@ export const consumer = {
   StandaloneAppBar,
   StandaloneIconButton,
   appBarProps: { variant: 'largeFlexible', position: 'sticky' } satisfies AppBarProps,
-  iconButtonProps: { 'aria-label': 'Save', 'children': '★', 'width': 'wide' } satisfies IconButtonProps,
+  iconButtonProps: {
+    children: '★',
+    width: 'wide',
+    slotProps: {
+      root: {
+        'aria-label': 'Save',
+      },
+    },
+  } satisfies IconButtonProps,
   Button,
   StandaloneButton,
   ThemeProvider,
@@ -248,10 +310,8 @@ export const consumer = {
   providerProps,
   css: themeToCss(theme, { selector: '.brand' }),
 };
-
 // @ts-expect-error Public types must remain precise through package declarations.
 export const invalidVariant: ButtonProps = { variant: 'contained' };
-
 export const motionScheme: MotionScheme = 'standard';
 export const motionTheme = createTheme({ motionScheme });
 export const spring: MotionSpring = motionTheme.motion.fast.spatial;
@@ -261,10 +321,8 @@ export const motionProvider: ThemeProviderProps = { theme: motionTheme };
 export const invalidMotionScheme: MotionScheme = 'tonalSpot';
 // @ts-expect-error Motion schemes accept the two MD3 presets.
 export const invalidMotionTheme = createTheme({ motionScheme: 'legacy' });
-
 export const loadingModule = import('@flaut-travel/react-md3e/loading-indicator');
 export const progressModule = import('@flaut-travel/react-md3e/progress-indicator');
-
 export const menuModule = import('@flaut-travel/react-md3e/menu');
 export type {
   MenuProps,
@@ -273,9 +331,7 @@ export type {
   MenuRadioGroupProps,
   MenuSubmenuProps,
 } from '@flaut-travel/react-md3e';
-
 export type { MenuLayout } from '@flaut-travel/react-md3e/menu';
-
 export const fabModule = import('@flaut-travel/react-md3e/fab');
 export const extendedFabModule = import('@flaut-travel/react-md3e/extended-fab');
 export const fabMenuModule = import('@flaut-travel/react-md3e/fab-menu');
@@ -296,42 +352,53 @@ export type {
 export type { FabProps as StandaloneFabProps } from '@flaut-travel/react-md3e/fab';
 export type { ExtendedFabProps as StandaloneExtendedFabProps } from '@flaut-travel/react-md3e/extended-fab';
 export type { FabMenuProps as StandaloneFabMenuProps } from '@flaut-travel/react-md3e/fab-menu';
-
 export const tabsProps: TabsProps = { variant: 'primary', defaultValue: 'one' };
 export const tabValue: TabValue = 1;
-
 export const tabsParts = [Tabs, TabList, Tab, TabPanel];
-
 export const navigationBarProps: NavigationBarProps = {
-  'aria-label': 'Primary',
-  'iconPosition': 'auto',
-  'defaultValue': 'home',
+  iconPosition: 'auto',
+  defaultValue: 'home',
+  slotProps: {
+    root: {
+      'aria-label': 'Primary',
+    },
+  },
 };
 export const navigationRailProps: NavigationRailProps = {
-  'aria-label': 'Primary',
-  'expanded': true,
-  'indicator': 'fullWidth',
+  expanded: true,
+  indicator: 'fullWidth',
+  slotProps: {
+    root: {
+      'aria-label': 'Primary',
+    },
+  },
 };
 export const navigationDrawerProps: NavigationDrawerProps = {
-  'aria-label': 'Primary',
-  'variant': 'modal',
-  'defaultOpen': true,
+  variant: 'modal',
+  defaultOpen: true,
+  slotProps: {
+    root: {
+      'aria-label': 'Primary',
+    },
+  },
 };
 export const navigationItemProps: NavigationItemProps = { value: 'home', label: 'Home' };
 export const navigationLinkProps: NavigationItemLinkProps = { href: '/', selected: true, label: 'Home' };
 export const navigationValue: NavigationValue = 0;
 export const navigationParts = [NavigationBar, NavigationRail, NavigationDrawer, NavigationItem];
-
 export const toolbarProps: ToolbarProps = {
-  'aria-label': 'Document commands',
-  'variant': 'floating',
-  'color': 'vibrant',
-  'orientation': 'vertical',
-  'elevation': 0,
+  variant: 'floating',
+  color: 'vibrant',
+  orientation: 'vertical',
+  elevation: 0,
+  slotProps: {
+    root: {
+      'aria-label': 'Document commands',
+    },
+  },
 };
 export const overflowActions: readonly ToolbarOverflowAction[] = [];
 export const toolbarParts = [Toolbar, ToolbarOverflow];
-
 export const dateFieldProps: DateFieldProps<'iso'> = { valueFormat: 'iso', format: 'yyyy-MM-dd' };
 export const dateRangeFieldProps: DateRangeFieldProps = { fieldType: 'multi-input' };
 export const datePickerProps: DatePickerProps = { variant: 'modal', defaultMode: 'input' };

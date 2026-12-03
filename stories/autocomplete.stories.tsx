@@ -31,7 +31,17 @@ export const AutoHighlight: Story = { args: { autoHighlight: true, openOnFocus: 
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'Paris' } };
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'Paris' } };
 export const Error: Story = { args: { error: true, helperText: 'Choose a destination' } };
-export const RightToLeft: Story = { args: { dir: 'rtl', label: 'الوجهة', options: ['القاهرة', 'عمان'] } };
+export const RightToLeft: Story = {
+  args: {
+    label: 'الوجهة',
+    options: ['القاهرة', 'عمان'],
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
+};
 export const Multiple: Story = {
   render: () => (
     <Autocomplete
@@ -109,6 +119,5 @@ function AsyncExample() {
 }
 
 export const AsyncSearch: Story = { render: () => <AsyncExample /> };
-
 export const SelectOnFocus: Story = { args: { defaultValue: 'Paris', selectOnFocus: true } };
 export const ClearOnEscape: Story = { args: { defaultValue: 'Paris', clearOnEscape: true } };

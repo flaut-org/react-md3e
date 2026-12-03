@@ -1,4 +1,5 @@
 import type { ComponentPropsWithRef, ReactNode, Ref } from 'react';
+import type { SlotPropsMap, Slots } from '../../../internal/slots/slots.types';
 
 export type SearchChangeReason = 'input' | 'clear';
 export type SearchInputProps = Omit<
@@ -15,7 +16,25 @@ export type SearchInputProps = Omit<
   | 'role'
   | 'placeholder'
 >;
-export interface SearchBarProps extends Omit<ComponentPropsWithRef<'div'>, 'onChange' | 'defaultValue' | 'children'> {
+interface SearchBarElements {
+  readonly root: 'div';
+  readonly input: 'input';
+  readonly leading: 'span';
+  readonly trailing: 'span';
+  readonly clearButton: 'button';
+}
+
+export type SearchBarSlots = Slots<SearchBarElements>;
+export interface SearchBarOwnerState extends Omit<SearchBarProps, 'slots' | 'slotProps'> {
+  readonly value: string;
+  readonly disabled: boolean;
+  readonly readOnly: boolean;
+  readonly fullWidth: boolean;
+  readonly disableClearable: boolean;
+}
+export type SearchBarSlotProps = SlotPropsMap<SearchBarElements, SearchBarOwnerState>;
+
+export interface SearchBarProps {
   readonly label: string;
   readonly placeholder?: string | undefined;
   readonly value?: string | undefined;
@@ -32,5 +51,8 @@ export interface SearchBarProps extends Omit<ComponentPropsWithRef<'div'>, 'onCh
   readonly disableClearable?: boolean | undefined;
   readonly clearText?: string | undefined;
   readonly inputRef?: Ref<HTMLInputElement> | undefined;
+  /** Compatibility input attributes; slotProps.input takes precedence and composes handlers. */
   readonly inputProps?: SearchInputProps | undefined;
+  readonly slots?: SearchBarSlots;
+  readonly slotProps?: SearchBarSlotProps;
 }

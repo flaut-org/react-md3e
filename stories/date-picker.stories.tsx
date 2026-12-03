@@ -23,7 +23,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
 export const Filled: Story = { args: { slotProps: { textField: { variant: 'filled' } } } };
 export const Outlined: Story = { args: { slotProps: { textField: { variant: 'outlined' } } } };
@@ -40,7 +39,16 @@ export const Validation: Story = {
 };
 export const Ukrainian: Story = { args: { locale: 'uk-UA', label: 'Дата вильоту', defaultValue: '2024-02-29' } };
 export const RightToLeft: Story = {
-  args: { locale: 'ar-EG', dir: 'rtl', variant: 'modal', defaultValue: '2024-02-29' },
+  args: {
+    locale: 'ar-EG',
+    variant: 'modal',
+    defaultValue: '2024-02-29',
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
 };
 export const MonthYearViews: Story = { args: { views: ['year', 'month', 'day'], openTo: 'year' } };
 
@@ -80,7 +88,15 @@ function ControlledOpening() {
         onClose={() => setOpen(false)}
         today="2024-02-29"
       />
-      <Button onClick={() => setOpen(true)}>Open picker</Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setOpen(true),
+          },
+        }}
+      >
+        Open picker
+      </Button>
     </>
   );
 }
@@ -92,12 +108,28 @@ function InsideDialog() {
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Booking</Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setOpen(true),
+          },
+        }}
+      >
+        Booking
+      </Button>
       <Dialog open={open} onClose={() => setOpen(false)} role="dialog">
         <DialogTitle>Booking dates</DialogTitle>
         <DialogContent>
           <DatePicker label="Departure" variant="docked" today="2024-02-29" />
-          <Button onClick={() => setOpen(false)}>Done</Button>
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setOpen(false),
+              },
+            }}
+          >
+            Done
+          </Button>
         </DialogContent>
       </Dialog>
     </>
@@ -126,8 +158,24 @@ function DateForm() {
       }}
     >
       <DatePicker label="Departure" name="departure" required today="2024-02-29" />
-      <Button type="submit">Submit</Button>
-      <Button type="reset">Reset</Button>
+      <Button
+        slotProps={{
+          root: {
+            type: 'submit',
+          },
+        }}
+      >
+        Submit
+      </Button>
+      <Button
+        slotProps={{
+          root: {
+            type: 'reset',
+          },
+        }}
+      >
+        Reset
+      </Button>
       <output>{result}</output>
     </form>
   );

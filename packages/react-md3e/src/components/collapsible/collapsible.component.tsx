@@ -2,8 +2,31 @@
 
 import { useId } from 'react';
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import {
+  createSlotElement,
+  getSlotElementId,
+  registerSlotComponent,
+  renderSlotElement,
+} from '../../internal/slots/render-slot-element';
 import { collapsiblePanel, collapsibleContent } from './collapsible.styles';
-import type { CollapsibleProps } from './collapsible.types';
+import type { CollapsibleOwnerState, CollapsibleProps } from './collapsible.types';
+
+function disclosureAttributes(state: {
+  readonly open: boolean;
+  readonly disabled: boolean;
+  readonly transitionStatus?: 'idle' | 'starting' | 'ending' | undefined;
+}) {
+  return {
+    'data-open': state.open ? '' : undefined,
+    'data-closed': state.open ? undefined : '',
+    'data-disabled': state.disabled ? '' : undefined,
+    'data-starting-style': state.transitionStatus === 'starting' ? '' : undefined,
+    'data-ending-style': state.transitionStatus === 'ending' ? '' : undefined,
+  };
+}
 
 export function Collapsible({
   open,
@@ -14,18 +37,16 @@ export function Collapsible({
   keepMounted = false,
   panelProps = {},
   children,
-  ...props
+  slots = {},
+  slotProps = {},
 }: CollapsibleProps) {
   const generatedId = useId();
-  const triggerId = `${props.id ?? generatedId}-trigger`;
 
   return (
     <BaseCollapsible.Root
-      {...props}
       open={open}
       defaultOpen={defaultOpen}
       disabled={disabled}
-      data-md3-collapsible=""
       onOpenChange={(next, details) => {
         const prevented = details.event.defaultPrevented;
 
@@ -33,18 +54,87 @@ export function Collapsible({
           details.cancel();
         }
       }}
-    >
-      {trigger && <BaseCollapsible.Trigger id={triggerId} render={trigger} />}
-      <BaseCollapsible.Panel
-        {...panelProps}
-        keepMounted={keepMounted}
-        className={[collapsiblePanel, panelProps.className].filter(Boolean).join(' ')}
-        data-md3-collapsible-panel=""
-        role={panelProps.role ?? (trigger ? 'region' : undefined)}
-        aria-labelledby={panelProps['aria-labelledby'] ?? (trigger ? triggerId : undefined)}
-      >
-        <div className={collapsibleContent}>{children}</div>
-      </BaseCollapsible.Panel>
-    </BaseCollapsible.Root>
+      render={(rootAttributes, state) => {
+        const ownerState: CollapsibleOwnerState = { open: state.open, disabled: state.disabled, keepMounted };
+        const rootProps = resolveSlotProps(slotProps.root, ownerState);
+        const triggerProps = trigger ? resolveSlotProps(slotProps.trigger, ownerState) : undefined;
+        const wrapperSlotProps = resolveSlotProps(slotProps.wrapper, ownerState);
+        const wrapperProps = mergeSlotProps<'div'>(panelProps, wrapperSlotProps);
+        const wrapperRef = mergeSlotRefs(panelProps.ref, wrapperSlotProps?.ref);
+        const triggerId = triggerProps?.id ?? getSlotElementId(trigger) ?? `${rootProps?.id ?? generatedId}-trigger`;
+        const labelledBy =
+          wrapperProps['aria-labelledby'] ??
+          (wrapperProps['aria-label'] === undefined && trigger ? triggerId : undefined);
+
+        return createSlotElement(
+          slots.root ?? 'div',
+          {
+            ...mergeSlotProps<'div'>(rootAttributes, rootProps),
+            ...disclosureAttributes(state),
+            'ref': mergeSlotRefs(rootAttributes.ref, rootProps?.ref),
+            'data-md3-collapsible': '',
+          },
+          <>
+            {trigger && (
+              <BaseCollapsible.Trigger
+                id={triggerId}
+                disabled={state.disabled || triggerProps?.disabled}
+                render={(attributes) =>
+                  renderSlotElement(trigger, {
+                    ...mergeSlotProps<'button'>(attributes, triggerProps),
+                    'ref': mergeSlotRefs(attributes.ref, triggerProps?.ref),
+                    'id': triggerId,
+                    'disabled': state.disabled || triggerProps?.disabled,
+                    'aria-expanded': state.open,
+                    'aria-controls': state.open ? wrapperProps.id || attributes['aria-controls'] : undefined,
+                    'data-panel-open': state.open ? '' : undefined,
+                    'data-disabled': state.disabled || triggerProps?.disabled ? '' : undefined,
+                    'data-starting-style': state.transitionStatus === 'starting' ? '' : undefined,
+                    'data-ending-style': state.transitionStatus === 'ending' ? '' : undefined,
+                  })
+                }
+              />
+            )}
+            <BaseCollapsible.Panel
+              id={wrapperProps.id}
+              keepMounted={keepMounted}
+              className={collapsiblePanel}
+              style={wrapperProps.style}
+              render={(attributes, panelState) =>
+                createSlotElement(
+                  slots.wrapper ?? 'div',
+                  {
+                    ...mergeSlotProps<'div'>(attributes, wrapperProps),
+                    ...disclosureAttributes(panelState),
+                    'ref': mergeSlotRefs(attributes.ref, wrapperRef),
+                    'id': attributes.id,
+                    'hidden': attributes.hidden,
+                    // Retain Base UI's temporary initial-open animation suppression after user styles.
+                    'style': attributes.style,
+                    'role': wrapperProps.role ?? (trigger ? 'region' : undefined),
+                    'aria-labelledby': labelledBy,
+                    'data-md3-collapsible-panel': '',
+                  },
+                  createSlotElement(
+                    slots.wrapperInner ?? 'div',
+                    mergeSlotProps<'div'>(
+                      { className: collapsibleContent },
+                      resolveSlotProps(slotProps.wrapperInner, {
+                        ...ownerState,
+                        open: panelState.open,
+                        disabled: panelState.disabled,
+                      }),
+                    ),
+                    children,
+                  ),
+                )
+              }
+            />
+          </>,
+        );
+      }}
+    />
   );
 }
+
+registerSlotComponent(Collapsible);

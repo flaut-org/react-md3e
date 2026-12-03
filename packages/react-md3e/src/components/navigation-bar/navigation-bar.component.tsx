@@ -1,22 +1,54 @@
 import { Navigation } from '../navigation/navigation.component';
 import { navigationBar } from './navigation-bar.styles';
-import type { NavigationBarProps } from './navigation-bar.types';
+import type { NavigationBarOwnerState, NavigationBarProps } from './navigation-bar.types';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 
 export function NavigationBar({
   variant = 'flexible',
   iconPosition = 'auto',
   position = 'static',
-  className,
-  ...props
+  children,
+  value,
+  defaultValue,
+  onChange,
+  slots,
+  slotProps,
 }: NavigationBarProps) {
+  const resolvedIconPosition = variant === 'baseline' ? 'top' : iconPosition;
+  const ownerState: NavigationBarOwnerState = {
+    children,
+    value,
+    defaultValue,
+    onChange,
+    variant,
+    iconPosition: resolvedIconPosition,
+    position,
+  };
+  const rootProps = mergeSlotProps<'nav'>({ className: navigationBar }, resolveSlotProps(slotProps?.root, ownerState));
+  const itemsProps = resolveSlotProps(slotProps?.items, ownerState);
+
   return (
     <Navigation
-      {...props}
       kind="bar"
-      className={[navigationBar, className].filter(Boolean).join(' ')}
-      data-variant={variant}
-      data-icon-position={variant === 'baseline' ? 'top' : iconPosition}
-      data-position={position}
-    />
+      value={value}
+      defaultValue={defaultValue}
+      onChange={onChange}
+      slots={slots}
+      slotProps={{
+        root: {
+          ...rootProps,
+          'data-variant': variant,
+          'data-icon-position': resolvedIconPosition,
+          'data-position': position,
+        },
+        ...(itemsProps ? { items: itemsProps } : {}),
+      }}
+    >
+      {children}
+    </Navigation>
   );
 }
+
+registerSlotComponent(NavigationBar, 'root');

@@ -34,7 +34,14 @@ export function ToolbarDemo() {
     id: label,
     priority: index === 0 ? 2 : 0,
     control: (
-      <Button variant="text" onClick={() => setCount((value) => value + 1)}>
+      <Button
+        variant="text"
+        slotProps={{
+          root: {
+            onClick: () => setCount((value) => value + 1),
+          },
+        }}
+      >
         {label === 'Share' && longLabel ? 'Share with everyone' : label}
       </Button>
     ),
@@ -49,23 +56,63 @@ export function ToolbarDemo() {
           Before toolbar
         </a>
         <Toolbar
-          aria-label="Editor tools"
-          data-testid="editor-toolbar"
           leading={<Button variant="text">Undo</Button>}
           trailing={<TextField label="Editor search" defaultValue="Search text" />}
+          slotProps={{
+            root: {
+              'aria-label': 'Editor tools',
+              'data-testid': 'editor-toolbar',
+            },
+          }}
         >
           <Tooltip title="Strong emphasis">
-            <IconButton variant="tonal" selected aria-label="Bold">
+            <IconButton
+              variant="tonal"
+              selected
+              slotProps={{
+                root: {
+                  'aria-label': 'Bold',
+                },
+              }}
+            >
               B
             </IconButton>
           </Tooltip>
-          <IconButton variant="standard" aria-label="Unavailable" disabled>
+          <IconButton
+            variant="standard"
+            disabled
+            slotProps={{
+              root: {
+                'aria-label': 'Unavailable',
+              },
+            }}
+          >
             ×
           </IconButton>
           <Divider orientation="vertical" flexItem />
-          <Checkbox aria-label="Show marks" />
-          <Switch aria-label="Live preview" />
-          <Slider label="Editor zoom" defaultValue={50} style={{ width: 140 }} />
+          <Checkbox
+            slotProps={{
+              root: {
+                'aria-label': 'Show marks',
+              },
+            }}
+          />
+          <Switch
+            slotProps={{
+              root: {
+                'aria-label': 'Live preview',
+              },
+            }}
+          />
+          <Slider
+            label="Editor zoom"
+            defaultValue={50}
+            slotProps={{
+              root: {
+                style: { width: 140 },
+              },
+            }}
+          />
           <select aria-label="Font family">
             <option>Sans serif</option>
             <option>Serif</option>
@@ -80,14 +127,19 @@ export function ToolbarDemo() {
       </section>
       <section>
         <h2>Controlled expansion</h2>
-        <Button data-testid="toggle-expanded" onClick={() => setExpanded((value) => !value)}>
+        <Button
+          slotProps={{
+            root: {
+              'data-testid': 'toggle-expanded',
+              'onClick': () => setExpanded((value) => !value),
+            },
+          }}
+        >
           Toggle expanded
         </Button>
         <Toolbar
           variant="floating"
           color="vibrant"
-          aria-label="Expandable tools"
-          data-testid="controlled-toolbar"
           expanded={expanded}
           scrollBehavior="collapse"
           scrollTarget={() => collapseScroll.current}
@@ -104,37 +156,87 @@ export function ToolbarDemo() {
           }}
           primaryAction={
             <IconButton
-              aria-label="Toggle tools"
-              aria-expanded={expanded}
-              onClick={() => setExpanded((value) => !value)}
+              slotProps={{
+                root: {
+                  'aria-label': 'Toggle tools',
+                  'aria-expanded': expanded,
+                  'onClick': () => setExpanded((value) => !value),
+                },
+              }}
             >
               +
             </IconButton>
           }
+          slotProps={{
+            root: {
+              'aria-label': 'Expandable tools',
+              'data-testid': 'controlled-toolbar',
+            },
+          }}
         >
-          <IconButton variant="standard" aria-label="Edit">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Edit',
+              },
+            }}
+          >
             E
           </IconButton>
-          <IconButton variant="tonal" selected aria-label="Selected tool">
+          <IconButton
+            variant="tonal"
+            selected
+            slotProps={{
+              root: {
+                'aria-label': 'Selected tool',
+              },
+            }}
+          >
             S
           </IconButton>
           <Button variant="text">Export</Button>
         </Toolbar>
         <Toolbar
           variant="floating"
-          aria-label="Expandable FAB tools"
-          data-testid="fab-toolbar"
           expanded={expanded}
           fab={
-            <Fab aria-label="Create document" onClick={() => setCount((value) => value + 1)}>
+            <Fab
+              slotProps={{
+                root: {
+                  'aria-label': 'Create document',
+                  'onClick': () => setCount((value) => value + 1),
+                },
+              }}
+            >
               +
             </Fab>
           }
+          slotProps={{
+            root: {
+              'aria-label': 'Expandable FAB tools',
+              'data-testid': 'fab-toolbar',
+            },
+          }}
         >
-          <IconButton variant="standard" aria-label="Cut">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Cut',
+              },
+            }}
+          >
             C
           </IconButton>
-          <IconButton variant="standard" aria-label="Paste">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Paste',
+              },
+            }}
+          >
             P
           </IconButton>
         </Toolbar>
@@ -143,35 +245,100 @@ export function ToolbarDemo() {
           color="vibrant"
           orientation="vertical"
           fabPosition="start"
-          aria-label="Vertical FAB tools"
-          data-testid="vertical-fab-toolbar"
           expanded={expanded}
-          fab={<Fab aria-label="Add page">+</Fab>}
+          fab={
+            <Fab
+              slotProps={{
+                root: {
+                  'aria-label': 'Add page',
+                },
+              }}
+            >
+              +
+            </Fab>
+          }
+          slotProps={{
+            root: {
+              'aria-label': 'Vertical FAB tools',
+              'data-testid': 'vertical-fab-toolbar',
+            },
+          }}
         >
-          <IconButton variant="standard" aria-label="Pen">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Pen',
+              },
+            }}
+          >
             P
           </IconButton>
-          <IconButton variant="tonal" selected aria-label="Eraser">
+          <IconButton
+            variant="tonal"
+            selected
+            slotProps={{
+              root: {
+                'aria-label': 'Eraser',
+              },
+            }}
+          >
             E
           </IconButton>
-          <IconButton variant="standard" aria-label="Select region">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Select region',
+              },
+            }}
+          >
             S
           </IconButton>
         </Toolbar>
       </section>
       <section>
         <h2>Parent size and dynamic actions</h2>
-        <Button data-testid="resize-toolbar" onClick={() => setWide((value) => !value)}>
+        <Button
+          slotProps={{
+            root: {
+              'data-testid': 'resize-toolbar',
+              'onClick': () => setWide((value) => !value),
+            },
+          }}
+        >
           Resize parent
         </Button>
-        <Button data-testid="change-actions" onClick={() => setExtra((value) => !value)}>
+        <Button
+          slotProps={{
+            root: {
+              'data-testid': 'change-actions',
+              'onClick': () => setExtra((value) => !value),
+            },
+          }}
+        >
           Change actions
         </Button>
-        <Button data-testid="change-label" onClick={() => setLongLabel((value) => !value)}>
+        <Button
+          slotProps={{
+            root: {
+              'data-testid': 'change-label',
+              'onClick': () => setLongLabel((value) => !value),
+            },
+          }}
+        >
           Change label
         </Button>
         <div className={styles.resizable} style={{ width: wide ? 640 : 280 }} data-testid="overflow-parent">
-          <Toolbar variant="floating" aria-label="Responsive tools" data-testid="overflow-toolbar">
+          <Toolbar
+            variant="floating"
+            slotProps={{
+              root: {
+                'aria-label': 'Responsive tools',
+                'data-testid': 'overflow-toolbar',
+              },
+            }}
+          >
             <ToolbarOverflow label="More tools" actions={actions} />
           </Toolbar>
         </div>
@@ -181,7 +348,14 @@ export function ToolbarDemo() {
       </section>
       <section>
         <h2>Scroll behavior</h2>
-        <Button data-testid="veto-scroll" onClick={() => setVetoScroll((value) => !value)}>
+        <Button
+          slotProps={{
+            root: {
+              'data-testid': 'veto-scroll',
+              'onClick': () => setVetoScroll((value) => !value),
+            },
+          }}
+        >
           Veto controlled scroll
         </Button>
         <p data-testid="controlled-scroll-change">{lastScrollChange}</p>
@@ -192,10 +366,14 @@ export function ToolbarDemo() {
           <Toolbar
             position="absolute"
             variant="docked"
-            aria-label="Hide on scroll"
-            data-testid="hide-toolbar"
             scrollBehavior="hide"
             scrollTarget={() => hideScroll.current}
+            slotProps={{
+              root: {
+                'aria-label': 'Hide on scroll',
+                'data-testid': 'hide-toolbar',
+              },
+            }}
           >
             <Button>Undo scroll</Button>
             <Button>Redo scroll</Button>
@@ -210,20 +388,45 @@ export function ToolbarDemo() {
             position="absolute"
             variant="floating"
             color="vibrant"
-            aria-label="Collapse on scroll"
-            data-testid="collapse-toolbar"
             scrollBehavior="collapse"
             scrollTarget={() => collapseScroll.current}
             fab={
-              <Fab aria-label="Scroll create" onClick={() => setCount((value) => value + 1)}>
+              <Fab
+                slotProps={{
+                  root: {
+                    'aria-label': 'Scroll create',
+                    'onClick': () => setCount((value) => value + 1),
+                  },
+                }}
+              >
                 +
               </Fab>
             }
+            slotProps={{
+              root: {
+                'aria-label': 'Collapse on scroll',
+                'data-testid': 'collapse-toolbar',
+              },
+            }}
           >
-            <IconButton variant="standard" aria-label="Scroll edit">
+            <IconButton
+              variant="standard"
+              slotProps={{
+                root: {
+                  'aria-label': 'Scroll edit',
+                },
+              }}
+            >
               E
             </IconButton>
-            <IconButton variant="standard" aria-label="Scroll share">
+            <IconButton
+              variant="standard"
+              slotProps={{
+                root: {
+                  'aria-label': 'Scroll share',
+                },
+              }}
+            >
               S
             </IconButton>
           </Toolbar>
@@ -233,22 +436,47 @@ export function ToolbarDemo() {
           position="fixed"
           placement="end"
           orientation="vertical"
-          aria-label="Document scroll tools"
-          data-testid="document-scroll-toolbar"
           scrollBehavior="hide"
           scrollTarget={() => {
             documentScroll.current = window;
 
             return documentScroll.current;
           }}
+          slotProps={{
+            root: {
+              'aria-label': 'Document scroll tools',
+              'data-testid': 'document-scroll-toolbar',
+            },
+          }}
         >
-          <IconButton variant="standard" aria-label="Document undo">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Document undo',
+              },
+            }}
+          >
             U
           </IconButton>
-          <IconButton variant="standard" aria-label="Document redo">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Document redo',
+              },
+            }}
+          >
             R
           </IconButton>
-          <IconButton variant="standard" aria-label="Document save">
+          <IconButton
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Document save',
+              },
+            }}
+          >
             S
           </IconButton>
         </Toolbar>
@@ -257,11 +485,24 @@ export function ToolbarDemo() {
         <h2>Grouped primary action</h2>
         <Toolbar
           color="vibrant"
-          aria-label="Document commands"
           primaryAction={<Button>Publish</Button>}
           trailing={<Button variant="text">Settings</Button>}
+          slotProps={{
+            root: {
+              'aria-label': 'Document commands',
+            },
+          }}
         >
-          <ButtonGroup aria-label="Text alignment" selectionMode="single" defaultValue="left" variant="standard">
+          <ButtonGroup
+            selectionMode="single"
+            defaultValue="left"
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Text alignment',
+              },
+            }}
+          >
             <ButtonGroupButton value="left">Left</ButtonGroupButton>
             <ButtonGroupButton value="center">Center</ButtonGroupButton>
             <ButtonGroupButton value="right">Right</ButtonGroupButton>
@@ -273,17 +514,33 @@ export function ToolbarDemo() {
         <Toolbar
           variant="floating"
           orientation="vertical"
-          aria-label="Vertical responsive tools"
-          data-testid="vertical-overflow-toolbar"
+          slotProps={{
+            root: {
+              'aria-label': 'Vertical responsive tools',
+              'data-testid': 'vertical-overflow-toolbar',
+            },
+          }}
         >
-          <ToolbarOverflow label="More vertical tools" actions={actions} style={{ maxHeight: 180 }} />
+          <ToolbarOverflow
+            label="More vertical tools"
+            actions={actions}
+            slotProps={{
+              root: {
+                style: { maxHeight: 180 },
+              },
+            }}
+          />
         </Toolbar>
         <Toolbar
           variant="floating"
-          aria-label="Native scrolling tools"
-          data-testid="native-scroll-toolbar"
-          style={{ maxWidth: 220 }}
           loopFocus={false}
+          slotProps={{
+            root: {
+              'aria-label': 'Native scrolling tools',
+              'data-testid': 'native-scroll-toolbar',
+              'style': { maxWidth: 220 },
+            },
+          }}
         >
           {Array.from({ length: 7 }, (_, index) => (
             <Button key={index} variant="text">

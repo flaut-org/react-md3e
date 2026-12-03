@@ -3,6 +3,8 @@
 import { calendarValue, toCalendarDate } from '../calendar/calendar-date';
 import type { CalendarValueFormat } from '../calendar/calendar.types';
 import { DatePickerPanel } from '../date-picker-panel/date-picker-panel.component';
+import { pickerCalendarSlots, pickerCalendarSlotProps } from '../date-picker-panel/date-picker-panel-slots';
+import { registerSlotComponent } from '../../internal/slots/render-slot-element';
 import type { DatePickerProps } from './date-picker.types';
 
 export function DatePicker<Format extends CalendarValueFormat = 'temporal'>({
@@ -76,7 +78,8 @@ export function DatePicker<Format extends CalendarValueFormat = 'temporal'>({
     ...(onViewChange ? { onViewChange } : {}),
     ...(onMonthChange ? { onMonthChange } : {}),
     ...(onYearChange ? { onYearChange } : {}),
-    ...(slots ? { slots } : {}),
+    slots: pickerCalendarSlots(slots),
+    slotProps: pickerCalendarSlotProps(slotProps),
     ...(showDaysOutsideCurrentMonth !== undefined ? { showDaysOutsideCurrentMonth } : {}),
     ...(weekStartsOn ? { weekStartsOn } : {}),
     ...(disableHighlightToday !== undefined ? { disableHighlightToday } : {}),
@@ -110,6 +113,7 @@ export function DatePicker<Format extends CalendarValueFormat = 'temporal'>({
       {...(fullScreen !== undefined ? { fullScreen } : {})}
       {...(container !== undefined ? { container } : {})}
       {...(reduceAnimations !== undefined ? { reduceAnimations } : {})}
+      {...(slots ? { slots } : {})}
       {...(slotProps ? { slotProps } : {})}
       onChange={(next, context) => onChange?.(next[0] ? calendarValue(next[0], valueFormat) : null, context)}
       onAccept={(next, context) => onAccept?.(next[0] ? calendarValue(next[0], valueFormat) : null, context)}
@@ -117,3 +121,5 @@ export function DatePicker<Format extends CalendarValueFormat = 'temporal'>({
     />
   );
 }
+
+registerSlotComponent(DatePicker);

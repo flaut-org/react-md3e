@@ -1,14 +1,19 @@
 'use client';
 
-import { useId, useRef, useState } from 'react';
+import { createElement, useId, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { Combobox } from '@base-ui/react/combobox';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { useMergedRefs } from '../../internal/hooks/use-merged-refs.hook';
 import { useControlledInputGuard } from '../../internal/hooks/use-controlled-input-guard.hook';
 import { useSelectOnFocus } from '../../internal/hooks/use-select-on-focus.hook';
 import { usePortalContainer } from '../../internal/hooks/use-portal-container.hook';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { renderSlotElement } from '../../internal/slots/render-slot-element';
 import { TextField } from '../text-field/text-field.component';
 import { MenuSurface } from '../menu-surface/menu-surface.component';
+import { menuSurface } from '../menu-surface/menu-surface.styles';
 import { menuItemBody } from '../menu-item-content/menu-item-content.styles';
 import { AutocompleteInput } from './autocomplete-input/autocomplete-input.component';
 import { AutocompleteOption } from './autocomplete-option/autocomplete-option.component';
@@ -29,64 +34,62 @@ import type {
   AutocompleteInputChangeReason,
   AutocompleteCloseReason,
   AutocompleteRenderInputParams,
+  AutocompleteOwnerState,
 } from './autocomplete.types';
 
-export function Autocomplete<T, Multiple extends boolean = false>({
-  options,
-  multiple,
-  value,
-  defaultValue,
-  onChange,
-  inputValue,
-  defaultInputValue,
-  onInputChange,
-  getOptionLabel = defaultOptionLabel,
-  getOptionKey,
-  getOptionValue,
-  getOptionDisabled,
-  isOptionEqualToValue = Object.is,
-  filterOptions,
-  filterSelectedOptions = false,
-  renderInput,
-  renderOption,
-  label,
-  helperText,
-  placeholder,
-  variant = 'outlined',
-  error = false,
-  fullWidth = false,
-  disabled = false,
-  readOnly = false,
-  required = false,
-  name,
-  form,
-  inputRef,
-  disableClearable = false,
-  clearOnEscape = false,
-  selectOnFocus = false,
-  autoHighlight = false,
-  openOnFocus = false,
-  disableListWrap = false,
-  open,
-  defaultOpen,
-  onOpen,
-  onClose,
-  loading = false,
-  loadingText = 'Loading…',
-  noOptionsText = 'No options',
-  clearText = 'Clear',
-  openText = 'Open',
-  closeText = 'Close',
-  container,
-  id: suppliedId,
-  className,
-  dir,
-  onKeyDownCapture,
-  ...props
-}: AutocompleteProps<T, Multiple>) {
+export function Autocomplete<T, Multiple extends boolean = false>(props: AutocompleteProps<T, Multiple>) {
+  const { slots, slotProps, ...ownProps } = props;
+  const {
+    options,
+    multiple,
+    value,
+    defaultValue,
+    onChange,
+    inputValue,
+    defaultInputValue,
+    onInputChange,
+    getOptionLabel = defaultOptionLabel,
+    getOptionKey,
+    getOptionValue,
+    getOptionDisabled,
+    isOptionEqualToValue = Object.is,
+    filterOptions,
+    filterSelectedOptions = false,
+    renderInput,
+    renderOption,
+    label,
+    helperText,
+    placeholder,
+    variant = 'outlined',
+    error = false,
+    fullWidth = false,
+    disabled = false,
+    readOnly = false,
+    required = false,
+    name,
+    form,
+    inputRef,
+    disableClearable = false,
+    clearOnEscape = false,
+    selectOnFocus = false,
+    autoHighlight = false,
+    openOnFocus = false,
+    disableListWrap = false,
+    open,
+    defaultOpen,
+    onOpen,
+    onClose,
+    loading = false,
+    loadingText = 'Loading…',
+    noOptionsText = 'No options',
+    clearText = 'Clear',
+    openText = 'Open',
+    closeText = 'Close',
+    container,
+  } = ownProps;
   const generatedId = useId();
   const selectionHandlers = useSelectOnFocus(selectOnFocus && !disabled && !readOnly);
-  const id = suppliedId ?? generatedId;
+  const id = generatedId;
   const anchor = useRef<HTMLDivElement>(null);
   const containerRef = useMergedRefs(anchor, undefined);
   const nativeInputRef = useMergedRefs(inputRef, undefined);
@@ -113,7 +116,56 @@ export function Autocomplete<T, Multiple extends boolean = false>({
 
   const currentQuery = inputValue ?? query;
   const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
-  const currentOpen = open ?? internalOpen;
+  const currentOpen = !disabled && !readOnly && (open ?? internalOpen);
+  const ownerState: AutocompleteOwnerState<T, Multiple> = {
+    ...ownProps,
+    multiple: Boolean(multiple),
+    value: selected,
+    inputValue: currentQuery,
+    open: currentOpen,
+    variant,
+    error,
+    fullWidth,
+    disabled,
+    readOnly,
+    required,
+    loading,
+    disableClearable,
+    clearOnEscape,
+    selectOnFocus,
+    autoHighlight,
+    openOnFocus,
+    disableListWrap,
+    filterSelectedOptions,
+  };
+  const rootSlotProps = resolveSlotProps(slotProps?.root, ownerState);
+  const listboxSlotProps = { ...resolveSlotProps(slotProps?.listbox, ownerState) };
+  const paperSlotProps = resolveSlotProps(slotProps?.paper, ownerState);
+  const popperSlotProps = resolveSlotProps(slotProps?.popper, ownerState);
+  const clearIndicatorSlotProps = { ...resolveSlotProps(slotProps?.clearIndicator, ownerState) };
+  const popupIndicatorSlotProps = { ...resolveSlotProps(slotProps?.popupIndicator, ownerState) };
+  const statusSlotProps = resolveSlotProps(slotProps?.status, ownerState);
+  const chipSlotProps = resolveSlotProps(slotProps?.chip, ownerState);
+  const dir = rootSlotProps?.dir;
+
+  // These relationships and button states belong to the live primitive, not native overrides.
+  delete listboxSlotProps.id;
+  delete listboxSlotProps.role;
+  delete listboxSlotProps.tabIndex;
+  delete listboxSlotProps['aria-multiselectable'];
+  delete listboxSlotProps['aria-readonly'];
+
+  for (const indicatorProps of [clearIndicatorSlotProps, popupIndicatorSlotProps]) {
+    delete indicatorProps.disabled;
+    delete indicatorProps.type;
+    delete indicatorProps.role;
+    delete indicatorProps.tabIndex;
+    delete indicatorProps['aria-disabled'];
+    delete indicatorProps['aria-controls'];
+    delete indicatorProps['aria-expanded'];
+    delete indicatorProps['aria-haspopup'];
+  }
+
   const inputGuard = useControlledInputGuard(inputValue, currentOpen);
   const availableOptions = filterSelectedOptions
     ? options.filter((option) => !selectedOptions.some((entry) => isOptionEqualToValue(option, entry)))
@@ -194,19 +246,20 @@ export function Autocomplete<T, Multiple extends boolean = false>({
     helperText,
     variant,
     error,
-    'fullWidth': true,
+    fullWidth: true,
     disabled,
     readOnly,
     required,
     ...(placeholder !== undefined && { placeholder }),
-    'inputRef': nativeInputRef,
-    'aria-label': props['aria-label'],
-    'aria-labelledby': props['aria-labelledby'],
+    inputRef: nativeInputRef,
     ...(multiple && { InputLabelProps: { shrink: true } }),
-    'slots': { input: multiple ? Combobox.Chips : Combobox.InputGroup, htmlInput: AutocompleteInput },
-    'slotProps': {
+    slots: { input: multiple ? Combobox.Chips : Combobox.InputGroup, htmlInput: AutocompleteInput },
+    slotProps: {
       htmlInput: {
-        onFocus: (event) => {
+        id,
+        'aria-label': rootSlotProps?.['aria-label'],
+        'aria-labelledby': rootSlotProps?.['aria-labelledby'],
+        'onFocus': (event) => {
           selectionHandlers.onFocus(event);
 
           if (openOnFocus && !currentOpen && !disabled && !readOnly) {
@@ -217,11 +270,11 @@ export function Autocomplete<T, Multiple extends boolean = false>({
             }
           }
         },
-        onMouseUp: selectionHandlers.onMouseUp,
-        onBlur: selectionHandlers.onBlur,
+        'onMouseUp': selectionHandlers.onMouseUp,
+        'onBlur': selectionHandlers.onBlur,
       },
     },
-    'InputProps': {
+    InputProps: {
       ref: containerRef,
       ...(multiple && { 'aria-label': typeof label === 'string' ? `${label} selected values` : 'Selected values' }),
       startAdornment: multiple ? (
@@ -233,6 +286,8 @@ export function Autocomplete<T, Multiple extends boolean = false>({
                 label={getOptionLabel(option)}
                 readOnly={readOnly}
                 removeText={clearText}
+                component={slots?.chip}
+                slotProps={chipSlotProps}
               />
             ))
           }
@@ -241,19 +296,33 @@ export function Autocomplete<T, Multiple extends boolean = false>({
       endAdornment: (
         <>
           {!disableClearable && !readOnly && (
-            <Combobox.Clear className={autocompleteAction} aria-label={clearText}>
+            <Combobox.Clear
+              {...mergeSlotProps<'button'>(
+                { 'className': autocompleteAction, 'aria-label': clearText },
+                clearIndicatorSlotProps,
+              )}
+              type="button"
+              disabled={disabled}
+              render={(attributes) => renderSlotElement(createElement(slots?.clearIndicator ?? 'button'), attributes)}
+            >
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="m6 6 12 12M6 18 18 6" />
               </svg>
             </Combobox.Clear>
           )}
           <Combobox.Trigger
-            className={autocompleteAction}
-            aria-label={openText}
-            disabled={readOnly}
-            render={(triggerProps, state) => (
-              <button {...triggerProps} type="button" aria-label={state.open ? closeText : openText} />
+            {...mergeSlotProps<'button'>(
+              { 'className': autocompleteAction, 'aria-label': currentOpen ? closeText : openText },
+              popupIndicatorSlotProps,
             )}
+            type="button"
+            disabled={disabled || readOnly}
+            render={(triggerProps, state) =>
+              renderSlotElement(createElement(slots?.popupIndicator ?? 'button'), {
+                ...triggerProps,
+                'aria-label': popupIndicatorSlotProps['aria-label'] ?? (state.open ? closeText : openText),
+              })
+            }
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="m6 9 6 6 6-6" />
@@ -263,12 +332,10 @@ export function Autocomplete<T, Multiple extends boolean = false>({
       ),
     },
   };
-  const content = (
-    <div
-      {...props}
-      onKeyDownCapture={(event) => {
-        onKeyDownCapture?.(event);
-
+  const rootProps = mergeSlotProps<'div'>(
+    {
+      className: autocompleteRoot,
+      onKeyDownCapture: (event: KeyboardEvent<HTMLDivElement>) => {
         if (
           !event.defaultPrevented &&
           event.key === 'Escape' &&
@@ -297,13 +364,16 @@ export function Autocomplete<T, Multiple extends boolean = false>({
             }
           }
         }
-      }}
-      dir={dir}
-      className={[autocompleteRoot, className].filter(Boolean).join(' ')}
-      data-md3-autocomplete=""
-      data-multiple={Boolean(multiple)}
-      data-full-width={fullWidth}
-    >
+      },
+    },
+    rootSlotProps,
+  );
+  const content = renderSlotElement(createElement(slots?.root ?? 'div'), {
+    ...rootProps,
+    'data-md3-autocomplete': '',
+    'data-multiple': Boolean(multiple),
+    'data-full-width': fullWidth,
+    'children': (
       <Combobox.Root<T, Multiple>
         items={availableOptions}
         multiple={multiple}
@@ -327,7 +397,7 @@ export function Autocomplete<T, Multiple extends boolean = false>({
         readOnly={readOnly}
         autoHighlight={autoHighlight}
         loopFocus={!disableListWrap}
-        open={disabled || readOnly ? false : currentOpen}
+        open={currentOpen}
         openOnInputClick
         onOpenChange={(next, details) => {
           const wasPrevented = details.event.defaultPrevented;
@@ -359,22 +429,44 @@ export function Autocomplete<T, Multiple extends boolean = false>({
         {renderInput ? renderInput(params) : <TextField {...params} />}
         {host && (
           <Combobox.Portal container={host} dir={dir ?? direction}>
-            <Combobox.Positioner anchor={anchor} sideOffset={4} align="start" className={autocompletePositioner}>
+            <Combobox.Positioner
+              {...mergeSlotProps<'div'>({ className: autocompletePositioner }, popperSlotProps)}
+              anchor={anchor}
+              sideOffset={4}
+              align="start"
+              role="presentation"
+              render={(attributes) => renderSlotElement(createElement(slots?.popper ?? 'div'), attributes)}
+            >
               <Combobox.Popup
-                render={<MenuSurface />}
-                className={autocompletePopup}
+                {...mergeSlotProps<'div'>(
+                  { className: slots?.paper ? `${menuSurface} ${autocompletePopup}` : autocompletePopup },
+                  paperSlotProps,
+                )}
+                render={(attributes) => renderSlotElement(createElement(slots?.paper ?? MenuSurface), attributes)}
+                role="presentation"
+                data-md3-menu-surface=""
+                data-variant="standard"
+                data-density={0}
+                data-layout="standard"
                 data-md3-autocomplete-popup=""
                 initialFocus={false}
               >
                 <Combobox.Empty>
-                  <div className={autocompleteStatus}>
-                    <span className={menuItemBody}>{loading ? loadingText : noOptionsText}</span>
-                  </div>
+                  {renderSlotElement(createElement(slots?.status ?? 'div'), {
+                    ...mergeSlotProps<'div'>({ className: autocompleteStatus }, statusSlotProps),
+                    children: <span className={menuItemBody}>{loading ? loadingText : noOptionsText}</span>,
+                  })}
                 </Combobox.Empty>
                 <Combobox.List
-                  className={autocompleteList}
-                  aria-label={typeof label === 'string' ? label : props['aria-label']}
+                  {...mergeSlotProps<'div'>(
+                    {
+                      'className': autocompleteList,
+                      'aria-label': typeof label === 'string' ? label : rootSlotProps?.['aria-label'],
+                    },
+                    listboxSlotProps,
+                  )}
                   aria-busy={loading}
+                  render={(attributes) => renderSlotElement(createElement(slots?.listbox ?? 'div'), attributes)}
                 >
                   {(option: T, index: number) => (
                     <AutocompleteOption
@@ -393,10 +485,12 @@ export function Autocomplete<T, Multiple extends boolean = false>({
           </Combobox.Portal>
         )}
       </Combobox.Root>
-    </div>
-  );
+    ),
+  });
 
   return (
-    <DirectionProvider direction={dir === 'rtl' || direction === 'rtl' ? 'rtl' : 'ltr'}>{content}</DirectionProvider>
+    <DirectionProvider direction={dir === 'rtl' || (dir !== 'ltr' && direction === 'rtl') ? 'rtl' : 'ltr'}>
+      {content}
+    </DirectionProvider>
   );
 }

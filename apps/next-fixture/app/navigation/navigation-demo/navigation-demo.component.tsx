@@ -49,11 +49,8 @@ export function NavigationDemo() {
       <section>
         <h2>Controlled selection</h2>
         <NavigationBar
-          aria-label="Controlled navigation"
           value={value}
           iconPosition="top"
-          ref={rootRef}
-          data-testid="controlled-navigation"
           onChange={(event, next) => {
             if (cancelChange) {
               event.preventDefault();
@@ -66,19 +63,39 @@ export function NavigationDemo() {
 
             return true;
           }}
+          slotProps={{
+            root: {
+              'aria-label': 'Controlled navigation',
+              'ref': rootRef,
+              'data-testid': 'controlled-navigation',
+            },
+          }}
         >
-          <NavigationItem value="one" ref={itemRef} icon={<SampleIcon />} selectedIcon={<SampleIcon filled />}>
+          <NavigationItem
+            value="one"
+            icon={<SampleIcon />}
+            selectedIcon={<SampleIcon filled />}
+            slotProps={{
+              root: {
+                ref: itemRef,
+              },
+            }}
+          >
             One
           </NavigationItem>
           {!filtered && (
             <NavigationItem
               value="two"
-              onClick={(event) => {
-                if (preventClick) {
-                  event.preventDefault();
-                }
-              }}
               icon={<SampleIcon />}
+              slotProps={{
+                root: {
+                  onClick: (event) => {
+                    if (preventClick) {
+                      event.preventDefault();
+                    }
+                  },
+                },
+              }}
             >
               Two
             </NavigationItem>
@@ -126,18 +143,40 @@ export function NavigationDemo() {
       <section>
         <h2>Native links</h2>
         <NavigationBar
-          aria-label="Link navigation"
           defaultValue="first"
           iconPosition="start"
-          data-testid="link-navigation"
+          slotProps={{
+            root: {
+              'aria-label': 'Link navigation',
+              'data-testid': 'link-navigation',
+            },
+          }}
         >
-          <NavigationItem ref={linkRef} value="first" href="#first" icon={<SampleIcon />}>
+          <NavigationItem
+            value="first"
+            href="#first"
+            icon={<SampleIcon />}
+            slotProps={{
+              root: {
+                ref: linkRef,
+              },
+            }}
+          >
             First link
           </NavigationItem>
           <NavigationItem value="second" href="#second" icon={<SampleIcon />}>
             Second link
           </NavigationItem>
-          <NavigationItem value="external" href="#external" target="_blank" icon={<SampleIcon />}>
+          <NavigationItem
+            value="external"
+            href="#external"
+            icon={<SampleIcon />}
+            slotProps={{
+              root: {
+                target: '_blank',
+              },
+            }}
+          >
             New tab
           </NavigationItem>
           <NavigationItem href="#disabled" disabled icon={<SampleIcon />}>
@@ -147,7 +186,14 @@ export function NavigationDemo() {
             Router link
           </NavigationItem>
         </NavigationBar>
-        <NavigationBar aria-label="Route-controlled navigation" iconPosition="top">
+        <NavigationBar
+          iconPosition="top"
+          slotProps={{
+            root: {
+              'aria-label': 'Route-controlled navigation',
+            },
+          }}
+        >
           <NavigationItem href="#route" selected icon={<SampleIcon />}>
             Current route
           </NavigationItem>
@@ -160,19 +206,20 @@ export function NavigationDemo() {
         <h2>Expandable rail</h2>
         <div style={{ display: 'flex', blockSize: 600 }}>
           <NavigationRail
-            aria-label="Expandable rail"
-            id="fixture-navigation-rail"
             expanded={expanded}
             defaultValue="home"
-            data-testid="expandable-rail"
             header={
               <>
                 <IconButton
-                  aria-label="Toggle rail"
-                  aria-controls="fixture-navigation-rail"
-                  aria-expanded={expanded}
                   variant="standard"
-                  onClick={() => setExpanded(!expanded)}
+                  slotProps={{
+                    root: {
+                      'aria-label': 'Toggle rail',
+                      'aria-controls': 'fixture-navigation-rail',
+                      'aria-expanded': expanded,
+                      'onClick': () => setExpanded(!expanded),
+                    },
+                  }}
                 >
                   ≡
                 </IconButton>
@@ -181,6 +228,13 @@ export function NavigationDemo() {
                 </ExtendedFab>
               </>
             }
+            slotProps={{
+              root: {
+                'aria-label': 'Expandable rail',
+                'id': 'fixture-navigation-rail',
+                'data-testid': 'expandable-rail',
+              },
+            }}
           >
             <NavigationItem value="home" icon={<SampleIcon />} selectedIcon={<SampleIcon filled />}>
               Home
@@ -217,11 +271,9 @@ export function NavigationDemo() {
           Disable drawer swipe
         </label>
         <NavigationDrawer
-          aria-label="Modal destinations"
           open={open}
           onOpenChange={setOpen}
           defaultValue="inbox"
-          ref={modalRef}
           keepMounted
           disableEscapeKeyDown={disableEscape}
           disableSwipe={disableSwipe}
@@ -235,9 +287,23 @@ export function NavigationDemo() {
           footer={
             <>
               <input aria-label="Kept drawer input" defaultValue="saved" />
-              <Button onClick={() => setOpen(false)}>Close navigation drawer</Button>
+              <Button
+                slotProps={{
+                  root: {
+                    onClick: () => setOpen(false),
+                  },
+                }}
+              >
+                Close navigation drawer
+              </Button>
             </>
           }
+          slotProps={{
+            root: {
+              'aria-label': 'Modal destinations',
+              'ref': modalRef,
+            },
+          }}
         >
           <NavigationItem value="inbox" icon={<SampleIcon />}>
             Inbox
@@ -252,9 +318,13 @@ export function NavigationDemo() {
         <output data-testid="drawer-close-reason">{closeReason}</output>
         <NavigationRail
           variant="modal"
-          aria-label="Modal rail destinations"
           trigger={<Button>Open modal rail</Button>}
           defaultValue="home"
+          slotProps={{
+            root: {
+              'aria-label': 'Modal rail destinations',
+            },
+          }}
         >
           <NavigationItem value="home" icon={<SampleIcon />}>
             Home
@@ -265,9 +335,13 @@ export function NavigationDemo() {
         </NavigationRail>
         <div dir="rtl">
           <NavigationDrawer
-            aria-label="RTL modal destinations"
             trigger={<Button>Open RTL navigation</Button>}
             defaultValue="first"
+            slotProps={{
+              root: {
+                'aria-label': 'RTL modal destinations',
+              },
+            }}
           >
             <NavigationItem value="first" icon={<SampleIcon />}>
               ראשי

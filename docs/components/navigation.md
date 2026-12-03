@@ -1,5 +1,10 @@
 # Navigation bar, rail and drawer
 
+The [Bar](../slots/navigation-bar.md), [Rail](../slots/navigation-rail.md),
+[Drawer](../slots/navigation-drawer.md) and [Item](../slots/navigation-item.md) slot contracts
+describe native prop routing, replacements and Material UI adaptations. Navigation containers
+receive native attributes, accessible naming, direction and refs through `slotProps.root`.
+
 `NavigationBar`, `NavigationRail`, `NavigationDrawer` and their shared `NavigationItem` implement
 primary destination navigation. Import the roots from the package root or `/navigation-bar`,
 `/navigation-rail`, `/navigation-drawer`; each family entry also exports NavigationItem and its types.
@@ -8,7 +13,14 @@ Each family and ThemeProvider load their precompiled CSS automatically.
 ```tsx
 import { NavigationBar, NavigationItem } from '@flaut-travel/react-md3e/navigation-bar';
 
-<NavigationBar aria-label="Main destinations" defaultValue="home">
+<NavigationBar
+  defaultValue="home"
+  slotProps={{
+    root: {
+      'aria-label': 'Main destinations',
+    },
+  }}
+>
   <NavigationItem value="home" icon={<HomeIcon />} selectedIcon={<FilledHomeIcon />}>
     Home
   </NavigationItem>
@@ -23,7 +35,7 @@ import { NavigationBar, NavigationItem } from '@flaut-travel/react-md3e/navigati
 
 ## Selection and destination semantics
 
-Every root requires a nonempty `aria-label` or `aria-labelledby`. `value`, `defaultValue` and
+Every root requires a nonempty `aria-label` or `aria-labelledby` in `slotProps.root`. `value`, `defaultValue` and
 `onChange(event, value)` support controlled/uncontrolled string or number values; null means no
 current destination. With neither value supplied, selection starts empty. Prefer an explicit
 initial value for the current route. Activating the current item does not deselect it or notify
@@ -54,7 +66,8 @@ The ordinary inline label supplies the accessible text; a separate aria-hidden v
 for stacked labels so cross-fading does not announce the destination twice. Badge content can supply
 additional accessible text; the separate Badge component's indicator is decorative, so include its
 meaning in the item's name when appropriate with automatically loaded Badge CSS.
-`disableRipple` keeps focus feedback. Native attributes, className, style and element refs are supported.
+`disableRipple` keeps focus feedback. Native attributes, className, style and element refs belong
+in the relevant native slot; use `slotProps.root` for an item's actual button/link.
 
 ## NavigationBar
 
@@ -85,21 +98,29 @@ media/style observer is installed. Fixed/sticky positioning is opt-in, with safe
 
 ```tsx
 <NavigationRail
-  id="main-rail"
-  aria-label="Main destinations"
   expanded={expanded}
   value={destination}
   onChange={(_event, next) => setDestination(next)}
   header={
     <IconButton
-      aria-label="Toggle navigation"
-      aria-controls="main-rail"
-      aria-expanded={expanded}
-      onClick={() => setExpanded(!expanded)}
+      slotProps={{
+        root: {
+          'aria-label': 'Toggle navigation',
+          'aria-controls': 'main-rail',
+          'aria-expanded': expanded,
+          'onClick': () => setExpanded(!expanded),
+        },
+      }}
     >
       <MenuIcon />
     </IconButton>
   }
+  slotProps={{
+    root: {
+      'id': 'main-rail',
+      'aria-label': 'Main destinations',
+    },
+  }}
 >
   <NavigationItem value="home" icon={<HomeIcon />}>
     Home
@@ -156,10 +177,14 @@ Expressive update. This library preserves that distinction.
 
 ```tsx
 <NavigationDrawer
-  aria-label="Mail navigation"
   trigger={<Button>Open navigation</Button>}
   header="Mail"
   defaultValue="inbox"
+  slotProps={{
+    root: {
+      'aria-label': 'Mail navigation',
+    },
+  }}
 >
   <NavigationItem value="inbox" icon={<InboxIcon />} badge="24">
     Inbox
@@ -182,7 +207,8 @@ Modal drawer/rail use Base UI Drawer for portals, focus containment/restoration,
 outside/Escape dismissal, swipe dismissal and exit retention. A named dialog contains the named
 navigation landmark. They open from logical start, including inherited RTL. The 32% scrim retains
 at least 56px on small viewports. Modal width variables must be inherited by the portal host;
-ordinary style/ref props apply to the nav inside the dialog.
+`slotProps.root` style/ref apply to the nav inside the dialog. Modal `paper`, `viewport`, `portal`
+and `backdrop` slots decorate the existing outer parts; they do not replace the navigation landmark.
 
 Shared modal props: open/defaultOpen, trigger, onOpenChange(open,event),
 onOpenChangeComplete(open), onClose(event,reason), keepMounted, disableEscapeKeyDown, disableSwipe,

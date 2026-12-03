@@ -6,4 +6,7 @@ export type {
   SurfaceColor,
   SurfaceElevation,
   SurfaceVariant,
+  SurfaceSlots,
+  SurfaceSlotProps,
+  SurfaceOwnerState,
 } from './surface.types';

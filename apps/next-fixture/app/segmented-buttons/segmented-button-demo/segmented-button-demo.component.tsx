@@ -18,17 +18,28 @@ export function SegmentedButtonDemo() {
       <section>
         <h2>Controlled selection</h2>
         <SegmentedButton
-          aria-label="Trip type"
           value={trip}
           onChange={(_event, next) => {
             setTrip(next);
             setChanges((count) => count + 1);
           }}
-          ref={groupRef}
           form="segment-form"
           name="trip"
+          slotProps={{
+            root: {
+              'aria-label': 'Trip type',
+              'ref': groupRef,
+            },
+          }}
         >
-          <ButtonSegment value="return" ref={segmentRef}>
+          <ButtonSegment
+            value="return"
+            slotProps={{
+              root: {
+                ref: segmentRef,
+              },
+            }}
+          >
             Return
           </ButtonSegment>
           <ButtonSegment value="one-way">One way</ButtonSegment>
@@ -54,10 +65,14 @@ export function SegmentedButtonDemo() {
       <section>
         <h2>Multiple selection and icons</h2>
         <SegmentedButton
-          aria-label="Amenities"
           selectionMode="multiple"
           value={amenities}
           onChange={(_event, next) => setAmenities(next)}
+          slotProps={{
+            root: {
+              'aria-label': 'Amenities',
+            },
+          }}
         >
           <ButtonSegment value="wifi" icon={<span>◎</span>}>
             Wi-Fi
@@ -70,12 +85,51 @@ export function SegmentedButtonDemo() {
           </ButtonSegment>
         </SegmentedButton>
         <p data-testid="amenity-values">{amenities.join(',')}</p>
-        <SegmentedButton aria-label="Alignment" defaultValue="left">
-          <ButtonSegment value="left" icon="≡" aria-label="Align left" />
-          <ButtonSegment value="center" icon="≡" aria-label="Align center" />
-          <ButtonSegment value="right" icon="≡" aria-label="Align right" />
+        <SegmentedButton
+          defaultValue="left"
+          slotProps={{
+            root: {
+              'aria-label': 'Alignment',
+            },
+          }}
+        >
+          <ButtonSegment
+            value="left"
+            icon="≡"
+            slotProps={{
+              root: {
+                'aria-label': 'Align left',
+              },
+            }}
+          />
+          <ButtonSegment
+            value="center"
+            icon="≡"
+            slotProps={{
+              root: {
+                'aria-label': 'Align center',
+              },
+            }}
+          />
+          <ButtonSegment
+            value="right"
+            icon="≡"
+            slotProps={{
+              root: {
+                'aria-label': 'Align right',
+              },
+            }}
+          />
         </SegmentedButton>
-        <SegmentedButton aria-label="Hidden indicators" defaultValue="first" hideSelectionIndicator>
+        <SegmentedButton
+          defaultValue="first"
+          hideSelectionIndicator
+          slotProps={{
+            root: {
+              'aria-label': 'Hidden indicators',
+            },
+          }}
+        >
           <ButtonSegment value="first" icon="◇">
             First
           </ButtonSegment>
@@ -96,7 +150,15 @@ export function SegmentedButtonDemo() {
             setSubmitted(JSON.stringify({ cabin: data.get('cabin'), filters: data.getAll('filters') }));
           }}
         >
-          <SegmentedButton aria-label="Cabin" name="cabin" defaultValue="economy">
+          <SegmentedButton
+            name="cabin"
+            defaultValue="economy"
+            slotProps={{
+              root: {
+                'aria-label': 'Cabin',
+              },
+            }}
+          >
             <ButtonSegment value="economy">Economy</ButtonSegment>
             <ButtonSegment value="business">Business</ButtonSegment>
           </SegmentedButton>
@@ -104,11 +166,15 @@ export function SegmentedButtonDemo() {
           <button type="reset">Reset segments</button>
         </form>
         <SegmentedButton
-          aria-label="Fare filters"
           selectionMode="multiple"
           name="filters"
           form="segment-form"
           defaultValue={['direct', 'locked']}
+          slotProps={{
+            root: {
+              'aria-label': 'Fare filters',
+            },
+          }}
         >
           <ButtonSegment value="direct">Direct</ButtonSegment>
           <ButtonSegment value="baggage">Baggage</ButtonSegment>
@@ -120,41 +186,108 @@ export function SegmentedButtonDemo() {
       </section>
       <section>
         <h2>State constraints</h2>
-        <SegmentedButton aria-label="Optional choice" defaultValue="one" allowEmpty>
+        <SegmentedButton
+          defaultValue="one"
+          allowEmpty
+          slotProps={{
+            root: {
+              'aria-label': 'Optional choice',
+            },
+          }}
+        >
           <ButtonSegment value="one">Optional one</ButtonSegment>
           <ButtonSegment value="two">Optional two</ButtonSegment>
         </SegmentedButton>
-        <SegmentedButton aria-label="Vetoed choice" defaultValue="one" onChange={() => false}>
+        <SegmentedButton
+          defaultValue="one"
+          onChange={() => false}
+          slotProps={{
+            root: {
+              'aria-label': 'Vetoed choice',
+            },
+          }}
+        >
           <ButtonSegment value="one">Veto one</ButtonSegment>
           <ButtonSegment value="two">Veto two</ButtonSegment>
         </SegmentedButton>
-        <SegmentedButton aria-label="Prevented choice" defaultValue="one" onChange={(event) => event.preventDefault()}>
+        <SegmentedButton
+          defaultValue="one"
+          onChange={(event) => event.preventDefault()}
+          slotProps={{
+            root: {
+              'aria-label': 'Prevented choice',
+            },
+          }}
+        >
           <ButtonSegment value="one">Prevent one</ButtonSegment>
           <ButtonSegment value="two">Prevent two</ButtonSegment>
         </SegmentedButton>
-        <SegmentedButton aria-label="Prevented segment" defaultValue="one">
+        <SegmentedButton
+          defaultValue="one"
+          slotProps={{
+            root: {
+              'aria-label': 'Prevented segment',
+            },
+          }}
+        >
           <ButtonSegment value="one">Click one</ButtonSegment>
-          <ButtonSegment value="two" onClick={(event) => event.preventDefault()}>
+          <ButtonSegment
+            value="two"
+            slotProps={{
+              root: {
+                onClick: (event) => event.preventDefault(),
+              },
+            }}
+          >
             Click two
           </ButtonSegment>
         </SegmentedButton>
-        <SegmentedButton aria-label="Read only choice" defaultValue="one" readOnly>
+        <SegmentedButton
+          defaultValue="one"
+          readOnly
+          slotProps={{
+            root: {
+              'aria-label': 'Read only choice',
+            },
+          }}
+        >
           <ButtonSegment value="one">Read one</ButtonSegment>
           <ButtonSegment value="two">Read two</ButtonSegment>
         </SegmentedButton>
-        <SegmentedButton aria-label="Disabled choice" defaultValue="one" disabled>
+        <SegmentedButton
+          defaultValue="one"
+          disabled
+          slotProps={{
+            root: {
+              'aria-label': 'Disabled choice',
+            },
+          }}
+        >
           <ButtonSegment value="one">Disabled one</ButtonSegment>
           <ButtonSegment value="two">Disabled two</ButtonSegment>
         </SegmentedButton>
-        <SegmentedButton aria-label="Read only filters" selectionMode="multiple" defaultValue={['one']} readOnly>
+        <SegmentedButton
+          selectionMode="multiple"
+          defaultValue={['one']}
+          readOnly
+          slotProps={{
+            root: {
+              'aria-label': 'Read only filters',
+            },
+          }}
+        >
           <ButtonSegment value="one">Read filter one</ButtonSegment>
           <ButtonSegment value="two">Read filter two</ButtonSegment>
         </SegmentedButton>
         <SegmentedButton
-          aria-label="Vetoed filters"
           selectionMode="multiple"
           defaultValue={['one']}
           onChange={() => false}
+          slotProps={{
+            root: {
+              'aria-label': 'Vetoed filters',
+            },
+          }}
         >
           <ButtonSegment value="one">Veto filter one</ButtonSegment>
           <ButtonSegment value="two">Veto filter two</ButtonSegment>
@@ -163,7 +296,14 @@ export function SegmentedButtonDemo() {
       <section>
         <h2>Direction and width</h2>
         <div dir="rtl">
-          <SegmentedButton aria-label="Inherited RTL" defaultValue="one">
+          <SegmentedButton
+            defaultValue="one"
+            slotProps={{
+              root: {
+                'aria-label': 'Inherited RTL',
+              },
+            }}
+          >
             <ButtonSegment value="one">RTL one</ButtonSegment>
             <ButtonSegment value="disabled" disabled>
               RTL disabled
@@ -171,7 +311,15 @@ export function SegmentedButtonDemo() {
             <ButtonSegment value="two">RTL two</ButtonSegment>
           </SegmentedButton>
         </div>
-        <SegmentedButton aria-label="Full width" fullWidth defaultValue="short">
+        <SegmentedButton
+          fullWidth
+          defaultValue="short"
+          slotProps={{
+            root: {
+              'aria-label': 'Full width',
+            },
+          }}
+        >
           <ButtonSegment value="short">Short</ButtonSegment>
           <ButtonSegment value="long">A longer label</ButtonSegment>
           <ButtonSegment value="last" disableRipple>
@@ -179,7 +327,14 @@ export function SegmentedButtonDemo() {
           </ButtonSegment>
         </SegmentedButton>
         <ThemeProvider colorScheme="dark">
-          <SegmentedButton aria-label="Dark choice" defaultValue="one">
+          <SegmentedButton
+            defaultValue="one"
+            slotProps={{
+              root: {
+                'aria-label': 'Dark choice',
+              },
+            }}
+          >
             <ButtonSegment value="one">Dark one</ButtonSegment>
             <ButtonSegment value="two">Dark two</ButtonSegment>
           </SegmentedButton>

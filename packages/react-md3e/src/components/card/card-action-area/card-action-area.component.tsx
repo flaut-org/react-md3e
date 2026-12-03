@@ -1,69 +1,84 @@
 'use client';
 
-import type { ComponentPropsWithRef } from 'react';
+import { createElement } from 'react';
+import type { ComponentPropsWithRef, MouseEvent } from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRipple } from '../../../internal/hooks/use-ripple.hook';
 import { rippleSurface } from '../../../internal/ripple/ripple.styles';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { mergeSlotRefs } from '../../../internal/slots/merge-slot-refs';
+import { createSlotElement, registerSlotComponent, slotRender } from '../../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { cardActionArea } from './card-action-area.styles';
-import type { CardActionAreaProps } from './card-action-area.types';
+import type { CardActionAreaOwnerState, CardActionAreaProps } from './card-action-area.types';
 
 export function CardActionArea(props: CardActionAreaProps) {
-  const { ref, handlers } = useRipple(Boolean(props.disabled || props.disableRipple));
-  const content = <span ref={ref} className={rippleSurface} aria-hidden="true" />;
-  let element;
+  const { disabled = false, disableRipple = false, children, slots, slotProps, href } = props;
+  const ownerState: CardActionAreaOwnerState = { disabled, disableRipple, href };
+  const { ref: rippleRef, handlers } = useRipple(disabled || disableRipple);
+  const rippleProps = resolveSlotProps(slotProps?.ripple, ownerState);
+  const content = createSlotElement(slots?.ripple ?? 'span', {
+    ...mergeSlotProps<'span'>({ className: rippleSurface }, rippleProps),
+    'ref': mergeSlotRefs(rippleRef, rippleProps?.ref),
+    'aria-hidden': true,
+    'tabIndex': slots?.ripple === undefined && rippleProps?.tabIndex === undefined ? undefined : -1,
+  });
 
-  if (props.href !== undefined) {
-    const { disabled = false, disableRipple = false, className, children, ...nativeProps } = props;
+  if (href !== undefined) {
+    const rootProps = resolveSlotProps(slotProps?.root, ownerState);
+    const linkProps: ComponentPropsWithRef<'a'> = mergeProps<'a'>(
+      handlers,
+      mergeSlotProps<'a'>({ className: cardActionArea }, rootProps),
+    );
 
-    const linkProps: ComponentPropsWithRef<'a'> = mergeProps<'a'>(handlers, nativeProps);
-
-    element = (
-      <a
-        {...linkProps}
-        href={disabled ? undefined : nativeProps.href}
-        role={disabled ? 'link' : nativeProps.role}
-        aria-disabled={disabled || undefined}
-        tabIndex={disabled ? -1 : nativeProps.tabIndex}
-        className={[cardActionArea, className].filter(Boolean).join(' ')}
-        data-md3-card-action-area=""
-        data-ripple={disableRipple ? 'disabled' : 'enabled'}
-        onClick={(event) => {
+    return createSlotElement(
+      slots?.root ?? 'a',
+      {
+        ...linkProps,
+        'href': disabled ? undefined : href,
+        'role': disabled ? 'link' : linkProps.role,
+        'aria-disabled': disabled || undefined,
+        'tabIndex': disabled ? -1 : linkProps.tabIndex,
+        'data-md3-card-action-area': '',
+        'data-ripple': disableRipple ? 'disabled' : 'enabled',
+        'onClick': (event: MouseEvent<HTMLAnchorElement>) => {
           if (disabled) {
             event.preventDefault();
           } else {
             linkProps.onClick?.(event);
           }
-        }}
-        onAuxClick={(event) => {
+        },
+        'onAuxClick': (event: MouseEvent<HTMLAnchorElement>) => {
           if (disabled) {
             event.preventDefault();
           } else {
             linkProps.onAuxClick?.(event);
           }
-        }}
-      >
-        {content}
-        {children}
-      </a>
-    );
-  } else {
-    const { disabled = false, disableRipple = false, className, children, type = 'button', ...nativeProps } = props;
-
-    element = (
-      <BaseButton
-        {...mergeProps<'button'>(handlers, nativeProps)}
-        type={type}
-        disabled={disabled}
-        className={[cardActionArea, className].filter(Boolean).join(' ')}
-        data-md3-card-action-area=""
-        data-ripple={disableRipple ? 'disabled' : 'enabled'}
-      >
-        {content}
-        {children}
-      </BaseButton>
+        },
+      },
+      content,
+      children,
     );
   }
 
-  return element;
+  const rootProps = resolveSlotProps(slotProps?.root, ownerState);
+  const Root = slots?.root;
+
+  return (
+    <BaseButton
+      {...mergeProps<'button'>(handlers, mergeSlotProps<'button'>({ className: cardActionArea }, rootProps))}
+      type={rootProps?.type ?? 'button'}
+      disabled={disabled}
+      data-md3-card-action-area=""
+      data-ripple={disableRipple ? 'disabled' : 'enabled'}
+      nativeButton={!Root || Root === 'button' || typeof Root !== 'string'}
+      render={slotRender(Root ? createElement(Root) : undefined)}
+    >
+      {content}
+      {children}
+    </BaseButton>
+  );
 }
+
+registerSlotComponent(CardActionArea, 'root');

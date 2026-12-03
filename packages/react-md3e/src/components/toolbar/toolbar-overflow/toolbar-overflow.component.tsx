@@ -2,23 +2,25 @@
 
 import { useContext, useLayoutEffect, useRef, useState } from 'react';
 import { useMergedRefs } from '../../../internal/hooks/use-merged-refs.hook';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { registerSlotComponent } from '../../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
+import { SlotElement } from '../../../internal/slots/slot-element.component';
 import { Menu } from '../../menu/menu.component';
 import { IconButton } from '../../icon-button/icon-button.component';
 import { ToolbarContext } from '../contexts/toolbar.context';
 import { distributeToolbarActions } from './toolbar-overflow.helpers';
 import { toolbarOverflow } from './toolbar-overflow.styles';
-import type { ToolbarOverflowProps } from '../toolbar.types';
+import type { ToolbarOverflowOwnerState, ToolbarOverflowProps } from '../toolbar.types';
 
-const moreIcon = (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4" />
-  </svg>
+const moreIconPath = (
+  <path d="M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4" />
 );
 
-export function ToolbarOverflow({ actions, label, icon = moreIcon, className, ref, ...props }: ToolbarOverflowProps) {
-  const { orientation, expanded } = useContext(ToolbarContext);
+export function ToolbarOverflow({ actions, label, icon, slots, slotProps }: ToolbarOverflowProps) {
+  const { orientation: contextOrientation, expanded } = useContext(ToolbarContext);
+  const orientation = contextOrientation === 'vertical' ? 'vertical' : 'horizontal';
   const rootRef = useRef<HTMLDivElement>(null);
-  const mergedRef = useMergedRefs(rootRef, ref);
   const [hidden, setHidden] = useState<readonly string[]>(() =>
     actions.filter((action) => action.overflow === 'always').map((action) => action.id),
   );
@@ -26,6 +28,46 @@ export function ToolbarOverflow({ actions, label, icon = moreIcon, className, re
   const triggerRef = useRef<HTMLButtonElement>(null);
   const finalFocusRef = useRef<HTMLElement | null>(null);
   const pendingFocus = useRef<HTMLElement | null>(null);
+  const overflowedActionIds = actions.filter((action) => hidden.includes(action.id)).map((action) => action.id);
+  const ownerState: ToolbarOverflowOwnerState = {
+    actions,
+    label,
+    orientation,
+    expanded,
+    open: open && expanded && hidden.length > 0,
+    overflowedActionIds,
+    overflowCount: overflowedActionIds.length,
+    hasCustomIcon: icon !== undefined,
+  };
+  const rootProps = mergeSlotProps<'div'>(
+    { className: toolbarOverflow },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
+  const triggerContainerProps = resolveSlotProps(slotProps?.triggerContainer, ownerState);
+  const triggerProps = resolveSlotProps(slotProps?.trigger, ownerState);
+  const { 'aria-labelledby': triggerLabelledBy, ...triggerNativeProps } = triggerProps ?? {};
+  const iconProps = icon === undefined ? resolveSlotProps(slotProps?.icon, ownerState) : undefined;
+  const mergedRef = useMergedRefs(rootRef, rootProps.ref);
+  const mergedTriggerRef = useMergedRefs(triggerRef, triggerProps?.ref);
+  const popupSlots = {
+    ...(slots?.portal ? { root: slots.portal } : {}),
+    ...(slots?.backdrop ? { backdrop: slots.backdrop } : {}),
+    ...(slots?.positioner ? { positioner: slots.positioner } : {}),
+    ...(slots?.paper ? { paper: slots.paper } : {}),
+    ...(slots?.list ? { list: slots.list } : {}),
+  };
+  const portalProps = resolveSlotProps(slotProps?.portal, ownerState);
+  const backdropProps = resolveSlotProps(slotProps?.backdrop, ownerState);
+  const positionerProps = resolveSlotProps(slotProps?.positioner, ownerState);
+  const paperProps = resolveSlotProps(slotProps?.paper, ownerState);
+  const listProps = resolveSlotProps(slotProps?.list, ownerState);
+  const popupSlotProps = {
+    ...(portalProps ? { root: portalProps } : {}),
+    ...(backdropProps ? { backdrop: backdropProps } : {}),
+    ...(positionerProps ? { positioner: positionerProps } : {}),
+    ...(paperProps ? { paper: paperProps } : {}),
+    ...(listProps ? { list: listProps } : {}),
+  };
 
   if (!label.trim()) {
     throw new TypeError('ToolbarOverflow requires a non-empty label.');
@@ -126,36 +168,74 @@ export function ToolbarOverflow({ actions, label, icon = moreIcon, className, re
   }, [expanded, hidden]);
 
   return (
-    <div
-      {...props}
-      ref={mergedRef}
-      className={[toolbarOverflow, className].filter(Boolean).join(' ')}
-      data-md3-toolbar-overflow=""
-      data-orientation={orientation}
+    <SlotElement
+      elementType={slots?.root ?? 'div'}
+      nativeProps={{
+        ...rootProps,
+        'ref': mergedRef,
+        'data-md3-toolbar-overflow': '',
+        'data-orientation': orientation,
+      }}
     >
-      {actions.map((action) => {
+      {actions.map((action, actionIndex) => {
         const overflowed = hidden.includes(action.id);
+        const actionProps = resolveSlotProps(slotProps?.action, { ...ownerState, action, actionIndex, overflowed });
 
         return (
-          <div
+          <SlotElement
             key={action.id}
-            data-md3-toolbar-overflow-action={action.id}
-            data-overflowed={overflowed}
-            inert={overflowed}
-            aria-hidden={overflowed || undefined}
+            elementType={slots?.action ?? 'div'}
+            nativeProps={{
+              ...actionProps,
+              'data-md3-toolbar-overflow-action': action.id,
+              'data-overflowed': overflowed,
+              'inert': overflowed,
+              'aria-hidden': overflowed || undefined,
+            }}
           >
             {action.control}
-          </div>
+          </SlotElement>
         );
       })}
-      <div data-md3-toolbar-overflow-trigger="" data-empty={hidden.length === 0} inert={hidden.length === 0}>
+      <SlotElement
+        elementType={slots?.triggerContainer ?? 'div'}
+        nativeProps={{
+          ...triggerContainerProps,
+          'data-md3-toolbar-overflow-trigger': '',
+          'data-empty': hidden.length === 0,
+          'inert': hidden.length === 0,
+        }}
+      >
         <Menu
           trigger={
-            <IconButton ref={triggerRef} variant="standard" aria-label={label}>
-              {icon}
+            <IconButton
+              variant="standard"
+              disabled={Boolean(triggerProps?.disabled)}
+              {...(slots?.trigger ? { slots: { root: slots.trigger } } : {})}
+              slotProps={{
+                root: {
+                  ...triggerNativeProps,
+                  'ref': mergedTriggerRef,
+                  'type': 'button',
+                  'aria-label': label,
+                },
+              }}
+            >
+              {icon === undefined ? (
+                <SlotElement
+                  elementType={slots?.icon ?? 'svg'}
+                  nativeProps={{ ...iconProps, 'viewBox': '0 0 24 24', 'aria-hidden': true }}
+                >
+                  {moreIconPath}
+                </SlotElement>
+              ) : (
+                icon
+              )}
             </IconButton>
           }
-          open={open && expanded && hidden.length > 0}
+          slots={popupSlots}
+          slotProps={popupSlotProps}
+          open={ownerState.open}
           onOpenChange={(next) => {
             if (next) {
               finalFocusRef.current = triggerRef.current;
@@ -169,13 +249,32 @@ export function ToolbarOverflow({ actions, label, icon = moreIcon, className, re
         >
           {actions
             .filter((action) => hidden.includes(action.id))
-            .map((action) => (
-              <div key={action.id} role="presentation" data-md3-toolbar-overflow-menu-item={action.id}>
-                {action.menuItem}
-              </div>
-            ))}
+            .map((action) => {
+              const menuItemProps = resolveSlotProps(slotProps?.menuItemContainer, {
+                ...ownerState,
+                action,
+                actionIndex: actions.indexOf(action),
+                overflowed: true,
+              });
+
+              return (
+                <SlotElement
+                  key={action.id}
+                  elementType={slots?.menuItemContainer ?? 'div'}
+                  nativeProps={{
+                    ...menuItemProps,
+                    'role': 'presentation',
+                    'data-md3-toolbar-overflow-menu-item': action.id,
+                  }}
+                >
+                  {action.menuItem}
+                </SlotElement>
+              );
+            })}
         </Menu>
-      </div>
-    </div>
+      </SlotElement>
+    </SlotElement>
   );
 }
+
+registerSlotComponent(ToolbarOverflow, 'root');

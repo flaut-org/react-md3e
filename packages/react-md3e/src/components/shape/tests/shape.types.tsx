@@ -1,13 +1,13 @@
 import { createRef } from 'react';
-import { Shape, shapeVariants } from '@flaut-travel/react-md3e/shape';
-import type { ShapeVariant } from '@flaut-travel/react-md3e';
+import { Shape } from '../shape.component';
+import { shapeVariants } from '../../../tokens/shape-variants';
+import type { ShapeVariant } from '../shape.types';
 
 export const shape = (
   <Shape
     variant="flower"
     color="secondaryContainer"
-    aria-label="Flower illustration"
-    ref={createRef<HTMLDivElement>()}
+    slotProps={{ root: { 'aria-label': 'Flower illustration', 'ref': createRef<HTMLDivElement>() } }}
   />
 );
 export const names: readonly ShapeVariant[] = shapeVariants;

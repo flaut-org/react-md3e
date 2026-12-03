@@ -5,12 +5,11 @@ import type { AppBarScrollBehavior, AppBarScrollTarget, AppBarVariant } from '@f
 
 const named = (
   <IconButton
-    aria-label="Save"
+    slotProps={{ root: { 'aria-label': 'Save', 'ref': createRef<HTMLButtonElement>() } }}
     variant="standard"
     width="wide"
     size="extraSmall"
     selected={false}
-    ref={createRef<HTMLButtonElement>()}
   >
     <svg />
   </IconButton>
@@ -24,7 +23,7 @@ export const bar = (
     titleAlign="center"
     position="sticky"
     scrolled
-    ref={createRef<HTMLElement>()}
+    slotProps={{ root: { ref: createRef<HTMLElement>() } }}
     actions={named}
   />
 );
@@ -40,7 +39,7 @@ export const searchBar = (
     titleAlign="center"
     navigationIcon={named}
     actions={named}
-    ref={createRef<HTMLElement>()}
+    slotProps={{ root: { ref: createRef<HTMLElement>() } }}
   >
     <Search
       label="Search collection"

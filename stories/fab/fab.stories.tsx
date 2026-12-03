@@ -19,7 +19,16 @@ const meta = {
   title: 'Components/Fab',
   component: Fab,
   tags: ['autodocs'],
-  args: { 'children': add, 'aria-label': 'Create', 'size': 'regular', 'color': 'primaryContainer' },
+  args: {
+    children: add,
+    size: 'regular',
+    color: 'primaryContainer',
+    slotProps: {
+      root: {
+        'aria-label': 'Create',
+      },
+    },
+  },
   argTypes: {
     children: { control: false },
     size: { control: 'select', options: ['regular', 'medium', 'large', 'small'] },
@@ -37,7 +46,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
 export const Medium: Story = { args: { size: 'medium' } };
 export const Large: Story = { args: { size: 'large' } };
@@ -48,7 +56,16 @@ export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
       {(['regular', 'medium', 'large'] as const).map((size) => (
-        <Fab {...args} key={size} size={size} aria-label={`Create ${size}`} />
+        <Fab
+          {...args}
+          key={size}
+          size={size}
+          slotProps={{
+            root: {
+              'aria-label': `Create ${size}`,
+            },
+          }}
+        />
       ))}
     </div>
   ),
@@ -57,7 +74,16 @@ export const Colors: Story = {
   render: (args) => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
       {colors.map((color) => (
-        <Fab {...args} key={color} color={color} aria-label={`Create ${color}`} />
+        <Fab
+          {...args}
+          key={color}
+          color={color}
+          slotProps={{
+            root: {
+              'aria-label': `Create ${color}`,
+            },
+          }}
+        />
       ))}
     </div>
   ),
@@ -66,7 +92,11 @@ export const Link: Story = {
   render: () => (
     <Fab
       href="https://m3.material.io/components/floating-action-button/overview"
-      aria-label="Read the FAB specification"
+      slotProps={{
+        root: {
+          'aria-label': 'Read the FAB specification',
+        },
+      }}
     >
       {add}
     </Fab>

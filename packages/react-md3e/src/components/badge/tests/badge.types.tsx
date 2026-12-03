@@ -1,6 +1,6 @@
 import { createRef } from 'react';
-import { Badge } from '@flaut-travel/react-md3e/badge';
-import type { BadgeProps, BadgeVariant } from '@flaut-travel/react-md3e';
+import { Badge } from '../badge.component';
+import type { BadgeProps, BadgeVariant } from '../badge.types';
 
 const root = createRef<HTMLSpanElement>();
 const indicator = createRef<HTMLSpanElement>();
@@ -8,7 +8,7 @@ const indicator = createRef<HTMLSpanElement>();
 export const variant: BadgeVariant = 'small';
 export const props = { badgeContent: 123, max: 99, showZero: true } satisfies BadgeProps;
 export const count = (
-  <Badge {...props} ref={root} slotProps={{ badge: { ref: indicator, title: 'Unread' } }}>
+  <Badge {...props} slotProps={{ root: { ref: root }, badge: { ref: indicator, title: 'Unread' } }}>
     Inbox
   </Badge>
 );

@@ -8,7 +8,6 @@ const frame: Decorator = (Story) => (
     <Story />
   </main>
 );
-
 const meta = {
   title: 'Components/Tooltip',
   component: Tooltip,
@@ -32,9 +31,13 @@ export const FormattedText: Story = {
 };
 export const Rich: Story = {
   args: {
-    'variant': 'rich',
-    'aria-label': 'Baggage information',
-    'title': 'Carry-on baggage: 8 kg. Checked baggage: 23 kg.',
+    variant: 'rich',
+    title: 'Carry-on baggage: 8 kg. Checked baggage: 23 kg.',
+    slotProps: {
+      tooltip: {
+        'aria-label': 'Baggage information',
+      },
+    },
   },
 };
 export const RichWithHeadline: Story = {

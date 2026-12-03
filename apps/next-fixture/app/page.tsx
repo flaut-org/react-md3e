@@ -22,7 +22,14 @@ export default function Page() {
       >
         <h2>Server-created forest theme</h2>
         <div className="fixture-row">
-          <Button data-testid="server-button" shape="square">
+          <Button
+            shape="square"
+            slotProps={{
+              root: {
+                'data-testid': 'server-button',
+              },
+            }}
+          >
             Continue
           </Button>
           <Button variant="tonal">Learn more</Button>

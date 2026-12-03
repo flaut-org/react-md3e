@@ -5,4 +5,8 @@ export type {
   IconButtonSize,
   IconButtonShape,
   IconButtonWidth,
+  IconButtonOwnerState,
+  IconButtonSlots,
+  IconButtonSlotProps,
+  IconButtonRootSlotProps,
 } from './icon-button.types';

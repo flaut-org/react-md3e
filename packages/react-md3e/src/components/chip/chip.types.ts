@@ -1,13 +1,38 @@
-import type { ComponentPropsWithRef, ElementType, MouseEventHandler, ReactNode, SyntheticEvent } from 'react';
+import type { ReactNode, SyntheticEvent } from 'react';
+import type { SlotProps, SlotPropsMap, SlotPropsValue, Slots } from '../../internal/slots/slots.types';
 
 export type ChipKind = 'assist' | 'filter' | 'input' | 'suggestion';
 export type ChipVariant = 'outlined' | 'elevated';
 export type ChipShape = 'standard' | 'expressive';
 
-interface ChipCommonProps extends Omit<
-  ComponentPropsWithRef<'div'>,
-  'children' | 'color' | 'onClick' | 'onChange' | 'onSelect' | 'aria-pressed'
-> {
+export interface ChipOwnerState {
+  readonly kind: ChipKind;
+  readonly variant: ChipVariant;
+  readonly shape: ChipShape;
+  readonly selected: boolean;
+  readonly disabled: boolean;
+  readonly dragged: boolean;
+  readonly disableRipple: boolean;
+  readonly readOnly: boolean;
+  readonly removable: boolean;
+}
+
+interface ChipSlotElements {
+  readonly root: 'div';
+  readonly action: 'button';
+  readonly label: 'span';
+  readonly avatar: 'span';
+  readonly icon: 'span';
+  readonly selectedIcon: 'span';
+  readonly trailingIcon: 'span';
+  readonly deleteButton: 'button';
+  readonly deleteIcon: 'span';
+}
+
+export type ChipSlots = Slots<ChipSlotElements>;
+export type ChipSlotProps = SlotPropsMap<ChipSlotElements, ChipOwnerState>;
+
+interface ChipCommonProps {
   readonly label: ReactNode;
   readonly icon?: ReactNode;
   readonly trailingIcon?: ReactNode;
@@ -15,19 +40,12 @@ interface ChipCommonProps extends Omit<
   /** Visual dragged state; the application owns drag-and-drop behavior. */
   readonly dragged?: boolean;
   readonly disableRipple?: boolean;
-  /** Primary action. The remove action never invokes this handler. */
-  readonly onClick?: MouseEventHandler<HTMLButtonElement> | undefined;
   readonly type?: 'button' | 'submit' | 'reset';
   readonly name?: string;
   readonly value?: string;
   readonly form?: string;
-  readonly slotProps?: {
-    readonly action?: Omit<
-      ComponentPropsWithRef<'button'>,
-      'children' | 'disabled' | 'aria-pressed' | 'type' | 'name' | 'value' | 'form'
-    >;
-    readonly deleteButton?: Omit<ComponentPropsWithRef<'button'>, 'children' | 'disabled'>;
-  };
+  readonly slots?: ChipSlots;
+  readonly slotProps?: ChipSlotProps;
 }
 
 interface ChipSelectionProps {
@@ -44,7 +62,6 @@ interface ChipRemovalProps {
   readonly deleteIcon?: ReactNode;
   /** Defaults to "Remove <label>" for a string label; required for a complex label. */
   readonly deleteLabel?: string;
-  readonly slots?: { readonly deleteButton?: ElementType };
 }
 
 type ActionChipProps = ChipCommonProps & {
@@ -61,7 +78,6 @@ type ActionChipProps = ChipCommonProps & {
   readonly removable?: never;
   readonly deleteIcon?: never;
   readonly deleteLabel?: never;
-  readonly slots?: never;
 };
 
 type FilterChipProps = ChipCommonProps &
@@ -95,8 +111,34 @@ export type InputChipProps = ChipCommonProps &
 
 export type ChipProps = ActionChipProps | FilterChipProps | InputChipProps;
 
-export interface ChipSetProps extends Omit<ComponentPropsWithRef<'div'>, 'role' | 'aria-orientation'> {
+interface ChipSetSlotElements {
+  readonly root: 'div';
+}
+
+/** The group's normalized configuration; individual chips own their selection and content. */
+export interface ChipSetOwnerState {
+  readonly disabled: boolean;
+  readonly orientation: 'horizontal' | 'vertical';
+  readonly loopFocus: boolean;
+}
+
+export type ChipSetSlots = Slots<ChipSetSlotElements>;
+
+export type ChipSetRootSlotProps = Omit<SlotProps<'div'>, 'aria-label' | 'aria-labelledby'> &
+  (
+    | { readonly 'aria-label': string; readonly 'aria-labelledby'?: string }
+    | { readonly 'aria-label'?: string; readonly 'aria-labelledby': string }
+  );
+
+export interface ChipSetSlotProps {
+  readonly root: SlotPropsValue<ChipSetRootSlotProps, ChipSetOwnerState>;
+}
+
+export interface ChipSetProps {
+  readonly children?: ReactNode;
   readonly disabled?: boolean;
   readonly orientation?: 'horizontal' | 'vertical';
   readonly loopFocus?: boolean;
+  readonly slots?: ChipSetSlots;
+  readonly slotProps: ChipSetSlotProps;
 }

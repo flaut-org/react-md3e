@@ -19,7 +19,7 @@ const viewport = {
   'display': 'flex',
   'alignItems': 'stretch',
   'pointerEvents': 'none',
-  'overflow': 'hidden',
+  'overflow': 'clip',
   'paddingBlockEnd': 'var(--drawer-keyboard-inset, 0px)',
   'boxSizing': 'border-box',
   "&[data-edge='bottom']": { alignItems: 'flex-end', justifyContent: 'center' },
@@ -29,6 +29,8 @@ const viewport = {
 } satisfies StyleObject;
 const popup = {
   ...typography('bodyLarge'),
+  '@property --md3e-sheet-offset': { syntax: '"<length-percentage>"', inherits: 'false', initialValue: '0px' },
+  '--md3e-sheet-offset': '0px',
   'display': 'flex',
   'flexDirection': 'column',
   'pointerEvents': 'auto',
@@ -40,7 +42,7 @@ const popup = {
   'backgroundColor': color('surfaceContainerLow'),
   'overflow': 'hidden',
   'maxBlockSize': '100dvh',
-  'transition': `transform calc(${motionDuration('spatial', 'default')} * var(--drawer-swipe-strength, 1)) ${motionEasing('spatial', 'default')}`,
+  'transition': `--md3e-sheet-offset calc(${motionDuration('spatial', 'default')} * var(--drawer-swipe-strength, 1)) ${motionEasing('spatial', 'default')}`,
   '&[hidden]': { display: 'none' },
   '&[data-swiping]': { transition: 'none', userSelect: 'none' },
   "&[data-edge='bottom']": {
@@ -48,25 +50,29 @@ const popup = {
     'maxBlockSize': 'calc(100dvh - 72px)',
     'borderStartStartRadius': 'var(--md-sys-shape-corner-extra-large, 28px)',
     'borderStartEndRadius': 'var(--md-sys-shape-corner-extra-large, 28px)',
-    'transform': 'translateY(var(--drawer-swipe-movement-y, 0px))',
+    '--md3e-sheet-offset': 'var(--drawer-swipe-movement-y, 0px)',
+    'transform': 'translateY(clamp(0px, var(--md3e-sheet-offset), 100%))',
     'paddingBlockEnd': 'env(safe-area-inset-bottom, 0px)',
-    '&[data-starting-style], &[data-ending-style]': { transform: 'translateY(100%)' },
+    '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '100%' },
   },
   "&[data-edge='left'], &[data-edge='right']": {
     inlineSize: 360,
     maxInlineSize: 'min(400px, calc(100vw - 16px))',
     blockSize: '100dvh',
-    transform: 'translateX(var(--drawer-swipe-movement-x, 0px))',
   },
   "&[data-edge='left']": {
+    '--md3e-sheet-offset': 'calc(-1 * var(--drawer-swipe-movement-x, 0px))',
+    'transform': 'translateX(calc(-1 * clamp(0px, var(--md3e-sheet-offset), 100%)))',
     'borderTopRightRadius': 'var(--md-sys-shape-corner-large, 16px)',
     'borderBottomRightRadius': 'var(--md-sys-shape-corner-large, 16px)',
-    '&[data-starting-style], &[data-ending-style]': { transform: 'translateX(-100%)' },
+    '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '100%' },
   },
   "&[data-edge='right']": {
+    '--md3e-sheet-offset': 'var(--drawer-swipe-movement-x, 0px)',
+    'transform': 'translateX(clamp(0px, var(--md3e-sheet-offset), 100%))',
     'borderTopLeftRadius': 'var(--md-sys-shape-corner-large, 16px)',
     'borderBottomLeftRadius': 'var(--md-sys-shape-corner-large, 16px)',
-    '&[data-starting-style], &[data-ending-style]': { transform: 'translateX(100%)' },
+    '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '100%' },
   },
   "&[data-variant='standard']": {
     'maxInlineSize': '100%',
@@ -75,7 +81,7 @@ const popup = {
     'transform': 'none',
     'borderRadius': 'var(--md-sys-shape-corner-large, 16px)',
     'flexShrink': 0,
-    '&[data-starting-style], &[data-ending-style]': { transform: 'none' },
+    '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '0px', 'transform': 'none' },
   },
   '@media (min-width: 641px)': {
     "&[data-edge='bottom'][data-variant='modal']": {

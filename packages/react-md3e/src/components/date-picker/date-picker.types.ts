@@ -1,10 +1,26 @@
-import type { CalendarProps, CalendarSlotProps, CalendarValueFormat } from '../calendar/calendar.types';
+import type { CalendarProps, CalendarSlotProps, CalendarSlots, CalendarValueFormat } from '../calendar/calendar.types';
 import type { DateFieldProps } from '../date-field/date-field.types';
-import type { TextFieldProps } from '../text-field';
 import type { DialogContainer } from '../dialog';
+import type {
+  DatePickerPanelOwnerState,
+  DatePickerPanelSlots,
+  DatePickerPanelSlotProps,
+} from '../date-picker-panel/date-picker-panel-slots.types';
 
 export type DatePickerVariant = 'docked' | 'modal' | 'responsive';
 export type DatePickerCloseReason = 'accept' | 'cancel' | 'escapeKeyDown' | 'clickAway' | 'triggerClick' | 'focusOut';
+export type DatePickerOwnerState = DatePickerPanelOwnerState;
+type RangeOnlyPickerParts =
+  'monthNavigation' | 'previousMonthsButton' | 'nextMonthsButton' | 'previousMonthsIcon' | 'nextMonthsIcon';
+export type DatePickerSlots = Omit<DatePickerPanelSlots, RangeOnlyPickerParts> &
+  Omit<CalendarSlots, 'root'> & {
+    readonly calendarRoot?: CalendarSlots['root'];
+  };
+export type DatePickerSlotProps = Omit<DatePickerPanelSlotProps, RangeOnlyPickerParts> &
+  Omit<CalendarSlotProps, 'root'> & {
+    readonly calendarRoot?: CalendarSlotProps['root'];
+  };
+
 export interface DatePickerPresentationProps {
   readonly variant?: DatePickerVariant;
   readonly open?: boolean;
@@ -17,11 +33,15 @@ export interface DatePickerPresentationProps {
   readonly fullScreen?: boolean;
   readonly container?: DialogContainer;
   readonly reduceAnimations?: boolean;
-  readonly slotProps?: CalendarSlotProps & { readonly textField?: Partial<TextFieldProps> };
+  readonly slots?: DatePickerPanelSlots;
+  readonly slotProps?: DatePickerPanelSlotProps;
 }
 
-export type DatePickerProps<Format extends CalendarValueFormat = 'temporal'> = Omit<DateFieldProps<Format>, 'variant'> &
-  DatePickerPresentationProps &
+export type DatePickerProps<Format extends CalendarValueFormat = 'temporal'> = Omit<
+  DateFieldProps<Format>,
+  'variant' | 'slots' | 'slotProps'
+> &
+  Omit<DatePickerPresentationProps, 'slots' | 'slotProps'> &
   Pick<
     CalendarProps<Format>,
     | 'views'
@@ -30,7 +50,6 @@ export type DatePickerProps<Format extends CalendarValueFormat = 'temporal'> = O
     | 'onViewChange'
     | 'onMonthChange'
     | 'onYearChange'
-    | 'slots'
     | 'showDaysOutsideCurrentMonth'
     | 'weekStartsOn'
     | 'disableHighlightToday'
@@ -43,4 +62,6 @@ export type DatePickerProps<Format extends CalendarValueFormat = 'temporal'> = O
     | 'yearsOrder'
   > & {
     readonly onAccept?: DateFieldProps<Format>['onChange'];
+    readonly slots?: DatePickerSlots;
+    readonly slotProps?: DatePickerSlotProps;
   };

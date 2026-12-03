@@ -3,8 +3,21 @@ import { Badge, Surface, ThemeProvider, Typography } from '@flaut-travel/react-m
 export default function Page() {
   return (
     <ThemeProvider colorScheme="light">
-      <Surface data-testid="automatic-surface">
-        <Typography variant="titleLarge" data-testid="automatic-typography">
+      <Surface
+        slotProps={{
+          root: {
+            'data-testid': 'automatic-surface',
+          },
+        }}
+      >
+        <Typography
+          variant="titleLarge"
+          slotProps={{
+            root: {
+              'data-testid': 'automatic-typography',
+            },
+          }}
+        >
           Server presentation
         </Typography>
         <Badge badgeContent={3} />

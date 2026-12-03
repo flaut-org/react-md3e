@@ -34,11 +34,29 @@ export function LanguageCurrencyDemo() {
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Choose language and currency</Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setOpen(true),
+          },
+        }}
+      >
+        Choose language and currency
+      </Button>
       <p data-testid="locale-selection">
         {language} / {currency}
       </p>
-      <Dialog open={open} onClose={() => setOpen(false)} fullWidth className="locale-picker-dialog" role="dialog">
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        fullWidth
+        role="dialog"
+        slotProps={{
+          paper: {
+            className: 'locale-picker-dialog',
+          },
+        }}
+      >
         <DialogTitle>Language and currency</DialogTitle>
         <DialogContent>
           <DialogContentText>Choose your preferred language and currency.</DialogContentText>
@@ -50,8 +68,12 @@ export function LanguageCurrencyDemo() {
                 value={language}
                 onValueChange={setLanguage}
                 selectionIndicator="checkmark"
-                aria-labelledby="locale-language-heading"
                 disablePadding
+                slotProps={{
+                  root: {
+                    'aria-labelledby': 'locale-language-heading',
+                  },
+                }}
               >
                 {languages.map((entry) => (
                   <ListItem key={entry.value} value={entry.value} primary={entry.label} leading={entry.flag} />
@@ -69,8 +91,12 @@ export function LanguageCurrencyDemo() {
                 value={currency}
                 onValueChange={setCurrency}
                 selectionIndicator="checkmark"
-                aria-labelledby="locale-currency-heading"
                 disablePadding
+                slotProps={{
+                  root: {
+                    'aria-labelledby': 'locale-currency-heading',
+                  },
+                }}
               >
                 {currencies
                   .filter((entry) => `${entry.label} ${entry.value}`.toLowerCase().includes(query.toLowerCase()))
@@ -88,7 +114,14 @@ export function LanguageCurrencyDemo() {
           </div>
         </DialogContent>
         <DialogActions>
-          <Button variant="text" onClick={() => setOpen(false)}>
+          <Button
+            variant="text"
+            slotProps={{
+              root: {
+                onClick: () => setOpen(false),
+              },
+            }}
+          >
             Done
           </Button>
         </DialogActions>

@@ -19,16 +19,34 @@ export function ActionDemo() {
     <>
       <section>
         <h2>Single-action list</h2>
-        <Button variant="text" data-testid="before-action-list">
+        <Button
+          variant="text"
+          slotProps={{
+            root: {
+              'data-testid': 'before-action-list',
+            },
+          }}
+        >
           Before action list
         </Button>
-        <List aria-label="Journey actions" data-testid="single-action-list">
+        <List
+          slotProps={{
+            root: {
+              'aria-label': 'Journey actions',
+              'data-testid': 'single-action-list',
+            },
+          }}
+        >
           {showFirst && (
             <ListItem
-              ref={rowRef}
               primary="Open journey"
               secondary="A primary action without selection"
               action={{ ref: actionRef, onClick: () => setActions((value) => value + 1) }}
+              slotProps={{
+                root: {
+                  ref: rowRef,
+                },
+              }}
             />
           )}
           <ListItem primary="Another journey" action={{ onClick: () => setActions((value) => value + 1) }} />
@@ -43,21 +61,39 @@ export function ActionDemo() {
             action={{ onClick: () => setActions((value) => value + 1) }}
           />
         </List>
-        <Button variant="text" data-testid="after-action-list">
+        <Button
+          variant="text"
+          slotProps={{
+            root: {
+              'data-testid': 'after-action-list',
+            },
+          }}
+        >
           After action list
         </Button>
         <p>
           Primary actions: <output data-testid="primary-actions">{actions}</output>
         </p>
-        <Button variant="text" onClick={() => setShowFirst((value) => !value)}>
+        <Button
+          variant="text"
+          slotProps={{
+            root: {
+              onClick: () => setShowFirst((value) => !value),
+            },
+          }}
+        >
           Toggle first action
         </Button>
         <Button
           variant="text"
-          onClick={() => {
-            if (rowRef.current?.tagName === 'LI' && actionRef.current?.tagName === 'BUTTON') {
-              rowRef.current.dataset.refChecked = 'true';
-            }
+          slotProps={{
+            root: {
+              onClick: () => {
+                if (rowRef.current?.tagName === 'LI' && actionRef.current?.tagName === 'BUTTON') {
+                  rowRef.current.dataset.refChecked = 'true';
+                }
+              },
+            },
           }}
         >
           Check action refs
@@ -65,7 +101,15 @@ export function ActionDemo() {
       </section>
       <section>
         <h2>Single-action navigation</h2>
-        <List variant="standard" aria-label="Journey links" data-testid="action-links">
+        <List
+          variant="standard"
+          slotProps={{
+            root: {
+              'aria-label': 'Journey links',
+              'data-testid': 'action-links',
+            },
+          }}
+        >
           <ListItem primary="Navigation destination" action={{ href: '#list-destination' }} />
           <ListItem primary="Unavailable destination" disabled action={{ href: '#unavailable' }} />
         </List>
@@ -73,18 +117,36 @@ export function ActionDemo() {
       </section>
       <section>
         <h2>Multi-action list</h2>
-        <Button variant="text" data-testid="before-multi-list">
+        <Button
+          variant="text"
+          slotProps={{
+            root: {
+              'data-testid': 'before-multi-list',
+            },
+          }}
+        >
           Before multi-action list
         </Button>
-        <List aria-label="Journey shortcuts" data-testid="multi-action-list">
+        <List
+          slotProps={{
+            root: {
+              'aria-label': 'Journey shortcuts',
+              'data-testid': 'multi-action-list',
+            },
+          }}
+        >
           <ListItem
             primary="Journey details"
             action={{ href: '#list-destination' }}
             trailingAction={
               <IconButton
                 variant="standard"
-                aria-label="Bookmark journey"
-                onClick={() => setBookmarks((value) => value + 1)}
+                slotProps={{
+                  root: {
+                    'aria-label': 'Bookmark journey',
+                    'onClick': () => setBookmarks((value) => value + 1),
+                  },
+                }}
               >
                 ★
               </IconButton>
@@ -95,16 +157,24 @@ export function ActionDemo() {
             action={{ onClick: () => setActions((value) => value + 1) }}
             leadingAction={
               <Checkbox
-                aria-label="Save guide offline"
                 checked={checked}
                 onChange={(_event, value) => setChecked(value)}
+                slotProps={{
+                  root: {
+                    'aria-label': 'Save guide offline',
+                  },
+                }}
               />
             }
             trailingAction={
               <IconButton
                 variant="standard"
-                aria-label="Share guide"
-                onClick={() => setBookmarks((value) => value + 1)}
+                slotProps={{
+                  root: {
+                    'aria-label': 'Share guide',
+                    'onClick': () => setBookmarks((value) => value + 1),
+                  },
+                }}
               >
                 ↗
               </IconButton>
@@ -113,7 +183,15 @@ export function ActionDemo() {
           <ListItem
             primary="Notification details"
             action={{ onClick: () => setActions((value) => value + 1) }}
-            trailingAction={<Switch aria-label="Journey notifications" />}
+            trailingAction={
+              <Switch
+                slotProps={{
+                  root: {
+                    'aria-label': 'Journey notifications',
+                  },
+                }}
+              />
+            }
           />
           <ListItem
             primary="Disabled journey"
@@ -122,16 +200,27 @@ export function ActionDemo() {
             trailingAction={
               <IconButton
                 variant="standard"
-                aria-label="Disabled bookmark"
                 disabled
-                onClick={() => setBookmarks((value) => value + 1)}
+                slotProps={{
+                  root: {
+                    'aria-label': 'Disabled bookmark',
+                    'onClick': () => setBookmarks((value) => value + 1),
+                  },
+                }}
               >
                 ★
               </IconButton>
             }
           />
         </List>
-        <Button variant="text" data-testid="after-multi-list">
+        <Button
+          variant="text"
+          slotProps={{
+            root: {
+              'data-testid': 'after-multi-list',
+            },
+          }}
+        >
           After multi-action list
         </Button>
         <p>
@@ -140,28 +229,72 @@ export function ActionDemo() {
         <p>
           Offline: <output data-testid="offline-value">{String(checked)}</output>
         </p>
-        <RadioGroup aria-label="Notification destination" defaultValue="email">
-          <List variant="standard" aria-label="Delivery details" data-testid="radio-actions">
+        <RadioGroup
+          defaultValue="email"
+          slotProps={{
+            root: {
+              'aria-label': 'Notification destination',
+            },
+          }}
+        >
+          <List
+            variant="standard"
+            slotProps={{
+              root: {
+                'aria-label': 'Delivery details',
+                'data-testid': 'radio-actions',
+              },
+            }}
+          >
             <ListItem
               primary="Email details"
               action={{ onClick: () => setActions((value) => value + 1) }}
-              trailingAction={<Radio value="email" aria-label="Send by email" />}
+              trailingAction={
+                <Radio
+                  value="email"
+                  slotProps={{
+                    root: {
+                      'aria-label': 'Send by email',
+                    },
+                  }}
+                />
+              }
             />
             <ListItem
               primary="SMS details"
               action={{ onClick: () => setActions((value) => value + 1) }}
-              trailingAction={<Radio value="sms" aria-label="Send by SMS" />}
+              trailingAction={
+                <Radio
+                  value="sms"
+                  slotProps={{
+                    root: {
+                      'aria-label': 'Send by SMS',
+                    },
+                  }}
+                />
+              }
             />
           </List>
         </RadioGroup>
       </section>
       <section>
         <h2>Expandable list</h2>
-        <List aria-label="Trip folders" data-testid="expandable-list">
+        <List
+          slotProps={{
+            root: {
+              'aria-label': 'Trip folders',
+              'data-testid': 'expandable-list',
+            },
+          }}
+        >
           <ListItem
-            id="saved-folder"
             primary="Saved trips"
             expansion={{ keepMounted: true, content: <Button variant="text">Manage saved trips</Button> }}
+            slotProps={{
+              root: {
+                id: 'saved-folder',
+              },
+            }}
           />
           <ListItem
             primary="Recent trips"
@@ -176,18 +309,38 @@ export function ActionDemo() {
       </section>
       <section>
         <h2>Nested expandable list</h2>
-        <List variant="standard" aria-label="Destination folders" data-testid="nested-expansion">
+        <List
+          variant="standard"
+          slotProps={{
+            root: {
+              'aria-label': 'Destination folders',
+              'data-testid': 'nested-expansion',
+            },
+          }}
+        >
           <ListItem
             primary="Europe"
             expansion={{
               defaultOpen: true,
               content: (
-                <List aria-label="European regions">
+                <List
+                  slotProps={{
+                    root: {
+                      'aria-label': 'European regions',
+                    },
+                  }}
+                >
                   <ListItem
                     primary="Portugal"
                     expansion={{
                       content: (
-                        <List aria-label="Portuguese cities">
+                        <List
+                          slotProps={{
+                            root: {
+                              'aria-label': 'Portuguese cities',
+                            },
+                          }}
+                        >
                           <ListItem primary="Lisbon city" action={{ href: '#list-destination' }} />
                           <ListItem primary="Porto city" action={{ href: '#list-destination' }} />
                         </List>
@@ -203,16 +356,44 @@ export function ActionDemo() {
       </section>
       <section>
         <h2>Controlled expansion</h2>
-        <Button variant="text" onClick={() => setOpen((value) => !value)}>
+        <Button
+          variant="text"
+          slotProps={{
+            root: {
+              onClick: () => setOpen((value) => !value),
+            },
+          }}
+        >
           Toggle controlled folder
         </Button>
-        <Button variant="text" onClick={() => setPreventExpansion((value) => !value)}>
+        <Button
+          variant="text"
+          slotProps={{
+            root: {
+              onClick: () => setPreventExpansion((value) => !value),
+            },
+          }}
+        >
           Toggle expansion prevention
         </Button>
-        <Button variant="text" onClick={() => setDisabled((value) => !value)}>
+        <Button
+          variant="text"
+          slotProps={{
+            root: {
+              onClick: () => setDisabled((value) => !value),
+            },
+          }}
+        >
           Toggle expansion disabled
         </Button>
-        <List aria-label="Controlled folders" data-testid="controlled-expansion">
+        <List
+          slotProps={{
+            root: {
+              'aria-label': 'Controlled folders',
+              'data-testid': 'controlled-expansion',
+            },
+          }}
+        >
           <ListItem
             primary="Controlled folder"
             disabled={disabled}

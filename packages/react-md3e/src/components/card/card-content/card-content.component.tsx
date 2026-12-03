@@ -1,6 +1,13 @@
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { cardContent } from './card-content.styles';
 import type { CardContentProps } from './card-content.types';
 
-export function CardContent({ className, ...props }: CardContentProps) {
-  return <div {...props} className={[cardContent, className].filter(Boolean).join(' ')} data-md3-card-content="" />;
+export function CardContent({ children, slots, slotProps }: CardContentProps) {
+  const rootProps = mergeSlotProps<'div'>({ className: cardContent }, resolveSlotProps(slotProps?.root, { children }));
+
+  return createSlotElement(slots?.root ?? 'div', { ...rootProps, 'data-md3-card-content': '' }, children);
 }
+
+registerSlotComponent(CardContent);

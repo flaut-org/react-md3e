@@ -1,5 +1,9 @@
 # IconButton
 
+Native DOM props now belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/icon-button.md) for the current
+own-prop contract, native routing, replacement parts and documented adaptations.
+
 An MD3 Expressive icon-only action built on Base UI Button. It is a client component for input,
 focus handling, and press ripple; it is also server-rendered and usable inside RSC. Styling is
 precompiled and follows ThemeProvider without React context.
@@ -7,7 +11,14 @@ precompiled and follows ThemeProvider without React context.
 ```tsx
 import { IconButton } from '@flaut-travel/react-md3e';
 
-<IconButton aria-label="Save" variant="tonal">
+<IconButton
+  variant="tonal"
+  slotProps={{
+    root: {
+      'aria-label': 'Save',
+    },
+  }}
+>
   <svg viewBox="0 0 24 24" focusable="false">
     <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z" />
   </svg>
@@ -19,22 +30,22 @@ consumer; it does not install an icon font or depend on an icon package.
 
 ## API
 
-| Prop                                 | Values / behavior                                                               |
-| ------------------------------------ | ------------------------------------------------------------------------------- |
-| `variant`                            | filled (default), tonal, outlined, standard                                     |
-| `size`                               | extraSmall, small (default), medium, large, extraLarge                          |
-| `width`                              | narrow, default (default), wide                                                 |
-| `shape`                              | round (default), square                                                         |
-| `children`                           | Decorative icon content; hidden from assistive technology                       |
-| `aria-label` / `aria-labelledby`     | At least one is required in TypeScript and must be nonempty at runtime          |
-| `selected`                           | Controlled toggle state, reflected as aria-pressed; omit for an ordinary action |
-| `disableRipple`                      | Disable press animation without losing focus feedback; default false            |
-| `type`                               | Native button type; default button                                              |
-| `disabled`, `ref`, events, DOM props | Native button behavior and React 19 ref forwarding                              |
-| `className`, `style`                 | Standard React composition                                                      |
+| Prop                                               | Values / behavior                                                               |
+| -------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `variant`                                          | filled (default), tonal, outlined, standard                                     |
+| `size`                                             | extraSmall, small (default), medium, large, extraLarge                          |
+| `width`                                            | narrow, default (default), wide                                                 |
+| `shape`                                            | round (default), square                                                         |
+| `children`                                         | Decorative icon content; hidden from assistive technology                       |
+| `slotProps.root` aria-label / aria-labelledby      | At least one is required in TypeScript and must be nonempty at runtime          |
+| `selected`                                         | Controlled toggle state, reflected as aria-pressed; omit for an ordinary action |
+| `disableRipple`                                    | Disable press animation without losing focus feedback; default false            |
+| `slotProps.root.type`                              | Native button type; default button                                              |
+| `disabled`, `slotProps.root`                       | Native button behavior and React 19 ref forwarding                              |
+| `slotProps.root.className`, `slotProps.root.style` | Standard React composition                                                      |
 
 Use a stable action name for toggle buttons. Own state and callbacks in a consumer client component,
-for example `selected={favorite}` and `onClick={() => setFavorite(!favorite)}`. Selection changes
+for example `selected={favorite}` and `slotProps={{ root: { onClick: () => setFavorite(!favorite) } }}`. Selection changes
 both color and resting shape. Round changes to square; square changes to round. Pressing uses a
 smaller corner token. `aria-labelledby` references must point to existing meaningful text.
 

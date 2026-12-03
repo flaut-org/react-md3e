@@ -2,28 +2,82 @@
 
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { radioGroup } from './radio-group.styles';
-import type { RadioGroupProps } from './radio-group.types';
+import type { RadioGroupOwnerState, RadioGroupProps } from './radio-group.types';
 
-export function RadioGroup({ row = false, className, onChange, dir, ...props }: RadioGroupProps) {
+export function RadioGroup({
+  children,
+  value,
+  defaultValue,
+  onChange,
+  name,
+  form,
+  disabled = false,
+  readOnly = false,
+  required = false,
+  row = false,
+  slots,
+  slotProps,
+}: RadioGroupProps) {
+  const ownerState: RadioGroupOwnerState = {
+    children,
+    value,
+    defaultValue,
+    onChange,
+    name,
+    form,
+    disabled,
+    readOnly,
+    required,
+    row,
+  };
+  const rootProps = mergeSlotProps<'div'>({ className: radioGroup }, resolveSlotProps(slotProps?.root, ownerState));
+  const { dir } = rootProps;
   const group = (
     <BaseRadioGroup
-      {...props}
-      dir={dir}
-      className={[radioGroup, className].filter(Boolean).join(' ')}
+      {...rootProps}
+      value={value}
+      defaultValue={defaultValue}
+      name={name}
+      form={form}
+      disabled={disabled}
+      readOnly={readOnly}
+      required={required}
+      role="radiogroup"
       data-md3-radio-group=""
       data-row={row}
-      onValueChange={(value: string | null, details) => {
-        if (value !== null) {
-          onChange?.(details.event, value);
+      onValueChange={(next: string | null, details) => {
+        if (next !== null) {
+          onChange?.(details.event, next);
         }
 
         if (details.event.defaultPrevented) {
           details.cancel();
         }
       }}
-    />
+      render={(primitiveProps, state) =>
+        createSlotElement(slots?.root ?? 'div', {
+          ...primitiveProps,
+          'role': 'radiogroup',
+          'aria-disabled': state.disabled || undefined,
+          'aria-readonly': state.readOnly || undefined,
+          'aria-required': state.required || undefined,
+          'aria-labelledby':
+            rootProps['aria-labelledby'] ??
+            (rootProps['aria-label'] !== undefined ? undefined : primitiveProps['aria-labelledby']),
+          'data-md3-radio-group': '',
+          'data-row': row,
+        })
+      }
+    >
+      {children}
+    </BaseRadioGroup>
   );
 
   return dir === 'rtl' || dir === 'ltr' ? <DirectionProvider direction={dir}>{group}</DirectionProvider> : group;
 }
+
+registerSlotComponent(RadioGroup);

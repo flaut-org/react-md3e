@@ -1,11 +1,10 @@
 import { createRef } from 'react';
-import { Checkbox } from '@flaut-travel/react-md3e/checkbox';
+import { Checkbox } from '../checkbox.component';
 
 export const checkbox = (
   <Checkbox
-    ref={createRef<HTMLSpanElement>()}
     inputRef={createRef<HTMLInputElement>()}
-    aria-label="Updates"
+    slotProps={{ root: { 'ref': createRef<HTMLSpanElement>(), 'aria-label': 'Updates' } }}
     checked={false}
     indeterminate
     onChange={(event, checked) => {

@@ -32,25 +32,62 @@ export function MotionDemo({ themes }: { readonly themes: Readonly<Record<Motion
         slotProps={{ root: { 'data-testid': 'motion-scope', 'className': styles.scope } }}
       >
         <div className={styles.row}>
-          <Button selected={expanded} onClick={() => setExpanded(!expanded)} data-testid="motion-button">
+          <Button
+            selected={expanded}
+            slotProps={{
+              root: {
+                'onClick': () => setExpanded(!expanded),
+                'data-testid': 'motion-button',
+              },
+            }}
+          >
             Animate motion
           </Button>
-          <IconButton selected={expanded} aria-label="Toggle selection" onClick={() => setExpanded(!expanded)}>
+          <IconButton
+            selected={expanded}
+            slotProps={{
+              root: {
+                'aria-label': 'Toggle selection',
+                'onClick': () => setExpanded(!expanded),
+              },
+            }}
+          >
             ★
           </IconButton>
-          <Button variant="outlined" onClick={() => setOpen(true)}>
+          <Button
+            variant="outlined"
+            slotProps={{
+              root: {
+                onClick: () => setOpen(true),
+              },
+            }}
+          >
             Open motion dialog
           </Button>
         </div>
         <div className={styles.track}>
           <div className={styles.sample} data-active={expanded} data-testid="motion-sample" />
         </div>
-        <Shape variant={expanded ? 'sunny' : 'circle'} data-testid="motion-shape" />
+        <Shape
+          variant={expanded ? 'sunny' : 'circle'}
+          slotProps={{
+            root: {
+              'data-testid': 'motion-shape',
+            },
+          }}
+        />
         <Collapsible trigger={<Button variant="text">Motion details</Button>}>
           <p>Spatial springs move shapes and dimensions. Effects springs fade and recolor without overshoot.</p>
         </Collapsible>
         <ThemeProvider slotProps={{ root: { 'data-testid': 'nested-default-motion', 'className': styles.scope } }}>
-          <Button data-testid="nested-motion-button" variant="tonal">
+          <Button
+            variant="tonal"
+            slotProps={{
+              root: {
+                'data-testid': 'nested-motion-button',
+              },
+            }}
+          >
             Nested default expressive theme
           </Button>
         </ThemeProvider>
@@ -58,7 +95,15 @@ export function MotionDemo({ themes }: { readonly themes: Readonly<Record<Motion
           <DialogTitle>Themed motion dialog</DialogTitle>
           <DialogContent>Portal transitions inherit the selected scheme through CSS.</DialogContent>
           <DialogActions>
-            <Button onClick={() => setOpen(false)}>Close motion dialog</Button>
+            <Button
+              slotProps={{
+                root: {
+                  onClick: () => setOpen(false),
+                },
+              }}
+            >
+              Close motion dialog
+            </Button>
           </DialogActions>
         </Dialog>
       </ThemeProvider>

@@ -6,7 +6,7 @@ the package root or `/segmented-button`. Component styles, including shared ripp
 ```tsx
 import { ButtonSegment, SegmentedButton } from '@flaut-travel/react-md3e/segmented-button';
 
-<SegmentedButton aria-label="Calendar view" defaultValue="week" name="view">
+<SegmentedButton slotProps={{ root: { 'aria-label': 'Calendar view' } }} defaultValue="week" name="view">
   <ButtonSegment value="day">Day</ButtonSegment>
   <ButtonSegment value="week">Week</ButtonSegment>
   <ButtonSegment value="month">Month</ButtonSegment>
@@ -33,10 +33,14 @@ aria-labelledby, and the group always requires one of those accessible names.
 | `fullWidth`              | false     | Fills the containing pane while preserving equal segment widths. Prefer a constrained container on large screens.    |
 | `name`, `form`           | unset     | Submit selected, enabled values through hidden inputs; form can identify an external form.                           |
 
-Native div attributes/ref belong to SegmentedButton. Native button attributes/ref belong to
-ButtonSegment, except selection roles, form naming and button type, which the group owns.
-ButtonSegment adds `icon` and `disableRipple`. Its native type is always button, so activation does
-not submit a surrounding form. A segment's onClick can prevent selection with preventDefault().
+Native div attributes, handlers and ref belong to SegmentedButton's `slotProps.root`; `slots.root`
+replaces its actual root through Base UI while retaining selection and keyboard behavior.
+The required group accessible name belongs to that root slot. See [the slot contract](../slots/segmented-button.md).
+Native button attributes/ref belong in ButtonSegment's `slotProps.root`, except selection roles,
+form naming and button type, which the group owns. ButtonSegment adds `icon` and `disableRipple`.
+Its native type is always button, so activation does not submit a surrounding form. A segment's
+`slotProps.root.onClick` can prevent selection with preventDefault(). The
+[ButtonSegment slot contract](../slots/button-segment.md) exposes its existing visual and hidden-input parts.
 
 With text and an icon, selection crossfades the icon to a checkmark. Without a leading icon, the
 checkmark enters beside the text; reserved space avoids changing the group's width. Icon-only

@@ -1,6 +1,7 @@
 /// <reference lib="esnext.temporal" preserve="true" />
 
-import type { ComponentPropsWithRef, ComponentType, ReactNode } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { SlotProps, SlotPropsMap, SlotPropsValue, Slots } from '../../internal/slots/slots.types';
 
 /** Dates have no time zone. Exact instants require an explicit timezone. */
 export type CalendarDateInput =
@@ -35,17 +36,70 @@ export interface CalendarDayState {
   readonly isEndOfPreviewing?: boolean;
 }
 
-/** Custom day slots must forward the ref, events, ARIA attributes and tabIndex to their button. */
-export type CalendarDayProps = Omit<ComponentPropsWithRef<'button'>, 'value' | 'disabled'> & CalendarDayState;
-export type CalendarDaySlotProps = Partial<Omit<CalendarDayProps, 'day'>>;
-
-export interface CalendarSlots {
-  readonly day?: ComponentType<CalendarDayProps>;
+export interface CalendarDaySlotElements {
+  readonly root: 'button';
 }
 
-export interface CalendarSlotProps {
-  readonly day?: CalendarDaySlotProps | ((state: CalendarDayState) => CalendarDaySlotProps);
+export type CalendarDaySlots = Slots<CalendarDaySlotElements>;
+/** CalendarDay's own root decorations, distinct from Calendar's semantic `slotProps.day`. */
+export type CalendarDayComponentSlotProps = SlotPropsMap<CalendarDaySlotElements, CalendarDayState>;
+
+export interface CalendarDayProps extends CalendarDayState {
+  readonly children?: ReactNode;
+  readonly slots?: CalendarDaySlots;
+  readonly slotProps?: CalendarDayComponentSlotProps;
 }
+
+/** Calendar day decorations route native props to the actual button, preserving semantic flags and content. */
+export type CalendarDaySlotProps = Omit<ComponentPropsWithRef<'button'>, 'value' | 'disabled'> &
+  Partial<Omit<CalendarDayState, 'day'>> &
+  Readonly<Record<`data-${string}`, string | number | boolean | undefined>>;
+
+/** Resolved calendar state supplied to non-day slot-prop callbacks. */
+export interface CalendarOwnerState {
+  readonly value: Temporal.PlainDate | null;
+  readonly currentMonth: Temporal.PlainDate;
+  readonly view: CalendarView;
+  readonly disabled: boolean;
+  readonly readOnly: boolean;
+  readonly loading: boolean;
+  readonly reduceAnimations: boolean;
+  readonly showDaysOutsideCurrentMonth: boolean;
+  readonly displayWeekNumber: boolean;
+}
+
+/** The actual month/year represented by an individual choice button. */
+export interface CalendarChoiceState extends CalendarOwnerState {
+  readonly date: Temporal.PlainDate;
+  readonly selected: boolean;
+}
+
+export interface CalendarSlotElements {
+  readonly root: 'div';
+  readonly calendarHeader: 'div';
+  readonly grid: 'div';
+  readonly viewTransitionContainer: 'div';
+  readonly day: 'button';
+  readonly previousIconButton: 'button';
+  readonly nextIconButton: 'button';
+  readonly leftArrowIcon: 'svg';
+  readonly rightArrowIcon: 'svg';
+  readonly switchViewButton: 'button';
+  readonly switchViewIcon: 'svg';
+  readonly monthButton: 'button';
+  readonly yearButton: 'button';
+}
+
+export type CalendarSlots = Slots<CalendarSlotElements>;
+export type CalendarSlotProps = SlotPropsMap<
+  Omit<CalendarSlotElements, 'day' | 'monthButton' | 'yearButton'>,
+  CalendarOwnerState
+> & {
+  /** Legacy semantic day decorations remain supported, including range states and children. */
+  readonly day?: SlotPropsValue<CalendarDaySlotProps, CalendarDayState>;
+  readonly monthButton?: SlotPropsValue<SlotProps<'button'>, CalendarChoiceState>;
+  readonly yearButton?: SlotPropsValue<SlotProps<'button'>, CalendarChoiceState>;
+};
 
 export interface CalendarClasses {
   readonly root?: string;
@@ -86,31 +140,27 @@ export interface CalendarCommonProps {
   readonly classes?: CalendarClasses;
 }
 
-export type CalendarProps<Format extends CalendarValueFormat = 'temporal'> = Omit<
-  ComponentPropsWithRef<'div'>,
-  'defaultValue' | 'onChange' | 'children' | 'autoFocus'
-> &
-  CalendarCommonProps & {
-    readonly value?: CalendarDateInput | null;
-    readonly defaultValue?: CalendarDateInput | null;
-    /** Callback representation; inputs accept either representation regardless of this setting. */
-    readonly valueFormat?: Format;
-    readonly onChange?: (
-      value: CalendarValue<Format>,
-      selectionState: CalendarSelectionState,
-      selectedView: CalendarView,
-    ) => void;
-    readonly views?: readonly CalendarView[];
-    readonly view?: CalendarView;
-    readonly openTo?: CalendarView;
-    readonly onViewChange?: (view: CalendarView) => void;
-    readonly onYearChange?: (year: Temporal.PlainDate) => void;
-    readonly shouldDisableDate?: (day: Temporal.PlainDate) => boolean;
-    readonly monthsPerRow?: 3 | 4;
-    readonly yearsPerRow?: 3 | 4;
-    readonly yearsOrder?: 'asc' | 'desc';
-    /** Optional controlled display/focus for composing multiple calendars. */
-    readonly currentMonth?: CalendarDateInput;
-    readonly focusedDate?: CalendarDateInput | null;
-    readonly onFocusedDateChange?: (day: Temporal.PlainDate) => void;
-  };
+export type CalendarProps<Format extends CalendarValueFormat = 'temporal'> = CalendarCommonProps & {
+  readonly value?: CalendarDateInput | null;
+  readonly defaultValue?: CalendarDateInput | null;
+  /** Callback representation; inputs accept either representation regardless of this setting. */
+  readonly valueFormat?: Format;
+  readonly onChange?: (
+    value: CalendarValue<Format>,
+    selectionState: CalendarSelectionState,
+    selectedView: CalendarView,
+  ) => void;
+  readonly views?: readonly CalendarView[];
+  readonly view?: CalendarView;
+  readonly openTo?: CalendarView;
+  readonly onViewChange?: (view: CalendarView) => void;
+  readonly onYearChange?: (year: Temporal.PlainDate) => void;
+  readonly shouldDisableDate?: (day: Temporal.PlainDate) => boolean;
+  readonly monthsPerRow?: 3 | 4;
+  readonly yearsPerRow?: 3 | 4;
+  readonly yearsOrder?: 'asc' | 'desc';
+  /** Optional controlled display/focus for composing multiple calendars. */
+  readonly currentMonth?: CalendarDateInput;
+  readonly focusedDate?: CalendarDateInput | null;
+  readonly onFocusedDateChange?: (day: Temporal.PlainDate) => void;
+};

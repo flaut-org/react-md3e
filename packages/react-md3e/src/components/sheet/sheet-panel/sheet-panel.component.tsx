@@ -1,65 +1,76 @@
 'use client';
 
+import { createElement } from 'react';
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
-import { IconButton } from '../../icon-button/icon-button.component';
-import { sheetPopup, sheetHandle, sheetHeader, sheetContent, sheetActions, sheetClose } from '../sheet.styles';
-import type { SheetInternalProps } from '../sheet.types';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { createSlotElement, slotRender } from '../../../internal/slots/render-slot-element';
+import { sheetPopup, sheetHandle, sheetHeader, sheetContent, sheetActions } from '../sheet.styles';
+import { renderSheetCloseButton } from './sheet-panel.helpers';
+import type { SheetFocusTarget, SheetOwnerState, SheetResolvedSlotProps, SheetSlots } from '../sheet.types';
 
-export function SheetPanel({
-  edge,
-  variant = 'modal',
-  header,
-  actions,
-  children,
-  showCloseButton = true,
-  showDragHandle = false,
-  closeText = 'Close sheet',
-  initialFocus,
-  finalFocus,
-  disableSwipe = false,
-  className,
-  ...props
-}: SheetInternalProps) {
+interface SheetPanelProps {
+  readonly ownerState: SheetOwnerState;
+  readonly slots?: SheetSlots | undefined;
+  readonly slotProps: SheetResolvedSlotProps;
+  readonly direction?: string | undefined;
+  readonly initialFocus?: SheetFocusTarget | undefined;
+  readonly finalFocus?: SheetFocusTarget | undefined;
+}
+
+export function SheetPanel({ ownerState, slots, slotProps, direction, initialFocus, finalFocus }: SheetPanelProps) {
+  const { edge, variant, header, actions, children, showCloseButton, showDragHandle, closeText, disableSwipe } =
+    ownerState;
   const modal = variant === 'modal';
 
   return (
     <BaseDrawer.Popup
-      {...props}
+      {...mergeSlotProps<'div'>({ className: sheetPopup }, slotProps.paper)}
       role={modal ? 'dialog' : 'complementary'}
       aria-modal={modal || undefined}
       initialFocus={initialFocus ?? modal}
       finalFocus={finalFocus ?? modal}
-      className={[sheetPopup, className].filter(Boolean).join(' ')}
+      dir={direction}
       data-md3-sheet=""
       data-edge={edge}
       data-variant={variant}
       data-base-ui-swipe-ignore={disableSwipe || !modal ? '' : undefined}
+      render={slotRender(slots?.paper ? createElement(slots.paper) : undefined)}
     >
-      {showDragHandle && (
-        <div className={sheetHandle} aria-hidden="true" data-md3-sheet-handle="">
-          <span />
-        </div>
-      )}
-      {(header != null || showCloseButton) && (
-        <div className={sheetHeader}>
-          <div>{header}</div>
-          {showCloseButton && (
-            <BaseDrawer.Close
-              render={
-                <IconButton variant="standard" className={sheetClose} aria-label={closeText}>
-                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                    <path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" strokeWidth="2" />
-                  </svg>
-                </IconButton>
-              }
-            />
-          )}
-        </div>
-      )}
-      <BaseDrawer.Content className={sheetContent} data-md3-sheet-content="">
+      {showDragHandle &&
+        createSlotElement(
+          slots?.dragHandle ?? 'div',
+          {
+            ...mergeSlotProps<'div'>({ className: sheetHandle }, slotProps.dragHandle),
+            'aria-hidden': true,
+            'data-md3-sheet-handle': '',
+            'tabIndex': slotProps.dragHandle?.tabIndex === undefined && !slots?.dragHandle ? undefined : -1,
+          },
+          createSlotElement(slots?.dragHandleIndicator ?? 'span', {
+            ...slotProps.dragHandleIndicator,
+            tabIndex:
+              slotProps.dragHandleIndicator?.tabIndex === undefined && !slots?.dragHandleIndicator ? undefined : -1,
+          }),
+        )}
+      {(header != null || showCloseButton) &&
+        createSlotElement(
+          slots?.header ?? 'div',
+          mergeSlotProps<'div'>({ className: sheetHeader }, slotProps.header),
+          createSlotElement(slots?.headerContent ?? 'div', slotProps.headerContent ?? {}, header),
+          showCloseButton && renderSheetCloseButton(slots, slotProps, closeText),
+        )}
+      <BaseDrawer.Content
+        {...mergeSlotProps<'div'>({ className: sheetContent }, slotProps.content)}
+        data-md3-sheet-content=""
+        render={slotRender(slots?.content ? createElement(slots.content) : undefined)}
+      >
         {children}
       </BaseDrawer.Content>
-      {actions != null && <div className={sheetActions}>{actions}</div>}
+      {actions != null &&
+        createSlotElement(
+          slots?.actions ?? 'div',
+          mergeSlotProps<'div'>({ className: sheetActions }, slotProps.actions),
+          actions,
+        )}
     </BaseDrawer.Popup>
   );
 }

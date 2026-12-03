@@ -1,11 +1,11 @@
 import { createRef } from 'react';
-import { NavigationDrawer, NavigationItem } from '@flaut-travel/react-md3e/navigation-drawer';
+import { NavigationDrawer } from '../navigation-drawer.component';
+import { NavigationItem } from '../../navigation-item/navigation-item.component';
 
 export const drawerType = (
   <NavigationDrawer
-    aria-labelledby="navigation-title"
     variant="standard"
-    ref={createRef<HTMLElement>()}
+    slotProps={{ root: { 'aria-labelledby': 'navigation-title', 'ref': createRef<HTMLElement>() } }}
     header={<h2 id="navigation-title">Mail</h2>}
     defaultValue="inbox"
   >
@@ -16,11 +16,11 @@ export const drawerType = (
 );
 export const modalDrawerType = (
   <NavigationDrawer
-    aria-label="Mail"
+    slotProps={{ root: { 'aria-label': 'Mail' } }}
     defaultOpen
     initialFocus={createRef<HTMLButtonElement>()}
     onOpenChange={(_open, event) => !event.defaultPrevented}
   />
 );
 // @ts-expect-error Anchors are logical start-edge navigation, not supplementary side sheets.
-export const wrongDrawerAnchor = <NavigationDrawer aria-label="Mail" anchor="end" />;
+export const wrongDrawerAnchor = <NavigationDrawer slotProps={{ root: { 'aria-label': 'Mail' } }} anchor="end" />;

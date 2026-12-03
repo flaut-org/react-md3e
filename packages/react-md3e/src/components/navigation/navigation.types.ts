@@ -1,4 +1,5 @@
-import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import type { SlotProps, SlotPropsMap, SlotPropsValue, Slots } from '../../internal/slots/slots.types';
 import type { SheetProps } from '../sheet/sheet.types';
 
 export type NavigationValue = string | number;
@@ -14,12 +15,41 @@ export type NavigationName =
   | { readonly 'aria-label': string; readonly 'aria-labelledby'?: string }
   | { readonly 'aria-label'?: string; readonly 'aria-labelledby': string };
 
-export type NavigationProps = Omit<
-  ComponentPropsWithRef<'nav'>,
-  'role' | 'onChange' | 'defaultValue' | 'aria-label' | 'aria-labelledby'
-> &
-  NavigationSelectionProps &
+/** Native navigation semantics are owned by the family, even with a replacement root. */
+export type NavigationRootSlotProps = Omit<SlotProps<'nav'>, 'role' | 'aria-label' | 'aria-labelledby'> &
   NavigationName;
+
+export interface NavigationElements {
+  readonly root: 'nav';
+  readonly header: 'div';
+  readonly items: 'div';
+  readonly footer: 'div';
+  readonly portal: 'div';
+  readonly backdrop: 'div';
+  readonly viewport: 'div';
+  readonly paper: 'div';
+  readonly content: 'div';
+}
+
+interface NavigationPropElements extends NavigationElements {
+  readonly trigger: 'button';
+}
+
+/** The modal dialog inherits its required accessible name from the actual navigation landmark. */
+export type NavigationPaperSlotProps = Omit<SlotProps<'div'>, 'role' | 'aria-modal' | 'aria-label' | 'aria-labelledby'>;
+
+export type NavigationSlots = Slots<NavigationElements>;
+export type NavigationSlotProps<OwnerState> = Omit<
+  SlotPropsMap<NavigationPropElements, OwnerState>,
+  'root' | 'paper'
+> & {
+  readonly root: SlotPropsValue<NavigationRootSlotProps, OwnerState>;
+  readonly paper?: SlotPropsValue<NavigationPaperSlotProps, OwnerState>;
+};
+/** The public family component resolves its own owner-state callbacks before the shared layout. */
+export type NavigationResolvedSlotProps = {
+  readonly [Name in keyof NavigationPropElements]?: SlotProps<NavigationPropElements[Name]> | undefined;
+};
 
 export type NavigationModalOptions = Pick<
   SheetProps,
@@ -42,9 +72,12 @@ export interface NavigationLayoutProps {
   readonly footer?: ReactNode;
 }
 
-export type NavigationInternalProps = NavigationProps &
+export type NavigationInternalProps = NavigationSelectionProps &
   NavigationLayoutProps &
   NavigationModalOptions & {
+    readonly children?: ReactNode;
     readonly kind: 'bar' | 'rail' | 'drawer';
     readonly modal?: boolean;
+    readonly slots?: NavigationSlots | undefined;
+    readonly slotProps: NavigationResolvedSlotProps;
   };

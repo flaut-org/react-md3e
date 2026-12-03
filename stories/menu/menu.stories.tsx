@@ -42,7 +42,6 @@ const meta = {
       control: false,
       description: 'Grouped layout requires MenuGroup/RadioGroup surfaces; see Vertical menu with gap.',
     },
-    ref: { table: { disable: true } },
   },
   parameters: {
     docs: {
@@ -95,7 +94,6 @@ export const Submenus: Story = {
 };
 export const RightToLeft: Story = {
   args: {
-    dir: 'rtl',
     children: (
       <>
         <MenuSubmenu label="خيارات">
@@ -104,19 +102,28 @@ export const RightToLeft: Story = {
         <MenuItem>حفظ</MenuItem>
       </>
     ),
+    slotProps: {
+      paper: {
+        dir: 'rtl',
+      },
+    },
   },
 };
-
 export const VerticalMenuWithGap: Story = {
   name: 'Vertical menu with gap',
   argTypes: { layout: { control: 'select', options: ['standard', 'grouped'] } },
   args: {
     layout: 'grouped',
-    style: { width: 216 },
     trigger: <Button>Vertical menu with gap</Button>,
     children: (
       <>
-        <MenuGroup aria-label="Main actions">
+        <MenuGroup
+          slotProps={{
+            root: {
+              'aria-label': 'Main actions',
+            },
+          }}
+        >
           <MenuItem leading="◎">Item 1</MenuItem>
           <MenuItem leading="▣" trailing="⌘C">
             Item 2
@@ -125,7 +132,13 @@ export const VerticalMenuWithGap: Story = {
             Item 3
           </MenuItem>
         </MenuGroup>
-        <MenuGroup aria-label="More actions">
+        <MenuGroup
+          slotProps={{
+            root: {
+              'aria-label': 'More actions',
+            },
+          }}
+        >
           <MenuSubmenu label="Item 4" leading="☁">
             <MenuItem>Send to device</MenuItem>
             <MenuItem>Copy cloud link</MenuItem>
@@ -133,8 +146,21 @@ export const VerticalMenuWithGap: Story = {
         </MenuGroup>
       </>
     ),
+    slotProps: {
+      paper: {
+        style: { width: 216 },
+      },
+    },
   },
 };
-
 export const VibrantMenuWithGap: Story = { args: { ...VerticalMenuWithGap.args, variant: 'vibrant' } };
-export const RightToLeftWithGap: Story = { args: { ...VerticalMenuWithGap.args, dir: 'rtl' } };
+export const RightToLeftWithGap: Story = {
+  args: {
+    ...VerticalMenuWithGap.args,
+    slotProps: {
+      paper: {
+        dir: 'rtl',
+      },
+    },
+  },
+};

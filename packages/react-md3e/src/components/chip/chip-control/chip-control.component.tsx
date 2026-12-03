@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext } from 'react';
+import { createElement, useContext } from 'react';
 import type { ComponentPropsWithRef, ElementType, ReactNode } from 'react';
 import { Button } from '@base-ui/react/button';
 import { Toggle } from '@base-ui/react/toggle';
@@ -8,6 +8,7 @@ import { Toolbar } from '@base-ui/react/toolbar';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRipple } from '../../../internal/hooks/use-ripple.hook';
 import { rippleSurface } from '../../../internal/ripple/ripple.styles';
+import { renderSlotElement } from '../../../internal/slots/render-slot-element';
 import { ChipSetContext } from '../contexts/chip-set.context';
 import { chipDeleteSurface } from '../chip.styles';
 
@@ -20,7 +21,7 @@ interface ChipControlProps extends ComponentPropsWithRef<'button'> {
   readonly children?: ReactNode;
 }
 
-/** One DOM button, with Base UI behavior and the shared ripple. Slots replace the primitive. */
+/** One DOM control; slot elements compose through Base UI and retain its focus/keyboard behavior. */
 export function ChipControl({
   disableRipple = false,
   pressed,
@@ -60,11 +61,15 @@ export function ChipControl({
     </>
   );
 
-  if (Control) {
-    return <Control {...attributes}>{content}</Control>;
-  }
-
-  const render = set ? <Toolbar.Button focusableWhenDisabled={false} /> : undefined;
+  const nativeButton = !Control || Control === 'button' || typeof Control !== 'string';
+  const renderControl = Control
+    ? (nativeProps: ComponentPropsWithRef<'button'>) => renderSlotElement(createElement(Control), nativeProps)
+    : undefined;
+  const render = set ? (
+    <Toolbar.Button focusableWhenDisabled={false} nativeButton={nativeButton} render={renderControl} />
+  ) : (
+    renderControl
+  );
 
   if (pressed !== undefined) {
     return (
@@ -73,6 +78,7 @@ export function ChipControl({
         value={attributes.value === undefined ? undefined : String(attributes.value)}
         pressed={pressed}
         onPressedChange={onPressedChange}
+        nativeButton={nativeButton}
         render={render}
       >
         {content}
@@ -81,7 +87,7 @@ export function ChipControl({
   }
 
   return (
-    <Button {...attributes} render={render}>
+    <Button {...attributes} nativeButton={nativeButton} render={render}>
       {content}
     </Button>
   );

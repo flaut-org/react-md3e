@@ -1,5 +1,8 @@
 # Radio and RadioGroup
 
+See the [Radio slot API](../slots/radio.md) and [RadioGroup slot API](../slots/radio-group.md). Native visible-control
+props belong in `slotProps.root`; native label IDs belong in `slotProps.input.id`.
+
 Radio composes Base UI Radio; RadioGroup composes Base UI RadioGroup. They are real form controls.
 List's radio-style selection shares their private SelectionIndicator drawing but keeps its own
 listbox/option semantics and keyboard behavior.
@@ -15,7 +18,16 @@ export function Cabin() {
   const [value, setValue] = useState('economy');
 
   return (
-    <RadioGroup aria-label="Cabin" name="cabin" value={value} onChange={(_event, next) => setValue(next)}>
+    <RadioGroup
+      name="cabin"
+      value={value}
+      onChange={(_event, next) => setValue(next)}
+      slotProps={{
+        root: {
+          'aria-label': 'Cabin',
+        },
+      }}
+    >
       <label>
         <Radio value="economy" /> Economy
       </label>
@@ -27,31 +39,31 @@ export function Cabin() {
 }
 ```
 
-| RadioGroup prop                                         | Contract                                                                     |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| value / defaultValue                                    | Controlled string or null (nothing selected) / initial uncontrolled string   |
-| onChange(event, value)                                  | Native Event and selected string; event.preventDefault() cancels the change  |
-| name / form / required                                  | Shared native form field name/association and required validation            |
-| disabled / readOnly                                     | Group restrictions apply to all descendant radios                            |
-| row                                                     | Horizontal wrapping layout; default is vertical                              |
-| dir                                                     | Explicit ltr/rtl synchronizes layout and Base UI horizontal arrow navigation |
-| ref, children, className, style, native div ARIA/events | Visible div root; provide aria-label or aria-labelledby                      |
+| RadioGroup prop                                            | Contract                                                                     |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| value / defaultValue                                       | Controlled string or null (nothing selected) / initial uncontrolled string   |
+| onChange(event, value)                                     | Native Event and selected string; event.preventDefault() cancels the change  |
+| name / form / required                                     | Shared native form field name/association and required validation            |
+| disabled / readOnly                                        | Group restrictions apply to all descendant radios                            |
+| row                                                        | Horizontal wrapping layout; default is vertical                              |
+| slotProps.root.dir                                         | Explicit ltr/rtl synchronizes layout and Base UI horizontal arrow navigation |
+| children, slotProps.root native div props, class/style/ref | Visible div root; provide aria-label or aria-labelledby                      |
 
-| Radio prop                                    | Contract                                                                     |
-| --------------------------------------------- | ---------------------------------------------------------------------------- |
-| value                                         | Required string, unique within its RadioGroup                                |
-| disabled / readOnly / required                | Per-control restrictions, in addition to group restrictions                  |
-| error                                         | Error role and aria-invalid; associate supporting text with aria-describedby |
-| disableRipple                                 | Suppress press ink while retaining focus feedback                            |
-| ref / inputRef                                | Visible HTMLSpanElement / native HTMLInputElement                            |
-| id, className, style, native span ARIA/events | Label association / visible control props                                    |
+| Radio prop                                           | Contract                                                                     |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------- |
+| value                                                | Required string, unique within its RadioGroup                                |
+| disabled / readOnly / required                       | Per-control restrictions, in addition to group restrictions                  |
+| error                                                | Error role and aria-invalid; associate supporting text with aria-describedby |
+| disableRipple                                        | Suppress press ink while retaining focus feedback                            |
+| slotProps.root.ref / inputRef                        | Visible HTMLSpanElement / native HTMLInputElement                            |
+| slotProps.input.id; slotProps.root native span props | Label association / visible control props                                    |
 
 Always render Radio inside RadioGroup. The group owns checked state and its callback; Radio has no
 independent checked/defaultChecked or onChange. This focused API does not implement standalone MUI
 radio state. Changes report a native DOM Event, not a fabricated React.ChangeEvent. Form reset of
 controlled application state belongs to the consumer's onReset.
 
-Label each Radio with a wrapping label, htmlFor/id, aria-label or aria-labelledby, and label the group
+Label each Radio with a wrapping label, htmlFor with slotProps.input.id, or root-slot naming attributes, and label the group
 separately. Each group is one Tab stop; arrows move focus and select while skipping disabled items,
 and Space selects without clearing the current choice. This differs from the List listbox, where
 arrow navigation only moves focus until activation. Required validation and FormData use Base UI's

@@ -32,7 +32,6 @@ export function SplitButtonDemo() {
         <h2>Independent actions</h2>
         <Button>Before split button</Button>
         <SplitButton
-          data-testid="action-split"
           menuButtonLabel="More send options"
           startIcon="✉"
           onClick={() => {
@@ -50,6 +49,11 @@ export function SplitButtonDemo() {
               </MenuSubmenu>
             </>
           }
+          slotProps={{
+            root: {
+              'data-testid': 'action-split',
+            },
+          }}
         >
           Send
         </SplitButton>
@@ -90,7 +94,15 @@ export function SplitButtonDemo() {
         >
           Export
         </SplitButton>
-        <Button onClick={() => setOpen((current) => !current)}>Toggle export from code</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setOpen((current) => !current),
+            },
+          }}
+        >
+          Toggle export from code
+        </Button>
         <p data-testid="export-open">{String(open)}</p>
         <p data-testid="export-close-reason">{closeReason}</p>
       </section>
@@ -106,26 +118,33 @@ export function SplitButtonDemo() {
           }}
         >
           <SplitButton
-            ref={groupRef}
             menuButtonLabel="More publish options"
             variant="outlined"
             buttonProps={{ ref: actionRef, type: 'submit', name: 'intent', value: 'publish' }}
             menuButtonProps={{ ref: triggerRef }}
             menuProps={{ ref: popupRef }}
             menu={<MenuItem>Publish later</MenuItem>}
+            slotProps={{
+              root: {
+                ref: groupRef,
+              },
+            }}
           >
             Publish
           </SplitButton>
         </form>
         <Button
-          onClick={() =>
-            groupRef.current?.setAttribute(
-              'data-refs',
-              [groupRef.current, actionRef.current, triggerRef.current, popupRef.current]
-                .map((element) => element?.tagName)
-                .join(','),
-            )
-          }
+          slotProps={{
+            root: {
+              onClick: () =>
+                groupRef.current?.setAttribute(
+                  'data-refs',
+                  [groupRef.current, actionRef.current, triggerRef.current, popupRef.current]
+                    .map((element) => element?.tagName)
+                    .join(','),
+                ),
+            },
+          }}
         >
           Check split refs
         </Button>
@@ -133,9 +152,33 @@ export function SplitButtonDemo() {
       </section>
       <section>
         <h2>Inside a dialog</h2>
-        <Button onClick={() => setDialogOpen(true)}>Open split dialog</Button>
-        <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} aria-labelledby="split-dialog-title">
-          <DialogTitle id="split-dialog-title">Document actions</DialogTitle>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setDialogOpen(true),
+            },
+          }}
+        >
+          Open split dialog
+        </Button>
+        <Dialog
+          open={dialogOpen}
+          onClose={() => setDialogOpen(false)}
+          slotProps={{
+            paper: {
+              'aria-labelledby': 'split-dialog-title',
+            },
+          }}
+        >
+          <DialogTitle
+            slotProps={{
+              root: {
+                id: 'split-dialog-title',
+              },
+            }}
+          >
+            Document actions
+          </DialogTitle>
           <DialogContent>
             <SplitButton menuButtonLabel="More document options" menu={<MenuItem>Duplicate document</MenuItem>}>
               Edit

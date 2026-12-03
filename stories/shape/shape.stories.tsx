@@ -24,7 +24,6 @@ const meta = {
         'errorContainer',
       ],
     },
-    ref: { table: { disable: true } },
   },
   parameters: {
     docs: {
@@ -52,10 +51,26 @@ export const Gallery: Story = {
   ),
 };
 export const WithIcon: Story = {
-  args: { 'variant': 'flower', 'children': starIcon, 'aria-label': 'Favorite illustration' },
+  args: {
+    variant: 'flower',
+    children: starIcon,
+    slotProps: {
+      root: {
+        'aria-label': 'Favorite illustration',
+      },
+    },
+  },
 };
 export const ImageMask: Story = {
-  args: { 'variant': 'clover4Leaf', 'aria-label': 'Mountain lake', 'children': <img src={landscape} alt="" /> },
+  args: {
+    variant: 'clover4Leaf',
+    children: <img src={landscape} alt="" />,
+    slotProps: {
+      root: {
+        'aria-label': 'Mountain lake',
+      },
+    },
+  },
 };
 export const Sizes: Story = {
   render: () => (
@@ -66,6 +81,5 @@ export const Sizes: Story = {
     </div>
   ),
 };
-
 export const Morphing: Story = { render: () => <ShapeMorphDemo /> };
 export const WithoutMorphing: Story = { args: { morph: false } };

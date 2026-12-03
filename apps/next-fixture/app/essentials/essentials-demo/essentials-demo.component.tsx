@@ -55,7 +55,15 @@ export function EssentialsDemo() {
       </section>
       <section>
         <h2>Button selection</h2>
-        <ButtonGroup aria-label="Appearance" value={theme} onChange={(_event, next) => setTheme(next)}>
+        <ButtonGroup
+          value={theme}
+          onChange={(_event, next) => setTheme(next)}
+          slotProps={{
+            root: {
+              'aria-label': 'Appearance',
+            },
+          }}
+        >
           <ButtonGroupButton value="light">Light</ButtonGroupButton>
           <ButtonGroupButton value="dark">Dark</ButtonGroupButton>
           <ButtonGroupButton value="system" disabled>
@@ -63,40 +71,96 @@ export function EssentialsDemo() {
           </ButtonGroupButton>
         </ButtonGroup>
         <p data-testid="selected-theme">{theme}</p>
-        <ButtonGroup aria-label="Optional choice" allowEmpty defaultValue="one">
+        <ButtonGroup
+          allowEmpty
+          defaultValue="one"
+          slotProps={{
+            root: {
+              'aria-label': 'Optional choice',
+            },
+          }}
+        >
           <ButtonGroupButton value="one">Optional one</ButtonGroupButton>
           <ButtonGroupButton value="two">Optional two</ButtonGroupButton>
         </ButtonGroup>
-        <ButtonGroup aria-label="Locked choice" defaultValue="one" onChange={() => false}>
+        <ButtonGroup
+          defaultValue="one"
+          onChange={() => false}
+          slotProps={{
+            root: {
+              'aria-label': 'Locked choice',
+            },
+          }}
+        >
           <ButtonGroupButton value="one">Locked one</ButtonGroupButton>
           <ButtonGroupButton value="two">Locked two</ButtonGroupButton>
         </ButtonGroup>
         <div dir="rtl">
-          <ButtonGroup aria-label="Inherited RTL choice" defaultValue="one">
+          <ButtonGroup
+            defaultValue="one"
+            slotProps={{
+              root: {
+                'aria-label': 'Inherited RTL choice',
+              },
+            }}
+          >
             <ButtonGroupButton value="one">Inherited one</ButtonGroupButton>
             <ButtonGroupButton value="two">Inherited two</ButtonGroupButton>
           </ButtonGroup>
         </div>
         <ButtonGroup
-          aria-label="Filters"
           selectionMode="multiple"
           variant="standard"
           value={filters}
           onChange={(_event, next) => setFilters(next)}
+          slotProps={{
+            root: {
+              'aria-label': 'Filters',
+            },
+          }}
         >
           <ButtonGroupButton value="direct">Direct</ButtonGroupButton>
           <ButtonGroupButton value="baggage">Baggage</ButtonGroupButton>
         </ButtonGroup>
         <p data-testid="selected-filters">{filters.join(',')}</p>
-        <ButtonGroup aria-label="RTL appearance" dir="rtl" defaultValue="one">
+        <ButtonGroup
+          defaultValue="one"
+          slotProps={{
+            root: {
+              'aria-label': 'RTL appearance',
+              'dir': 'rtl',
+            },
+          }}
+        >
           <ButtonGroupButton value="one">One</ButtonGroupButton>
           <ButtonGroupButton value="two">Two</ButtonGroupButton>
         </ButtonGroup>
-        <ButtonGroup aria-label="Disabled group" disabled>
+        <ButtonGroup
+          disabled
+          slotProps={{
+            root: {
+              'aria-label': 'Disabled group',
+            },
+          }}
+        >
           <ButtonGroupButton value="one">Disabled option</ButtonGroupButton>
         </ButtonGroup>
-        <ButtonGroup aria-label="Actions" selectionMode="none">
-          <ButtonGroupButton value="one" onClick={() => setClicks((value) => value + 1)}>
+        <ButtonGroup
+          selectionMode="none"
+          slotProps={{
+            root: {
+              'aria-label': 'Actions',
+            },
+          }}
+        >
+          <ButtonGroupButton
+            value="one"
+            slotProps={{
+              root: {
+                onClick: () => setClicks((value) => value + 1),
+              },
+            }}
+          >
             Grouped action
           </ButtonGroupButton>
         </ButtonGroup>
@@ -105,23 +169,46 @@ export function EssentialsDemo() {
         <h2>Busy buttons and links</h2>
         <Button
           loading={loading}
-          onClick={() => {
-            setLoading(true);
-            setClicks((value) => value + 1);
+          slotProps={{
+            root: {
+              onClick: () => {
+                setLoading(true);
+                setClicks((value) => value + 1);
+              },
+            },
           }}
         >
           Find flights
         </Button>
-        <Button onClick={() => setLoading(false)}>Finish loading</Button>
-        <Button component="div" onClick={() => setClicks((count) => count + 1)}>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setLoading(false),
+            },
+          }}
+        >
+          Finish loading
+        </Button>
+        <Button
+          component="div"
+          slotProps={{
+            root: {
+              onClick: () => setClicks((count) => count + 1),
+            },
+          }}
+        >
           Custom element action
         </Button>
         <Button
           href="/typography"
-          ref={linkRef}
-          onClick={(event) => {
-            event.preventDefault();
-            linkRef.current?.setAttribute('data-ref-checked', 'true');
+          slotProps={{
+            root: {
+              ref: linkRef,
+              onClick: (event) => {
+                event.preventDefault();
+                linkRef.current?.setAttribute('data-ref-checked', 'true');
+              },
+            },
           }}
         >
           All articles
@@ -150,7 +237,6 @@ export function EssentialsDemo() {
       <section>
         <h2>Modal sheets</h2>
         <BottomSheet
-          aria-label="Passengers"
           trigger={<Button>Open passengers</Button>}
           open={bottomOpen}
           onOpenChange={(next) => setBottomOpen(next)}
@@ -162,42 +248,80 @@ export function EssentialsDemo() {
               Passengers
             </Typography>
           }
-          actions={<Button onClick={() => setBottomOpen(false)}>Done passengers</Button>}
+          actions={
+            <Button
+              slotProps={{
+                root: {
+                  onClick: () => setBottomOpen(false),
+                },
+              }}
+            >
+              Done passengers
+            </Button>
+          }
+          slotProps={{
+            paper: {
+              'aria-label': 'Passengers',
+            },
+          }}
         >
           <TextField label="Passenger note" inputRef={fieldRef} defaultValue="Retained passenger" />
           <Divider />
           <SideSheet
-            aria-label="Nested settings"
             trigger={<Button>Nested settings</Button>}
             header={
               <Typography component="h2" variant="titleLarge">
                 Nested settings
               </Typography>
             }
+            slotProps={{
+              paper: {
+                'aria-label': 'Nested settings',
+              },
+            }}
           >
             <TextField label="Nested setting" />
           </SideSheet>
         </BottomSheet>
         <SideSheet
-          aria-label="Travel settings"
           trigger={<Button>Open settings</Button>}
-          ref={sideRef}
           onClose={(_event, reason) => setSheetReason(reason)}
           header={
             <Typography component="h2" variant="titleLarge">
               Travel settings
             </Typography>
           }
+          slotProps={{
+            paper: {
+              'aria-label': 'Travel settings',
+              'ref': sideRef,
+            },
+          }}
         >
           <TextField label="Settings note" />
-          <Button onClick={() => sideRef.current?.setAttribute('data-ref-checked', 'true')}>Check sheet ref</Button>
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => sideRef.current?.setAttribute('data-ref-checked', 'true'),
+              },
+            }}
+          >
+            Check sheet ref
+          </Button>
           <Autocomplete label="Settings destination" options={['Paris', 'Rome']} defaultValue="Rome" />
         </SideSheet>
-        <SideSheet aria-label="RTL settings" dir="rtl" trigger={<Button>RTL settings</Button>}>
+        <SideSheet
+          trigger={<Button>RTL settings</Button>}
+          slotProps={{
+            paper: {
+              'aria-label': 'RTL settings',
+              'dir': 'rtl',
+            },
+          }}
+        >
           <p>RTL content</p>
         </SideSheet>
         <BottomSheet
-          aria-label="Protected passengers"
           trigger={<Button>Protected passengers</Button>}
           disableEscapeKeyDown
           disableSwipe
@@ -206,19 +330,43 @@ export function EssentialsDemo() {
               event.preventDefault();
             }
           }}
+          slotProps={{
+            paper: {
+              'aria-label': 'Protected passengers',
+            },
+          }}
         >
-          <Button onClick={() => setProtect(false)}>Allow dismissal</Button>
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setProtect(false),
+              },
+            }}
+          >
+            Allow dismissal
+          </Button>
         </BottomSheet>
         <div ref={hostRef} data-testid="sheet-custom-container" />
         <BottomSheet
-          aria-label="Custom sheet"
           trigger={<Button>Custom sheet</Button>}
           container={() => hostRef.current}
+          slotProps={{
+            paper: {
+              'aria-label': 'Custom sheet',
+            },
+          }}
         >
           <p>Custom container</p>
         </BottomSheet>
         <ThemeProvider colorScheme="dark" slotProps={{ root: { 'data-testid': 'dark-sheet-theme' } }}>
-          <SideSheet aria-label="Dark settings" trigger={<Button>Dark settings</Button>}>
+          <SideSheet
+            trigger={<Button>Dark settings</Button>}
+            slotProps={{
+              paper: {
+                'aria-label': 'Dark settings',
+              },
+            }}
+          >
             <p>Dark settings content</p>
           </SideSheet>
         </ThemeProvider>
@@ -229,12 +377,16 @@ export function EssentialsDemo() {
         <SideSheet
           variant="standard"
           defaultOpen
-          aria-label="Inline settings"
           header={
             <Typography component="h3" variant="titleLarge">
               Inline settings
             </Typography>
           }
+          slotProps={{
+            paper: {
+              'aria-label': 'Inline settings',
+            },
+          }}
         >
           <TextField label="Inline setting" />
         </SideSheet>
@@ -242,8 +394,24 @@ export function EssentialsDemo() {
       </section>
       <section>
         <h2>Notifications</h2>
-        <Button onClick={() => setNotice(true)}>Show notification</Button>
-        <Button onClick={() => setTimed(true)}>Show timed notification</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setNotice(true),
+            },
+          }}
+        >
+          Show notification
+        </Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setTimed(true),
+            },
+          }}
+        >
+          Show timed notification
+        </Button>
         <Snackbar
           message="Travel preferences saved"
           open={notice}
@@ -253,7 +421,14 @@ export function EssentialsDemo() {
           }}
           showCloseButton
           action={
-            <Button variant="text" onClick={() => setNotice(false)}>
+            <Button
+              variant="text"
+              slotProps={{
+                root: {
+                  onClick: () => setNotice(false),
+                },
+              }}
+            >
               Undo
             </Button>
           }
@@ -270,7 +445,15 @@ export function EssentialsDemo() {
           }}
           showCloseButton
         />
-        <Button onClick={() => setProtectedOpen(true)}>Show protected notification</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setProtectedOpen(true),
+            },
+          }}
+        >
+          Show protected notification
+        </Button>
         <Snackbar
           notificationsLabel="Protected notifications"
           message="Protected notification"
@@ -278,7 +461,15 @@ export function EssentialsDemo() {
           onClose={() => false}
           showCloseButton
         />
-        <Button onClick={() => setProtectedOpen(false)}>Hide protected notification</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setProtectedOpen(false),
+            },
+          }}
+        >
+          Hide protected notification
+        </Button>
         <p data-testid="notice-reason">{noticeReason}</p>
       </section>
       <section>
@@ -293,7 +484,15 @@ export function EssentialsDemo() {
         />
         <Autocomplete label="Preserved destination" options={['Paris', 'Rome']} defaultValue="Rome" />
         <p data-testid="autocomplete-clear-reason">{clearReason}</p>
-        <Button onClick={() => setDialog(true)}>Open autocomplete dialog</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setDialog(true),
+            },
+          }}
+        >
+          Open autocomplete dialog
+        </Button>
         <Dialog open={dialog} role="dialog" onClose={() => setDialog(false)}>
           <DialogTitle>Destination editor</DialogTitle>
           <DialogContent>

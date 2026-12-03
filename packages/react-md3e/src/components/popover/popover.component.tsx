@@ -1,46 +1,77 @@
 'use client';
 
-import { cloneElement, useId } from 'react';
+import { createElement, useId, useState } from 'react';
 import { Popover as BasePopover } from '@base-ui/react/popover';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { usePortalContainer } from '../../internal/hooks/use-portal-container.hook';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { getSlotElementId, renderSlotElement, slotRender } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { getPopoverPlacement, getPopoverCloseReason } from './popover.helpers';
 import { popoverPortal, popoverPositioner, popoverPopup, popoverDismiss } from './popover.styles';
-import type { PopoverProps } from './popover.types';
+import type { PopoverOwnerState, PopoverProps } from './popover.types';
 
-export function Popover({
-  trigger,
-  open,
-  defaultOpen,
-  onOpenChange,
-  onClose,
-  placement = 'bottom-start',
-  offset = 8,
-  collisionPadding = 8,
-  collisionStrategy = 'flip',
-  positionMethod = 'fixed',
-  anchorEl,
-  container,
-  initialFocus,
-  finalFocus,
-  disabled = false,
-  modal = false,
-  keepMounted = false,
-  matchAnchorWidth = false,
-  disablePadding = false,
-  disableEscapeKeyDown = false,
-  closeText = 'Close popover',
-  className,
-  dir,
-  children,
-  ...props
-}: PopoverProps) {
+export function Popover(inProps: PopoverProps) {
+  const { slots, slotProps, ...ownProps } = inProps;
+  const {
+    trigger,
+    open,
+    defaultOpen,
+    onOpenChange,
+    onClose,
+    placement = 'bottom-start',
+    offset = 8,
+    collisionPadding = 8,
+    collisionStrategy = 'flip',
+    positionMethod = 'fixed',
+    anchorEl,
+    container,
+    initialFocus,
+    finalFocus,
+    disabled = false,
+    modal = false,
+    keepMounted = false,
+    matchAnchorWidth = false,
+    disablePadding = false,
+    disableEscapeKeyDown = false,
+    closeText = 'Close popover',
+    children,
+  } = ownProps;
   const generatedId = useId();
-  const triggerId = trigger.props.id ?? generatedId;
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
   const isDisabled = disabled || Boolean(trigger.props.disabled);
-  const { anchorRef, host, direction } = usePortalContainer(container);
+  const ownerState: PopoverOwnerState = {
+    ...ownProps,
+    open: open ?? uncontrolledOpen,
+    disabled: isDisabled,
+    modal,
+    keepMounted,
+    matchAnchorWidth,
+    disablePadding,
+    disableEscapeKeyDown,
+    placement,
+    offset,
+    collisionPadding,
+    collisionStrategy,
+    positionMethod,
+    closeText,
+  };
+  const triggerProps = resolveSlotProps(slotProps.trigger, ownerState);
+  const rootSlotProps = resolveSlotProps(slotProps.root, ownerState);
+  const backdropSlotProps = resolveSlotProps(slotProps.backdrop, ownerState);
+  const positionerSlotProps = resolveSlotProps(slotProps.positioner, ownerState);
+  const paperSlotProps = resolveSlotProps(slotProps.paper, ownerState);
+  const dismissSlotProps = resolveSlotProps(slotProps.dismiss, ownerState);
+  const triggerId = triggerProps?.id ?? getSlotElementId(trigger) ?? generatedId;
+  const { anchorRef, host, direction } = usePortalContainer(container, ownerState.open);
   const { side, align } = getPopoverPlacement(placement);
-  const resolvedDirection = dir ?? direction;
+  const resolvedDirection =
+    paperSlotProps?.dir ?? positionerSlotProps?.dir ?? rootSlotProps?.dir ?? triggerProps?.dir ?? direction;
+  const rootProps = mergeSlotProps<'div'>({ className: popoverPortal, dir: resolvedDirection }, rootSlotProps);
+  const backdropProps = mergeSlotProps<'div'>({ style: { position: 'fixed', inset: 0 } }, backdropSlotProps);
+  const positionerProps = mergeSlotProps<'div'>({ className: popoverPositioner }, positionerSlotProps);
+  const paperProps = mergeSlotProps<'div'>({ className: popoverPopup, dir: resolvedDirection }, paperSlotProps);
+  const dismissProps = mergeSlotProps<'button'>({ className: popoverDismiss }, dismissSlotProps);
   const handleOpenChange = (next: boolean, details: BasePopover.Root.ChangeEventDetails) => {
     const wasPrevented = details.event.defaultPrevented;
 
@@ -59,10 +90,14 @@ export function Popover({
         }
       }
     }
+
+    if (!details.isCanceled) {
+      setUncontrolledOpen(next);
+    }
   };
 
-  if (!props['aria-label']?.trim() && !props['aria-labelledby']?.trim()) {
-    throw new TypeError('Popover requires a non-empty aria-label or aria-labelledby.');
+  if (!paperProps['aria-label']?.trim() && !paperProps['aria-labelledby']?.trim()) {
+    throw new TypeError('Popover requires a non-empty aria-label or aria-labelledby in slotProps.paper.');
   }
 
   if (typeof trigger.type === 'string' && trigger.type !== 'button') {
@@ -80,17 +115,28 @@ export function Popover({
       >
         <span hidden ref={anchorRef} />
         <BasePopover.Trigger
+          {...triggerProps}
           id={triggerId}
           disabled={isDisabled}
-          render={cloneElement(trigger, { id: triggerId, disabled: isDisabled })}
+          render={(primitiveProps) => renderSlotElement(trigger, primitiveProps)}
         />
         <BasePopover.Portal
+          {...rootProps}
           container={host}
           keepMounted={keepMounted}
-          className={popoverPortal}
-          dir={resolvedDirection}
+          render={slotRender(slots?.root ? createElement(slots.root) : undefined)}
         >
+          {(slots?.backdrop || slotProps.backdrop) && (
+            <BasePopover.Backdrop
+              {...backdropProps}
+              role="presentation"
+              aria-hidden="true"
+              data-md3-popover-backdrop=""
+              render={slotRender(slots?.backdrop ? createElement(slots.backdrop) : undefined)}
+            />
+          )}
           <BasePopover.Positioner
+            {...positionerProps}
             anchor={anchorEl}
             side={side}
             align={align}
@@ -106,22 +152,28 @@ export function Popover({
                 }
               : {})}
             positionMethod={positionMethod}
-            className={popoverPositioner}
+            render={slotRender(slots?.positioner ? createElement(slots.positioner) : undefined)}
           >
             <BasePopover.Popup
-              {...props}
+              {...paperProps}
               role="dialog"
               aria-modal={modal || undefined}
               initialFocus={initialFocus}
               finalFocus={finalFocus}
-              className={[popoverPopup, className].filter(Boolean).join(' ')}
-              dir={resolvedDirection}
               data-md3-popover=""
               data-match-anchor-width={matchAnchorWidth}
               data-disable-padding={disablePadding}
+              render={slotRender(slots?.paper ? createElement(slots.paper) : undefined)}
             >
               {children}
-              {modal && <BasePopover.Close className={popoverDismiss}>{closeText}</BasePopover.Close>}
+              {modal && (
+                <BasePopover.Close
+                  {...dismissProps}
+                  render={slotRender(slots?.dismiss ? createElement(slots.dismiss) : undefined)}
+                >
+                  {closeText}
+                </BasePopover.Close>
+              )}
             </BasePopover.Popup>
           </BasePopover.Positioner>
         </BasePopover.Portal>

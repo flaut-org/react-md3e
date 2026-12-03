@@ -1,11 +1,18 @@
 'use client';
 
 import { Button as BaseButton } from '@base-ui/react/button';
-import { useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createElement, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { ElementType, ReactNode } from 'react';
+import { useMergedRefs } from '../../internal/hooks/use-merged-refs.hook';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { createSlotElement, renderSlotElement, slotRender } from '../../internal/slots/render-slot-element';
+import type { SlotProps } from '../../internal/slots/slots.types';
 import { IconButton } from '../icon-button';
 import { CalendarDay } from './calendar-day/calendar-day.component';
 import { CalendarChoices } from './calendar-choices/calendar-choices.component';
 import { CalendarTransition } from './calendar-transition/calendar-transition.component';
+import { revealCalendarFocus } from './calendar-focus';
 import {
   calendarBounds,
   calendarValue,
@@ -23,9 +30,84 @@ import {
 import { keyboardDate } from './calendar-keyboard';
 import { validateDate } from '../date-entry/date-entry-validation';
 import { calendarHeader, calendarLoading, calendarRoot, calendarTable, calendarWeekdays } from './calendar.styles';
-import type { CalendarDayState, CalendarProps, CalendarValueFormat, CalendarView } from './calendar.types';
+import type {
+  CalendarDaySlotProps,
+  CalendarDayState,
+  CalendarOwnerState,
+  CalendarProps,
+  CalendarValueFormat,
+  CalendarView,
+} from './calendar.types';
 
 const defaultViews: readonly CalendarView[] = ['year', 'day'];
+const dayStateKeys = new Set([
+  'day',
+  'selected',
+  'today',
+  'outsideCurrentMonth',
+  'disabled',
+  'isHighlighting',
+  'isStartOfHighlighting',
+  'isEndOfHighlighting',
+  'isPreviewing',
+  'isStartOfPreviewing',
+  'isEndOfPreviewing',
+]);
+
+/** Semantic day state belongs to CalendarDay; decorations belong to its native button. */
+function dayNativeProps(props: CalendarDaySlotProps | undefined): SlotProps<'button'> {
+  return Object.fromEntries(
+    Object.entries(props ?? {}).filter(([name]) => name !== 'children' && !dayStateKeys.has(name)),
+  );
+}
+
+function decorateDayState(state: CalendarDayState, props: CalendarDaySlotProps | undefined): CalendarDayState {
+  return {
+    ...state,
+    ...Object.fromEntries(Object.entries(props ?? {}).filter(([name]) => dayStateKeys.has(name))),
+    day: state.day,
+    disabled: state.disabled || Boolean(props?.disabled),
+  };
+}
+
+function navigationButton(Slot: ElementType | undefined, props: SlotProps<'button'>, icon: ReactNode) {
+  if (Slot) {
+    return (
+      <BaseButton
+        {...props}
+        nativeButton={typeof Slot !== 'string' || Slot === 'button'}
+        render={slotRender(createElement(Slot))}
+      >
+        {icon}
+      </BaseButton>
+    );
+  }
+
+  // Appearance remains an own IconButton prop when its native props are routed through a slot.
+  return renderSlotElement(
+    <IconButton
+      variant="standard"
+      disabled={Boolean(props.disabled)}
+      slotProps={{
+        root: {
+          'aria-label': props['aria-label'] ?? '',
+          ...(props['aria-labelledby'] !== undefined ? { 'aria-labelledby': props['aria-labelledby'] } : {}),
+        },
+      }}
+    >
+      {icon}
+    </IconButton>,
+    props,
+  );
+}
+
+function calendarIcon(Slot: ElementType | undefined, props: SlotProps<'svg'>, fallback: ReactNode) {
+  return createSlotElement(
+    Slot ?? 'svg',
+    { 'viewBox': '0 0 24 24', ...props, 'aria-hidden': true },
+    Slot ? null : fallback,
+  );
+}
 
 export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
   value,
@@ -35,7 +117,7 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
   locale = 'en-US',
   localeText,
   timezone,
-  'today': todayProp,
+  today: todayProp,
   referenceDate,
   minDate,
   maxDate,
@@ -56,7 +138,7 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
   onMonthChange,
   onFocusedViewChange,
   views = defaultViews,
-  'view': viewProp,
+  view: viewProp,
   openTo = 'day',
   onViewChange,
   onYearChange,
@@ -67,18 +149,11 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
   yearsPerRow = 3,
   yearsOrder = 'asc',
   currentMonth,
-  'focusedDate': focusedDateProp,
+  focusedDate: focusedDateProp,
   onFocusedDateChange,
   slots,
   slotProps,
   classes,
-  ref,
-  className,
-  onFocus,
-  onBlur,
-  'aria-label': ariaLabel,
-  'aria-multiselectable': multiselectable,
-  ...props
 }: CalendarProps<Format>) {
   const [initialBounds] = useState(() =>
     calendarBounds({
@@ -109,7 +184,7 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
   const [uncontrolledView, setUncontrolledView] = useState(views.includes(openTo) ? openTo : views[0]);
   const view = viewProp ?? uncontrolledView;
   const rootRef = useRef<HTMLDivElement>(null);
-  const pendingFocus = useRef(autoFocus);
+  const [pendingFocus, setPendingFocus] = useState(autoFocus);
   const headingId = useId();
   const text = { ...defaultLocaleText, ...localeText };
   const formats = useMemo(
@@ -125,8 +200,6 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
     [locale],
   );
   const { firstDay } = weekInfo(locale, weekStartsOn);
-
-  useImperativeHandle(ref, () => rootRef.current!, []);
 
   if (!view || !views.length || !views.includes(view) || new Set(views).size !== views.length) {
     throw new RangeError('Calendar view/openTo must belong to a nonempty list of unique views.');
@@ -147,6 +220,28 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
     currentMonth ? toCalendarDate(currentMonth, timezone) : clampDate(navigation.month, min, max),
   );
   const monthKey = month.toString();
+  const ownerState: CalendarOwnerState = {
+    value: selected,
+    currentMonth: month,
+    view,
+    disabled,
+    readOnly,
+    loading,
+    reduceAnimations,
+    showDaysOutsideCurrentMonth,
+    displayWeekNumber,
+  };
+  const rootProps = resolveSlotProps(slotProps?.root, ownerState);
+  const headerProps = resolveSlotProps(slotProps?.calendarHeader, ownerState);
+  const gridProps = resolveSlotProps(slotProps?.grid, ownerState);
+  const transitionProps = resolveSlotProps(slotProps?.viewTransitionContainer, ownerState);
+  const previousProps = resolveSlotProps(slotProps?.previousIconButton, ownerState);
+  const nextProps = resolveSlotProps(slotProps?.nextIconButton, ownerState);
+  const switchProps = resolveSlotProps(slotProps?.switchViewButton, ownerState);
+  const leftIconProps = resolveSlotProps(slotProps?.leftArrowIcon, ownerState);
+  const rightIconProps = resolveSlotProps(slotProps?.rightArrowIcon, ownerState);
+  const switchIconProps = resolveSlotProps(slotProps?.switchViewIcon, ownerState);
+  const mergedRootRef = useMergedRefs(rootRef, rootProps?.ref);
   const isDisabled = (day: Temporal.PlainDate) =>
     disabled ||
     validateDate(
@@ -177,19 +272,19 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
   const focusKey = activeDay?.toString();
 
   useLayoutEffect(() => {
-    if (pendingFocus.current && !loading) {
+    if (pendingFocus && !loading) {
       const selector =
         view === 'day'
-          ? `[data-calendar-current] button[data-date="${focusKey}"]`
+          ? `[data-calendar-current] [data-date="${focusKey}"]`
           : '[data-calendar-current] [data-calendar-choice][tabindex="0"]';
       const target = rootRef.current?.querySelector<HTMLElement>(selector);
 
       if (target) {
-        pendingFocus.current = false;
+        setPendingFocus(false);
         target.focus({ preventScroll: true });
       }
     }
-  }, [monthKey, focusKey, view, loading]);
+  }, [monthKey, focusKey, view, loading, pendingFocus]);
 
   const changeMonth = (next: Temporal.PlainDate) => {
     const target = monthStart(clampDate(next, min, max));
@@ -201,13 +296,13 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
   };
   const changeView = (next: CalendarView) => {
     if (!disabled && next !== view) {
-      pendingFocus.current = true;
+      setPendingFocus(true);
       setUncontrolledView(next);
       onViewChange?.(next);
     }
   };
   const focusDay = (day: Temporal.PlainDate) => {
-    pendingFocus.current = true;
+    setPendingFocus(true);
     setFocused(day);
     onFocusedDateChange?.(day);
     changeMonth(day);
@@ -273,9 +368,14 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
               outsideCurrentMonth: outside,
               disabled: isDisabled(day),
             };
-            const extra = typeof slotProps?.day === 'function' ? slotProps.day(state) : slotProps?.day;
+            const extra = resolveSlotProps(slotProps?.day, state);
 
-            return { day, outside, state, extra, dayState: { ...state, ...extra } };
+            return {
+              day,
+              outside,
+              extra,
+              dayState: decorateDayState(state, extra),
+            };
           });
           const previewIndices = cells
             .map((cell, index) =>
@@ -304,51 +404,28 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
                   {formats.number.format(weekNumber(week[0]!))}
                 </th>
               )}
-              {cells.map(({ day, outside, state, extra, dayState }) => {
+              {cells.map(({ day, outside, extra, dayState }) => {
                 if (outside && !showDaysOutsideCurrentMonth) {
                   return <td key={day.toString()} role="gridcell" aria-hidden="true" />;
                 }
 
-                return (
-                  <td
-                    key={day.toString()}
-                    aria-selected={dayState.selected || dayState.isHighlighting || false}
-                    role="gridcell"
-                    data-in-range={dayState.isHighlighting}
-                    data-range-start={dayState.isStartOfHighlighting}
-                    data-range-end={dayState.isEndOfHighlighting}
-                    data-preview={dayState.isPreviewing}
-                    data-preview-start={dayState.isStartOfPreviewing}
-                    data-preview-end={dayState.isEndOfPreviewing}
-                  >
-                    <Day
-                      {...state}
-                      {...extra}
-                      disabled={state.disabled || Boolean(extra?.disabled)}
-                      data-date={day.toString()}
-                      data-outside={outside}
-                      className={[classes?.day, extra?.className].filter(Boolean).join(' ')}
-                      tabIndex={!outside && day.equals(activeDay ?? month) && activeDay ? 0 : -1}
-                      aria-label={extra?.['aria-label'] ?? formats.day.format(day)}
-                      aria-current={day.equals(today) ? 'date' : undefined}
-                      onFocus={(event) => {
-                        extra?.onFocus?.(event);
-
+                const nativeDayProps = {
+                  ...mergeSlotProps<'button'>(
+                    {
+                      'className': classes?.day,
+                      'aria-label': formats.day.format(day),
+                      'onFocus': (event) => {
                         if (!event.defaultPrevented) {
                           setFocused(day);
                           onFocusedDateChange?.(day);
                         }
-                      }}
-                      onClick={(event) => {
-                        extra?.onClick?.(event);
-
+                      },
+                      'onClick': (event) => {
                         if (!event.defaultPrevented) {
                           selectDate(day);
                         }
-                      }}
-                      onKeyDown={(event) => {
-                        extra?.onKeyDown?.(event);
-
+                      },
+                      'onKeyDown': (event) => {
                         if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
                           return;
                         }
@@ -366,10 +443,44 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
                             focusDay(enabled);
                           }
                         }
-                      }}
+                      },
+                    },
+                    dayNativeProps(extra),
+                  ),
+                  'type': 'button' as const,
+                  'disabled': dayState.disabled,
+                  'data-date': day.toString(),
+                  'data-outside': outside,
+                  'tabIndex': !outside && day.equals(activeDay ?? month) && activeDay ? 0 : -1,
+                  'aria-current': day.equals(today) ? ('date' as const) : undefined,
+                };
+                const dayLabel = extra?.children ?? formats.number.format(day.day);
+                const renderedDay =
+                  typeof Day === 'string' ? (
+                    <BaseButton
+                      {...nativeDayProps}
+                      nativeButton={Day === 'button'}
+                      render={slotRender(createElement(Day))}
                     >
-                      {extra?.children ?? formats.number.format(day.day)}
-                    </Day>
+                      {dayLabel}
+                    </BaseButton>
+                  ) : (
+                    renderSlotElement(createElement(Day, dayState, dayLabel), nativeDayProps)
+                  );
+
+                return (
+                  <td
+                    key={day.toString()}
+                    aria-selected={dayState.selected || dayState.isHighlighting || false}
+                    role="gridcell"
+                    data-in-range={dayState.isHighlighting}
+                    data-range-start={dayState.isStartOfHighlighting}
+                    data-range-end={dayState.isEndOfHighlighting}
+                    data-preview={dayState.isPreviewing}
+                    data-preview-start={dayState.isStartOfPreviewing}
+                    data-preview-end={dayState.isEndOfPreviewing}
+                  >
+                    {renderedDay}
                   </td>
                 );
               })}
@@ -414,146 +525,219 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
     </span>
   );
 
-  return (
-    <div
-      {...props}
-      ref={rootRef}
-      className={[calendarRoot, classes?.root, className].filter(Boolean).join(' ')}
-      role="group"
-      aria-label={ariaLabel ?? text.calendarLabel}
-      aria-disabled={disabled || undefined}
-      aria-busy={loading || undefined}
-      data-md3-calendar=""
-      data-view={view}
-      onFocus={(event) => {
-        onFocus?.(event);
-
-        if (!event.currentTarget.contains(event.relatedTarget)) {
-          onFocusedViewChange?.(view, true);
-        }
-      }}
-      onBlur={(event) => {
-        onBlur?.(event);
-
-        if (!event.currentTarget.contains(event.relatedTarget)) {
-          onFocusedViewChange?.(view, false);
-        }
-      }}
-    >
-      <div className={[calendarHeader, classes?.header].filter(Boolean).join(' ')} data-calendar-header="">
-        <div data-calendar-heading="">
-          {views.length > 1 ? (
-            <BaseButton
-              type="button"
-              data-calendar-heading-button=""
-              aria-label={`${formats.month.format(month)}. ${text.switchView(nextHeaderView)}`}
-              disabled={disabled}
-              onClick={() => changeView(nextHeaderView)}
-            >
-              {heading}
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="currentColor" d={view === 'day' ? 'm7 10 5 5 5-5z' : 'm7 14 5-5 5 5z'} />
-              </svg>
-            </BaseButton>
-          ) : (
-            heading
+  const header = createSlotElement(
+    slots?.calendarHeader ?? 'div',
+    {
+      ...mergeSlotProps<'div'>({ className: [calendarHeader, classes?.header].filter(Boolean).join(' ') }, headerProps),
+      'data-calendar-header': '',
+    },
+    <div data-calendar-heading="">
+      {views.length > 1 ? (
+        <BaseButton
+          {...mergeSlotProps<'button'>(
+            {
+              'aria-label': `${formats.month.format(month)}. ${text.switchView(nextHeaderView)}`,
+              'onClick': (event) => {
+                if (!event.defaultPrevented) {
+                  changeView(nextHeaderView);
+                }
+              },
+            },
+            switchProps,
           )}
-        </div>
-        <IconButton
-          data-calendar-previous-button=""
-          variant="standard"
-          aria-label={text.previousMonth}
-          disabled={disabled || view !== 'day' || Temporal.PlainDate.compare(month, monthStart(min)) <= 0}
-          onClick={() => changeMonth(month.subtract({ months: 1 }))}
+          render={slotRender(slots?.switchViewButton ? createElement(slots.switchViewButton) : undefined)}
+          nativeButton={
+            !slots?.switchViewButton ||
+            typeof slots.switchViewButton !== 'string' ||
+            slots.switchViewButton === 'button'
+          }
+          type="button"
+          role="button"
+          data-calendar-heading-button=""
+          disabled={disabled || Boolean(switchProps?.disabled)}
         >
-          <svg data-calendar-arrow="" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="m15 6-6 6 6 6"
-            />
-          </svg>
-        </IconButton>
-        <IconButton
-          data-calendar-next-button=""
-          variant="standard"
-          aria-label={text.nextMonth}
-          disabled={disabled || view !== 'day' || Temporal.PlainDate.compare(month, monthStart(max)) >= 0}
-          onClick={() => changeMonth(month.add({ months: 1 }))}
-        >
-          <svg data-calendar-arrow="" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="m9 6 6 6-6 6"
-            />
-          </svg>
-        </IconButton>
-      </div>
-      {loading ? (
-        <div className={calendarLoading} role="status">
-          {renderLoading?.() ?? text.loading}
-        </div>
+          {heading}
+          {calendarIcon(
+            slots?.switchViewIcon,
+            switchIconProps ?? {},
+            <path fill="currentColor" d={view === 'day' ? 'm7 10 5 5 5-5z' : 'm7 14 5-5 5 5z'} />,
+          )}
+        </BaseButton>
       ) : (
-        <div
-          role={view === 'day' ? 'grid' : undefined}
-          aria-labelledby={view === 'day' ? headingId : undefined}
-          aria-readonly={view === 'day' ? readOnly || undefined : undefined}
-          aria-multiselectable={view === 'day' ? multiselectable : undefined}
-          data-md3-calendar-grid={view === 'day' ? '' : undefined}
-        >
-          {view === 'day' && weekdayHeader}
-          <CalendarTransition
-            transitionKey={`${view}-${monthKey}`}
-            order={month.year * 12 + month.month}
-            reduceAnimations={reduceAnimations}
-            className={classes?.viewTransitionContainer}
-          >
-            {view === 'day' ? (
-              <div data-calendar-day-view="">{dayContent}</div>
-            ) : (
-              <CalendarChoices
-                items={choices}
-                columns={view === 'month' ? monthsPerRow : yearsPerRow}
-                label={text.switchView(view)}
-                active={Math.max(
-                  0,
-                  choices.findIndex((item) =>
-                    view === 'month' ? item.date.month === month.month : item.date.year === month.year,
-                  ),
-                )}
-                readOnly={readOnly}
-                onSelect={(date) => {
-                  // A year/month choice retains the day where possible and respects boundary dates.
-                  const day = clampDate(
-                    date.with({ day: Math.min((selected ?? focused).day, date.daysInMonth) }),
-                    min,
-                    max,
-                  );
-                  const first = view === 'year' ? date.with({ month: 1, day: 1 }) : monthStart(date);
-                  const last =
-                    view === 'year' ? date.with({ month: 12, day: 31 }) : date.with({ day: date.daysInMonth });
-                  const lower = Temporal.PlainDate.compare(first, min) < 0 ? min : first;
-                  const upper = Temporal.PlainDate.compare(last, max) > 0 ? max : last;
-                  const enabled =
-                    findEnabledDate(day, 1, lower, upper, isDisabled) ??
-                    findEnabledDate(day, -1, lower, upper, isDisabled);
-
-                  if (enabled) {
-                    selectDate(enabled);
-                  }
-                }}
-              />
-            )}
-          </CalendarTransition>
-        </div>
+        heading
       )}
+    </div>,
+    navigationButton(
+      slots?.previousIconButton,
+      {
+        ...mergeSlotProps<'button'>(
+          {
+            'aria-label': text.previousMonth,
+            'onClick': (event) => {
+              if (!event.defaultPrevented) {
+                changeMonth(month.subtract({ months: 1 }));
+              }
+            },
+          },
+          previousProps,
+        ),
+        'type': 'button',
+        'role': 'button',
+        'disabled':
+          disabled ||
+          Boolean(previousProps?.disabled) ||
+          view !== 'day' ||
+          Temporal.PlainDate.compare(month, monthStart(min)) <= 0,
+        'data-calendar-previous-button': '',
+      },
+      calendarIcon(
+        slots?.leftArrowIcon,
+        { ...leftIconProps, 'data-calendar-arrow': '' },
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="m15 6-6 6 6 6"
+        />,
+      ),
+    ),
+    navigationButton(
+      slots?.nextIconButton,
+      {
+        ...mergeSlotProps<'button'>(
+          {
+            'aria-label': text.nextMonth,
+            'onClick': (event) => {
+              if (!event.defaultPrevented) {
+                changeMonth(month.add({ months: 1 }));
+              }
+            },
+          },
+          nextProps,
+        ),
+        'type': 'button',
+        'role': 'button',
+        'disabled':
+          disabled ||
+          Boolean(nextProps?.disabled) ||
+          view !== 'day' ||
+          Temporal.PlainDate.compare(month, monthStart(max)) >= 0,
+        'data-calendar-next-button': '',
+      },
+      calendarIcon(
+        slots?.rightArrowIcon,
+        { ...rightIconProps, 'data-calendar-arrow': '' },
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="m9 6 6 6-6 6"
+        />,
+      ),
+    ),
+  );
+  const content = loading ? (
+    <div className={calendarLoading} role="status">
+      {renderLoading?.() ?? text.loading}
     </div>
+  ) : (
+    createSlotElement(
+      slots?.grid ?? 'div',
+      {
+        ...gridProps,
+        'role': view === 'day' ? 'grid' : undefined,
+        'aria-labelledby': view === 'day' ? headingId : undefined,
+        'aria-readonly': view === 'day' ? readOnly || undefined : undefined,
+        'aria-multiselectable': view === 'day' ? gridProps?.['aria-multiselectable'] : undefined,
+        'data-md3-calendar-grid': view === 'day' ? '' : undefined,
+      },
+      view === 'day' && weekdayHeader,
+      <CalendarTransition
+        transitionKey={`${view}-${monthKey}`}
+        order={month.year * 12 + month.month}
+        reduceAnimations={reduceAnimations}
+        className={classes?.viewTransitionContainer}
+        root={slots?.viewTransitionContainer}
+        rootProps={transitionProps}
+      >
+        {view === 'day' ? (
+          <div data-calendar-day-view="">{dayContent}</div>
+        ) : (
+          <CalendarChoices
+            items={choices}
+            columns={view === 'month' ? monthsPerRow : yearsPerRow}
+            label={text.switchView(view)}
+            active={Math.max(
+              0,
+              choices.findIndex((item) =>
+                view === 'month' ? item.date.month === month.month : item.date.year === month.year,
+              ),
+            )}
+            readOnly={readOnly}
+            ownerState={ownerState}
+            buttonSlot={view === 'month' ? slots?.monthButton : slots?.yearButton}
+            buttonProps={view === 'month' ? slotProps?.monthButton : slotProps?.yearButton}
+            onSelect={(date) => {
+              // A year/month choice retains the day where possible and respects boundary dates.
+              const day = clampDate(
+                date.with({ day: Math.min((selected ?? focused).day, date.daysInMonth) }),
+                min,
+                max,
+              );
+              const first = view === 'year' ? date.with({ month: 1, day: 1 }) : monthStart(date);
+              const last = view === 'year' ? date.with({ month: 12, day: 31 }) : date.with({ day: date.daysInMonth });
+              const lower = Temporal.PlainDate.compare(first, min) < 0 ? min : first;
+              const upper = Temporal.PlainDate.compare(last, max) > 0 ? max : last;
+              const enabled =
+                findEnabledDate(day, 1, lower, upper, isDisabled) ?? findEnabledDate(day, -1, lower, upper, isDisabled);
+
+              if (enabled) {
+                selectDate(enabled);
+              }
+            }}
+          />
+        )}
+      </CalendarTransition>,
+    )
+  );
+
+  return createSlotElement(
+    slots?.root ?? 'div',
+    {
+      ...mergeSlotProps<'div'>(
+        {
+          'className': [calendarRoot, classes?.root].filter(Boolean).join(' '),
+          'aria-label': text.calendarLabel,
+          'onFocus': (event) => {
+            if (!event.defaultPrevented) {
+              revealCalendarFocus(event.currentTarget, event.target);
+
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                onFocusedViewChange?.(view, true);
+              }
+            }
+          },
+          'onBlur': (event) => {
+            if (!event.defaultPrevented && !event.currentTarget.contains(event.relatedTarget)) {
+              onFocusedViewChange?.(view, false);
+            }
+          },
+        },
+        rootProps,
+      ),
+      'ref': mergedRootRef,
+      'role': 'group',
+      'aria-disabled': disabled || undefined,
+      'aria-busy': loading || undefined,
+      'data-md3-calendar': '',
+      'data-view': view,
+      'data-week-numbers': displayWeekNumber,
+    },
+    header,
+    content,
   );
 }

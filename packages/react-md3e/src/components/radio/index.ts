@@ -1,2 +1,2 @@
 export { Radio } from './radio.component';
-export type { RadioProps } from './radio.types';
+export type { RadioProps, RadioOwnerState, RadioSlots, RadioSlotProps, RadioInputSlotProps } from './radio.types';

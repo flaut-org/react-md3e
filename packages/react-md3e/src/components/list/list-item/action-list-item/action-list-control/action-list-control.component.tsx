@@ -1,13 +1,17 @@
 'use client';
 
+import { createElement } from 'react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { Collapsible } from '@base-ui/react/collapsible';
-import { mergeProps } from '@base-ui/react/merge-props';
 import { useRipple } from '../../../../../internal/hooks/use-ripple.hook';
 import { rippleSurface } from '../../../../../internal/ripple/ripple.styles';
+import { mergeSlotProps } from '../../../../../internal/slots/merge-slot-props';
+import { mergeSlotRefs } from '../../../../../internal/slots/merge-slot-refs';
+import { createSlotElement, slotRender } from '../../../../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../../../../internal/slots/resolve-slot-props';
 import { listAction } from '../action-list-item.styles';
-import type { ListItemActionProps } from '../../list-item.types';
+import type { ListItemActionProps, ListItemOwnerState, ListItemSlotProps, ListItemSlots } from '../../list-item.types';
 
 export function ActionListControl({
   action = {},
@@ -15,6 +19,9 @@ export function ActionListControl({
   controlsId,
   disabled,
   disableRipple,
+  ownerState,
+  slots,
+  slotProps,
   children,
 }: {
   readonly action?: ListItemActionProps | undefined;
@@ -22,79 +29,115 @@ export function ActionListControl({
   readonly controlsId?: string | undefined;
   readonly disabled: boolean;
   readonly disableRipple: boolean;
+  readonly ownerState: ListItemOwnerState;
+  readonly slots?: ListItemSlots | undefined;
+  readonly slotProps?: ListItemSlotProps | undefined;
   readonly children: ReactNode;
 }) {
-  const { ref, handlers } = useRipple(disabled || disableRipple);
-  const attributes = {
-    'className': [listAction, action.className].filter(Boolean).join(' '),
-    'data-md3-list-action': '',
-    'data-ripple': disableRipple ? 'disabled' : 'enabled',
-  } as const;
+  const { ref: rippleRef, handlers } = useRipple(disabled || disableRipple);
+  const actionSlotProps = resolveSlotProps(slotProps?.action, ownerState);
+  const rippleProps = resolveSlotProps(slotProps?.ripple, ownerState);
   const content = (
     <>
-      <span ref={ref} className={rippleSurface} aria-hidden="true" />
+      {createSlotElement(slots?.ripple ?? 'span', {
+        ...mergeSlotProps<'span'>({ className: rippleSurface }, rippleProps),
+        'ref': mergeSlotRefs(rippleRef, rippleProps?.ref),
+        'aria-hidden': true,
+      })}
       {children}
     </>
   );
+  const attributes = {
+    'data-md3-list-action': '',
+    'data-ripple': disableRipple ? 'disabled' : 'enabled',
+    'aria-pressed': undefined,
+    'aria-selected': undefined,
+    'aria-checked': undefined,
+  } as const;
 
   if (action.href !== undefined) {
-    const props: ComponentPropsWithRef<'a'> = mergeProps<'a'>(handlers, action);
+    const legacy = mergeSlotProps<'a'>({ ...handlers, className: listAction }, action);
+    const props = mergeSlotProps<'a'>(legacy, actionSlotProps as ComponentPropsWithRef<'a'> | undefined);
+    const ref = mergeSlotRefs(action.ref, (actionSlotProps as ComponentPropsWithRef<'a'> | undefined)?.ref);
 
-    return (
-      <a
-        {...props}
-        {...attributes}
-        href={disabled ? undefined : action.href}
-        role={disabled ? 'link' : undefined}
-        aria-disabled={disabled || undefined}
-        tabIndex={disabled ? -1 : props.tabIndex}
-        onClick={(event) => {
+    return createSlotElement(
+      slots?.action ?? 'a',
+      {
+        ...props,
+        ...attributes,
+        'ref': ref,
+        'href': disabled ? undefined : props.href,
+        'role': disabled ? 'link' : undefined,
+        'aria-disabled': disabled || undefined,
+        'aria-expanded': undefined,
+        'aria-controls': undefined,
+        'tabIndex': disabled ? -1 : props.tabIndex,
+        'onClick': (event) => {
           if (disabled) {
             event.preventDefault();
           } else {
             props.onClick?.(event);
           }
-        }}
-        onAuxClick={(event) => {
+        },
+        'onAuxClick': (event) => {
           if (disabled) {
             event.preventDefault();
           } else {
             props.onAuxClick?.(event);
           }
-        }}
-        onKeyDown={(event) => {
+        },
+        'onKeyDown': (event) => {
           props.onKeyDown?.(event);
 
           if (!disabled && !event.defaultPrevented && event.key === ' ') {
             event.preventDefault();
           }
-        }}
-        onKeyUp={(event) => {
+        },
+        'onKeyUp': (event) => {
           props.onKeyUp?.(event);
 
           if (!disabled && !event.defaultPrevented && event.key === ' ') {
             event.preventDefault();
             event.currentTarget.click();
           }
-        }}
-      >
-        {content}
-      </a>
+        },
+      } satisfies ComponentPropsWithRef<'a'>,
+      content,
     );
   }
 
-  const props: ComponentPropsWithRef<'button'> = mergeProps<'button'>(handlers, action);
+  const legacy = mergeSlotProps<'button'>({ ...handlers, className: listAction }, action);
+  const props = mergeSlotProps<'button'>(legacy, actionSlotProps as ComponentPropsWithRef<'button'> | undefined);
+  const ref = mergeSlotRefs(action.ref, (actionSlotProps as ComponentPropsWithRef<'button'> | undefined)?.ref);
+  const render = slotRender(slots?.action ? createElement(slots.action) : undefined);
 
   if (expanding) {
     return (
-      <Collapsible.Trigger {...props} {...attributes} aria-controls={controlsId} type="button" disabled={disabled}>
+      <Collapsible.Trigger
+        {...props}
+        {...attributes}
+        ref={ref}
+        render={render}
+        aria-controls={controlsId}
+        type="button"
+        disabled={disabled}
+      >
         {content}
       </Collapsible.Trigger>
     );
   }
 
   return (
-    <BaseButton {...props} {...attributes} type={props.type ?? 'button'} disabled={disabled}>
+    <BaseButton
+      {...props}
+      {...attributes}
+      ref={ref}
+      render={render}
+      aria-controls={undefined}
+      aria-expanded={undefined}
+      type={props.type ?? 'button'}
+      disabled={disabled}
+    >
       {content}
     </BaseButton>
   );

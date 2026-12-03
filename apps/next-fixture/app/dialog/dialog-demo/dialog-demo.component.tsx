@@ -37,7 +37,6 @@ export function DialogDemo({ serverContent }: { readonly serverContent: ReactNod
   const fullScreen = mode === 'fullScreen';
   const long = mode === 'long' || mode === 'body' || fullScreen;
   const form = mode === 'form' || mode === 'kept';
-
   const handleClose = (_event: Event, nextReason: DialogCloseReason) => {
     setReason(nextReason);
 
@@ -53,9 +52,13 @@ export function DialogDemo({ serverContent }: { readonly serverContent: ReactNod
         {modes.map((nextMode) => (
           <Button
             key={nextMode}
-            onClick={() => {
-              setMode(nextMode);
-              setOpen(true);
+            slotProps={{
+              root: {
+                onClick: () => {
+                  setMode(nextMode);
+                  setOpen(true);
+                },
+              },
             }}
           >
             Open {nextMode} dialog
@@ -79,14 +82,26 @@ export function DialogDemo({ serverContent }: { readonly serverContent: ReactNod
         container={getContainer}
         finalFocus={mode === 'custom' ? finalTarget : true}
         initialFocus={form ? field : undefined}
-        ref={popup}
-        dir={mode === 'rtl' ? 'rtl' : undefined}
         role={form ? 'dialog' : undefined}
-        data-testid="fixture-dialog"
+        slotProps={{
+          paper: {
+            'ref': popup,
+            'dir': mode === 'rtl' ? 'rtl' : undefined,
+            'data-testid': 'fixture-dialog',
+          },
+        }}
       >
         <DialogTitle icon={mode === 'basic' ? icon : undefined}>
           {fullScreen && (
-            <IconButton aria-label="Close full screen dialog" variant="standard" onClick={() => setOpen(false)}>
+            <IconButton
+              variant="standard"
+              slotProps={{
+                root: {
+                  'aria-label': 'Close full screen dialog',
+                  'onClick': () => setOpen(false),
+                },
+              }}
+            >
               ×
             </IconButton>
           )}
@@ -118,21 +133,48 @@ export function DialogDemo({ serverContent }: { readonly serverContent: ReactNod
             ))}
           {fullScreen && (
             <>
-              <Button onClick={() => setNestedOpen(true)}>Open discard confirmation</Button>
-              <Dialog open={nestedOpen} onClose={() => setNestedOpen(false)} data-testid="nested-dialog">
+              <Button
+                slotProps={{
+                  root: {
+                    onClick: () => setNestedOpen(true),
+                  },
+                }}
+              >
+                Open discard confirmation
+              </Button>
+              <Dialog
+                open={nestedOpen}
+                onClose={() => setNestedOpen(false)}
+                slotProps={{
+                  paper: {
+                    'data-testid': 'nested-dialog',
+                  },
+                }}
+              >
                 <DialogTitle>Discard changes?</DialogTitle>
                 <DialogContent>
                   <DialogContentText>Changes have not been saved.</DialogContentText>
                 </DialogContent>
                 <DialogActions>
-                  <Button variant="text" onClick={() => setNestedOpen(false)}>
+                  <Button
+                    variant="text"
+                    slotProps={{
+                      root: {
+                        onClick: () => setNestedOpen(false),
+                      },
+                    }}
+                  >
                     Keep editing
                   </Button>
                   <Button
                     variant="text"
-                    onClick={() => {
-                      setNestedOpen(false);
-                      setOpen(false);
+                    slotProps={{
+                      root: {
+                        onClick: () => {
+                          setNestedOpen(false);
+                          setOpen(false);
+                        },
+                      },
                     }}
                   >
                     Discard changes
@@ -143,18 +185,37 @@ export function DialogDemo({ serverContent }: { readonly serverContent: ReactNod
           )}
         </DialogContent>
         <DialogActions>
-          <Button variant="text" onClick={() => setOpen(false)}>
+          <Button
+            variant="text"
+            slotProps={{
+              root: {
+                onClick: () => setOpen(false),
+              },
+            }}
+          >
             Cancel dialog
           </Button>
           {form ? (
-            <Button variant="text" type="submit" form="collection-form">
+            <Button
+              variant="text"
+              slotProps={{
+                root: {
+                  type: 'submit',
+                  form: 'collection-form',
+                },
+              }}
+            >
               Save dialog form
             </Button>
           ) : (
             <Button
               variant="text"
-              onClick={() => {
-                popup.current?.setAttribute('data-ref-checked', 'true');
+              slotProps={{
+                root: {
+                  onClick: () => {
+                    popup.current?.setAttribute('data-ref-checked', 'true');
+                  },
+                },
               }}
             >
               Check dialog ref
@@ -163,7 +224,15 @@ export function DialogDemo({ serverContent }: { readonly serverContent: ReactNod
         </DialogActions>
       </Dialog>
       <div ref={customHost} data-testid="custom-dialog-host" />
-      <Button ref={finalTarget}>Custom return focus</Button>
+      <Button
+        slotProps={{
+          root: {
+            ref: finalTarget,
+          },
+        }}
+      >
+        Custom return focus
+      </Button>
     </section>
   );
 }

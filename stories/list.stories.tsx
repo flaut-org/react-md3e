@@ -93,7 +93,16 @@ export const MediaAndOverline: Story = {
 };
 export const SingleSelect: Story = {
   render: (args) => (
-    <List {...args} selectionMode="single" aria-label="Language" defaultValue="en">
+    <List
+      {...args}
+      selectionMode="single"
+      defaultValue="en"
+      slotProps={{
+        root: {
+          'aria-label': 'Language',
+        },
+      }}
+    >
       <ListItem value="en" primary="English" leading="🇬🇧" />
       <ListItem value="es" primary="Español" leading="🇪🇸" />
       <ListItem value="fr" primary="Français" leading="🇫🇷" />
@@ -106,9 +115,13 @@ export const MultipleSelect: Story = {
     <List
       {...args}
       selectionMode="multiple"
-      aria-label="Travel interests"
       defaultValue={['nature']}
       controlPosition="start"
+      slotProps={{
+        root: {
+          'aria-label': 'Travel interests',
+        },
+      }}
     >
       <ListItem value="nature" primary="Nature" secondary="Trails, parks and open skies" />
       <ListItem value="food" primary="Food" secondary="Local flavors and markets" />
@@ -118,7 +131,17 @@ export const MultipleSelect: Story = {
 };
 export const ReadOnlySelection: Story = {
   render: (args) => (
-    <List {...args} selectionMode="single" aria-label="Saved language" defaultValue="fr" readOnly>
+    <List
+      {...args}
+      selectionMode="single"
+      defaultValue="fr"
+      readOnly
+      slotProps={{
+        root: {
+          'aria-label': 'Saved language',
+        },
+      }}
+    >
       <ListItem value="en" primary="English" />
       <ListItem value="fr" primary="Français" />
     </List>
@@ -126,7 +149,17 @@ export const ReadOnlySelection: Story = {
 };
 export const Disabled: Story = {
   render: (args) => (
-    <List {...args} selectionMode="multiple" aria-label="Unavailable interests" defaultValue={['nature']} disabled>
+    <List
+      {...args}
+      selectionMode="multiple"
+      defaultValue={['nature']}
+      disabled
+      slotProps={{
+        root: {
+          'aria-label': 'Unavailable interests',
+        },
+      }}
+    >
       <ListItem value="nature" primary="Nature" />
       <ListItem value="food" primary="Food" />
     </List>
@@ -134,7 +167,17 @@ export const Disabled: Story = {
 };
 export const RightToLeft: Story = {
   render: (args) => (
-    <List {...args} dir="rtl" selectionMode="single" aria-label="اللغة" defaultValue="ar">
+    <List
+      {...args}
+      selectionMode="single"
+      defaultValue="ar"
+      slotProps={{
+        root: {
+          'dir': 'rtl',
+          'aria-label': '\u0627\u0644\u0644\u063A\u0629',
+        },
+      }}
+    >
       <ListItem value="ar" primary="العربية" />
       <ListItem value="en" primary="English" />
     </List>
@@ -151,14 +194,25 @@ function ControlledExample() {
         value={value}
         onValueChange={setValue}
         selectionIndicator="checkmark"
-        aria-label="Currency"
+        slotProps={{
+          root: {
+            'aria-label': 'Currency',
+          },
+        }}
       >
         <ListItem value="EUR" primary="Euro" secondary="EUR" leading="€" />
         <ListItem value="USD" primary="US dollar" secondary="USD" leading="$" />
         <ListItem value="UAH" primary="Ukrainian hryvnia" secondary="UAH" leading="₴" />
       </List>
       <p>Selected: {value}</p>
-      <Button variant="text" onClick={() => setValue('USD')}>
+      <Button
+        variant="text"
+        slotProps={{
+          root: {
+            onClick: () => setValue('USD'),
+          },
+        }}
+      >
         Select USD from code
       </Button>
     </>
@@ -166,7 +220,6 @@ function ControlledExample() {
 }
 
 export const Controlled: Story = { render: () => <ControlledExample /> };
-
 export const SingleAction: Story = { render: (args) => <SingleActionExample variant={args.variant} /> };
 export const SingleActionNavigation: Story = {
   render: (args) => (

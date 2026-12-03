@@ -17,7 +17,6 @@ const meta = {
     leadingKind: { control: 'select', options: ['icon', 'avatar', 'image', 'video'] },
     trailing: { control: 'text' },
     trailingKind: { control: 'inline-radio', options: ['text', 'icon'] },
-    ref: { table: { disable: true } },
     value: { table: { disable: true } },
   },
   decorators: [

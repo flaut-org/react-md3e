@@ -1,18 +1,22 @@
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { themeScope } from './theme-provider.styles';
-import type { ThemeProviderProps } from './theme-provider.types';
+import type { ThemeProviderOwnerState, ThemeProviderProps } from './theme-provider.types';
 
 /** A CSS scope, not React context. Supports RSC, nested themes, and CSS-only system mode. */
 export function ThemeProvider({ theme, colorScheme = 'system', slots, slotProps, children }: ThemeProviderProps) {
-  const Root = slots?.root ?? 'div';
+  const ownerState: ThemeProviderOwnerState = { theme, colorScheme };
   const rootProps = mergeSlotProps<'div'>(
     { className: themeScope, ...(theme ? { style: theme.cssVariables } : {}) },
-    slotProps?.root,
+    resolveSlotProps(slotProps?.root, ownerState),
   );
 
-  return (
-    <Root {...rootProps} data-md3-theme="" data-color-scheme={colorScheme}>
-      {children}
-    </Root>
+  return createSlotElement(
+    slots?.root ?? 'div',
+    { ...rootProps, 'data-md3-theme': '', 'data-color-scheme': colorScheme },
+    children,
   );
 }
+
+registerSlotComponent(ThemeProvider, 'root');

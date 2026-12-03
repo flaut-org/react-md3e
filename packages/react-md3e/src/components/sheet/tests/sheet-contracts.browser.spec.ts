@@ -1,0 +1,365 @@
+import { fileURLToPath } from 'node:url';
+import type { Locator, Page, TestInfo } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { build } from 'vite';
+import { recordMotion } from '../../../../tests/browser/ui-quality/motion';
+import { expectSpatialConstraints } from '../../../../tests/browser/ui-quality/spatial';
+import type { SpatialConstraint, SpatialRecording } from '../../../../tests/browser/ui-quality/spatial';
+
+const fixture = fileURLToPath(new URL('./sheet-contracts.fixture.tsx', import.meta.url));
+const families = ['bottom', 'right', 'left'] as const;
+const replacements = ['default', 'intrinsic', 'forwarding'] as const;
+let script = '';
+let css = '';
+const errors: string[] = [];
+
+test.beforeAll(async () => {
+  // Public built JS and its extracted CSS are the inputs; no source alias or class-name stubs.
+  const bundle = await build({
+    configFile: false,
+    logLevel: 'error',
+    define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+    build: {
+      write: false,
+      emptyOutDir: false,
+      minify: false,
+      lib: { entry: fixture, formats: ['iife'], name: 'SheetContractsFixture' },
+    },
+  });
+  const outputs = (Array.isArray(bundle) ? bundle : [bundle]).flatMap((entry) =>
+    'output' in entry ? entry.output : [],
+  );
+
+  for (const output of outputs) {
+    if (output.type === 'chunk' && output.isEntry) {
+      script = output.code;
+    }
+
+    if (output.type === 'asset' && output.fileName.endsWith('.css')) {
+      css += String(output.source);
+    }
+  }
+
+  expect(script).not.toBe('');
+  expect(css).not.toBe('');
+});
+
+test.beforeEach(async ({ page }) => {
+  errors.length = 0;
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 900, height: 720 });
+  await page.setContent(
+    '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sheet contracts</title></head><body style="margin:0"><div id="root"></div></body></html>',
+  );
+  await page.addStyleTag({ content: css });
+  await page.addScriptTag({ content: script });
+  await expect(page.getByRole('button', { name: 'Open bottom-default', exact: true })).toBeVisible();
+});
+
+test.afterEach(() => {
+  expect(errors).toEqual([]);
+});
+
+async function nextFrames(page: Page, count: number) {
+  await page.evaluate(
+    (frames) =>
+      new Promise<void>((resolve) => {
+        let remaining = frames;
+        const sample = () => {
+          remaining -= 1;
+
+          if (remaining <= 0) {
+            resolve();
+          } else {
+            requestAnimationFrame(sample);
+          }
+        };
+
+        requestAnimationFrame(sample);
+      }),
+    count,
+  );
+}
+
+async function transitionDuration(paper: Locator) {
+  return paper.evaluate((node) =>
+    Math.max(
+      ...getComputedStyle(node)
+        .transitionDuration.split(',')
+        .map((value) => parseFloat(value) * (value.trim().endsWith('ms') ? 1 : 1000)),
+    ),
+  );
+}
+
+function envelope(family: (typeof families)[number]): SpatialConstraint[] {
+  const edge = family === 'bottom' ? 'bottom' : family;
+
+  return [
+    { id: 'SHS-001-attached', kind: 'attachment', target: 'paper', boundary: 'viewport', edge, allowOutside: true },
+    family === 'bottom'
+      ? { id: 'SHS-001-outward', kind: 'range', target: 'paper', metric: 'y', min: 720 - 256, max: 720 }
+      : {
+          id: 'SHS-001-outward',
+          kind: 'range',
+          target: 'paper',
+          metric: 'x',
+          min: family === 'left' ? -360 : 900 - 360,
+          max: family === 'left' ? 0 : 900,
+        },
+  ];
+}
+
+function expectInteriorTravel(recording: SpatialRecording, family: (typeof families)[number]) {
+  const positions = recording.frames.flatMap((frame) => {
+    const { paper } = frame.elements;
+
+    if (!paper || paper.rendered === false || paper.visibility === 'hidden') {
+      return [];
+    }
+
+    if (family === 'bottom') {
+      return [(paper.y + paper.height - frame.viewport.height) / paper.height];
+    }
+
+    return [family === 'left' ? -paper.x / paper.width : (paper.x + paper.width - frame.viewport.width) / paper.width];
+  });
+  const interior = positions.filter((position) => position > 0.05 && position < 0.95);
+
+  // Coarse physical travel bins reject subpixel endpoint jitter masquerading as interpolation.
+  expect(interior.length).toBeGreaterThanOrEqual(3);
+  expect(new Set(interior.map((position) => Math.round(position * 20))).size).toBeGreaterThanOrEqual(3);
+}
+
+async function capture(
+  page: Page,
+  testInfo: TestInfo,
+  id: string,
+  family: (typeof families)[number],
+  opening: boolean,
+  reduced: boolean,
+) {
+  const paper = page.getByTestId(`paper-${id}`);
+  const duration = opening ? 0 : await transitionDuration(paper);
+  const recorder = await recordMotion(
+    page,
+    {
+      paper: `[data-testid="paper-${id}"]`,
+      viewport: `[data-testid="viewport-${id}"]`,
+    },
+    240,
+  );
+
+  await nextFrames(page, 3);
+
+  if (opening) {
+    await page.getByRole('button', { name: `Open ${id}`, exact: true }).click();
+    await paper.waitFor({ state: 'attached' });
+  } else {
+    await page.getByRole('button', { name: `Close ${id}`, exact: true }).click();
+  }
+
+  const elapsed = opening ? await transitionDuration(paper) : duration;
+  const name = `${reduced ? 'reduced' : 'normal'}-${id}-${opening ? 'entry' : 'exit'}`;
+
+  if (!reduced) {
+    await page.waitForTimeout(elapsed * 0.7);
+    await page.screenshot({ path: testInfo.outputPath(`${name}-native.png`), animations: 'allow' });
+    await page.waitForTimeout(elapsed * 0.3 + 100);
+  } else {
+    await page.waitForTimeout(80);
+  }
+
+  const recording = await recorder.stop(testInfo, name);
+
+  expectSpatialConstraints(recording, envelope(family), { tolerancePx: 0.5, maxFrameGapMs: 50, minSamples: 3 });
+
+  if (!reduced) {
+    const samples = recording.frames.flatMap((frame) => {
+      const item = frame.elements.paper;
+
+      return item?.rendered && item.visibility !== 'hidden' ? [item] : [];
+    });
+
+    expect(samples.some((item) => item.animations > 0)).toBe(true);
+    expectInteriorTravel(recording, family);
+  }
+
+  const viewports = recording.frames.flatMap((frame) => (frame.elements.viewport ? [frame.elements.viewport] : []));
+
+  expect(viewports.length).toBeGreaterThanOrEqual(3);
+  expect(
+    viewports.every((viewport) => Math.abs(viewport.scrollLeft) <= 0.5 && Math.abs(viewport.scrollTop) <= 0.5),
+  ).toBe(true);
+
+  if (opening) {
+    await expect(paper).toBeVisible();
+  } else {
+    await expect(paper).not.toBeVisible();
+  }
+}
+
+test('[SHS-001] modal sheet entry and exit keep their anchoring edge covered in normal and reduced motion', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(120000);
+
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion });
+
+    for (const family of families) {
+      for (const replacement of ['default', 'forwarding'] as const) {
+        const id = `${family}-${replacement}`;
+
+        await capture(page, testInfo, id, family, true, reducedMotion === 'reduce');
+        await capture(page, testInfo, id, family, false, reducedMotion === 'reduce');
+      }
+    }
+  }
+});
+
+test('[SHS-002] close root replacements preserve IconButton geometry, native refs, keyboard and cancellation', async ({
+  page,
+}, testInfo) => {
+  for (const family of families) {
+    for (const replacement of replacements) {
+      const id = `${family}-${replacement}`;
+      const paper = page.getByTestId(`paper-${id}`);
+      const close = page.getByRole('button', { name: `Close ${id}`, exact: true });
+
+      await page.getByRole('button', { name: `Open ${id}`, exact: true }).click();
+      await expect(paper).toBeVisible();
+      await expect(close).toHaveAttribute('data-md3-icon-button', '');
+      await expect(close).toHaveAttribute('type', 'button');
+      await expect(close).toHaveCSS('width', '48px');
+      await expect(close).toHaveCSS('height', '48px');
+      await expect(close.locator('svg')).toHaveCSS('width', '24px');
+      await expect(close.locator('svg')).toHaveCSS('height', '24px');
+      await expect(close.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+      await paper.getByRole('button', { name: `Inspect open ${id}`, exact: true }).click();
+      await expect(page.getByTestId(`refs-${id}`)).toHaveText(/^BUTTON:[1-9]\d*:\d+$/);
+      await paper.getByRole('checkbox', { name: `Prevent close ${id}`, exact: true }).check();
+      await close.click();
+      await expect(paper).toBeVisible();
+      await expect(page.getByTestId(`clicks-${id}`)).toHaveText('1');
+      await expect(page.getByTestId(`submits-${id}`)).toHaveText('0');
+      await paper.getByRole('checkbox', { name: `Prevent close ${id}`, exact: true }).uncheck();
+      await page.screenshot({ path: testInfo.outputPath(`${id}-close-native.png`), animations: 'allow' });
+      await close.focus();
+      await page.keyboard.press('Enter');
+      await expect(paper).not.toBeVisible();
+      await expect(page.getByTestId(`clicks-${id}`)).toHaveText('2');
+      await expect(page.getByTestId(`submits-${id}`)).toHaveText('0');
+      await page.getByRole('button', { name: `Inspect closed ${id}`, exact: true }).click();
+      await expect(page.getByTestId(`refs-${id}`)).toHaveText(/^null:[1-9]\d*:[1-9]\d*$/);
+    }
+  }
+});
+
+test('[SHS-001] interrupted modal sheet entry preserves attachment while Escape reverses the spring', async ({
+  page,
+}, testInfo) => {
+  for (const family of families) {
+    const id = `${family}-forwarding`;
+    const paper = page.getByTestId(`paper-${id}`);
+    const recorder = await recordMotion(page, { paper: `[data-testid="paper-${id}"]` }, 180);
+
+    await page.getByRole('button', { name: `Open ${id}`, exact: true }).click();
+    await paper.waitFor({ state: 'attached' });
+
+    const duration = await transitionDuration(paper);
+
+    await page.waitForTimeout(duration * 0.25);
+    await page.keyboard.press('Escape');
+    await page.screenshot({ path: testInfo.outputPath(`${id}-interrupted-native.png`), animations: 'allow' });
+    await page.waitForTimeout(duration + 100);
+
+    const recording = await recorder.stop(testInfo, `${id}-interrupted`);
+
+    expectSpatialConstraints(recording, envelope(family), { tolerancePx: 0.5, maxFrameGapMs: 50, minSamples: 3 });
+    expect(recording.frames.some((frame) => (frame.elements.paper?.animations ?? 0) > 0)).toBe(true);
+    await expect(paper).not.toBeVisible();
+  }
+});
+
+test('[SHS-003] autofocus preserves genuine interior sheet entry poses without scrolling the positioning viewport', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(90000);
+
+  const scenarios = [
+    { id: 'bottom-auto-default', family: 'bottom' },
+    { id: 'bottom-auto-forwarding', family: 'bottom' },
+    { id: 'bottom-default', family: 'bottom' },
+    { id: 'bottom-forwarding', family: 'bottom' },
+    { id: 'right-default', family: 'right' },
+    { id: 'right-forwarding', family: 'right' },
+  ] as const;
+
+  for (const { id, family } of scenarios) {
+    const paper = page.getByTestId(`paper-${id}`);
+    const recorder = await recordMotion(
+      page,
+      {
+        paper: `[data-testid="paper-${id}"]`,
+        viewport: `[data-testid="viewport-${id}"]`,
+      },
+      180,
+    );
+
+    await nextFrames(page, 3);
+    await page.getByRole('button', { name: `Open ${id}`, exact: true }).click();
+    await paper.waitFor({ state: 'attached' });
+
+    const duration = await transitionDuration(paper);
+
+    await page.waitForTimeout(duration * 0.2);
+    await page.screenshot({ path: testInfo.outputPath(`${id}-entry-native-1.png`), animations: 'allow' });
+    await page.waitForTimeout(duration * 0.4);
+    await page.screenshot({ path: testInfo.outputPath(`${id}-entry-native-2.png`), animations: 'allow' });
+    await page.waitForTimeout(duration * 0.4 + 100);
+
+    const recording = await recorder.stop(testInfo, `${id}-autofocus-entry`);
+    const samples = recording.frames.flatMap((frame) => {
+      const item = frame.elements.paper;
+
+      return item?.rendered && item.visibility !== 'hidden' && item.height > 0 ? [item] : [];
+    });
+    const extent = family === 'bottom' ? samples[0]?.height : samples[0]?.width;
+
+    expect(extent).toBeGreaterThan(0);
+    expect(samples.some((item) => item.animations > 0)).toBe(true);
+    expectInteriorTravel(recording, family);
+    expectSpatialConstraints(
+      recording,
+      [
+        {
+          id: 'SHS-003-attached',
+          kind: 'attachment',
+          target: 'paper',
+          boundary: 'viewport',
+          edge: family === 'bottom' ? 'bottom' : 'right',
+          allowOutside: true,
+        },
+        {
+          id: 'SHS-003-outward',
+          kind: 'range',
+          target: 'paper',
+          metric: family === 'bottom' ? 'y' : 'x',
+          min: (family === 'bottom' ? 720 : 900) - extent!,
+          max: family === 'bottom' ? 720 : 900,
+        },
+      ],
+      { tolerancePx: 0.5, maxFrameGapMs: 50, minSamples: 3 },
+    );
+
+    const viewports = recording.frames.flatMap((frame) => (frame.elements.viewport ? [frame.elements.viewport] : []));
+
+    expect(viewports.length).toBeGreaterThanOrEqual(3);
+    expect(
+      viewports.every((viewport) => Math.abs(viewport.scrollLeft) <= 0.5 && Math.abs(viewport.scrollTop) <= 0.5),
+    ).toBe(true);
+    await expect(paper).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(paper).not.toBeVisible();
+  }
+});

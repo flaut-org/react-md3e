@@ -1,5 +1,9 @@
 # Surface
 
+Native DOM props belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/surface.md) for replacement parts,
+owner-state callbacks, native routing and the explicit own-prop contract.
+
 Surface is the library's surface primitive: a structural HTML element with themed corners, matched
 container/content colors and MD3 elevation. Card composes it. Surface has no hooks, context, portal,
 interaction state or client directive. Its styles are typed objects extracted to CSS at build time.
@@ -27,15 +31,15 @@ compiled className; Surface does not prescribe padding or a content hierarchy.
 
 ## API
 
-| Prop                                                     | Behavior                                                                                                                         |
-| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `component`                                              | Structural native tag; default div. Also span, article, section, aside, figure, header, footer or main                           |
-| `shape`                                                  | none, extraSmall, small, medium, large, largeIncreased, extraLarge, extraLargeIncreased, extraExtraLarge or full; default medium |
-| `color`                                                  | A named MD3 container role with its paired content color; default surface                                                        |
-| `elevation`                                              | MD3 level 0–5; default 0                                                                                                         |
-| `variant`                                                | filled or outlined; default filled. Outlined adds a 1px outlineVariant border                                                    |
-| `clip`                                                   | Clip descendants to the corner shape; false by default                                                                           |
-| `children`, `className`, `style`, native props and `ref` | Forwarded to the chosen native element; the ref type follows component                                                           |
+| Prop                                                       | Behavior                                                                                                                         |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `component`                                                | Structural native tag; default div. Also span, article, section, aside, figure, header, footer or main                           |
+| `shape`                                                    | none, extraSmall, small, medium, large, largeIncreased, extraLarge, extraLargeIncreased, extraExtraLarge or full; default medium |
+| `color`                                                    | A named MD3 container role with its paired content color; default surface                                                        |
+| `elevation`                                                | MD3 level 0–5; default 0                                                                                                         |
+| `variant`                                                  | filled or outlined; default filled. Outlined adds a 1px outlineVariant border                                                    |
+| `clip`                                                     | Clip descendants to the corner shape; false by default                                                                           |
+| `children`, `slotProps.root` native props, class/style/ref | Forwarded to the chosen native element; the ref type follows component                                                           |
 
 Supported color roles are surface, surfaceDim, surfaceBright, surfaceContainerLowest,
 surfaceContainerLow, surfaceContainer, surfaceContainerHigh, surfaceContainerHighest, inverseSurface,

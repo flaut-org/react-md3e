@@ -4,9 +4,13 @@ import { useMemo } from 'react';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { useListEntryFocus } from '../../../internal/hooks/use-list-entry-focus.hook';
 import { useListTypeahead } from '../../../internal/hooks/use-list-typeahead.hook';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { mergeSlotRefs } from '../../../internal/slots/merge-slot-refs';
+import { createSlotElement, slotRender } from '../../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { ListSelectionContext } from '../contexts/list-selection.context';
 import { listRoot } from '../list.styles';
-import type { SelectableListProps } from '../list.types';
+import type { ListOwnerState, SelectableListProps } from '../list.types';
 
 const toValues = (selection: string | readonly string[] | null | undefined) =>
   typeof selection === 'string' ? [selection] : (selection ?? []);
@@ -18,17 +22,33 @@ export function SelectableList({
   readOnly = false,
   controlPosition = 'end',
   selectionIndicator,
-  className,
-  ref,
+  children,
+  slots,
+  slotProps,
   ...props
 }: SelectableListProps) {
-  const { selectionMode, value, defaultValue, onValueChange, ...domProps } = props;
+  const { selectionMode, value, defaultValue, onValueChange } = props;
   const multiple = selectionMode === 'multiple';
+  const indicator = selectionIndicator ?? (multiple ? 'checkbox' : 'radio');
+  const ownerState: ListOwnerState = {
+    variant,
+    disablePadding,
+    selectionMode,
+    disabled,
+    readOnly,
+    controlPosition,
+    selectionIndicator: indicator,
+  };
+  const resolvedRootProps = resolveSlotProps(slotProps?.root, ownerState);
   const typeahead = useListTypeahead();
-  const { ref: entryRef, onBlur: handleBlur } = useListEntryFocus(ref);
+  const { ref: entryRef, onBlur: handleBlur } = useListEntryFocus(undefined);
+  const { ref: rootRef, ...rootProps } = mergeSlotProps<'ul'>(
+    { className: listRoot, onKeyDown: typeahead, onBlur: handleBlur },
+    resolvedRootProps,
+  );
   const config = useMemo(
-    () => ({ disabled, readOnly, controlPosition, indicator: selectionIndicator ?? (multiple ? 'checkbox' : 'radio') }),
-    [disabled, readOnly, controlPosition, selectionIndicator, multiple],
+    () => ({ disabled, readOnly, controlPosition, indicator }),
+    [disabled, readOnly, controlPosition, indicator],
   );
   const selected = value === undefined ? undefined : toValues(value);
   const initial = toValues(defaultValue);
@@ -42,16 +62,28 @@ export function SelectableList({
     }
   };
 
-  if (!domProps['aria-label']?.trim() && !domProps['aria-labelledby']?.trim()) {
-    throw new TypeError('A selectable List requires a non-empty aria-label or aria-labelledby.');
+  if (!resolvedRootProps?.['aria-label']?.trim() && !resolvedRootProps?.['aria-labelledby']?.trim()) {
+    throw new TypeError('A selectable List requires a non-empty aria-label or aria-labelledby in slotProps.root.');
   }
+
+  const root = createSlotElement(slots?.root ?? 'ul', {
+    ...rootProps,
+    'ref': mergeSlotRefs(entryRef, rootRef),
+    'role': 'listbox',
+    'aria-disabled': disabled || undefined,
+    'aria-orientation': 'vertical',
+    'aria-multiselectable': multiple || undefined,
+    'aria-readonly': readOnly || undefined,
+    'data-md3-list': '',
+    'data-variant': variant,
+    'data-selection-mode': selectionMode,
+    'data-disable-padding': disablePadding,
+  });
 
   return (
     <ListSelectionContext value={config}>
       <ToggleGroup
-        onKeyDown={typeahead}
-        onBlur={handleBlur}
-        render={<ul {...domProps} ref={entryRef} />}
+        render={slotRender(root)}
         value={selected}
         defaultValue={initial}
         onValueChange={handleValueChange}
@@ -63,12 +95,9 @@ export function SelectableList({
         aria-orientation="vertical"
         aria-multiselectable={multiple || undefined}
         aria-readonly={readOnly || undefined}
-        className={[listRoot, className].filter(Boolean).join(' ')}
-        data-md3-list=""
-        data-variant={variant}
-        data-selection-mode={selectionMode}
-        data-disable-padding={disablePadding}
-      />
+      >
+        {children}
+      </ToggleGroup>
     </ListSelectionContext>
   );
 }

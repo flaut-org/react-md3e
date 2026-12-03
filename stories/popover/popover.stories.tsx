@@ -8,19 +8,23 @@ const meta = {
   component: Popover,
   tags: ['autodocs'],
   args: {
-    'trigger': <Button>Open popover</Button>,
-    'aria-label': 'Travel options',
-    'placement': 'bottom-start',
-    'modal': false,
-    'keepMounted': false,
-    'matchAnchorWidth': false,
-    'disablePadding': false,
-    'children': (
+    trigger: <Button>Open popover</Button>,
+    placement: 'bottom-start',
+    modal: false,
+    keepMounted: false,
+    matchAnchorWidth: false,
+    disablePadding: false,
+    children: (
       <>
         <TextField label="Travel note" fullWidth />
         <PopoverClose variant="text">Done</PopoverClose>
       </>
     ),
+    slotProps: {
+      paper: {
+        'aria-label': 'Travel options',
+      },
+    },
   },
   argTypes: {
     trigger: { control: false },
@@ -46,7 +50,6 @@ const meta = {
     anchorEl: { control: false },
     initialFocus: { control: false },
     finalFocus: { control: false },
-    ref: { table: { disable: true } },
   },
   parameters: {
     docs: {
@@ -66,18 +69,36 @@ export const TopEnd: Story = { args: { placement: 'top-end' } };
 export const KeepMounted: Story = { args: { keepMounted: true } };
 export const Modal: Story = { args: { modal: true } };
 export const MatchAnchorWidth: Story = {
-  args: { matchAnchorWidth: true, trigger: <Button className="popover-match-trigger">Open wide popover</Button> },
+  args: {
+    matchAnchorWidth: true,
+    trigger: (
+      <Button
+        slotProps={{
+          root: {
+            className: 'popover-match-trigger',
+          },
+        }}
+      >
+        Open wide popover
+      </Button>
+    ),
+  },
 };
 export const Disabled: Story = { args: { disabled: true } };
 export const RightToLeft: Story = {
   args: {
-    dir: 'rtl',
     children: (
       <>
         <TextField label="الاسم" fullWidth />
         <PopoverClose variant="text">إغلاق</PopoverClose>
       </>
     ),
+    slotProps: {
+      paper: {
+        'aria-label': 'Travel options',
+        'dir': 'rtl',
+      },
+    },
   },
 };
 
@@ -87,10 +108,14 @@ function ControlledExample() {
   return (
     <>
       <Popover
-        aria-label="Controlled options"
         trigger={<Button>Controlled popover</Button>}
         open={open}
         onOpenChange={(next) => setOpen(next)}
+        slotProps={{
+          paper: {
+            'aria-label': 'Controlled options',
+          },
+        }}
       >
         <TextField label="Travel note" fullWidth />
         <PopoverClose variant="text">Done</PopoverClose>

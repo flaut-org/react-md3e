@@ -5,34 +5,98 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRipple } from '../../internal/hooks/use-ripple.hook';
 import { rippleSurface } from '../../internal/ripple/ripple.styles';
 import { selectionControl, selectionRipple } from '../../internal/selection-control/selection-control.styles';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { SelectionIndicator } from '../selection-indicator/selection-indicator.component';
-import type { RadioProps } from './radio.types';
+import type { RadioOwnerState, RadioProps } from './radio.types';
 
 export function Radio({
-  disabled = false,
-  readOnly = false,
+  value,
+  disabled: disabledProp,
+  readOnly: readOnlyProp,
+  required: requiredProp,
   error = false,
   disableRipple = false,
-  className,
-  ...props
+  inputRef,
+  slots = {},
+  slotProps = {},
 }: RadioProps) {
+  const { input } = slotProps;
+  const disabled = disabledProp ?? input?.disabled ?? false;
+  const readOnly = readOnlyProp ?? input?.readOnly ?? false;
+  const required = requiredProp ?? input?.required ?? false;
   const { ref: rippleRef, handlers } = useRipple(disabled || readOnly || disableRipple);
 
   return (
     <BaseRadio.Root
-      {...props}
+      value={value}
       disabled={disabled}
       readOnly={readOnly}
-      aria-invalid={error || props['aria-invalid']}
-      data-error={error}
-      data-md3-radio=""
-      className={[selectionControl, className].filter(Boolean).join(' ')}
-      render={(rootProps, state) => (
-        <span {...mergeProps<'span'>(state.disabled || state.readOnly ? {} : handlers, rootProps)}>
-          <span ref={rippleRef} className={[rippleSurface, selectionRipple].join(' ')} aria-hidden="true" />
-          <SelectionIndicator variant="radio" checked={state.checked} disabled={state.disabled} error={error} />
-        </span>
-      )}
+      required={required}
+      id={input?.id}
+      inputRef={mergeSlotRefs(inputRef, input?.ref)}
+      className={selectionControl}
+      render={(rootProps, state) => {
+        const ownerState: RadioOwnerState = {
+          value,
+          checked: state.checked,
+          disabled: state.disabled,
+          readOnly: state.readOnly,
+          required: state.required,
+          error,
+          disableRipple,
+        };
+        const rootSlotProps = resolveSlotProps(slotProps.root, ownerState);
+        const indicatorSlotProps = resolveSlotProps(slotProps.indicator, ownerState);
+        const rippleSlotProps = resolveSlotProps(slotProps.ripple, ownerState);
+        const mergedRootProps = mergeSlotProps<'span'>(
+          mergeProps<'span'>(state.disabled || state.readOnly ? {} : handlers, rootProps),
+          rootSlotProps,
+        );
+
+        return createSlotElement(
+          slots.root ?? 'span',
+          {
+            ...mergedRootProps,
+            'ref': mergeSlotRefs(rootProps.ref, rootSlotProps?.ref),
+            'role': 'radio',
+            'aria-checked': state.checked,
+            'aria-invalid': error ? true : (rootSlotProps?.['aria-invalid'] ?? rootProps['aria-invalid']),
+            'aria-labelledby':
+              rootSlotProps?.['aria-labelledby'] ??
+              (rootSlotProps?.['aria-label'] !== undefined ? undefined : rootProps['aria-labelledby']),
+            'aria-disabled': state.disabled || undefined,
+            // Read-only is a radiogroup property, not a supported state of an individual radio.
+            'aria-readonly': undefined,
+            'aria-required': state.required || undefined,
+            'tabIndex': state.disabled ? -1 : mergedRootProps.tabIndex,
+            'data-md3-radio': '',
+            'data-error': error,
+            'data-checked': state.checked ? '' : undefined,
+            'data-unchecked': state.checked ? undefined : '',
+            'data-disabled': state.disabled ? '' : undefined,
+            'data-readonly': state.readOnly ? '' : undefined,
+            'data-required': state.required ? '' : undefined,
+          },
+          createSlotElement(slots.ripple ?? 'span', {
+            ...mergeSlotProps<'span'>({ className: [rippleSurface, selectionRipple].join(' ') }, rippleSlotProps),
+            'ref': mergeSlotRefs(rippleRef, rippleSlotProps?.ref),
+            'aria-hidden': true,
+          }),
+          <SelectionIndicator
+            variant="radio"
+            checked={state.checked}
+            disabled={state.disabled}
+            error={error}
+            root={slots.indicator}
+            rootProps={indicatorSlotProps}
+          />,
+        );
+      }}
     />
   );
 }
+
+registerSlotComponent(Radio);

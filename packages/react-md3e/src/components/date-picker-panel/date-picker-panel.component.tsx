@@ -2,21 +2,20 @@
 
 import { useId, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { useMergedRefs } from '../../internal/hooks/use-merged-refs.hook';
 import { usePickerMedia } from '../../internal/hooks/use-picker-media.hook';
 import { useDatePickerState } from '../../internal/hooks/use-date-picker-state.hook';
-import { Button } from '../button';
+import { useMergedRefs } from '../../internal/hooks/use-merged-refs.hook';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { SlotElement } from '../../internal/slots/slot-element.component';
 import { IconButton } from '../icon-button';
-import { Typography } from '../typography';
-import { Divider } from '../divider';
 import { Dialog } from '../dialog';
 import { Popover } from '../popover';
-import { Calendar } from '../calendar';
 import { calendarBounds, clampDate, dateFormatter, monthStart, toCalendarDate } from '../calendar/calendar-date';
 import type { CalendarProps } from '../calendar/calendar.types';
-import { RangeCalendar } from '../range-calendar';
 import type { RangeCalendarProps, RangePosition } from '../range-calendar/range-calendar.types';
 import { DateEntry } from '../date-entry/date-entry.component';
+import { mergeDateEntryFieldProps } from '../date-entry/date-entry-field-props';
 import { dateEntryLocale } from '../date-entry/date-entry-locale';
 import { validateDates } from '../date-entry/date-entry-validation';
 import type {
@@ -27,6 +26,14 @@ import type {
 } from '../date-entry/date-entry.types';
 import type { TextFieldProps } from '../text-field';
 import type { DatePickerPresentationProps } from '../date-picker/date-picker.types';
+import type { DatePickerPanelOwnerState } from './date-picker-panel-slots.types';
+import {
+  mergePickerNativeProps,
+  pickerAccessibleName,
+  pickerPaperSlots,
+  pickerSlotAlias,
+} from './date-picker-panel-slots';
+import { DatePickerPanelContent } from './date-picker-panel-content/date-picker-panel-content.component';
 import { datePickerPanel } from './date-picker-panel.styles';
 
 type Dates = readonly (Temporal.PlainDate | null)[];
@@ -63,7 +70,7 @@ export function DatePickerPanel({
   onError,
   rules,
   shouldDisableDate,
-  fieldProps: providedFieldProps,
+  fieldProps,
   range = false,
   calendarProps,
   rangeCalendarProps,
@@ -85,14 +92,16 @@ export function DatePickerPanel({
   fullScreen,
   container,
   reduceAnimations,
-  slotProps,
+  slots = {},
+  slotProps = {},
 }: DatePickerPanelProps) {
-  const fieldProps = {
-    ...providedFieldProps,
-    ...slotProps?.textField,
-    InputProps: { ...providedFieldProps.InputProps, ...slotProps?.textField?.InputProps },
-  };
-  const media = usePickerMedia(range ? (rangeCalendarProps?.calendars ?? 2) : 1, closeOnSelect === false);
+  const weekNumbers = Boolean(range ? rangeCalendarProps?.displayWeekNumber : calendarProps?.displayWeekNumber);
+  const calendarWidth = weekNumbers ? 408 : 360;
+  const media = usePickerMedia(
+    range ? (rangeCalendarProps?.calendars ?? 2) : 1,
+    closeOnSelect === false,
+    calendarWidth,
+  );
   const modal = variant === 'modal' || (variant === 'responsive' && !media.desktop) || !media.dockFits;
   const fullscreen = modal && (fullScreen ?? ((range && media.compact) || !media.modalGutters));
   const [initialToday] = useState(() => calendarBounds(rules).today);
@@ -112,15 +121,14 @@ export function DatePickerPanel({
     shouldDisableDate,
   });
   const [requestedMode, setMode] = useState(defaultMode);
-  const calendarFits = media.modalCalendar && (fullscreen || media.modalGutters);
+  const calendarFits = Boolean(media.modalCalendar && (fullscreen || media.modalGutters));
   const mode = modal && !calendarFits ? 'input' : requestedMode;
   const anchorRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const focusRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const mergedRef = useMergedRefs(anchorRef, fieldProps.ref);
-  const id = useId();
-  const titleId = `${id}-title`;
+  const generatedId = useId();
+  const titleId = `${generatedId}-title`;
   const text = dateEntryLocale(rules.locale ?? 'en-US', localeText);
   const bounds = calendarBounds(stableRules);
   const reference = state.viewValue[0] ?? state.viewValue[1] ?? rules.referenceDate ?? bounds.today;
@@ -141,8 +149,39 @@ export function DatePickerPanel({
   const inputTitle = range ? text.enterRange : text.enterDate;
   const title = mode === 'input' ? inputTitle : calendarTitle;
   const disabled = Boolean(fieldProps.disabled);
-  const readonly = Boolean(fieldProps.readOnly);
+  const readOnly = Boolean(fieldProps.readOnly);
   const doCloseOnSelect = closeOnSelect ?? !modal;
+  const ownerState: DatePickerPanelOwnerState = {
+    value: state.current[0] ?? null,
+    values: state.current,
+    open: state.open && !disabled,
+    range,
+    variant,
+    modal,
+    pickerVariant: modal ? 'mobile' : 'desktop',
+    fullScreen: fullscreen,
+    mode,
+    disabled,
+    readOnly,
+    required: Boolean(fieldProps.required),
+    clearable: Boolean(clearable),
+    closeOnSelect: doCloseOnSelect,
+    reduceAnimations: Boolean(reduceAnimations),
+    validationError: state.error,
+  };
+  const rootComponent = pickerSlotAlias(slots.root, slots.field, 'root/field');
+  const rootProps = mergePickerNativeProps(
+    resolveSlotProps(slotProps.root, ownerState),
+    resolveSlotProps(slotProps.field, ownerState),
+  );
+  const mergedScopeRef = useMergedRefs(anchorRef, rootProps.ref);
+  const paper = pickerPaperSlots(slots, slotProps, ownerState);
+  const id = paper.props.id ?? generatedId;
+  const popperProps = !modal ? resolveSlotProps(slotProps.popper, ownerState) : undefined;
+  const dialogProps = modal ? resolveSlotProps(slotProps.dialog, ownerState) : undefined;
+  const openButtonProps = resolveSlotProps(slotProps.openPickerButton, ownerState);
+  const openIconProps = resolveSlotProps(slotProps.openPickerIcon, ownerState);
+  const mergedTriggerRef = useMergedRefs(triggerRef, openButtonProps?.ref);
 
   if (wasOpen !== state.open) {
     setWasOpen(state.open);
@@ -170,274 +209,137 @@ export function DatePickerPanel({
       rangeCalendarProps?.onMonthChange?.(next);
     }
   };
-  const inputProps: TextFieldProps = {
-    ...fieldProps,
-    ...slotProps?.textField,
-    ref: mergedRef,
-    InputProps: { ...fieldProps.InputProps, ...slotProps?.textField?.InputProps },
-    onKeyDown: (event) => {
-      (slotProps?.textField?.onKeyDown ?? fieldProps.onKeyDown)?.(event);
-
-      if (!event.defaultPrevented && event.altKey && event.key === 'ArrowDown' && !disabled) {
-        event.preventDefault();
-        state.requestOpen();
-      }
-
-      if (!event.defaultPrevented && event.key === 'Enter' && !state.open && !disabled && !readonly) {
-        state.accept(state.current, 'field');
-      }
-    },
-  };
-  const content = (
-    <>
-      {modal && (
-        <>
-          <div data-picker-header="">
-            <Typography id={titleId} component="h2" variant="labelLarge" data-picker-label="">
-              {title}
-            </Typography>
-            <div data-picker-headline-row="">
-              <Typography variant={range ? 'titleLarge' : 'headlineLarge'} data-picker-headline="">
-                {state.current
-                  .map((day, index) => {
-                    if (day) {
-                      return headlineFormat.format(day);
-                    }
-
-                    return range ? [text.start, text.end][index] : '—';
-                  })
-                  .join(range ? ' – ' : '')}
-              </Typography>
-              <IconButton
-                variant="standard"
-                disabled={!calendarFits}
-                aria-label={mode === 'calendar' ? text.inputMode : text.calendarMode}
-                onClick={() => {
-                  const next = mode === 'calendar' ? 'input' : 'calendar';
-
-                  setMode(next);
-                  requestAnimationFrame(() => {
-                    bodyRef.current
-                      ?.querySelector<HTMLElement>(
-                        next === 'input'
-                          ? '[data-picker-input] input:not([type="hidden"])'
-                          : '[data-calendar-current] button[tabindex="0"]',
-                      )
-                      ?.focus();
-                  });
-                }}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill="currentColor"
-                    d={
-                      mode === 'calendar'
-                        ? 'm3 17 0 4 4 0L19 9l-4-4zM16 4l2-2 4 4-2 2z'
-                        : 'M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 10h14v10H5z'
-                    }
-                  />
-                </svg>
-              </IconButton>
-            </div>
-          </div>
-          <Divider />
-        </>
-      )}
-      <div
-        data-picker-content=""
-        onFocusCapture={(event) => {
-          if (event.target instanceof HTMLElement && event.target.closest('[data-md3-calendar]')) {
-            event.target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  const inputProps = mergeDateEntryFieldProps(
+    {
+      inputProps: {
+        onKeyDown: (event) => {
+          if (!event.defaultPrevented && event.altKey && event.key === 'ArrowDown' && !disabled) {
+            event.preventDefault();
+            state.requestOpen();
           }
-        }}
-        ref={(node) => {
-          bodyRef.current = node;
-          focusRef.current =
-            node?.querySelector<HTMLElement>(
-              mode === 'input' && modal
-                ? '[data-picker-input] input:not([type="hidden"])'
-                : '[data-calendar-current] button[tabindex="0"]',
-            ) ?? node;
-        }}
-        tabIndex={-1}
-      >
-        {modal && (
-          <div data-picker-input="" hidden={mode !== 'input'} inert={mode !== 'input'}>
-            <DateEntry
-              key={`input-${state.epoch}`}
-              values={state.current}
-              rules={stableRules}
-              shouldDisableDate={shouldDisableDate}
-              fieldProps={{
-                variant: slotProps?.textField?.variant ?? fieldProps.variant ?? 'outlined',
-                required: Boolean(fieldProps.required),
-                disabled,
-                readOnly: readonly,
-                label: range ? text.chooseRange : text.chooseDate,
-              }}
-              format={format}
-              localeText={localeText}
-              fieldType={range ? 'multi-input' : 'single-input'}
-              startLabel={startLabel}
-              endLabel={endLabel}
-              onValuesChange={state.change}
-              onValidation={ignoreValidation}
-            />
-          </div>
-        )}
-        {(!modal || mode === 'calendar') &&
-          (range ? (
-            <>
-              {modal && (
-                <div data-picker-month-actions="">
-                  <IconButton
-                    variant="standard"
-                    aria-label={text.previousMonths}
-                    disabled={Temporal.PlainDate.compare(rangeMonth, firstRangeMonth) <= 0}
-                    onClick={() => changeRangeMonth(rangeMonth.subtract({ months: 3 }))}
-                  >
-                    <svg data-picker-arrow="" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="m15 6-6 6 6 6"
-                      />
-                    </svg>
-                  </IconButton>
-                  <IconButton
-                    variant="standard"
-                    aria-label={text.nextMonths}
-                    disabled={Temporal.PlainDate.compare(rangeMonth, lastRangeMonth) >= 0}
-                    onClick={() => changeRangeMonth(rangeMonth.add({ months: 3 }))}
-                  >
-                    <svg data-picker-arrow="" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="m9 6 6 6-6 6"
-                      />
-                    </svg>
-                  </IconButton>
-                </div>
-              )}
-              <RangeCalendar
-                {...rangeCalendarProps}
-                {...stableRules}
-                localeText={text}
-                value={
-                  state.viewValue[0] &&
-                  state.viewValue[1] &&
-                  Temporal.PlainDate.compare(state.viewValue[0], state.viewValue[1]) > 0
-                    ? [state.viewValue[0], null]
-                    : [state.viewValue[0] ?? null, state.viewValue[1] ?? null]
-                }
-                calendars={modal ? 3 : (rangeCalendarProps?.calendars ?? 2)}
-                {...(modal ? { currentMonth: rangeMonth } : {})}
-                disabled={disabled}
-                readOnly={readonly}
-                autoFocus
-                reduceAnimations={Boolean(reduceAnimations)}
-                shouldDisableDate={(day, position) => Boolean(shouldDisableDate?.(day, position))}
-                {...(slotProps ? { slotProps } : {})}
-                onMonthChange={(month) => {
-                  if (modal) {
-                    changeRangeMonth(month);
-                  } else {
-                    rangeCalendarProps?.onMonthChange?.(month);
-                  }
-                }}
-                onChange={(next, selection) => changeCalendar(next, selection)}
-              />
-            </>
-          ) : (
-            <Calendar
-              {...calendarProps}
-              {...stableRules}
-              localeText={text}
-              value={state.viewValue[0] ?? null}
-              disabled={disabled}
-              readOnly={readonly}
-              autoFocus
-              reduceAnimations={Boolean(reduceAnimations)}
-              {...(shouldDisableDate
-                ? { shouldDisableDate: (day: Temporal.PlainDate) => shouldDisableDate(day, 'start') }
-                : {})}
-              {...(slotProps ? { slotProps } : {})}
-              onChange={(day, selection) => changeCalendar([day], selection)}
-            />
-          ))}
-      </div>
-      {(modal || !doCloseOnSelect) && (
-        <>
-          <Divider />
-          <div data-picker-actions="">
-            {clearable && (
-              <Button
-                data-picker-clear=""
-                variant="text"
-                disabled={disabled || readonly}
-                onClick={() =>
-                  state.change(range ? [null, null] : [null], {
-                    validationError: fieldProps.required ? 'required' : null,
-                    source: 'clear',
-                  })
-                }
-              >
-                {text.clear}
-              </Button>
-            )}
-            <Button variant="text" onClick={() => state.cancel('cancel')}>
-              {text.cancel}
-            </Button>
-            <Button
-              variant="text"
-              disabled={disabled || readonly || state.error !== null}
-              onClick={() => state.accept()}
-            >
-              {text.accept}
-            </Button>
-          </div>
-        </>
-      )}
-    </>
+
+          if (!event.defaultPrevented && event.key === 'Enter' && !state.open && !disabled && !readOnly) {
+            state.accept(state.current, 'field');
+          }
+        },
+      },
+    },
+    fieldProps,
+  );
+  const content = (
+    <DatePickerPanelContent
+      state={state}
+      ownerState={ownerState}
+      slots={slots}
+      slotProps={slotProps}
+      rules={stableRules}
+      fieldProps={fieldProps}
+      calendarProps={calendarProps}
+      rangeCalendarProps={rangeCalendarProps}
+      shouldDisableDate={shouldDisableDate}
+      calendarFits={calendarFits}
+      rangeMonth={rangeMonth}
+      firstRangeMonth={firstRangeMonth}
+      lastRangeMonth={lastRangeMonth}
+      changeRangeMonth={changeRangeMonth}
+      changeCalendar={changeCalendar}
+      setMode={setMode}
+      title={title}
+      titleId={titleId}
+      text={text}
+      headlineFormat={headlineFormat}
+      bodyRef={bodyRef}
+      focusRef={focusRef}
+      format={format}
+      localeText={localeText}
+      startLabel={startLabel}
+      endLabel={endLabel}
+    />
   );
   const trigger = (
     <IconButton
-      ref={triggerRef}
       variant="standard"
       disabled={disabled}
-      aria-label={`${range ? text.chooseRange : text.chooseDate}${state.value.some(Boolean) ? `, ${state.value.map((day) => (day ? headlineFormat.format(day) : '')).join(' – ')}` : ''}`}
-      aria-haspopup="dialog"
-      aria-expanded={state.open && !disabled}
-      aria-controls={state.open && !disabled ? id : undefined}
-      {...(modal ? { onClick: () => (state.open ? state.cancel('triggerClick') : state.requestOpen()) } : {})}
+      {...(slots.openPickerButton ? { slots: { root: slots.openPickerButton } } : {})}
+      slotProps={{
+        root: {
+          ...pickerAccessibleName(
+            openButtonProps ?? {},
+            openButtonProps?.['aria-label'] ??
+              `${range ? text.chooseRange : text.chooseDate}${state.value.some(Boolean) ? `, ${state.value.map((day) => (day ? headlineFormat.format(day) : '')).join(' – ')}` : ''}`,
+          ),
+          'ref': mergedTriggerRef,
+          'aria-haspopup': 'dialog',
+          'aria-expanded': state.open && !disabled,
+          'aria-controls': state.open && !disabled ? id : undefined,
+          ...(modal
+            ? {
+                onClick: (event) => {
+                  openButtonProps?.onClick?.(event);
+
+                  if (!event.defaultPrevented) {
+                    if (state.open) {
+                      state.cancel('triggerClick');
+                    } else {
+                      state.requestOpen();
+                    }
+                  }
+                },
+              }
+            : {}),
+        },
+      }}
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
+      <SlotElement
+        elementType={slots.openPickerIcon ?? 'svg'}
+        nativeProps={{
+          ...openIconProps,
+          ...(openIconProps?.tabIndex !== undefined ? { tabIndex: -1 } : {}),
+          ...(openIconProps?.focusable !== undefined ? { focusable: false } : {}),
+          'viewBox': openIconProps?.viewBox ?? '0 0 24 24',
+          'aria-hidden': true,
+        }}
+      >
         <path
           fill="currentColor"
           d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 10h14v10H5z"
         />
-      </svg>
+      </SlotElement>
     </IconButton>
   );
+  const paperProps = {
+    ...mergeSlotProps<'div'>({ className: datePickerPanel }, paper.props),
+    'id': id,
+    'dir': paper.props.dir ?? rootProps.dir,
+    'data-picker-range': range,
+    'data-picker-modal': String(modal),
+    'data-picker-mode': mode,
+    'data-picker-week-numbers': weekNumbers,
+    'data-reduce-animations': reduceAnimations,
+    ...(modal ? { 'data-picker-fullscreen': fullscreen } : {}),
+  };
   const opener = modal ? (
     trigger
   ) : (
     <Popover
-      id={id}
       trigger={trigger}
       open={state.open && !disabled}
       anchorEl={anchorRef}
       container={container}
-      dir={fieldProps.dir}
       collisionStrategy="shift"
-      aria-label={range ? text.selectRange : text.selectDate}
+      initialFocus={focusRef}
+      finalFocus={triggerRef}
+      disablePadding
+      slots={{
+        ...(slots.popper ? { positioner: slots.popper } : {}),
+        ...(paper.component ? { paper: paper.component } : {}),
+      }}
+      slotProps={{
+        positioner: { ...popperProps, dir: popperProps?.dir ?? rootProps.dir },
+        paper: {
+          ...pickerAccessibleName(paperProps, range ? text.selectRange : text.selectDate),
+        },
+      }}
       onOpenChange={(next) => {
         if (next) {
           state.requestOpen();
@@ -446,14 +348,6 @@ export function DatePickerPanel({
       onClose={(_event, reason) =>
         state.cancel(reason === 'programmatic' || reason === 'closeButtonClick' ? 'cancel' : reason)
       }
-      initialFocus={focusRef}
-      finalFocus={triggerRef}
-      disablePadding
-      className={datePickerPanel}
-      data-picker-range={range}
-      data-picker-modal="false"
-      data-picker-mode={mode}
-      data-reduce-animations={reduceAnimations}
     >
       {content}
     </Popover>
@@ -466,19 +360,20 @@ export function DatePickerPanel({
         values={state.current}
         rules={stableRules}
         shouldDisableDate={shouldDisableDate}
-        fieldProps={{
-          ...inputProps,
-          name: undefined,
-          InputProps: {
-            ...inputProps.InputProps,
-            endAdornment: (
-              <>
-                {inputProps.InputProps?.endAdornment}
-                {opener}
-              </>
-            ),
-          },
+        slots={{
+          ...(rootComponent ? { root: rootComponent } : {}),
+          ...(slots.textField ? { textField: slots.textField } : {}),
+          ...(slots.clearButton ? { clearButton: slots.clearButton } : {}),
+          ...(slots.clearIcon ? { clearIcon: slots.clearIcon } : {}),
         }}
+        slotProps={{
+          root: { ...rootProps, ref: mergedScopeRef },
+          ...(slotProps.textField ? { textField: slotProps.textField } : {}),
+          ...(slotProps.clearButton ? { clearButton: slotProps.clearButton } : {}),
+          ...(slotProps.clearIcon ? { clearIcon: slotProps.clearIcon } : {}),
+        }}
+        fieldProps={{ ...inputProps, name: undefined }}
+        trailingContent={opener}
         format={format}
         localeText={localeText}
         clearable={clearable}
@@ -508,23 +403,26 @@ export function DatePickerPanel({
       ))}
       {modal && (
         <Dialog
-          id={id}
           open={state.open && !disabled}
           role="dialog"
-          aria-labelledby={titleId}
-          onClose={(_event, reason) => state.cancel(reason === 'backdropClick' ? 'clickAway' : reason)}
           fullScreen={fullscreen}
-          dir={fieldProps.dir}
           maxWidth={false}
           {...(container !== undefined ? { container } : {})}
           initialFocus={focusRef}
           finalFocus={triggerRef}
-          className={datePickerPanel}
-          data-picker-range={range}
-          data-picker-modal="true"
-          data-picker-mode={mode}
-          data-reduce-animations={reduceAnimations}
-          data-picker-fullscreen={fullscreen}
+          slots={{
+            ...(slots.dialog ? { root: slots.dialog } : {}),
+            ...(paper.component ? { paper: paper.component } : {}),
+          }}
+          slotProps={{
+            ...(dialogProps ? { root: dialogProps } : {}),
+            paper: {
+              ...paperProps,
+              'aria-labelledby':
+                paper.props['aria-labelledby'] ?? (paper.props['aria-label'] !== undefined ? undefined : titleId),
+            },
+          }}
+          onClose={(_event, reason) => state.cancel(reason === 'backdropClick' ? 'clickAway' : reason)}
         >
           {content}
         </Dialog>

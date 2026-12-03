@@ -16,27 +16,91 @@ export default function SelectionControlsPage() {
         <section aria-label="Server content" data-testid="server-controls">
           <h2>Server composition</h2>
           <div className="fixture-row">
-            <Avatar alt="Alex Morgan" data-testid="initial-avatar">
+            <Avatar
+              alt="Alex Morgan"
+              slotProps={{
+                root: {
+                  'data-testid': 'initial-avatar',
+                },
+              }}
+            >
               AM
             </Avatar>
-            <Avatar src="/avatar.svg" alt="Taylor Reed" data-testid="server-image-avatar">
+            <Avatar
+              src="/avatar.svg"
+              alt="Taylor Reed"
+              slotProps={{
+                root: {
+                  'data-testid': 'server-image-avatar',
+                },
+              }}
+            >
               TR
             </Avatar>
-            <Avatar size="small" variant="rounded" data-testid="small-avatar">
+            <Avatar
+              size="small"
+              variant="rounded"
+              slotProps={{
+                root: {
+                  'data-testid': 'small-avatar',
+                },
+              }}
+            >
               S
             </Avatar>
-            <Avatar size="large" variant="square" data-testid="large-avatar">
+            <Avatar
+              size="large"
+              variant="square"
+              slotProps={{
+                root: {
+                  'data-testid': 'large-avatar',
+                },
+              }}
+            >
               L
             </Avatar>
             <label>
-              <Checkbox aria-label="Server checkbox" defaultChecked name="server-checkbox" /> Server checkbox
+              <Checkbox
+                defaultChecked
+                name="server-checkbox"
+                slotProps={{
+                  root: {
+                    'aria-label': 'Server checkbox',
+                  },
+                }}
+              />{' '}
+              Server checkbox
             </label>
-            <RadioGroup aria-label="Server radio group" defaultValue="one" name="server-radio">
+            <RadioGroup
+              defaultValue="one"
+              name="server-radio"
+              slotProps={{
+                root: {
+                  'aria-label': 'Server radio group',
+                },
+              }}
+            >
               <label>
-                <Radio aria-label="Server first" value="one" /> Server first
+                <Radio
+                  value="one"
+                  slotProps={{
+                    root: {
+                      'aria-label': 'Server first',
+                    },
+                  }}
+                />{' '}
+                Server first
               </label>
               <label>
-                <Radio aria-label="Server second" value="two" /> Server second
+                <Radio
+                  value="two"
+                  slotProps={{
+                    root: {
+                      'aria-label': 'Server second',
+                    },
+                  }}
+                />{' '}
+                Server second
               </label>
             </RadioGroup>
           </div>
@@ -47,7 +111,14 @@ export default function SelectionControlsPage() {
             <label>
               <Checkbox defaultChecked /> Dark checkbox
             </label>
-            <RadioGroup aria-label="Dark group" defaultValue="dark">
+            <RadioGroup
+              defaultValue="dark"
+              slotProps={{
+                root: {
+                  'aria-label': 'Dark group',
+                },
+              }}
+            >
               <label>
                 <Radio value="dark" /> Dark radio
               </label>

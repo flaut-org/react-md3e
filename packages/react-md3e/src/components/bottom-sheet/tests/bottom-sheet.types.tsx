@@ -1,18 +1,27 @@
 import { createRef } from 'react';
-import { BottomSheet } from '@flaut-travel/react-md3e/bottom-sheet';
+import { BottomSheet } from '../bottom-sheet.component';
+import type { BottomSheetProps } from '../bottom-sheet.types';
 
 export const panel = (
   <BottomSheet
-    aria-label="Options"
-    ref={createRef<HTMLDivElement>()}
+    slotProps={{ paper: { 'aria-label': 'Options', 'ref': createRef<HTMLDivElement>() } }}
     initialFocus={createRef<HTMLInputElement>()}
     onClose={(_event, reason) => (reason === 'escapeKeyDown' ? false : undefined)}
   >
     Options
   </BottomSheet>
 );
-export const inline = <BottomSheet aria-labelledby="title" variant="standard" defaultOpen />;
-// @ts-expect-error Sheets require an accessible name.
+export const inline = (
+  <BottomSheet slotProps={{ paper: { 'aria-labelledby': 'title' } }} variant="standard" defaultOpen />
+);
+// @ts-expect-error Sheets require an accessible panel name.
 export const unnamed = <BottomSheet />;
-// @ts-expect-error Panel refs refer to div elements.
-export const invalid = <BottomSheet aria-label="Options" ref={createRef<HTMLButtonElement>()} />;
+export const invalid: BottomSheetProps = {
+  slotProps: {
+    paper: {
+      'aria-label': 'Options',
+      // @ts-expect-error Panel refs refer to div elements.
+      'ref': createRef<HTMLButtonElement>(),
+    },
+  },
+};

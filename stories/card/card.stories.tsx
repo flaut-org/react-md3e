@@ -9,13 +9,17 @@ const meta = {
   tags: ['autodocs'],
   args: {
     variant: 'filled',
-    className: 'surface-example-card',
     children: (
       <CardContent>
         <h2 className="surface-example-title">Weekend in the mountains</h2>
         <p className="surface-example-description">Content and actions about one subject.</p>
       </CardContent>
     ),
+    slotProps: {
+      root: {
+        className: 'surface-example-card',
+      },
+    },
   },
   argTypes: {
     variant: { control: 'select', options: ['filled', 'elevated', 'outlined'] },
@@ -24,7 +28,6 @@ const meta = {
       options: ['none', 'small', 'medium', 'large', 'largeIncreased', 'extraLarge', 'extraExtraLarge'],
     },
     children: { control: false },
-    ref: { table: { disable: true } },
   },
   parameters: {
     docs: {
@@ -80,7 +83,6 @@ export const Disabled: Story = {
 export const Dragged: Story = { args: { variant: 'elevated', dragged: true } };
 export const RightToLeft: Story = {
   args: {
-    dir: 'rtl',
     children: (
       <>
         <CardContent>
@@ -93,5 +95,10 @@ export const RightToLeft: Story = {
         </CardActions>
       </>
     ),
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
   },
 };

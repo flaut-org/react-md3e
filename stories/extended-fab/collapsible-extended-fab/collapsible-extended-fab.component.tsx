@@ -7,7 +7,15 @@ export function CollapsibleExtendedFab({ size = 'small' }: { readonly size?: Ext
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-      <Button onClick={() => setExtended(!extended)}>Toggle label</Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setExtended(!extended),
+          },
+        }}
+      >
+        Toggle label
+      </Button>
       <ExtendedFab extended={extended} startIcon="+" size={size}>
         Compose message
       </ExtendedFab>

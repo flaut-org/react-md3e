@@ -124,7 +124,9 @@ The local `npm run check` command remains the sequential full validation entry p
    are cached together, including workspace links. There are no partial-key fallbacks.
 2. **Build package** runs once and uploads `dist` plus generated theme JSON/CSS for this workflow run.
    Lint, public TypeScript consumers, package validation and unit tests require those built exports.
-   Moving this build after unit tests would break a clean checkout.
+   Moving this build after unit tests would break a clean checkout. The unit runner discovers colocated
+   `src/**/tests/*.test.mjs` suites plus package-wide consumer contracts, including the built slot API
+   inventory; adding a component suite does not require an explicit filename list.
 3. **TypeScript**, **Lint**, **Prettier**, **Package validation** and **UI contract** run in parallel. Matrix fail-fast
    is disabled so each check can report its own result.
 4. **Unit tests** runs `test:unit` and `test:release` only after all validation checks pass. `test:http` is

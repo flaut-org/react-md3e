@@ -1,2 +1,7 @@
 export { Collapsible } from './collapsible.component';
-export type { CollapsibleProps } from './collapsible.types';
+export type {
+  CollapsibleProps,
+  CollapsibleOwnerState,
+  CollapsibleSlots,
+  CollapsibleSlotProps,
+} from './collapsible.types';

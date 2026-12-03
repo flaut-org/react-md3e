@@ -38,9 +38,13 @@ export function SliderDemo() {
           getAriaValueText={(value) => `${value} percent`}
           name="volume"
           form="slider-form"
-          ref={rootRef}
           inputRef={inputRef}
-          data-testid="controlled-slider"
+          slotProps={{
+            root: {
+              'ref': rootRef,
+              'data-testid': 'controlled-slider',
+            },
+          }}
         />
         <p data-testid="slider-value">{volume}</p>
         <p data-testid="slider-changes">{changes}</p>
@@ -73,7 +77,11 @@ export function SliderDemo() {
           valueLabelDisplay="auto"
           name="bounds"
           form="slider-form"
-          data-testid="range-slider"
+          slotProps={{
+            root: {
+              'data-testid': 'range-slider',
+            },
+          }}
         />
         <p data-testid="slider-range">
           {range.join(',')}:{activeThumb}
@@ -83,10 +91,14 @@ export function SliderDemo() {
           variant="range"
           defaultValue={[20, 80]}
           step={10}
-          minStepsBetweenValues={2}
           marks
+          minStepsBetweenValues={2}
           getAriaLabel={(index) => (index === 0 ? 'Separated minimum' : 'Separated maximum')}
-          data-testid="separated-slider"
+          slotProps={{
+            root: {
+              'data-testid': 'separated-slider',
+            },
+          }}
         />
       </section>
       <section className={styles.stack} aria-label="Stops and constraints">
@@ -97,7 +109,11 @@ export function SliderDemo() {
           step={10}
           marks
           valueLabelDisplay="auto"
-          data-testid="stepped-slider"
+          slotProps={{
+            root: {
+              'data-testid': 'stepped-slider',
+            },
+          }}
         />
         <Slider
           label="Labeled stops"
@@ -108,7 +124,11 @@ export function SliderDemo() {
             { value: 50, label: 'Medium' },
             { value: 100, label: 'High' },
           ]}
-          data-testid="labeled-slider"
+          slotProps={{
+            root: {
+              'data-testid': 'labeled-slider',
+            },
+          }}
         />
         <Slider
           label="Decimals"
@@ -118,20 +138,32 @@ export function SliderDemo() {
           shiftStep={0.2}
           defaultValue={0.2}
           marks
-          data-testid="decimal-slider"
+          slotProps={{
+            root: {
+              'data-testid': 'decimal-slider',
+            },
+          }}
         />
         <Slider
           label="Vetoed slider"
           defaultValue={35}
           onChange={() => false}
           onChangeCommitted={() => setCommits((count) => count + 1)}
-          data-testid="vetoed-slider"
+          slotProps={{
+            root: {
+              'data-testid': 'vetoed-slider',
+            },
+          }}
         />
         <Slider
           label="Prevented slider"
           defaultValue={35}
           onChange={(event) => event.preventDefault()}
-          data-testid="prevented-slider"
+          slotProps={{
+            root: {
+              'data-testid': 'prevented-slider',
+            },
+          }}
         />
         <Slider
           label="Disabled slider"
@@ -139,7 +171,11 @@ export function SliderDemo() {
           disabled
           name="disabled"
           form="slider-form"
-          data-testid="disabled-slider"
+          slotProps={{
+            root: {
+              'data-testid': 'disabled-slider',
+            },
+          }}
         />
         <Slider
           label="Disabled range"
@@ -147,7 +183,11 @@ export function SliderDemo() {
           defaultValue={[20, 80]}
           disabled
           getAriaLabel={(index) => (index === 0 ? 'Disabled minimum' : 'Disabled maximum')}
-          data-testid="disabled-range"
+          slotProps={{
+            root: {
+              'data-testid': 'disabled-range',
+            },
+          }}
         />
       </section>
       <section className={styles.stack} aria-label="Inset icon and direction">
@@ -159,14 +199,35 @@ export function SliderDemo() {
           value={iconValue}
           onChange={(_event, next) => setIconValue(next)}
           valueLabelDisplay="auto"
-          data-testid="icon-slider"
+          slotProps={{
+            root: {
+              'data-testid': 'icon-slider',
+            },
+          }}
         />
         <button type="button" onClick={() => setIconValue(80)}>
           Set icon slider to 80
         </button>
-        <Slider label="RTL volume" dir="rtl" defaultValue={25} data-testid="rtl-slider" />
+        <Slider
+          label="RTL volume"
+          defaultValue={25}
+          slotProps={{
+            root: {
+              'dir': 'rtl',
+              'data-testid': 'rtl-slider',
+            },
+          }}
+        />
         <div dir="rtl">
-          <Slider label="Inherited RTL volume" defaultValue={25} data-testid="inherited-rtl-slider" />
+          <Slider
+            label="Inherited RTL volume"
+            defaultValue={25}
+            slotProps={{
+              root: {
+                'data-testid': 'inherited-rtl-slider',
+              },
+            }}
+          />
         </div>
         <div className={styles.verticals}>
           <Slider
@@ -175,7 +236,11 @@ export function SliderDemo() {
             defaultValue={30}
             size="medium"
             valueLabelDisplay="auto"
-            data-testid="vertical-slider"
+            slotProps={{
+              root: {
+                'data-testid': 'vertical-slider',
+              },
+            }}
           />
           <Slider
             label="Vertical balance"
@@ -184,19 +249,35 @@ export function SliderDemo() {
             min={-100}
             max={100}
             defaultValue={-20}
-            data-testid="vertical-centered"
+            slotProps={{
+              root: {
+                'data-testid': 'vertical-centered',
+              },
+            }}
           />
           <Slider
             label="Vertical RTL level"
-            dir="rtl"
             orientation="vertical"
             defaultValue={40}
             valueLabelDisplay="auto"
-            data-testid="vertical-rtl-slider"
+            slotProps={{
+              root: {
+                'dir': 'rtl',
+                'data-testid': 'vertical-rtl-slider',
+              },
+            }}
           />
         </div>
         <ThemeProvider colorScheme="dark">
-          <Slider label="Dark volume" defaultValue={40} data-testid="dark-slider" />
+          <Slider
+            label="Dark volume"
+            defaultValue={40}
+            slotProps={{
+              root: {
+                'data-testid': 'dark-slider',
+              },
+            }}
+          />
         </ThemeProvider>
       </section>
       <section>

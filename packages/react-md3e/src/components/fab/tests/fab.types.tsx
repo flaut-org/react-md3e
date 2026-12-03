@@ -1,17 +1,21 @@
 import { Fab } from '@flaut-travel/react-md3e';
 import { Fab as StandaloneFab } from '@flaut-travel/react-md3e/fab';
 
-const named = { 'aria-label': 'Create', 'children': '+' };
+const named = { children: '+', slotProps: { root: { 'aria-label': 'Create' } } };
 
 export const button = (
   <Fab
-    aria-label="Create"
     size="medium"
     color="tertiaryContainer"
-    type="submit"
-    name="intent"
-    value="create"
-    ref={(element) => element?.focus()}
+    slotProps={{
+      root: {
+        'aria-label': 'Create',
+        'type': 'submit',
+        'name': 'intent',
+        'value': 'create',
+        'ref': (element) => element?.focus(),
+      },
+    }}
   >
     +
   </Fab>
@@ -19,19 +23,19 @@ export const button = (
 export const link = (
   <StandaloneFab
     href="/create"
-    aria-labelledby="create-label"
-    target="_blank"
-    rel="noopener"
-    ref={(element) => element?.focus()}
+    slotProps={{
+      root: {
+        'aria-labelledby': 'create-label',
+        'target': '_blank',
+        'rel': 'noopener',
+        'ref': (element) => element?.focus(),
+      },
+    }}
   >
     +
   </StandaloneFab>
 );
-export const tone = (
-  <Fab aria-label="Create" color="primary" lowered disableRipple>
-    +
-  </Fab>
-);
+export const tone = <Fab {...named} color="primary" lowered disableRipple />;
 // @ts-expect-error Icon-only floating actions need an accessible name.
 export const missingName = <Fab>+</Fab>;
 // @ts-expect-error MD2 aliases are not FAB variants.

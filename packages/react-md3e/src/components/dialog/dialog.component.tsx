@@ -1,30 +1,63 @@
 'use client';
 
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
+import { createElement } from 'react';
+import { slotRender } from '../../internal/slots/render-slot-element';
 import { usePortalContainer } from '../../internal/hooks/use-portal-container.hook';
+import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { dialogPortal, dialogBackdrop, dialogViewport, dialogPopup } from './dialog.styles';
-import type { DialogProps } from './dialog.types';
+import type { DialogOwnerState, DialogProps } from './dialog.types';
 
-export function Dialog({
-  open,
-  onClose,
-  fullScreen = false,
-  fullWidth = false,
-  maxWidth,
-  scroll = 'paper',
-  keepMounted = false,
-  disableEscapeKeyDown = false,
-  container,
-  initialFocus,
-  finalFocus,
-  role = fullScreen ? 'dialog' : 'alertdialog',
-  className,
-  dir,
-  children,
-  ...props
-}: DialogProps) {
+export function Dialog(inProps: DialogProps) {
+  const {
+    open,
+    onClose,
+    fullScreen = false,
+    fullWidth = false,
+    maxWidth,
+    scroll = 'paper',
+    keepMounted = false,
+    disableEscapeKeyDown = false,
+    container,
+    initialFocus,
+    finalFocus,
+    role = fullScreen ? 'dialog' : 'alertdialog',
+    children,
+    slots,
+    slotProps,
+  } = inProps;
   const { anchorRef, host, direction } = usePortalContainer(container);
   const scrollMode = fullScreen ? 'paper' : scroll;
+  const ownerState: DialogOwnerState = {
+    ...inProps,
+    fullScreen,
+    fullWidth,
+    scroll,
+    keepMounted,
+    disableEscapeKeyDown,
+    role,
+  };
+  const rootProps = mergeSlotProps<'div'>(
+    { className: dialogPortal, dir: direction },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
+  const backdropProps = mergeSlotProps<'div'>(
+    { className: dialogBackdrop },
+    resolveSlotProps(slotProps?.backdrop, ownerState),
+  );
+  const containerProps = mergeSlotProps<'div'>(
+    { className: dialogViewport },
+    resolveSlotProps(slotProps?.container, ownerState),
+  );
+  const paperSlotProps = resolveSlotProps(slotProps?.paper, ownerState);
+  const paperProps = mergeSlotProps<'div'>(
+    {
+      className: dialogPopup,
+      dir: containerProps.dir ?? rootProps.dir,
+    },
+    paperSlotProps,
+  );
 
   const handleOpenChange = (nextOpen: boolean, details: BaseDialog.Root.ChangeEventDetails) => {
     if (!nextOpen) {
@@ -45,27 +78,36 @@ export function Dialog({
   return (
     <BaseDialog.Root open={open} onOpenChange={handleOpenChange}>
       <span hidden ref={anchorRef} data-md3-dialog-anchor="" />
-      <BaseDialog.Portal container={host} keepMounted={keepMounted} className={dialogPortal} dir={dir ?? direction}>
-        <BaseDialog.Backdrop className={dialogBackdrop} data-md3-dialog-backdrop="" />
+      <BaseDialog.Portal
+        {...rootProps}
+        container={host}
+        keepMounted={keepMounted}
+        render={slotRender(slots?.root ? createElement(slots.root) : undefined)}
+      >
+        <BaseDialog.Backdrop
+          {...backdropProps}
+          data-md3-dialog-backdrop=""
+          render={slotRender(slots?.backdrop ? createElement(slots.backdrop) : undefined)}
+        />
         <BaseDialog.Viewport
-          className={dialogViewport}
+          {...containerProps}
           data-full-screen={fullScreen}
           data-scroll={scrollMode}
           data-md3-dialog-viewport=""
+          render={slotRender(slots?.container ? createElement(slots.container) : undefined)}
         >
           <BaseDialog.Popup
-            {...props}
+            {...paperProps}
             role={role}
             aria-modal="true"
-            dir={dir ?? direction}
             initialFocus={initialFocus}
             finalFocus={finalFocus}
-            className={[dialogPopup, className].filter(Boolean).join(' ')}
             data-md3-dialog=""
             data-full-screen={fullScreen}
             data-full-width={fullWidth}
             data-max-width={maxWidth}
             data-scroll={scrollMode}
+            render={slotRender(slots?.paper ? createElement(slots.paper) : undefined)}
           >
             {children}
           </BaseDialog.Popup>

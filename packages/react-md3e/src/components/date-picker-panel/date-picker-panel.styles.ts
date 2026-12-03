@@ -11,6 +11,9 @@ const panelStyles = {
   'inlineSize': 'var(--md-date-picker-container-width, 360px)',
   'maxInlineSize': '100%',
   'minInlineSize': 0,
+  '&[data-picker-mode="calendar"][data-picker-week-numbers="true"]:where(:not([data-picker-fullscreen="true"]))': {
+    inlineSize: 'var(--md-date-picker-container-width, 408px)',
+  },
   '&[data-md3-popover]': {
     maxInlineSize: 'min(100vw - 16px, var(--available-width))',
     maxBlockSize: 'none',

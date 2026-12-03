@@ -273,7 +273,16 @@ const regionStyles = {
   '&:where([data-md3-toolbar][data-orientation="vertical"] > [data-md3-toolbar-controls] > [data-md3-toolbar-surface] > *)':
     { flexDirection: 'column', marginInline: 0 },
   '&:where([data-md3-toolbar][data-variant="floating"] > [data-md3-toolbar-controls] > [data-md3-toolbar-surface] > *)':
-    { justifyContent: 'safe center', alignItems: 'safe center' },
+    {
+      'justifyContent': 'safe center',
+      'alignItems': 'safe center',
+      // The surface owns scrolling. Shrinking a region lets its controls paint over the next region.
+      'flexShrink': 0,
+      'maxInlineSize': 'none',
+      '& > *': { flexShrink: 0 },
+      // Automatic overflow measures its existing host against the available surface width.
+      '&:has(> [data-md3-toolbar-overflow])': { maxInlineSize: '100%' },
+    },
   '&:where([data-md3-toolbar][data-orientation="vertical"] > [data-md3-toolbar-controls] > [data-md3-toolbar-surface] > *) > [data-md3-button]':
     {
       marginBlock: 'max(0px, calc((48px - var(--_height, 40px)) / 2))',

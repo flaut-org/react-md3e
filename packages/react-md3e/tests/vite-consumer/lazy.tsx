@@ -7,7 +7,7 @@ export function App() {
   return (
     <ThemeProvider colorScheme="light">
       <Suspense fallback="Loading">
-        <Button data-testid="automatic-button">Continue</Button>
+        <Button slotProps={{ root: { 'data-testid': 'automatic-button' } }}>Continue</Button>
       </Suspense>
     </ThemeProvider>
   );

@@ -1,15 +1,22 @@
 import { createRef } from 'react';
-import { ButtonSegment, SegmentedButton } from '@flaut-travel/react-md3e/segmented-button';
-import type { ButtonSegmentProps, SegmentedButtonProps } from '@flaut-travel/react-md3e';
+import { SegmentedButton } from '../segmented-button.component';
+import { ButtonSegment } from '../button-segment/button-segment.component';
+import type {
+  ButtonSegmentProps,
+  SegmentedButtonOwnerState,
+  SegmentedButtonProps,
+  SegmentedButtonRootSlotProps,
+  SegmentedButtonSlotProps,
+  SegmentedButtonSlots,
+} from '../segmented-button.types';
 
 export const single = (
   <SegmentedButton
-    aria-label="View"
+    slotProps={{ root: { 'aria-label': 'View', 'ref': createRef<HTMLDivElement>() } }}
     defaultValue="week"
     onChange={(_event, value) => value?.toUpperCase() === 'DAY'}
-    ref={createRef<HTMLDivElement>()}
   >
-    <ButtonSegment value="day" ref={createRef<HTMLButtonElement>()}>
+    <ButtonSegment value="day" slotProps={{ root: { ref: createRef<HTMLButtonElement>() } }}>
       Day
     </ButtonSegment>
     <ButtonSegment value="week">Week</ButtonSegment>
@@ -17,7 +24,15 @@ export const single = (
 );
 export const multiple = (
   <SegmentedButton
-    aria-label="Filters"
+    slots={{ root: 'section' }}
+    slotProps={{
+      root: (state) => ({
+        'aria-label': 'Filters',
+        'dir': 'rtl',
+        'data-readonly': state.readOnly,
+        'onKeyDown': (event) => event.currentTarget.focus(),
+      }),
+    }}
     selectionMode="multiple"
     value={['direct'] as const}
     onChange={(_event, value) => value.includes('direct')}
@@ -27,21 +42,55 @@ export const multiple = (
     <ButtonSegment value="direct" icon="→">
       Direct
     </ButtonSegment>
-    <ButtonSegment value="bag" icon="◇" aria-label="Baggage" disableRipple />
+    <ButtonSegment value="bag" icon="◇" slotProps={{ root: { 'aria-label': 'Baggage' } }} disableRipple />
   </SegmentedButton>
 );
-export const nullable: SegmentedButtonProps = { 'aria-label': 'View', 'value': null, 'allowEmpty': true };
+export const nullable: SegmentedButtonProps = {
+  slotProps: { root: { 'aria-label': 'View' } },
+  value: null,
+  allowEmpty: true,
+};
+export const rootProps: SegmentedButtonRootSlotProps = {
+  'aria-labelledby': 'view-heading',
+  'ref': createRef<HTMLDivElement>(),
+  'className': 'calendar-view',
+  'style': { minWidth: 200 },
+};
+export const slotProps: SegmentedButtonSlotProps = { root: rootProps };
+export const slots: SegmentedButtonSlots = { root: 'section' };
+export const selectedValue: SegmentedButtonOwnerState['value'] = ['day'];
+
+// @ts-expect-error A group name belongs on a required root slot.
+export const missingName: SegmentedButtonProps = { value: 'day' };
+// @ts-expect-error Native IDs belong on slotProps.root.
+export const nativeId: SegmentedButtonProps = { slotProps, id: 'view' };
+// @ts-expect-error Native styles belong on slotProps.root.
+export const nativeStyle: SegmentedButtonProps = { slotProps, style: { width: 200 } };
+// @ts-expect-error Native accessible names belong on slotProps.root.
+export const nativeName: SegmentedButtonProps = { slotProps, 'aria-label': 'View' };
+// @ts-expect-error Native direction belongs on slotProps.root.
+export const nativeDirection: SegmentedButtonProps = { slotProps, dir: 'rtl' };
+// @ts-expect-error Native refs belong on slotProps.root.
+export const nativeRef: SegmentedButtonProps = { slotProps, ref: createRef<HTMLDivElement>() };
+// @ts-expect-error Native events belong on slotProps.root.
+export const nativeEvent: SegmentedButtonProps = { slotProps, onKeyDown: () => {} };
+// @ts-expect-error The root must provide one accessible naming attribute.
+export const unnamedRoot: SegmentedButtonRootSlotProps = { id: 'view' };
+// @ts-expect-error Children are component-owned rather than native slot payload.
+export const slotChildren: SegmentedButtonRootSlotProps = { 'aria-label': 'View', 'children': 'Replaced' };
+// @ts-expect-error A grouped CSS class is not an independently rendered slot.
+export const groupedSlot: SegmentedButtonSlots = { grouped: 'section' };
 // @ts-expect-error Multiple selection requires an array.
-export const invalidMultiple: SegmentedButtonProps = { selectionMode: 'multiple', value: 'day' };
+export const invalidMultiple: SegmentedButtonProps = { slotProps, selectionMode: 'multiple', value: 'day' };
 // @ts-expect-error Single selection requires a scalar.
-export const invalidSingle: SegmentedButtonProps = { value: ['day'] };
+export const invalidSingle: SegmentedButtonProps = { slotProps, value: ['day'] };
 // @ts-expect-error Segments require stable values.
 export const missingValue = <ButtonSegment>Day</ButtonSegment>;
 // @ts-expect-error Selection is owned by the group.
 export const childSelection: ButtonSegmentProps = { value: 'day', selected: true };
 // @ts-expect-error Segmented buttons use the baseline outlined design.
-export const invalidVariant: SegmentedButtonProps = { variant: 'contained' };
+export const invalidVariant: SegmentedButtonProps = { slotProps, variant: 'contained' };
 // @ts-expect-error There is no ordinary action selection mode.
-export const invalidAction: SegmentedButtonProps = { selectionMode: 'none' };
+export const invalidAction: SegmentedButtonProps = { slotProps, selectionMode: 'none' };
 // @ts-expect-error Segments cannot submit or reset a form.
 export const invalidType: ButtonSegmentProps = { value: 'day', type: 'submit' };

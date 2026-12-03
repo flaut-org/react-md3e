@@ -43,12 +43,16 @@ export function FieldsDemo() {
         <div className="fixture-row">
           <TextField
             label="Traveler"
-            ref={fieldRef}
             inputRef={inputRef}
             value={text}
             onChange={(event) => setText(event.target.value)}
             helperText="Enter your full name"
             inputProps={{ maxLength: 30 }}
+            slotProps={{
+              root: {
+                ref: fieldRef,
+              },
+            }}
           />
           <TextField label="Filled traveler" variant="filled" placeholder="Alex Morgan" />
           <TextField
@@ -61,15 +65,42 @@ export function FieldsDemo() {
           <TextField label="Disabled name" disabled defaultValue="Unavailable" />
           <TextField label="Read-only name" readOnly defaultValue="Saved name" />
           <TextField label="Notes" multiline rows={3} defaultValue="A window seat, please." />
-          <TextField label="RTL name" dir="rtl" defaultValue="علي" />
-          <TextField aria-label="Search journeys" placeholder="Search journeys" />
+          <TextField
+            label="RTL name"
+            defaultValue="علي"
+            slotProps={{
+              root: {
+                dir: 'rtl',
+              },
+            }}
+          />
+          <TextField
+            placeholder="Search journeys"
+            slotProps={{
+              htmlInput: {
+                'aria-label': 'Search journeys',
+              },
+            }}
+          />
         </div>
         <p data-testid="traveler-value">{text}</p>
-        <Button onClick={() => inputRef.current?.focus()}>Focus traveler</Button>
         <Button
-          onClick={() => {
-            fieldRef.current?.setAttribute('data-ref-checked', String(inputRef.current?.tagName === 'INPUT'));
-            destinationRef.current?.setAttribute('data-ref-checked', 'true');
+          slotProps={{
+            root: {
+              onClick: () => inputRef.current?.focus(),
+            },
+          }}
+        >
+          Focus traveler
+        </Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => {
+                fieldRef.current?.setAttribute('data-ref-checked', String(inputRef.current?.tagName === 'INPUT'));
+                destinationRef.current?.setAttribute('data-ref-checked', 'true');
+              },
+            },
           }}
         >
           Check field refs
@@ -98,7 +129,15 @@ export function FieldsDemo() {
               ]}
             />
           </div>
-          <Button type="submit">Submit booking</Button>
+          <Button
+            slotProps={{
+              root: {
+                type: 'submit',
+              },
+            }}
+          >
+            Submit booking
+          </Button>
         </form>
         <p data-testid="booking-values">{form}</p>
       </section>
@@ -136,7 +175,15 @@ export function FieldsDemo() {
         <p data-testid="selected-city">{city?.code ?? 'none'}</p>
         <p data-testid="selection-reason">{reason}</p>
         <p data-testid="input-reason">{inputReason}</p>
-        <Button onClick={() => setCity({ code: 'ROM', name: 'Rome' })}>Choose Rome from code</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setCity({ code: 'ROM', name: 'Rome' }),
+            },
+          }}
+        >
+          Choose Rome from code
+        </Button>
       </section>
       <section data-testid="controlled-query">
         <h2>Independent input state</h2>
@@ -147,7 +194,15 @@ export function FieldsDemo() {
           onInputChange={(_event, next) => setQuery(next)}
         />
         <p data-testid="query-value">{query}</p>
-        <Button onClick={() => setQuery('Ky')}>Set query from code</Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setQuery('Ky'),
+            },
+          }}
+        >
+          Set query from code
+        </Button>
       </section>
       <section data-testid="multiple-autocomplete">
         <h2>Multiple choices</h2>
@@ -179,7 +234,15 @@ export function FieldsDemo() {
           />
           <Autocomplete label="Fixed destination" options={['Paris', 'Rome']} defaultValue="Paris" disableClearable />
           <Autocomplete label="Focus destination" options={['Paris', 'Rome']} openOnFocus autoHighlight />
-          <Autocomplete label="RTL destination" options={['القاهرة', 'عمان']} dir="rtl" />
+          <Autocomplete
+            label="RTL destination"
+            options={['القاهرة', 'عمان']}
+            slotProps={{
+              root: {
+                dir: 'rtl',
+              },
+            }}
+          />
         </div>
       </section>
       <section data-testid="remote-autocomplete">
@@ -199,30 +262,54 @@ export function FieldsDemo() {
           noOptionsText="No destinations found"
         />
         <Button
-          onClick={() => {
-            setRemoteOptions(['Remote Paris', 'Remote Rome']);
-            setLoading(false);
+          slotProps={{
+            root: {
+              onClick: () => {
+                setRemoteOptions(['Remote Paris', 'Remote Rome']);
+                setLoading(false);
+              },
+            },
           }}
         >
           Resolve suggestions
         </Button>
         <Button
-          onClick={() => {
-            setRemoteOptions([]);
-            setLoading(false);
+          slotProps={{
+            root: {
+              onClick: () => {
+                setRemoteOptions([]);
+                setLoading(false);
+              },
+            },
           }}
         >
           Return empty suggestions
         </Button>
       </section>
-      <Button onClick={() => setDialogOpen(true)}>Open destination dialog</Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: () => setDialogOpen(true),
+          },
+        }}
+      >
+        Open destination dialog
+      </Button>
       <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} role="dialog">
         <DialogTitle>Destination picker</DialogTitle>
         <DialogContent>
           <Autocomplete label="Dialog destination" options={['Nested Paris', 'Nested Rome']} />
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setDialogOpen(false)}>Done</Button>
+          <Button
+            slotProps={{
+              root: {
+                onClick: () => setDialogOpen(false),
+              },
+            }}
+          >
+            Done
+          </Button>
         </DialogActions>
       </Dialog>
     </>

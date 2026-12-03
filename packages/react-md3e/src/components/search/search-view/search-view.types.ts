@@ -1,6 +1,6 @@
 import type { RefObject } from 'react';
 import type { SearchAnchorStyle } from '../../../internal/hooks/use-search-anchor.hook';
-import type { SearchProps } from '../search.types';
+import type { SearchProps, SearchResolvedSlotProps } from '../search.types';
 
 export interface SearchViewInternalProps extends Pick<
   SearchProps,
@@ -21,8 +21,10 @@ export interface SearchViewInternalProps extends Pick<
   | 'backText'
   | 'inputProps'
   | 'form'
-  | 'dir'
 > {
+  readonly slots: SearchProps['slots'];
+  readonly dir: string | undefined;
+  readonly slotProps: SearchResolvedSlotProps;
   readonly query: string;
   readonly anchorStyle: SearchAnchorStyle;
   readonly sourceBarRef: RefObject<HTMLDivElement | null>;

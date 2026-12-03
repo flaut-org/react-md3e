@@ -1,44 +1,49 @@
 'use client';
 
 import { useState } from 'react';
-import { mergeProps } from '@base-ui/react/merge-props';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { ChipControl } from '../chip-control/chip-control.component';
 import { ChipDelete, deleteChip } from '../chip-delete/chip-delete.component';
 import { ChipContent } from '../chip-content/chip-content.component';
 import { chipAction } from '../chip.styles';
-import { chipRootProps } from '../chip-root-props';
+import { chipOwnerState, renderChipRoot } from '../chip-root-props';
 import type { ChipProps } from '../chip.types';
 
 export function ChipInteractive(props: ChipProps) {
   const {
     kind,
-    'selected': controlled,
+    selected: controlled,
     defaultSelected,
     onSelectedChange,
-    onClick,
     disabled = false,
     disableRipple,
     onDelete,
     removable = Boolean(onDelete),
     slotProps,
+    slots,
     type,
     name,
     value,
     form,
-    'aria-label': ariaLabel,
-    'aria-labelledby': ariaLabelledBy,
   } = props;
   const [internal, setInternal] = useState(defaultSelected ?? false);
   const selected = controlled ?? internal;
+  const ownerState = chipOwnerState(props, selected);
+  const actionProps = resolveSlotProps(slotProps?.action, ownerState);
+  const formAction = kind === 'assist' || kind === 'suggestion';
   const selectable =
     kind === 'filter' ||
     (kind === 'input' && (controlled !== undefined || defaultSelected !== undefined || onSelectedChange !== undefined));
 
-  return (
-    <div {...chipRootProps(props, selected)}>
+  return renderChipRoot(
+    props,
+    ownerState,
+    <>
       <ChipControl
-        {...mergeProps<'button'>(
+        {...mergeSlotProps<'button'>(
           {
+            className: chipAction,
             onKeyDown(event) {
               if (
                 !event.defaultPrevented &&
@@ -52,19 +57,18 @@ export function ChipInteractive(props: ChipProps) {
               }
             },
           },
-          slotProps?.action ?? {},
-          onClick ? { onClick } : {},
+          actionProps,
         )}
-        className={[chipAction, slotProps?.action?.className].filter(Boolean).join(' ')}
         data-md3-chip-action=""
-        type={type ?? 'button'}
-        name={name}
-        value={value}
-        form={form}
+        type={formAction ? (type ?? actionProps?.type ?? 'button') : 'button'}
+        name={formAction ? (name ?? actionProps?.name) : undefined}
+        value={formAction ? (value ?? actionProps?.value) : undefined}
+        form={formAction ? (form ?? actionProps?.form) : undefined}
         disabled={disabled}
         disableRipple={disableRipple}
-        aria-label={ariaLabel ?? slotProps?.action?.['aria-label']}
-        aria-labelledby={ariaLabelledBy ?? slotProps?.action?.['aria-labelledby']}
+        control={slots?.action}
+        aria-disabled={disabled || undefined}
+        aria-pressed={selectable ? selected : undefined}
         pressed={selectable ? selected : undefined}
         onPressedChange={(next, details) => {
           const prevented = details.event.defaultPrevented;
@@ -77,9 +81,9 @@ export function ChipInteractive(props: ChipProps) {
           }
         }}
       >
-        <ChipContent {...props} />
+        <ChipContent {...props} ownerState={ownerState} />
       </ChipControl>
-      {removable && <ChipDelete {...props} />}
-    </div>
+      {removable && <ChipDelete {...props} ownerState={ownerState} />}
+    </>,
   );
 }

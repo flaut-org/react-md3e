@@ -1,5 +1,9 @@
 # Calendar and RangeCalendar
 
+Native DOM props belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/calendar.md) for replacement parts,
+owner-state callbacks, native routing and the explicit own-prop contract.
+
 Inline Material calendars with native Temporal date arithmetic, Intl localization and extracted CSS.
 They render directly in the page. [DatePicker and DateRangePicker](date-pickers.md) compose these
 same grids with fields, docked popups, modal input modes and confirmation actions, without an
@@ -99,7 +103,7 @@ The selection/validation names follow MUI DateCalendar where they fit this libra
 | slots.day, slotProps.day              | Replace/decorate a day; static props or function of CalendarDayState                       |
 | classes                               | root, header, viewTransitionContainer and day class names                                  |
 
-The root div forwards its ref, native attributes, style and className. `aria-label` names the calendar
+The root div receives ref, native attributes, style and className through `slotProps.root`. Its `aria-label` names the calendar
 group; the grid is named by its live month heading. `aria-multiselectable`, when supplied, belongs to
 the grid. Buttons have localized full-date names, and weekday headers expose their full names.
 Use `dir="rtl"` or an inherited RTL direction for layout and keyboard mirroring.
@@ -153,13 +157,15 @@ previews respect readOnly/disabled. Multi-panel calendars hide duplicate outside
 roving day tab stop across the group. Arrow keys move between already-visible panels before shifting
 the displayed window. Header navigation leaves a day available for subsequent keyboard entry.
 
-This is a deliberately bounded MUI-style API. It does not include sx, MUI theme overrides/classes,
-adapter/LocalizationProvider APIs, arbitrary header/navigation/year/month slots, focusedView control.
+This is a deliberately bounded MUI-style API. It does not include sx, MUI theme overrides,
+adapter/LocalizationProvider APIs or focusedView control. The [Calendar slot contract](../slots/calendar.md)
+and [RangeCalendar slot contract](../slots/range-calendar.md) expose the existing header, navigation
+and choice parts; adapter-aware replacement APIs are not implied.
 The separate DatePicker/DateRangePicker and DateField/DateRangeField APIs compose these grids. Callback values are normalized dates, rather than adapter-specific objects.
 
 ## Material appearance, motion and accessibility
 
-Calendar has a 360px layout with 12px horizontal padding and no background, elevation or rounded
+Calendar has a minimum 360px layout with 12px horizontal padding and no background, elevation or rounded
 container. RangeCalendar is likewise transparent. Applications choose their own enclosing Surface,
 Card, plain page background or custom styles. The explicit WithSurface Storybook examples demonstrate
 that composition; the default examples have no wrapper surface. The controls use 56px navigation,
@@ -170,6 +176,14 @@ month/year choices reserve the same 336px as the day grid and weekday header com
 fixedWeekNumber controls the actual rendered rows. It omits the modal-only title, headline, elevation and action areas.
 Range bands are 40px high and join through each week; month columns are a web adaptation of the
 native range calendar's layout. Month selection is an additional MUI-style web view.
+
+The calendar does not compress its day targets to fit a smaller parent. `displayWeekNumber`
+reserves an eighth 48px column, giving a minimum 408px footprint. In a narrower inline layout,
+provide a native horizontal scroller around Calendar, for example a container with
+`maxInlineSize: '100%'` and `overflowX: 'auto'`. Roving date focus reveals the focused column inside
+horizontal scroll ancestors without moving the whole document. RangeCalendar retains its wrapping
+panels. This minimum-footprint/scrolling rule is a web adaptation, not a promise that MUI uses the
+same dimensions. Explicit consumer geometry overrides remain consumer-owned.
 
 Single-calendar headings align at the inline start; both navigation buttons align at the inline end.
 In multi-panel ranges, each heading is centered above its own grid. Only the first panel exposes the
@@ -198,6 +212,14 @@ focus trap. Forced colors retain distinct endpoint selection, range bands, previ
 today/focus outlines.
 
 ## Sources and verification
+
+Constrained-target follow-up checked 2026-12-03 against
+[Android's minimum touch-target guidance](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#minimum-touch-target-sizes),
+[MUI X DateCalendar v9.18.0 API](https://mui.com/x/api/date-pickers/date-calendar/) and
+[APG calendar keyboard guidance](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/).
+The 48dp Android recommendation informs this library's existing 48CSSpx web target contract;
+7 or 8 columns plus the existing padding determine the 360px/408px minimum footprints. No new
+Figma inspection or exact platform pixel parity was established.
 
 Read on 2026-11-18:
 

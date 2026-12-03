@@ -32,7 +32,6 @@ export function SwitchDemo() {
         <div className="fixture-row">
           <label className={styles.setting}>
             <Switch
-              ref={rootRef}
               inputRef={inputRef}
               checked={checked}
               disabled={disabled}
@@ -42,12 +41,26 @@ export function SwitchDemo() {
               }}
               name="notifications"
               value="enabled"
-              data-testid="controlled-switch"
+              slotProps={{
+                root: {
+                  'ref': rootRef,
+                  'data-testid': 'controlled-switch',
+                },
+              }}
             />{' '}
             Notifications
           </label>
           <label htmlFor="automatic-updates">Automatic updates</label>
-          <Switch id="automatic-updates" name="updates" value="enabled" required />
+          <Switch
+            name="updates"
+            value="enabled"
+            required
+            slotProps={{
+              input: {
+                id: 'automatic-updates',
+              },
+            }}
+          />
           <label className={styles.setting}>
             <Switch disabled defaultChecked name="disabled" /> Disabled setting
           </label>
@@ -68,8 +81,24 @@ export function SwitchDemo() {
           </label>
         </div>
         <div className={styles.actions}>
-          <Button type="submit">Submit preferences</Button>
-          <Button type="reset">Reset preferences</Button>
+          <Button
+            slotProps={{
+              root: {
+                type: 'submit',
+              },
+            }}
+          >
+            Submit preferences
+          </Button>
+          <Button
+            slotProps={{
+              root: {
+                type: 'reset',
+              },
+            }}
+          >
+            Reset preferences
+          </Button>
         </div>
       </form>
       <label className={styles.setting}>
@@ -81,12 +110,32 @@ export function SwitchDemo() {
       <p data-testid="switch-vetoes">{vetoes}</p>
       <output data-testid="switch-submitted">{submitted}</output>
       <div className="fixture-row">
-        <Button onClick={() => setChecked((value) => !value)}>Change from code</Button>
-        <Button onClick={() => setDisabled((value) => !value)}>Toggle disabled</Button>
         <Button
-          onClick={() => {
-            rootRef.current?.setAttribute('data-refs-connected', String(inputRef.current?.type === 'checkbox'));
-            rootRef.current?.focus();
+          slotProps={{
+            root: {
+              onClick: () => setChecked((value) => !value),
+            },
+          }}
+        >
+          Change from code
+        </Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => setDisabled((value) => !value),
+            },
+          }}
+        >
+          Toggle disabled
+        </Button>
+        <Button
+          slotProps={{
+            root: {
+              onClick: () => {
+                rootRef.current?.setAttribute('data-refs-connected', String(inputRef.current?.type === 'checkbox'));
+                rootRef.current?.focus();
+              },
+            },
           }}
         >
           Check switch refs

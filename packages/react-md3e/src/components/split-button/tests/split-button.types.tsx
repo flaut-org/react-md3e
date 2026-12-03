@@ -1,6 +1,6 @@
-import { SplitButton } from '@flaut-travel/react-md3e';
 import { SplitButton as StandaloneSplitButton } from '@flaut-travel/react-md3e/split-button';
 import { MenuItem } from '@flaut-travel/react-md3e/menu';
+import { SplitButton } from '../split-button.component';
 
 const menu = <MenuItem>Save a copy</MenuItem>;
 const props = { menu, menuButtonLabel: 'More options', children: 'Save' };
@@ -14,7 +14,7 @@ export const valid = (
     variant="tonal"
     size="extraLarge"
     onClick={(event) => event.currentTarget.checkValidity()}
-    ref={(element: HTMLDivElement | null) => element?.focus()}
+    slotProps={{ root: { ref: (element: HTMLDivElement | null) => element?.focus() } }}
     buttonProps={{ type: 'submit', name: 'intent', value: 'save', ref: (element) => element?.focus() }}
     menuButtonProps={{ ref: (element) => element?.focus(), onClick: (event) => event.preventDefault() }}
     menuProps={{ layout: 'grouped', variant: 'vibrant', placement: 'top-end', ref: (element) => element?.focus() }}
@@ -41,4 +41,4 @@ export const selected = <SplitButton {...props} selected />;
 // @ts-expect-error Menu trigger semantics cannot be replaced through menuProps.
 export const alternateTrigger = <SplitButton {...props} menuProps={invalidMenu} />;
 // @ts-expect-error The group ref is not a native button ref.
-export const wrongRef = <SplitButton {...props} ref={buttonRef} />;
+export const wrongRef = <SplitButton {...props} slotProps={{ root: { ref: buttonRef } }} />;

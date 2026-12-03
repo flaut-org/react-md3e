@@ -1,5 +1,8 @@
 # SplitButton
 
+See the [slot contract](../slots/split-button.md) for all replacement parts, native prop routing,
+owner-state callbacks and Material UI composition compatibility.
+
 SplitButton pairs a primary Button with a trailing Button opening the existing Menu. Import it
 from the package root or `/split-button`, with automatic CSS loading. Its CSS closure includes Button, Menu, shared menu presentation and ripple; no separate
 Button or Menu stylesheet import is required.
@@ -38,7 +41,8 @@ pair; loading renders Button's existing indicator and disables both actions.
 `buttonProps` forwards native button props/ref, form type/name/value, a loading indicator, and
 individual disabling to the primary button. `menuButtonProps` supplies native button props/ref
 and individual disabling to the trailing button. Its type, accessible name and expanded/menu
-semantics remain owned by SplitButton/Menu. The prescribed chevron is not replaceable.
+semantics remain owned by SplitButton/Menu. `slots.icon` can replace the decorative chevron host;
+the owned path and accessible decoration markers are retained.
 
 `open`, `defaultOpen`, `onOpenChange` and `onClose` follow Menu's controlled/uncontrolled and
 cancelable callback contract. `menuProps` supplies the remaining Menu surface/position options,
@@ -46,7 +50,10 @@ including variant, density, grouped layout, placement, container and finalFocus.
 is bottom-end, 4px from the trailing button, with Menu's normal collision handling. MenuGroup,
 checkbox/radio items, dividers and submenus compose without an alternative option API.
 
-Native div attributes/ref, className, style, direction and ARIA naming apply to the group. Plain
+Native div attributes/ref, className, style, direction and ARIA naming belong in `slotProps.root`
+and apply to the group. Use `slotProps.button` for native primary-action attributes and
+`slotProps.menuButton` for trailing-button attributes; these override ordinary legacy nested props
+while retaining composed classes, events and refs. Plain
 text children or the primary button's aria-label provide its default group name. Supply an explicit
 group name for complex labels if desired; an icon-only primary button needs buttonProps.aria-label.
 Both buttons are separate Tab stops, in leading-then-trailing order in LTR and RTL. Enter/Space

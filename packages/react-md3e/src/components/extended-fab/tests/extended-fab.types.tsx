@@ -2,12 +2,17 @@ import { ExtendedFab } from '@flaut-travel/react-md3e';
 import { ExtendedFab as StandaloneExtendedFab } from '@flaut-travel/react-md3e/extended-fab';
 
 export const button = (
-  <ExtendedFab type="submit" startIcon="+" size="large" color="secondary" ref={(element) => element?.focus()}>
+  <ExtendedFab
+    startIcon="+"
+    size="large"
+    color="secondary"
+    slotProps={{ root: { type: 'submit', ref: (element) => element?.focus() } }}
+  >
     Compose
   </ExtendedFab>
 );
 export const link = (
-  <StandaloneExtendedFab href="/compose" target="_blank" ref={(element) => element?.focus()}>
+  <StandaloneExtendedFab href="/compose" slotProps={{ root: { target: '_blank', ref: (element) => element?.focus() } }}>
     Compose
   </StandaloneExtendedFab>
 );

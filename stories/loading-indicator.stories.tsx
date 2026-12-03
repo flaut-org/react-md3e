@@ -5,12 +5,20 @@ const meta = {
   title: 'Components/LoadingIndicator',
   component: LoadingIndicator,
   tags: ['autodocs'],
-  args: { 'aria-label': 'Loading results', 'variant': 'uncontained', 'size': 48, 'color': 'primary' },
+  args: {
+    variant: 'uncontained',
+    size: 48,
+    color: 'primary',
+    slotProps: {
+      root: {
+        'aria-label': 'Loading results',
+      },
+    },
+  },
   argTypes: {
     variant: { control: 'inline-radio', options: ['uncontained', 'contained'] },
     color: { control: 'select', options: ['primary', 'secondary', 'tertiary', 'inherit'] },
     value: { control: { type: 'range', min: 0, max: 100 } },
-    ref: { table: { disable: true } },
   },
   parameters: {
     docs: {

@@ -5,15 +5,36 @@ import { RequestTimeContent } from './request-time-content/request-time-content.
 export default function StreamingPage() {
   return (
     <ThemeProvider colorScheme="dark">
-      <AppBar title="Streaming shell" position="static" data-testid="streaming-app-bar" />
+      <AppBar
+        title="Streaming shell"
+        position="static"
+        slotProps={{
+          root: {
+            'data-testid': 'streaming-app-bar',
+          },
+        }}
+      />
       <main data-fixture="streaming-shell">
         <h1>Streaming fixture</h1>
         <Suspense
           fallback={
             <div data-fixture="streaming-loading">
               <Button disabled>Waiting for request-time content</Button>
-              <LoadingIndicator aria-label="Loading streamed content" data-testid="streaming-loading-indicator" />
-              <ProgressIndicator aria-label="Preparing streamed content" />
+              <LoadingIndicator
+                slotProps={{
+                  root: {
+                    'aria-label': 'Loading streamed content',
+                    'data-testid': 'streaming-loading-indicator',
+                  },
+                }}
+              />
+              <ProgressIndicator
+                slotProps={{
+                  root: {
+                    'aria-label': 'Preparing streamed content',
+                  },
+                }}
+              />
             </div>
           }
         >

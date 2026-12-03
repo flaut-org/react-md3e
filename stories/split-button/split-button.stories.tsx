@@ -38,7 +38,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
 export const Tonal: Story = { args: { variant: 'tonal' } };
 export const Outlined: Story = { args: { variant: 'outlined' } };
@@ -47,7 +46,17 @@ export const WithIcon: Story = { args: { startIcon: '✉' } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Loading: Story = { args: { loading: true } };
 export const FullWidth: Story = { args: { fullWidth: true } };
-export const RightToLeft: Story = { args: { dir: 'rtl', children: 'إرسال', menuButtonLabel: 'المزيد من الخيارات' } };
+export const RightToLeft: Story = {
+  args: {
+    children: 'إرسال',
+    menuButtonLabel: 'المزيد من الخيارات',
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
+};
 export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'center' }}>
@@ -62,11 +71,23 @@ export const GroupedMenu: Story = {
     menuProps: { layout: 'grouped', variant: 'vibrant' },
     menu: (
       <>
-        <MenuGroup aria-label="Send actions">
+        <MenuGroup
+          slotProps={{
+            root: {
+              'aria-label': 'Send actions',
+            },
+          }}
+        >
           <MenuItem>Schedule send</MenuItem>
           <MenuCheckboxItem defaultChecked>Request receipt</MenuCheckboxItem>
         </MenuGroup>
-        <MenuGroup aria-label="Formats">
+        <MenuGroup
+          slotProps={{
+            root: {
+              'aria-label': 'Formats',
+            },
+          }}
+        >
           <MenuSubmenu label="Send format">
             <MenuItem>Plain text</MenuItem>
           </MenuSubmenu>

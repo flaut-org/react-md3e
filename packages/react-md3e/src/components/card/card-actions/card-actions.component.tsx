@@ -1,13 +1,20 @@
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent } from '../../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { cardActions } from './card-actions.styles';
 import type { CardActionsProps } from './card-actions.types';
 
-export function CardActions({ disableSpacing = false, className, ...props }: CardActionsProps) {
-  return (
-    <div
-      {...props}
-      className={[cardActions, className].filter(Boolean).join(' ')}
-      data-md3-card-actions=""
-      data-disable-spacing={disableSpacing}
-    />
+export function CardActions({ children, disableSpacing = false, slots, slotProps }: CardActionsProps) {
+  const rootProps = mergeSlotProps<'div'>(
+    { className: cardActions },
+    resolveSlotProps(slotProps?.root, { children, disableSpacing }),
+  );
+
+  return createSlotElement(
+    slots?.root ?? 'div',
+    { ...rootProps, 'data-md3-card-actions': '', 'data-disable-spacing': disableSpacing },
+    children,
   );
 }
+
+registerSlotComponent(CardActions);

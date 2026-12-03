@@ -1,5 +1,9 @@
 # List and ListItem
 
+Native DOM props belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/list.md) for replacement parts,
+owner-state callbacks, native routing and the explicit own-prop contract.
+
 MD3 Expressive lists support non-interactive presentation, single/multiple actions, single/multiple
 selection, and expandable rows. Standard and segmented are visual styles, independent of behavior.
 Static lists render server-compatible ul/li; action, expansion and selection rows introduce client implementations. Theme colors,
@@ -57,7 +61,11 @@ export function Currencies() {
       value={currency}
       onValueChange={setCurrency}
       selectionIndicator="checkmark"
-      aria-label="Currency"
+      slotProps={{
+        root: {
+          'aria-label': 'Currency',
+        },
+      }}
     >
       <ListItem value="EUR" primary="Euro" secondary="EUR" leading="€" />
       <ListItem value="USD" primary="US dollar" secondary="USD" leading="$" />
@@ -66,19 +74,19 @@ export function Currencies() {
 }
 ```
 
-| List prop                              | Values / contract                                                                      |
-| -------------------------------------- | -------------------------------------------------------------------------------------- |
-| selectionMode                          | none (default), single, multiple                                                       |
-| variant                                | segmented (default), standard; both use current Expressive tokens                      |
-| disablePadding                         | Remove the default 8px web list block padding; default false                           |
-| value / defaultValue                   | Single: string or null; multiple: readonly string array; omitted value is uncontrolled |
-| onValueChange                          | Single: string; multiple: string array; no Base UI event details leak into the API     |
-| selectionIndicator                     | Single: radio (default) or checkmark; multiple: checkbox                               |
-| controlPosition                        | end (default), start                                                                   |
-| disabled                               | Disable all options and remove them from keyboard navigation                           |
-| readOnly                               | Keep selection visible and focusable, but reject changes                               |
-| aria-label / aria-labelledby           | A nonempty accessible name is required for selectable lists                            |
-| ref, className, style, native ul props | Apply to the ul root; ref is HTMLUListElement                                          |
+| List prop                                       | Values / contract                                                                      |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------- |
+| selectionMode                                   | none (default), single, multiple                                                       |
+| variant                                         | segmented (default), standard; both use current Expressive tokens                      |
+| disablePadding                                  | Remove the default 8px web list block padding; default false                           |
+| value / defaultValue                            | Single: string or null; multiple: readonly string array; omitted value is uncontrolled |
+| onValueChange                                   | Single: string; multiple: string array; no Base UI event details leak into the API     |
+| selectionIndicator                              | Single: radio (default) or checkmark; multiple: checkbox                               |
+| controlPosition                                 | end (default), start                                                                   |
+| disabled                                        | Disable all options and remove them from keyboard navigation                           |
+| readOnly                                        | Keep selection visible and focusable, but reject changes                               |
+| slotProps.root aria-label / aria-labelledby     | A nonempty accessible name is required for selectable lists                            |
+| slotProps.root native ul props, class/style/ref | Apply to the ul root; ref is HTMLUListElement                                          |
 
 The type union rejects values on static lists, mismatched single/multiple value shapes, and checkbox
 visuals on single selection. Grouping labels and search fields belong outside the listbox; all its
@@ -89,26 +97,26 @@ selectionMode="none" has no row selection and can contain informational, action 
 readOnly on a selectable list instead presents
 locked selection with aria-readonly on the listbox. They have different semantics and server costs.
 
-| ListItem prop                          | Behavior                                                                                    |
-| -------------------------------------- | ------------------------------------------------------------------------------------------- |
-| primary / children                     | Inline primary label; primary takes precedence                                              |
-| secondary, overline                    | Optional supporting text and overline                                                       |
-| leading, leadingKind                   | Decorative leading slot; icon (default), avatar, image, video                               |
-| trailing, trailingKind                 | Trailing text (default) or decorative icon                                                  |
-| lines                                  | 1, 2, 3 minimum-height/alignment configuration; inferred from secondary/overline if omitted |
-| value                                  | Opts the row into its parent selection group; required for selectable rows                  |
-| disabled, readOnly                     | disabled restricts interactive rows; readOnly only applies to selection                     |
-| disableRipple                          | Suppress press ripple without removing focus feedback                                       |
-| textValue                              | Plain typeahead label for custom primary markup; ordinary text is inferred                  |
-| divider                                | Optional decorative divider with 16px logical insets                                        |
-| ref, className, style, native li props | Apply to the li surface; ref is HTMLLIElement                                               |
-| action                                 | Native button props, or native anchor props with required href; primary action only         |
-| leadingAction / trailingAction         | Independent interactive slots on action/expansion rows; never hidden from assistive tech    |
-| expansion                              | Disclosure configuration; mutually exclusive with action and value                          |
+| ListItem prop                                   | Behavior                                                                                    |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| primary / children                              | Inline primary label; primary takes precedence                                              |
+| secondary, overline                             | Optional supporting text and overline                                                       |
+| leading, leadingKind                            | Decorative leading slot; icon (default), avatar, image, video                               |
+| trailing, trailingKind                          | Trailing text (default) or decorative icon                                                  |
+| lines                                           | 1, 2, 3 minimum-height/alignment configuration; inferred from secondary/overline if omitted |
+| value                                           | Opts the row into its parent selection group; required for selectable rows                  |
+| disabled, readOnly                              | disabled restricts interactive rows; readOnly only applies to selection                     |
+| disableRipple                                   | Suppress press ripple without removing focus feedback                                       |
+| textValue                                       | Plain typeahead label for custom primary markup; ordinary text is inferred                  |
+| divider                                         | Optional decorative divider with 16px logical insets                                        |
+| slotProps.root native li props, class/style/ref | Apply to the li surface; ref is HTMLLIElement                                               |
+| action                                          | Native button props, or native anchor props with required href; primary action only         |
+| leadingAction / trailingAction                  | Independent interactive slots on action/expansion rows; never hidden from assistive tech    |
+| expansion                                       | Disclosure configuration; mutually exclusive with action and value                          |
 
 Selected state comes from the parent value, not a second selected/checked prop on ListItem. The
 interactive option is a native type=button inside a presentation li. Name/description ARIA props
-on ListItem are forwarded to that option. Each row has one selection interaction; the indicator is
+in `slotProps.action` name that option; `slotProps.root` decorates the li. Each row has one selection interaction; the indicator is
 aria-hidden. Keep slots non-interactive and include any meaningful icon/image information in the
 visible label or accessible name. Flags used solely as visual hints should be decorative.
 
@@ -134,8 +142,8 @@ Links retain native destinations, targets, downloads and modified-click behavior
 lose their href and tab stop, announce `role="link"`/`aria-disabled`, and reject primary/auxiliary clicks.
 Space also activates enabled primary links, as required by Material's action-list keyboard guidance.
 
-Put action handlers and action-element refs in `action`. ListItem's existing DOM props and ref still
-belong to its li. Native li events bubble normally; an li `onClick` is not the primary-action API.
+Put action handlers and action-element refs in `slotProps.action` (or the retained `action` object).
+ListItem native li props and ref belong in `slotProps.root`. Native li events bubble normally; an li `onClick` is not the primary-action API.
 The row's `aria-label`, `aria-labelledby` and `aria-describedby` describe the primary action; values
 inside `action` take precedence. Visible primary and supporting text supply the default accessible name.
 Decorative content in primary/secondary/leading/trailing must contain no nested interactive elements.
@@ -149,7 +157,15 @@ Decorative content in primary/secondary/leading/trailing must contain no nested 
     secondary="Open details or save independently"
     action={{ href: '/journeys/lisbon' }}
     trailingAction={
-      <IconButton variant="standard" aria-label="Save Lisbon" onClick={saveJourney}>
+      <IconButton
+        variant="standard"
+        slotProps={{
+          root: {
+            'aria-label': 'Save Lisbon',
+            'onClick': saveJourney,
+          },
+        }}
+      >
         {bookmarkIcon}
       </IconButton>
     }
@@ -157,8 +173,24 @@ Decorative content in primary/secondary/leading/trailing must contain no nested 
   <ListItem
     primary="Travel guide"
     action={{ onClick: openGuide }}
-    leadingAction={<Checkbox aria-label="Keep guide offline" />}
-    trailingAction={<Switch aria-label="Guide notifications" />}
+    leadingAction={
+      <Checkbox
+        slotProps={{
+          root: {
+            'aria-label': 'Keep guide offline',
+          },
+        }}
+      />
+    }
+    trailingAction={
+      <Switch
+        slotProps={{
+          root: {
+            'aria-label': 'Guide notifications',
+          },
+        }}
+      />
+    }
   />
 </List>
 ```
@@ -208,7 +240,13 @@ This is an explicit web adaptation of Material's general action-key table, not a
     expansion={{
       defaultOpen: true,
       content: (
-        <List aria-label="Countries">
+        <List
+          slotProps={{
+            root: {
+              'aria-label': 'Countries',
+            },
+          }}
+        >
           <ListItem primary="Portugal" expansion={{ content: <p>Lisbon and Porto</p> }} />
         </List>
       ),

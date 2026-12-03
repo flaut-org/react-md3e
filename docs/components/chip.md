@@ -1,5 +1,9 @@
 # Chip and ChipSet
 
+Native DOM props now belong in the relevant `slotProps` entry. See the
+[slot API and Material UI compatibility notes](../slots/chip.md) for the current
+own-prop contract, native routing, replacement parts and documented adaptations.
+
 Chip implements Material 3 assist, filter, input and suggestion chips. Import Chip and ChipSet from
 the package root or `/chip`; CSS, including the shared ripple, loads automatically. ThemeProvider
 loads theme defaults. `/chip/styles.css` remains available for explicit CSS consumers.
@@ -7,7 +11,13 @@ loads theme defaults. `/chip/styles.css` remains available for explicit CSS cons
 ```tsx
 import { Chip, ChipSet } from '@flaut-travel/react-md3e';
 
-<ChipSet aria-label="Flight filters">
+<ChipSet
+  slotProps={{
+    root: {
+      'aria-label': 'Flight filters',
+    },
+  }}
+>
   <Chip kind="filter" label="Nonstop" defaultSelected shape="expressive" />
   <Chip kind="filter" label="Baggage" />
 </ChipSet>;
@@ -34,7 +44,7 @@ Input chips with removal examples use `kind="input"`; Read Only Input demonstrat
 | `selected`, `defaultSelected`       | Controlled or initial uncontrolled filter/input selection. Filter is always selectable; input becomes selectable when selection props are supplied.                                  |
 | `onSelectedChange(event, selected)` | Observes attempted selection. Return false or newly call preventDefault() to veto the change. An onClick handler can also prevent selection.                                         |
 | `selectedIcon`                      | Replaces the decorative filter checkmark. Preserve a non-color selection cue.                                                                                                        |
-| `onClick`                           | Primary native button action. Removal never invokes it.                                                                                                                              |
+| `slotProps.action.onClick`          | Primary native button action. Removal never invokes it.                                                                                                                              |
 | `onDelete`                          | Displays an independent remove button. The application removes the token from its state. Receives the originating click/keyboard event.                                              |
 | `deleteIcon`, `deleteLabel`         | Override the close icon and its accessible label. Default label is `Remove <label>`; complex labels require an explicit deleteLabel. Localize it in translated applications.         |
 | `removable`                         | Defaults to Boolean(onDelete). Allows composition with a removal primitive through slots.deleteButton. Assist/suggestion are not removable.                                          |
@@ -43,18 +53,34 @@ Input chips with removal examples use `kind="input"`; Read Only Input demonstrat
 | `dragged`                           | Apply the MD3 dragged elevation/state layer. The application owns actual drag-and-drop behavior.                                                                                     |
 | `type`, `name`, `value`, `form`     | Native assist/suggestion button attributes. Default type is button; submit/reset work with a surrounding or external form. Input/filter chips are not submit actions or form fields. |
 
-Native div attributes, className, style and ref belong to the chip container. Native primary/remove
+Native div attributes, className, style and ref belong to `slotProps.root` on the chip container. Native primary/remove
 button attributes and refs go in slotProps.action and slotProps.deleteButton. Public selection,
-disabled and form-action props own the corresponding button state. Primary handlers belong to onClick or
+disabled and form-action props own the corresponding button state. Primary handlers belong to
 slotProps.action; root keyboard handlers observe bubbled events. Native data attributes are allowed.
 
-A passive input chip renders text directly. Supplying onClick, selection props or slotProps.action
+A passive input chip renders text directly. Supplying selection props or slotProps.action
 enables a primary button. With only onDelete, the label stays passive and only
 the remove button is interactive. For example:
 
 ```tsx
-<Chip kind="assist" label="Set reminder" onClick={openReminder} />;
-<Chip kind="suggestion" label="Show nearby airports" onClick={showNearby} />;
+<Chip
+  kind="assist"
+  label="Set reminder"
+  slotProps={{
+    action: {
+      onClick: openReminder,
+    },
+  }}
+/>;
+<Chip
+  kind="suggestion"
+  label="Show nearby airports"
+  slotProps={{
+    action: {
+      onClick: showNearby,
+    },
+  }}
+/>;
 <Chip kind="input" label="Alex Morgan" avatar="AM" onDelete={() => removeRecipient('alex')} />;
 <Chip kind="input" label="Archived recipient" readOnly />;
 ```
@@ -66,7 +92,8 @@ application's selected filters when needed.
 ## Grouping, removal and accessibility
 
 ChipSet is a wrapping Base UI Toolbar with one roving tab stop and a required nonempty aria-label
-or aria-labelledby. Arrow keys navigate without selecting; Home/End reach the first/last control.
+or aria-labelledby in `slotProps.root`. Its [slot contract](../slots/chip-set.md) describes root
+replacement and native props. Arrow keys navigate without selecting; Home/End reach the first/last control.
 Disabled chips are skipped. Horizontal sets follow explicit or inherited RTL; orientation="vertical"
 uses Up/Down. loopFocus defaults to true. disabled disables the entire set.
 

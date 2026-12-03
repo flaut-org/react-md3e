@@ -1,12 +1,12 @@
 import { createRef } from 'react';
-import { Search } from '@flaut-travel/react-md3e/search';
-import type { SearchCloseReason } from '@flaut-travel/react-md3e/search';
+import { Search } from '../search.component';
+import type { SearchCloseReason } from '../search.types';
 
 export const search = (
   <Search
     label="Search destinations"
     layout="docked"
-    ref={createRef<HTMLDivElement>()}
+    slotProps={{ root: { ref: createRef<HTMLDivElement>() } }}
     inputRef={createRef<HTMLInputElement>()}
     viewInputRef={createRef<HTMLInputElement>()}
     onChange={(event, value, reason) => {

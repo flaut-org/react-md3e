@@ -2,12 +2,21 @@ import type { CalendarValueFormat } from '../calendar/calendar.types';
 import type { DateRangeFieldProps } from '../date-range-field/date-range-field.types';
 import type { DatePickerPresentationProps } from '../date-picker/date-picker.types';
 import type { RangeCalendarProps } from '../range-calendar/range-calendar.types';
+import type { DatePickerPanelOwnerState } from '../date-picker-panel/date-picker-panel-slots.types';
+import type {
+  RangePickerCalendarSlots,
+  RangePickerCalendarSlotProps,
+} from '../date-picker-panel/date-picker-panel-slots';
+
+export type DateRangePickerOwnerState = DatePickerPanelOwnerState;
+export type DateRangePickerSlots = RangePickerCalendarSlots;
+export type DateRangePickerSlotProps = RangePickerCalendarSlotProps;
 
 export type DateRangePickerProps<Format extends CalendarValueFormat = 'temporal'> = Omit<
   DateRangeFieldProps<Format>,
-  'variant'
+  'variant' | 'slots' | 'slotProps'
 > &
-  DatePickerPresentationProps &
+  Omit<DatePickerPresentationProps, 'slots' | 'slotProps'> &
   Pick<
     RangeCalendarProps<Format>,
     | 'calendars'
@@ -18,7 +27,6 @@ export type DateRangePickerProps<Format extends CalendarValueFormat = 'temporal'
     | 'disableDragEditing'
     | 'onMonthChange'
     | 'weekStartsOn'
-    | 'slots'
     | 'showDaysOutsideCurrentMonth'
     | 'fixedWeekNumber'
     | 'displayWeekNumber'
@@ -27,4 +35,6 @@ export type DateRangePickerProps<Format extends CalendarValueFormat = 'temporal'
     | 'renderLoading'
   > & {
     readonly onAccept?: DateRangeFieldProps<Format>['onChange'];
+    readonly slots?: DateRangePickerSlots;
+    readonly slotProps?: DateRangePickerSlotProps;
   };

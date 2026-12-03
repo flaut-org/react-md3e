@@ -14,9 +14,13 @@ export default function SplitButtonsPage() {
         <section>
           <h2>Server composition</h2>
           <SplitButton
-            data-testid="server-split"
             menuButtonLabel="More save options"
             menu={<MenuItem>Save a copy</MenuItem>}
+            slotProps={{
+              root: {
+                'data-testid': 'server-split',
+              },
+            }}
           >
             Save
           </SplitButton>
@@ -31,11 +35,15 @@ export default function SplitButtonsPage() {
                 {sizes.map((size) => (
                   <SplitButton
                     key={size}
-                    data-testid={`split-${variant}-${size}`}
                     variant={variant}
                     size={size}
                     menuButtonLabel={`More ${variant} ${size} options`}
                     menu={<MenuItem>Related action</MenuItem>}
+                    slotProps={{
+                      root: {
+                        'data-testid': `split-${variant}-${size}`,
+                      },
+                    }}
                   >
                     Go
                   </SplitButton>
@@ -76,11 +84,23 @@ export default function SplitButtonsPage() {
             menuProps={{ layout: 'grouped', variant: 'vibrant' }}
             menu={
               <>
-                <MenuGroup aria-label="Document actions">
+                <MenuGroup
+                  slotProps={{
+                    root: {
+                      'aria-label': 'Document actions',
+                    },
+                  }}
+                >
                   <MenuItem selected>Current folder</MenuItem>
                   <MenuItem>New folder</MenuItem>
                 </MenuGroup>
-                <MenuGroup aria-label="Other locations">
+                <MenuGroup
+                  slotProps={{
+                    root: {
+                      'aria-label': 'Other locations',
+                    },
+                  }}
+                >
                   <MenuSubmenu label="Move to">
                     <MenuItem>Archive folder</MenuItem>
                   </MenuSubmenu>
@@ -94,9 +114,13 @@ export default function SplitButtonsPage() {
         <section dir="rtl">
           <h2>Inherited RTL</h2>
           <SplitButton
-            data-testid="rtl-split"
             menuButtonLabel="المزيد من الخيارات"
             menu={<MenuItem>إجراء آخر</MenuItem>}
+            slotProps={{
+              root: {
+                'data-testid': 'rtl-split',
+              },
+            }}
           >
             إرسال
           </SplitButton>

@@ -20,7 +20,7 @@ function revealToolbarControl(root: HTMLElement, control: HTMLElement) {
   const visual = control.closest('[data-md3-slider]') ?? control;
   let parent = control.parentElement;
 
-  while (parent && parent !== root) {
+  while (parent) {
     const bounds = parent.getBoundingClientRect();
     const item = visual.getBoundingClientRect();
     const leftOverflow = Math.min(0, item.left - bounds.left);
@@ -30,6 +30,10 @@ function revealToolbarControl(root: HTMLElement, control: HTMLElement) {
 
     if (parent.scrollWidth > parent.clientWidth || parent.scrollHeight > parent.clientHeight) {
       parent.scrollBy({ left: leftOverflow + rightOverflow, top: topOverflow + bottomOverflow });
+    }
+
+    if (parent === root) {
+      break;
     }
 
     parent = parent.parentElement;

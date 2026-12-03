@@ -4,4 +4,7 @@ export type {
   DatePickerVariant,
   DatePickerCloseReason,
   DatePickerPresentationProps,
+  DatePickerOwnerState,
+  DatePickerSlots,
+  DatePickerSlotProps,
 } from './date-picker.types';

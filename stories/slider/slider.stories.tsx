@@ -1,5 +1,4 @@
 import './slider.stories.css';
-
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { Slider } from '@flaut-travel/react-md3e';
 
@@ -21,7 +20,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
 export const Sizes: Story = {
   render: () => (
@@ -69,4 +67,12 @@ export const Vertical: Story = {
 };
 export const ValueLabel: Story = { args: { valueLabelDisplay: 'on', valueLabelFormat: (value) => `${value}%` } };
 export const Disabled: Story = { args: { disabled: true } };
-export const RightToLeft: Story = { args: { dir: 'rtl' } };
+export const RightToLeft: Story = {
+  args: {
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
+};

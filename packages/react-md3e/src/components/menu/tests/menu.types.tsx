@@ -17,7 +17,7 @@ export const menu = (
     variant="vibrant"
     density={-2}
     placement="top-end"
-    ref={createRef<HTMLDivElement>()}
+    slotProps={{ paper: { ref: createRef<HTMLDivElement>() } }}
     onOpenChange={(open, event) => {
       event.preventDefault();
 
@@ -25,7 +25,7 @@ export const menu = (
     }}
   >
     <MenuGroup label="Commands">
-      <MenuItem ref={createRef<HTMLElement>()} href="/next" leading="☆">
+      <MenuItem slotProps={{ root: { ref: createRef<HTMLElement>() } }} href="/next" leading="☆">
         Next
       </MenuItem>
     </MenuGroup>

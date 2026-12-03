@@ -6,7 +6,13 @@ const meta = {
   title: 'Components/Checkbox',
   component: Checkbox,
   tags: ['autodocs'],
-  args: { 'aria-label': 'Travel updates' },
+  args: {
+    slotProps: {
+      root: {
+        'aria-label': 'Travel updates',
+      },
+    },
+  },
   parameters: {
     docs: {
       description: {

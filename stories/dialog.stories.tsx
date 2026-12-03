@@ -19,8 +19,11 @@ interface ExampleOptions {
   readonly form?: boolean;
   readonly stacked?: boolean;
 }
-
-type ExampleProps = DialogProps & ExampleOptions & { readonly onOpen: () => void; readonly onDismiss: () => void };
+type ExampleProps = DialogProps &
+  ExampleOptions & {
+    readonly onOpen: () => void;
+    readonly onDismiss: () => void;
+  };
 
 function DialogExample({
   withIcon = false,
@@ -38,11 +41,27 @@ function DialogExample({
 
   return (
     <>
-      <Button onClick={onOpen}>Open dialog</Button>
+      <Button
+        slotProps={{
+          root: {
+            onClick: onOpen,
+          },
+        }}
+      >
+        Open dialog
+      </Button>
       <Dialog {...args} onClose={close} initialFocus={form ? field : undefined}>
         <DialogTitle icon={withIcon ? starIcon : undefined}>
           {args.fullScreen && (
-            <IconButton aria-label="Close dialog" variant="standard" onClick={close}>
+            <IconButton
+              variant="standard"
+              slotProps={{
+                root: {
+                  'aria-label': 'Close dialog',
+                  'onClick': close,
+                },
+              }}
+            >
               ×
             </IconButton>
           )}
@@ -64,7 +83,14 @@ function DialogExample({
             ))}
           {args.fullScreen && (
             <>
-              <Button variant="text" onClick={() => setNestedOpen(true)}>
+              <Button
+                variant="text"
+                slotProps={{
+                  root: {
+                    onClick: () => setNestedOpen(true),
+                  },
+                }}
+              >
                 Review discard confirmation
               </Button>
               <Dialog open={nestedOpen} onClose={() => setNestedOpen(false)}>
@@ -73,14 +99,25 @@ function DialogExample({
                   <DialogContentText>Your collection has unsaved changes.</DialogContentText>
                 </DialogContent>
                 <DialogActions>
-                  <Button variant="text" onClick={() => setNestedOpen(false)}>
+                  <Button
+                    variant="text"
+                    slotProps={{
+                      root: {
+                        onClick: () => setNestedOpen(false),
+                      },
+                    }}
+                  >
                     Keep editing
                   </Button>
                   <Button
                     variant="text"
-                    onClick={() => {
-                      setNestedOpen(false);
-                      close();
+                    slotProps={{
+                      root: {
+                        onClick: () => {
+                          setNestedOpen(false);
+                          close();
+                        },
+                      },
                     }}
                   >
                     Discard
@@ -91,10 +128,24 @@ function DialogExample({
           )}
         </DialogContent>
         <DialogActions stacked={stacked}>
-          <Button variant="text" onClick={close}>
+          <Button
+            variant="text"
+            slotProps={{
+              root: {
+                onClick: close,
+              },
+            }}
+          >
             Cancel
           </Button>
-          <Button variant="text" onClick={close}>
+          <Button
+            variant="text"
+            slotProps={{
+              root: {
+                onClick: close,
+              },
+            }}
+          >
             Save collection
           </Button>
         </DialogActions>
@@ -123,7 +174,6 @@ const meta = {
     container: { control: false },
     initialFocus: { control: false },
     finalFocus: { control: false },
-    ref: { table: { disable: true } },
   },
   render: function Render(args, context) {
     const [, updateArgs] = useArgs<DialogProps>();
@@ -165,7 +215,14 @@ export const OutsideScroll: Story = {
 export const Form: Story = { args: { role: 'dialog' }, parameters: { dialogExample: { form: true } } };
 export const StackedActions: Story = { parameters: { dialogExample: { stacked: true } } };
 export const KeepMounted: Story = { args: { keepMounted: true }, parameters: { dialogExample: { form: true } } };
-export const RightToLeft: Story = { args: { dir: 'rtl' } };
-
+export const RightToLeft: Story = {
+  args: {
+    slotProps: {
+      paper: {
+        dir: 'rtl',
+      },
+    },
+  },
+};
 export const MediumWidth: Story = { args: { fullWidth: true, maxWidth: 'md' } };
 export const UnrestrictedWidth: Story = { args: { fullWidth: true, maxWidth: false } };

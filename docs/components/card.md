@@ -1,5 +1,9 @@
 # Card
 
+See the [Card slot API](../slots/card.md) and its composition-part documents for the current
+own-prop contract and Material UI adaptations. Native attributes, events, class/style/ref belong
+in each part's `slotProps.root`.
+
 Card displays content and actions about one subject. It composes [Surface](surface.md) with the MD3
 filled, elevated or outlined surface. The container is noninteractive and server-compatible.
 CardContent, CardActions and CardMedia also remain server components; only CardActionArea adds a
@@ -30,13 +34,13 @@ consumer. Media and action parts are optional.
 
 ## Container and parts
 
-| Card prop                                             | Behavior                                                                                        |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `variant`                                             | filled, elevated or outlined; default filled                                                    |
-| `shape`                                               | Surface corner role; default medium, normally 12px or the theme override                        |
-| `component`                                           | Same structural native tags as Surface; default div; article/section are available              |
-| `dragged`                                             | Controlled elevated drag appearance; default false. The application owns actual drag/reordering |
-| `children`, `ref`, `className`, `style`, native props | Forwarded to the surface; ref follows component                                                 |
+| Card prop                                                  | Behavior                                                                                        |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `variant`                                                  | filled, elevated or outlined; default filled                                                    |
+| `shape`                                                    | Surface corner role; default medium, normally 12px or the theme override                        |
+| `component`                                                | Same structural native tags as Surface; default div; article/section are available              |
+| `dragged`                                                  | Controlled elevated drag appearance; default false. The application owns actual drag/reordering |
+| `children`, `slotProps.root` native props, class/style/ref | Forwarded to the surface; ref follows component                                                 |
 
 | Variant  | Container color         | Resting elevation | Outline            |
 | -------- | ----------------------- | ----------------- | ------------------ |
@@ -48,12 +52,12 @@ All use onSurface content. Card lets the variant own color and elevation; use Su
 surface with independent values. Media is clipped to the themed corners. No fixed height, internal
 scroll area or automatic heading is installed. Place mobile content in the page's scroll flow.
 
-| Part           | API and presentation                                                                                                |
-| -------------- | ------------------------------------------------------------------------------------------------------------------- |
-| CardContent    | Native div props/ref, 16px padding, wrapping content                                                                |
-| CardActions    | Native div props/ref, 16px padding, trailing alignment, 8px gap, wrapping; disableSpacing removes the gap           |
-| CardMedia      | Native img props/ref; alt is required, including empty alt for decorative media. Full width, object-fit cover       |
-| CardActionArea | Native button props/ref, or native anchor props/ref when href is supplied; disabled and disableRipple are available |
+| Part           | API and presentation                                                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| CardContent    | Native div props/ref in slotProps.root, 16px padding, wrapping content                                                          |
+| CardActions    | Native div props/ref in slotProps.root, 16px padding, trailing alignment, 8px gap, wrapping; disableSpacing removes the gap     |
+| CardMedia      | Native img props/ref in slotProps.root; alt is required, including empty alt for decorative media. Full width, object-fit cover |
+| CardActionArea | Native button/anchor props/ref in slotProps.root; own href selects a link; disabled and disableRipple are available             |
 
 CardMedia uses src/srcSet and native image attributes. It does not implement a CSS background-image
 alias, video player, polymorphic component or Next Image integration. Consumers can compose their own
@@ -71,11 +75,25 @@ import { Button, Card, CardActionArea, CardContent, CardActions } from '@flaut-t
 export function InteractiveTrip({ onOpen, onSave }: { onOpen: () => void; onSave: () => void }) {
   return (
     <Card variant="filled">
-      <CardActionArea onClick={onOpen} aria-label="Open mountain escape">
+      <CardActionArea
+        slotProps={{
+          root: {
+            'onClick': onOpen,
+            'aria-label': 'Open mountain escape',
+          },
+        }}
+      >
         <CardContent>Mountain escape</CardContent>
       </CardActionArea>
       <CardActions>
-        <Button variant="text" onClick={onSave}>
+        <Button
+          variant="text"
+          slotProps={{
+            root: {
+              onClick: onSave,
+            },
+          }}
+        >
           Save
         </Button>
       </CardActions>

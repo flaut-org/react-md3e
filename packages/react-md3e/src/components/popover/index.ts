@@ -7,5 +7,14 @@ export type {
   PopoverContainer,
   PopoverAnchor,
   PopoverFocusTarget,
+  PopoverSlots,
+  PopoverOwnerState,
+  PopoverPaperSlotProps,
+  PopoverSlotProps,
 } from './popover.types';
-export type { PopoverCloseProps } from './popover-close/popover-close.types';
+export type {
+  PopoverCloseProps,
+  PopoverCloseOwnerState,
+  PopoverCloseSlots,
+  PopoverCloseSlotProps,
+} from './popover-close/popover-close.types';

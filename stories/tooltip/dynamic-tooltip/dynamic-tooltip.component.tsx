@@ -10,7 +10,14 @@ export function DynamicTooltip() {
       headline="Live allowance"
       title={<span>Additional baggage: {count} kg</span>}
       actions={
-        <Button variant="text" onClick={() => setCount((value) => value + 1)}>
+        <Button
+          variant="text"
+          slotProps={{
+            root: {
+              onClick: () => setCount((value) => value + 1),
+            },
+          }}
+        >
           Add a kilogram
         </Button>
       }

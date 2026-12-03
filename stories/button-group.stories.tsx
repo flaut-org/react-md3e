@@ -7,21 +7,24 @@ const frame: Decorator = (Story) => (
     <Story />
   </main>
 );
-
 const meta = {
   title: 'Components/ButtonGroup',
   component: ButtonGroup,
   tags: ['autodocs'],
   decorators: [frame],
   args: {
-    'aria-label': 'Appearance',
-    'defaultValue': 'light',
-    'children': (
+    defaultValue: 'light',
+    children: (
       <>
         <ButtonGroupButton value="light">Light</ButtonGroupButton>
         <ButtonGroupButton value="dark">Dark</ButtonGroupButton>
       </>
     ),
+    slotProps: {
+      root: {
+        'aria-label': 'Appearance',
+      },
+    },
   },
 } satisfies Meta<typeof ButtonGroup>;
 
@@ -31,4 +34,13 @@ export const Playground: Story = {};
 export const Standard: Story = { args: { variant: 'standard' } };
 export const Multiple: Story = { args: { selectionMode: 'multiple', defaultValue: ['light'] } };
 export const Disabled: Story = { args: { disabled: true } };
-export const RightToLeft: Story = { args: { dir: 'rtl' } };
+export const RightToLeft: Story = {
+  args: {
+    slotProps: {
+      root: {
+        'aria-label': 'Appearance',
+        'dir': 'rtl',
+      },
+    },
+  },
+};

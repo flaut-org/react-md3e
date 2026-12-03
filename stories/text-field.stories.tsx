@@ -38,7 +38,17 @@ export const WithAdornments: Story = {
     InputProps: { startAdornment: '€', endAdornment: 'EUR' },
   },
 };
-export const RightToLeft: Story = { args: { dir: 'rtl', label: 'الاسم', defaultValue: 'علي' } };
+export const RightToLeft: Story = {
+  args: {
+    label: 'الاسم',
+    defaultValue: 'علي',
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
+};
 
 function ControlledExample() {
   const [value, setValue] = useState('');

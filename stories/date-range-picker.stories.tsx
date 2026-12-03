@@ -16,7 +16,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const Playground: Story = {};
 export const SingleInput: Story = { args: { fieldType: 'single-input' } };
 export const MultiInput: Story = { args: { fieldType: 'multi-input' } };
@@ -37,7 +36,16 @@ export const Validation: Story = {
   },
 };
 export const Clearable: Story = { args: { defaultValue: ['2024-02-29', '2024-03-10'], clearable: true } };
-export const RightToLeft: Story = { args: { locale: 'ar-EG', dir: 'rtl' } };
+export const RightToLeft: Story = {
+  args: {
+    locale: 'ar-EG',
+    slotProps: {
+      root: {
+        dir: 'rtl',
+      },
+    },
+  },
+};
 
 function ControlledRange() {
   const [value, setValue] = useState<RangeCalendarValue<'iso'>>([null, null]);
@@ -69,8 +77,24 @@ function RangeForm() {
       }}
     >
       <DateRangePicker label="Travel dates" name="trip" required today="2024-02-29" />
-      <Button type="submit">Submit</Button>
-      <Button type="reset">Reset</Button>
+      <Button
+        slotProps={{
+          root: {
+            type: 'submit',
+          },
+        }}
+      >
+        Submit
+      </Button>
+      <Button
+        slotProps={{
+          root: {
+            type: 'reset',
+          },
+        }}
+      >
+        Reset
+      </Button>
       <output>{result}</output>
     </form>
   );

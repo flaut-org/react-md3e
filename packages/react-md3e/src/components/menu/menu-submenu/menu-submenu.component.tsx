@@ -1,93 +1,173 @@
 'use client';
 
-import { useContext, useId, useMemo } from 'react';
+import { createElement, useContext, useId, useState } from 'react';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
+import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { useRipple } from '../../../internal/hooks/use-ripple.hook';
-import { rippleSurface } from '../../../internal/ripple/ripple.styles';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
+import { createSlotElement, registerSlotComponent, slotRender } from '../../../internal/slots/render-slot-element';
+import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { MenuContext } from '../contexts/menu.context';
-import { MenuItemContent } from '../../menu-item-content/menu-item-content.component';
-import { menuItem, menuItemBody } from '../../menu-item-content/menu-item-content.styles';
+import { menuItem } from '../../menu-item-content/menu-item-content.styles';
+import { menuItemPresentation } from '../menu-item-control/menu-item-presentation';
 import { MenuPopup } from '../menu-popup/menu-popup.component';
 import { changeMenuOpen, menuTextValue } from '../menu.helpers';
 import { menuArrow } from '../menu.styles';
-import type { MenuSubmenuProps } from '../menu.types';
+import type { MenuSubmenuOwnerState, MenuSubmenuProps } from '../menu.types';
+import { nativeSubmenuTriggerProps } from './menu-submenu.helpers';
+import { SubmenuContextProvider } from './submenu-context-provider/submenu-context-provider.component';
 
-export function MenuSubmenu({
-  label,
-  leading,
-  textValue,
-  open,
-  defaultOpen,
-  onOpenChange,
-  onClose,
-  disabled = false,
-  loopFocus = true,
-  variant,
-  density,
-  ...props
-}: MenuSubmenuProps) {
+export function MenuSubmenu(inProps: MenuSubmenuProps) {
+  const { slots, slotProps, ...ownProps } = inProps;
+  const {
+    label,
+    leading,
+    textValue,
+    open,
+    defaultOpen,
+    onOpenChange,
+    onClose,
+    disabled = false,
+    loopFocus = true,
+    variant,
+    density,
+    layout = 'standard',
+    offset = 4,
+    collisionPadding = 8,
+    positionMethod = 'fixed',
+    keepMounted = true,
+    ...popupProps
+  } = ownProps;
   const parent = useContext(MenuContext);
   const id = useId();
-  const context = useMemo(
-    () => ({
-      variant: variant ?? parent.variant,
-      density: density ?? parent.density,
-      disabled: disabled || parent.disabled,
-    }),
-    [variant, density, disabled, parent],
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
+  const effectiveVariant = variant ?? parent.variant;
+  const effectiveDensity = density ?? parent.density;
+  const isDisabled = disabled || parent.disabled;
+  const ownerState: MenuSubmenuOwnerState = {
+    ...ownProps,
+    variant: effectiveVariant,
+    density: effectiveDensity,
+    disabled: isDisabled,
+    open: open ?? uncontrolledOpen,
+    loopFocus,
+    layout,
+    offset,
+    collisionPadding,
+    positionMethod,
+    keepMounted,
+  };
+  const { ref: rippleRef, handlers } = useRipple(isDisabled);
+  const triggerSlotProps = resolveSlotProps(slotProps?.trigger, ownerState);
+  const arrowProps = resolveSlotProps(slotProps?.arrow, ownerState);
+  const arrow = createSlotElement(
+    slots?.arrow ?? 'svg',
+    {
+      ...mergeSlotProps<'svg'>({ className: menuArrow }, arrowProps),
+      'data-md3-menu-arrow': '',
+      'viewBox': '0 0 20 20',
+      'aria-hidden': true,
+      'focusable': false,
+      'tabIndex': arrowProps?.tabIndex === undefined ? undefined : -1,
+    },
+    <path d="m7 5 5 5-5 5Z" />,
   );
-  const { ref: rippleRef, handlers } = useRipple(context.disabled);
-
-  return (
+  const presentation = menuItemPresentation({
+    ownerState,
+    children: label,
+    leading,
+    trailing: arrow,
+    slots: {
+      ...(slots?.content ? { content: slots.content } : {}),
+      ...(slots?.leadingIcon ? { leadingIcon: slots.leadingIcon } : {}),
+      ...(slots?.label ? { label: slots.label } : {}),
+      ...(slots?.trailing ? { trailing: slots.trailing } : {}),
+    },
+    slotProps: {
+      root: {
+        'aria-label': triggerSlotProps?.['aria-label'],
+        'aria-labelledby': triggerSlotProps?.['aria-labelledby'],
+        'aria-describedby': triggerSlotProps?.['aria-describedby'],
+      },
+      ...(slotProps?.content ? { content: slotProps.content } : {}),
+      ...(slotProps?.leadingIcon ? { leadingIcon: slotProps.leadingIcon } : {}),
+      ...(slotProps?.label ? { label: slotProps.label } : {}),
+      ...(slotProps?.trailing ? { trailing: slotProps.trailing } : {}),
+    },
+    generatedLabelId: `${id}-label`,
+    generatedDescriptionId: `${id}-description`,
+    rippleRef,
+  });
+  const triggerId = triggerSlotProps?.id ?? id;
+  const triggerProps = mergeSlotProps<'div'>(handlers, nativeSubmenuTriggerProps(triggerSlotProps));
+  const popupSlotProps = {
+    root: resolveSlotProps(slotProps?.root, ownerState),
+    backdrop: resolveSlotProps(slotProps?.backdrop, ownerState),
+    positioner: resolveSlotProps(slotProps?.positioner, ownerState),
+    paper: resolveSlotProps(slotProps?.paper, ownerState),
+    list: resolveSlotProps(slotProps?.list, ownerState),
+  };
+  const direction =
+    popupSlotProps.list?.dir ??
+    popupSlotProps.paper?.dir ??
+    popupSlotProps.positioner?.dir ??
+    popupSlotProps.root?.dir ??
+    triggerProps.dir;
+  const submenu = (
     <BaseMenu.SubmenuRoot
       open={open}
       defaultOpen={defaultOpen}
-      disabled={context.disabled}
+      disabled={isDisabled}
       loopFocus={loopFocus}
-      onOpenChange={(next, details) =>
-        changeMenuOpen(next, details, { disabled: context.disabled, onOpenChange, onClose })
-      }
+      onOpenChange={(next, details) => {
+        changeMenuOpen(next, details, { disabled: isDisabled, onOpenChange, onClose });
+
+        if (!details.isCanceled) {
+          setUncontrolledOpen(next);
+        }
+      }}
     >
       <BaseMenu.SubmenuTrigger
-        {...handlers}
-        id={id}
-        disabled={context.disabled}
+        {...mergeSlotProps<'div'>({ className: menuItem }, triggerProps)}
+        {...presentation.ariaProps}
+        id={triggerId}
+        dir={direction}
+        disabled={isDisabled}
         label={menuTextValue(label, textValue)}
-        className={menuItem}
+        nativeButton={slots?.trigger === 'button'}
         data-md3-menu-item=""
         data-md3-menu-submenu-trigger=""
+        render={slotRender(slots?.trigger ? createElement(slots.trigger) : undefined)}
       >
-        <span ref={rippleRef} className={rippleSurface} aria-hidden="true" />
-        <span className={menuItemBody} data-md3-menu-item-body="">
-          <MenuItemContent
-            leading={leading}
-            trailing={
-              <svg
-                className={menuArrow}
-                data-md3-menu-arrow=""
-                viewBox="0 0 20 20"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="m7 5 5 5-5 5Z" />
-              </svg>
-            }
-          >
-            {label}
-          </MenuItemContent>
-        </span>
+        {presentation.content()}
       </BaseMenu.SubmenuTrigger>
-      <MenuContext.Provider value={context}>
+      <SubmenuContextProvider variant={effectiveVariant} density={effectiveDensity} disabled={isDisabled}>
         <MenuPopup
-          {...props}
-          variant={context.variant}
-          density={context.density}
-          labelledBy={id}
+          {...popupProps}
+          direction={direction}
+          variant={effectiveVariant}
+          density={effectiveDensity}
+          layout={layout}
+          offset={offset}
+          collisionPadding={collisionPadding}
+          positionMethod={positionMethod}
+          keepMounted={keepMounted}
+          slots={slots}
+          slotProps={popupSlotProps}
+          labelledBy={triggerId}
           side="inline-end"
           align="start"
           nested
         />
-      </MenuContext.Provider>
+      </SubmenuContextProvider>
     </BaseMenu.SubmenuRoot>
   );
+
+  if (direction === 'ltr' || direction === 'rtl') {
+    return <DirectionProvider direction={direction}>{submenu}</DirectionProvider>;
+  }
+
+  return submenu;
 }
+
+registerSlotComponent(MenuSubmenu, 'paper');
