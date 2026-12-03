@@ -13,6 +13,10 @@ upward does not expose it from the package.
 
 The current library includes:
 
+Link has its own top-level `link/` owner with component, styles, types, public index and colocated
+tests. It reuses the shared public Typography owner for typography without duplicating its styles
+or adding a private copy. Link's consumer route owns its client demo and streamed server example.
+
 ```text
 src/components/
   surface/

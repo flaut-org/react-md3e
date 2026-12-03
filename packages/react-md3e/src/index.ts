@@ -353,6 +353,8 @@ export type {
 } from './components/search';
 
 export { Typography } from './components/typography';
+export { Link } from './components/link';
+export type { LinkProps, LinkUnderline, LinkOwnerState, LinkSlots, LinkSlotProps } from './components/link';
 export type {
   TypographyProps,
   TypographyVariant,

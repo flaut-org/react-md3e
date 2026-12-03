@@ -325,6 +325,11 @@ theme bundle. The shared typography helper expands paired CSS variable reference
 component JS receives no token table or generator. Per-style theme overrides preserve the existing
 baseline token names and add canonical emphasized prefixes. See [Typography](components/typography.md).
 
+Link composes Typography into one native anchor or explicitly selected root. The browser owns native
+navigation, keyboard activation and history; CSS owns theme colors, underline modes and focus-visible
+presentation. It adds no hooks or client boundary. Root and `/link` exports bring both components'
+compiled CSS through their ordinary import graph. See [Link](components/link.md).
+
 The homepage primitives add no runtime dependency. Skeleton and Divider are pure server presentation.
 Tooltip, Collapsible, ButtonGroup and Snackbar wrap Base UI interaction primitives. BottomSheet and
 SideSheet share the private top-level Sheet implementation because both use it. It owns sheet-panel/

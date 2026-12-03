@@ -93,6 +93,10 @@ and platform-specific adaptations are documented in the linked component notes.
 | [Toolbars](https://m3.material.io/components/toolbars/overview)                              |   ✅    | Supported                                                                     |
 | [Tooltips](https://m3.material.io/components/tooltips/overview)                              |   ✅    | Supported                                                                     |
 
+Web primitives also include [Typography](docs/components/typography.md) and
+[Link](docs/components/link.md). Link supplies native anchor navigation with Material 3 colors,
+inherited typography, underline modes and keyboard focus; it is a documented web adaptation.
+
 ## Motivation
 
 The primary motivation behind react-md3e is to provide a modern alternative to [@mui/material](https://github.com/mui/material-ui), addressing several long-standing limitations in both its design system and underlying architecture.

@@ -223,6 +223,7 @@ export default defineConfig({
         'divider': `${source}components/divider/index.ts`,
         'skeleton': `${source}components/skeleton/index.ts`,
         'typography': `${source}components/typography/index.ts`,
+        'link': `${source}components/link/index.ts`,
         'button': `${source}components/button/index.ts`,
         'icon-button': `${source}components/icon-button/index.ts`,
         'app-bar': `${source}components/app-bar/index.ts`,

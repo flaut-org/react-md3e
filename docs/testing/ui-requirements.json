@@ -958,5 +958,110 @@
         "title": "[SHS-003] autofocus preserves genuine interior sheet entry poses without scrolling the positioning viewport"
       }
     ]
+  },
+  {
+    "id": "LINK-001",
+    "component": "Link",
+    "description": "Native anchors preserve pointer and keyboard navigation with exactly one activation.",
+    "source": "docs/components/link.md",
+    "category": "functional",
+    "method": "Production Next fixture with real native input, computed styles, geometry, accessible names and diagnostic screenshots; complementary SSR/public-type/package checks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/link/tests/link.browser.spec.ts",
+        "title": "[LINK-001] native links navigate by keyboard and pointer with exactly one activation"
+      }
+    ]
+  },
+  {
+    "id": "LINK-002",
+    "component": "Link",
+    "description": "Underline modes and keyboard focus preserve geometry and avoid pointer-only focus rings.",
+    "source": "docs/components/link.md",
+    "category": "behavioral",
+    "method": "Production Next fixture with real native input, computed styles, geometry, accessible names and diagnostic screenshots; complementary SSR/public-type/package checks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/link/tests/link.browser.spec.ts",
+        "title": "[LINK-002] underline modes distinguish pointer hover and visible keyboard focus without layout movement"
+      }
+    ]
+  },
+  {
+    "id": "LINK-003",
+    "component": "Link",
+    "description": "Link colors and typography resolve from the nearest Material theme and surrounding text.",
+    "source": "docs/components/link.md",
+    "category": "visual",
+    "method": "Production Next fixture with real native input, computed styles, geometry, accessible names and diagnostic screenshots; complementary SSR/public-type/package checks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/link/tests/link.browser.spec.ts",
+        "title": "[LINK-003] nested Material themes and typography inheritance resolve from the nearest CSS scope"
+      }
+    ]
+  },
+  {
+    "id": "LINK-004",
+    "component": "Link",
+    "description": "Inline links wrap inside narrow enlarged RTL prose and keep complete accessible truncated text.",
+    "source": "docs/components/link.md",
+    "category": "layout",
+    "method": "Production Next fixture with real native input, computed styles, geometry, accessible names and diagnostic screenshots; complementary SSR/public-type/package checks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/link/tests/link.browser.spec.ts",
+        "title": "[LINK-004] inline links wrap with enlarged RTL prose and preserve complete truncated text"
+      }
+    ]
+  },
+  {
+    "id": "LINK-006",
+    "component": "Link",
+    "description": "Keyboard focus stays visible in light, dark, forced-color and reduced-motion states.",
+    "source": "docs/components/link.md",
+    "category": "accessibility",
+    "method": "Production Next fixture with real native input, computed styles, geometry, accessible names and diagnostic screenshots; complementary SSR/public-type/package checks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/link/tests/link.browser.spec.ts",
+        "title": "[LINK-006] keyboard focus remains visible in light dark forced-color and reduced-motion states"
+      }
+    ]
+  },
+  {
+    "id": "LINK-008",
+    "component": "Link",
+    "description": "Native anchors render styled without JavaScript and streamed RSC subpath imports retain typography.",
+    "source": "docs/components/link.md",
+    "category": "integration",
+    "method": "Production Next fixture with real native input, computed styles, geometry, accessible names and diagnostic screenshots; complementary SSR/public-type/package checks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/link/tests/link.browser.spec.ts",
+        "title": "[LINK-008] server anchors arrive styled without JavaScript and streamed subpath links retain typography"
+      }
+    ]
+  },
+  {
+    "id": "LINK-009",
+    "component": "Link",
+    "description": "Polymorphic native buttons and routing adapters retain root refs, disabled state and native form semantics.",
+    "source": "docs/components/link.md",
+    "category": "integration",
+    "method": "Production Next fixture with real native input, computed styles, geometry, accessible names and diagnostic screenshots; complementary SSR/public-type/package checks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/link/tests/link.browser.spec.ts",
+        "title": "[LINK-009] native button roots and custom adapters preserve refs disabled behavior and form semantics"
+      }
+    ]
   }
 ]
