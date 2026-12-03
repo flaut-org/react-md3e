@@ -1,5 +1,8 @@
 # Catalog slot verification
 
+The results below are the original migration record. The later [PR #169 CI follow-up](../testing/pr-169-ci.md)
+records the prepared visual reference changes, motion-test isolation and their separate verification.
+
 Verified on 2026-12-03 in the shared working tree. The migration covers all 77 existing public UI
 components, including composition parts. Each component had a separate implementation agent;
 three additional independent QA agents covered the 22 forms/action, 24 overlay and 31 layout parts.

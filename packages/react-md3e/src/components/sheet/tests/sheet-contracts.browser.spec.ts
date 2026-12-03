@@ -6,6 +6,9 @@ import { recordMotion } from '../../../../tests/browser/ui-quality/motion';
 import { expectSpatialConstraints } from '../../../../tests/browser/ui-quality/spatial';
 import type { SpatialConstraint, SpatialRecording } from '../../../../tests/browser/ui-quality/spatial';
 
+// Build the fixture once per worker; CI isolates strict native-frame sampling through one worker.
+test.describe.configure({ mode: 'default' });
+
 const fixture = fileURLToPath(new URL('./sheet-contracts.fixture.tsx', import.meta.url));
 const families = ['bottom', 'right', 'left'] as const;
 const replacements = ['default', 'intrinsic', 'forwarding'] as const;

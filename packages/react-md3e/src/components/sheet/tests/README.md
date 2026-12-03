@@ -30,3 +30,10 @@ The motion oracle requires physical poses inside 5%..95% of the journey in at le
 rejects endpoint jitter; merely counting distinct floating-point coordinates or checking a running
 CSS animation cannot demonstrate visible interpolation. Shared spatial assertions still enforce all
 native bounds and recording completeness/cadence. Screenshots are evidence, never approved baselines.
+
+The file uses default ordering to build its Vite fixture once per worker without making failures
+skip later scenarios. The main browser configuration follows Playwright's
+[single-worker CI recommendation](https://playwright.dev/docs/ci#workers): the existing eight
+bundler/shard jobs remain parallel, while each runner measures motion without competing browser tests.
+Local runs retain two workers; use `CI=1` or `--workers=1` to reproduce the CI scheduling policy.
+Native PNG captures, spatial bounds, interior-travel checks and the strict 50ms cadence limit remain.
