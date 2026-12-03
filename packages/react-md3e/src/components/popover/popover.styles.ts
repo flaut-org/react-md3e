@@ -44,7 +44,8 @@ const popupStyles = {
   "&[data-match-anchor-width='true']": { inlineSize: 'var(--anchor-width)' },
   "&[data-disable-padding='true']": { padding: 0 },
   '&[data-starting-style], &[data-ending-style]': { opacity: 0, transform: 'translateY(-4px) scale(0.98)' },
-  '&[data-instant]': { transition: 'none' },
+  // Interaction hints must not skip the panel's themed entry or dismissal motion.
+  "&[data-instant='trigger-change']": { transition: 'none' },
   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
   '@media (forced-colors: active)': { border: '1px solid CanvasText', backgroundColor: 'Canvas', color: 'CanvasText' },
 } satisfies StyleObject;

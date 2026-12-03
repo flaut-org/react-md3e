@@ -158,8 +158,13 @@ AppBar and Dialog.
 The surface uses surfaceContainerHigh/onSurface, bodyLarge typography, large themed corners
 (default 16px), a level-2-style shadow and a 16px inset. These choices are this library's MD3-token
 adaptation for a general anchored form panel; they do not claim an official Google Popover spec.
-Opacity uses the themed fast effects spring; scale/translation use fast spatial, compiled to CSS transitions. Reduced motion removes
-transitions; forced colors adds a system-color surface boundary.
+Opacity uses the themed fast effects spring (150ms); scale/translation use fast spatial (350ms),
+compiled to CSS transitions in both directions. The expressive scheme retains the spatial spring's
+small overshoot; the effects spring stays monotonic and is identical in both schemes. Alpha settles
+before spatial movement, so the two channels intentionally have different visible durations. Keyboard
+activation, Escape and focus-out dismissal retain these transitions. Base UI's instant interaction
+hints do not disable them; only its trigger-change positioning hint suppresses transitions. Reduced
+motion removes transitions; forced colors adds a system-color surface boundary.
 
 Popover and PopoverClose are client components for Base UI interaction and context. The trigger
 renders as server HTML; the portal contents mount in the browser after hydration, including when
@@ -198,3 +203,22 @@ Read on 2026-11-15:
 
 No upstream implementation source was copied. The custom panel layout/motion is independently
 implemented; the passenger example is application composition.
+
+Motion audit on 2026-12-04:
+
+- Official [AndroidX MotionScheme API](https://developer.android.com/reference/kotlin/androidx/compose/material3/MotionScheme)
+  describes spatial specs for shape/bounds and effects specs for color/alpha, with standard and
+  expressive schemes.
+- [AndroidX Menu.kt at 009564af4f3f92df06e213711cb5327ceabc4e47](https://github.com/androidx/androidx/blob/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Menu.kt#L1827)
+  applies FastSpatial to scale and FastEffects to alpha for both open and close. This adjacent
+  anchored-surface reference supports consistent spring roles, not an official standalone Popover
+  choreography or a requirement for equal perceived durations. No AndroidX implementation was copied.
+- Material's [motion physics overview](https://m3.material.io/styles/motion/overview/how-it-works)
+  and [specifications](https://m3.material.io/styles/motion/overview/specs) returned JavaScript-only
+  content to the audit's text reader. Their body text and Figma playback were not verified.
+
+The colocated motion regression builds a consumer of the distributed package and records actual
+Chromium animation/opacity/bounding-rectangle samples in both themes and schemes. It covers keyboard
+entry, Escape/close-action/outside/focus-out exit, native intermediate poses, anchored geometry,
+interruption/repetition, retained values and reduced-motion compact RTL. These checks do not claim
+physical velocity preservation or untested-browser/Figma parity.
