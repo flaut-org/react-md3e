@@ -191,8 +191,11 @@ export const textFieldInput = css`
   ${inputStyles}
 `;
 
+const labelSpatialMotion = 'var(--_field-label-spatial-motion)';
+const labelMotionStyles = { '--_field-label-spatial-motion': motion('spatial') } satisfies StyleObject;
 const labelStyles = {
   ...typography('bodyLarge'),
+  ...labelMotionStyles,
   position: 'absolute',
   gridColumn: '1 / span var(--_field-column)',
   gridRow: 1,
@@ -204,7 +207,7 @@ const labelStyles = {
   whiteSpace: 'nowrap',
   textOverflow: 'ellipsis',
   pointerEvents: 'none',
-  transition: `inset-block-start ${motion('spatial')}, inset-inline-start ${motion('spatial')}, transform ${motion('spatial')}, font-size ${motion('spatial')}, line-height ${motion('spatial')}, letter-spacing ${motion('spatial')}, color ${motion('effects')}`,
+  transition: `inset-block-start ${labelSpatialMotion}, inset-inline-start ${labelSpatialMotion}, transform ${labelSpatialMotion}, font-size ${labelSpatialMotion}, line-height ${labelSpatialMotion}, letter-spacing ${labelSpatialMotion}, color ${motion('effects')}`,
 } satisfies StyleObject;
 
 export const textFieldLabel = css`
