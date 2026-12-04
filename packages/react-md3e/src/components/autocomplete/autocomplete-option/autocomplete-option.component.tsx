@@ -14,6 +14,7 @@ export function AutocompleteOption<T>({
   index,
   label,
   disabled,
+  focusVisible,
   inputValue,
   renderOption,
 }: {
@@ -21,6 +22,7 @@ export function AutocompleteOption<T>({
   readonly index: number;
   readonly label: string;
   readonly disabled: boolean;
+  readonly focusVisible: boolean;
   readonly inputValue: string;
   readonly renderOption: AutocompleteProps<T>['renderOption'];
 }) {
@@ -35,7 +37,7 @@ export function AutocompleteOption<T>({
       className={menuItem}
       data-md3-menu-item=""
       render={(props, state) => {
-        const attributes = { ...props, 'data-focus-visible': state.highlighted ? '' : undefined };
+        const attributes = { ...props, 'data-focus-visible': state.highlighted && focusVisible ? '' : undefined };
         const element = (
           renderOption ? (
             renderOption(attributes, option, { selected: state.selected, inputValue, index })
