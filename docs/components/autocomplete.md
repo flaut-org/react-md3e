@@ -131,6 +131,17 @@ checkmark. Virtual focus keeps the shared 3px secondary focus ring while DOM foc
 These presentation components live at the top component level because both families use them;
 they are private and expose no new public API.
 
+Clear and popup actions follow the small standard IconButton presentation: 24px glyphs and a
+40px circular state layer inside each 48px native interaction target. Hover uses the local
+onSurfaceVariant foreground at 8%; focus and press use 10%. Targets do not overlap. The default
+56px single-line field leaves 8px above/below the painted circle and 8px at the trailing edge,
+mirrored in RTL. Tall/wrapping multiple-selection fields retain their own layout and centered action
+targets. Native action-slot wrappers inherit this presentation; library Button/IconButton replacements
+retain their own state layers. Consumer classes/styles and primitive event/ref forwarding remain valid.
+Finite hover effects use the shared effects spring, reduced motion removes them, and forced colors
+retain system glyph/focus colors. This is a web composition of the documented TextField/IconButton
+measurements, not a new Material-specific autocomplete anatomy or Figma parity claim.
+
 The menu stays aligned to the field width, including full-width fields wider than Menu's usual
 280px maximum. Its surface scrolls within 480px and the available viewport, and keyboard navigation
 scrolls the highlighted result into view. Text roles, shapes, RTL, light/dark and nested themes inherit
@@ -186,6 +197,18 @@ No MUI/AndroidX implementation was copied; Figma parity is not claimed. This fir
 has no freeSolo/create-option mode, grouped/virtualized results, public Chip API or full MUI prop/slot
 compatibility. Those need separate behavior/design work; unsupported props
 are rejected by TypeScript.
+
+Action controls rechecked on 2026-12-04: the documented small standard IconButton's 40px visual /
+48px interaction measurements are adapted into the existing TextField adornment. Hover (0.08),
+focus (0.1) and press (0.1) alpha follow
+[AndroidX StateTokens.kt v0_210 at revision 89d9aa6a5b9fc6e4847002be42f3c6891b091c9e](https://android.googlesource.com/platform/frameworks/support/+/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/StateTokens.kt?format=TEXT).
+The versioned source was decoded and inspected; only numerical state data is used. The 8px trailing
+paint inset is a web composition of the 56px field, 40px circle and 48px target, not a separate
+official Autocomplete token.
+
+The shared TextField label stores its repeated spatial timing once in a private CSS variable on
+the label itself. The same six transition properties and their theme/reduced-motion behavior are
+preserved while avoiding duplicate compiled spring fallbacks in the Autocomplete consumer CSS.
 
 ## Focus and Escape migration options
 

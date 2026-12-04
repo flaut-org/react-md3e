@@ -915,6 +915,96 @@
     ]
   },
   {
+    "id": "ACA-001",
+    "component": "Autocomplete",
+    "description": "Default single-line Autocomplete actions paint 40px containers with equal block/trailing insets while retaining disjoint contained 48px native targets and 24px glyphs in both field variants, themes and directions.",
+    "source": "docs/components/autocomplete.md#theme-motion-and-server-behavior",
+    "category": "layout",
+    "method": "Actual field/hit/glyph rectangles and painted-layer geometry after real hover in filled/outlined light/dark LTR/RTL consumers, with viewed native screenshots.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-actions.browser.spec.ts",
+        "title": "[ACA-001] autocomplete actions balance painted insets with disjoint contained hit targets"
+      }
+    ]
+  },
+  {
+    "id": "ACA-002",
+    "component": "Autocomplete",
+    "description": "Clear and popup actions use the local standard onSurfaceVariant foreground with an eight-percent hover state layer on a transparent root, including rounded filled field composition.",
+    "source": "docs/components/icon-button.md#measurements-and-theme",
+    "category": "visual",
+    "method": "Real hover on both controls, resolved local theme foreground/state-layer color and opacity, light/dark rounded-filled screenshots actually viewed.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-actions.browser.spec.ts",
+        "title": "[ACA-002] autocomplete action hover uses its local standard foreground at eight percent"
+      }
+    ]
+  },
+  {
+    "id": "ACA-003",
+    "component": "Autocomplete",
+    "description": "Compatible native action-slot replacements retain button types, input focus, popup/clear behavior, single event delivery and no accidental surrounding-form submission.",
+    "source": "docs/slots/autocomplete.md",
+    "category": "integration",
+    "method": "Real popup activation, Escape and clear through forwarded native slots with exact consumer/selection/submission counts and selected value.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-actions.browser.spec.ts",
+        "title": "[ACA-003] forwarded autocomplete action slots keep native events and form semantics"
+      }
+    ]
+  },
+  {
+    "id": "ACA-004",
+    "component": "Autocomplete",
+    "description": "Narrow, RTL/larger-text and wrapping multiple-selection fields retain separate contained 48px actions without introducing field overflow or losing popup/clear operability.",
+    "source": "docs/components/autocomplete.md#theme-motion-and-server-behavior",
+    "category": "responsive",
+    "method": "320px viewport, long value, wrapping chips and RTL larger type; native bounds, overflow, real toggle/clear actions and viewed screenshots.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-actions.browser.spec.ts",
+        "title": "[ACA-004] narrow and wrapping autocomplete fields keep action targets contained and separate"
+      }
+    ]
+  },
+  {
+    "id": "ACA-005",
+    "component": "Autocomplete",
+    "description": "Hover state-layer effects remain monotonic and bounded while actual native action/glyph rectangles stay fixed and contained; reduced motion removes finite interpolation.",
+    "source": "docs/motion.md#component-mapping",
+    "category": "motion",
+    "method": "Shared native rAF/spatial recording with five samples and100ms maximum gap, opacity trajectory, native normal/reduced intermediate screenshots actually viewed.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-actions.browser.spec.ts",
+        "title": "[ACA-005] native hover effects keep action and glyph bounds fixed through normal and reduced motion"
+      }
+    ]
+  },
+  {
+    "id": "ACA-006",
+    "component": "Autocomplete",
+    "description": "Forced-color and emulated-touch action activation retains input focus, visible native glyphs, correct selected values and single forwarded callbacks without form submission.",
+    "source": "docs/slots/autocomplete.md",
+    "category": "accessibility",
+    "method": "Forced-color real clicks and viewed image plus separate touch-enabled context using native taps, selection and exact callback counts.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-actions.browser.spec.ts",
+        "title": "[ACA-006] emulated touch and forced-color actions retain focus and native selection behavior"
+      }
+    ]
+  },
+  {
     "id": "PCF-002",
     "component": "DatePicker/DateRangePicker",
     "description": "Explicit fullscreen modal pickers occupy the complete viewport surface even with week-number columns and compatible paper replacements; embedded calendar targets remain complete.",

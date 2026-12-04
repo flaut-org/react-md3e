@@ -1,5 +1,5 @@
 import { css } from '@linaria/core';
-import { color, typography } from '../../styles/theme-tokens';
+import { color, motion, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 
 const rootStyles = {
@@ -64,24 +64,58 @@ export const autocompleteStatus = css`
 `;
 
 const actionStyles = {
+  'position': 'relative',
   'display': 'inline-flex',
   'alignItems': 'center',
   'justifyContent': 'center',
   'boxSizing': 'border-box',
+  'flexShrink': 0,
   'inlineSize': 48,
   'blockSize': 48,
-  'marginInline': -8,
+  'margin': 0,
   'border': 0,
   'borderRadius': '50%',
-  'padding': 12,
+  'padding': 0,
   'background': 'transparent',
-  'color': 'inherit',
+  'color': color('onSurfaceVariant'),
   'cursor': 'pointer',
-  '& svg': { inlineSize: 24, blockSize: 24, fill: 'none', stroke: 'currentColor', strokeWidth: 2 },
+  'touchAction': 'manipulation',
+  'WebkitTapHighlightColor': 'transparent',
+  // TextField reserves 16px at the end; a 4px hit inset plus the inner 4px gives balanced 8px paint insets.
+  '&:last-child': { marginInlineEnd: -12 },
+  '& svg': {
+    position: 'relative',
+    inlineSize: 24,
+    blockSize: 24,
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 2,
+  },
+  // Library replacements keep their own state-layer presentation; compatible native wrappers inherit this one.
+  '&:not([data-md3-button], [data-md3-icon-button])::before': {
+    content: "''",
+    position: 'absolute',
+    inset: 4,
+    borderRadius: 'inherit',
+    backgroundColor: 'currentColor',
+    opacity: 0,
+    pointerEvents: 'none',
+    transition: `opacity ${motion('effects')}`,
+  },
   '&:focus-visible': { outline: `3px solid ${color('secondary')}`, outlineOffset: -3 },
+  '&:focus-visible::before, &:active:not(:disabled)::before': { opacity: 0.1 },
   '&:disabled': { cursor: 'default', opacity: 0.38 },
   '@media (hover: hover)': {
-    '&:hover:not(:disabled)': { backgroundColor: `color-mix(in srgb, ${color('onSurface')} 8%, transparent)` },
+    '&:hover:not(:disabled):not(:focus-visible)::before': { opacity: 0.08 },
+    '&:hover:active:not(:disabled)::before': { opacity: 0.1 },
+  },
+  '@media (prefers-reduced-motion: reduce)': {
+    '&:not([data-md3-button], [data-md3-icon-button])::before': { transition: 'none' },
+  },
+  '@media (forced-colors: active)': {
+    'color': 'ButtonText',
+    '&:disabled': { color: 'GrayText', opacity: 1 },
+    '&:focus-visible': { outlineColor: 'Highlight' },
   },
 } satisfies StyleObject;
 
