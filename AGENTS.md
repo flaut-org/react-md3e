@@ -103,6 +103,25 @@ changing the package. Treat the user's current instructions as the source of tas
 - Charts and a complete icon package are later work. Existing calendar behavior may stay in the
   application; adding React Aria to this library is not part of the agreed foundation.
 
+## Git branches and commits
+
+- New task branches must use `feat/<short-kebab-case-description>` for new functionality or
+  `fix/<short-kebab-case-description>` for corrections, including CI/tooling fixes. Do not create
+  task branches with `agents/`, `codex/`, `feature/`, `bugfix/`, or an untyped name. The default
+  branch and automation-owned release branches such as `changeset-release/main` keep their names.
+- Commits you author must follow Conventional Commits: `<type>[optional scope][!]: <summary>`.
+  Use `feat: ...` for new functionality and `fix: ...` for corrections; the type must describe
+  the actual change. Other conventional types such as `docs`, `test`, `ci`, `build`, `refactor`,
+  `perf`, and `chore` are for their corresponding maintenance work, not substitutes for `feat` or `fix`.
+- PR titles follow the same convention because squash merges may use them as commit subjects.
+  For feature/fix work, keep the branch prefix, primary commit type and PR title consistent.
+  For example: `fix/playwright-ci-runtime` and `fix(ci): reuse the preinstalled Playwright runtime`.
+- Mark breaking changes with `!` and a `BREAKING CHANGE:` footer explaining the incompatibility
+  and migration; do not invent a `breaking:` commit type or `breaking/` branch prefix.
+- Branch names and commit types do not replace Changesets. Published-package changes still need
+  their own changeset: `minor` for additive features, `patch` for fixes and `major` for breaking
+  changes. Documentation-, test- and internal-tooling-only changes need no changeset.
+
 ## Formatting and linting
 
 - `.prettierrc.yaml` is the formatting source of truth. Preserve the user's complete configuration,
