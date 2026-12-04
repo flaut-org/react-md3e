@@ -1,5 +1,28 @@
 # @flaut-travel/react-md3e
 
+## 1.0.0-alpha.5
+
+### Minor Changes
+
+- 575650c: Add a server-compatible Link with native anchor navigation, theme-aware Material 3 typography and colors, underline modes, keyboard focus, polymorphic roots and explicit native slot props. Export Link from the package root and `/link` with automatic precompiled CSS and a compatibility stylesheet entry.
+
+### Patch Changes
+
+- a89caaa: Balance Autocomplete clear and popup actions with 40px painted state layers inside separate 48px
+  interaction targets. Use the local onSurfaceVariant foreground for subtle hover feedback and align
+  the trailing inset with the vertical insets, including RTL layouts.
+
+  Deduplicate the existing TextField label spring timing in compiled CSS while preserving all
+  transition properties, theme inheritance and reduced-motion behavior.
+
+- 7f3e17d: Preserve Popover's themed entry and exit transitions for keyboard activation, Escape and focus-out dismissal instead of instantly hiding the panel.
+- dab2afd: Keep Autocomplete option focus frames exclusive to keyboard navigation and automatic highlighting.
+  Pointer hover retains its state layer without moving the keyboard active descendant, and clicking
+  still selects the hovered option.
+- 3dd2688: Keep AppBar colors synchronized with theme changes without a delayed background
+  transition or a return to the previous scheme. Preserve the themed effects
+  transition between resting and scrolled surfaces.
+
 ## 1.0.0-alpha.4
 
 ### Major Changes
