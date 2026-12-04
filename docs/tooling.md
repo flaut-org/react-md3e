@@ -118,6 +118,11 @@ real requestAnimationFrame/ResizeObserver frames, then resume their remaining du
 native animation-end unmount and focus handoff. Existing curve, geometry and opacity tolerances stay
 unchanged. The local `test:bundlers` command runs the full browser suite against Webpack, matching CI.
 
+Ripple geometry assertions use the feedback layer's local layout dimensions. Map pointer coordinates
+from visual bounds into that space before checking the farthest-corner radius: `clientWidth` rounds
+fractional widths, while `boundingBox()` retains them and includes transforms. RIP-003 exercises a
+fixed fractional surface with and without nonuniform scaling; see the [PR #170 investigation](testing/pr-170-ci.md).
+
 ## CI job graph
 
 [CI](../.github/workflows/ci.yml) runs on main pushes, pull requests and manual dispatches. It is also

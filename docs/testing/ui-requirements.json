@@ -533,6 +533,21 @@
     ]
   },
   {
+    "id": "RIP-003",
+    "component": "Button",
+    "description": "Fractional and nonuniformly scaled ripple surfaces preserve the native pointer origin and the farthest-corner radius in local layout coordinates.",
+    "source": "docs/components/button.md#ripple",
+    "category": "behavioral",
+    "method": "Real pointer input on fixed fractional dimensions, native ink bounding-rectangle centers, independently known layout dimensions and strict diameter assertions before release cleanup.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/internal/hooks/tests/use-ripple.browser.spec.ts",
+        "title": "[RIP-003] fractional and scaled surfaces keep the ripple centered on the pointer with a farthest-corner radius"
+      }
+    ]
+  },
+  {
     "id": "TPS-001",
     "component": "ThemeProvider",
     "description": "Native and forwarding root slots retain generated CSS scope classes, token/style overrides, protected theme attributes and nested scopes in server HTML before hydration.",

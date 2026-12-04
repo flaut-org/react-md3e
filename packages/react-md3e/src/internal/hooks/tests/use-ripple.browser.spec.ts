@@ -41,13 +41,24 @@ test('[RIP-001] pointer ripple grows from the press position, survives a hold, a
   await expect(ink).toHaveCount(1);
   await expect(ink).toHaveCSS('animation-duration', '0.45s');
 
-  const origin = await ink.evaluate((element) => ({
-    x: parseFloat((element as HTMLElement).style.getPropertyValue('--_ripple-start-x')),
-    size: parseFloat((element as HTMLElement).style.getPropertyValue('--_ripple-size')),
-  }));
+  const origin = await ink.evaluate((element) => {
+    const { style } = element as HTMLElement;
+    const surface = element.parentElement!;
 
-  expect(origin.x + origin.size / 2).toBeCloseTo(12, 0);
-  expect(origin.size).toBeCloseTo(2 * Math.hypot(box.width - 12, box.height / 2), 0);
+    return {
+      x: parseFloat(style.getPropertyValue('--_ripple-start-x')),
+      y: parseFloat(style.getPropertyValue('--_ripple-start-y')),
+      size: parseFloat(style.getPropertyValue('--_ripple-size')),
+      width: surface.clientWidth,
+      height: surface.clientHeight,
+    };
+  });
+  // The disk uses layout pixels; fractional visual bounds must be mapped into that space.
+  const expectedX = (12 * origin.width) / box.width;
+
+  expect(origin.x + origin.size / 2).toBeCloseTo(expectedX, 0);
+  expect(origin.y + origin.size / 2).toBeCloseTo(origin.height / 2, 0);
+  expect(origin.size).toBeCloseTo(2 * Math.hypot(origin.width - expectedX, origin.height / 2), 0);
   await expect(ink).toHaveCSS('filter', 'blur(20px)');
 
   const initialWidth = await growthStart.evaluate(({ width }) => width);
@@ -70,6 +81,52 @@ test('[RIP-001] pointer ripple grows from the press position, survives a hold, a
   await expect(ink).toHaveCount(0);
   await expect(page.getByTestId('click-count')).toHaveText('3');
   expect(await page.locator('style').count()).toBe(styleCount);
+});
+
+test('[RIP-003] fractional and scaled surfaces keep the ripple centered on the pointer with a farthest-corner radius', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  const button = page.getByRole('button', { name: 'Count clicks', exact: true });
+  const ink = button.locator(inkSelector);
+
+  for (const transform of ['none', 'scale(0.75, 1.25)']) {
+    await button.evaluate((element, value) => {
+      Object.assign((element as HTMLElement).style, {
+        inlineSize: '165.578125px',
+        blockSize: '40.375px',
+        transform: value,
+        transformOrigin: 'top left',
+      });
+    }, transform);
+    await button.scrollIntoViewIfNeeded();
+
+    const box = (await button.boundingBox())!;
+    const point = { x: box.x + box.width * 0.2, y: box.y + box.height * 0.7 };
+
+    await page.mouse.move(point.x, point.y);
+    await page.mouse.down();
+    await expect(ink).toHaveCount(1);
+
+    const geometry = await ink.evaluate((element) => ({
+      size: parseFloat((element as HTMLElement).style.getPropertyValue('--_ripple-size')),
+      width: element.parentElement!.clientWidth,
+      height: element.parentElement!.clientHeight,
+    }));
+    const rendered = (await ink.boundingBox())!;
+
+    // CSSOM rounds these fractional layout dimensions to 166×40, independently of the transform.
+    expect(geometry.width).toBe(166);
+    expect(geometry.height).toBe(40);
+    expect(geometry.size).toBeCloseTo(2 * Math.hypot(166 * 0.8, 40 * 0.7), 0);
+    expect(rendered.x + rendered.width / 2).toBeCloseTo(point.x, 0);
+    expect(rendered.y + rendered.height / 2).toBeCloseTo(point.y, 0);
+    await page.mouse.up();
+    await expect(ink).toHaveCount(0);
+  }
+
+  await expect(page.getByTestId('click-count')).toHaveText('2');
 });
 
 test('[RIP-002] ripple growth measurement starts at insertion even when the test driver observes it late', async ({
