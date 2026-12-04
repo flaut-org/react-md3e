@@ -8,6 +8,9 @@ const collapse = 'var(--_app-bar-collapse, 0)';
 const labelSelector = '& > [data-md3-app-bar-content] > [data-md3-app-bar-label]';
 const labelTransition = `inset-inline-start ${motion('spatial', 'default')}, inset-inline-end ${motion('spatial', 'default')}, bottom ${motion('spatial', 'default')}, transform ${motion('spatial', 'default')}`;
 const typeTransition = `font-size ${motion('spatial', 'default')}, line-height ${motion('spatial', 'default')}, letter-spacing ${motion('spatial', 'default')}, font-weight ${motion('spatial', 'default')}`;
+const surfaceProgress = 'var(--md3e-app-bar-surface-progress)';
+const surfaceFill = `color-mix(in srgb, ${color('surface')}, ${color('surfaceContainer')} calc(${surfaceProgress} * 100%))`;
+const surfaceTransition = `--md3e-app-bar-surface-progress ${motion('effects')}, box-shadow ${motion('effects')}`;
 
 function collapsingType(compact: ReturnType<typeof typography>) {
   return {
@@ -32,6 +35,8 @@ function expandedType(role: 'headlineMedium' | 'displaySmall' | 'labelLarge' | '
 }
 
 const rootStyles = {
+  '@property --md3e-app-bar-surface-progress': { syntax: '"<number>"', inherits: 'false', initialValue: 0 },
+  '--md3e-app-bar-surface-progress': '0',
   '--_app-bar-height': '64px',
   'display': 'flex',
   'flexDirection': 'column',
@@ -40,17 +45,18 @@ const rootStyles = {
   'minInlineSize': 0,
   'minBlockSize': 'var(--_app-bar-height)',
   'borderRadius': 0,
-  'backgroundColor': color('surface'),
+  // Only the scroll blend animates; scheme-dependent colors update with the surrounding theme.
+  'backgroundColor': surfaceFill,
   'color': color('onSurface'),
-  'transition': `background-color ${motion('effects')}, box-shadow ${motion('effects')}`,
+  'transition': surfaceTransition,
   "&[data-position='static']": { position: 'static' },
   "&[data-position='relative']": { position: 'relative' },
   "&[data-position='sticky']": { position: 'sticky', insetBlockStart: 0, zIndex: 1100 },
   "&[data-position='fixed']": { position: 'fixed', insetBlockStart: 0, insetInline: 0, zIndex: 1100 },
   "&[data-position='absolute']": { position: 'absolute', insetBlockStart: 0, insetInline: 0, zIndex: 1100 },
   "&[data-scrolled='true']": {
-    backgroundColor: color('surfaceContainer'),
-    boxShadow: `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 2px 6px color-mix(in srgb, ${color('shadow')} 15%, transparent)`,
+    '--md3e-app-bar-surface-progress': '1',
+    'boxShadow': `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 2px 6px color-mix(in srgb, ${color('shadow')} 15%, transparent)`,
   },
   "&[data-variant='mediumFlexible']": { '--_app-bar-height': '112px' },
   "&[data-variant='largeFlexible']": { '--_app-bar-height': '120px' },
@@ -115,7 +121,7 @@ const rootStyles = {
   "&[data-collapsed='true'] [data-md3-app-bar-title]": { fontFamily: compactTitle.fontFamily },
   "&[data-collapsed='true'] [data-md3-app-bar-subtitle]": { fontFamily: compactSubtitle.fontFamily },
   "&[data-settling='true']": {
-    'transition': `block-size ${motion('spatial', 'default')}, transform ${motion('spatial', 'default')}, background-color ${motion('effects')}, box-shadow ${motion('effects')}`,
+    'transition': `block-size ${motion('spatial', 'default')}, transform ${motion('spatial', 'default')}, ${surfaceTransition}`,
     [labelSelector]: { transition: labelTransition },
     '& > [data-md3-app-bar-content] > [data-md3-app-bar-row]': {
       transition: `min-block-size ${motion('spatial', 'default')}`,

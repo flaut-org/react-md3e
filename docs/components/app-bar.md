@@ -76,6 +76,13 @@ The resting container uses surface, title/navigation use onSurface, and subtitle
 icons use onSurfaceVariant. `scrolled` changes the container to surfaceContainer and elevation level 2. Typography, colors, nested modes, and custom font families come from ThemeProvider. Background
 and elevation transitions respect reduced motion; forced colors retain a visible boundary.
 
+Theme changes update AppBar colors with the rest of the scope, without a separate
+background-color fade. A registered numeric scroll blend retains the fast effects
+transition between surface and surfaceContainer. The background color blends both
+roles from the current theme on every frame; no previous-scheme color is retained.
+Native root background styles still override that color normally. Forced colors,
+scroll settling and the server boundary are unchanged.
+
 ## Scroll and positioning
 
 ```tsx
