@@ -38,6 +38,14 @@ test('collapsing preserves the icon and accessible label and animates back on ex
   await expect(fab).toHaveCSS('width', '56px');
   await expect(fab).toHaveCSS('height', '56px');
   await expect(fab.locator('svg')).toHaveCSS('width', '24px');
+  await fab.evaluate(async (element) => {
+    await Promise.all(
+      element
+        .getAnimations({ subtree: true })
+        .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+        .map((animation) => animation.finished),
+    );
+  });
 
   const bounds = (await fab.boundingBox())!;
   const icon = (await fab.locator('svg').boundingBox())!;
