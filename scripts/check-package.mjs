@@ -140,6 +140,7 @@ const skeletonUrl = new URL('../packages/react-md3e/dist/node/skeleton.js', impo
 const badgeUrl = new URL('../packages/react-md3e/dist/node/badge.js', import.meta.url).href;
 const dividerUrl = new URL('../packages/react-md3e/dist/node/divider.js', import.meta.url).href;
 const typographyUrl = new URL('../packages/react-md3e/dist/node/typography.js', import.meta.url).href;
+const linkUrl = new URL('../packages/react-md3e/dist/node/link.js', import.meta.url).href;
 const surfaceUrl = new URL('../packages/react-md3e/dist/node/surface.js', import.meta.url).href;
 const shapeUrl = new URL('../packages/react-md3e/dist/node/shape.js', import.meta.url).href;
 const loadingIndicatorUrl = new URL('../packages/react-md3e/dist/node/loading-indicator.js', import.meta.url).href;
@@ -168,7 +169,7 @@ execFileSync(
     '--conditions=react-server',
     '--input-type=module',
     '--eval',
-    `await import(${JSON.stringify(badgeUrl)}); await import(${JSON.stringify(loadingIndicatorUrl)}); await import(${JSON.stringify(progressIndicatorUrl)}); await import(${JSON.stringify(skeletonUrl)}); await import(${JSON.stringify(dividerUrl)}); await import(${JSON.stringify(typographyUrl)}); await import(${JSON.stringify(surfaceUrl)}); await import(${JSON.stringify(shapeUrl)}); await import(${JSON.stringify(cardUrl)}); await import(${JSON.stringify(staticListUrl)}); await import(${JSON.stringify(selectionIndicatorUrl)}); await import(${JSON.stringify(appBarUrl)}); await import(${JSON.stringify(dialogContentUrl)}); await import(${JSON.stringify(dialogActionsUrl)}); await import(${JSON.stringify(providerUrl)}); await import('@flaut-travel/react-md3e/theme');`,
+    `await import(${JSON.stringify(badgeUrl)}); await import(${JSON.stringify(loadingIndicatorUrl)}); await import(${JSON.stringify(progressIndicatorUrl)}); await import(${JSON.stringify(skeletonUrl)}); await import(${JSON.stringify(dividerUrl)}); await import(${JSON.stringify(typographyUrl)}); await import(${JSON.stringify(linkUrl)}); await import(${JSON.stringify(surfaceUrl)}); await import(${JSON.stringify(shapeUrl)}); await import(${JSON.stringify(cardUrl)}); await import(${JSON.stringify(staticListUrl)}); await import(${JSON.stringify(selectionIndicatorUrl)}); await import(${JSON.stringify(appBarUrl)}); await import(${JSON.stringify(dialogContentUrl)}); await import(${JSON.stringify(dialogActionsUrl)}); await import(${JSON.stringify(providerUrl)}); await import('@flaut-travel/react-md3e/theme');`,
   ],
   { cwd: workspaceRoot, stdio: 'pipe' },
 );
@@ -234,6 +235,7 @@ for (const name of [
   'shape',
   'card',
   'typography',
+  'link',
   'skeleton',
   'divider',
   'loading-indicator',

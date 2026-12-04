@@ -116,6 +116,7 @@ The [machine-readable inventory](components.json) also drives the built declarat
 | [Search](search.md)                         | `root`              |
 | [SearchBar](search-bar.md)                  | `root`              |
 | [Typography](typography.md)                 | `root`              |
+| [Link](link.md)                             | `root`              |
 | [Skeleton](skeleton.md)                     | `root`              |
 | [Divider](divider.md)                       | `root`              |
 | [Tooltip](tooltip.md)                       | `tooltip`           |

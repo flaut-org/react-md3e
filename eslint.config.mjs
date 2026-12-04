@@ -107,6 +107,19 @@ export default defineConfig(
     rules: reactHooks.configs.recommended.rules,
   },
   {
+    name: 'react-md3e/link-native-slots',
+    files: [
+      'apps/next-fixture/app/links/**/*.tsx',
+      'stories/link.stories.tsx',
+      'packages/react-md3e/src/components/link/tests/*.types.tsx',
+    ],
+    rules: {
+      // Airbnb assumes every Link has a top-level href; this library puts native href in its root slot.
+      // Continue checking native <a> elements. Link's nested attributes/semantics have browser/type coverage.
+      'jsx-a11y/anchor-is-valid': ['error', { components: [], aspects: ['noHref', 'invalidHref', 'preferButton'] }],
+    },
+  },
+  {
     name: 'react-md3e/workspace-dependencies',
     files: ['**/*.{js,mjs,ts,tsx}'],
     rules: {

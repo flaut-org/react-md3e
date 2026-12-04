@@ -1,8 +1,11 @@
 import { DateField } from '@flaut-travel/react-md3e/date-field';
-import { DateRangeField } from '@flaut-travel/react-md3e/date-range-field';
-import { DatePicker } from '@flaut-travel/react-md3e/date-picker';
-import { DateRangePicker } from '@flaut-travel/react-md3e/date-range-picker';
+import { Link } from '@flaut-travel/react-md3e/link';
 import type {
+  LinkProps,
+  LinkOwnerState,
+  LinkSlotProps,
+  LinkSlots,
+  LinkUnderline,
   DatePickerProps,
   DateRangePickerProps,
   DateFieldProps,
@@ -61,6 +64,9 @@ import type {
   NavigationItemLinkProps,
   NavigationValue,
 } from '@flaut-travel/react-md3e';
+import { DateRangeField } from '@flaut-travel/react-md3e/date-range-field';
+import { DatePicker } from '@flaut-travel/react-md3e/date-picker';
+import { DateRangePicker } from '@flaut-travel/react-md3e/date-range-picker';
 import { Calendar, CalendarDay } from '@flaut-travel/react-md3e/calendar';
 import { RangeCalendar } from '@flaut-travel/react-md3e/range-calendar';
 import { Skeleton } from '@flaut-travel/react-md3e/skeleton';
@@ -404,3 +410,14 @@ export const dateRangeFieldProps: DateRangeFieldProps = { fieldType: 'multi-inpu
 export const datePickerProps: DatePickerProps = { variant: 'modal', defaultMode: 'input' };
 export const dateRangePickerProps: DateRangePickerProps = { calendars: 3, variant: 'docked' };
 export const datePickerParts = [DateField, DateRangeField, DatePicker, DateRangePicker];
+export const linkComponent = Link;
+export const linkUnderline: LinkUnderline = 'hover';
+export const linkSlots: LinkSlots = { root: 'a' };
+export const linkSlotProps: LinkSlotProps = {
+  root: (state) => {
+    const owner: LinkOwnerState = state;
+
+    return { href: '/trips', title: owner.underline };
+  },
+};
+export const linkProps: LinkProps = { underline: linkUnderline, slots: linkSlots, slotProps: linkSlotProps };

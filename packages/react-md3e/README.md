@@ -159,6 +159,12 @@ its emphasized counterpart independently of HTML semantics through component. It
 server-compatible with precompiled CSS, inherited/theme-role colors, logical alignment and noWrap.
 createTheme supports all 30 styles and independent per-role font/metric overrides.
 
+Link is exported from the root and `/link`. It renders a native anchor with theme-primary color,
+inherited typography, always/hover/none underline modes and visible keyboard focus. It remains
+server-compatible and supports polymorphic roots. Native href, target, rel, events and ref belong
+in slotProps.root. MD3 typography roles replace MUI's MD2 aliases; no Emotion sx or theme context is
+required. See the repository's Link documentation for the intentional compatibility differences.
+
 Skeleton and Divider remain server-compatible; Tooltip, Collapsible, ButtonGroup/ButtonGroupButton,
 BottomSheet, SideSheet and Snackbar compose Base UI behavior. Each is available from the root and
 its kebab-case subpath. Button supports loading and native/custom link components. Autocomplete

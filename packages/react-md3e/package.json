@@ -201,6 +201,14 @@
       "import": "./dist/typography.js",
       "default": "./dist/typography.js"
     },
+    "./link": {
+      "types": "./dist/components/link/index.d.ts",
+      "module": "./dist/link.js",
+      "browser": "./dist/link.js",
+      "node": "./dist/node/link.js",
+      "import": "./dist/link.js",
+      "default": "./dist/link.js"
+    },
     "./skeleton": {
       "types": "./dist/components/skeleton/index.d.ts",
       "module": "./dist/skeleton.js",
@@ -326,6 +334,7 @@
     "./shape/styles.css": "./dist/shape.css",
     "./search/styles.css": "./dist/search.css",
     "./typography/styles.css": "./dist/typography.css",
+    "./link/styles.css": "./dist/link.css",
     "./skeleton/styles.css": "./dist/skeleton.css",
     "./divider/styles.css": "./dist/divider.css",
     "./tooltip/styles.css": "./dist/tooltip.css",
