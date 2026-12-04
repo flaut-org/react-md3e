@@ -876,6 +876,66 @@
     ]
   },
   {
+    "id": "PPM-001",
+    "component": "Popover",
+    "description": "Escape dismissal retains the inherited effects and spatial exit instead of instantly removing the surface; keyboard focus returns to the trigger.",
+    "source": "docs/components/popover.md#theme-appearance-and-server-boundary",
+    "category": "motion",
+    "method": "Real Escape input, complete rAF opacity/rectangle/native-animation recording, intermediate fade/spatial poses, viewport spatial constraints and focus restoration.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/popover/tests/popover-motion.browser.spec.ts",
+        "title": "[PPM-001] Escape dismissal retains native effects and spatial exit motion"
+      }
+    ]
+  },
+  {
+    "id": "PPM-002",
+    "component": "Popover",
+    "description": "Keyboard entry and close-action, outside and focus-out exits use the inherited effects/spatial profiles in both schemes and themes, preserving anchoring and surrounding layout.",
+    "source": "docs/components/popover.md#theme-appearance-and-server-boundary",
+    "category": "motion",
+    "method": "Native transition timing/easing comparison after semantic browser serialization, actual intermediate alpha/rectangles, shared spatial envelope/gap/containment constraints and real field input.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/popover/tests/popover-motion.browser.spec.ts",
+        "title": "[PPM-002] keyboard entry and pointer focus dismissal preserve themed trajectories"
+      }
+    ]
+  },
+  {
+    "id": "PPM-003",
+    "component": "Popover",
+    "description": "Real input can interrupt entry and exit repeatedly without stale completion hiding a reopened surface or losing retained field values.",
+    "source": "docs/components/popover.md#public-api",
+    "category": "behavioral",
+    "method": "Real pointer/Escape interruption while native animation is running, final-state and retained-value assertions, complete actual-rectangle spatial envelope checks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/popover/tests/popover-motion.browser.spec.ts",
+        "title": "[PPM-003] interrupted close and reopen preserve final state and retained values"
+      }
+    ]
+  },
+  {
+    "id": "PPM-004",
+    "component": "Popover",
+    "description": "Reduced-motion compact RTL popovers remain within the viewport, accept field input and dismiss with focus restoration without finite transitions.",
+    "source": "docs/components/popover.md#focus-dismissal-and-accessibility",
+    "category": "accessibility",
+    "method": "360×640 RTL fixture, emulated reduced motion, real keyboard/input, hit testing, transition and native animation absence, actual viewport containment throughout input/dismissal.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/popover/tests/popover-motion.browser.spec.ts",
+        "title": "[PPM-004] reduced motion RTL and compact viewport keep input and dismissal usable"
+      }
+    ]
+  },
+  {
     "id": "SHS-001",
     "component": "BottomSheet/SideSheet",
     "description": "Modal sheets can travel outward past their viewport edge during spring entry/exit, but cannot detach inward and expose a strip at the anchoring edge, including interrupted entry.",
