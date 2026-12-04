@@ -5,6 +5,7 @@ import type { StyleObject } from '../../styles/style-object.types';
 const itemStyles = {
   ...typography('labelLarge'),
   '--_outline-width': '0px',
+  '--_menu-item-effects': motion('effects'),
   '--_list-label': 'var(--_menu-label)',
   '--_list-icon': 'var(--_menu-icon)',
   '--_list-supporting': 'var(--_menu-supporting)',
@@ -27,7 +28,7 @@ const itemStyles = {
   'cursor': 'pointer',
   'userSelect': 'none',
   'WebkitTapHighlightColor': 'transparent',
-  'transition': `background-color ${motion('effects')}, border-radius ${motion('spatial')}`,
+  'transition': `background-color var(--_menu-item-effects), border-radius ${motion('spatial')}`,
   '& > [data-md3-list-primary], & [data-md3-list-primary]': { ...typography('labelLarge') },
   '& [data-md3-list-secondary]': { ...typography('bodySmall') },
   '&:first-child': {
@@ -58,7 +59,7 @@ const itemStyles = {
     backgroundColor: 'currentColor',
     opacity: 0,
     pointerEvents: 'none',
-    transition: `opacity ${motion('effects')}`,
+    transition: 'opacity var(--_menu-item-effects)',
   },
   '&[data-highlighted]:not([data-disabled])::before': { opacity: 0.08 },
   '&:active:not(:has([data-md3-ripple-ink])):not([data-disabled])::before': { opacity: 0.1 },
