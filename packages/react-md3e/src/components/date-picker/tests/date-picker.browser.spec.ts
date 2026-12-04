@@ -149,6 +149,7 @@ test('popup positioning follows scrolling and stays in the viewport; read-only a
   await page.getByRole('dialog').locator('[data-calendar-current] button[data-date="2024-02-28"]').click();
   await expect(page.getByLabel('Read only date', { exact: true })).toHaveValue('02/29/2024');
   await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   await page
     .getByLabel('Scroll date', { exact: true })
     .locator('xpath=ancestor::*[@data-md3-date-entry][1]')
