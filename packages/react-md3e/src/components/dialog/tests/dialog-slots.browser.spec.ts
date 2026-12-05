@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { dialogClasses } from '../dialog.classes';
 
 const story = 'http://127.0.0.1:6106/iframe.html?id=components-dialog-slots--forwarding-parts&viewMode=story';
 
@@ -21,6 +22,9 @@ test('Dialog slots target all actual parts and preserve native handlers, focus a
   await expect(dialog).toHaveAttribute('data-owner-scroll', 'paper');
   await expect(dialog).toHaveAttribute('aria-modal', 'true');
   await expect(dialog).toHaveClass(/slot-paper-class/);
+  await expect(dialog).toHaveClass(new RegExp(dialogClasses.paper));
+  await expect(dialog).toHaveClass(new RegExp(dialogClasses.scrollPaper));
+  await expect(dialog).not.toHaveClass(new RegExp(dialogClasses.fullScreen));
   await expect(dialog).toHaveCSS('display', 'flex');
   await expect(dialog).toHaveCSS('outline-offset', '2px');
 
@@ -29,10 +33,13 @@ test('Dialog slots target all actual parts and preserve native handlers, focus a
 
     await expect(element).toHaveAttribute(`data-custom-dialog-${part}`, '');
     await expect(element).toHaveClass(new RegExp(`slot-${part}-class`));
+    await expect(element).toHaveClass(new RegExp(dialogClasses[part]));
     await expect(element).not.toHaveAttribute('slots');
     await expect(element).not.toHaveAttribute('slotProps');
     await expect(element).not.toHaveAttribute('ownerState');
   }
+
+  await expect(page.getByTestId('dialog-slot-container')).toHaveClass(new RegExp(dialogClasses.scrollPaper));
 
   const check = dialog.getByRole('button', { name: 'Check slot refs', exact: true });
   const close = dialog.getByRole('button', { name: 'Close custom slot dialog', exact: true });

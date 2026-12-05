@@ -9,7 +9,13 @@ import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { getSlotElementId, renderSlotElement, slotRender } from '../../../internal/slots/render-slot-element';
 import { sheetCloseReason } from '../../sheet/sheet.helpers';
 import { navigationPanelDirection } from '../navigation.helpers';
-import type { NavigationModalOptions, NavigationResolvedSlotProps, NavigationSlots } from '../navigation.types';
+import type {
+  NavigationClassNames,
+  NavigationModalOptions,
+  NavigationResolvedSlotProps,
+  NavigationSlots,
+} from '../navigation.types';
+import { navigationAnatomyClasses } from '../navigation-anatomy.classes';
 import { navigationPortal, navigationBackdrop, navigationViewport, navigationPopup } from './navigation-panel.styles';
 
 type Props = NavigationModalOptions & {
@@ -18,9 +24,16 @@ type Props = NavigationModalOptions & {
   readonly 'aria-label': string | undefined;
   readonly 'aria-labelledby': string | undefined;
   readonly 'dir': string | undefined;
+  readonly 'classNames'?: NavigationClassNames | undefined;
   readonly 'slots'?: NavigationSlots | undefined;
   readonly 'slotProps'?: NavigationResolvedSlotProps | undefined;
 };
+
+const paperClasses = {
+  bar: '',
+  rail: navigationAnatomyClasses.railPaper,
+  drawer: navigationAnatomyClasses.drawerPaper,
+} as const;
 
 /** Base UI owns modal focus, scroll locking, dismissal, swipe and exit retention. */
 export function NavigationPanel({
@@ -39,6 +52,7 @@ export function NavigationPanel({
   disableSwipe = false,
   initialFocus,
   finalFocus,
+  classNames,
   slots,
   slotProps,
   ...name
@@ -80,31 +94,43 @@ export function NavigationPanel({
         <span hidden ref={anchorRef} />
         {trigger && (
           <BaseDrawer.Trigger
-            {...slotProps?.trigger}
+            {...mergeSlotProps<'button'>({ className: classNames?.trigger }, slotProps?.trigger)}
             id={triggerId}
             disabled={slotProps?.trigger?.disabled ?? trigger.props.disabled}
             render={(primitiveProps) => renderSlotElement(trigger, primitiveProps)}
           />
         )}
         <BaseDrawer.Portal
-          {...mergeSlotProps<'div'>({ className: navigationPortal }, slotProps?.portal)}
+          {...mergeSlotProps<'div'>(
+            { className: `${navigationPortal} ${classNames?.portal ?? ''}` },
+            slotProps?.portal,
+          )}
           container={host}
           keepMounted={keepMounted}
           dir={resolvedDirection}
           render={slotRender(slots?.portal ? createElement(slots.portal) : undefined)}
         >
           <BaseDrawer.Backdrop
-            {...mergeSlotProps<'div'>({ className: navigationBackdrop }, slotProps?.backdrop)}
+            {...mergeSlotProps<'div'>(
+              { className: `${navigationBackdrop} ${classNames?.backdrop ?? ''}` },
+              slotProps?.backdrop,
+            )}
             data-md3-navigation-backdrop=""
             render={slotRender(slots?.backdrop ? createElement(slots.backdrop) : undefined)}
           />
           <BaseDrawer.Viewport
-            {...mergeSlotProps<'div'>({ className: navigationViewport }, slotProps?.viewport)}
+            {...mergeSlotProps<'div'>(
+              { className: `${navigationViewport} ${classNames?.viewport ?? ''}` },
+              slotProps?.viewport,
+            )}
             data-edge={edge}
             render={slotRender(slots?.viewport ? createElement(slots.viewport) : undefined)}
           >
             <BaseDrawer.Popup
-              {...mergeSlotProps<'div'>({ className: navigationPopup }, slotProps?.paper)}
+              {...mergeSlotProps<'div'>(
+                { className: `${navigationPopup} ${paperClasses[kind]} ${classNames?.paper ?? ''}` },
+                slotProps?.paper,
+              )}
               {...name}
               role="dialog"
               aria-modal="true"
@@ -117,7 +143,10 @@ export function NavigationPanel({
               render={slotRender(slots?.paper ? createElement(slots.paper) : undefined)}
             >
               <BaseDrawer.Content
-                {...slotProps?.content}
+                {...mergeSlotProps<'div'>(
+                  { className: `${navigationAnatomyClasses.content} ${classNames?.content ?? ''}` },
+                  slotProps?.content,
+                )}
                 data-md3-navigation-content=""
                 render={slotRender(slots?.content ? createElement(slots.content) : undefined)}
               >

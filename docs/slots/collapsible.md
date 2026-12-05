@@ -87,17 +87,35 @@ images, hydration/RSC, distribution and independent QA remain parent integration
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `collapsibleClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Reviewed 2026-12-05 before implementation. Import
+`collapsibleClasses`, `CollapsibleClassKey`, `collapsibleTokens` and `CollapsibleTokenKey` from
+the component's public entry or the package root. These are readonly constants/types, not a
+runtime styling API. Classes attach to the existing native nodes in default and replacement paths.
 
-| Key            | Stable class                    | Target and purpose                                          |
-| -------------- | ------------------------------- | ----------------------------------------------------------- |
-| `root`         | `md3e-Collapsible-root`         | Existing Base UI grouping root containing trigger and panel |
-| `wrapper`      | `md3e-Collapsible-wrapper`      | Existing measured/animated Base UI Panel                    |
-| `wrapperInner` | `md3e-Collapsible-wrapperInner` | Existing flow-root content wrapper inside the panel         |
+| Key            | Stable class                    | Target and purpose                                                   |
+| -------------- | ------------------------------- | -------------------------------------------------------------------- |
+| `root`         | `md3e-Collapsible-root`         | Existing Base UI grouping root containing trigger and panel          |
+| `trigger`      | `md3e-Collapsible-trigger`      | Actual optional supplied disclosure button; absent without a trigger |
+| `wrapper`      | `md3e-Collapsible-wrapper`      | Existing measured/animated Base UI Panel                             |
+| `wrapperInner` | `md3e-Collapsible-wrapperInner` | Existing flow-root content wrapper inside the panel                  |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+| Token key           | CSS custom property                        | Native consumer and exact existing fallback                                                                       |
+| ------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `overflow`          | `--md-comp-collapsible-overflow`           | `wrapper` overflow; `hidden` in every mounted state                                                               |
+| `heightTransition`  | `--md-comp-collapsible-height-transition`  | Height transition duration/easing (optional delay); shared default spatial spring, `motion('spatial', 'default')` |
+| `opacityTransition` | `--md-comp-collapsible-opacity-transition` | Opacity transition duration/easing (optional delay); shared fast effects spring, `motion('effects')`              |
+
+The motion fallbacks preserve the existing system duration/easing variable references and their
+generated fallback values. Supply transition tails such as `180ms ease-out`, not property names or
+complete comma-separated transition lists. The same controls govern opening and closing; mandatory
+`prefers-reduced-motion: reduce` still removes transitions even when motion tokens are set. Measured
+height, zero-height transition endpoints, opacity endpoints, native hidden lifecycle and inner
+flow-root containment are behavior, not component design tokens. Changing overflow intentionally
+changes clipping; it does not change measurement or hidden/tab-order semantics.
+
+Tokens inherit physically from a root/ancestor or can be set on `slotProps.wrapper.style`; no public
+defaults are assigned to root or descendants. A trigger is supplied content and delegates its visual
+skin to that element (for example, Button), not to Collapsible. Browser/primitive state attributes
+remain internal inputs; no duplicate open/closed/disabled state classes or style-only state are added.
+Use slot `className` for ordinary local overrides within the documented cascade layers.
 <!-- customization-contract:end -->

@@ -123,20 +123,68 @@ bridge in that control preserves their existing native behavior until those migr
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `menuItemClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import `menuItemClasses`, `MenuItemClassKey`, `menuItemTokens`
+and `MenuItemTokenKey` from `/menu` or the package root. The contract below is recorded before
+the CSS migration, 2026-12-05. Every target is an existing native node; no wrapper is added.
 
-| Key              | Stable class                   | Target and purpose                      |
-| ---------------- | ------------------------------ | --------------------------------------- |
-| `root`           | `md3e-MenuItem-root`           | The corresponding semantic native slot. |
-| `content`        | `md3e-MenuItem-content`        | The corresponding semantic native slot. |
-| `leadingIcon`    | `md3e-MenuItem-leadingIcon`    | The corresponding semantic native slot. |
-| `label`          | `md3e-MenuItem-label`          | The corresponding semantic native slot. |
-| `supportingText` | `md3e-MenuItem-supportingText` | The corresponding semantic native slot. |
-| `trailing`       | `md3e-MenuItem-trailing`       | The corresponding semantic native slot. |
+| Key                       | Stable class                            | Target and purpose                                                                                                        |
+| ------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `root`                    | `md3e-MenuItem-root`                    | Base UI's actual action div, navigation anchor or native replacement root.                                                |
+| `content`                 | `md3e-MenuItem-content`                 | Existing row-body span/replacement, preserving inverse unfolding scale.                                                   |
+| `leadingIcon`             | `md3e-MenuItem-leadingIcon`             | Decorative leading wrapper/replacement, when leading content exists.                                                      |
+| `label`                   | `md3e-MenuItem-label`                   | Primary-label span/replacement, including its accessible-name ID.                                                         |
+| `supportingText`          | `md3e-MenuItem-supportingText`          | Optional description span/replacement, including its description ID.                                                      |
+| `trailing`                | `md3e-MenuItem-trailing`                | Optional shortcut/content span/replacement.                                                                               |
+| `text`                    | `md3e-MenuItem-text`                    | Existing private text-layout span wrapping label and optional description. Styling-only; not a replacement slot.          |
+| `labelContainer`          | `md3e-MenuItem-labelContainer`          | Existing native primary-text wrapper outside the label slot. Owns coupled label typography. Styling-only.                 |
+| `supportingTextContainer` | `md3e-MenuItem-supportingTextContainer` | Existing optional secondary-text wrapper outside the description slot. Owns coupled description typography. Styling-only. |
+| `trailingContainer`       | `md3e-MenuItem-trailingContainer`       | Existing optional native end-content wrapper. Styling-only.                                                               |
+| `selected`                | `md3e-MenuItem-selected`                | Root when the own `selected` prop is true; visual current-action state, not checkable semantics.                          |
+| `disabled`                | `md3e-MenuItem-disabled`                | Root when own disabled or the owning Menu's disabled context is true.                                                     |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Base UI highlighted/focus attributes, browser pseudo-classes and hidden state stay live CSS inputs;
+they are not mirrored by new React state. Supplied classes/styles merge on native replacements.
+Text-layout wrappers remain private replacement-wise; their semantic classes allow local CSS without
+depending on generated hashes or diagnostic markers. The private ripple-ink presence predicate is
+retained solely to avoid a duplicate pressed layer while an ink animation exists.
+
+### Design tokens
+
+The readonly map uses `--md-comp-menu-item-<kebab-case-key>`. Tokens are inherited reads, never
+library declarations. Put them on the actual root, Menu paper/list, or a physical ancestor of the
+portal. Tokens placed only on the trigger do not cross a portal. Public state-specific controls
+fall back to their public general control before the exact inherited Menu/system/literal default.
+Disabled controls take precedence over selected controls. There are no hypothetical contextual
+channels: Menu's existing private variant/density/color/radius channels retain their default role.
+
+| Token keys                                                                                                                                  | Control and exact fallback                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `minHeight`                                                                                                                                 | Inherited Menu minimum row height: 48px normally, 44/40/36px at negative fine-pointer densities; coarse-pointer Menu defaults remain 48px. Text can grow the row. |
+| `gap`                                                                                                                                       | Root/body element spacing, 12px.                                                                                                                                  |
+| `paddingBlock`, `paddingInline`                                                                                                             | Native action padding, 8px / 16px.                                                                                                                                |
+| `containerShape`                                                                                                                            | 4px inner corners; first/last visible outer corners follow Menu's existing radius channel. An explicit token controls all corners.                                |
+| `selectedContainerShape`                                                                                                                    | Selected shape, falling back to `containerShape`, then the medium/12px system corner.                                                                             |
+| `containerColor`                                                                                                                            | Transparent resting background.                                                                                                                                   |
+| `selectedContainerColor`                                                                                                                    | Selected background, then `containerColor`, then Menu's selected color (tertiaryContainer normally, tertiary in vibrant Menu).                                    |
+| `disabledContainerColor`                                                                                                                    | Disabled background, then `containerColor`, then transparent, including selected disabled actions.                                                                |
+| `labelColor`, `iconColor`, `supportingTextColor`, `trailingColor`                                                                           | Corresponding content colors; Menu label/icon/supporting channels, with trailing using supporting color.                                                          |
+| `selectedLabelColor`, `selectedIconColor`, `selectedSupportingTextColor`, `selectedTrailingColor`                                           | Corresponding selected colors, each falling back to its public general color, then Menu's on-selected color.                                                      |
+| `disabledLabelColor`, `disabledIconColor`, `disabledSupportingTextColor`, `disabledTrailingColor`                                           | Corresponding disabled colors, each falling back to its public general color, then 38% of Menu's disabled content color.                                          |
+| `fontFamily`, `fontSize`, `lineHeight`, `fontWeight`, `letterSpacing`                                                                       | Coupled root/label/trailing typography; labelLarge defaults (14px/20px, weight 500). Supporting text also accepts these general controls.                         |
+| `supportingTextFontFamily`, `supportingTextFontSize`, `supportingTextLineHeight`, `supportingTextFontWeight`, `supportingTextLetterSpacing` | Description typography, then the corresponding public general typography control, then bodySmall defaults (12px/16px, weight 400).                                |
+| `iconSize`                                                                                                                                  | Leading wrapper width/height/font-size, 20px. Consumer SVG/image content keeps existing fill/fit behavior.                                                        |
+| `hoverStateLayerOpacity`, `pressedStateLayerOpacity`                                                                                        | Highlight/hover and pressed layers, 0.08 / 0.1. Native disabled actions suppress these layers.                                                                    |
+| `focusRingColor`, `focusRingWidth`, `focusRingOffset`                                                                                       | Keyboard focus outline, secondary / 3px / -3px.                                                                                                                   |
+
+Forced colors retain Highlight/HighlightText/GrayText defaults and suppress translucent state layers;
+explicit public color/focus controls remain reads. Reduced motion preserves the existing no-transition
+behavior. Menu variants/density and grouped-edge coupling remain inherited; no token writes or runtime
+style resolution are introduced. FabMenuItem deliberately supplies its own higher-priority action
+geometry/skin and exposes its corresponding controls; use that public part's tokens in a FAB menu.
+
+Checkbox/radio/submenu and Autocomplete continue to own their separate skins. The shared passive
+MenuItemContent adapter only forwards optional native class names, leaving other callers' defaults
+unchanged. This slice's focused tests cover native maps, replacement refs/semantics and token/cascade
+contracts; fresh extraction, browser execution, motion frames, RSC/hydration and independent visual
+QA remain parent integration checks until actual execution is recorded.
 <!-- customization-contract:end -->

@@ -116,14 +116,21 @@ production RSC/hydration, real browser geometry/images, intermediate normal/redu
 independent QA, Figma parity and unexecuted engines remain UNVERIFIED in this worker task. The parent
 coordinates aggregate verification; no visual baseline was modified or approved.
 
+CSS migration, 2026-12-05: the six source-render probes additionally cover native semantic class
+merging, normalized finite classes, Menu/IconButton trigger co-ownership, popup alias class transport,
+optional-backdrop preservation and inline token inputs. Strict source API types, scoped lint and
+formatting pass. The new computed-CSS regression loads the real emitted CSS closure but has not
+been browser-executed by this owner; rebuilt package and mounted portal checks remain parent-owned.
+
 <!-- customization-contract:start -->
 
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `toolbarOverflowClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import readonly `toolbarOverflowClasses` /
+`ToolbarOverflowClassKey` and `toolbarOverflowTokens` / `ToolbarOverflowTokenKey` from `/toolbar`
+or the package root. Classes merge with consumer classes on the actual native slots; no wrapper is
+added. `paper` and `list` are aliases carried together by Menu's single popup/menu element.
 
 | Key                 | Stable class                             | Target and purpose                                                                    |
 | ------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -136,8 +143,33 @@ Import `toolbarOverflowClasses` from the component's public entry or the package
 | `portal`            | `md3e-ToolbarOverflow-portal`            | Menu's actual root/portal host.                                                       |
 | `backdrop`          | `md3e-ToolbarOverflow-backdrop`          | Optional actual Menu backdrop when configured.                                        |
 | `positioner`        | `md3e-ToolbarOverflow-positioner`        | Existing Menu anchor/collision positioner.                                            |
+| `paper`             | `md3e-ToolbarOverflow-paper`             | Actual Menu popup/menu host, shared with list.                                        |
+| `list`              | `md3e-ToolbarOverflow-list`              | The same actual Menu popup/menu host, not a nested list.                              |
+| `horizontal`        | `md3e-ToolbarOverflow-horizontal`        | Root when inherited orientation normalizes to horizontal.                             |
+| `vertical`          | `md3e-ToolbarOverflow-vertical`          | Root when inherited orientation normalizes to vertical.                               |
+| `overflowed`        | `md3e-ToolbarOverflow-overflowed`        | Measured action wrapper when its representation is in the overflow menu.              |
+| `empty`             | `md3e-ToolbarOverflow-empty`             | Trigger container when no actions overflow; existing inert behavior is retained.      |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+| Token key                    | CSS custom property                                         | Consumption and exact fallback                                          |
+| ---------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `itemSpacing`                | `--md-comp-toolbar-overflow-item-spacing`                   | Root gap in both orientations; inherited private Toolbar gap, then 4px. |
+| `verticalActionMinBlockSize` | `--md-comp-toolbar-overflow-vertical-action-min-block-size` | Vertical measured action minimum block size, 48px.                      |
+
+Declare layout tokens on `slotProps.root` or a physical ancestor. They are reads with existing
+fallbacks, not descendant defaults. Existing measurement passes read the same computed gap used by
+CSS; this customization does not add another observer or state.
+Changing target dimensions remains the application's responsibility; the default 48px vertical
+action minimum is retained. Private measured intrinsic sizes are not public design tokens.
+
+ToolbarOverflow does not duplicate control or popup skin tokens. Its actual trigger retains
+`iconButtonClasses.root` and consumes `iconButtonTokens`; its actual popup retains `menuClasses`
+and consumes `menuTokens`. Actions and their authored menu representations keep their own visual
+owners. Use those maps or the local trigger/paper/list classes for colors, typography, shape and
+elevation. Browser/primitive live state remains owned by those controls, not a mirrored overflow state.
+
+Menu portal content inherits only from its actual DOM ancestors: root tokens do not cross an
+unrelated portal. Put Menu visual tokens on a shared theme/container ancestor or the actual
+`paper`/`list` slot. A callback resolving for a closed popup does not mount its native classes.
+Orientation, overflowed and empty classes reflect existing normalized/rendered state only; native
+inert/ARIA markers, focus/keyboard behavior, events, refs and the existing client boundary are unchanged.
 <!-- customization-contract:end -->

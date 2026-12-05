@@ -3,7 +3,7 @@ import { motion, color } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 
 const styles = {
-  '--_control-state': color('onSurface'),
+  '--_control-state': `var(--_selection-control-state-color, ${color('onSurface')})`,
   'position': 'relative',
   'display': 'inline-flex',
   'alignItems': 'center',
@@ -11,8 +11,8 @@ const styles = {
   'verticalAlign': 'middle',
   'flexShrink': 0,
   'boxSizing': 'border-box',
-  'inlineSize': 48,
-  'blockSize': 48,
+  'inlineSize': 'var(--_selection-control-size, 48px)',
+  'blockSize': 'var(--_selection-control-size, 48px)',
   'padding': 0,
   'margin': 0,
   'border': 0,
@@ -26,19 +26,31 @@ const styles = {
   '&::before': {
     content: "''",
     position: 'absolute',
-    inset: 4,
+    inset: 'var(--_selection-control-inset, 4px)',
     borderRadius: 'inherit',
     backgroundColor: 'currentColor',
     opacity: 0,
     pointerEvents: 'none',
     transition: `opacity ${motion('effects')}`,
   },
-  '&[data-checked], &[data-indeterminate]': { '--_control-state': color('primary') },
-  "&[data-error='true']": { '--_control-state': color('error') },
-  '&:focus-visible': { outline: `3px solid ${color('secondary')}`, outlineOffset: -3 },
-  '&:active:not(:has([data-md3-ripple-ink])):not([data-disabled], [data-readonly])::before': { opacity: 0.1 },
+  '&[data-checked], &[data-indeterminate]': {
+    '--_control-state': `var(--_selection-control-selected-state-color, ${color('primary')})`,
+  },
+  "&[data-error='true']": { '--_control-state': `var(--_selection-control-error-state-color, ${color('error')})` },
+  '&:focus-visible': {
+    outline: `var(--_selection-control-focus-width, 3px) solid var(--_selection-control-focus-color, ${color('secondary')})`,
+    outlineOffset: 'var(--_selection-control-focus-offset, -3px)',
+  },
+  // Ink presence belongs to the existing ripple controller, not a structural styling slot.
+  '&:active:not(:has([data-md3-ripple-ink])):not([data-disabled], [data-readonly])::before': {
+    opacity: 'var(--_selection-control-pressed-opacity, 0.1)',
+  },
   '&[data-disabled], &[data-readonly]': { cursor: 'default' },
-  '@media (hover: hover)': { '&:hover:not([data-disabled], [data-readonly])::before': { opacity: 0.08 } },
+  '@media (hover: hover)': {
+    '&:hover:not([data-disabled], [data-readonly])::before': {
+      opacity: 'var(--_selection-control-hover-opacity, 0.08)',
+    },
+  },
   '@media (prefers-reduced-motion: reduce)': { '&::before': { transition: 'none' } },
   '@media (forced-colors: active)': { '&:focus-visible': { outlineColor: 'Highlight' } },
 } satisfies StyleObject;
@@ -49,7 +61,7 @@ export const selectionControl = css`
 
 const rippleStyles = {
   position: 'absolute',
-  inset: 4,
+  inset: 'var(--_selection-control-inset, 4px)',
   borderRadius: '50%',
   pointerEvents: 'none',
 } satisfies StyleObject;

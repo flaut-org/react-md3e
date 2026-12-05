@@ -161,6 +161,28 @@ function Fixture() {
       <SearchBar label="Read-only query" defaultValue="Read only" readOnly />
       <SearchBar label="Disabled query" defaultValue="Unavailable" disabled />
       <SearchBar label="No clear query" defaultValue="Retained" disableClearable />
+      <section data-testid="customization-scope">
+        <SearchBar
+          label="Token query"
+          defaultValue="Rome"
+          trailing={<span>Travel</span>}
+          slotProps={{
+            root: { 'data-testid': 'token-bar', 'className': 'token-bar-class' },
+            input: { 'data-testid': 'token-input', 'className': 'token-input-class' },
+            leading: { 'data-testid': 'token-leading' },
+            trailing: { 'data-testid': 'token-trailing' },
+            clearButton: { 'data-testid': 'token-clear' },
+          }}
+        />
+        <section data-testid="nested-customization-scope">
+          <SearchBar
+            label="Nested token query"
+            leading={null}
+            disableClearable
+            slotProps={{ root: { 'data-testid': 'nested-token-bar' }, input: { 'data-testid': 'nested-token-input' } }}
+          />
+        </section>
+      </section>
       <div data-testid="narrow-container" style={{ width: 280 }} dir="rtl">
         <SearchBar
           label="وجهة السفر"

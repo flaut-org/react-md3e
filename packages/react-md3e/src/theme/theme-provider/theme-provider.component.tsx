@@ -1,6 +1,7 @@
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { themeProviderClasses } from './theme-provider.classes';
 import { themeScope } from './theme-provider.styles';
 import type { ThemeProviderOwnerState, ThemeProviderProps } from './theme-provider.types';
 
@@ -8,7 +9,18 @@ import type { ThemeProviderOwnerState, ThemeProviderProps } from './theme-provid
 export function ThemeProvider({ theme, colorScheme = 'system', slots, slotProps, children }: ThemeProviderProps) {
   const ownerState: ThemeProviderOwnerState = { theme, colorScheme };
   const rootProps = mergeSlotProps<'div'>(
-    { className: themeScope, ...(theme ? { style: theme.cssVariables } : {}) },
+    {
+      className: [
+        themeScope,
+        themeProviderClasses.root,
+        colorScheme === 'light' && themeProviderClasses.light,
+        colorScheme === 'dark' && themeProviderClasses.dark,
+        colorScheme === 'system' && themeProviderClasses.system,
+      ]
+        .filter(Boolean)
+        .join(' '),
+      ...(theme ? { style: theme.cssVariables } : {}),
+    },
     resolveSlotProps(slotProps?.root, ownerState),
   );
 

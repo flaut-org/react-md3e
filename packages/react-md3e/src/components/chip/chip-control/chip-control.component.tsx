@@ -10,7 +10,7 @@ import { useRipple } from '../../../internal/hooks/use-ripple.hook';
 import { rippleSurface } from '../../../internal/ripple/ripple.styles';
 import { renderSlotElement } from '../../../internal/slots/render-slot-element';
 import { ChipSetContext } from '../contexts/chip-set.context';
-import { chipDeleteSurface } from '../chip.styles';
+import { chipControl, chipDeleteSurface } from '../chip.styles';
 
 interface ChipControlProps extends ComponentPropsWithRef<'button'> {
   readonly disableRipple?: boolean | undefined;
@@ -39,7 +39,7 @@ export function ChipControl({
   const { ref, handlers } = useRipple(unavailable || disableRipple);
   const attributes = mergeProps<'button'>(handlers, props, {
     disabled: unavailable,
-    className,
+    className: `${chipControl} ${className ?? ''}`.trim(),
     onClick(event) {
       onClick?.(event);
 

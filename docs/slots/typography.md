@@ -110,16 +110,127 @@ until aggregate verification. No visual baselines were generated or approved.
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `typographyClasses` from the component's public entry or the package root.
+Typography exports `typographyClasses` / `TypographyClassKey` and `typographyTokens` /
+`TypographyTokenKey` from `/typography` and the package root. They are readonly literal objects;
+there is no CSS or React runtime in the contract modules. The native root carries its private
+compiled class plus the documented stable classes. Replacements and owner-state callbacks keep
+consumer classes/styles and normal slot forwarding. Existing diagnostic data attributes remain,
+but own variant, emphasis, color, alignment and truncation CSS selectors use stable class constants.
 
-| Key    | Stable class           | Target and purpose                                                           |
-| ------ | ---------------------- | ---------------------------------------------------------------------------- |
-| `root` | `md3e-Typography-root` | The component-owned native root; exact forwarding follows the slot contract. |
+| Key                            | Stable class                                   | Target and condition                                                                        |
+| ------------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `root`                         | `md3e-Typography-root`                         | The existing native or forwarding custom root.                                              |
+| `displayLarge`                 | `md3e-Typography-displayLarge`                 | The root when variant=displayLarge; visual style remains independent from HTML semantics.   |
+| `displayMedium`                | `md3e-Typography-displayMedium`                | The root when variant=displayMedium; visual style remains independent from HTML semantics.  |
+| `displaySmall`                 | `md3e-Typography-displaySmall`                 | The root when variant=displaySmall; visual style remains independent from HTML semantics.   |
+| `headlineLarge`                | `md3e-Typography-headlineLarge`                | The root when variant=headlineLarge; visual style remains independent from HTML semantics.  |
+| `headlineMedium`               | `md3e-Typography-headlineMedium`               | The root when variant=headlineMedium; visual style remains independent from HTML semantics. |
+| `headlineSmall`                | `md3e-Typography-headlineSmall`                | The root when variant=headlineSmall; visual style remains independent from HTML semantics.  |
+| `titleLarge`                   | `md3e-Typography-titleLarge`                   | The root when variant=titleLarge; visual style remains independent from HTML semantics.     |
+| `titleMedium`                  | `md3e-Typography-titleMedium`                  | The root when variant=titleMedium; visual style remains independent from HTML semantics.    |
+| `titleSmall`                   | `md3e-Typography-titleSmall`                   | The root when variant=titleSmall; visual style remains independent from HTML semantics.     |
+| `bodyLarge`                    | `md3e-Typography-bodyLarge`                    | The root when variant=bodyLarge; visual style remains independent from HTML semantics.      |
+| `bodyMedium`                   | `md3e-Typography-bodyMedium`                   | The root when variant=bodyMedium; visual style remains independent from HTML semantics.     |
+| `bodySmall`                    | `md3e-Typography-bodySmall`                    | The root when variant=bodySmall; visual style remains independent from HTML semantics.      |
+| `labelLarge`                   | `md3e-Typography-labelLarge`                   | The root when variant=labelLarge; visual style remains independent from HTML semantics.     |
+| `labelMedium`                  | `md3e-Typography-labelMedium`                  | The root when variant=labelMedium; visual style remains independent from HTML semantics.    |
+| `labelSmall`                   | `md3e-Typography-labelSmall`                   | The root when variant=labelSmall; visual style remains independent from HTML semantics.     |
+| `inherit`                      | `md3e-Typography-inherit`                      | The root when variant=inherit; visual style remains independent from HTML semantics.        |
+| `emphasized`                   | `md3e-Typography-emphasized`                   | The root when emphasized=true; inherit variant still inherits its metrics.                  |
+| `noWrap`                       | `md3e-Typography-noWrap`                       | The root when noWrap=true; complete DOM/accessibility text is retained.                     |
+| `colorInherit`                 | `md3e-Typography-colorInherit`                 | The root when color=inherit.                                                                |
+| `colorPrimary`                 | `md3e-Typography-colorPrimary`                 | The root when color=primary.                                                                |
+| `colorOnPrimary`               | `md3e-Typography-colorOnPrimary`               | The root when color=onPrimary.                                                              |
+| `colorPrimaryContainer`        | `md3e-Typography-colorPrimaryContainer`        | The root when color=primaryContainer.                                                       |
+| `colorOnPrimaryContainer`      | `md3e-Typography-colorOnPrimaryContainer`      | The root when color=onPrimaryContainer.                                                     |
+| `colorInversePrimary`          | `md3e-Typography-colorInversePrimary`          | The root when color=inversePrimary.                                                         |
+| `colorSecondary`               | `md3e-Typography-colorSecondary`               | The root when color=secondary.                                                              |
+| `colorOnSecondary`             | `md3e-Typography-colorOnSecondary`             | The root when color=onSecondary.                                                            |
+| `colorSecondaryContainer`      | `md3e-Typography-colorSecondaryContainer`      | The root when color=secondaryContainer.                                                     |
+| `colorOnSecondaryContainer`    | `md3e-Typography-colorOnSecondaryContainer`    | The root when color=onSecondaryContainer.                                                   |
+| `colorTertiary`                | `md3e-Typography-colorTertiary`                | The root when color=tertiary.                                                               |
+| `colorOnTertiary`              | `md3e-Typography-colorOnTertiary`              | The root when color=onTertiary.                                                             |
+| `colorTertiaryContainer`       | `md3e-Typography-colorTertiaryContainer`       | The root when color=tertiaryContainer.                                                      |
+| `colorOnTertiaryContainer`     | `md3e-Typography-colorOnTertiaryContainer`     | The root when color=onTertiaryContainer.                                                    |
+| `colorError`                   | `md3e-Typography-colorError`                   | The root when color=error.                                                                  |
+| `colorOnError`                 | `md3e-Typography-colorOnError`                 | The root when color=onError.                                                                |
+| `colorErrorContainer`          | `md3e-Typography-colorErrorContainer`          | The root when color=errorContainer.                                                         |
+| `colorOnErrorContainer`        | `md3e-Typography-colorOnErrorContainer`        | The root when color=onErrorContainer.                                                       |
+| `colorSurface`                 | `md3e-Typography-colorSurface`                 | The root when color=surface.                                                                |
+| `colorOnSurface`               | `md3e-Typography-colorOnSurface`               | The root when color=onSurface.                                                              |
+| `colorSurfaceDim`              | `md3e-Typography-colorSurfaceDim`              | The root when color=surfaceDim.                                                             |
+| `colorSurfaceBright`           | `md3e-Typography-colorSurfaceBright`           | The root when color=surfaceBright.                                                          |
+| `colorSurfaceContainerLowest`  | `md3e-Typography-colorSurfaceContainerLowest`  | The root when color=surfaceContainerLowest.                                                 |
+| `colorSurfaceContainerLow`     | `md3e-Typography-colorSurfaceContainerLow`     | The root when color=surfaceContainerLow.                                                    |
+| `colorSurfaceContainer`        | `md3e-Typography-colorSurfaceContainer`        | The root when color=surfaceContainer.                                                       |
+| `colorSurfaceContainerHigh`    | `md3e-Typography-colorSurfaceContainerHigh`    | The root when color=surfaceContainerHigh.                                                   |
+| `colorSurfaceContainerHighest` | `md3e-Typography-colorSurfaceContainerHighest` | The root when color=surfaceContainerHighest.                                                |
+| `colorOnSurfaceVariant`        | `md3e-Typography-colorOnSurfaceVariant`        | The root when color=onSurfaceVariant.                                                       |
+| `colorOutline`                 | `md3e-Typography-colorOutline`                 | The root when color=outline.                                                                |
+| `colorOutlineVariant`          | `md3e-Typography-colorOutlineVariant`          | The root when color=outlineVariant.                                                         |
+| `colorInverseSurface`          | `md3e-Typography-colorInverseSurface`          | The root when color=inverseSurface.                                                         |
+| `colorInverseOnSurface`        | `md3e-Typography-colorInverseOnSurface`        | The root when color=inverseOnSurface.                                                       |
+| `colorShadow`                  | `md3e-Typography-colorShadow`                  | The root when color=shadow.                                                                 |
+| `colorScrim`                   | `md3e-Typography-colorScrim`                   | The root when color=scrim.                                                                  |
+| `colorSurfaceTint`             | `md3e-Typography-colorSurfaceTint`             | The root when color=surfaceTint.                                                            |
+| `colorPrimaryFixed`            | `md3e-Typography-colorPrimaryFixed`            | The root when color=primaryFixed.                                                           |
+| `colorPrimaryFixedDim`         | `md3e-Typography-colorPrimaryFixedDim`         | The root when color=primaryFixedDim.                                                        |
+| `colorOnPrimaryFixed`          | `md3e-Typography-colorOnPrimaryFixed`          | The root when color=onPrimaryFixed.                                                         |
+| `colorOnPrimaryFixedVariant`   | `md3e-Typography-colorOnPrimaryFixedVariant`   | The root when color=onPrimaryFixedVariant.                                                  |
+| `colorSecondaryFixed`          | `md3e-Typography-colorSecondaryFixed`          | The root when color=secondaryFixed.                                                         |
+| `colorSecondaryFixedDim`       | `md3e-Typography-colorSecondaryFixedDim`       | The root when color=secondaryFixedDim.                                                      |
+| `colorOnSecondaryFixed`        | `md3e-Typography-colorOnSecondaryFixed`        | The root when color=onSecondaryFixed.                                                       |
+| `colorOnSecondaryFixedVariant` | `md3e-Typography-colorOnSecondaryFixedVariant` | The root when color=onSecondaryFixedVariant.                                                |
+| `colorTertiaryFixed`           | `md3e-Typography-colorTertiaryFixed`           | The root when color=tertiaryFixed.                                                          |
+| `colorTertiaryFixedDim`        | `md3e-Typography-colorTertiaryFixedDim`        | The root when color=tertiaryFixedDim.                                                       |
+| `colorOnTertiaryFixed`         | `md3e-Typography-colorOnTertiaryFixed`         | The root when color=onTertiaryFixed.                                                        |
+| `colorOnTertiaryFixedVariant`  | `md3e-Typography-colorOnTertiaryFixedVariant`  | The root when color=onTertiaryFixedVariant.                                                 |
+| `alignInherit`                 | `md3e-Typography-alignInherit`                 | The root when align=inherit; start/end use native direction.                                |
+| `alignLeft`                    | `md3e-Typography-alignLeft`                    | The root when align=left; start/end use native direction.                                   |
+| `alignCenter`                  | `md3e-Typography-alignCenter`                  | The root when align=center; start/end use native direction.                                 |
+| `alignRight`                   | `md3e-Typography-alignRight`                   | The root when align=right; start/end use native direction.                                  |
+| `alignJustify`                 | `md3e-Typography-alignJustify`                 | The root when align=justify; start/end use native direction.                                |
+| `alignStart`                   | `md3e-Typography-alignStart`                   | The root when align=start; start/end use native direction.                                  |
+| `alignEnd`                     | `md3e-Typography-alignEnd`                     | The root when align=end; start/end use native direction.                                    |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+### Component tokens
+
+Every token may be set on the root or inherited from an ancestor; defaults are CSS fallbacks,
+never public-variable assignments on the component. General overrides apply to all 15 roles,
+their emphasized styles, and `variant="inherit"`. Native em/i italic styling stays untouched.
+
+| Key             | CSS variable                          | Fallback                                                               |
+| --------------- | ------------------------------------- | ---------------------------------------------------------------------- |
+| `fontFamily`    | `--md-comp-typography-font-family`    | Selected baseline/emphasized system font; inherit for variant=inherit. |
+| `fontSize`      | `--md-comp-typography-font-size`      | Selected system size; inherit for variant=inherit.                     |
+| `lineHeight`    | `--md-comp-typography-line-height`    | Selected system line height; inherit for variant=inherit.              |
+| `fontWeight`    | `--md-comp-typography-font-weight`    | Selected system weight; inherit for variant=inherit.                   |
+| `letterSpacing` | `--md-comp-typography-letter-spacing` | Selected system tracking; inherit for variant=inherit.                 |
+| `color`         | `--md-comp-typography-color`          | Selected MD3 color role, otherwise inherit.                            |
+| `textAlign`     | `--md-comp-typography-text-align`     | Selected alignment, otherwise inherit.                                 |
+
+The [customization contract](../customization.md) defines the `md3e` cascade layer and explicit
+reset/library/app ordering. An ordinary consumer class overrides library state declarations without
+selector repetition. Font files remain application-owned; no callbacks resolve styling in the browser.
+A native state class describes the selected prop; it is not a request to change semantics or ARIA.
+
+```tsx
+import { Typography, typographyClasses, typographyTokens } from '@flaut-travel/react-md3e/typography';
+
+<Typography variant="titleLarge" emphasized slotProps={{ root: { className: 'trip-heading' } }}>
+  Plan your trip
+</Typography>;
+```
+
+```css
+@layer reset, md3e, app;
+
+@layer app {
+  .trip-heading {
+    --md-comp-typography-font-size: 20px;
+    --md-comp-typography-font-weight: 600;
+  }
+}
+```
+
 <!-- customization-contract:end -->

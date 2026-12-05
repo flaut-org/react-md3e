@@ -105,32 +105,80 @@ tests cover the public contract. Browser evidence is Chromium only.
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### SegmentedButton
 
-Export: `segmentedButtonClasses`. [Complete slot and class contract](../slots/segmented-button.md).
+Export: `segmentedButtonClasses`. [Authoritative slot and class contract](../slots/segmented-button.md).
 
-| Key    | Stable class                | Target and purpose                                                                             |
-| ------ | --------------------------- | ---------------------------------------------------------------------------------------------- |
-| `root` | `md3e-SegmentedButton-root` | Actual Base UI ToggleGroup root; native attributes, handlers, class, style, direction and ref. |
+| Key         | Stable class                     | Target, state or fallback                                                                       |
+| ----------- | -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `root`      | `md3e-SegmentedButton-root`      | Actual Base UI ToggleGroup root; native attributes, handlers, class, style, direction and ref.  |
+| `fullWidth` | `md3e-SegmentedButton-fullWidth` | Same root when `fullWidth` is true; fills the containing pane with equal-width segment columns. |
+
+Export: `segmentedButtonTokens`.
+
+| Key                    | CSS custom property                                  | Target, state or fallback                                                                                                                                                 |
+| ---------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `segmentMinInlineSize` | `--md-comp-segmented-button-segment-min-inline-size` | `48px`; shared equal-column minimum and each segment's minimum inline size.                                                                                               |
+| `containerShape`       | `--md-comp-segmented-button-container-shape`         | `--md-sys-shape-corner-full`, then `9999px`; logical outside corners on the first and last segment. Interior corners stay square.                                         |
+| `outlineWidth`         | `--md-comp-segmented-button-outline-width`           | `1px`; each visual outline, the first shared start edge and its state-layer inset consume the same effective width.                                                       |
+| `outlineColor`         | `--md-comp-segmented-button-outline-color`           | `--md-sys-color-outline`; all outlines, including the enabled divider beside a disabled segment.                                                                          |
+| `disabledOutlineColor` | `--md-comp-segmented-button-disabled-outline-color`  | General `outlineColor`, then 12% `--md-sys-color-on-surface` mixed with transparency; disabled outlines only. The enabled-neighbor divider still consumes `outlineColor`. |
 
 ### ButtonSegment
 
-Export: `buttonSegmentClasses`. [Complete slot and class contract](../slots/button-segment.md).
+Export: `buttonSegmentClasses`. [Authoritative slot and class contract](../slots/button-segment.md).
 
-| Key             | Stable class                       | Target and purpose                                                                           |
-| --------------- | ---------------------------------- | -------------------------------------------------------------------------------------------- |
-| `root`          | `md3e-ButtonSegment-root`          | Actual Base UI Toggle button, with radio/checkbox semantics.                                 |
-| `container`     | `md3e-ButtonSegment-container`     | Existing 40px visual surface inside the 48px interaction target.                             |
-| `ripple`        | `md3e-ButtonSegment-ripple`        | Existing decorative press-feedback surface, sibling of content.                              |
-| `content`       | `md3e-ButtonSegment-content`       | Existing layout wrapper for icon container and label/icon.                                   |
-| `iconContainer` | `md3e-ButtonSegment-iconContainer` | Existing decorative selection/leading-icon stack, when the indicator or leading icon exists. |
-| `selectedIcon`  | `md3e-ButtonSegment-selectedIcon`  | Existing group-selectedIcon/checkmark wrapper, unless hideSelectionIndicator.                |
-| `icon`          | `md3e-ButtonSegment-icon`          | Existing leading-icon wrapper, or icon-only identifying wrapper.                             |
-| `label`         | `md3e-ButtonSegment-label`         | Existing text-content wrapper, when children are supplied.                                   |
-| `input`         | `md3e-ButtonSegment-input`         | Existing hidden successful form value, only when group name is supplied.                     |
+| Key                      | Stable class                                | Target, state or fallback                                                                    |
+| ------------------------ | ------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `root`                   | `md3e-ButtonSegment-root`                   | Actual Base UI Toggle button, with radio/checkbox semantics.                                 |
+| `container`              | `md3e-ButtonSegment-container`              | Existing 40px visual surface inside the 48px interaction target.                             |
+| `ripple`                 | `md3e-ButtonSegment-ripple`                 | Existing decorative press-feedback surface, sibling of content.                              |
+| `content`                | `md3e-ButtonSegment-content`                | Existing layout wrapper for icon container and label/icon.                                   |
+| `iconContainer`          | `md3e-ButtonSegment-iconContainer`          | Existing decorative selection/leading-icon stack, when the indicator or leading icon exists. |
+| `selectedIcon`           | `md3e-ButtonSegment-selectedIcon`           | Existing group-selectedIcon/checkmark wrapper, unless hideSelectionIndicator.                |
+| `icon`                   | `md3e-ButtonSegment-icon`                   | Existing leading-icon wrapper, or icon-only identifying wrapper.                             |
+| `label`                  | `md3e-ButtonSegment-label`                  | Existing text-content wrapper, when children are supplied.                                   |
+| `input`                  | `md3e-ButtonSegment-input`                  | Existing hidden successful form value, only when group name is supplied.                     |
+| `selected`               | `md3e-ButtonSegment-selected`               | Actual native root when Base UI reports pressed/selected, including uncontrolled state.      |
+| `disabled`               | `md3e-ButtonSegment-disabled`               | Actual native root when Base UI reports disabled, including group disabled.                  |
+| `readOnly`               | `md3e-ButtonSegment-readOnly`               | Actual native root when the owning group is readOnly.                                        |
+| `iconOnly`               | `md3e-ButtonSegment-iconOnly`               | Actual native root when children are absent.                                                 |
+| `leadingIcon`            | `md3e-ButtonSegment-leadingIcon`            | Actual native root when a leading icon accompanies text.                                     |
+| `hideSelectionIndicator` | `md3e-ButtonSegment-hideSelectionIndicator` | Actual native root when its group hides the checkmark.                                       |
+
+Export: `buttonSegmentTokens`.
+
+| Key                        | CSS custom property                                    | Target, state or fallback                                                                                          |
+| -------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `minInlineSize`            | `--md-comp-button-segment-min-inline-size`             | Leaf minimum inline size; group `segmentMinInlineSize`, then `48px`. The group grid still owns equal track widths. |
+| `minBlockSize`             | `--md-comp-button-segment-min-block-size`              | Native interaction-target minimum height; `48px` (retains existing `4px` block padding).                           |
+| `containerMinBlockSize`    | `--md-comp-button-segment-container-min-block-size`    | Visual surface minimum height; `40px`.                                                                             |
+| `containerPaddingBlock`    | `--md-comp-button-segment-container-padding-block`     | Surface block padding; `9px`.                                                                                      |
+| `containerPaddingInline`   | `--md-comp-button-segment-container-padding-inline`    | Surface inline padding; `12px`.                                                                                    |
+| `contentGap`               | `--md-comp-button-segment-content-gap`                 | Icon/label content gap; `8px`; coupled with `iconSize` for resting label centering.                                |
+| `iconSize`                 | `--md-comp-button-segment-icon-size`                   | Selection stack, leading/identifying icon and checkmark width/height/font size; `18px`.                            |
+| `labelFontFamily`          | `--md-comp-button-segment-label-font-family`           | Native root inherited label font; system `labelLarge` family.                                                      |
+| `labelFontSize`            | `--md-comp-button-segment-label-font-size`             | Native root inherited label size; system `labelLarge` size.                                                        |
+| `labelLineHeight`          | `--md-comp-button-segment-label-line-height`           | Native root inherited label line height; system `labelLarge` line height.                                          |
+| `labelFontWeight`          | `--md-comp-button-segment-label-font-weight`           | Native root inherited label weight; system `labelLarge` weight.                                                    |
+| `labelLetterSpacing`       | `--md-comp-button-segment-label-letter-spacing`        | Native root inherited tracking; system `labelLarge` tracking.                                                      |
+| `outlineWidth`             | `--md-comp-button-segment-outline-width`               | Effective shared-start/container outline and state-layer inset; group `outlineWidth`, then `1px`.                  |
+| `outlineColor`             | `--md-comp-button-segment-outline-color`               | General outline and enabled-neighbor divider; group `outlineColor`, then system `outline`.                         |
+| `disabledOutlineColor`     | `--md-comp-button-segment-disabled-outline-color`      | Disabled outline; group disabled token, then leaf general token, group general token, then 12% `onSurface`.        |
+| `containerColor`           | `--md-comp-button-segment-container-color`             | General surface fill; `transparent`.                                                                               |
+| `selectedContainerColor`   | `--md-comp-button-segment-selected-container-color`    | Selected fill; general `containerColor`, then `secondaryContainer`. Disabled selected fill remains visible.        |
+| `contentColor`             | `--md-comp-button-segment-content-color`               | General inherited icon/label color; system `onSurface`.                                                            |
+| `selectedContentColor`     | `--md-comp-button-segment-selected-content-color`      | Selected content; general `contentColor`, then `onSecondaryContainer`.                                             |
+| `disabledContentColor`     | `--md-comp-button-segment-disabled-content-color`      | Disabled content, even when selected; general `contentColor`, then 38% `onSurface`.                                |
+| `focusIndicatorColor`      | `--md-comp-button-segment-focus-indicator-color`       | Focus-visible outline; system `secondary`.                                                                         |
+| `focusIndicatorWidth`      | `--md-comp-button-segment-focus-indicator-width`       | Focus-visible outline width; `3px`.                                                                                |
+| `focusIndicatorOffset`     | `--md-comp-button-segment-focus-indicator-offset`      | Focus-visible outline offset; `3px`.                                                                               |
+| `hoverStateLayerOpacity`   | `--md-comp-button-segment-hover-state-layer-opacity`   | Enabled hover state-layer opacity; `0.08`.                                                                         |
+| `focusStateLayerOpacity`   | `--md-comp-button-segment-focus-state-layer-opacity`   | Enabled focus-visible state-layer opacity; `0.1`.                                                                  |
+| `pressedStateLayerOpacity` | `--md-comp-button-segment-pressed-state-layer-opacity` | Enabled active state-layer opacity without ripple, excluding readOnly; `0.1`.                                      |
 
 <!-- customization-contract:end -->

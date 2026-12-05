@@ -94,16 +94,71 @@ continues to describe its existing scrolling mode.
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### Surface
 
-Export: `surfaceClasses`. [Complete slot and class contract](../slots/surface.md).
+Export: `surfaceClasses`. [Authoritative slot and class contract](../slots/surface.md).
 
-| Key    | Stable class        | Target and purpose                                                           |
-| ------ | ------------------- | ---------------------------------------------------------------------------- |
-| `root` | `md3e-Surface-root` | The component-owned native root; exact forwarding follows the slot contract. |
+| Key                            | Stable class                                | Target, state or fallback                                                           |
+| ------------------------------ | ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `root`                         | `md3e-Surface-root`                         | Native root; retains the structural tag and consumer class.                         |
+| `shapeNone`                    | `md3e-Surface-shapeNone`                    | Root when shape=none.                                                               |
+| `shapeExtraSmall`              | `md3e-Surface-shapeExtraSmall`              | Root when shape=extraSmall.                                                         |
+| `shapeSmall`                   | `md3e-Surface-shapeSmall`                   | Root when shape=small.                                                              |
+| `shapeMedium`                  | `md3e-Surface-shapeMedium`                  | Root when shape=medium.                                                             |
+| `shapeLarge`                   | `md3e-Surface-shapeLarge`                   | Root when shape=large.                                                              |
+| `shapeLargeIncreased`          | `md3e-Surface-shapeLargeIncreased`          | Root when shape=largeIncreased.                                                     |
+| `shapeExtraLarge`              | `md3e-Surface-shapeExtraLarge`              | Root when shape=extraLarge.                                                         |
+| `shapeExtraLargeIncreased`     | `md3e-Surface-shapeExtraLargeIncreased`     | Root when shape=extraLargeIncreased.                                                |
+| `shapeExtraExtraLarge`         | `md3e-Surface-shapeExtraExtraLarge`         | Root when shape=extraExtraLarge.                                                    |
+| `shapeFull`                    | `md3e-Surface-shapeFull`                    | Root when shape=full.                                                               |
+| `colorSurface`                 | `md3e-Surface-colorSurface`                 | Root when color=surface; pairs container and content system colors.                 |
+| `colorSurfaceDim`              | `md3e-Surface-colorSurfaceDim`              | Root when color=surfaceDim; pairs container and content system colors.              |
+| `colorSurfaceBright`           | `md3e-Surface-colorSurfaceBright`           | Root when color=surfaceBright; pairs container and content system colors.           |
+| `colorSurfaceContainerLowest`  | `md3e-Surface-colorSurfaceContainerLowest`  | Root when color=surfaceContainerLowest; pairs container and content system colors.  |
+| `colorSurfaceContainerLow`     | `md3e-Surface-colorSurfaceContainerLow`     | Root when color=surfaceContainerLow; pairs container and content system colors.     |
+| `colorSurfaceContainer`        | `md3e-Surface-colorSurfaceContainer`        | Root when color=surfaceContainer; pairs container and content system colors.        |
+| `colorSurfaceContainerHigh`    | `md3e-Surface-colorSurfaceContainerHigh`    | Root when color=surfaceContainerHigh; pairs container and content system colors.    |
+| `colorSurfaceContainerHighest` | `md3e-Surface-colorSurfaceContainerHighest` | Root when color=surfaceContainerHighest; pairs container and content system colors. |
+| `colorInverseSurface`          | `md3e-Surface-colorInverseSurface`          | Root when color=inverseSurface; pairs container and content system colors.          |
+| `colorPrimary`                 | `md3e-Surface-colorPrimary`                 | Root when color=primary; pairs container and content system colors.                 |
+| `colorPrimaryContainer`        | `md3e-Surface-colorPrimaryContainer`        | Root when color=primaryContainer; pairs container and content system colors.        |
+| `colorSecondary`               | `md3e-Surface-colorSecondary`               | Root when color=secondary; pairs container and content system colors.               |
+| `colorSecondaryContainer`      | `md3e-Surface-colorSecondaryContainer`      | Root when color=secondaryContainer; pairs container and content system colors.      |
+| `colorTertiary`                | `md3e-Surface-colorTertiary`                | Root when color=tertiary; pairs container and content system colors.                |
+| `colorTertiaryContainer`       | `md3e-Surface-colorTertiaryContainer`       | Root when color=tertiaryContainer; pairs container and content system colors.       |
+| `colorError`                   | `md3e-Surface-colorError`                   | Root when color=error; pairs container and content system colors.                   |
+| `colorErrorContainer`          | `md3e-Surface-colorErrorContainer`          | Root when color=errorContainer; pairs container and content system colors.          |
+| `elevation0`                   | `md3e-Surface-elevation0`                   | Root when elevation=0.                                                              |
+| `elevation1`                   | `md3e-Surface-elevation1`                   | Root when elevation=1.                                                              |
+| `elevation2`                   | `md3e-Surface-elevation2`                   | Root when elevation=2.                                                              |
+| `elevation3`                   | `md3e-Surface-elevation3`                   | Root when elevation=3.                                                              |
+| `elevation4`                   | `md3e-Surface-elevation4`                   | Root when elevation=4.                                                              |
+| `elevation5`                   | `md3e-Surface-elevation5`                   | Root when elevation=5.                                                              |
+| `filled`                       | `md3e-Surface-filled`                       | Root when variant=filled.                                                           |
+| `outlined`                     | `md3e-Surface-outlined`                     | Root when variant=outlined.                                                         |
+| `clip`                         | `md3e-Surface-clip`                         | Root while clip=true; clips descendants without adding wrappers.                    |
+
+Export: `surfaceTokens`.
+
+| Key                      | CSS custom property                          | Target, state or fallback                                                                   |
+| ------------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `containerColor`         | `--md-comp-surface-container-color`          | Container color for every color role; role-specific MD3 container fallback.                 |
+| `color`                  | `--md-comp-surface-color`                    | Content foreground paired with the selected container role.                                 |
+| `outlinedContainerColor` | `--md-comp-surface-outlined-container-color` | Outlined-only container override, then containerColor, then the selected role.              |
+| `outlinedColor`          | `--md-comp-surface-outlined-color`           | Outlined-only foreground override, then color, then the paired role.                        |
+| `outlineColor`           | `--md-comp-surface-outline-color`            | Border color; transparent for filled and outlineVariant for outlined by default.            |
+| `outlineWidth`           | `--md-comp-surface-outline-width`            | Border width; 0px for filled and 1px for outlined by default.                               |
+| `borderRadius`           | `--md-comp-surface-border-radius`            | Corner radius overriding the selected shape; falls back to the exact shape role.            |
+| `boxShadow`              | `--md-comp-surface-box-shadow`               | General shadow override used at every elevation level.                                      |
+| `elevation0Shadow`       | `--md-comp-surface-elevation-0-shadow`       | Selected elevation 0 shadow override, then boxShadow, then the existing MD3 level 0 shadow. |
+| `elevation1Shadow`       | `--md-comp-surface-elevation-1-shadow`       | Selected elevation 1 shadow override, then boxShadow, then the existing MD3 level 1 shadow. |
+| `elevation2Shadow`       | `--md-comp-surface-elevation-2-shadow`       | Selected elevation 2 shadow override, then boxShadow, then the existing MD3 level 2 shadow. |
+| `elevation3Shadow`       | `--md-comp-surface-elevation-3-shadow`       | Selected elevation 3 shadow override, then boxShadow, then the existing MD3 level 3 shadow. |
+| `elevation4Shadow`       | `--md-comp-surface-elevation-4-shadow`       | Selected elevation 4 shadow override, then boxShadow, then the existing MD3 level 4 shadow. |
+| `elevation5Shadow`       | `--md-comp-surface-elevation-5-shadow`       | Selected elevation 5 shadow override, then boxShadow, then the existing MD3 level 5 shadow. |
 
 <!-- customization-contract:end -->

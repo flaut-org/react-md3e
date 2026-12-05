@@ -61,7 +61,8 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { ButtonGroup, ButtonGroupContext, BaseToggle, registerSlotComponent } = await import(pathToFileURL(runtimePath));
+const { ButtonGroup, buttonGroupClasses, buttonGroupTokens, ButtonGroupContext, BaseToggle, registerSlotComponent } =
+  await import(pathToFileURL(runtimePath));
 const children = (prefix = 'theme') => [
   createElement(BaseToggle, { key: 'light', id: `${prefix}-light`, value: 'light' }, 'Light'),
   createElement(BaseToggle, { key: 'dark', id: `${prefix}-dark`, value: 'dark' }, 'Dark'),
@@ -105,7 +106,59 @@ test('BG-G1/L1/S1 default root preserves direct children, markers and Base UI in
   assert.match(tagById(html, 'theme-light'), /aria-pressed="true"/);
   assert.match(tagById(html, 'theme-dark'), /aria-pressed="false"/);
   assert.ok(html.indexOf('Light') < html.indexOf('Dark'));
+  assert.doesNotMatch(root, /style=/);
   assert.doesNotMatch(html, /ownerState=|slotProps=|slots=|type="hidden"/);
+});
+
+test('BG-CSS-03/08 semantic classes and caller tokens reach replacement native roots in every group mode', () => {
+  function ForwardingRoot(props) {
+    return createElement('section', { ...props, 'data-custom-group': '' });
+  }
+
+  for (const selectionMode of ['single', 'multiple', 'none']) {
+    for (const variant of ['connected', 'standard']) {
+      for (const orientation of ['horizontal', 'vertical']) {
+        const html = render({
+          selectionMode,
+          defaultValue: undefined,
+          variant,
+          orientation,
+          fullWidth: true,
+          slots: { root: ForwardingRoot },
+          slotProps: {
+            root: {
+              'aria-label': `${selectionMode} appearance`,
+              'className': 'caller-group',
+              'style': { [buttonGroupTokens.gap]: '6px', [buttonGroupTokens.buttonFlexGrow]: 2 },
+            },
+          },
+        });
+        const root = rootTag(html);
+        const classes = root.match(/class="([^"]+)"/)[1].split(/\s+/);
+
+        assert.match(html, /^<span hidden=""><\/span><section /);
+        assert.match(root, /data-custom-group=""/);
+        assert.match(root, /role="group"/);
+        assert.match(root, new RegExp(`aria-label="${selectionMode} appearance"`));
+
+        for (const name of [
+          'caller-group',
+          buttonGroupClasses.root,
+          buttonGroupClasses[variant],
+          buttonGroupClasses[orientation],
+          buttonGroupClasses.fullWidth,
+        ]) {
+          assert.equal(classes.filter((value) => value === name).length, 1);
+        }
+
+        assert.ok(!classes.includes(buttonGroupClasses[variant === 'connected' ? 'standard' : 'connected']));
+        assert.ok(!classes.includes(buttonGroupClasses[orientation === 'horizontal' ? 'vertical' : 'horizontal']));
+        assert.match(root, /style="--md-comp-button-group-gap:6px;--md-comp-button-group-button-flex-grow:2"/);
+        assert.match(html, /data-custom-group=""[^>]*><button/);
+        assert.equal((html.match(/style=/g) ?? []).length, 1);
+      }
+    }
+  }
 });
 
 test('BG-S1/V1/X1 callback resolves configuration once and protects required group semantics', () => {

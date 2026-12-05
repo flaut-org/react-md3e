@@ -1,6 +1,10 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { List } from '../list.component';
+import { listClasses } from '../list.classes';
+import type { ListClassKey } from '../list.classes';
+import { listTokens } from '../list.tokens';
+import type { ListTokenKey } from '../list.tokens';
 import type { ListOwnerState, ListProps, ListSlotProps, ListSlots } from '../list.types';
 
 function ForwardingList(props: ComponentPropsWithRef<'ul'>) {
@@ -75,3 +79,27 @@ export const unknownSlot: ListSlots = { subheader: 'li' };
 
 // @ts-expect-error The default root ref is a list, not a button.
 export const wrongRef: ListSlotProps = { root: { ref: createRef<HTMLButtonElement>() } };
+
+export const customizationClasses: ListClassKey[] = ['root', 'selectionSingle', 'controlStart', 'indicatorCheckmark'];
+export const customizationTokens: ListTokenKey[] = ['gap', 'paddingBlock', 'innerCornerRadius'];
+export const customTokenStyles: ListSlotProps = {
+  root: {
+    className: listClasses.root,
+    style: { [listTokens.gap]: '12px', [listTokens.outerCornerRadius]: '20px', '--consumer-property': 2 },
+  },
+};
+
+// @ts-expect-error Stable classes remain readonly.
+listClasses.root = 'changed';
+
+// @ts-expect-error Component tokens remain readonly.
+listTokens.gap = '--changed';
+
+// @ts-expect-error Browser focus is not mirrored as a List class.
+export const focusedClass: ListClassKey = 'focused';
+
+// @ts-expect-error List does not own the ListItem label skin.
+export const labelToken: ListTokenKey = 'labelColor';
+
+// @ts-expect-error Ordinary CSS properties still reject misspellings.
+export const invalidOrdinaryStyle: ListSlotProps = { root: { style: { paddding: 2 } } };

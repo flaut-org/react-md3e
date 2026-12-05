@@ -79,19 +79,69 @@ checks live under `test-results/ui-review/all-slots-2026-12-02/popover/`.
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `popoverClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. This table describes the actual native targets; aliases
+share existing elements and add no wrappers.
+Import `popoverClasses` / `PopoverClassKey` and `popoverTokens` / `PopoverTokenKey` from the
+component's public entry or the package root. Maps are readonly literal constants.
 
-| Key          | Stable class              | Target and purpose                                                                                                                                                              |
-| ------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `root`       | `md3e-Popover-root`       | Actual theme-inheriting Base UI portal.                                                                                                                                         |
-| `paper`      | `md3e-Popover-paper`      | Actual Base UI popup and the target for previous top-level native props.                                                                                                        |
-| `backdrop`   | `md3e-Popover-backdrop`   | Real Base UI backdrop, mounted only when a replacement or slot props are supplied. Defaults to a transparent fixed viewport overlay; native events and styles are configurable. |
-| `positioner` | `md3e-Popover-positioner` | Existing Base UI positioned wrapper; an extension for this anatomy.                                                                                                             |
-| `dismiss`    | `md3e-Popover-dismiss`    | Existing visually hidden modal fallback close control; present only with modal.                                                                                                 |
+| Key                | Stable class                    | Target and purpose                                                                                                                                                              |
+| ------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`             | `md3e-Popover-root`             | Actual theme-inheriting Base UI portal.                                                                                                                                         |
+| `paper`            | `md3e-Popover-paper`            | Actual Base UI popup and the target for previous top-level native props.                                                                                                        |
+| `backdrop`         | `md3e-Popover-backdrop`         | Real Base UI backdrop, mounted only when a replacement or slot props are supplied. Defaults to a transparent fixed viewport overlay; native events and styles are configurable. |
+| `positioner`       | `md3e-Popover-positioner`       | Existing Base UI positioned wrapper; an extension for this anatomy.                                                                                                             |
+| `dismiss`          | `md3e-Popover-dismiss`          | Existing visually hidden modal fallback close control; present only with modal.                                                                                                 |
+| `matchAnchorWidth` | `md3e-Popover-matchAnchorWidth` | Paper when `matchAnchorWidth` is true; changes its width fallback to the anchor width.                                                                                          |
+| `noPadding`        | `md3e-Popover-noPadding`        | Paper when `disablePadding` is true; changes its padding fallback to zero.                                                                                                      |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Classes merge with consumer classes on the real Base UI native elements, including native,
+forwarding and registered library-component replacements. The supplied trigger retains its own
+component's class API. Browser/primitive state attributes (`hidden`, presence and instant-positioning
+hints) and `:focus-visible` remain CSS inputs, not additional React state.
+
+### Component tokens
+
+Every name below is prefixed with `--md-comp-popover-`. Values are inherited reads, never library
+declarations of public defaults. Dimensions need CSS units; font weight and z-index are unitless.
+
+| Exported key            | CSS suffix                 | Native target and exact fallback                                                                               |
+| ----------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `zIndex`                | `z-index`                  | Portal and positioner, `1400`.                                                                                 |
+| `width`                 | `width`                    | Paper inline size, `320px`, or Base UI `--anchor-width` when matched.                                          |
+| `maxWidth`              | `max-width`                | Paper inline cap, `560px`, still bounded by Base UI `--available-width`.                                       |
+| `maxHeight`             | `max-height`               | Paper block cap, `80dvh`, still bounded by Base UI `--available-height`.                                       |
+| `padding`               | `padding`                  | Paper inset, `16px`; `0px` with `disablePadding`. The token remains effective in both states.                  |
+| `borderRadius`          | `border-radius`            | Paper shape, `--md-sys-shape-corner-large`, then `16px`.                                                       |
+| `containerColor`        | `container-color`          | Paper background, `surfaceContainerHigh` system color and existing light/dark fallback.                        |
+| `color`                 | `color`                    | Paper foreground, `onSurface` system color and existing light/dark fallback.                                   |
+| `boxShadow`             | `box-shadow`               | Paper elevation, existing two-layer shadow using the `shadow` system role at 30% / 15%.                        |
+| `fontFamily`            | `font-family`              | Paper `bodyLarge` font system token, then existing generated theme family.                                     |
+| `fontSize`              | `font-size`                | Paper `bodyLarge` size system token, then `1rem`.                                                              |
+| `lineHeight`            | `line-height`              | Paper `bodyLarge` line-height system token, then `1.5rem`.                                                     |
+| `fontWeight`            | `font-weight`              | Paper `bodyLarge` weight system token, then `400`.                                                             |
+| `letterSpacing`         | `letter-spacing`           | Paper `bodyLarge` tracking system token, then `0.03125rem`.                                                    |
+| `backdropColor`         | `backdrop-color`           | Opt-in fixed backdrop background, `transparent`.                                                               |
+| `dismissContainerColor` | `dismiss-container-color`  | Modal fallback dismiss background, `primary` system role.                                                      |
+| `dismissColor`          | `dismiss-color`            | Modal fallback dismiss foreground, `onPrimary` system role.                                                    |
+| `dismissBorderRadius`   | `dismiss-border-radius`    | Modal fallback dismiss shape, `--md-sys-shape-corner-full`, then `9999px`.                                     |
+| `dismissFontFamily`     | `dismiss-font-family`      | Dismiss `labelLarge` font system token, then existing generated theme family.                                  |
+| `dismissFontSize`       | `dismiss-font-size`        | Dismiss `labelLarge` size system token, then `0.875rem`.                                                       |
+| `dismissLineHeight`     | `dismiss-line-height`      | Dismiss `labelLarge` line-height system token, then `1.25rem`.                                                 |
+| `dismissFontWeight`     | `dismiss-font-weight`      | Dismiss `labelLarge` weight system token, then `500`.                                                          |
+| `dismissLetterSpacing`  | `dismiss-letter-spacing`   | Dismiss `labelLarge` tracking system token, then `0.00625rem`.                                                 |
+| `dismissMinHeight`      | `dismiss-min-height`       | Keyboard-focused visible dismiss minimum block size, `48px`; hidden geometry remains unchanged.                |
+| `dismissPadding`        | `dismiss-padding`          | Keyboard-focused visible dismiss inset, `12px 20px`; hidden geometry remains unchanged.                        |
+| `dismissFocusRingColor` | `dismiss-focus-ring-color` | Keyboard-focused dismiss outline color, `secondary` system role; existing `3px` width and `2px` offset remain. |
+
+`width` and `padding` override both normal and prop-specific fallbacks. The available-space caps,
+scrolling, transform origin, native presence and motion remain intact. Forced colors intentionally
+uses system colors/boundaries for the paper and dismiss; ordinary app classes can still customize
+the real parts through the `md3e` layer.
+
+Tokens follow physical DOM inheritance: place shared overrides on the theme/container ancestor
+that actually contains the portal, or on `slotProps.root` / `slotProps.paper`. A token on an
+unrelated trigger or trigger-only wrapper does not cross the portal. A custom `container` inherits
+its own scope. The library does not copy computed values or install public defaults on descendants.
+Use slot classes for local styling; normal consumer classes override library styles without hash
+selectors, specificity duplication or `!important`.
 <!-- customization-contract:end -->

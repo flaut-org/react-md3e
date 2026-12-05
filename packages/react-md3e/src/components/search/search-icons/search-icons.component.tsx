@@ -1,4 +1,6 @@
 /** Small internal glyphs for this family, not a public icon distribution. */
+import { searchClasses } from '../search.classes';
+
 export function SearchIcon({ kind }: { readonly kind: 'search' | 'back' | 'clear' }) {
   const paths = {
     search: 'M10 3a7 7 0 1 0 4.9 12l5.55 5.55 1.4-1.4L16.3 13.6A7 7 0 0 0 10 3m0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10',
@@ -7,7 +9,12 @@ export function SearchIcon({ kind }: { readonly kind: 'search' | 'back' | 'clear
   };
 
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <svg
+      className={kind === 'back' ? searchClasses.backIcon : undefined}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path d={paths[kind]} />
     </svg>
   );

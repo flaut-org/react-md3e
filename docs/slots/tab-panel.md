@@ -28,7 +28,7 @@ offer children or raw HTML replacement. Root callback results never leak `ownerS
 
 The actual Base UI Panel remains the rendered interaction primitive. It exclusively owns
 selection, mounting, hidden/inert state, role, tab order, registration refs and lifecycle metadata.
-No wrapper, mirrored selected state, context, CSS changes or new client boundary is introduced.
+No wrapper, mirrored selected state, context or new client boundary is introduced.
 `TabPanel` retains its existing client directive because the primitive manages interactions.
 
 The callback receives `value`, `children`, `keepMounted` and the primitive's actual `hidden`,
@@ -102,16 +102,55 @@ catalog integration owns those browser and independent QA checks. No visual base
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `tabPanelClasses` from the component's public entry or the package root.
+The [customization contract](../customization.md) defines the `md3e` layer, component tokens and
+ordinary consumer-class overrides. Import the readonly `tabPanelClasses` / `TabPanelClassKey`
+and `tabPanelTokens` / `TabPanelTokenKey` from `/tabs` or the package root.
 
-| Key    | Stable class         | Target and purpose                                                           |
-| ------ | -------------------- | ---------------------------------------------------------------------------- |
-| `root` | `md3e-TabPanel-root` | The component-owned native root; exact forwarding follows the slot contract. |
+| Key    | Stable class         | Target and purpose                                                                                      |
+| ------ | -------------------- | ------------------------------------------------------------------------------------------------------- |
+| `root` | `md3e-TabPanel-root` | The actual Base UI Panel root, including native, forwarding-component and registered-root replacements. |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+The root retains its extracted class and consumer classes. There is no additional native part or
+public hidden/selected class: `hidden`, `inert`, transition data and `:focus-visible` stay native or
+primitive-owned CSS inputs. Hidden/inert panels retain `display: none`; active panels retain zero
+minimum inline size and no added padding, color, typography or surface. Consumer children own their
+content presentation; Tabs/TabList/Tab own row, selection and indicator appearance.
+
+TabPanel has its own keyboard-focus outline, so its token map is not empty:
+
+| Key                  | CSS custom property                        | Target and exact fallback                                                                                               |
+| -------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `focusOutlineColor`  | `--md-comp-tab-panel-focus-outline-color`  | Root `:focus-visible` outline color; theme `secondary`, then its existing light/dark fallback.                          |
+| `focusOutlineWidth`  | `--md-comp-tab-panel-focus-outline-width`  | Root `:focus-visible` solid outline width; `3px`. Supply an explicit CSS length.                                        |
+| `focusOutlineOffset` | `--md-comp-tab-panel-focus-outline-offset` | Root `:focus-visible` outline offset; `-3px` keeps the default outline inside the panel. Supply an explicit CSS length. |
+
+Set these properties on the actual panel through `slotProps.root.style`/className, on the Tabs root,
+or on any real DOM ancestor. A local declaration wins over an inherited one; nested panels inherit
+through ordinary DOM scope and can supply local values. The library only reads public properties
+with `var()` fallbacks, never declares public defaults, and does not read or copy computed styles.
+Width and offset are independent controls; changing width does not automatically change offset.
+Forced-colors mode retains the existing `Highlight` outline-color override for visibility, while
+width and offset still consume their controls. No panel animation is introduced.
+
+```tsx
+<TabPanel
+  value="flights"
+  slotProps={{
+    root: {
+      className: 'flight-panel',
+      style: {
+        [tabPanelTokens.focusOutlineWidth]: '4px',
+        [tabPanelTokens.focusOutlineOffset]: '-4px',
+      },
+    },
+  }}
+>
+  Flight results
+</TabPanel>
+```
+
+The source render/type checks cover class/token forwarding and primitive ownership; the colocated
+browser contracts cover ordinary-class priority in both CSS orders, ancestor/root focus tokens,
+unchanged baseline/forced-color focus and retained hidden content. Fresh emitted CSS, hydrated
+behavior and independent visual review are parent integration checks, not implied by source tests.
 <!-- customization-contract:end -->

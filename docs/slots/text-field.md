@@ -88,11 +88,15 @@ alias precedence, event counts, native constraints, refs/unmount cleanup, multil
 
 <!-- customization-contract:start -->
 
+Error-specific label/outline colors keep priority while the input is focused; focus still controls
+outline thickness. The ordinary focused palette must not hide validation state. This follows the
+[Material Web error-focus token roles](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-outlined-text-field.scss).
+
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
+tokens and stable semantic classes. This table describes the actual native targets; aliases
+share existing elements and add no wrappers.
 Import `textFieldClasses` from the component's public entry or the package root.
 
 | Key              | Stable class                    | Target and purpose                                                                                                                               |
@@ -105,5 +109,60 @@ Import `textFieldClasses` from the component's public entry or the package root.
 
 Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
 Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+The `textFieldClasses` map additionally exposes these existing styling-only parts; they do not add
+new replacement slots or wrappers:
+
+| Key              | Stable class                    | Target and purpose                                                   |
+| ---------------- | ------------------------------- | -------------------------------------------------------------------- |
+| `startAdornment` | `md3e-TextField-startAdornment` | Existing leading adornment span, only when supplied.                 |
+| `endAdornment`   | `md3e-TextField-endAdornment`   | Existing trailing adornment span, only when supplied.                |
+| `notchedOutline` | `md3e-TextField-notchedOutline` | Existing outlined fieldset; decorative and aria-hidden.              |
+| `notch`          | `md3e-TextField-notch`          | Existing hidden legend that supplies native notch width.             |
+| `notchText`      | `md3e-TextField-notchText`      | Existing legend text span; shares the effective floating typography. |
+
+Root-only prop-derived state keys are `filled`, `outlined`, `error`, `disabled`, `fullWidth`,
+`hasLabel`, `hasStartAdornment`, `hasEndAdornment`, `multiline`, `shrink` and `notShrink`. Each value
+is `md3e-TextField-<key>`, present only when its corresponding resolved condition holds. `shrink`
+and `notShrink` represent explicit true/false label props, not browser focus or value state. The
+native `:focus`, `:placeholder-shown` and `:autofill` conditions remain CSS-driven. Error/disabled
+classes follow the effective native-control state; no new focus/value hooks are introduced.
+
+### Component tokens
+
+`textFieldTokens` is a readonly map of CSS custom-property names with `TextFieldTokenKey` as its key
+union. All names start with `--md-comp-text-field-`; the suffix is shown below. Declare tokens on
+the field root or an ancestor, through CSS or a native style object. No public defaults are written
+inline or redeclared on descendants. `TextFieldClassKey` is the corresponding class-key union.
+
+| Keys                                                                                                                                                                                 | CSS suffixes                                                                                                                                                                                           | Consumption and default                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `labelFontFamily`, `labelFontSize`, `labelLineHeight`, `labelFontWeight`, `labelLetterSpacing`, `labelTextTransform`                                                                 | `label-font-family`, `label-font-size`, `label-line-height`, `label-font-weight`, `label-letter-spacing`, `label-text-transform`                                                                       | Both resting and floating label metrics. Existing bodyLarge/bodySmall system roles are fallbacks; transform inherits unless overridden.                               |
+| `floatingLabelFontFamily`, `floatingLabelFontSize`, `floatingLabelLineHeight`, `floatingLabelFontWeight`, `floatingLabelLetterSpacing`, `floatingLabelTextTransform`                 | `floating-label-font-family`, `floating-label-font-size`, `floating-label-line-height`, `floating-label-font-weight`, `floating-label-letter-spacing`, `floating-label-text-transform`                 | Floating-only metrics, taking precedence over corresponding general label tokens, then bodySmall defaults. The same effective metrics/casing style the outline notch. |
+| `floatingLabelInsetBlockStart`                                                                                                                                                       | `floating-label-inset-block-start`                                                                                                                                                                     | Floating label block-start position, default 0 outlined / 8px filled; the outlined notch follows the same offset and logical inline positioning remains native.       |
+| `width`, `minHeight`, `borderRadius`, `paddingInline`, `gap`                                                                                                                         | `width`, `min-height`, `border-radius`, `padding-inline`, `gap`                                                                                                                                        | Root preferred width and container geometry, retaining 280px / 56px / extraSmall shape / 16px / 12px defaults. fullWidth still means 100%.                            |
+| `containerColor`, `disabledContainerColor`                                                                                                                                           | `container-color`, `disabled-container-color`                                                                                                                                                          | Filled background, default surfaceContainerHighest; disabled-specific falls back to the general token, then the existing disabled surface mix.                        |
+| `inputColor`, `labelColor`, `helperTextColor`, `caretColor`, `placeholderColor`                                                                                                      | `input-color`, `label-color`, `helper-text-color`, `caret-color`, `placeholder-color`                                                                                                                  | Text/label/support/caret/placeholder colors using existing MD3 system roles as defaults.                                                                              |
+| `focusedLabelColor`, `errorLabelColor`, `disabledLabelColor`, `errorHelperTextColor`, `disabledHelperTextColor`, `errorCaretColor`, `disabledInputColor`, `disabledPlaceholderColor` | `focused-label-color`, `error-label-color`, `disabled-label-color`, `error-helper-text-color`, `disabled-helper-text-color`, `error-caret-color`, `disabled-input-color`, `disabled-placeholder-color` | State-specific colors fall back to the relevant general token, then the existing state color/mix. Forced-colors continues to use native system colors.                |
+| `outlineColor`, `focusedOutlineColor`, `errorOutlineColor`, `disabledOutlineColor`, `hoveredOutlineColor`, `hoveredErrorOutlineColor`                                                | `outline-color`, `focused-outline-color`, `error-outline-color`, `disabled-outline-color`, `hovered-outline-color`, `hovered-error-outline-color`                                                      | Variant/state outline colors, preserving original MD3 defaults and specific-state precedence.                                                                         |
+| `outlineWidth`, `focusedOutlineWidth`                                                                                                                                                | `outline-width`, `focused-outline-width`                                                                                                                                                               | Resting/disabled outline thickness defaults to 1px; focused defaults to 2px, falling back to general outlineWidth when supplied.                                      |
+
+Use length values for label line-height tokens because they also determine outline geometry; for
+example `20px` or `1.25rem`, not a unitless multiplier or `normal`. The fieldset's negative half-line
+offset and legend height read the exact same effective floating line-height. Root typography tokens
+are the supported coupled customization: a CSS property applied only to `slotProps.inputLabel`
+cannot automatically change its sibling legend without runtime measurement. A local slot class
+still freely overrides ordinary label properties through the library's `md3e` layer.
+
+```tsx
+import { TextField, textFieldClasses, textFieldTokens } from '@flaut-travel/react-md3e/text-field';
+
+<TextField
+  label="Destination"
+  slotProps={{ root: { className: 'flight-field' }, inputLabel: { className: 'flight-label' } }}
+/>;
+```
+
+In extracted consumer CSS, `${textFieldTokens.labelFontSize}: 11px` sets the common token and
+`.${textFieldClasses.inputLabel}` targets the stable label class. Plain CSS can use the documented
+strings directly. The class/token maps do not import React, CSS, a compiler or a styling runtime.
 <!-- customization-contract:end -->

@@ -64,7 +64,8 @@ rendered element while Base UI retains registration, keyboard navigation, focus,
 and dismissal. The shared native-slot bridge supports registered library components such as
 Surface as replacements. Root slot refs accept HTMLElement to support custom native roots.
 The ripple host, indicator implementation and list text scaffolding remain private. No duplicate
-checkbox input, wrapper, CSS rule, motion or density change is introduced. The public passive
+checkbox input, wrapper, motion or density change is introduced. The CSS contract below adds
+design controls without changing absent-token defaults. The public passive
 wrapper keeps its existing server compatibility; the private control retains its client boundary.
 
 Own props are `children`, `leading`, `trailing`, `supportingText`, `textValue`, `disabled`,
@@ -114,21 +115,58 @@ focus registration, roles, tab order and checked semantics remain intact.
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `menuCheckboxItemClasses` from the component's public entry or the package root.
+The [customization contract](../customization.md) defines the `md3e` layer, native targets and
+physical inheritance. Import `menuCheckboxItemClasses`, `MenuCheckboxItemClassKey`,
+`menuCheckboxItemTokens` and `MenuCheckboxItemTokenKey` from `/menu` or the package root.
+This contract is recorded before the CSS migration, 2026-12-05; every target already exists.
 
-| Key              | Stable class                           | Target and purpose                      |
-| ---------------- | -------------------------------------- | --------------------------------------- |
-| `root`           | `md3e-MenuCheckboxItem-root`           | The corresponding semantic native slot. |
-| `content`        | `md3e-MenuCheckboxItem-content`        | The corresponding semantic native slot. |
-| `leadingIcon`    | `md3e-MenuCheckboxItem-leadingIcon`    | The corresponding semantic native slot. |
-| `label`          | `md3e-MenuCheckboxItem-label`          | The corresponding semantic native slot. |
-| `supportingText` | `md3e-MenuCheckboxItem-supportingText` | The corresponding semantic native slot. |
-| `trailing`       | `md3e-MenuCheckboxItem-trailing`       | The corresponding semantic native slot. |
+| Key                       | Stable class                                    | Target and purpose                                                                            |
+| ------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `root`                    | `md3e-MenuCheckboxItem-root`                    | Actual Base UI menuitemcheckbox div or native replacement.                                    |
+| `content`                 | `md3e-MenuCheckboxItem-content`                 | Existing row-body span/replacement, preserving inverse unfolding scale.                       |
+| `leadingIcon`             | `md3e-MenuCheckboxItem-leadingIcon`             | Decorative leading wrapper/replacement; the checkmark replaces leading content while checked. |
+| `label`                   | `md3e-MenuCheckboxItem-label`                   | Primary-label span/replacement, with its accessible-name ID.                                  |
+| `supportingText`          | `md3e-MenuCheckboxItem-supportingText`          | Optional description span/replacement, with its description ID.                               |
+| `trailing`                | `md3e-MenuCheckboxItem-trailing`                | Optional shortcut/content span/replacement.                                                   |
+| `text`                    | `md3e-MenuCheckboxItem-text`                    | Existing text-layout wrapper; styling-only, not a replacement slot.                           |
+| `labelContainer`          | `md3e-MenuCheckboxItem-labelContainer`          | Existing primary-text wrapper, owning coupled label typography; styling-only.                 |
+| `supportingTextContainer` | `md3e-MenuCheckboxItem-supportingTextContainer` | Existing optional secondary-text wrapper, owning description typography; styling-only.        |
+| `trailingContainer`       | `md3e-MenuCheckboxItem-trailingContainer`       | Existing optional end-content wrapper; styling-only.                                          |
+| `checked`                 | `md3e-MenuCheckboxItem-checked`                 | Root when Base UI's live checked state is true, controlled or uncontrolled.                   |
+| `disabled`                | `md3e-MenuCheckboxItem-disabled`                | Root when Base UI's live effective disabled state is true, including owning Menu disabled.    |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Classes merge with slot classes on native replacements. Highlight/focus attributes and browser
+pseudo-classes remain CSS inputs; no mirrored React state is added. The indicator internals stay
+private. The ink-presence predicate only prevents a duplicate pressed layer during native ripple.
+
+### Design tokens
+
+The readonly map uses `--md-comp-menu-checkbox-item-<kebab-case-key>`. Tokens are inherited reads,
+not library declarations. Put them on the actual row root, Menu paper/list or a physical portal
+ancestor; trigger-only values do not cross a portal. Specific checked/disabled tokens fall back to
+public general controls before the exact existing Menu/system/literal default. Disabled colors and
+background take precedence over checked colors/background. Menu's existing private variant/density
+channels remain defaults, not a new public contextual API.
+
+| Token keys                                                                                                                                  | Control and exact fallback                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `minHeight`                                                                                                                                 | Menu minimum row height: normally 48px; fine-pointer densities -1/-2/-3 use 44/40/36px, coarse pointers retain Menu's 48px default. Wrapping can grow the row.           |
+| `gap`, `paddingBlock`, `paddingInline`                                                                                                      | Coupled root/body spacing 12px; row padding 8px / 16px.                                                                                                                  |
+| `containerShape`, `checkedContainerShape`                                                                                                   | Resting inner corners 4px, outer first/last corners use Menu radius; explicit general token controls all corners. Checked shape falls back to general, then medium/12px. |
+| `containerColor`, `checkedContainerColor`, `disabledContainerColor`                                                                         | Resting transparent; checked then general then Menu selected color; disabled then general then transparent, even while checked.                                          |
+| `labelColor`, `iconColor`, `supportingTextColor`, `trailingColor`                                                                           | Existing Menu label/icon/supporting colors, trailing uses supporting color.                                                                                              |
+| `checkedLabelColor`, `checkedIconColor`, `checkedSupportingTextColor`, `checkedTrailingColor`                                               | Each falls back to its public general color, then Menu's selected foreground.                                                                                            |
+| `disabledLabelColor`, `disabledIconColor`, `disabledSupportingTextColor`, `disabledTrailingColor`                                           | Each falls back to its public general color, then 38% of Menu's disabled content color.                                                                                  |
+| `fontFamily`, `fontSize`, `lineHeight`, `fontWeight`, `letterSpacing`                                                                       | Coupled root/label/trailing typography, labelLarge (14px/20px, weight 500). General typography also applies to supporting text.                                          |
+| `supportingTextFontFamily`, `supportingTextFontSize`, `supportingTextLineHeight`, `supportingTextFontWeight`, `supportingTextLetterSpacing` | Specific description typography, then general typography, then bodySmall (12px/16px, weight 400).                                                                        |
+| `iconSize`                                                                                                                                  | Leading wrapper width/height/font-size, 20px; consumer SVG/image fit behavior is retained. The private checked mark retains its intrinsic 20px geometry.                 |
+| `hoverStateLayerOpacity`, `pressedStateLayerOpacity`                                                                                        | Highlight/hover and pressed layers, 0.08 / 0.1; disabled suppresses both.                                                                                                |
+| `focusRingColor`, `focusRingWidth`, `focusRingOffset`                                                                                       | Focus outline, secondary / 3px / -3px.                                                                                                                                   |
+
+Forced colors preserve Highlight/HighlightText/GrayText fallbacks and suppress translucent layers;
+explicit public color/focus controls remain reads. Reduced motion keeps the existing no-transition
+behavior. All tokens preserve original defaults when absent, including standard/vibrant Menu colors
+and grouped-edge coupling. Other menu kinds and Autocomplete retain their separately owned skins.
+Fresh extraction, browser/image inspection, motion, RSC/hydration and independent QA remain parent
+integration checks until actual evidence is recorded.
 <!-- customization-contract:end -->

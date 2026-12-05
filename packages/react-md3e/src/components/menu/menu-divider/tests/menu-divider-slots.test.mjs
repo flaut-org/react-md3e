@@ -61,7 +61,9 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { MenuDivider, createSlotElement, registerSlotComponent } = await import(pathToFileURL(runtimePath));
+const { MenuDivider, createSlotElement, registerSlotComponent, menuDividerClasses, menuDividerTokens } = await import(
+  pathToFileURL(runtimePath)
+);
 const render = (props = {}) => renderToStaticMarkup(createElement(MenuDivider, props));
 
 function OwnRoot({ slotProps }) {
@@ -76,7 +78,7 @@ test('MD-G1/L1/I1 default divider is one empty nonfocusable horizontal semantic 
   assert.match(html, /^<div(?=[^>]*role="separator")(?=[^>]*aria-orientation="horizontal")/);
   assert.match(html, /data-orientation="horizontal"/);
   assert.match(html, /data-md3-menu-divider=""/);
-  assert.match(html, /class="[^"]+"/);
+  assert.match(html, new RegExp(`class="[^"]*${menuDividerClasses.root}(?: |")`));
   assert.equal((html.match(/<div\b/g) ?? []).length, 1);
   assert.match(html, /><\/div>$/);
   assert.doesNotMatch(html, /tabindex=|ownerState=|slots=|slotProps=/);
@@ -144,6 +146,31 @@ test('MD-I1/X1 registered root replacement retains native decorations and protec
 
   assert.match(bridge, /id="composed-divider"/);
   assert.match(bridge, /role="separator"/);
+});
+
+test('MDIV-CSS-01/03 native and forwarding replacements retain classes and token decorations on the separator', () => {
+  function ForwardRoot(props) {
+    return createElement('section', { ...props, 'data-forwarded-root': '' });
+  }
+
+  for (const root of ['section', ForwardRoot, OwnRoot]) {
+    const html = render({
+      slots: { root },
+      slotProps: {
+        root: {
+          className: 'consumer-separator',
+          style: { [menuDividerTokens.thickness]: '2px', [menuDividerTokens.marginInline]: '17px' },
+        },
+      },
+    });
+
+    assert.match(html, new RegExp(`^<section(?=[^>]*class="[^"]*${menuDividerClasses.root}(?: |"))`));
+    assert.match(html, /^<section(?=[^>]*class="[^"]*consumer-separator(?: |"))(?=[^>]*role="separator")/);
+    assert.match(html, /style="--md-comp-menu-divider-thickness:2px;--md-comp-menu-divider-margin-inline:17px"/);
+    assert.match(html, /aria-orientation="horizontal"/);
+    assert.equal((html.match(/<section\b/g) ?? []).length, 1);
+    assert.doesNotMatch(html, /tabindex=|ownerState=|slots=|slotProps=/);
+  }
 });
 
 test('MD-I1/X1 native handlers and React 19 cleanup refs survive the separator primitive boundary', () => {

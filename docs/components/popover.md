@@ -227,27 +227,60 @@ physical velocity preservation or untested-browser/Figma parity.
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### Popover
 
-Export: `popoverClasses`. [Complete slot and class contract](../slots/popover.md).
+Export: `popoverClasses`. [Authoritative slot and class contract](../slots/popover.md).
 
-| Key          | Stable class              | Target and purpose                                                                                                                                                              |
-| ------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `root`       | `md3e-Popover-root`       | Actual theme-inheriting Base UI portal.                                                                                                                                         |
-| `paper`      | `md3e-Popover-paper`      | Actual Base UI popup and the target for previous top-level native props.                                                                                                        |
-| `backdrop`   | `md3e-Popover-backdrop`   | Real Base UI backdrop, mounted only when a replacement or slot props are supplied. Defaults to a transparent fixed viewport overlay; native events and styles are configurable. |
-| `positioner` | `md3e-Popover-positioner` | Existing Base UI positioned wrapper; an extension for this anatomy.                                                                                                             |
-| `dismiss`    | `md3e-Popover-dismiss`    | Existing visually hidden modal fallback close control; present only with modal.                                                                                                 |
+| Key                | Stable class                    | Target, state or fallback                                                                                                                                                       |
+| ------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`             | `md3e-Popover-root`             | Actual theme-inheriting Base UI portal.                                                                                                                                         |
+| `paper`            | `md3e-Popover-paper`            | Actual Base UI popup and the target for previous top-level native props.                                                                                                        |
+| `backdrop`         | `md3e-Popover-backdrop`         | Real Base UI backdrop, mounted only when a replacement or slot props are supplied. Defaults to a transparent fixed viewport overlay; native events and styles are configurable. |
+| `positioner`       | `md3e-Popover-positioner`       | Existing Base UI positioned wrapper; an extension for this anatomy.                                                                                                             |
+| `dismiss`          | `md3e-Popover-dismiss`          | Existing visually hidden modal fallback close control; present only with modal.                                                                                                 |
+| `matchAnchorWidth` | `md3e-Popover-matchAnchorWidth` | Paper when `matchAnchorWidth` is true; changes its width fallback to the anchor width.                                                                                          |
+| `noPadding`        | `md3e-Popover-noPadding`        | Paper when `disablePadding` is true; changes its padding fallback to zero.                                                                                                      |
+
+Export: `popoverTokens`.
+
+| Key                     | CSS custom property                          | Target, state or fallback                                                                                                                   |
+| ----------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `zIndex`                | `--md-comp-popover-z-index`                  | `z-index` — Portal and positioner, `1400`.                                                                                                  |
+| `width`                 | `--md-comp-popover-width`                    | `width` — Paper inline size, `320px`, or Base UI `--anchor-width` when matched.                                                             |
+| `maxWidth`              | `--md-comp-popover-max-width`                | `max-width` — Paper inline cap, `560px`, still bounded by Base UI `--available-width`.                                                      |
+| `maxHeight`             | `--md-comp-popover-max-height`               | `max-height` — Paper block cap, `80dvh`, still bounded by Base UI `--available-height`.                                                     |
+| `padding`               | `--md-comp-popover-padding`                  | `padding` — Paper inset, `16px`; `0px` with `disablePadding`. The token remains effective in both states.                                   |
+| `borderRadius`          | `--md-comp-popover-border-radius`            | `border-radius` — Paper shape, `--md-sys-shape-corner-large`, then `16px`.                                                                  |
+| `containerColor`        | `--md-comp-popover-container-color`          | `container-color` — Paper background, `surfaceContainerHigh` system color and existing light/dark fallback.                                 |
+| `color`                 | `--md-comp-popover-color`                    | `color` — Paper foreground, `onSurface` system color and existing light/dark fallback.                                                      |
+| `boxShadow`             | `--md-comp-popover-box-shadow`               | `box-shadow` — Paper elevation, existing two-layer shadow using the `shadow` system role at 30% / 15%.                                      |
+| `fontFamily`            | `--md-comp-popover-font-family`              | `font-family` — Paper `bodyLarge` font system token, then existing generated theme family.                                                  |
+| `fontSize`              | `--md-comp-popover-font-size`                | `font-size` — Paper `bodyLarge` size system token, then `1rem`.                                                                             |
+| `lineHeight`            | `--md-comp-popover-line-height`              | `line-height` — Paper `bodyLarge` line-height system token, then `1.5rem`.                                                                  |
+| `fontWeight`            | `--md-comp-popover-font-weight`              | `font-weight` — Paper `bodyLarge` weight system token, then `400`.                                                                          |
+| `letterSpacing`         | `--md-comp-popover-letter-spacing`           | `letter-spacing` — Paper `bodyLarge` tracking system token, then `0.03125rem`.                                                              |
+| `backdropColor`         | `--md-comp-popover-backdrop-color`           | `backdrop-color` — Opt-in fixed backdrop background, `transparent`.                                                                         |
+| `dismissContainerColor` | `--md-comp-popover-dismiss-container-color`  | `dismiss-container-color` — Modal fallback dismiss background, `primary` system role.                                                       |
+| `dismissColor`          | `--md-comp-popover-dismiss-color`            | `dismiss-color` — Modal fallback dismiss foreground, `onPrimary` system role.                                                               |
+| `dismissBorderRadius`   | `--md-comp-popover-dismiss-border-radius`    | `dismiss-border-radius` — Modal fallback dismiss shape, `--md-sys-shape-corner-full`, then `9999px`.                                        |
+| `dismissFontFamily`     | `--md-comp-popover-dismiss-font-family`      | `dismiss-font-family` — Dismiss `labelLarge` font system token, then existing generated theme family.                                       |
+| `dismissFontSize`       | `--md-comp-popover-dismiss-font-size`        | `dismiss-font-size` — Dismiss `labelLarge` size system token, then `0.875rem`.                                                              |
+| `dismissLineHeight`     | `--md-comp-popover-dismiss-line-height`      | `dismiss-line-height` — Dismiss `labelLarge` line-height system token, then `1.25rem`.                                                      |
+| `dismissFontWeight`     | `--md-comp-popover-dismiss-font-weight`      | `dismiss-font-weight` — Dismiss `labelLarge` weight system token, then `500`.                                                               |
+| `dismissLetterSpacing`  | `--md-comp-popover-dismiss-letter-spacing`   | `dismiss-letter-spacing` — Dismiss `labelLarge` tracking system token, then `0.00625rem`.                                                   |
+| `dismissMinHeight`      | `--md-comp-popover-dismiss-min-height`       | `dismiss-min-height` — Keyboard-focused visible dismiss minimum block size, `48px`; hidden geometry remains unchanged.                      |
+| `dismissPadding`        | `--md-comp-popover-dismiss-padding`          | `dismiss-padding` — Keyboard-focused visible dismiss inset, `12px 20px`; hidden geometry remains unchanged.                                 |
+| `dismissFocusRingColor` | `--md-comp-popover-dismiss-focus-ring-color` | `dismiss-focus-ring-color` — Keyboard-focused dismiss outline color, `secondary` system role; existing `3px` width and `2px` offset remain. |
 
 ### PopoverClose
 
-Export: `popoverCloseClasses`. [Complete slot and class contract](../slots/popover-close.md).
+Export: `popoverCloseClasses`. [Authoritative slot and class contract](../slots/popover-close.md).
 
-| Key                | Stable class                         | Target and purpose                                                        |
+| Key                | Stable class                         | Target, state or fallback                                                 |
 | ------------------ | ------------------------------------ | ------------------------------------------------------------------------- |
 | `root`             | `md3e-PopoverClose-root`             | Actual native close control, composed with Base UI Close and Button       |
 | `startIcon`        | `md3e-PopoverClose-startIcon`        | Existing decorative leading wrapper, when startIcon is supplied           |

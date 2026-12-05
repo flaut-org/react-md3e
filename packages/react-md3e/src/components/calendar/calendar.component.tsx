@@ -30,6 +30,7 @@ import {
 import { keyboardDate } from './calendar-keyboard';
 import { validateDate } from '../date-entry/date-entry-validation';
 import { calendarHeader, calendarLoading, calendarRoot, calendarTable, calendarWeekdays } from './calendar.styles';
+import { calendarClasses } from './calendar.classes';
 import type {
   CalendarDaySlotProps,
   CalendarDayState,
@@ -342,22 +343,45 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
   }
 
   const weekdayHeader = (
-    <div role="row" className={calendarWeekdays} data-calendar-weekdays="" data-week-numbers={displayWeekNumber}>
+    <div
+      role="row"
+      className={[calendarWeekdays, calendarClasses.weekdays, displayWeekNumber && calendarClasses.weekNumbers]
+        .filter(Boolean)
+        .join(' ')}
+      data-calendar-weekdays=""
+      data-week-numbers={displayWeekNumber}
+    >
       {displayWeekNumber && (
-        <span role="columnheader" aria-label={text.weekNumber} data-week-number="">
+        <span
+          role="columnheader"
+          className={calendarClasses.weekNumber}
+          aria-label={text.weekNumber}
+          data-week-number=""
+        >
           #
         </span>
       )}
       {weeks[0]?.map((day) => (
-        <span key={day.dayOfWeek} role="columnheader" aria-label={formats.weekdayFull.format(day)}>
+        <span
+          key={day.dayOfWeek}
+          role="columnheader"
+          className={calendarClasses.weekdayLabel}
+          aria-label={formats.weekdayFull.format(day)}
+        >
           {dayOfWeekFormatter?.(day) ?? formats.weekday.format(day)}
         </span>
       ))}
     </div>
   );
   const dayContent = (
-    <table role="presentation" className={calendarTable} data-week-numbers={displayWeekNumber}>
-      <tbody>
+    <table
+      role="presentation"
+      className={[calendarTable, calendarClasses.table, displayWeekNumber && calendarClasses.weekNumbers]
+        .filter(Boolean)
+        .join(' ')}
+      data-week-numbers={displayWeekNumber}
+    >
+      <tbody className={calendarClasses.tableBody}>
         {weeks.map((week) => {
           const cells = week.map((day) => {
             const outside = !sameMonth(day, month);
@@ -392,6 +416,16 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
             <tr
               key={week[0]!.toString()}
               role="row"
+              className={[
+                calendarClasses.weekRow,
+                firstPreview >= 0 && calendarClasses.previewRow,
+                previewStart?.isStartOfPreviewing && calendarClasses.previewStart,
+                previewEnd?.isEndOfPreviewing && calendarClasses.previewEnd,
+                previewStart?.selected && calendarClasses.previewStartSelected,
+                previewEnd?.selected && calendarClasses.previewEndSelected,
+              ]
+                .filter(Boolean)
+                .join(' ')}
               data-preview-first={firstPreview < 0 ? undefined : firstPreview + columnOffset}
               data-preview-last={lastPreview < 0 ? undefined : lastPreview + columnOffset}
               data-preview-start={previewStart?.isStartOfPreviewing}
@@ -400,19 +434,21 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
               data-preview-end-selected={previewEnd?.selected}
             >
               {displayWeekNumber && (
-                <th scope="row" role="rowheader" data-week-number="">
+                <th scope="row" role="rowheader" className={calendarClasses.weekNumber} data-week-number="">
                   {formats.number.format(weekNumber(week[0]!))}
                 </th>
               )}
               {cells.map(({ day, outside, extra, dayState }) => {
                 if (outside && !showDaysOutsideCurrentMonth) {
-                  return <td key={day.toString()} role="gridcell" aria-hidden="true" />;
+                  return (
+                    <td key={day.toString()} role="gridcell" className={calendarClasses.dayCell} aria-hidden="true" />
+                  );
                 }
 
                 const nativeDayProps = {
                   ...mergeSlotProps<'button'>(
                     {
-                      'className': classes?.day,
+                      'className': [calendarClasses.day, classes?.day].filter(Boolean).join(' '),
                       'aria-label': formats.day.format(day),
                       'onFocus': (event) => {
                         if (!event.defaultPrevented) {
@@ -471,6 +507,14 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
                 return (
                   <td
                     key={day.toString()}
+                    className={[
+                      calendarClasses.dayCell,
+                      dayState.isHighlighting && calendarClasses.cellInRange,
+                      dayState.isStartOfHighlighting && calendarClasses.cellRangeStart,
+                      dayState.isEndOfHighlighting && calendarClasses.cellRangeEnd,
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
                     aria-selected={dayState.selected || dayState.isHighlighting || false}
                     role="gridcell"
                     data-in-range={dayState.isHighlighting}
@@ -520,7 +564,7 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
         });
 
   const heading = (
-    <span id={headingId} aria-live="polite" aria-atomic="true">
+    <span id={headingId} aria-live="polite" aria-atomic="true" className={calendarClasses.headingLabel}>
       {formats.month.format(month)}
     </span>
   );
@@ -528,14 +572,18 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
   const header = createSlotElement(
     slots?.calendarHeader ?? 'div',
     {
-      ...mergeSlotProps<'div'>({ className: [calendarHeader, classes?.header].filter(Boolean).join(' ') }, headerProps),
+      ...mergeSlotProps<'div'>(
+        { className: [calendarHeader, calendarClasses.calendarHeader, classes?.header].filter(Boolean).join(' ') },
+        headerProps,
+      ),
       'data-calendar-header': '',
     },
-    <div data-calendar-heading="">
+    <div className={calendarClasses.heading} data-calendar-heading="">
       {views.length > 1 ? (
         <BaseButton
           {...mergeSlotProps<'button'>(
             {
+              'className': calendarClasses.switchViewButton,
               'aria-label': `${formats.month.format(month)}. ${text.switchView(nextHeaderView)}`,
               'onClick': (event) => {
                 if (!event.defaultPrevented) {
@@ -559,7 +607,7 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
           {heading}
           {calendarIcon(
             slots?.switchViewIcon,
-            switchIconProps ?? {},
+            mergeSlotProps<'svg'>({ className: calendarClasses.switchViewIcon }, switchIconProps),
             <path fill="currentColor" d={view === 'day' ? 'm7 10 5 5 5-5z' : 'm7 14 5-5 5 5z'} />,
           )}
         </BaseButton>
@@ -572,6 +620,7 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
       {
         ...mergeSlotProps<'button'>(
           {
+            'className': calendarClasses.previousIconButton,
             'aria-label': text.previousMonth,
             'onClick': (event) => {
               if (!event.defaultPrevented) {
@@ -592,7 +641,10 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
       },
       calendarIcon(
         slots?.leftArrowIcon,
-        { ...leftIconProps, 'data-calendar-arrow': '' },
+        {
+          ...mergeSlotProps<'svg'>({ className: calendarClasses.leftArrowIcon }, leftIconProps),
+          'data-calendar-arrow': '',
+        },
         <path
           fill="none"
           stroke="currentColor"
@@ -608,6 +660,7 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
       {
         ...mergeSlotProps<'button'>(
           {
+            'className': calendarClasses.nextIconButton,
             'aria-label': text.nextMonth,
             'onClick': (event) => {
               if (!event.defaultPrevented) {
@@ -628,7 +681,10 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
       },
       calendarIcon(
         slots?.rightArrowIcon,
-        { ...rightIconProps, 'data-calendar-arrow': '' },
+        {
+          ...mergeSlotProps<'svg'>({ className: calendarClasses.rightArrowIcon }, rightIconProps),
+          'data-calendar-arrow': '',
+        },
         <path
           fill="none"
           stroke="currentColor"
@@ -641,14 +697,14 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
     ),
   );
   const content = loading ? (
-    <div className={calendarLoading} role="status">
+    <div className={`${calendarLoading} ${calendarClasses.loading}`} role="status">
       {renderLoading?.() ?? text.loading}
     </div>
   ) : (
     createSlotElement(
       slots?.grid ?? 'div',
       {
-        ...gridProps,
+        ...mergeSlotProps<'div'>({ className: calendarClasses.grid }, gridProps),
         'role': view === 'day' ? 'grid' : undefined,
         'aria-labelledby': view === 'day' ? headingId : undefined,
         'aria-readonly': view === 'day' ? readOnly || undefined : undefined,
@@ -665,7 +721,9 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
         rootProps={transitionProps}
       >
         {view === 'day' ? (
-          <div data-calendar-day-view="">{dayContent}</div>
+          <div className={calendarClasses.dayView} data-calendar-day-view="">
+            {dayContent}
+          </div>
         ) : (
           <CalendarChoices
             items={choices}
@@ -710,7 +768,14 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
     {
       ...mergeSlotProps<'div'>(
         {
-          'className': [calendarRoot, classes?.root].filter(Boolean).join(' '),
+          'className': [
+            calendarRoot,
+            calendarClasses.root,
+            displayWeekNumber && calendarClasses.weekNumbers,
+            classes?.root,
+          ]
+            .filter(Boolean)
+            .join(' '),
           'aria-label': text.calendarLabel,
           'onFocus': (event) => {
             if (!event.defaultPrevented) {

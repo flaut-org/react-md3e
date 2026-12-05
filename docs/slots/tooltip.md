@@ -110,21 +110,70 @@ artifacts; passing types alone do not establish visual, motion or accessibility 
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `tooltipClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import `tooltipClasses` / `TooltipClassKey` and
+`tooltipTokens` / `TooltipTokenKey` from the component's public entry or the package root.
+Every structural class targets the actual native element, including native, forwarding and
+registered-library slot replacements. Classes supplied by the child and `slotProps` remain merged.
 
-| Key        | Stable class            | Target and purpose                                                      |
-| ---------- | ----------------------- | ----------------------------------------------------------------------- |
-| `root`     | `md3e-Tooltip-root`     | Actual portal wrapper; mounts with Base UI presence.                    |
-| `popper`   | `md3e-Tooltip-popper`   | Actual fixed Base UI positioner; retains collision/anchor tracking.     |
-| `tooltip`  | `md3e-Tooltip-tooltip`  | Actual Base UI popup, compiled surface/motion and plain/rich semantics. |
-| `arrow`    | `md3e-Tooltip-arrow`    | Base UI positioned Material caret, rendered only when arrow is true.    |
-| `headline` | `md3e-Tooltip-headline` | Rich-only nonempty headline, used as the default dialog name.           |
-| `body`     | `md3e-Tooltip-body`     | title content in both variants.                                         |
-| `actions`  | `md3e-Tooltip-actions`  | Rich-only nonempty actions.                                             |
+| Key              | Stable class                              | Target and purpose                                                                                               |
+| ---------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `root`           | `md3e-Tooltip-root`                       | Actual portal wrapper; mounts with Base UI presence.                                                             |
+| `popper`         | `md3e-Tooltip-popper`                     | Actual fixed Base UI positioner; retains collision/anchor tracking.                                              |
+| `tooltip`        | `md3e-Tooltip-tooltip`                    | Actual Base UI popup, compiled surface/motion and plain/rich semantics.                                          |
+| `arrow`          | `md3e-Tooltip-arrow`                      | Base UI positioned Material caret, rendered only when arrow is true.                                             |
+| `headline`       | `md3e-Tooltip-headline`                   | Rich-only nonempty headline, used as the default dialog name.                                                    |
+| `body`           | `md3e-Tooltip-body`                       | title content in both variants.                                                                                  |
+| `actions`        | `md3e-Tooltip-actions`                    | Rich-only nonempty actions.                                                                                      |
+| `trigger`        | `md3e-Tooltip-trigger`                    | Existing native trigger child, including Button/IconButton's native root.                                        |
+| `plain`, `rich`  | `md3e-Tooltip-plain`, `md3e-Tooltip-rich` | Resolved variant on portal root, trigger, popper, popup and optional caret.                                      |
+| `open`           | `md3e-Tooltip-open`                       | Accepted open state on portal root, trigger and popup; removed when state closes, even if exit presence remains. |
+| `disabled`       | `md3e-Tooltip-disabled`                   | Effective disabled/empty-title state on portal root, trigger and popup; never disables the child action.         |
+| `persistent`     | `md3e-Tooltip-persistent`                 | Persistent rich mode on portal root, trigger and popup.                                                          |
+| `noninteractive` | `md3e-Tooltip-noninteractive`             | Resolved plain-only disableInteractive/alias on portal root, trigger and popup.                                  |
+| `withArrow`      | `md3e-Tooltip-withArrow`                  | Arrow prop enabled on portal root, trigger and popup. The optional caret still mounts only with popup presence.  |
 
 Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Base UI owns actual collision side, transition presence, hover and focus; no mirrored styling state
+is introduced. Variant and noninteractive structural rules use the stable class constants.
+
+### Component tokens
+
+Token names use `--md-comp-tooltip-<kebab-case-key>`. All are readonly exported names, consumed with
+the exact existing system/literal fallback; the library never declares public defaults on a root,
+child or inline style. General controls apply in both variants. A rich-specific control takes
+precedence over its general counterpart, then that variant's original fallback.
+
+| Token keys                                                                                                    | CSS target / exact default fallback                                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `zIndex`                                                                                                      | Portal root and popper stacking: `1700`.                                                                                                                              |
+| `maxWidth`, `richMaxWidth`                                                                                    | Popper inline limit: plain `200px`; rich `richMaxWidth` → `maxWidth` → `320px`. Both retain available-width/viewport constraints.                                     |
+| `minWidth`, `minHeight`                                                                                       | Popup minimum inline/block sizes: `40px` (still limited by available width) / `24px`.                                                                                 |
+| `padding`, `richPadding`                                                                                      | Popup padding: plain `4px 8px`; rich `richPadding` → `padding` → `12px 16px 8px`.                                                                                     |
+| `borderRadius`, `richBorderRadius`                                                                            | Popup corners: plain extraSmall (`4px`); rich-specific → general → medium (`12px`).                                                                                   |
+| `containerColor`, `richContainerColor`                                                                        | Shared popup/caret background: plain inverseSurface; rich-specific → general → surfaceContainer.                                                                      |
+| `color`, `richColor`                                                                                          | Popup foreground: plain inverseOnSurface; rich-specific → general → onSurfaceVariant.                                                                                 |
+| `boxShadow`, `richBoxShadow`                                                                                  | Popup elevation: plain `none`; rich-specific → general → existing elevation 2.                                                                                        |
+| `fontFamily`, `fontSize`, `lineHeight`, `fontWeight`, `letterSpacing`                                         | Popup typography, inherited by body: bodySmall for plain, bodyMedium for rich; each uses its matching existing system font/size/line-height/weight/tracking fallback. |
+| `headlineFontFamily`, `headlineFontSize`, `headlineLineHeight`, `headlineFontWeight`, `headlineLetterSpacing` | Rich headline typography: corresponding titleSmall system properties.                                                                                                 |
+| `headlineGap`                                                                                                 | Headline bottom margin: `4px`.                                                                                                                                        |
+| `linkColor`                                                                                                   | Links within body content: primary. This styles user-authored native links, not a library structural slot.                                                            |
+| `actionsFontFamily`, `actionsFontSize`, `actionsLineHeight`, `actionsFontWeight`, `actionsLetterSpacing`      | Rich action-row typography: corresponding labelLarge system properties. Child components retain their own typography contract.                                        |
+| `actionsGap`, `actionsMinHeight`, `actionsSpacing`, `actionsColor`                                            | Rich row gap `8px`, minimum block size `36px`, top margin `16px`, foreground primary.                                                                                 |
+
+Tokens follow **physical DOM inheritance**: popup controls belong on a shared theme/portal host,
+`slotProps.root`, `slotProps.popper` or `slotProps.tooltip`; a token only on the trigger cannot reach
+the separate portal subtree. Put `zIndex` or `maxWidth` on an ancestor of the popper (or that slot),
+not solely on the popup, and put caret-coupled `containerColor` on the popup or an ancestor. Part-local
+headline/actions tokens may be set on those parts or ancestors. The library does not copy styles
+between trigger and portal. Forced colors retains its system border/surface and reduced motion
+retains transition removal. The fixed 16×8 caret, its side offsets and the own `offset` prop remain
+coupled and are deliberately not exposed as independent geometry tokens.
+
+For example, `slotProps={{ root: { style: { [tooltipTokens.containerColor]: '#17324d' } } }}`
+changes the plain popup and caret through ordinary inherited custom properties. A plain application
+class on `slotProps.tooltip` can override library styling from the documented app cascade layer.
+
+Pre-test CSS discovery: `test-results/ui-review/css-customization/tooltip/invariants.initial.md`.
+Source/type checks do not establish compiled/browser, visual, motion or accessibility signoff;
+fresh built-package integration and independent QA are coordinated at the catalog level.
 <!-- customization-contract:end -->

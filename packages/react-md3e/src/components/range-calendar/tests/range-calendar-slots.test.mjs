@@ -2,13 +2,97 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { CalendarDay } from '@flaut-travel/react-md3e/calendar';
-import { RangeCalendar } from '@flaut-travel/react-md3e/range-calendar';
+import { CalendarDay, calendarClasses, calendarDayClasses } from '@flaut-travel/react-md3e/calendar';
+import { RangeCalendar, rangeCalendarClasses, rangeCalendarTokens } from '@flaut-travel/react-md3e/range-calendar';
 import { Surface } from '@flaut-travel/react-md3e/surface';
 
 const dates = { defaultValue: ['2024-02-27', '2024-03-04'], today: '2024-02-29' };
 const render = (props) => renderToStaticMarkup(createElement(RangeCalendar, { ...dates, ...props }));
 const tags = (html, attribute) => [...html.matchAll(new RegExp(`<[^>]*${attribute}[^>]*>`, 'g'))].map(([tag]) => tag);
+
+test('RC-CSS-01/05 aliases share actual native slots in default, native, custom and registered replacements', () => {
+  const ForwardingWrapper = (props) => createElement('section', props);
+  const ForwardingButton = (props) => createElement('button', props);
+  const ForwardingIcon = (props) => createElement('svg', props);
+  const wrappers = ['root', 'monthContainer', 'calendarHeader', 'grid', 'viewTransitionContainer'];
+  const partKeys = Object.keys(rangeCalendarClasses).filter((key) => !['multipleCalendars', 'dragging'].includes(key));
+
+  for (const calendars of [1, 3]) {
+    for (const slots of [
+      undefined,
+      {
+        root: 'section',
+        monthContainer: 'article',
+        calendarHeader: 'header',
+        grid: 'section',
+        viewTransitionContainer: 'article',
+        day: CalendarDay,
+        previousIconButton: 'button',
+        nextIconButton: 'button',
+        leftArrowIcon: 'svg',
+        rightArrowIcon: 'svg',
+      },
+      {
+        ...Object.fromEntries(wrappers.map((key) => [key, ForwardingWrapper])),
+        day: CalendarDay,
+        previousIconButton: ForwardingButton,
+        nextIconButton: ForwardingButton,
+        leftArrowIcon: ForwardingIcon,
+        rightArrowIcon: ForwardingIcon,
+      },
+      { ...Object.fromEntries(wrappers.map((key) => [key, Surface])), day: CalendarDay },
+    ]) {
+      const html = render({
+        calendars,
+        ...(slots ? { slots } : {}),
+        classes: { root: 'legacy-range', header: 'legacy-header', day: 'legacy-day' },
+        slotProps: {
+          ...Object.fromEntries(partKeys.map((key) => [key, { className: `consumer-${key}` }])),
+          root: { className: 'consumer-root', style: { [rangeCalendarTokens.gap]: '16px' } },
+        },
+      });
+      const root = tags(html, 'data-md3-range-calendar')[0];
+
+      assert.equal(tags(html, 'data-md3-range-calendar').length, 1);
+      assert.equal(tags(html, 'data-md3-calendar=""').length, calendars);
+      assert.match(root, /role="group"/);
+      assert.match(root, /legacy-range/);
+      assert.match(root, /style="--md-comp-range-calendar-gap:16px"/);
+      assert.equal(root.includes(rangeCalendarClasses.multipleCalendars), calendars > 1);
+      assert.equal(root.includes(rangeCalendarClasses.dragging), false);
+
+      for (const key of partKeys) {
+        const nativeParts = tags(html, `class="[^"]*${rangeCalendarClasses[key]}(?: |")`);
+
+        if (key === 'day') {
+          assert.ok(nativeParts.length >= 29);
+        } else {
+          assert.equal(nativeParts.length, key === 'root' ? 1 : calendars, key);
+        }
+
+        for (const native of nativeParts) {
+          assert.ok(native.includes(`consumer-${key}`), key);
+
+          if (key !== 'root') {
+            const calendarKey = key === 'monthContainer' ? 'root' : key;
+
+            assert.ok(native.includes(calendarClasses[calendarKey]), `Calendar ${calendarKey} shares ${key}.`);
+          }
+
+          if (key === 'day') {
+            assert.ok(native.includes(calendarDayClasses.root));
+            assert.ok(native.includes('legacy-day'));
+          }
+        }
+      }
+
+      assert.equal(tags(html, 'role="grid"').length, calendars);
+      assert.equal(tags(html, 'aria-multiselectable="true"').length, calendars);
+      assert.equal(tags(html, 'data-date=').filter((tag) => tag.includes('tabindex="0"')).length, 1);
+      assert.doesNotMatch(html, /ownerState=|slotProps=|calendarIndex=|rangePosition=/);
+    }
+  }
+});
 
 test('RC-S02/RC-S07 range root replacement stays outside independently decorated month containers', () => {
   const html = render({

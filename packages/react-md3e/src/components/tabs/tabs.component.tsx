@@ -6,12 +6,16 @@ import { useInheritedDirection } from '../../internal/hooks/use-inherited-direct
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { tabsClasses } from './tabs.classes';
 import { tabsRoot } from './tabs.styles';
 import type { TabsOwnerState, TabsProps } from './tabs.types';
 
 export function Tabs({ variant = 'primary', value, defaultValue, onChange, children, slots, slotProps }: TabsProps) {
   const ownerState: TabsOwnerState = { variant, value, defaultValue, onChange, children, orientation: 'horizontal' };
-  const rootProps = mergeSlotProps<'div'>({ className: tabsRoot }, resolveSlotProps(slotProps?.root, ownerState));
+  const rootProps = mergeSlotProps<'div'>(
+    { className: `${tabsRoot} ${tabsClasses.root} ${tabsClasses[variant]}` },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
   const { anchorRef, direction } = useInheritedDirection(rootProps.dir);
 
   return (

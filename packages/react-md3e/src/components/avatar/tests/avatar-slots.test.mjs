@@ -65,10 +65,11 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { Avatar, createSlotElement, registerSlotComponent, renderSlotElement } = await import(
-  pathToFileURL(runtimePath)
-);
+const { Avatar, avatarClasses, avatarTokens, createSlotElement, registerSlotComponent, renderSlotElement } =
+  await import(pathToFileURL(runtimePath));
 const render = (props, children) => renderToStaticMarkup(createElement(Avatar, props, children));
+const tag = (html, marker) => html.match(new RegExp(`<[^>]*${marker}[^>]*>`))?.[0] ?? '';
+const classesOf = (element) => element.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
 
 test('AVATAR-SLOT-L1/V1/S1 default direct fallback and image anatomy remain server-renderable', () => {
   const initials = render({ alt: ' Alex Morgan ' });
@@ -271,4 +272,117 @@ test('AVATAR-SLOT-N1 registered Avatar receives primitive DOM props through its 
   assert.match(html, /id="primitive-avatar"/);
   assert.match(html, /aria-label="Primitive name"/);
   assert.match(renderToStaticMarkup(createSlotElement(Avatar, { id: 'passive-avatar' }, 'PM')), /id="passive-avatar"/);
+});
+
+test('AV-CSS-01/05: every size and shape emits stable native root classes without wrapping direct content', () => {
+  const sizes = { small: 'sizeSmall', medium: 'sizeMedium', large: 'sizeLarge' };
+
+  for (const [size, sizeKey] of Object.entries(sizes)) {
+    for (const variant of ['circular', 'rounded', 'square']) {
+      const html = render({ size, variant, alt: ' 🦊 Person ', slotProps: { root: { className: 'consumer-root' } } });
+      const root = tag(html, 'data-md3-avatar=""');
+      const classes = classesOf(root);
+
+      assert.ok(classes.includes(avatarClasses.root));
+      assert.ok(classes.includes(avatarClasses[sizeKey]));
+      assert.ok(classes.includes(avatarClasses[variant]));
+      assert.ok(classes.includes('consumer-root'));
+      assert.ok(!classes.includes(avatarClasses.hasImage));
+      assert.equal((html.match(/<span\b/g) ?? []).length, 1);
+      assert.match(html, />🦊<\/span>$/);
+      assert.doesNotMatch(html, new RegExp(avatarClasses.fallback));
+      assert.doesNotMatch(html, /style=|--md-comp-avatar-/);
+    }
+  }
+});
+
+test('AV-CSS-01/05: image and explicit fallback replacements retain precise classes and consumer decorations', () => {
+  function NativeSpan(props) {
+    return createElement('strong', props);
+  }
+
+  function NativeImage(props) {
+    return createElement('img', props);
+  }
+
+  for (const slots of [undefined, { root: 'div', fallback: NativeSpan, img: NativeImage }]) {
+    const html = render(
+      {
+        srcSet: '/avatar.svg 1x',
+        alt: 'Alex',
+        slots,
+        imgProps: { className: 'legacy-img' },
+        slotProps: {
+          root: { 'className': 'consumer-root', 'data-css-target': 'root' },
+          img: { 'className': 'consumer-img', 'data-css-target': 'img', 'loading': 'lazy' },
+          fallback: { 'className': 'consumer-fallback', 'data-css-target': 'fallback' },
+        },
+      },
+      'AM',
+    );
+
+    for (const key of ['root', 'img', 'fallback']) {
+      const native = tag(html, `data-css-target="${key}"`);
+
+      assert.ok(classesOf(native).includes(avatarClasses[key]), `${key} class must reach its native target`);
+      assert.ok(classesOf(native).includes(`consumer-${key}`));
+    }
+
+    assert.ok(classesOf(tag(html, 'data-css-target="root"')).includes(avatarClasses.hasImage));
+    assert.ok(classesOf(tag(html, 'data-css-target="img"')).includes('legacy-img'));
+    assert.match(tag(html, 'data-css-target="img"'), /^<img\b/);
+    assert.match(tag(html, 'data-css-target="img"'), /aria-hidden="true"/);
+    assert.match(tag(html, 'data-css-target="fallback"'), /aria-hidden="true"/);
+    assert.equal((html.match(/role="img"/g) ?? []).length, 1);
+    assert.doesNotMatch(html, /--md-comp-avatar-/);
+  }
+
+  const explicit = render({
+    slots: { fallback: 'strong' },
+    slotProps: { fallback: { className: 'explicit-fallback' } },
+  });
+
+  assert.ok(classesOf(tag(explicit, 'explicit-fallback')).includes(avatarClasses.fallback));
+  assert.match(explicit, new RegExp(`<strong[^>]*${avatarClasses.fallback}[^>]*><svg`));
+});
+
+test('AV-CSS-01/07: the built-in glyph is classed without modifying consumer SVG children', () => {
+  for (const props of [{}, { src: '/avatar.svg' }, { slotProps: { fallback: { title: 'Fallback' } } }]) {
+    const html = render(props);
+    const icon = tag(html, avatarClasses.icon);
+
+    assert.ok(classesOf(icon).includes(avatarClasses.icon));
+    assert.match(icon, /viewBox="0 0 24 24"/);
+    assert.match(icon, /focusable="false"/);
+    assert.equal((html.match(/<svg\b/g) ?? []).length, 1);
+  }
+
+  const consumer = render({}, createElement('svg', { className: 'consumer-glyph', viewBox: '0 0 12 12' }));
+
+  assert.ok(classesOf(tag(consumer, 'consumer-glyph')).includes('consumer-glyph'));
+  assert.ok(!classesOf(tag(consumer, 'consumer-glyph')).includes(avatarClasses.icon));
+  assert.equal((consumer.match(/<span\b/g) ?? []).length, 1);
+});
+
+test('AV-CSS-04: ancestor and root custom properties forward without descendant public defaults', () => {
+  const html = renderToStaticMarkup(
+    createElement(
+      'section',
+      { style: { [avatarTokens.containerSize]: '48px', [avatarTokens.fontSize]: '19px' } },
+      createElement(Avatar, {
+        src: '/avatar.svg',
+        alt: 'Alex',
+        slotProps: {
+          root: { style: { [avatarTokens.containerShape]: '11px' } },
+          img: { style: { [avatarTokens.imageObjectFit]: 'contain' } },
+        },
+      }),
+    ),
+  );
+
+  assert.equal((html.match(/--md-comp-avatar-container-size:48px/g) ?? []).length, 1);
+  assert.equal((html.match(/--md-comp-avatar-font-size:19px/g) ?? []).length, 1);
+  assert.equal((html.match(/--md-comp-avatar-container-shape:11px/g) ?? []).length, 1);
+  assert.equal((html.match(/--md-comp-avatar-image-object-fit:contain/g) ?? []).length, 1);
+  assert.doesNotMatch(tag(html, avatarClasses.fallback), /style=/);
 });

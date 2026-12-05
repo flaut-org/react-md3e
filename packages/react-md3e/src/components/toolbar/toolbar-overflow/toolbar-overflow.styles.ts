@@ -1,20 +1,22 @@
 import { css } from '@linaria/core';
 import type { StyleObject } from '../../../styles/style-object.types';
+import { toolbarOverflowClasses } from './toolbar-overflow.classes';
+import { toolbarOverflowTokens } from './toolbar-overflow.tokens';
 
 const rootStyles = {
-  'position': 'relative',
-  'display': 'flex',
-  'alignItems': 'center',
-  'boxSizing': 'border-box',
-  'flex': '0 1 auto',
-  'inlineSize': 'var(--_toolbar-overflow-size, max-content)',
-  'maxInlineSize': '100%',
-  'minInlineSize': 0,
-  'gap': 'var(--_toolbar-gap, 4px)',
-  'overflowX': 'auto',
-  'overscrollBehavior': 'contain',
-  'scrollbarWidth': 'thin',
-  '&[data-orientation="vertical"]': {
+  position: 'relative',
+  display: 'flex',
+  alignItems: 'center',
+  boxSizing: 'border-box',
+  flex: '0 1 auto',
+  inlineSize: 'var(--_toolbar-overflow-size, max-content)',
+  maxInlineSize: '100%',
+  minInlineSize: 0,
+  gap: `var(${toolbarOverflowTokens.itemSpacing}, var(--_toolbar-gap, 4px))`,
+  overflowX: 'auto',
+  overscrollBehavior: 'contain',
+  scrollbarWidth: 'thin',
+  [`&.${toolbarOverflowClasses.vertical}` as const]: {
     flexDirection: 'column',
     inlineSize: 'auto',
     blockSize: 'var(--_toolbar-overflow-size, max-content)',
@@ -23,14 +25,14 @@ const rootStyles = {
     overflowY: 'auto',
     overflowX: 'hidden',
   },
-  '& > [data-md3-toolbar-overflow-action]': {
+  [`& > .${toolbarOverflowClasses.action}` as const]: {
     display: 'flex',
     flexShrink: 0,
     alignItems: 'center',
     inlineSize: 'max-content',
     blockSize: 'max-content',
   },
-  '& > [data-overflowed="true"]': {
+  [`& > .${toolbarOverflowClasses.overflowed}` as const]: {
     position: 'absolute',
     visibility: 'hidden',
     pointerEvents: 'none',
@@ -38,9 +40,13 @@ const rootStyles = {
     blockSize: 'max-content',
     inset: 0,
   },
-  '& > [data-md3-toolbar-overflow-trigger]': { display: 'flex', flexShrink: 0 },
-  '&[data-orientation="vertical"] > [data-md3-toolbar-overflow-action]': { minBlockSize: '48px' },
-  '& > [data-md3-toolbar-overflow-trigger][data-empty="true"]': { visibility: 'hidden' },
+  [`& > .${toolbarOverflowClasses.triggerContainer}` as const]: { display: 'flex', flexShrink: 0 },
+  [`&.${toolbarOverflowClasses.vertical} > .${toolbarOverflowClasses.action}` as const]: {
+    minBlockSize: `var(${toolbarOverflowTokens.verticalActionMinBlockSize}, 48px)`,
+  },
+  [`& > .${toolbarOverflowClasses.triggerContainer}.${toolbarOverflowClasses.empty}` as const]: {
+    visibility: 'hidden',
+  },
 } satisfies StyleObject;
 
 export const toolbarOverflow = css`

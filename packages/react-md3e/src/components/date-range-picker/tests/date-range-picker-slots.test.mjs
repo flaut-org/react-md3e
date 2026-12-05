@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { DateRangePicker } from '@flaut-travel/react-md3e/date-range-picker';
+import { DateRangePicker, dateRangePickerClasses } from '@flaut-travel/react-md3e/date-range-picker';
 import { RangeCalendar } from '@flaut-travel/react-md3e/range-calendar';
 
 const { pickerRangeCalendarSlots, pickerRangeCalendarSlotProps, pickerPaperSlots } = await import(
@@ -54,6 +54,10 @@ test('DRPS-S01 range fields retain canonical endpoint values and a named opener 
   assert.match(inputs[0], /value="02\/29\/2024 – 03\/10\/2024"/);
   assert.match(html, /<button[^>]*aria-label="Choose date range, /);
   assert.doesNotMatch(html, /role="dialog"|ownerState=|slots=|slotProps=/);
+  assert.match(html, new RegExp(`class="[^"]*${dateRangePickerClasses.root}[^"]*${dateRangePickerClasses.field}`));
+  assert.match(html, new RegExp(`<div[^>]*class="[^"]*${dateRangePickerClasses.textField}`));
+  assert.match(html, new RegExp(`<button[^>]*class="[^"]*${dateRangePickerClasses.openPickerButton}`));
+  assert.match(html, new RegExp(`<svg[^>]*class="[^"]*${dateRangePickerClasses.openPickerIcon}`));
 });
 
 test('DRPS-S02 scope aliases and positional textField callbacks retain unique range input associations', () => {
@@ -96,6 +100,9 @@ test('DRPS-S02 scope aliases and positional textField callbacks retain unique ra
 
   assert.ok(classes.includes('root-class'));
   assert.ok(classes.includes('field-class'));
+  assert.ok(classes.includes(dateRangePickerClasses.root));
+  assert.ok(classes.includes(dateRangePickerClasses.field));
+  assert.equal((html.match(new RegExp(dateRangePickerClasses.textField, 'g')) ?? []).length, 2);
   assert.match(html, /id="start-date-0"/);
   assert.match(html, /for="start-date-0"/);
   assert.match(html, /aria-describedby="start-date-0-helper"/);
@@ -136,10 +143,13 @@ test('DRPS-S03 nested range input adornments retain clear consumer and opening c
   assert.ok(consumer > clear, html);
   assert.ok(opener > consumer, html);
   assert.equal((html.match(/aria-label="Choose date range, /g) ?? []).length, 1);
+  assert.match(html, new RegExp(`<button[^>]*class="[^"]*${dateRangePickerClasses.clearButton}`));
+  assert.match(html, new RegExp(`<svg[^>]*class="[^"]*${dateRangePickerClasses.clearIcon}`));
 });
 
 test('DRPS-S04 range calendar callbacks stay separate from entry and range-only popup navigation callbacks', () => {
   const calls = [];
+  const dayCalls = [];
   const Root = (props) => createElement('article', props);
   const panel = DateRangePicker({
     today: '2024-02-29',
@@ -157,14 +167,23 @@ test('DRPS-S04 range calendar callbacks stay separate from entry and range-only 
       calendarRoot: (state) => {
         calls.push(['calendarRoot', state.rangePosition]);
 
-        return { 'data-range-current-month': state.currentMonth.toString() };
+        return { 'data-range-current-month': state.currentMonth.toString(), 'className': 'consumer-calendar' };
       },
       monthContainer: (state) => {
         calls.push(['monthContainer', state.calendarIndex]);
 
         return { 'data-range-month-index': state.calendarIndex };
       },
-      day: (state) => ({ 'data-day': state.day.toString(), 'data-slot-end': state.isEndOfHighlighting }),
+      day: (state) => {
+        dayCalls.push(state.day.toString());
+
+        return {
+          'className': 'consumer-day',
+          'data-day': state.day.toString(),
+          'data-slot-end': state.isEndOfHighlighting,
+          'style': { '--consumer-day': 'red' },
+        };
+      },
     },
   });
   const html = renderToStaticMarkup(
@@ -186,10 +205,21 @@ test('DRPS-S04 range calendar callbacks stay separate from entry and range-only 
 
   assert.ok(activeEnd);
   assert.match(activeEnd, /data-slot-end="true"/);
+  assert.ok(activeEnd.includes(dateRangePickerClasses.day));
+  assert.ok(activeEnd.includes('consumer-day'));
+  assert.match(activeEnd, /--consumer-day:red/);
+
+  const rootTag = html.match(/^<article\b[^>]*>/)?.[0];
+  const rootClasses = new Set((rootTag?.match(/class="([^"]*)"/)?.[1] ?? '').split(/\s+/));
+
+  assert.ok(rootClasses.has(dateRangePickerClasses.calendarRoot));
+  assert.ok(rootClasses.has('consumer-calendar'));
   assert.deepEqual(calls, [
     ['calendarRoot', 'end'],
     ['monthContainer', 0],
   ]);
+  assert.ok(dayCalls.includes('2024-03-10'));
+  assert.equal(new Set(dayCalls).size, dayCalls.length);
   assert.deepEqual(pickerRangeCalendarSlots({ root: 'section', calendarRoot: 'article' }), { root: 'article' });
   assert.deepEqual(pickerRangeCalendarSlotProps({ root: { id: 'entry' } }), {});
 });
@@ -258,6 +288,7 @@ test('DRPS-S06 actual modal range month navigation and input view preserve seman
   const html = renderToStaticMarkup(
     createElement(DatePickerPanelContent, {
       state,
+      presentation: DateRangePicker({}).props.presentation,
       ownerState: owner,
       slots: {
         monthNavigation: 'nav',
@@ -266,11 +297,12 @@ test('DRPS-S06 actual modal range month navigation and input view preserve seman
         actionBar: 'footer',
       },
       slotProps: {
-        monthNavigation: { 'aria-label': 'Quarter navigation' },
-        previousMonthsButton: { 'aria-label': 'Previous quarter', 'disabled': false },
-        nextMonthsButton: { 'aria-label': 'Next quarter', 'disabled': false },
-        previousMonthsIcon: { 'aria-hidden': false, 'tabIndex': 0 },
-        inputView: { hidden: false, inert: false },
+        monthNavigation: { 'aria-label': 'Quarter navigation', 'className': 'consumer-navigation' },
+        previousMonthsButton: { 'aria-label': 'Previous quarter', 'disabled': false, 'className': 'consumer-previous' },
+        nextMonthsButton: { 'aria-label': 'Next quarter', 'disabled': false, 'className': 'consumer-next' },
+        previousMonthsIcon: { 'className': 'consumer-previous-icon', 'aria-hidden': false, 'tabIndex': 0 },
+        nextMonthsIcon: { className: 'consumer-next-icon' },
+        inputView: { className: 'consumer-input', hidden: false, inert: false },
       },
       rules: { today: '2024-02-29' },
       fieldProps: {},
@@ -314,6 +346,41 @@ test('DRPS-S06 actual modal range month navigation and input view preserve seman
 
   assert.ok(html.indexOf(text.clear, footer) < html.indexOf(text.cancel, footer));
   assert.ok(html.indexOf(text.cancel, footer) < html.indexOf(text.accept, footer));
+
+  for (const [key, tag, consumer] of [
+    ['monthNavigation', 'nav', 'consumer-navigation'],
+    ['previousMonthsButton', 'button', 'consumer-previous'],
+    ['nextMonthsButton', 'button', 'consumer-next'],
+    ['previousMonthsIcon', 'svg', 'consumer-previous-icon'],
+    ['nextMonthsIcon', 'svg', 'consumer-next-icon'],
+    ['inputView', 'div', 'consumer-input'],
+  ]) {
+    const part = html.match(new RegExp(`<${tag}[^>]*class="[^"]*${dateRangePickerClasses[key]}[^"]*"[^>]*>`))?.[0];
+
+    assert.ok(part, key);
+    assert.ok(part.includes(consumer), key);
+  }
+
+  for (const key of ['toolbar', 'toolbarLabel', 'headlineRow', 'headline', 'content', 'actionBar', 'clearAction']) {
+    assert.ok(html.includes(dateRangePickerClasses[key]), key);
+  }
+
+  assert.equal((html.match(new RegExp(dateRangePickerClasses.textField, 'g')) ?? []).length, 2);
+});
+
+test('DRP-CSS-01/06 Picker fullWidth is own state and unavailable range clear parts have no phantom classes', () => {
+  const own = render({ fullWidth: true, disabled: true, clearable: true, defaultValue: [start, end] });
+  const nested = render({ slotProps: { textField: { fullWidth: true } } });
+
+  assert.ok(own.includes(dateRangePickerClasses.fullWidth));
+  assert.ok(!nested.includes(dateRangePickerClasses.fullWidth));
+  assert.ok(!own.includes(dateRangePickerClasses.clearButton));
+  assert.ok(!own.includes(dateRangePickerClasses.clearIcon));
+
+  const opener = own.match(new RegExp(`<button[^>]*class="[^"]*${dateRangePickerClasses.openPickerButton}[^>]*>`))?.[0];
+
+  assert.ok(opener);
+  assert.match(opener, /\sdisabled=/);
 });
 
 test('DRPS-S07 range callbacks retain endpoint formatting and model ownership outside native slot props', () => {

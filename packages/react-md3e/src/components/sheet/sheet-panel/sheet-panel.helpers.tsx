@@ -3,7 +3,7 @@ import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
 import { IconButton } from '../../icon-button/icon-button.component';
 import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { createSlotElement, renderSlotElement } from '../../../internal/slots/render-slot-element';
-import type { SheetResolvedSlotProps, SheetSlots } from '../sheet.types';
+import type { SheetClassNames, SheetResolvedSlotProps, SheetSlots } from '../sheet.types';
 import { sheetClose } from '../sheet.styles';
 
 /** Keep the consumer click and standard preventDefault contract outside Base UI's private event API. */
@@ -11,8 +11,12 @@ export function renderSheetCloseButton(
   slots: SheetSlots | undefined,
   slotProps: SheetResolvedSlotProps,
   closeText: string,
+  classNames?: Pick<SheetClassNames, 'closeButton' | 'closeIcon'>,
 ) {
-  const closeProps = mergeSlotProps<'button'>({ className: sheetClose, type: 'button' }, slotProps.closeButton);
+  const closeProps = mergeSlotProps<'button'>(
+    { className: `${sheetClose} ${classNames?.closeButton ?? ''}`, type: 'button' },
+    slotProps.closeButton,
+  );
   const { 'aria-labelledby': labelledBy, ...unlabelledProps } = closeProps;
   const namedProps = {
     ...unlabelledProps,
@@ -23,7 +27,7 @@ export function renderSheetCloseButton(
   const icon = createSlotElement(
     slots?.closeIcon ?? 'svg',
     {
-      ...slotProps.closeIcon,
+      ...mergeSlotProps<'svg'>({ className: classNames?.closeIcon }, slotProps.closeIcon),
       'viewBox': '0 0 24 24',
       'focusable': false,
       'aria-hidden': true,

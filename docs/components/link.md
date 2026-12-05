@@ -48,7 +48,9 @@ are not provided. Use a compiled consumer class through the root slot for additi
   underline="hover"
   variant="labelLarge"
   color="tertiary"
-  slotProps={{ root: { href: '/destinations', target: '_blank', rel: 'noreferrer' } }}
+  slotProps={{
+    root: { href: '/destinations', target: '_blank', rel: 'noreferrer' },
+  }}
 >
   Explore destinations (opens in a new tab)
 </Link>
@@ -111,16 +113,33 @@ and Figma comparison remain UNVERIFIED. No visual baseline is created or approve
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### Link
 
-Export: `linkClasses`. [Complete slot and class contract](../slots/link.md).
+Export: `linkClasses`. [Authoritative slot and class contract](../slots/link.md).
 
-| Key    | Stable class     | Target and purpose                                                           |
-| ------ | ---------------- | ---------------------------------------------------------------------------- |
-| `root` | `md3e-Link-root` | The component-owned native root; exact forwarding follows the slot contract. |
+| Key               | Stable class                | Target, state or fallback                 |
+| ----------------- | --------------------------- | ----------------------------------------- |
+| `root`            | `md3e-Link-root`            | Always on the native root.                |
+| `underlineAlways` | `md3e-Link-underlineAlways` | Root when `underline="always"` (default). |
+| `underlineHover`  | `md3e-Link-underlineHover`  | Root when `underline="hover"`.            |
+| `underlineNone`   | `md3e-Link-underlineNone`   | Root when `underline="none"`.             |
+
+Export: `linkTokens`.
+
+| Key                  | CSS custom property                   | Target, state or fallback                                                                    |
+| -------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `color`              | `--md-comp-link-color`                | Typography's `color` token, then the selected theme color role; `color="inherit"` inherits.  |
+| `underlineColor`     | `--md-comp-link-underline-color`      | `currentColor`, including hover/focus activation.                                            |
+| `underlineThickness` | `--md-comp-link-underline-thickness`  | `from-font`, including hover/focus activation.                                               |
+| `underlineOffset`    | `--md-comp-link-underline-offset`     | `0.15em`, including hover/focus activation.                                                  |
+| `focusOutlineColor`  | `--md-comp-link-focus-outline-color`  | Theme secondary color.                                                                       |
+| `focusOutlineWidth`  | `--md-comp-link-focus-outline-width`  | `3px`; supply an explicit CSS length.                                                        |
+| `focusOutlineOffset` | `--md-comp-link-focus-outline-offset` | `3px`; supply an explicit CSS length.                                                        |
+| `disabledColor`      | `--md-comp-link-disabled-color`       | General Link `color` token, then theme on-surface color. Applies only to native `:disabled`. |
+| `disabledOpacity`    | `--md-comp-link-disabled-opacity`     | `0.38`. Applies only to native `:disabled`.                                                  |
 
 <!-- customization-contract:end -->

@@ -2,6 +2,29 @@ import { createRef } from 'react';
 import type { ComponentPropsWithRef, MouseEvent } from 'react';
 import { ListItem } from '../list-item.component';
 import type { ListItemProps } from '../list-item.types';
+import { listItemClasses, listItemTokens } from '../..';
+import type { ListItemClassKey, ListItemTokenKey } from '../..';
+
+export const rootClassKey: ListItemClassKey = 'root';
+export const gapTokenKey: ListItemTokenKey = 'gap';
+export const customDesign = (
+  <ListItem
+    primary="Custom design"
+    slotProps={{
+      root: { className: listItemClasses.root, style: { [listItemTokens.gap]: '20px' } },
+      primary: { className: listItemClasses.primary },
+    }}
+  />
+);
+
+// @ts-expect-error Class maps are readonly public literals.
+listItemClasses.root = 'consumer';
+// @ts-expect-error Token maps are readonly public literals.
+listItemTokens.gap = '--consumer-gap';
+// @ts-expect-error Only declared semantic slots and states are class keys.
+export const invalidClassKey: ListItemClassKey = 'focused';
+// @ts-expect-error Shared typography is not a ListItem-owned token.
+export const invalidTokenKey: ListItemTokenKey = 'primaryFontSize';
 
 export const nativeParts = (
   <ListItem

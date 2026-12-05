@@ -2,6 +2,10 @@ import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { Menu } from '../menu.component';
 import type { MenuOwnerState, MenuProps, MenuSlotProps, MenuSlots } from '../menu.types';
+import { menuClasses } from '../menu.classes';
+import type { MenuClassKey } from '../menu.classes';
+import { menuTokens } from '../menu.tokens';
+import type { MenuTokenKey } from '../menu.tokens';
 
 function ForwardingSurface(props: ComponentPropsWithRef<'div'>) {
   return <div {...props} />;
@@ -35,6 +39,23 @@ export const menu = (
     Commands
   </Menu>
 );
+
+export const customization = {
+  root: { style: { [menuTokens.zIndex]: 1500, [menuTokens.gap]: '6px' } },
+  paper: { className: menuClasses.paper, style: { [menuTokens.containerShape]: '20px' } },
+  trigger: { style: { [menuTokens.triggerOpenStateLayer]: 'none' } },
+} satisfies MenuSlotProps;
+export const classKey: MenuClassKey = 'layoutGrouped';
+export const tokenKey: MenuTokenKey = 'groupedPadding';
+
+// @ts-expect-error Stable class maps are readonly versioned identifiers.
+menuClasses.paper = 'consumer-paper';
+// @ts-expect-error Token maps are readonly versioned identifiers.
+menuTokens.padding = '--consumer-padding';
+// @ts-expect-error Undocumented speculative slots are not public classes.
+export const invalidClassKey: MenuClassKey = 'transition';
+// @ts-expect-error Public tokens describe actual Menu skin, not a runtime styling language.
+export const invalidTokenKey: MenuTokenKey = 'sx';
 
 // @ts-expect-error Generic native classes belong to the paper slot.
 export const invalidClass: MenuProps = { trigger: <button type="button">Open</button>, className: 'legacy' };

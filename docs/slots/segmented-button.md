@@ -42,7 +42,8 @@ read-only/disabled semantics, orientation and internal state markers remain comp
 
 Single/multiple values, null/empty behavior, vetoable `onChange`, enabled successful hidden values,
 external forms and uncontrolled native reset retain their existing documented contracts. Both public
-family components remain interactive client entries; this migration changes no CSS or motion.
+family components remain interactive client entries. CSS customization preserves their existing
+presentation fallbacks and motion; it adds no selection-state mirror or runtime style engine.
 
 ## MUI compatibility and adaptations
 
@@ -80,15 +81,36 @@ RSC/consumer checks and independent QA remain UNVERIFIED until aggregate integra
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `segmentedButtonClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. These classes attach to the actual native root without wrappers.
+Import `segmentedButtonClasses` / `SegmentedButtonClassKey` and
+`segmentedButtonTokens` / `SegmentedButtonTokenKey` from the component's public entry or package root.
 
-| Key    | Stable class                | Target and purpose                                                                             |
-| ------ | --------------------------- | ---------------------------------------------------------------------------------------------- |
-| `root` | `md3e-SegmentedButton-root` | Actual Base UI ToggleGroup root; native attributes, handlers, class, style, direction and ref. |
+| Key         | Stable class                     | Target and purpose                                                                              |
+| ----------- | -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `root`      | `md3e-SegmentedButton-root`      | Actual Base UI ToggleGroup root; native attributes, handlers, class, style, direction and ref.  |
+| `fullWidth` | `md3e-SegmentedButton-fullWidth` | Same root when `fullWidth` is true; fills the containing pane with equal-width segment columns. |
 
 Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+The stable root classes are merged with consumer classes on default, native-replacement and
+registered own-only roots. Hidden direction/form anchors remain children, not public visual slots.
+
+### Component tokens
+
+| Key                    | Custom property                                      | Existing fallback and scope                                                                                                                                               |
+| ---------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `segmentMinInlineSize` | `--md-comp-segmented-button-segment-min-inline-size` | `48px`; shared equal-column minimum and each segment's minimum inline size.                                                                                               |
+| `containerShape`       | `--md-comp-segmented-button-container-shape`         | `--md-sys-shape-corner-full`, then `9999px`; logical outside corners on the first and last segment. Interior corners stay square.                                         |
+| `outlineWidth`         | `--md-comp-segmented-button-outline-width`           | `1px`; each visual outline, the first shared start edge and its state-layer inset consume the same effective width.                                                       |
+| `outlineColor`         | `--md-comp-segmented-button-outline-color`           | `--md-sys-color-outline`; all outlines, including the enabled divider beside a disabled segment.                                                                          |
+| `disabledOutlineColor` | `--md-comp-segmented-button-disabled-outline-color`  | General `outlineColor`, then 12% `--md-sys-color-on-surface` mixed with transparency; disabled outlines only. The enabled-neighbor divider still consumes `outlineColor`. |
+
+Declare these tokens on the group root or an ancestor: they follow physical DOM inheritance into
+direct ButtonSegment children. No public defaults are declared on the group or its descendants.
+The group's geometry and outline controls coordinate the whole row; ButtonSegment owns its local
+surface, label, icon and unavailable-state skin controls. Its more specific controls may override
+the corresponding group control. General outline overrides remain effective in disabled states,
+unless the disabled-specific control is supplied. Forced colors retain system border colors.
+Use a CSS length for `segmentMinInlineSize` / `outlineWidth` and a radius value for `containerShape`.
+Local slot classes may style the native root independently; ordinary application rules in `app` or
+unlayered CSS override the library without `!important`, regardless of CSS arrival order.
 <!-- customization-contract:end -->

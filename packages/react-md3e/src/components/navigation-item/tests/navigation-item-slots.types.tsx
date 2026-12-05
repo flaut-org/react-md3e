@@ -1,6 +1,21 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { NavigationItem } from '../navigation-item.component';
+import {
+  navigationItemClasses,
+  navigationItemTokens,
+  type NavigationItemClassKey,
+  type NavigationItemTokenKey,
+} from '../../navigation-bar';
+import {
+  navigationItemClasses as railItemClasses,
+  navigationItemTokens as railItemTokens,
+} from '../../navigation-rail';
+import {
+  navigationItemClasses as drawerItemClasses,
+  navigationItemTokens as drawerItemTokens,
+} from '../../navigation-drawer';
+import type { ComponentStyle } from '../../../styles/component-style.types';
 import type {
   NavigationItemLinkProps,
   NavigationItemOwnerState,
@@ -62,6 +77,37 @@ export const customLink = (
     Account
   </NavigationItem>
 );
+
+export const classKey: NavigationItemClassKey = 'bottomLabel';
+export const tokenKey: NavigationItemTokenKey = 'selectedLabelFontWeight';
+export const literalClass: 'md3e-NavigationItem-icon' = navigationItemClasses.icon;
+export const literalToken: '--md-comp-navigation-item-label-font-size' = navigationItemTokens.labelFontSize;
+export const familyClassIdentity: typeof navigationItemClasses = railItemClasses;
+export const drawerClassIdentity: typeof navigationItemClasses = drawerItemClasses;
+export const familyTokenIdentity: typeof navigationItemTokens = railItemTokens;
+export const drawerTokenIdentity: typeof navigationItemTokens = drawerItemTokens;
+export const customProperties: ComponentStyle = { [navigationItemTokens.labelLineHeight]: '25px', '--app-custom': 2 };
+export const customized = (
+  <NavigationItem
+    label="Home"
+    slotProps={{
+      root: { className: navigationItemClasses.root, style: customProperties },
+      label: { style: { [navigationItemTokens.labelFontSize]: '18px' } },
+      badge: { style: { [navigationItemTokens.badgeGap]: '13px' } },
+    }}
+  />
+);
+
+// @ts-expect-error Class maps are readonly literal APIs.
+navigationItemClasses.root = 'replacement';
+// @ts-expect-error Token maps are readonly literal APIs.
+navigationItemTokens.color = '--other';
+// @ts-expect-error No mirrored browser focus class exists.
+export const browserClass: NavigationItemClassKey = 'focused';
+// @ts-expect-error Only consumed public controls are exported.
+export const unusedToken: NavigationItemTokenKey = 'animationProgress';
+// @ts-expect-error Ordinary CSS property misspellings remain rejected.
+export const invalidOrdinaryStyle: ComponentStyle = { colro: 'red' };
 
 // @ts-expect-error Native ID belongs to a slot.
 export const nativeId = <NavigationItem id="home" label="Home" />;

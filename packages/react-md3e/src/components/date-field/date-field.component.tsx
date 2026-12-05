@@ -6,6 +6,7 @@ import { calendarValue, toCalendarDate } from '../calendar/calendar-date';
 import type { CalendarValueFormat } from '../calendar/calendar.types';
 import { DateEntry } from '../date-entry/date-entry.component';
 import type { DateValidationError } from '../date-entry/date-entry.types';
+import { dateFieldClasses } from './date-field.classes';
 import type { DateFieldProps } from './date-field.types';
 
 export function DateField<Format extends CalendarValueFormat = 'temporal'>({
@@ -54,6 +55,7 @@ export function DateField<Format extends CalendarValueFormat = 'temporal'>({
   return (
     <DateEntry
       values={[date]}
+      presentation={dateFieldClasses}
       slots={slots}
       slotProps={slotProps}
       rules={rules}

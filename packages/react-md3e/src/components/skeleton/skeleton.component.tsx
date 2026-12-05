@@ -1,6 +1,7 @@
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { skeletonClasses } from './skeleton.classes';
 import { skeletonRoot } from './skeleton.styles';
 import type { SkeletonOwnerState, SkeletonProps } from './skeleton.types';
 
@@ -16,7 +17,18 @@ export function Skeleton({
 }: SkeletonProps) {
   const ownerState: SkeletonOwnerState = { variant, animation, width, height, hasChildren: Boolean(children) };
   const rootProps = mergeSlotProps<'span'>(
-    { className: skeletonRoot, style: { width, height } },
+    {
+      className: [
+        skeletonRoot,
+        skeletonClasses.root,
+        skeletonClasses[variant],
+        animation && skeletonClasses[animation],
+        ownerState.hasChildren && skeletonClasses.withChildren,
+      ]
+        .filter(Boolean)
+        .join(' '),
+      style: { width, height },
+    },
     resolveSlotProps(slotProps?.root, ownerState),
   );
 

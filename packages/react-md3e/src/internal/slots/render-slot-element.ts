@@ -1,4 +1,4 @@
-import { cloneElement, createElement } from 'react';
+import { Children, cloneElement, createElement, isValidElement } from 'react';
 import type { ComponentPropsWithRef, ElementType, Key, ReactElement, ReactNode } from 'react';
 import { mergeSlotProps } from './merge-slot-props';
 import { mergeSlotRefs } from './merge-slot-refs';
@@ -31,6 +31,28 @@ interface ElementProps {
   readonly disabled?: boolean;
   readonly selected?: boolean;
   readonly slotProps?: Readonly<Record<string, SlotPropsValue<NativeProps, unknown> | undefined>>;
+}
+
+/** Flight may defer JSX passed through a server composition. Let React resolve its opaque child. */
+export function resolveSlotElement<Props>(element: ReactElement<Props>): ReactElement<Props> {
+  if (isValidElement<Props>(element)) {
+    return element;
+  }
+
+  const resolved: ReactNode[] = [];
+
+  // Unlike toArray, traversal preserves the original element identity and its key.
+  Children.forEach(element, (child) => {
+    resolved.push(child);
+  });
+
+  const child = resolved[0];
+
+  if (resolved.length !== 1 || !isValidElement<Props>(child)) {
+    throw new TypeError('A native slot requires one React element.');
+  }
+
+  return child;
 }
 
 /** Read a static native identity before a primitive registers its trigger. Never evaluate owner callbacks. */

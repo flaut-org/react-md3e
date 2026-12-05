@@ -2,6 +2,8 @@ import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { AppBar } from '../app-bar.component';
 import type { AppBarOwnerState, AppBarProps, AppBarSlotProps, AppBarSlots } from '../app-bar.types';
+import { appBarClasses, appBarTokens } from '..';
+import type { AppBarClassKey, AppBarTokenKey } from '..';
 
 function ForwardedHeader(props: ComponentPropsWithRef<'header'>) {
   return <header {...props} />;
@@ -31,6 +33,26 @@ export const slotProps: AppBarSlotProps = {
 };
 
 export const bar = <AppBar title="Library" slots={slots} slotProps={slotProps} scrollBehavior="pinned" />;
+export const customizedBar = (
+  <AppBar
+    title="Collection"
+    slotProps={{
+      root: { className: 'custom-header', style: { [appBarTokens.titleFontSize]: '1.5rem' } },
+      title: { className: appBarClasses.title },
+    }}
+  />
+);
+export const exactRootClass: 'md3e-AppBar-root' = appBarClasses.root;
+export const exactTitleToken: '--md-comp-app-bar-title-font-size' = appBarTokens.titleFontSize;
+export const semanticClassKey: AppBarClassKey = 'scrollFrame';
+export const designTokenKey: AppBarTokenKey = 'containerHeight';
+
+// @ts-expect-error Semantic classes are readonly public identifiers.
+appBarClasses.root = 'replacement';
+// @ts-expect-error Component tokens are readonly public identifiers.
+appBarTokens.titleFontSize = '--replacement';
+// @ts-expect-error Unknown CSS properties do not become accepted through custom-property support.
+export const invalidSlotStyle: AppBarSlotProps = { root: { style: { fontSzie: '1.5rem' } } };
 
 // @ts-expect-error Native attributes are nested under a named slot.
 export const oldNative: AppBarProps = { id: 'root' };

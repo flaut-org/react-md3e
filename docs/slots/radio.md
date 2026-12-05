@@ -84,31 +84,71 @@ classes/sx/theme context and exact MD2 DOM/CSS are outside this focused contract
 
 ## Verification
 
-Dated invariants and evidence: `test-results/ui-review/all-slots-2026-12-02/radio/`.
-Colocated types and source SSR/composition tests cover own-prop exclusion, live callback state,
-input routing/precedence, default anatomy, group restrictions and forwarding/registered roots.
-Source checks stub class modules and cannot establish CSS extraction, visual/motion quality or
-hydrated ref/keyboard/form behavior. Parent integration owns real browser input, actual images,
-normal/reduced-motion frames, compiled CSS, Next/RSC/hydration, built declarations and independent
-QA; those remain UNVERIFIED until executed.
+Original slot evidence: `test-results/ui-review/all-slots-2026-12-02/radio/`.
+CSS invariants and scoped results: `test-results/ui-review/css-customization/radio/`.
+Colocated types and rendered SSR/composition tests cover own-prop exclusion, actual initial
+controlled/uncontrolled state classes, input routing/precedence, default anatomy, group restrictions,
+token-style placement and forwarding/registered roots. Authored browser checks extend real selection
+updates, inherited geometry/color tokens, disabled precedence and ordinary-class overrides. Parent
+integration owns their fresh execution, actual images, normal/reduced-motion frames, compiled CSS,
+Next/RSC/hydration and independent QA; these remain UNVERIFIED until executed.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `radioClasses` from the component's public entry or the package root.
+Import `radioClasses`, `RadioClassKey`, `radioTokens` and `RadioTokenKey` from
+`@flaut-travel/react-md3e/radio` or the package root. The [customization contract](../customization.md)
+defines the `md3e` cascade layer, physical inheritance and public-token precedence. Classes merge
+with the compiled skin and consumer classes on actual native slots, including replacements.
 
-| Key         | Stable class           | Target and purpose                                                     |
-| ----------- | ---------------------- | ---------------------------------------------------------------------- |
-| `root`      | `md3e-Radio-root`      | Replacement plus native props or live owner-state callback             |
-| `input`     | `md3e-Radio-input`     | Five supported static settings only; no replacement API in Base UI 1.9 |
-| `indicator` | `md3e-Radio-indicator` | Replacement plus native props or live callback; MD3 extension          |
-| `ripple`    | `md3e-Radio-ripple`    | Replacement plus native props or live callback; MD3 extension          |
+| Key         | Stable class           | Native target / condition                                                 |
+| ----------- | ---------------------- | ------------------------------------------------------------------------- |
+| `root`      | `md3e-Radio-root`      | Visible `slots.root` radio control.                                       |
+| `indicator` | `md3e-Radio-indicator` | Decorative ring/dot `slots.indicator`; the dot is its CSS pseudo-element. |
+| `ripple`    | `md3e-Radio-ripple`    | Decorative `slots.ripple` press-feedback surface.                         |
+| `checked`   | `md3e-Radio-checked`   | Root when Base UI reports the group's actual checked item.                |
+| `disabled`  | `md3e-Radio-disabled`  | Root when Base UI reports effective disabled, including group context.    |
+| `readOnly`  | `md3e-Radio-readOnly`  | Root when Base UI reports effective readOnly, including group context.    |
+| `error`     | `md3e-Radio-error`     | Root when the own `error` prop is true.                                   |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+There is no `input` class key: Base UI 1.9 creates its hidden sibling input outside the root render
+callback and offers no input class/render route. Its supported settings, registered refs and form
+semantics remain unchanged; no imperative DOM mutation is used. Checked/disabled/readOnly classes
+come from live primitive state in both controlled and uncontrolled groups. Focus, hover and press
+remain CSS predicates; native/ARIA and primitive attributes remain intact.
+
+### Component tokens
+
+All identifiers below have the prefix `--md-comp-radio-`. Put tokens on the visible root or a
+physical ancestor; they inherit to the indicator and ripple without public defaults on descendants.
+No portal is involved. Dimensions require CSS units; opacity values are unitless. Specific public
+tokens precede general public tokens, then their matching private composition defaults, then the
+exact original system/literal fallback.
+
+| Key                        | Identifier suffix             | Control / fallback                                                 |
+| -------------------------- | ----------------------------- | ------------------------------------------------------------------ |
+| `touchTargetSize`          | `touch-target-size`           | Both root dimensions; `48px`.                                      |
+| `stateLayerInset`          | `state-layer-inset`           | Shared state-layer/ripple inset; `4px` (40px at default target).   |
+| `indicatorSize`            | `indicator-size`              | Both circular ring dimensions; `20px`.                             |
+| `indicatorOutlineWidth`    | `indicator-outline-width`     | Ring outline width; `2px`.                                         |
+| `dotSize`                  | `dot-size`                    | Both selected-dot dimensions; `10px`.                              |
+| `indicatorColor`           | `indicator-color`             | General ring/dot color; resting ring `onSurfaceVariant`.           |
+| `selectedIndicatorColor`   | `selected-indicator-color`    | Selected ring/dot; general indicator color, then `primary`.        |
+| `errorIndicatorColor`      | `error-indicator-color`       | Error ring/dot; general indicator color, then `error`.             |
+| `disabledIndicatorColor`   | `disabled-indicator-color`    | Disabled ring/dot; general indicator color, then onSurface at 38%. |
+| `stateLayerColor`          | `state-layer-color`           | General root/ripple/hover color; resting `onSurface`.              |
+| `selectedStateLayerColor`  | `selected-state-layer-color`  | Selected state layer; general state-layer color, then `primary`.   |
+| `errorStateLayerColor`     | `error-state-layer-color`     | Error state layer; general state-layer color, then `error`.        |
+| `hoverStateLayerOpacity`   | `hover-state-layer-opacity`   | Enabled hover overlay; `0.08`.                                     |
+| `pressedStateLayerOpacity` | `pressed-state-layer-opacity` | Enabled fallback press overlay; `0.1`.                             |
+| `focusOutlineColor`        | `focus-outline-color`         | Keyboard outline; `secondary`.                                     |
+| `focusOutlineWidth`        | `focus-outline-width`         | Keyboard outline width; `3px`.                                     |
+| `focusOutlineOffset`       | `focus-outline-offset`        | Keyboard outline offset; `-3px`.                                   |
+
+Disabled indicator tokens win over selected/error tokens; they still fall back to the general
+indicator token. ReadOnly preserves selection presentation while suppressing activation and state
+feedback. Forced colors retain system indicator/focus colors, overriding component color tokens;
+reduced motion preserves geometry and semantics while disabling transitions/ripple. Shared
+SelectionIndicator owns drawing and motion; Radio's class selectors apply only these design controls.
 <!-- customization-contract:end -->

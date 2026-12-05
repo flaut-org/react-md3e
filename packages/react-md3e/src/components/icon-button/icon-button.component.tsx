@@ -9,7 +9,22 @@ import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { registerSlotComponent, slotRender } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { iconButtonRoot, iconButtonContainer, iconButtonIcon } from './icon-button.styles';
+import { iconButtonClasses } from './icon-button.classes';
 import type { IconButtonOwnerState, IconButtonProps } from './icon-button.types';
+
+const sizeClasses = {
+  extraSmall: iconButtonClasses.sizeExtraSmall,
+  small: iconButtonClasses.sizeSmall,
+  medium: iconButtonClasses.sizeMedium,
+  large: iconButtonClasses.sizeLarge,
+  extraLarge: iconButtonClasses.sizeExtraLarge,
+} as const;
+
+const widthClasses = {
+  narrow: iconButtonClasses.widthNarrow,
+  default: iconButtonClasses.widthDefault,
+  wide: iconButtonClasses.widthWide,
+} as const;
 
 export function IconButton({
   variant = 'filled',
@@ -25,7 +40,24 @@ export function IconButton({
 }: IconButtonProps) {
   const ownerState: IconButtonOwnerState = { variant, size, shape, width, selected, disabled, disableRipple };
   const rootSlotProps = resolveSlotProps(slotProps?.root, ownerState);
-  const rootProps = mergeSlotProps<'button'>({ className: iconButtonRoot }, rootSlotProps);
+  const rootProps = mergeSlotProps<'button'>(
+    {
+      className: [
+        iconButtonRoot,
+        iconButtonClasses.root,
+        iconButtonClasses[variant],
+        sizeClasses[size],
+        widthClasses[width],
+        iconButtonClasses[shape],
+        selected === true && iconButtonClasses.selected,
+        selected === false && iconButtonClasses.unselected,
+        disabled && iconButtonClasses.disabled,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    },
+    rootSlotProps,
+  );
   const Root = slots?.root;
   const { ref: rippleRef, handlers } = useRipple(disabled || disableRipple);
 
@@ -49,9 +81,13 @@ export function IconButton({
       data-shape={shape}
       data-width={width}
     >
-      <span className={iconButtonContainer} data-md3-icon-button-container="" aria-hidden="true">
+      <span
+        className={`${iconButtonContainer} ${iconButtonClasses.container}`}
+        data-md3-icon-button-container=""
+        aria-hidden="true"
+      >
         <span ref={rippleRef} className={rippleSurface} />
-        <span className={iconButtonIcon}>{children}</span>
+        <span className={`${iconButtonIcon} ${iconButtonClasses.icon}`}>{children}</span>
       </span>
     </BaseButton>
   );

@@ -1,12 +1,38 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { MenuCheckboxItem } from '../menu-checkbox-item.component';
+import { menuCheckboxItemClasses } from '../menu-checkbox-item.classes';
+import type { MenuCheckboxItemClassKey } from '../menu-checkbox-item.classes';
+import { menuCheckboxItemTokens } from '../menu-checkbox-item.tokens';
+import type { MenuCheckboxItemTokenKey } from '../menu-checkbox-item.tokens';
 import type {
   MenuCheckboxItemOwnerState,
   MenuCheckboxItemProps,
   MenuCheckboxItemSlotProps,
   MenuCheckboxItemSlots,
 } from '../../menu.types';
+
+export const checkboxClass: MenuCheckboxItemClassKey = 'supportingTextContainer';
+export const checkboxToken: MenuCheckboxItemTokenKey = 'disabledLabelColor';
+export const customized = (
+  <MenuCheckboxItem
+    slotProps={{
+      root: {
+        className: menuCheckboxItemClasses.root,
+        style: { [menuCheckboxItemTokens.fontSize]: '18px', [menuCheckboxItemTokens.checkedLabelColor]: 'purple' },
+      },
+    }}
+  >
+    Customized setting
+  </MenuCheckboxItem>
+);
+
+// @ts-expect-error The semantic map is readonly.
+menuCheckboxItemClasses.checked = 'application-checked';
+// @ts-expect-error The token map is readonly.
+menuCheckboxItemTokens.fontSize = '--md-comp-menu-checkbox-item-other-size';
+// @ts-expect-error Highlight remains a primitive CSS input rather than a public state class.
+export const privateHighlight: MenuCheckboxItemClassKey = 'highlighted';
 
 function Root(props: ComponentPropsWithRef<'div'>) {
   return <div {...props} />;

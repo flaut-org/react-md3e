@@ -1,6 +1,8 @@
 import { createRef } from 'react';
 import { FabMenu } from '../fab-menu.component';
 import type { FabMenuProps, FabMenuSlots, FabMenuSlotProps } from '../fab-menu.types';
+import { fabMenuClasses, fabMenuTokens } from '..';
+import type { FabMenuClassKey, FabMenuTokenKey } from '..';
 
 const children = (
   <>
@@ -71,3 +73,19 @@ export const toggleSemantics: FabMenuSlotProps = { fab: { 'aria-expanded': true 
 export const transition: FabMenuSlots = { transition: 'div' };
 // @ts-expect-error The component owns icon contents.
 export const replacedContents: FabMenuSlotProps = { icon: { children: 'Other' } };
+
+export const customization: FabMenuSlotProps = {
+  root: { className: fabMenuClasses.root, style: { [fabMenuTokens.reservedSize]: '72px' } },
+  fab: { style: { [fabMenuTokens.openContainerSize]: '48px', [fabMenuTokens.openIconSize]: '20px' } },
+  actions: { style: { [fabMenuTokens.actionsGap]: '8px', [fabMenuTokens.actionsFilter]: 'none' } },
+};
+export const tokenKey: FabMenuTokenKey = 'openContainerColor';
+export const classKey: FabMenuClassKey = 'actions';
+// @ts-expect-error Class maps are readonly.
+fabMenuClasses.open = 'changed';
+// @ts-expect-error Token maps are readonly.
+fabMenuTokens.openColor = '--changed';
+// @ts-expect-error Only documented token keys are public.
+export const unknownToken: FabMenuTokenKey = 'runtimeStyle';
+// @ts-expect-error Native CSS misspellings remain rejected alongside token values.
+export const misspelledStyle: FabMenuSlotProps = { root: { style: { paddng: 4 } } };

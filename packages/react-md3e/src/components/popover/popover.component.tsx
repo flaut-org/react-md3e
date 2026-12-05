@@ -8,7 +8,8 @@ import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { getSlotElementId, renderSlotElement, slotRender } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { getPopoverPlacement, getPopoverCloseReason } from './popover.helpers';
-import { popoverPortal, popoverPositioner, popoverPopup, popoverDismiss } from './popover.styles';
+import { popoverPortal, popoverPositioner, popoverPopup, popoverBackdrop, popoverDismiss } from './popover.styles';
+import { popoverClasses } from './popover.classes';
 import type { PopoverOwnerState, PopoverProps } from './popover.types';
 
 export function Popover(inProps: PopoverProps) {
@@ -67,11 +68,36 @@ export function Popover(inProps: PopoverProps) {
   const { side, align } = getPopoverPlacement(placement);
   const resolvedDirection =
     paperSlotProps?.dir ?? positionerSlotProps?.dir ?? rootSlotProps?.dir ?? triggerProps?.dir ?? direction;
-  const rootProps = mergeSlotProps<'div'>({ className: popoverPortal, dir: resolvedDirection }, rootSlotProps);
-  const backdropProps = mergeSlotProps<'div'>({ style: { position: 'fixed', inset: 0 } }, backdropSlotProps);
-  const positionerProps = mergeSlotProps<'div'>({ className: popoverPositioner }, positionerSlotProps);
-  const paperProps = mergeSlotProps<'div'>({ className: popoverPopup, dir: resolvedDirection }, paperSlotProps);
-  const dismissProps = mergeSlotProps<'button'>({ className: popoverDismiss }, dismissSlotProps);
+  const rootProps = mergeSlotProps<'div'>(
+    { className: `${popoverPortal} ${popoverClasses.root}`, dir: resolvedDirection },
+    rootSlotProps,
+  );
+  const backdropProps = mergeSlotProps<'div'>(
+    { className: `${popoverBackdrop} ${popoverClasses.backdrop}` },
+    backdropSlotProps,
+  );
+  const positionerProps = mergeSlotProps<'div'>(
+    { className: `${popoverPositioner} ${popoverClasses.positioner}` },
+    positionerSlotProps,
+  );
+  const paperProps = mergeSlotProps<'div'>(
+    {
+      className: [
+        popoverPopup,
+        popoverClasses.paper,
+        matchAnchorWidth && popoverClasses.matchAnchorWidth,
+        disablePadding && popoverClasses.noPadding,
+      ]
+        .filter(Boolean)
+        .join(' '),
+      dir: resolvedDirection,
+    },
+    paperSlotProps,
+  );
+  const dismissProps = mergeSlotProps<'button'>(
+    { className: `${popoverDismiss} ${popoverClasses.dismiss}` },
+    dismissSlotProps,
+  );
   const handleOpenChange = (next: boolean, details: BasePopover.Root.ChangeEventDetails) => {
     const wasPrevented = details.event.defaultPrevented;
 

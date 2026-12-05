@@ -132,20 +132,54 @@ uses Chromium.
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### Switch
 
-Export: `switchClasses`. [Complete slot and class contract](../slots/switch.md).
+Export: `switchClasses`. [Authoritative slot and class contract](../slots/switch.md).
 
-| Key          | Stable class             | Target and purpose                                                 |
-| ------------ | ------------------------ | ------------------------------------------------------------------ |
-| `root`       | `md3e-Switch-root`       | Visible span / Base UI Switch.Root, the 52×48 switch hit target    |
-| `switchBase` | `md3e-Switch-switchBase` | Moving span containing the ripple and thumb                        |
-| `track`      | `md3e-Switch-track`      | Decorative track span                                              |
-| `thumb`      | `md3e-Switch-thumb`      | Base UI Switch.Thumb rendered as a span                            |
-| `input`      | `md3e-Switch-input`      | Base UI's visually hidden native checkbox, beside the visible root |
+| Key          | Stable class             | Target, state or fallback                                           |
+| ------------ | ------------------------ | ------------------------------------------------------------------- |
+| `root`       | `md3e-Switch-root`       | Visible span / Base UI Switch.Root, the 52×48 switch hit target     |
+| `switchBase` | `md3e-Switch-switchBase` | Moving span containing the ripple and thumb                         |
+| `track`      | `md3e-Switch-track`      | Decorative track span                                               |
+| `thumb`      | `md3e-Switch-thumb`      | Base UI Switch.Thumb rendered as a span                             |
+| `ripple`     | `md3e-Switch-ripple`     | Existing native span that clips private press ink inside switchBase |
+| `icon`       | `md3e-Switch-icon`       | Existing native span around the current optional decorative icon    |
+
+Export: `switchTokens`.
+
+| Key                                | CSS custom property                                     | Target, state or fallback                                                                                                            |
+| ---------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `trackColor`                       | `--md-comp-switch-track-color`                          | `track-color` — `surfaceContainerHighest`; general track background across states                                                    |
+| `checkedTrackColor`                | `--md-comp-switch-checked-track-color`                  | `checked-track-color` — `trackColor` → `primary`                                                                                     |
+| `disabledTrackColor`               | `--md-comp-switch-disabled-track-color`                 | `disabled-track-color` — `trackColor` → 12% `surfaceContainerHighest` / transparent                                                  |
+| `disabledCheckedTrackColor`        | `--md-comp-switch-disabled-checked-track-color`         | `disabled-checked-track-color` — `disabledTrackColor` → `trackColor` → 12% `onSurface` / transparent                                 |
+| `trackOutlineColor`                | `--md-comp-switch-track-outline-color`                  | `track-outline-color` — `outline`; general track boundary across states                                                              |
+| `checkedTrackOutlineColor`         | `--md-comp-switch-checked-track-outline-color`          | `checked-track-outline-color` — `trackOutlineColor` → transparent                                                                    |
+| `disabledTrackOutlineColor`        | `--md-comp-switch-disabled-track-outline-color`         | `disabled-track-outline-color` — `trackOutlineColor` → 12% `onSurface` / transparent                                                 |
+| `disabledCheckedTrackOutlineColor` | `--md-comp-switch-disabled-checked-track-outline-color` | `disabled-checked-track-outline-color` — `disabledTrackOutlineColor` → `trackOutlineColor` → transparent                             |
+| `thumbColor`                       | `--md-comp-switch-thumb-color`                          | `thumb-color` — `outline`; general handle background across states                                                                   |
+| `checkedThumbColor`                | `--md-comp-switch-checked-thumb-color`                  | `checked-thumb-color` — `thumbColor` → `onPrimary`                                                                                   |
+| `interactionThumbColor`            | `--md-comp-switch-interaction-thumb-color`              | `interaction-thumb-color` — `thumbColor` → `onSurfaceVariant` for hover/focus/press/drag                                             |
+| `checkedInteractionThumbColor`     | `--md-comp-switch-checked-interaction-thumb-color`      | `checked-interaction-thumb-color` — `interactionThumbColor` → `checkedThumbColor` → `thumbColor` → `primaryContainer`                |
+| `disabledThumbColor`               | `--md-comp-switch-disabled-thumb-color`                 | `disabled-thumb-color` — `thumbColor` → 38% `onSurface` / transparent                                                                |
+| `disabledCheckedThumbColor`        | `--md-comp-switch-disabled-checked-thumb-color`         | `disabled-checked-thumb-color` — `disabledThumbColor` → `thumbColor` → `surface`                                                     |
+| `iconColor`                        | `--md-comp-switch-icon-color`                           | `icon-color` — `surfaceContainerHighest`; general icon foreground across states                                                      |
+| `checkedIconColor`                 | `--md-comp-switch-checked-icon-color`                   | `checked-icon-color` — `iconColor` → `onPrimaryContainer`                                                                            |
+| `disabledIconColor`                | `--md-comp-switch-disabled-icon-color`                  | `disabled-icon-color` — `iconColor` → 38% `surfaceContainerHighest` / transparent                                                    |
+| `disabledCheckedIconColor`         | `--md-comp-switch-disabled-checked-icon-color`          | `disabled-checked-icon-color` — `disabledIconColor` → `iconColor` → 38% `onSurface` / transparent                                    |
+| `stateLayerColor`                  | `--md-comp-switch-state-layer-color`                    | `state-layer-color` — `onSurface`; general state layer and ripple color                                                              |
+| `checkedStateLayerColor`           | `--md-comp-switch-checked-state-layer-color`            | `checked-state-layer-color` — `stateLayerColor` → `primary`                                                                          |
+| `stateLayerOpacity`                | `--md-comp-switch-state-layer-opacity`                  | `state-layer-opacity` — 0.08 hover; 0.1 focus/press/drag; affects the existing CSS state-layer pseudo-element, not shared ripple ink |
+| `trackOutlineWidth`                | `--md-comp-switch-track-outline-width`                  | `track-outline-width` — 2px, every track state                                                                                       |
+| `trackBorderRadius`                | `--md-comp-switch-track-border-radius`                  | `track-border-radius` — `--md-sys-shape-corner-full` → 9999px, every track state                                                     |
+| `thumbBorderRadius`                | `--md-comp-switch-thumb-border-radius`                  | `thumb-border-radius` — `--md-sys-shape-corner-full` → 9999px, every handle state/size                                               |
+| `iconSize`                         | `--md-comp-switch-icon-size`                            | `icon-size` — 16px inline/block/font size in either icon state; keep within the handle                                               |
+| `focusOutlineColor`                | `--md-comp-switch-focus-outline-color`                  | `focus-outline-color` — `secondary`; forced colors use Highlight                                                                     |
+| `focusOutlineWidth`                | `--md-comp-switch-focus-outline-width`                  | `focus-outline-width` — 3px on the moving 40px frame                                                                                 |
+| `focusOutlineOffset`               | `--md-comp-switch-focus-outline-offset`                 | `focus-outline-offset` — 2px outside that frame                                                                                      |
 
 <!-- customization-contract:end -->

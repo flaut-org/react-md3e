@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { DateField } from '@flaut-travel/react-md3e/date-field';
+import { DateField, dateFieldClasses, dateFieldTokens } from '@flaut-travel/react-md3e/date-field';
 import { TextField } from '@flaut-travel/react-md3e/text-field';
+import { Button } from '@flaut-travel/react-md3e/button';
+import { Surface } from '@flaut-travel/react-md3e/surface';
 
 const { DateEntry } = await import(
   new URL('../../../../dist/node/components/date-entry/date-entry.component.js', import.meta.url)
@@ -19,6 +21,18 @@ const { registerSlotComponent } = await import(
 );
 const render = (props = {}) => renderToStaticMarkup(createElement(DateField, { today: '2024-02-29', ...props }));
 const inputs = (html) => html.match(/<input\b[^>]*>/g) ?? [];
+const classesOf = (tag) => tag?.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
+
+function assertPartClasses(html) {
+  for (const [key, tag] of [
+    ['root', html.match(/^<[^>]+>/)?.[0]],
+    ['textField', html.match(/<[^>]*data-md3-text-field=""[^>]*>/)?.[0]],
+    ['clearButton', html.match(/<button\b[^>]*>/)?.[0]],
+    ['clearIcon', html.match(/<svg\b[^>]*>/)?.[0]],
+  ]) {
+    assert.ok(classesOf(tag).includes(dateFieldClasses[key]), `${key} must reach its actual native element`);
+  }
+}
 
 test('DFS-01/03 default DateField retains its native textbox and canonical hidden form value', () => {
   const html = render({ label: 'Departure', name: 'departure', defaultValue: '2024-02-29', clearable: true });
@@ -35,11 +49,14 @@ test('DFS-01/03 default DateField retains its native textbox and canonical hidde
   assert.match(tags[1], /name="departure"/);
   assert.match(tags[1], /value="2024-02-29"/);
   assert.match(html, /<button[^>]*aria-label="Clear"/);
+  assertPartClasses(html);
+  assert.deepEqual(dateFieldTokens, {});
   assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
 });
 
 test('DFS-02/05/07 all real slots retain owned content and nested input associations', () => {
   const seen = [];
+  let fieldRootCalls = 0;
 
   function Field(props) {
     seen.push(['field', props]);
@@ -71,7 +88,11 @@ test('DFS-02/05/07 all real slots retain owned content and nested input associat
         return {
           variant: 'filled',
           slotProps: {
-            root: { 'data-custom-field': '' },
+            root: () => {
+              fieldRootCalls += 1;
+
+              return { 'data-custom-field': '', 'className': 'consumer-field' };
+            },
             htmlInput: { 'id': 'departure-input', 'data-native': 'control' },
             inputLabel: { id: 'departure-label' },
             formHelperText: { id: 'departure-help' },
@@ -103,7 +124,10 @@ test('DFS-02/05/07 all real slots retain owned content and nested input associat
   assert.match(html, /id="departure-help"/);
   assert.match(html, /data-custom-clear=""/);
   assert.match(html, /data-custom-icon=""/);
-  assert.match(html, /class="consumer-icon"[^>]*aria-hidden="true"/);
+  assert.match(html, /class="[^"]*consumer-icon[^"]*"[^>]*aria-hidden="true"/);
+  assert.match(html, /class="[^"]*consumer-field[^"]*"/);
+  assertPartClasses(html);
+  assert.equal(fieldRootCalls, 1);
   assert.equal(seen.filter(([part]) => part === 'field').length, 1);
   assert.deepEqual(
     seen
@@ -121,6 +145,48 @@ test('DFS-02/05/07 all real slots retain owned content and nested input associat
   assert.equal(state.validationError, null);
   assert.equal(state.index, 0);
   assert.doesNotMatch(html, /legacy-input|aria-hidden="false"|ownerState=|slotProps=/);
+});
+
+test('DF-CSS-04 fullWidth belongs to the outer own prop while clear parts follow editability', () => {
+  for (const [fullWidth, nestedFullWidth] of [
+    [true, false],
+    [false, true],
+  ]) {
+    const html = render({ fullWidth, slotProps: { textField: { fullWidth: nestedFullWidth } } });
+
+    assert.equal(classesOf(html.match(/^<[^>]+>/)?.[0]).includes(dateFieldClasses.fullWidth), fullWidth);
+  }
+
+  for (const flags of [{ disabled: true }, { readOnly: true }, { clearable: false }]) {
+    const html = render({ clearable: true, ...flags });
+
+    assert.ok(classesOf(html.match(/^<[^>]+>/)?.[0]).includes(dateFieldClasses.root));
+    assert.doesNotMatch(html, /<button\b/);
+  }
+});
+
+test('DF-CSS-01 registered component replacements keep all semantic classes on their native roots', () => {
+  const html = render({
+    label: 'Departure',
+    clearable: true,
+    slots: { root: Surface, clearButton: Button },
+    slotProps: {
+      root: { className: 'consumer-scope' },
+      textField: {
+        slots: { root: Surface },
+        slotProps: { root: { className: 'consumer-field' } },
+      },
+      clearButton: { className: 'consumer-clear' },
+      clearIcon: { className: 'consumer-icon' },
+    },
+  });
+
+  assertPartClasses(html);
+  assert.ok(classesOf(html.match(/^<[^>]+>/)?.[0]).includes('consumer-scope'));
+  assert.ok(classesOf(html.match(/<[^>]*data-md3-text-field=""[^>]*>/)?.[0]).includes('consumer-field'));
+  assert.ok(classesOf(html.match(/<button\b[^>]*>/)?.[0]).includes('consumer-clear'));
+  assert.ok(classesOf(html.match(/<svg\b[^>]*>/)?.[0]).includes('consumer-icon'));
+  assert.doesNotMatch(html, /presentation=|ownerState=|slotProps=|slots=/);
 });
 
 test('DFS-03/05 validation and restrictions stay semantic while unsupported raw slot values cannot submit', () => {

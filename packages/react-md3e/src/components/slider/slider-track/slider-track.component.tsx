@@ -4,6 +4,7 @@ import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { slotComponent } from '../../../internal/slots/render-slot-element';
 import type { SliderMarkOwnerState, SliderOwnerState, SliderSlotProps, SliderSlots } from '../slider.types';
 import { sliderTrackSegments } from './slider-track.helpers';
+import { sliderClasses } from '../slider.classes';
 import {
   sliderTrack,
   sliderTrackSegment,
@@ -41,12 +42,12 @@ export function SliderTrack({ ownerState, icon, slots, slotProps }: SliderTrackP
   const MarkLabel = slotComponent(slots.markLabel ?? 'span');
 
   return (
-    <div className={sliderTrack} data-md3-slider-track="" aria-hidden="true">
+    <div className={`${sliderTrack} ${sliderClasses.trackContainer}`} data-md3-slider-track="" aria-hidden="true">
       {segments.map((segment, index) => {
         const Segment = slotComponent((segment.active ? slots.track : slots.rail) ?? 'span');
         const segmentProps = mergeSlotProps<'span'>(
           {
-            className: sliderTrackSegment,
+            className: `${sliderTrackSegment} ${segment.active ? sliderClasses.track : sliderClasses.rail}`,
             style: {
               '--_from': `${segment.from}%`,
               '--_to': `${segment.to}%`,
@@ -68,7 +69,7 @@ export function SliderTrack({ ownerState, icon, slots, slotProps }: SliderTrackP
             data-active={segment.active}
             aria-hidden="true"
           >
-            <span className={sliderStops}>
+            <span className={`${sliderStops} ${sliderClasses.stops}`}>
               {stopPoints
                 .filter((point) => point.owner === segment)
                 .map((point) => {
@@ -79,7 +80,10 @@ export function SliderTrack({ ownerState, icon, slots, slotProps }: SliderTrackP
                     active: segment.active,
                   };
                   const markProps = mergeSlotProps<'span'>(
-                    { className: sliderStop, style: { '--_mark-fraction': point.fraction } as CSSProperties },
+                    {
+                      className: `${sliderStop} ${sliderClasses.mark}`,
+                      style: { '--_mark-fraction': point.fraction } as CSSProperties,
+                    },
                     resolveSlotProps(slotProps.mark, markState),
                   );
 
@@ -100,7 +104,7 @@ export function SliderTrack({ ownerState, icon, slots, slotProps }: SliderTrackP
             {segment.active && icon != null && (
               <>
                 <span
-                  className={sliderInsetIcon}
+                  className={`${sliderInsetIcon} ${sliderClasses.insetIcon}`}
                   data-placement="active"
                   data-orientation={orientation}
                   data-size={size}
@@ -109,7 +113,7 @@ export function SliderTrack({ ownerState, icon, slots, slotProps }: SliderTrackP
                   {icon}
                 </span>
                 <span
-                  className={sliderInsetIcon}
+                  className={`${sliderInsetIcon} ${sliderClasses.insetIcon}`}
                   data-placement="inactive"
                   data-orientation={orientation}
                   data-size={size}
@@ -135,13 +139,16 @@ export function SliderTrack({ ownerState, icon, slots, slotProps }: SliderTrackP
           active: segments.some((segment) => segment.active && position >= segment.from && position <= segment.to),
         };
         const markLabelProps = mergeSlotProps<'span'>(
-          { className: sliderMarkLabel, style: { '--_mark-position': `${position}%` } as CSSProperties },
+          {
+            className: `${sliderMarkLabel} ${sliderClasses.markLabel}`,
+            style: { '--_mark-position': `${position}%` } as CSSProperties,
+          },
           resolveSlotProps(slotProps.markLabel, markState),
         );
 
         return (
           <MarkLabel key={mark.value} {...markLabelProps} data-md3-slider-mark-label="" aria-hidden="true">
-            <span>{mark.label}</span>
+            <span className={sliderClasses.markLabelContent}>{mark.label}</span>
           </MarkLabel>
         );
       })}

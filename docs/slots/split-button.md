@@ -116,24 +116,63 @@ unexecuted engines remain UNVERIFIED in this component task; the parent coordina
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `splitButtonClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import `splitButtonClasses`, `SplitButtonClassKey`,
+`splitButtonTokens` and `SplitButtonTokenKey` from the component entry or package root.
 
-| Key                | Stable class                        | Target and purpose                      |
-| ------------------ | ----------------------------------- | --------------------------------------- |
-| `root`             | `md3e-SplitButton-root`             | The corresponding semantic native slot. |
-| `button`           | `md3e-SplitButton-button`           | The corresponding semantic native slot. |
-| `menuButton`       | `md3e-SplitButton-menuButton`       | The corresponding semantic native slot. |
-| `icon`             | `md3e-SplitButton-icon`             | The corresponding semantic native slot. |
-| `startIcon`        | `md3e-SplitButton-startIcon`        | The corresponding semantic native slot. |
-| `label`            | `md3e-SplitButton-label`            | The corresponding semantic native slot. |
-| `loadingIndicator` | `md3e-SplitButton-loadingIndicator` | The corresponding semantic native slot. |
-| `portal`           | `md3e-SplitButton-portal`           | The corresponding semantic native slot. |
-| `backdrop`         | `md3e-SplitButton-backdrop`         | The corresponding semantic native slot. |
-| `positioner`       | `md3e-SplitButton-positioner`       | The corresponding semantic native slot. |
+| Key                | Stable class                                       | Target and purpose                                                          |
+| ------------------ | -------------------------------------------------- | --------------------------------------------------------------------------- |
+| `root`             | `md3e-SplitButton-root`                            | Actual group div or root replacement.                                       |
+| `button`           | `md3e-SplitButton-button`                          | Primary native Button button/anchor or replacement.                         |
+| `menuButton`       | `md3e-SplitButton-menuButton`                      | Trailing native Button/Menu trigger or replacement.                         |
+| `icon`             | `md3e-SplitButton-icon`                            | Decorative chevron SVG or replacement.                                      |
+| `startIcon`        | `md3e-SplitButton-startIcon`                       | Optional primary leading-icon span or replacement.                          |
+| `label`            | `md3e-SplitButton-label`                           | Primary label span or replacement.                                          |
+| `loadingIndicator` | `md3e-SplitButton-loadingIndicator`                | Primary loading-indicator span or replacement, while loading.               |
+| `portal`           | `md3e-SplitButton-portal`                          | Menu's native portal div or replacement, when mounted.                      |
+| `backdrop`         | `md3e-SplitButton-backdrop`                        | Optional configured native Menu backdrop or replacement.                    |
+| `positioner`       | `md3e-SplitButton-positioner`                      | Native Menu collision positioner or replacement, when mounted.              |
+| `paper` / `list`   | `md3e-SplitButton-paper` / `md3e-SplitButton-list` | Both classes on the same native Menu popup, including aliases/replacements. |
+
+Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`,
+`sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair
+is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are
+`md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state
+and Button classes; the group does not infer that both actions are unavailable from one action.
+
+### Connected geometry tokens
+
+All names begin `--md-comp-split-button-`. Public tokens are reads, never emitted default declarations.
+Set coupled controls on the group or a physical ancestor so both actions and the chevron inherit them.
+Size-dependent fallback values follow extraSmall/small/medium/large/extraLarge order below.
+
+| Key                         | Custom-property suffix         | Exact fallback and effect                                                                                                                                                                      |
+| --------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gap`                       | `gap`                          | `2px` between native actions, including full-width and unavailable states.                                                                                                                     |
+| `primaryPaddingInlineStart` | `primary-padding-inline-start` | `12px` / `16px` / `24px` / `48px` / `64px` leading inset, minus Button's outline width.                                                                                                        |
+| `primaryPaddingInlineEnd`   | `primary-padding-inline-end`   | `10px` / `12px` / `24px` / `48px` / `64px` trailing inset, minus outline width.                                                                                                                |
+| `menuButtonPaddingInline`   | `menu-button-padding-inline`   | `13px` / `13px` / `15px` / `29px` / `43px`; controls trailing inset minus outline and its coupled width.                                                                                       |
+| `outerShape`                | `outer-shape`                  | `min(var(--md-sys-shape-corner-full, 9999px), calc(Button height / 2))`; both outer corners.                                                                                                   |
+| `innerShape`                | `inner-shape`                  | Resting extra-small corner (`4px`), small (`8px`) for large, medium (`12px`) for extraLarge; general control for resting, interactive and expanded inner corners.                              |
+| `interactiveInnerShape`     | `interactive-inner-shape`      | Falls back to `innerShape`, then small (`8px`) for extraSmall, medium (`12px`) for small/medium, large-increased (`20px`) for large/extraLarge. Hover/focus/press; held press wins open shape. |
+| `expandedInnerShape`        | `expanded-inner-shape`         | Falls back to `innerShape`, then effective `outerShape`; trailing open inner corners.                                                                                                          |
+| `iconSize`                  | `icon-size`                    | `22px` / `22px` / `26px` / `38px` / `50px`; chevron square and coupled trailing width in every state.                                                                                          |
+| `closedIconOffset`          | `closed-icon-offset`           | `-1px` / `-1px` / `-2px` / `-3px` / `-6px`, mirrored for RTL. Applies only while closed; open remains centered at `0px`.                                                                       |
+| `iconStrokeWidth`           | `icon-stroke-width`            | Unitless `2`, decorative chevron stroke.                                                                                                                                                       |
+
+Button remains the visual owner for height/minimum width, colors, typography, leading/loading parts,
+outline, elevation, focus, ripple, disabled presentation and hit area; use `buttonTokens` for those
+controls. Explicit `buttonTokens.paddingInline`, `containerShape`, `pressedShape` (interactive inner
+corners) and `iconSize` take precedence over the related SplitButton geometry defaults/tokens. The
+SplitButton shape controls intentionally retain full outer corners during hover/focus/press unless
+an explicit Button/container or SplitButton outer control is supplied. Standard chevron motion and
+its RTL angle are semantic behavior, not another motion/state-token API.
+
+Menu owns popup colors/shape/elevation/typography/positioning and selection; use its documented
+styling contract and popup slots. No duplicate SplitButton popup-skin tokens are introduced. Portal
+parts do not physically inherit group tokens: apply Menu controls on a shared theme/container or
+the actual popup slots. Stable classes survive slot replacement and merge with consumer classes.
 
 Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
 Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+The inherited token contract does not copy computed styles or add providers, wrappers or client state.
 <!-- customization-contract:end -->

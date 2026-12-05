@@ -1,5 +1,7 @@
 import { createRef } from 'react';
 import { BottomSheet } from '../bottom-sheet.component';
+import { bottomSheetClasses, bottomSheetTokens } from '..';
+import type { BottomSheetClassKey, BottomSheetTokenKey } from '..';
 import type { BottomSheetProps, BottomSheetSlots, BottomSheetSlotProps } from '../bottom-sheet.types';
 
 export const slots: BottomSheetSlots = {
@@ -39,6 +41,24 @@ export const slotProps: BottomSheetSlotProps = {
   trigger: { ref: createRef<HTMLButtonElement>(), id: 'toggle' },
 };
 export const sheet = <BottomSheet slots={slots} slotProps={slotProps} showDragHandle header="Passengers" />;
+export const classKey: BottomSheetClassKey = 'dragHandleIndicator';
+export const tokenKey: BottomSheetTokenKey = 'contentPadding';
+export const tokenStyles = (
+  <BottomSheet
+    slotProps={{
+      root: {
+        style: { [bottomSheetTokens.contentPadding]: '18px', [bottomSheetTokens.dragHandleIndicatorOpacity]: 0.7 },
+      },
+      paper: { 'aria-label': 'Token sheet', 'className': bottomSheetClasses.paper },
+    }}
+  />
+);
+// @ts-expect-error Class maps are readonly literal contracts.
+bottomSheetClasses.paper = 'consumer-paper';
+// @ts-expect-error Token maps are readonly literal contracts.
+bottomSheetTokens.contentPadding = '--consumer-padding';
+// @ts-expect-error Undocumented tokens are not part of the contract.
+export const invalidToken: BottomSheetTokenKey = 'swipeOffset';
 // @ts-expect-error Generic DOM attributes belong to native slots.
 export const topNative: BottomSheetProps = { id: 'legacy', slotProps: { paper: { 'aria-label': 'Passengers' } } };
 // @ts-expect-error Generic ARIA belongs to the named paper slot.

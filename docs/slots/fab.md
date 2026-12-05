@@ -83,17 +83,55 @@ the parent coordinates aggregate verification.
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `fabClasses` from the component's public entry or the package root.
+Contract recorded before CSS changes, 2026-12-05. The [customization contract](../customization.md)
+defines the `md3e` layer, physical inheritance and ordinary application-class overrides. Import
+`fabClasses` / `FabClassKey` and `fabTokens` / `FabTokenKey` from the public Fab entry or package root.
 
-| Key    | Stable class    | Target and purpose                                                                             |
-| ------ | --------------- | ---------------------------------------------------------------------------------------------- |
-| `root` | `md3e-Fab-root` | Actual Button/Base UI interactive root; native attrs, handlers, style/class and ref            |
-| `icon` | `md3e-Fab-icon` | Existing decorative wrapper around children; required icon marker and aria-hidden remain owned |
+| Key                                                                                                                                             | Stable class        | Target and condition                                                                                                         |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `root`                                                                                                                                          | `md3e-Fab-root`     | Actual Button/Base UI button or link, including native, forwarding and registered root replacements; consumer classes merge. |
+| `icon`                                                                                                                                          | `md3e-Fab-icon`     | Existing decorative icon wrapper, including replacements; no new wrapper.                                                    |
+| `sizeSmall`, `sizeRegular`, `sizeMedium`, `sizeLarge`                                                                                           | `md3e-Fab-<key>`    | Root; exactly one class for normalized own `size`.                                                                           |
+| `colorPrimaryContainer`, `colorSecondaryContainer`, `colorTertiaryContainer`, `colorPrimary`, `colorSecondary`, `colorTertiary`, `colorSurface` | `md3e-Fab-<key>`    | Root; exactly one class for normalized own `color`.                                                                          |
+| `lowered`                                                                                                                                       | `md3e-Fab-lowered`  | Root when own `lowered` is true.                                                                                             |
+| `disabled`                                                                                                                                      | `md3e-Fab-disabled` | Root when own `disabled` is true; native/ARIA semantics remain authoritative.                                                |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Browser/primitive state inputs remain CSS-driven. Hover, active and focus do not add React state or
+classes. The delegated Button label, ripple and state layer remain private Fab anatomy. Shared
+structural selectors use semantic class constants; the direct consumer-supplied SVG selector is an
+intentional exception because arbitrary icon children do not acquire a library class.
+
+| Token key                | CSS custom property                      | Consumption and original fallback                                                                                                            |
+| ------------------------ | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `containerSize`          | `--md-comp-fab-container-size`           | Both square dimensions in every size: small 40px, regular 56px, medium 80px, large 96px.                                                     |
+| `containerShape`         | `--md-comp-fab-container-shape`          | Resting/pressed corner radius in every size: system medium/large/large-increased/extra-large, with 12/16/20/28px fallbacks. No press morph.  |
+| `iconSize`               | `--md-comp-fab-icon-size`                | Icon wrapper dimensions/font size and default direct SVG sizing: 24/24/28/36px. Consumer inline SVG sizing retains normal inline precedence. |
+| `containerColor`         | `--md-comp-fab-container-color`          | All seven color roles and disabled fallback. Original role is the explicit container/tone; surface uses surfaceContainerHigh.                |
+| `color`                  | `--md-comp-fab-color`                    | All seven foreground roles and disabled fallback. Original role is the matching on-role; surface uses primary.                               |
+| `elevation`              | `--md-comp-fab-elevation`                | General shadow in resting, lowered, hover and disabled states; original resting level 3.                                                     |
+| `hoverElevation`         | `--md-comp-fab-hover-elevation`          | Hover shadow before general elevation; original level 4.                                                                                     |
+| `loweredElevation`       | `--md-comp-fab-lowered-elevation`        | Lowered resting shadow before general elevation; original level 1.                                                                           |
+| `loweredHoverElevation`  | `--md-comp-fab-lowered-hover-elevation`  | Lowered hover shadow before hoverElevation, loweredElevation and elevation; original level 2.                                                |
+| `disabledContainerColor` | `--md-comp-fab-disabled-container-color` | Disabled background before containerColor; original onSurface 10% / transparent.                                                             |
+| `disabledColor`          | `--md-comp-fab-disabled-color`           | Disabled foreground before color; original onSurface 38% / transparent.                                                                      |
+| `disabledElevation`      | `--md-comp-fab-disabled-elevation`       | Disabled shadow before elevation; original none. Disabled ignores hover/lowered-specific controls.                                           |
+
+All public fallback candidates precede all matching private `--_md3e-context-fab-*` composition
+defaults, then the exact system/literal default. For example, a public general elevation beats a
+Toolbar's contextual hover elevation. Toolbar may supply private size, shape, color and elevation
+defaults without shadowing ancestor public overrides. Public properties are read only: no inline
+or descendant defaults and no computed-style copying. Set tokens on a common ancestor or the actual
+root; a separate/portaled menu is not this root's physical descendant.
+
+Defaults and interaction remain delegated to the existing shared FabButton/Button; no public
+ExtendedFab or FabMenu API is changed by this contract. Forced colors intentionally uses system
+ButtonFace/ButtonText/GrayText/Highlight rather than decorative color tokens. Reduced-motion,
+RTL, hit-area expansion, native forms/links, refs and event order remain unchanged.
+
+The MUI API was re-read on 2026-12-05 (v9.6.0); its root/state class convention informs these
+names, not its MD2 sizes, palette, DOM or styling runtime. The pinned AndroidX URL in the component
+design guide was unavailable on this date; measurements retain the previously documented official
+source/adaptation, with no new conformance claim. Focused rendered/type checks are recorded under
+`test-results/ui-review/css-customization/fab/`; fresh compiled CSS, browser/motion and independent
+QA are coordinated by the parent and remain UNVERIFIED until actually run.
 <!-- customization-contract:end -->

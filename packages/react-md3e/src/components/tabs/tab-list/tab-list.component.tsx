@@ -7,6 +7,7 @@ import { createSlotElement, registerSlotComponent } from '../../../internal/slot
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { tabList, tabIndicator } from '../tabs.styles';
 import type { TabListOwnerState, TabListProps } from '../tabs.types';
+import { tabListClasses } from './tab-list.classes';
 
 export function TabList({
   scrollable = false,
@@ -26,8 +27,9 @@ export function TabList({
   const rootProps = resolveSlotProps(slotProps?.root, ownerState);
   const scrollerProps = resolveSlotProps(slotProps?.scroller, ownerState);
   const listProps = resolveSlotProps(slotProps?.list, ownerState);
+  const className = `${tabList} ${tabListClasses.root} ${tabListClasses.scroller} ${tabListClasses.list}${scrollable ? ` ${tabListClasses.scrollable}` : ''}`;
   const nativeProps = mergeSlotProps<'div'>(
-    mergeSlotProps<'div'>(mergeSlotProps<'div'>({ className: tabList }, rootProps), scrollerProps),
+    mergeSlotProps<'div'>(mergeSlotProps<'div'>({ className }, rootProps), scrollerProps),
     listProps,
   );
   const ref = mergeSlotRefs(mergeSlotRefs(rootProps?.ref, scrollerProps?.ref), listProps?.ref);
@@ -65,7 +67,7 @@ export function TabList({
     >
       {children}
       <BaseTabs.Indicator
-        className={tabIndicator}
+        className={`${tabIndicator} ${tabListClasses.indicator}`}
         data-md3-tab-indicator=""
         render={(primitiveProps, state) => {
           const indicatorProps = resolveSlotProps(slotProps?.indicator, {

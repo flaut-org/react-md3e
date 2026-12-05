@@ -1,7 +1,7 @@
 # Badge slots
 
-Implemented 2026-12-03. Badge remains passive and server compatible: no hooks, client directive,
-runtime CSS generation or new dependency. Its existing stylesheet is unchanged.
+Slots implemented 2026-12-03; CSS customization contract extended 2026-12-05. Badge remains passive
+and server compatible: no hooks, client directive, runtime CSS generation or new dependency.
 
 ## Public API and native-prop migration
 
@@ -113,17 +113,81 @@ No visual baselines were generated or approved.
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `badgeClasses` from the component's public entry or the package root.
+The [customization contract](../customization.md) defines the `md3e` layer, public component tokens
+and stable semantic classes. The following contract was recorded before the CSS migration on
+2026-12-05. Import `badgeClasses`, `BadgeClassKey`, `badgeTokens` and `BadgeTokenKey` from the
+component's public entry; package-root integration is coordinated with the catalog rollout.
 
-| Key     | Stable class       | Target and purpose                                              |
-| ------- | ------------------ | --------------------------------------------------------------- |
-| `root`  | `md3e-Badge-root`  | Badge places anchor children before the indicator.              |
-| `badge` | `md3e-Badge-badge` | Badge derives the visible label from count/content and variant. |
+| Key         | Stable class           | Target and purpose                                                                              |
+| ----------- | ---------------------- | ----------------------------------------------------------------------------------------------- |
+| `root`      | `md3e-Badge-root`      | Actual root, including replacements; places anchor children before the indicator.               |
+| `badge`     | `md3e-Badge-badge`     | Actual decorative indicator, including replacements and hidden/empty branches.                  |
+| `anchored`  | `md3e-Badge-anchored`  | Root when children provide an anchor, including numeric zero; absent for null/boolean children. |
+| `small`     | `md3e-Badge-small`     | Indicator when the resolved variant is `small`, including inferred defaults.                    |
+| `large`     | `md3e-Badge-large`     | Indicator when the resolved variant is `large`, including inferred content variants.            |
+| `invisible` | `md3e-Badge-invisible` | Indicator when effectively hidden, including zero, invalid/empty large content and `invisible`. |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Exactly one variant class is present on the indicator. Classes merge with the private extracted
+class and consumer `slotProps` classes; no wrapper is added. Compatibility data attributes remain
+owned but library structural/state selectors use the stable classes, not those diagnostic markers.
+Browser direction remains CSS-driven through `:dir(rtl)`; no React style state is added.
+
+### Component tokens
+
+All names start with `--md-comp-badge-`. Defaults are consumed only as CSS `var()` fallbacks on the
+indicator's actual properties, never assigned to public variables on the root or descendants.
+Set tokens on an ancestor, `slotProps.root.style`/class, or the indicator itself. Root/ancestor values
+inherit physically into both variants and replacements; the closest declaration wins. Badge has no
+portal or copied-style boundary. Anchoring tokens have no effect on standalone layout.
+
+| Key                  | CSS custom property                    | Property and exact existing fallback                                               |
+| -------------------- | -------------------------------------- | ---------------------------------------------------------------------------------- |
+| `containerColor`     | `--md-comp-badge-container-color`      | Indicator background; system `error` with the existing theme fallback.             |
+| `labelColor`         | `--md-comp-badge-label-color`          | Indicator text; system `onError` with the existing theme fallback.                 |
+| `containerShape`     | `--md-comp-badge-container-shape`      | Border radius; `var(--md-sys-shape-corner-full, 9999px)`.                          |
+| `smallSize`          | `--md-comp-badge-small-size`           | Small minimum and explicit inline/block size; `6px` for every dimension.           |
+| `largeMinSize`       | `--md-comp-badge-large-min-size`       | Large minimum inline/block size; `16px`. Label/line height may require more room.  |
+| `largePaddingInline` | `--md-comp-badge-large-padding-inline` | Large horizontal padding; `4px`. Small padding stays zero.                         |
+| `labelFontFamily`    | `--md-comp-badge-label-font-family`    | Font family; existing system `labelSmall` font with its generated fallback.        |
+| `labelFontSize`      | `--md-comp-badge-label-font-size`      | Font size; existing system `labelSmall` size with its generated fallback.          |
+| `labelLineHeight`    | `--md-comp-badge-label-line-height`    | Line height; existing system `labelSmall` line height with its generated fallback. |
+| `labelFontWeight`    | `--md-comp-badge-label-font-weight`    | Font weight; existing system `labelSmall` weight with its generated fallback.      |
+| `labelLetterSpacing` | `--md-comp-badge-label-letter-spacing` | Tracking; existing system `labelSmall` tracking with its generated fallback.       |
+| `smallInlineOffset`  | `--md-comp-badge-small-inline-offset`  | Anchored small inline overlap in `calc(100% - offset)`; `6px`.                     |
+| `smallBlockOffset`   | `--md-comp-badge-small-block-offset`   | Anchored small block overlap in `calc(100% - offset)`; `6px`.                      |
+| `largeInlineOffset`  | `--md-comp-badge-large-inline-offset`  | Anchored large inline overlap in `calc(100% - offset)`; `12px`.                    |
+| `largeBlockOffset`   | `--md-comp-badge-large-block-offset`   | Anchored large block overlap in `calc(100% - offset)`; `14px`.                     |
+
+Color overrides deliberately do not replace forced-color Highlight/HighlightText/CanvasText behavior.
+Use a size token for coupled dimensions and label typography tokens for consistent inherited text.
+If typography is enlarged, increase `largeMinSize` when a larger minimum is desired; no JavaScript
+measures the text. Dimensions require CSS units. Ordinary application classes in the `app` layer or
+unlayered CSS override library declarations, including variant/visibility selectors, without selector
+repetition or important declarations. Preserve the indicator's decorative and pointer-transparent
+semantics when applying such overrides.
+
+```tsx
+<Badge
+  badgeContent={12}
+  slotProps={{
+    root: {
+      className: 'inbox-badge',
+      style: {
+        [badgeTokens.containerColor]: '#234567',
+        [badgeTokens.largeMinSize]: '20px',
+        [badgeTokens.labelFontSize]: '12px',
+      },
+    },
+    badge: { className: 'inbox-count' },
+  }}
+>
+  <InboxIcon />
+</Badge>
+```
+
+The dated independent inventory and current scoped evidence are under
+`test-results/ui-review/css-customization/badge/`. Source SSR verifies class placement and native
+composition, not generated CSS or browser presentation. Fresh-build CSS/layer/inheritance, actual
+browser input/geometry/motion, RSC/streaming and independent visual QA are parent-coordinated and
+remain **UNVERIFIED** until executed. No visual baselines are generated or approved here.
 <!-- customization-contract:end -->

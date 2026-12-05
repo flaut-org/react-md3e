@@ -118,9 +118,10 @@ in this component task and are coordinated by the parent.
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `toolbarClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import readonly `toolbarClasses` / `ToolbarClassKey` and
+`toolbarTokens` / `ToolbarTokenKey` from the component's public entry or the package root.
+Classes merge with each slot's consumer class on its actual native target, including forwarding
+replacements and both passive and Base UI controls. No host wrapper or client boundary is added.
 
 | Key             | Stable class                 | Target and purpose                                                               |
 | --------------- | ---------------------------- | -------------------------------------------------------------------------------- |
@@ -133,7 +134,64 @@ Import `toolbarClasses` from the component's public entry or the package root.
 | `trailing`      | `md3e-Toolbar-trailing`      | Trailing content wrapper, only when provided.                                    |
 | `fab`           | `md3e-Toolbar-fab`           | Existing separate persistent FAB wrapper, only with a FAB.                       |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+All additional classes below are on the outer root and use `md3e-Toolbar-<key>`:
+
+| Keys                                                                            | Condition                                                        |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `docked`, `floating`                                                            | Normalized variant.                                              |
+| `standard`, `vibrant`                                                           | Color-role scheme.                                               |
+| `horizontal`, `vertical`                                                        | Normalized orientation; vertical remains floating-only.          |
+| `static`, `sticky`, `fixed`, `absolute`                                         | Native positioning mode.                                         |
+| `placementTop`, `placementBottom`, `placementStart`, `placementEnd`             | Logical panel placement.                                         |
+| `alignStart`, `alignCenter`, `alignEnd`, `alignSpaceBetween`, `alignResponsive` | Normalized alignment.                                            |
+| `fullWidth`                                                                     | Full-width docked layout only.                                   |
+| `square`, `rounded`, `dense`                                                    | Docked shape and optional dense geometry.                        |
+| `elevation0`, `elevation1`, `elevation2`, `elevation3`                          | Normalized floating elevation; docked is level 0.                |
+| `withPrimary`, `withFab`                                                        | A persistent embedded primary action or separate FAB is present. |
+| `fabPositionStart`, `fabPositionEnd`                                            | Logical placement, emitted only with a separate FAB.             |
+
+Live `data-expanded` / `data-hidden`, inert state and browser/primitive inputs stay owned by the
+existing behavior adapter and CSS. They are not mirrored into new parent styling state.
+
+### Tokens and scope
+
+Every token uses the `--md-comp-toolbar-` prefix. Declare tokens on the outer root or any physical
+ancestor. Defaults are consumed through private effective values, never public default declarations.
+
+| Token key                  | Suffix                       | Existing fallback and target                                                                         |
+| -------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `containerColor`           | `container-color`            | Main surface: surfaceContainer standard, primaryContainer vibrant.                                   |
+| `contentColor`             | `content-color`              | Inherited/control content: primary standard, onPrimaryContainer vibrant.                             |
+| `selectedContainerColor`   | `selected-container-color`   | Selected tonal control: secondaryContainer standard, surfaceContainer vibrant.                       |
+| `selectedContentColor`     | `selected-content-color`     | Selected tonal content: onSecondaryContainer standard, onSurface vibrant.                            |
+| `fabContainerColor`        | `fab-container-color`        | Enabled adjacent FAB: secondaryContainer standard, tertiaryContainer vibrant.                        |
+| `fabContentColor`          | `fab-content-color`          | Enabled adjacent FAB: onSecondaryContainer standard, onTertiaryContainer vibrant.                    |
+| `containerSize`            | `container-size`             | Surface cross-axis size: 64px normally, 48px dense; padding preserves existing 48px control targets. |
+| `dockedContainerPadding`   | `docked-container-padding`   | Docked inline padding, 16px.                                                                         |
+| `floatingContainerPadding` | `floating-container-padding` | Floating inline padding; both axes vertically, 8px.                                                  |
+| `itemSpacing`              | `item-spacing`               | Surface/region spacing, 4px; general fallback for docked region/wrap spacing.                        |
+| `dockedItemSpacing`        | `docked-item-spacing`        | Docked region/wrap spacing: this token, then itemSpacing, then 8px.                                  |
+| `externalMargin`           | `external-margin`            | Floating outer margin and available-size bounds, 16px horizontal or 24px vertical.                   |
+| `verticalExternalMargin`   | `vertical-external-margin`   | Vertical floating margin: this token, then externalMargin, then 24px.                                |
+| `floatingFabBetweenSpace`  | `floating-fab-between-space` | Expanded controls/FAB gap, 8px; collapse removes the absent region's gap.                            |
+| `dockedContainerShape`     | `docked-container-shape`     | Docked surface corners: 0px square, large/16px rounded.                                              |
+| `floatingContainerShape`   | `floating-container-shape`   | Floating surface corners, full/9999px.                                                               |
+| `containerShadow`          | `container-shadow`           | Surface shadow at every elevation: none docked/level 0; shared level 1–3 shadows floating.           |
+
+Toolbar supplies private contextual defaults for the existing Button/IconButton roles and the
+adjacent shared FabButton. An application's explicit child-specific token wins first, then its
+general child token, then Toolbar's contextual value, then the child component's standalone default.
+This applies equally to child tokens declared on an ancestor, the Toolbar root or the native child.
+Button/IconButton retain their own disabled presentation. Divider needs no Toolbar default because
+its standalone outlineVariant color already matches the toolbar role.
+
+Adjacent FAB context preserves the original consumption boundaries: size/shape apply only to the
+regular size (56px/large while expanded; 80px/large-increased while collapsed), colors apply only to
+enabled FABs, and level 2 resting / level 3 hover shadows apply only to enabled nonlowered FABs.
+Small/medium/large, lowered and disabled defaults therefore remain the shared FabButton defaults.
+Public Fab tokens still override every relevant state. These private contexts are not exported
+tokens. The existing 80px frame reservation, native controls and motion are unchanged.
+
+Ordinary slot classes override the library's named `md3e` layer. ToolbarOverflow keeps its separate
+public contract; portaled Menu content follows physical DOM inheritance and is not a Toolbar slot.
 <!-- customization-contract:end -->

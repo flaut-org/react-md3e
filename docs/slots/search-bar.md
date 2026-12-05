@@ -84,10 +84,11 @@ of the coordinator's integration checks.
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `searchBarClasses` from the component's public entry or the package root.
+Contract recorded before implementation, 2026-12-05. The [customization contract](../customization.md)
+defines the `md3e` layer, public component tokens and stable semantic classes. Import the readonly
+`searchBarClasses` / `SearchBarClassKey` and `searchBarTokens` / `SearchBarTokenKey` maps/types from
+`@flaut-travel/react-md3e/search` or the package root. Classes attach to actual native targets, including
+replacement slots; no wrappers are added. Consumer slot classes merge with these classes.
 
 | Key           | Stable class                 | Target and purpose                                              |
 | ------------- | ---------------------------- | --------------------------------------------------------------- |
@@ -96,8 +97,76 @@ Import `searchBarClasses` from the component's public entry or the package root.
 | `leading`     | `md3e-SearchBar-leading`     | Leading adornment wrapper; absent for leading={null}            |
 | `trailing`    | `md3e-SearchBar-trailing`    | Trailing adornment wrapper when content is present              |
 | `clearButton` | `md3e-SearchBar-clearButton` | Actual clear IconButton native root when clearable              |
+| `disabled`    | `md3e-SearchBar-disabled`    | Root while the `disabled` prop is true                          |
+| `fullWidth`   | `md3e-SearchBar-fullWidth`   | Root while the `fullWidth` prop is true                         |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Focus and hover remain browser CSS states. Search's retained-focus attribute remains a private state
+input for keyboard modal return; it uses the same focus controls as native `:focus-within`. Existing
+diagnostic markers remain compatible, but structural customization uses the semantic classes.
+
+### Component tokens
+
+Set tokens on the native root or any physical DOM ancestor; no public defaults are written inline or
+on descendants. All token names start with `--md-comp-search-bar-`. The exact current system-token or
+literal value remains the CSS `var()` fallback. Root and input consume the same typography controls,
+so an ancestor override is not shadowed by the native field's bodyLarge rule.
+
+| Key                      | CSS custom property                              | Fallback / scope                                                                            |
+| ------------------------ | ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `containerWidth`         | `--md-comp-search-bar-container-width`           | `360px`; `fullWidth` intentionally selects `100%`                                           |
+| `containerMaxWidth`      | `--md-comp-search-bar-container-max-width`       | `min(100%, 720px)` on the root                                                              |
+| `containerHeight`        | `--md-comp-search-bar-container-height`          | `56px`; shared with Search header geometry                                                  |
+| `containerPadding`       | `--md-comp-search-bar-container-padding`         | `4px` root padding                                                                          |
+| `contentGap`             | `--md-comp-search-bar-content-gap`               | `4px` between native parts                                                                  |
+| `containerShape`         | `--md-comp-search-bar-container-shape`           | System `corner-full`, then `9999px`                                                         |
+| `containerColor`         | `--md-comp-search-bar-container-color`           | Private composed Search/AppBar color, then system `surface-container-high`                  |
+| `hoverContainerColor`    | `--md-comp-search-bar-hover-container-color`     | Existing 8% onSurface mix over the effective container color; enabled, unfocused hover only |
+| `contentColor`           | `--md-comp-search-bar-content-color`             | System `on-surface`; inherited by the native input                                          |
+| `focusColor`             | `--md-comp-search-bar-focus-color`               | System `secondary`; native and retained focus                                               |
+| `focusWidth`             | `--md-comp-search-bar-focus-width`               | `2px` inset focus frame and forced-color outline                                            |
+| `disabledOpacity`        | `--md-comp-search-bar-disabled-opacity`          | `0.38` on disabled roots                                                                    |
+| `inputPaddingInline`     | `--md-comp-search-bar-input-padding-inline`      | `4px` native input inline padding                                                           |
+| `inputEdgePaddingInline` | `--md-comp-search-bar-input-edge-padding-inline` | `12px` where the native input is the first/last child                                       |
+| `placeholderColor`       | `--md-comp-search-bar-placeholder-color`         | System `on-surface-variant`                                                                 |
+| `leadingWidth`           | `--md-comp-search-bar-leading-width`             | `48px` leading wrapper minimum inline size                                                  |
+| `leadingHeight`          | `--md-comp-search-bar-leading-height`            | `48px` leading wrapper block size                                                           |
+| `leadingColor`           | `--md-comp-search-bar-leading-color`             | Private composed leading color, then system `on-surface`                                    |
+| `trailingColor`          | `--md-comp-search-bar-trailing-color`            | System `on-surface-variant` on the trailing wrapper                                         |
+| `iconSize`               | `--md-comp-search-bar-icon-size`                 | `24px` for a direct leading SVG                                                             |
+| `fontFamily`             | `--md-comp-search-bar-font-family`               | System bodyLarge font family                                                                |
+| `fontSize`               | `--md-comp-search-bar-font-size`                 | System bodyLarge font size                                                                  |
+| `lineHeight`             | `--md-comp-search-bar-line-height`               | System bodyLarge line height                                                                |
+| `fontWeight`             | `--md-comp-search-bar-font-weight`               | System bodyLarge font weight                                                                |
+| `letterSpacing`          | `--md-comp-search-bar-letter-spacing`            | System bodyLarge tracking                                                                   |
+
+The stable semantic target for leading content is its wrapper. The existing direct-child SVG sizing
+rule is a compatibility input for arbitrary consumer-provided glyphs, not another public native slot;
+the library does not clone that content or add an icon wrapper.
+
+The clear button delegates its independent skin, hit target, ripple and disabled/focus behavior to
+IconButton; use its tokens or the native `clearButton` slot class for that skin. The optional leading
+and trailing content can contain independently styled consumer components; their own skins are not
+replaced by wrapper color tokens. Forced colors keep Canvas/CanvasText/Highlight system colors rather
+than custom color overrides, and reduced motion still disables the bar's finite transitions.
+
+Search composes these same classes on both bars. Its expanded bar lives in a portal and cannot inherit
+tokens from the persistent root alone: set shared bar tokens on the theme/container ancestor that
+physically contains the portal, or set them on the relevant native bar slot. Search owns its view,
+results and modal motion; this contract adds no style copying across the portal boundary.
+
+```tsx
+<SearchBar
+  label="Search destinations"
+  slotProps={{
+    root: {
+      className: 'destination-search',
+      style: { [searchBarTokens.containerHeight]: '64px', [searchBarTokens.fontSize]: '18px' },
+    },
+    input: { className: 'destination-search-input' },
+  }}
+/>
+```
+
+An ordinary unlayered consumer class, or a class in a later `app` layer declared with
+`@layer reset, md3e, app`, overrides library presentation regardless of stylesheet arrival order.
 <!-- customization-contract:end -->

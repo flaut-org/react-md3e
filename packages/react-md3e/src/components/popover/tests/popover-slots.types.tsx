@@ -3,6 +3,47 @@ import type { ComponentPropsWithRef } from 'react';
 import { Button } from '../../button/button.component';
 import { Popover } from '../popover.component';
 import type { PopoverOwnerState, PopoverProps, PopoverSlotProps, PopoverSlots } from '../popover.types';
+import { popoverClasses, popoverTokens } from '..';
+import type { PopoverClassKey, PopoverTokenKey } from '..';
+import type { ComponentStyle } from '../../../styles/component-style.types';
+
+export const paperClass: 'md3e-Popover-paper' = popoverClasses.paper;
+export const paddingToken: '--md-comp-popover-padding' = popoverTokens.padding;
+export const classKey: PopoverClassKey = 'matchAnchorWidth';
+export const tokenKey: PopoverTokenKey = 'dismissFocusRingColor';
+export const tokenStyle: ComponentStyle = {
+  [popoverTokens.width]: '360px',
+  [popoverTokens.padding]: '20px',
+  [popoverTokens.zIndex]: 1500,
+  borderRadius: '12px',
+};
+
+export const customized = (
+  <Popover
+    matchAnchorWidth
+    disablePadding
+    trigger={<Button>Customized options</Button>}
+    slotProps={{
+      root: { style: tokenStyle },
+      paper: ({ disablePadding }) => ({
+        'aria-label': 'Customized options',
+        'className': popoverClasses.paper,
+        'style': { [popoverTokens.padding]: disablePadding ? '8px' : '16px' },
+      }),
+    }}
+  />
+);
+
+// @ts-expect-error Public semantic keys are finite; Base UI owns presence state.
+export const unknownClass: PopoverClassKey = 'open';
+// @ts-expect-error Only consumed design controls are exported.
+export const unknownToken: PopoverTokenKey = 'unusedOffset';
+// @ts-expect-error Public semantic classes are readonly literals.
+popoverClasses.paper = 'generated-hash';
+// @ts-expect-error Public custom property names are readonly literals.
+popoverTokens.padding = '--other-padding';
+// @ts-expect-error Native properties remain checked alongside CSS custom properties.
+export const invalidTokenStyle: ComponentStyle = { paddding: '10px' };
 
 function ForwardingPart(props: ComponentPropsWithRef<'div'>) {
   return <div {...props} />;

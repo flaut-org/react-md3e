@@ -78,15 +78,17 @@ geometry/motion overrides are deliberate customization and do not establish defa
 
 ## Preserved motion and verification
 
-Styles, build-time geometry and choreography are unchanged: nominal 48/38 frame/carrier, 0.842 inset,
+Build-time geometry and choreography remain unchanged: nominal 48/38 frame/carrier, 0.842 inset,
 4666ms outer/inner cycles, unequal seven-shape intervals, monotonic inner winding, determinate paused
-timeline, reduced-motion freezing and forced-colors rules. The slot helpers add no DOM wrapper or
-client boundary.
+timeline and reduced-motion freezing. CSS customization below adds semantic selectors and inherited
+design controls, retaining forced-color system colors. The slot helpers add no DOM wrapper or client
+boundary.
 
 The colocated source-type test verifies own-only props, native span refs, all slots, callback state
-and required accessible naming. Six source SSR/runtime tests verify nesting, range/clamping,
+and required accessible naming. Seven source SSR/runtime tests verify nesting, range/clamping,
 class/style composition, protected semantics/content, callbacks, forwarding replacements, native
-event/ref cleanup and registered native-slot composition. These use temporary Vite modules with
+event/ref cleanup, registered native-slot composition and stable classes across every color/variant
+and indeterminate/determinate boundary. These use temporary Vite modules with
 stubbed style exports and do not validate compiled CSS or real browser lifecycle.
 
 The dated initial invariant inventory and evidence limits are recorded under
@@ -100,17 +102,56 @@ and are handed to parent integration. No visual baselines were generated or appr
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `loadingIndicatorClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Updated **2026-12-05 before CSS changes**. Import the plain
+readonly `loadingIndicatorClasses` / `LoadingIndicatorClassKey` and `loadingIndicatorTokens` /
+`LoadingIndicatorTokenKey` from the component's public entry or the package root.
 
-| Key     | Stable class                  | Target and purpose |
-| ------- | ----------------------------- | ------------------ |
-| `root`  | `md3e-LoadingIndicator-root`  | HTMLSpanElement    |
-| `rotor` | `md3e-LoadingIndicator-rotor` | HTMLSpanElement    |
-| `shape` | `md3e-LoadingIndicator-shape` | HTMLSpanElement    |
+| Key                                                               | Stable class                                                                                                                                              | Actual target / condition                             |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `root`                                                            | `md3e-LoadingIndicator-root`                                                                                                                              | Native frame/progressbar, including root replacements |
+| `rotor`                                                           | `md3e-LoadingIndicator-rotor`                                                                                                                             | Native centered, aria-hidden rotating carrier         |
+| `shape`                                                           | `md3e-LoadingIndicator-shape`                                                                                                                             | Native CSS-clipped contour inside the carrier         |
+| `uncontained`, `contained`                                        | `md3e-LoadingIndicator-uncontained`, `md3e-LoadingIndicator-contained`                                                                                    | Root; exactly one resolved `variant`                  |
+| `colorPrimary`, `colorSecondary`, `colorTertiary`, `colorInherit` | `md3e-LoadingIndicator-colorPrimary`, `md3e-LoadingIndicator-colorSecondary`, `md3e-LoadingIndicator-colorTertiary`, `md3e-LoadingIndicator-colorInherit` | Root; exactly one resolved `color`                    |
+| `indeterminate`, `determinate`                                    | `md3e-LoadingIndicator-indeterminate`, `md3e-LoadingIndicator-determinate`                                                                                | Root; absent/null versus validated numeric `value`    |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Classes describe configuration, never the instantaneous animation playhead. Consumer classes merge
+with the semantic and private extracted classes on each native slot. Compatibility data markers
+and protected native/ARIA values remain present; library structural CSS uses these class constants.
+Browser media states remain CSS-driven. No wrappers, hooks or client boundary are added.
+
+| Token key        | CSS custom property                           | Consumption and exact default fallback                                                                                                                                                                                                                                                                              |
+| ---------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`           | `--md-comp-loading-indicator-size`            | Root inline/block size → legacy `--md-loading-indicator-size` → `48px`; centered carrier keeps its existing 38/48 proportion. Explicit `size` or slot inline/block size retains precedence.                                                                                                                         |
+| `color`          | `--md-comp-loading-indicator-color`           | Root ink in **every** color/variant; contour uses `currentColor`. Primary uncontained → legacy `--md-loading-indicator-color` → system primary; contained primary → that legacy control → system onPrimaryContainer; secondary/tertiary → matching system role or contained on-container role; inherit → `inherit`. |
+| `containerColor` | `--md-comp-loading-indicator-container-color` | Contained root background in **every** color; primary/inherit → legacy `--md-loading-indicator-container-color` → system primaryContainer; secondary/tertiary → matching system container. No surface is introduced in the uncontained variant.                                                                     |
+| `borderRadius`   | `--md-comp-loading-indicator-border-radius`   | Root corners → `--md-sys-shape-corner-full` → `9999px`; controls the optional contained surface, not the morph contour.                                                                                                                                                                                             |
+
+Declare tokens on the root or any physical ancestor. The library only reads public names through
+`var()` fallbacks; it never writes them inline or shadows inherited overrides on a descendant.
+Legacy controls retain their existing fallback positions; the new general controls work across all
+relevant finite states, including `color="inherit"`. Local slot-only CSS can intentionally alter
+one native part, but root tokens are recommended for coupled sizing/ink changes. Forced colors
+intentionally retains system Canvas/CanvasText and the contained border instead of palette overrides.
+
+```tsx
+<LoadingIndicator
+  variant="contained"
+  color="secondary"
+  slotProps={{
+    root: {
+      'aria-label': 'Preparing results',
+      'className': 'results-loading',
+      'style': { [loadingIndicatorTokens.size]: '3rem', [loadingIndicatorTokens.color]: 'rebeccapurple' },
+    },
+  }}
+/>
+```
+
+The fixed 4666ms carrier/morph timing, monotonic angles, unequal phases, 0.842 inset, build-only
+geometry, paused determinate timeline and reduced-motion freeze are not public design tokens.
+No per-phase/sample or overshooting spring controls are exposed. The dated CSS-specific initial
+invariants and scoped source evidence live under
+`test-results/ui-review/css-customization/loading-indicator/`; compiled CSS, actual browser motion,
+viewed frames, layer ordering and independent QA remain parent-integration verification.
 <!-- customization-contract:end -->

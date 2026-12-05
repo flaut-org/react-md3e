@@ -7,6 +7,7 @@ import { registerSlotComponent, slotRender } from '../../../internal/slots/rende
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { calendarDay } from '../calendar.styles';
 import type { CalendarDayProps, CalendarDayState } from '../calendar.types';
+import { calendarDayClasses } from './calendar-day.classes';
 
 export function CalendarDay({
   day,
@@ -37,12 +38,34 @@ export function CalendarDay({
     ...(isStartOfPreviewing === undefined ? {} : { isStartOfPreviewing }),
     ...(isEndOfPreviewing === undefined ? {} : { isEndOfPreviewing }),
   };
-  const rootProps = mergeSlotProps<'button'>({ className: calendarDay }, resolveSlotProps(slotProps?.root, ownerState));
+  const rootProps = mergeSlotProps<'button'>(
+    {
+      className: [
+        calendarDay,
+        calendarDayClasses.root,
+        selected && calendarDayClasses.selected,
+        today && calendarDayClasses.today,
+        outsideCurrentMonth && calendarDayClasses.outsideCurrentMonth,
+        isHighlighting && calendarDayClasses.inRange,
+        isStartOfHighlighting && calendarDayClasses.rangeStart,
+        isEndOfHighlighting && calendarDayClasses.rangeEnd,
+        isPreviewing && calendarDayClasses.preview,
+        isStartOfPreviewing && calendarDayClasses.previewStart,
+        isEndOfPreviewing && calendarDayClasses.previewEnd,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
   const Root = slots?.root;
 
   return (
     <BaseButton
       {...rootProps}
+      className={[rootProps.className, (disabled || rootProps.disabled) && calendarDayClasses.disabled]
+        .filter(Boolean)
+        .join(' ')}
       type="button"
       disabled={disabled || rootProps.disabled}
       nativeButton={!Root || Root === 'button' || typeof Root !== 'string'}

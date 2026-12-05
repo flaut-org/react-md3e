@@ -67,16 +67,55 @@ integration checks; source class stubs do not establish those claims.
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `radioGroupClasses` from the component's public entry or the package root.
+The [customization contract](../customization.md) defines the `md3e` layer, public component tokens
+and stable semantic classes. This contract was extended before CSS changes on 2026-12-05.
+Import `radioGroupClasses`, `RadioGroupClassKey`, `radioGroupTokens` and `RadioGroupTokenKey` from
+`@flaut-travel/react-md3e/radio-group` or the package root. The maps are readonly literal constants.
 
-| Key    | Stable class           | Target and purpose                                                                            |
-| ------ | ---------------------- | --------------------------------------------------------------------------------------------- |
-| `root` | `md3e-RadioGroup-root` | Actual Base UI radio group container, native attributes/events, class/style/ref and direction |
+| Key    | Stable class           | Target and purpose                                                                    |
+| ------ | ---------------------- | ------------------------------------------------------------------------------------- |
+| `root` | `md3e-RadioGroup-root` | Actual Base UI group container, including forwarding and registered replacement roots |
+| `row`  | `md3e-RadioGroup-row`  | The same native root only when `row` is true; selects horizontal layout with wrapping |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+The root retains its private extracted class and any consumer class. `data-md3-radio-group` and
+`data-row` remain compatibility markers, but library row layout uses the stable `row` class.
+Disabled/readOnly/required state, checked state, focus and keyboard navigation remain owned by
+Base UI and native semantics; no React styling state or mirrored selection is introduced.
+
+| Token key | CSS custom property         | Consumed property and exact fallback                                     |
+| --------- | --------------------------- | ------------------------------------------------------------------------ |
+| `gap`     | `--md-comp-radio-group-gap` | Root `gap`, falling back to `8px` for vertical, row and wrapped row gaps |
+
+RadioGroup owns only the group layout. Its default root is a column flex container; `row` changes
+it to a wrapping row. It does not own a separate container color, label, indicator, focus ring or
+state layer. [Radio](radio.md) and its shared control presentation own each radio's visual skin.
+Those parts are not RadioGroup slots, and this token does not change radio hit targets or drawings.
+
+The gap token inherits physically from the root or an ancestor; the library does not set public
+token defaults inline or on children. A nearer root value overrides an inherited value, and nested
+groups inherit until explicitly overridden. There are no group-owned portals. Dimensions supplied
+through custom properties require CSS units. An ordinary native-slot class in the app layer (or
+unlayered application CSS) can override layout without generated hashes, repeated classes or
+`!important`.
+
+```tsx
+<RadioGroup
+  row
+  slotProps={{
+    root: {
+      'aria-label': 'Cabin',
+      'className': 'cabin-choices',
+      'style': { [radioGroupTokens.gap]: '1rem' },
+    },
+  }}
+>
+  <Radio value="economy" slotProps={{ root: { 'aria-label': 'Economy' } }} />
+  <Radio value="business" slotProps={{ root: { 'aria-label': 'Business' } }} />
+</RadioGroup>
+```
+
+Pre-test invariants and scoped source checks are recorded under
+`test-results/ui-review/css-customization/radio-group/`. Source SSR uses nonvisual style stubs;
+fresh extracted CSS, browser layout/cascade/keyboard/form behavior, production RSC/hydration and
+independent image review remain parent integration checks until actually executed.
 <!-- customization-contract:end -->

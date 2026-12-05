@@ -9,6 +9,7 @@ import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { ChipSetContext } from '../contexts/chip-set.context';
 import { chipSet } from '../chip.styles';
 import type { ChipSetOwnerState, ChipSetProps } from '../chip.types';
+import { chipSetClasses } from './chip-set.classes';
 
 export function ChipSet({
   children,
@@ -21,7 +22,7 @@ export function ChipSet({
   const ownerState: ChipSetOwnerState = { disabled, orientation, loopFocus };
   const rootProps = mergeSlotProps<'div'>(
     {
-      className: chipSet,
+      className: `${chipSet} ${chipSetClasses.root}`,
       onKeyDown(event) {
         if (!event.defaultPrevented && (event.key === 'Home' || event.key === 'End')) {
           const controls = [

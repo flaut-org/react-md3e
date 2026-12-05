@@ -32,7 +32,7 @@ test('RangeCalendar composes Calendar grids with contiguous ranges and unique he
 
   assert.equal([...html.matchAll(/role="grid"/g)].length, 2);
   assert.equal([...html.matchAll(/aria-multiselectable="true"/g)].length, 2);
-  assert.equal([...html.matchAll(/<td aria-selected="true"/g)].length, 7);
+  assert.equal([...html.matchAll(/<td\b[^>]*\baria-selected="true"/g)].length, 7);
   assert.equal(new Set(ids).size, ids.length);
   assert.equal([...html.matchAll(/<table[\s\S]*?<\/table>/g)].join('').match(/tabindex="0"/g).length, 1);
 });

@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Collapsible, Button } from '@flaut-travel/react-md3e';
+import { Button } from '@flaut-travel/react-md3e';
+import { Collapsible, collapsibleClasses, collapsibleTokens } from '@flaut-travel/react-md3e/collapsible';
 
 const { registerSlotComponent } = await import(
   new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
@@ -16,6 +17,7 @@ const render = (props = {}) =>
     ),
   );
 const attribute = (tag, name) => new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1];
+const classes = (tag) => new Set((attribute(tag, 'class') ?? '').split(/\s+/));
 const panelTag = (html) => /<(?:div|article|section)\b[^>]*data-md3-collapsible-panel=""[^>]*>/.exec(html)?.[0];
 
 test('CLS-01/04/07 default disclosure preserves its three containers and linked open trigger', () => {
@@ -24,6 +26,10 @@ test('CLS-01/04/07 default disclosure preserves its three containers and linked 
   const panel = panelTag(html);
 
   assert.equal((html.match(/<div\b/g) ?? []).length, 3);
+  assert.ok(classes(/^<div\b[^>]*>/.exec(html)[0]).has(collapsibleClasses.root));
+  assert.ok(classes(trigger).has(collapsibleClasses.trigger));
+  assert.ok(classes(panel).has(collapsibleClasses.wrapper));
+  assert.ok(classes(/<div\b[^>]*>Content<\/div>/.exec(html)[0]).has(collapsibleClasses.wrapperInner));
   assert.match(trigger, /type="button"/);
   assert.equal(attribute(trigger, 'aria-expanded'), 'true');
   assert.equal(attribute(trigger, 'aria-controls'), attribute(panel, 'id'));
@@ -90,11 +96,15 @@ test('CLS-02/05/07 real slots receive accepted owner state and keep native IDs a
   assert.equal(attribute(panel, 'id'), 'details-panel');
   assert.equal(attribute(panel, 'aria-labelledby'), 'details-trigger');
 
-  const classes = new Set(attribute(panel, 'class').split(/\s+/));
+  const panelClasses = classes(panel);
 
-  assert.ok(classes.has('legacy-panel'));
-  assert.ok(classes.has('slot-panel'));
-  assert.ok(classes.size >= 3);
+  assert.ok(classes(/^<section\b[^>]*>/.exec(html)[0]).has(collapsibleClasses.root));
+  assert.ok(classes(trigger).has(collapsibleClasses.trigger));
+  assert.ok(panelClasses.has('legacy-panel'));
+  assert.ok(panelClasses.has('slot-panel'));
+  assert.ok(panelClasses.has(collapsibleClasses.wrapper));
+  assert.ok(classes(/<section\b[^>]*>Content<\/section>/.exec(html)[0]).has(collapsibleClasses.wrapperInner));
+  assert.ok(panelClasses.size >= 4);
   assert.match(panel, /padding:4px/);
   assert.match(panel, /color:red/);
   assert.match(panel, /background:blue/);
@@ -165,6 +175,14 @@ test('CLS-02/06/07 registered roots retain native decorations, handler compositi
   assert.deepEqual(calls, ['root', 'slot-panel', 'legacy-panel', 'inner']);
   assert.deepEqual(attached, [node]);
   assert.deepEqual(cleaned, [node]);
+
+  const nativeTags = html.match(/<section\b[^>]*>/g);
+
+  assert.ok(classes(nativeTags.find((tag) => attribute(tag, 'data-part') === 'root')).has(collapsibleClasses.root));
+  assert.ok(classes(nativeTags.find((tag) => attribute(tag, 'data-part') === 'panel')).has(collapsibleClasses.wrapper));
+  assert.ok(
+    classes(nativeTags.find((tag) => attribute(tag, 'data-part') === 'inner')).has(collapsibleClasses.wrapperInner),
+  );
   assert.equal((html.match(/<section\b/g) ?? []).length, 3);
   assert.match(html, /data-md3-collapsible=""/);
   assert.match(html, /data-md3-collapsible-panel=""/);
@@ -186,7 +204,7 @@ test('CLS-05/07 programmatic disclosure has no invented trigger or inferred regi
   });
 
   assert.equal(triggerCalls, 0);
-  assert.doesNotMatch(html, /<button|aria-labelledby=|role="region"/);
+  assert.doesNotMatch(html, /<button|aria-labelledby=|role="region"|md3e-Collapsible-trigger/);
   assert.match(html, /Content/);
 });
 
@@ -210,4 +228,62 @@ test('CLS-MOUNT-01 panel styles retain Base UI initial animation suppression', (
   assert.match(panel, /color:red/);
   assert.match(panel, /background:blue/);
   assert.doesNotMatch(panel, /slot-motion|legacy-motion/);
+});
+
+test('COL-CSS-01/02 forwarding replacements keep native classes and inherited token input without inline defaults', () => {
+  function ForwardBox(props) {
+    return createElement('div', props);
+  }
+
+  function ForwardTrigger(props) {
+    return createElement('button', props);
+  }
+
+  const html = renderToStaticMarkup(
+    createElement(
+      'section',
+      {
+        style: {
+          [collapsibleTokens.overflow]: 'clip',
+          [collapsibleTokens.heightTransition]: '180ms ease-out',
+          [collapsibleTokens.opacityTransition]: '120ms linear',
+        },
+      },
+      createElement(
+        Collapsible,
+        {
+          defaultOpen: true,
+          trigger: createElement(ForwardTrigger, { className: 'provided-trigger' }, 'Details'),
+          slots: { root: ForwardBox, wrapper: ForwardBox, wrapperInner: ForwardBox },
+          slotProps: {
+            root: { 'data-part': 'root', 'className': 'local-root' },
+            trigger: { 'data-part': 'trigger', 'className': 'local-trigger' },
+            wrapper: { 'data-part': 'wrapper', 'className': 'local-wrapper' },
+            wrapperInner: { 'data-part': 'wrapperInner', 'className': 'local-inner' },
+          },
+        },
+        'Content',
+      ),
+    ),
+  );
+  const tags = html.match(/<[a-z][^>]*>/g);
+
+  for (const [part, stableClass] of Object.entries(collapsibleClasses)) {
+    const tag = tags.find((candidate) => attribute(candidate, 'data-part') === part);
+
+    assert.ok(tag, `${part} reaches a native node`);
+    assert.ok(classes(tag).has(stableClass), `${part} retains its stable class`);
+  }
+
+  const trigger = tags.find((tag) => attribute(tag, 'data-part') === 'trigger');
+
+  assert.ok(classes(trigger).has('provided-trigger'));
+  assert.ok(classes(trigger).has('local-trigger'));
+  assert.equal(attribute(trigger, 'aria-expanded'), 'true');
+  assert.match(tags[0], /--md-comp-collapsible-height-transition:180ms ease-out/);
+  assert.equal(tags.filter((tag) => tag.startsWith('<div')).length, 3);
+
+  for (const tag of tags.slice(1)) {
+    assert.doesNotMatch(tag, /--md-comp-collapsible-/, 'native descendants do not shadow inherited tokens');
+  }
 });

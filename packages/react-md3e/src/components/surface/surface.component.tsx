@@ -2,6 +2,8 @@ import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { surfaceRoot } from './surface.styles';
+import { surfaceClasses } from './surface.classes';
+import { surfaceColorClassKeys, surfaceShapeClassKeys } from './surface.constants';
 import type { SurfaceElement, SurfaceOwnerState, SurfaceProps } from './surface.types';
 
 /** A CSS-only surface. No client boundary, context or theme calculations are needed. */
@@ -18,7 +20,19 @@ export function Surface<C extends SurfaceElement = 'div'>({
 }: SurfaceProps<C>) {
   const ownerState: SurfaceOwnerState = { component: component ?? 'div', shape, color, elevation, variant, clip };
   const rootProps = mergeSlotProps<SurfaceElement>(
-    { className: surfaceRoot },
+    {
+      className: [
+        surfaceRoot,
+        surfaceClasses.root,
+        surfaceClasses[surfaceShapeClassKeys[shape]],
+        surfaceClasses[surfaceColorClassKeys[color]],
+        surfaceClasses[`elevation${elevation}`],
+        surfaceClasses[variant],
+        clip && surfaceClasses.clip,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    },
     resolveSlotProps(slotProps?.root, ownerState),
   );
 

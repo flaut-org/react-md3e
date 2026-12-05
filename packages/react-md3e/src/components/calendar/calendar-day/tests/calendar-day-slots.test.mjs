@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Calendar, CalendarDay } from '@flaut-travel/react-md3e/calendar';
+import { Calendar, CalendarDay, calendarClasses, calendarDayClasses } from '@flaut-travel/react-md3e/calendar';
 
 const { registerSlotComponent, renderSlotElement } = await import(
   new URL('../../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
@@ -52,6 +52,17 @@ test('CD-S02/CD-L01 CalendarDay root decorations preserve content, native semant
   assert.match(html, /aria-label="Departure date"/);
   assert.match(html, /class="[^"]*consumer-day[^"]*"/);
   assert.notEqual(html.match(/class="([^"]*)"/)?.[1], 'consumer-day');
+
+  const classes = new Set(html.match(/class="([^"]*)"/)?.[1].split(' '));
+
+  for (const key of ['root', 'selected', 'today', 'disabled', 'inRange', 'rangeStart', 'preview', 'previewEnd']) {
+    assert.ok(classes.has(calendarDayClasses[key]), `The actual root retains ${key}.`);
+  }
+
+  for (const key of ['outsideCurrentMonth', 'rangeEnd', 'previewStart']) {
+    assert.ok(!classes.has(calendarDayClasses[key]), `False semantic state does not emit ${key}.`);
+  }
+
   assert.match(html, /style="color:blue"/);
   assert.match(html, /data-custom-day="true"/);
   assert.match(html, /type="button"/);
@@ -74,7 +85,11 @@ test('CD-S02/CD-L01 CalendarDay root decorations preserve content, native semant
 
   assert.match(html, />29<\/button>$/);
   assert.doesNotMatch(html, /wrong|ownerState=|slotProps=|slots=|outsideCurrentMonth=|isHighlighting=/);
-  assert.match(render({ slotProps: { root: { disabled: true } } }), /disabled=""/);
+
+  const decoratedDisabled = render({ selected: false, slotProps: { root: { disabled: true } } });
+
+  assert.match(decoratedDisabled, /disabled=""/);
+  assert.ok(decoratedDisabled.includes(calendarDayClasses.disabled));
   assert.match(render({}, createElement('span', undefined, 'Leap day')), /<span>Leap day<\/span><\/button>$/);
 });
 
@@ -101,6 +116,10 @@ test('CD-S02/CD-X02 CalendarDay root callbacks receive semantic state and replac
   assert.match(html, /title="2024-02-29"/);
   assert.match(html, /data-owner-selected="false"/);
   assert.equal((html.match(/<button\b/g) ?? []).length, 1);
+  assert.ok(html.includes(calendarDayClasses.root));
+  assert.ok(html.includes(calendarDayClasses.outsideCurrentMonth));
+  assert.ok(html.includes(calendarDayClasses.preview));
+  assert.ok(!html.includes(calendarDayClasses.selected));
 
   function OwnRoot({ children, slotProps }) {
     return createElement('button', { ...slotProps.root, 'data-own-root': '' }, children);
@@ -115,6 +134,15 @@ test('CD-S02/CD-X02 CalendarDay root callbacks receive semantic state and replac
   assert.match(ownHtml, /data-own-root=""/);
   assert.match(ownHtml, /data-date="2024-02-29"/);
   assert.match(ownHtml, />Departure<\/button>$/);
+  assert.ok(ownHtml.includes(calendarDayClasses.root));
+  assert.ok(ownHtml.includes(calendarDayClasses.selected));
+
+  const nonButton = render({ disabled: true, slots: { root: 'div' } });
+
+  assert.match(nonButton, /^<div /);
+  assert.match(nonButton, /role="button"/);
+  assert.ok(nonButton.includes(calendarDayClasses.root));
+  assert.ok(nonButton.includes(calendarDayClasses.disabled));
 });
 
 test('CD-I01/CD-X01 CalendarDay bridge composes native handlers and refs through its root callback', () => {
@@ -228,6 +256,10 @@ test('CD-X01 Calendar default day registration preserves roving native decoratio
   assert.match(selected, /data-range-start="true"/);
   assert.match(selected, /data-range-end="true"/);
   assert.match(selected, /class="[^"]*decorated-day[^"]*"/);
+  assert.ok(selected.includes(calendarClasses.day));
+  assert.ok(selected.includes(calendarDayClasses.root));
+  assert.ok(selected.includes(calendarDayClasses.selected));
+  assert.ok(selected.includes(calendarDayClasses.inRange));
   assert.match(disabled, /disabled=""/);
   assert.match(html, />Departure<\/button>/);
   assert.doesNotMatch(html, /ownerState=|slotProps=|outsideCurrentMonth=|isHighlighting=/);

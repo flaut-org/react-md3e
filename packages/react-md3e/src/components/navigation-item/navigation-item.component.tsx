@@ -10,6 +10,7 @@ import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { NavigationSelectionContext } from '../navigation/contexts/navigation.context';
 import { NavigationItemContent } from './navigation-item-content/navigation-item-content.component';
 import { moveNavigationFocus } from './navigation-item-focus';
+import { navigationItemClasses } from './navigation-item.classes';
 import { navigationItem } from './navigation-item.styles';
 import type { NavigationItemLinkProps, NavigationItemOwnerState, NavigationItemProps } from './navigation-item.types';
 
@@ -62,7 +63,18 @@ export function NavigationItem<C extends ElementType = 'button'>({
   }
 
   const attributes = {
-    'className': navigationItem,
+    'className': [
+      navigationItem,
+      navigationItemClasses.root,
+      active && navigationItemClasses.selected,
+      disabled && navigationItemClasses.disabled,
+      (icon != null || selectedIcon != null) && navigationItemClasses.withIcon,
+      text != null && navigationItemClasses.withLabel,
+      link && navigationItemClasses.link,
+      disableRipple && navigationItemClasses.rippleDisabled,
+    ]
+      .filter(Boolean)
+      .join(' '),
     'data-md3-navigation-item': '',
     'data-selected': active,
     'data-with-icon': icon != null || selectedIcon != null,

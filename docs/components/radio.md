@@ -96,27 +96,59 @@ aria-labelledby when the custom control must already have its accessible name in
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### Radio
 
-Export: `radioClasses`. [Complete slot and class contract](../slots/radio.md).
+Export: `radioClasses`. [Authoritative slot and class contract](../slots/radio.md).
 
-| Key         | Stable class           | Target and purpose                                                     |
-| ----------- | ---------------------- | ---------------------------------------------------------------------- |
-| `root`      | `md3e-Radio-root`      | Replacement plus native props or live owner-state callback             |
-| `input`     | `md3e-Radio-input`     | Five supported static settings only; no replacement API in Base UI 1.9 |
-| `indicator` | `md3e-Radio-indicator` | Replacement plus native props or live callback; MD3 extension          |
-| `ripple`    | `md3e-Radio-ripple`    | Replacement plus native props or live callback; MD3 extension          |
+| Key         | Stable class           | Target, state or fallback                                                 |
+| ----------- | ---------------------- | ------------------------------------------------------------------------- |
+| `root`      | `md3e-Radio-root`      | Visible `slots.root` radio control.                                       |
+| `indicator` | `md3e-Radio-indicator` | Decorative ring/dot `slots.indicator`; the dot is its CSS pseudo-element. |
+| `ripple`    | `md3e-Radio-ripple`    | Decorative `slots.ripple` press-feedback surface.                         |
+| `checked`   | `md3e-Radio-checked`   | Root when Base UI reports the group's actual checked item.                |
+| `disabled`  | `md3e-Radio-disabled`  | Root when Base UI reports effective disabled, including group context.    |
+| `readOnly`  | `md3e-Radio-readOnly`  | Root when Base UI reports effective readOnly, including group context.    |
+| `error`     | `md3e-Radio-error`     | Root when the own `error` prop is true.                                   |
+
+Export: `radioTokens`.
+
+| Key                        | CSS custom property                           | Target, state or fallback                                                                       |
+| -------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `touchTargetSize`          | `--md-comp-radio-touch-target-size`           | `touch-target-size` — Both root dimensions; `48px`.                                             |
+| `stateLayerInset`          | `--md-comp-radio-state-layer-inset`           | `state-layer-inset` — Shared state-layer/ripple inset; `4px` (40px at default target).          |
+| `indicatorSize`            | `--md-comp-radio-indicator-size`              | `indicator-size` — Both circular ring dimensions; `20px`.                                       |
+| `indicatorOutlineWidth`    | `--md-comp-radio-indicator-outline-width`     | `indicator-outline-width` — Ring outline width; `2px`.                                          |
+| `dotSize`                  | `--md-comp-radio-dot-size`                    | `dot-size` — Both selected-dot dimensions; `10px`.                                              |
+| `indicatorColor`           | `--md-comp-radio-indicator-color`             | `indicator-color` — General ring/dot color; resting ring `onSurfaceVariant`.                    |
+| `selectedIndicatorColor`   | `--md-comp-radio-selected-indicator-color`    | `selected-indicator-color` — Selected ring/dot; general indicator color, then `primary`.        |
+| `errorIndicatorColor`      | `--md-comp-radio-error-indicator-color`       | `error-indicator-color` — Error ring/dot; general indicator color, then `error`.                |
+| `disabledIndicatorColor`   | `--md-comp-radio-disabled-indicator-color`    | `disabled-indicator-color` — Disabled ring/dot; general indicator color, then onSurface at 38%. |
+| `stateLayerColor`          | `--md-comp-radio-state-layer-color`           | `state-layer-color` — General root/ripple/hover color; resting `onSurface`.                     |
+| `selectedStateLayerColor`  | `--md-comp-radio-selected-state-layer-color`  | `selected-state-layer-color` — Selected state layer; general state-layer color, then `primary`. |
+| `errorStateLayerColor`     | `--md-comp-radio-error-state-layer-color`     | `error-state-layer-color` — Error state layer; general state-layer color, then `error`.         |
+| `hoverStateLayerOpacity`   | `--md-comp-radio-hover-state-layer-opacity`   | `hover-state-layer-opacity` — Enabled hover overlay; `0.08`.                                    |
+| `pressedStateLayerOpacity` | `--md-comp-radio-pressed-state-layer-opacity` | `pressed-state-layer-opacity` — Enabled fallback press overlay; `0.1`.                          |
+| `focusOutlineColor`        | `--md-comp-radio-focus-outline-color`         | `focus-outline-color` — Keyboard outline; `secondary`.                                          |
+| `focusOutlineWidth`        | `--md-comp-radio-focus-outline-width`         | `focus-outline-width` — Keyboard outline width; `3px`.                                          |
+| `focusOutlineOffset`       | `--md-comp-radio-focus-outline-offset`        | `focus-outline-offset` — Keyboard outline offset; `-3px`.                                       |
 
 ### RadioGroup
 
-Export: `radioGroupClasses`. [Complete slot and class contract](../slots/radio-group.md).
+Export: `radioGroupClasses`. [Authoritative slot and class contract](../slots/radio-group.md).
 
-| Key    | Stable class           | Target and purpose                                                                            |
-| ------ | ---------------------- | --------------------------------------------------------------------------------------------- |
-| `root` | `md3e-RadioGroup-root` | Actual Base UI radio group container, native attributes/events, class/style/ref and direction |
+| Key    | Stable class           | Target, state or fallback                                                             |
+| ------ | ---------------------- | ------------------------------------------------------------------------------------- |
+| `root` | `md3e-RadioGroup-root` | Actual Base UI group container, including forwarding and registered replacement roots |
+| `row`  | `md3e-RadioGroup-row`  | The same native root only when `row` is true; selects horizontal layout with wrapping |
+
+Export: `radioGroupTokens`.
+
+| Key   | CSS custom property         | Target, state or fallback                                                |
+| ----- | --------------------------- | ------------------------------------------------------------------------ |
+| `gap` | `--md-comp-radio-group-gap` | Root `gap`, falling back to `8px` for vertical, row and wrapped row gaps |
 
 <!-- customization-contract:end -->

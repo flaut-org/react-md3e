@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { BottomSheet, Button, IconButton } from '@flaut-travel/react-md3e';
+import { bottomSheetClasses, bottomSheetTokens } from '@flaut-travel/react-md3e/bottom-sheet';
 
 const { mergeSheetRootProps, resolveSheetSlotProps, sheetRootSlot } = await import(
   new URL('../../../../dist/node/components/sheet/sheet.helpers.js', import.meta.url)
@@ -32,6 +33,7 @@ const state = {
   children: 'Passenger controls',
 };
 const named = { paper: { 'aria-label': 'Passengers' } };
+const { classNames } = BottomSheet({ slotProps: named }).props;
 const render = (props = {}) => renderToStaticMarkup(createElement(BottomSheet, { slotProps: named, ...props }));
 
 test('BS-S01/A01 real Drawer triggers receive nested native props through an own-only Button', () => {
@@ -45,6 +47,7 @@ test('BS-S01/A01 real Drawer triggers receive nested native props through an own
   assert.match(html, /<button\b[^>]*id="passenger-toggle"/);
   assert.match(html, /data-trigger="native"/);
   assert.match(html, /class="[^"]*consumer-trigger[^"]*"/);
+  assert.match(html, new RegExp(`class="[^"]*${bottomSheetClasses.trigger}[^"]*"`));
   assert.match(html, /aria-haspopup="dialog"/);
   assert.match(html, /Open passengers/);
   assert.doesNotMatch(html, /role="dialog"|Header only after hydration|ownerState=|slotProps=|slots=/);
@@ -77,6 +80,11 @@ test('BS-I01/I02 standard root and docked alias preserve native payload without 
 
   assert.equal(classes.filter((name) => name === 'root-class').length, 1);
   assert.equal(classes.filter((name) => name === 'docked-class').length, 1);
+  assert.ok(classes.includes(bottomSheetClasses.root));
+  assert.ok(classes.includes(bottomSheetClasses.docked));
+  assert.ok(classes.includes(bottomSheetClasses.standard));
+  assert.ok(!classes.includes(bottomSheetClasses.portal));
+  assert.ok(!classes.includes(bottomSheetClasses.modal));
   assert.match(html, /dir="rtl"/);
   assert.doesNotMatch(html, /legacy-id|legacy-class|role="dialog"|ownerState=|slotProps=|slots=/);
   assert.throws(() => sheetRootSlot({ root: 'div', docked: 'section' }, false), /same component/);
@@ -184,10 +192,16 @@ test('BS-A01/I03 paper adapter retains real primitive semantics, user naming and
     },
     state,
   );
-  const panel = SheetPanel({ ownerState: state, slots: { paper: Paper }, slotProps: resolved, direction: 'rtl' });
+  const panel = SheetPanel({
+    ownerState: state,
+    slots: { paper: Paper },
+    slotProps: resolved,
+    direction: 'rtl',
+    classNames,
+  });
   const native = panel.props.render({
     children: 'Native panel children',
-    className: 'primitive-popup',
+    className: `${panel.props.className} primitive-popup`,
     style: { 'animationName': 'none', '--drawer-swipe-movement-y': '12px' },
     id: 'paper-id',
   });
@@ -200,15 +214,18 @@ test('BS-A01/I03 paper adapter retains real primitive semantics, user naming and
   assert.equal(native.props.slotProps.root.id, 'paper-id');
   assert.equal(native.props.slotProps.root.style.animationName, 'none');
   assert.equal(native.props.slotProps.root.style['--drawer-swipe-movement-y'], '12px');
+  assert.ok(native.props.slotProps.root.className.includes(bottomSheetClasses.paper));
+  assert.ok(native.props.slotProps.root.className.includes(bottomSheetClasses.modal));
   assert.equal(native.props.children, 'Native panel children');
 
-  const standard = SheetPanel({ ownerState: { ...state, variant: 'standard' }, slotProps: resolved });
+  const standard = SheetPanel({ ownerState: { ...state, variant: 'standard' }, slotProps: resolved, classNames });
 
   assert.equal(standard.props.role, 'complementary');
   assert.equal(standard.props['aria-modal'], undefined);
   assert.equal(standard.props.initialFocus, false);
   assert.equal(standard.props.finalFocus, false);
   assert.equal(standard.props['data-base-ui-swipe-ignore'], '');
+  assert.ok(standard.props.className.includes(bottomSheetClasses.standard));
 });
 
 test('BS-A02/I02 native close events and both refs reach IconButton; standard preventDefault vetoes the primitive', () => {
@@ -233,7 +250,7 @@ test('BS-A02/I02 native close events and both refs reach IconButton; standard pr
     },
     state,
   );
-  const element = renderSheetCloseButton(undefined, slotProps, 'Dismiss passengers');
+  const element = renderSheetCloseButton(undefined, slotProps, 'Dismiss passengers', classNames);
   const adapted = element.props.render({
     ref: ref('primitive'),
     onClick: () => calls.push('primitive'),
@@ -248,6 +265,8 @@ test('BS-A02/I02 native close events and both refs reach IconButton; standard pr
   assert.equal(adapted.type, IconButton);
   assert.equal(nativeProps['aria-label'], 'Dismiss passengers');
   assert.equal(nativeProps.type, 'button');
+  assert.ok(nativeProps.className.includes(bottomSheetClasses.closeButton));
+  assert.ok(adapted.props.children.props.className.includes(bottomSheetClasses.closeIcon));
   assert.deepEqual(calls, [['consumer', node], ['primitive', node], 'consumer']);
   assert.deepEqual(cleanups, ['consumer', 'primitive']);
   assert.equal(adapted.props.children.props['aria-hidden'], true);
@@ -269,7 +288,7 @@ test('SHS-002 close root replacements retain actual IconButton anatomy and a non
   for (const root of [undefined, 'button', CloseRoot]) {
     const slots = root ? { closeButton: root, closeIcon: 'svg' } : undefined;
     const resolved = resolveSheetSlotProps({ ...named, closeButton: { type: 'submit' } }, state);
-    const close = renderSheetCloseButton(slots, resolved, 'Close');
+    const close = renderSheetCloseButton(slots, resolved, 'Close', classNames);
     const button = close.props.render({});
     const html = renderToStaticMarkup(button);
 
@@ -280,6 +299,70 @@ test('SHS-002 close root replacements retain actual IconButton anatomy and a non
     assert.match(html, /data-md3-icon-button=""/);
     assert.match(html, /data-md3-icon-button-container=""/);
     assert.match(html, /<svg\b[^>]*viewBox="0 0 24 24"/);
+    assert.match(html, new RegExp(`<button\\b[^>]*class="[^"]*${bottomSheetClasses.closeButton}[^"]*"`));
+    assert.match(html, new RegExp(`<svg\\b[^>]*class="[^"]*${bottomSheetClasses.closeIcon}[^"]*"`));
     assert.match(html, /m6 6 12 12M6 18 18 6/);
   }
+});
+
+test('BS-CSS-07 native replacement parts receive stable hooks without changing optional anatomy', () => {
+  for (const variant of ['modal', 'standard']) {
+    for (const decorated of [false, true]) {
+      const ownerState = {
+        ...state,
+        variant,
+        showDragHandle: decorated,
+        showCloseButton: decorated,
+        header: decorated ? 'Header' : null,
+        actions: decorated ? 'Actions' : null,
+      };
+      const slots = decorated
+        ? {
+            dragHandle: 'section',
+            dragHandleIndicator: 'i',
+            header: 'header',
+            headerContent: 'span',
+            actions: 'footer',
+            content: 'main',
+          }
+        : undefined;
+      const resolved = resolveSheetSlotProps(
+        { ...named, content: { className: 'consumer-body' }, dragHandleIndicator: { className: 'consumer-indicator' } },
+        ownerState,
+      );
+      const panel = SheetPanel({ ownerState, slots, slotProps: resolved, classNames });
+      const [handle, header, content, actions] = panel.props.children;
+
+      assert.ok(panel.props.className.includes(bottomSheetClasses.paper));
+      assert.ok(panel.props.className.includes(bottomSheetClasses[variant]));
+      assert.ok(content.props.className.includes(bottomSheetClasses.content));
+      assert.ok(content.props.className.includes('consumer-body'));
+      assert.equal(Boolean(handle), decorated);
+      assert.equal(Boolean(header), decorated);
+      assert.equal(Boolean(actions), decorated);
+
+      if (decorated) {
+        assert.equal(handle.type, 'section');
+        assert.equal(handle.props['aria-hidden'], true);
+        assert.ok(handle.props.className.includes(bottomSheetClasses.dragHandle));
+        assert.equal(handle.props.children.type, 'i');
+        assert.ok(handle.props.children.props.className.includes(bottomSheetClasses.dragHandleIndicator));
+        assert.ok(handle.props.children.props.className.includes('consumer-indicator'));
+        assert.equal(header.type, 'header');
+        assert.ok(header.props.className.includes(bottomSheetClasses.header));
+        assert.equal(header.props.children[0].type, 'span');
+        assert.ok(header.props.children[0].props.className.includes(bottomSheetClasses.headerContent));
+        assert.equal(actions.type, 'footer');
+        assert.ok(actions.props.className.includes(bottomSheetClasses.actions));
+
+        const native = content.props.render({ className: content.props.className, children: 'Controls' });
+
+        assert.equal(native.type, 'main');
+        assert.ok(native.props.className.includes(bottomSheetClasses.content));
+      }
+    }
+  }
+
+  assert.equal(bottomSheetTokens.containerColor, '--md-comp-bottom-sheet-container-color');
+  assert.equal(bottomSheetTokens.contentPadding, '--md-comp-bottom-sheet-content-padding');
 });

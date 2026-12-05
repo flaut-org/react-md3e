@@ -1,6 +1,8 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { FabMenuItem } from '../fab-menu-item.component';
+import { fabMenuItemClasses, fabMenuItemTokens } from '../..';
+import type { FabMenuItemClassKey, FabMenuItemTokenKey } from '../..';
 import type {
   FabMenuItemOwnerState,
   FabMenuItemProps,
@@ -84,3 +86,34 @@ export const unsupportedSupportingText: FabMenuItemSlotProps = { supportingText:
 export const slotChildren: FabMenuItemSlotProps = { label: { children: 'Replace label' } };
 // @ts-expect-error Raw HTML cannot replace owned action contents.
 export const slotHtml: FabMenuItemSlotProps = { content: { dangerouslySetInnerHTML: { __html: 'Replace' } } };
+
+export const classKey: FabMenuItemClassKey = 'content';
+export const tokenKey: FabMenuItemTokenKey = 'disabledContainerColor';
+export const rootClass: 'md3e-FabMenuItem-root' = fabMenuItemClasses.root;
+export const minHeightToken: '--md-comp-fab-menu-item-min-height' = fabMenuItemTokens.minHeight;
+export const customized = (
+  <FabMenuItem
+    slotProps={{
+      root: {
+        className: 'document-action',
+        style: {
+          [fabMenuItemTokens.minHeight]: '72px',
+          [fabMenuItemTokens.containerColor]: 'papayawhip',
+          [fabMenuItemTokens.disabledContainerColor]: 'silver',
+          [fabMenuItemTokens.labelFontSize]: '1.125rem',
+        },
+      },
+      content: { style: { [fabMenuItemTokens.paddingInline]: '28px', [fabMenuItemTokens.contentGap]: '12px' } },
+    }}
+  >
+    Document
+  </FabMenuItem>
+);
+// @ts-expect-error Class maps are literal and readonly.
+fabMenuItemClasses.root = 'other-root';
+// @ts-expect-error Token maps are literal and readonly.
+fabMenuItemTokens.minHeight = '--other-height';
+// @ts-expect-error Browser focus remains CSS-owned.
+export const focused: FabMenuItemClassKey = 'focused';
+// @ts-expect-error Width/opacity choreography belongs to FabMenu, not an item design control.
+export const privateChoreography: FabMenuItemTokenKey = 'staggerDelay';

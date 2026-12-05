@@ -107,21 +107,58 @@ and unexecuted browser engines are not claimed.
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `progressIndicatorClasses` from the component's public entry or the package root.
+The [customization contract](../customization.md) defines the `md3e` layer, inherited component
+tokens and stable semantic classes. Import `progressIndicatorClasses` and `progressIndicatorTokens`
+from the component's public entry or the package root. All classes merge with slot consumer classes
+on the existing native hosts; no wrappers or browser-derived React state are added.
 
 | Key             | Stable class                           | Target and purpose                                                          |
 | --------------- | -------------------------------------- | --------------------------------------------------------------------------- |
 | `root`          | `md3e-ProgressIndicator-root`          | Outer progressbar and width/diameter scope, both geometries.                |
 | `svg`           | `md3e-ProgressIndicator-svg`           | Existing decorative drawing surface, both geometries.                       |
 | `track`         | `md3e-ProgressIndicator-track`         | Remaining linear rectangle or circular path.                                |
+| `bar1`          | `md3e-ProgressIndicator-bar1`          | Primary active linear rectangle in either variant.                          |
+| `bar2`          | `md3e-ProgressIndicator-bar2`          | Secondary active linear rectangle, mounted only when indeterminate.         |
 | `circle`        | `md3e-ProgressIndicator-circle`        | Active circular contour, circular only.                                     |
 | `orbit`         | `md3e-ProgressIndicator-orbit`         | Existing coupled circular track/active-path group, circular only.           |
 | `stopIndicator` | `md3e-ProgressIndicator-stopIndicator` | Existing linear completion marker; CSS hides it in unknown/complete states. |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+### Prop-state classes
+
+The root carries `linear` / `circular`, `determinate` / `indeterminate`, `flat` / `wavy`,
+`thickness4` / `thickness8`, and `colorPrimary` / `colorSecondary` / `colorTertiary` / `colorInherit`.
+It also carries `empty` at a normalized zero value, `complete` at a normalized full value,
+`trackHidden` when the remaining circular track cannot fit its gaps or progress is complete, and
+`waveActive` when a wavy appearance has an enabled wave phase. Unknown progress is neither empty
+nor complete. The svg also carries its mode, appearance, thickness and `waveActive` classes for its
+native drawing rules. Every value is `md3e-ProgressIndicator-<key>`. These are render-known states,
+not an animation playhead; compatibility data markers remain present but are not structural hooks.
+
+### Component tokens
+
+`progressIndicatorTokens` is readonly; `ProgressIndicatorTokenKey` is its exact key union.
+Set these names on the root or a physically shared ancestor; slot classes/styles can separately
+override the native properties of their local part.
+The library only reads public names and never declares defaults that shadow ancestor overrides.
+
+| Key                 | CSS custom property                                | Existing fallback and scope                                                                                                                                      |
+| ------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeColor`       | `--md-comp-progress-indicator-active-color`        | Primary: legacy `--md-progress-active-color`, then system primary. Secondary/tertiary: their system role; inherit: inherited color. Applies in every color prop. |
+| `trackColor`        | `--md-comp-progress-indicator-track-color`         | Legacy `--md-progress-track-color`, then system secondaryContainer. Both geometries.                                                                             |
+| `size`              | `--md-comp-progress-indicator-size`                | Linear width: 100%. Circular diameter: legacy `--md-progress-size`, then 40px flat / 48px wavy.                                                                  |
+| `stopIndicatorSize` | `--md-comp-progress-indicator-stop-indicator-size` | 4px in both dimensions of the existing linear stop marker, including thick tracks.                                                                               |
+
+The explicit `size` prop supplies its existing inline width/diameter; root slot style remains the
+final inline override. Flat linear heights remain 4/8px and wavy heights 10/14px. Thickness,
+gap/cap geometry, precompiled wave masks and paths, dash normalization, linear pass timing and
+circular winding remain coupled to the existing props/build-time geometry, not generic CSS tokens.
+Reduced motion keeps a visible static partial unknown indicator and current determinate values.
+Forced colors intentionally use Highlight/GrayText instead of the cosmetic color controls.
+Ordinary consumer classes in `app` or unlayered CSS override layered library rules; no hash,
+diagnostic selector, repeated class or important declaration is necessary.
+
+The dated CSS pre-test inventory and scoped check report are in
+`test-results/ui-review/css-customization/progress-indicator/`. Fresh compiled CSS, browser/native
+frame motion, RSC integration and independent QA are coordinated centrally; source checks alone
+do not establish those outcomes.
 <!-- customization-contract:end -->

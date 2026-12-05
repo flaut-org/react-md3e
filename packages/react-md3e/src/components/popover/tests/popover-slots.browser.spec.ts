@@ -2,6 +2,8 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { build } from 'vite';
+import { readCss } from '../../../../tests/browser/css-assets';
+import { popoverClasses } from '../popover.classes';
 
 const sourceDirectory = fileURLToPath(new URL('../../../', import.meta.url));
 const packageDirectory = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -44,11 +46,13 @@ test.beforeAll(async () => {
     if (output.type === 'chunk' && output.isEntry) {
       script = output.code;
     }
-
-    if (output.type === 'asset' && output.fileName.endsWith('.css')) {
-      css += String(output.source);
-    }
   }
+
+  const visited = new Set<string>();
+
+  css = ['popover', 'button', 'theme-provider']
+    .map((entry) => readCss(new URL(`../../../../dist/${entry}.css`, import.meta.url), visited))
+    .join('\n');
 
   expect(script).not.toBe('');
   expect(css).not.toBe('');
@@ -80,14 +84,28 @@ test('Popover slots keep actual portal and positioned paper, trigger composition
   await expect(trigger).toHaveAttribute('data-original-trigger', '');
   await expect(paper).toHaveAttribute('data-owner-open', 'true');
   await expect(paper).toHaveAttribute('data-md3-popover', '');
-  await expect(paper).toHaveAttribute('data-match-anchor-width', 'false');
+  await expect(paper).toHaveAttribute('data-match-anchor-width', 'true');
+  await expect(paper).toHaveAttribute('data-disable-padding', 'true');
+  await expect(paper).toHaveClass(new RegExp(popoverClasses.paper));
+  await expect(paper).toHaveClass(new RegExp(popoverClasses.matchAnchorWidth));
+  await expect(paper).toHaveClass(new RegExp(popoverClasses.noPadding));
   await expect(paper).toHaveClass(/slot-paper-class/);
+  // POP-CSS-01/02/04: inherited general controls override both prop-specific fallbacks.
+  await expect(paper).toHaveCSS('width', '340px');
+  await expect(paper).toHaveCSS('padding', '22px');
+  await expect(paper).toHaveCSS('border-radius', '13px');
+  await expect(paper).toHaveCSS('font-size', '19px');
   await expect(paper).toHaveCSS('outline-offset', '3px');
   await expect(page.getByTestId('popover-slot-backdrop')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.getByTestId('popover-slot-backdrop')).toHaveClass(new RegExp(popoverClasses.backdrop));
+  await expect(page.getByTestId('popover-slot-backdrop')).toHaveClass(/slot-backdrop-class/);
+  await expect(page.getByTestId('popover-slot-backdrop')).toHaveCSS('position', 'fixed');
+  await expect(page.getByTestId('popover-slot-backdrop')).toHaveCSS('background-color', 'rgba(12, 24, 36, 0.1)');
 
   for (const part of ['root', 'positioner'] as const) {
     await expect(page.getByTestId(`popover-slot-${part}`)).toHaveAttribute('data-custom-popover-part', '');
     await expect(page.getByTestId(`popover-slot-${part}`)).toHaveClass(new RegExp(`slot-${part}-class`));
+    await expect(page.getByTestId(`popover-slot-${part}`)).toHaveClass(new RegExp(popoverClasses[part]));
   }
 
   expect(
@@ -110,6 +128,9 @@ test('Popover slots keep actual portal and positioned paper, trigger composition
   expect(paperBox).not.toBeNull();
   expect(paperBox!.y).toBeCloseTo(triggerBox!.y + triggerBox!.height + 8, 0);
   await paper.screenshot({ path: test.info().outputPath('custom-popover.png') });
+  await page.addStyleTag({ content: '.slot-paper-class { padding: 7px; border-radius: 5px; }' });
+  await expect(paper).toHaveCSS('padding', '7px');
+  await expect(paper).toHaveCSS('border-radius', '5px');
   await page.keyboard.press('Escape');
   await expect(paper).toHaveCount(0);
   await expect(trigger).toBeFocused();
@@ -153,6 +174,11 @@ test('Popover default anatomy omits backdrop and the custom modal dismiss remain
   const defaultPaper = page.getByRole('dialog', { name: 'Default options', exact: true });
 
   await expect(defaultPaper).toBeVisible();
+  await expect(defaultPaper).toHaveClass(new RegExp(popoverClasses.paper));
+  await expect(defaultPaper).not.toHaveClass(new RegExp(popoverClasses.matchAnchorWidth));
+  await expect(defaultPaper).not.toHaveClass(new RegExp(popoverClasses.noPadding));
+  await expect(defaultPaper).toHaveCSS('width', '320px');
+  await expect(defaultPaper).toHaveCSS('padding', '16px');
   await expect(page.locator('[data-md3-popover-backdrop]')).toHaveCount(0);
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Modal slot options', exact: true }).click();
@@ -164,6 +190,10 @@ test('Popover default anatomy omits backdrop and the custom modal dismiss remain
   await page.keyboard.press('Shift+Tab');
   await expect(page.getByTestId('popover-slot-dismiss')).toBeFocused();
   await expect(page.getByTestId('popover-slot-dismiss')).toHaveAttribute('data-custom-popover-dismiss', '');
+  await expect(page.getByTestId('popover-slot-dismiss')).toHaveClass(new RegExp(popoverClasses.dismiss));
+  await expect(page.getByTestId('popover-slot-dismiss')).toHaveClass(/slot-dismiss-class/);
+  await expect(page.getByTestId('popover-slot-dismiss')).toHaveCSS('min-height', '52px');
+  await expect(page.getByTestId('popover-slot-dismiss')).toHaveCSS('padding', '14px 24px');
   await page.keyboard.press('Enter');
   await expect(modalPaper).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Modal slot options', exact: true })).toBeFocused();

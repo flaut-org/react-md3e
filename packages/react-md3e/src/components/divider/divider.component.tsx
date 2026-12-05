@@ -1,6 +1,7 @@
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { dividerClasses } from './divider.classes';
 import { dividerRoot } from './divider.styles';
 import type { DividerOwnerState, DividerProps } from './divider.types';
 
@@ -13,7 +14,21 @@ export function Divider({
   slotProps,
 }: DividerProps) {
   const ownerState: DividerOwnerState = { orientation, variant, flexItem, decorative };
-  const rootProps = mergeSlotProps<'hr'>({ className: dividerRoot }, resolveSlotProps(slotProps?.root, ownerState));
+  const rootProps = mergeSlotProps<'hr'>(
+    {
+      className: [
+        dividerRoot,
+        dividerClasses.root,
+        dividerClasses[orientation],
+        dividerClasses[variant],
+        flexItem && dividerClasses.flexItem,
+        decorative && dividerClasses.decorative,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
 
   return createSlotElement(slots?.root ?? 'hr', {
     ...rootProps,

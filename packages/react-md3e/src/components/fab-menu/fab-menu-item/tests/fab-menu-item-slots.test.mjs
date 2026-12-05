@@ -7,6 +7,7 @@ import { after, test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { build } from 'vite';
+import { Menu as BaseMenu } from '@base-ui/react/menu';
 
 const sourceDirectory = fileURLToPath(new URL('../../../../', import.meta.url));
 const packageDirectory = fileURLToPath(new URL('../../../../../', import.meta.url));
@@ -73,6 +74,9 @@ const {
   registerSlotComponent,
   renderSlotElement,
   fabMenuItemClass,
+  fabMenuItemClasses,
+  fabMenuItemTokens,
+  MenuContext,
 } = await import(pathToFileURL(runtimePath));
 const menuState = (extra = {}) => ({
   children: 'Document',
@@ -99,10 +103,15 @@ test('FMIS-X01 static configuration stays serializable and retains the existing 
   assert.equal(element.props.children, children);
   assert.equal(element.props.leading, icon);
   assert.equal(typeof element.props.slotProps.root, 'object');
-  assert.equal(root.className, fabMenuItemClass);
+  assert.deepEqual(
+    root.className.split(/\s+/).sort(),
+    [fabMenuItemClass, fabMenuItemClasses.root, fabMenuItemClasses.fab].sort(),
+  );
   assert.equal(root['data-md3-fab-menu-item'], '');
   assert.equal(element.props.slots.root, undefined);
-  assert.equal(element.props.slotProps.content, undefined);
+  assert.deepEqual(element.props.slotProps.content, { className: fabMenuItemClasses.content });
+  assert.deepEqual(element.props.slotProps.leadingIcon, { className: fabMenuItemClasses.leadingIcon });
+  assert.deepEqual(element.props.slotProps.label, { className: fabMenuItemClasses.label });
   assert.equal('className' in element.props, false);
   assert.equal('data-md3-fab-menu-item' in element.props, false);
 
@@ -159,7 +168,10 @@ test('FMIS-S01 callbacks resolve once with own icon/content and MenuItem effecti
   assert.equal('closeOnClick' in seen[0][1], false);
   assert.equal(root.id, 'document-action');
   assert.deepEqual(root.style, { padding: 8 });
-  assert.deepEqual(root.className.split(/\s+/).sort(), [fabMenuItemClass, 'fab-alias', 'root-slot'].sort());
+  assert.deepEqual(
+    root.className.split(/\s+/).sort(),
+    [fabMenuItemClass, fabMenuItemClasses.root, fabMenuItemClasses.fab, 'fab-alias', 'root-slot'].sort(),
+  );
   assert.equal(root['data-md3-fab-menu-item'], '');
 });
 
@@ -224,7 +236,7 @@ test('FMIS-L01 compatible root aliases replace the same native action and reject
   assert.equal(shared.root, NativeRoot);
   assert.equal('fab' in selected, false);
   assert.equal(element.props.slots.root, NativeRoot);
-  assert.equal(element.props.slotProps.label, label);
+  assert.deepEqual(element.props.slotProps.label, { ...label, className: fabMenuItemClasses.label });
   assert.throws(() => fabMenuItemSlots({ root: 'div', fab: 'section' }), /share one action/);
 });
 
@@ -299,4 +311,100 @@ test('FMIS-I02 registered primitive composition preserves semantic navigation an
   assert.equal(element.props.closeOnClick, undefined);
   assert.equal(native.id, 'primitive-id');
   assert.deepEqual(calls, ['consumer', 'primitive', 'consumer-cleanup', 'primitive-cleanup']);
+});
+
+test('FMI-CSS-01/02/06 stable classes reach actual native actions and parts across aliases and effective disabled state', () => {
+  function ForwardingAction(props) {
+    return createElement('a', props);
+  }
+
+  function OwnAction({ children, href, target, rel, download, slotProps }) {
+    return createElement('a', { ...slotProps.root, href, target, rel, download }, children);
+  }
+
+  registerSlotComponent(OwnAction);
+
+  const configurations = [
+    {},
+    { href: '/documents' },
+    { href: '/documents', slots: { root: 'a' } },
+    { href: '/documents', slots: { fab: ForwardingAction } },
+    { href: '/documents', slots: { root: OwnAction, fab: OwnAction } },
+  ];
+
+  for (const configuration of configurations) {
+    for (const disabled of [false, true]) {
+      for (const icon of [undefined, '+']) {
+        const seen = [];
+        const part = (name, props) => (state) => {
+          seen.push([name, state]);
+
+          return props;
+        };
+        const html = renderToStaticMarkup(
+          createElement(
+            BaseMenu.Root,
+            undefined,
+            createElement(
+              MenuContext.Provider,
+              { value: { variant: 'standard', density: 0, disabled } },
+              createElement(
+                FabMenuItem,
+                {
+                  ...configuration,
+                  icon,
+                  disabled: false,
+                  textValue: 'Document',
+                  slots: { ...configuration.slots, leadingIcon: 'i', label: 'strong' },
+                  slotProps: {
+                    fab: { className: 'consumer-fab' },
+                    root: part('root', {
+                      id: 'native-action',
+                      className: 'consumer-root',
+                      style: { [fabMenuItemTokens.minHeight]: '72px' },
+                    }),
+                    content: part('content', { className: 'consumer-content' }),
+                    leadingIcon: part('leadingIcon', { className: 'consumer-icon' }),
+                    label: part('label', { id: 'native-label', className: 'consumer-label' }),
+                  },
+                },
+                'Document',
+              ),
+            ),
+          ),
+        );
+        const action = html.match(/^<(div|a)\b[^>]*>/)?.[0] ?? '';
+        const actionClasses = action.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
+
+        for (const name of [fabMenuItemClasses.root, fabMenuItemClasses.fab, 'consumer-root', 'consumer-fab']) {
+          assert.ok(actionClasses.includes(name), `Missing actual native action class ${name}.`);
+        }
+
+        assert.match(action, /role="menuitem"/);
+        assert.match(action, /aria-labelledby="native-label"/);
+        assert.match(action, /--md-comp-fab-menu-item-min-height:72px/);
+        assert.equal(action.includes('aria-disabled="true"'), disabled);
+        assert.equal(action.includes('href="/documents"'), Boolean(configuration.href) && !disabled);
+        assert.match(html, /<span[^>]*class="(?=[^"]*\bmd3e-FabMenuItem-content\b)(?=[^"]*\bconsumer-content\b)[^"]*"/);
+        assert.match(
+          html,
+          /<strong[^>]*class="(?=[^"]*\bmd3e-FabMenuItem-label\b)(?=[^"]*\bconsumer-label\b)[^"]*"[^>]*>Document<\/strong>/,
+        );
+        assert.equal(html.includes(fabMenuItemClasses.leadingIcon), icon !== undefined);
+
+        if (icon !== undefined) {
+          assert.match(
+            html,
+            /<i[^>]*class="(?=[^"]*\bmd3e-FabMenuItem-leadingIcon\b)(?=[^"]*\bconsumer-icon\b)[^"]*"[^>]*aria-hidden="true"/,
+          );
+        }
+
+        assert.equal(seen.length, 4, 'Each configured part callback resolves once in MenuItem presentation.');
+        assert.equal(new Set(seen.map(([, state]) => state)).size, 1);
+        assert.ok(seen.every(([, state]) => state.disabled === disabled));
+        assert.doesNotMatch(html, /ownerState=|slotProps=|slots=|--_md3e-context-/);
+        assert.equal((html.match(/role="menuitem"/g) ?? []).length, 1);
+      }
+    }
+  }
 });

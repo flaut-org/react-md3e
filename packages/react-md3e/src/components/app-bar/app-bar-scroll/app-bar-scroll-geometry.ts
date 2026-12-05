@@ -1,4 +1,18 @@
 import type { AppBarScrollTarget } from '../app-bar.types';
+import { appBarTokens } from '../app-bar.tokens';
+
+const typographyTokens = [
+  appBarTokens.titleFontFamily,
+  appBarTokens.titleFontSize,
+  appBarTokens.titleLineHeight,
+  appBarTokens.titleFontWeight,
+  appBarTokens.titleLetterSpacing,
+  appBarTokens.subtitleFontFamily,
+  appBarTokens.subtitleFontSize,
+  appBarTokens.subtitleLineHeight,
+  appBarTokens.subtitleFontWeight,
+  appBarTokens.subtitleLetterSpacing,
+] as const;
 
 export function resolveAppBarScrollTarget(frame: HTMLElement, target: AppBarScrollTarget | undefined) {
   const explicit = typeof target === 'function' ? target() : target;
@@ -42,6 +56,7 @@ export function appBarTypographySignature(bar: HTMLElement) {
         style.getPropertyValue(`--md-sys-typescale-${role}-${part}`),
       ),
     ),
+    ...typographyTokens.map((token) => style.getPropertyValue(token)),
   ].join('|');
 }
 

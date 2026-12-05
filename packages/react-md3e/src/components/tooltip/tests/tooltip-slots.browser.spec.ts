@@ -2,6 +2,8 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { build } from 'vite';
+import { tooltipClasses } from '../tooltip.classes';
+import { tooltipTokens } from '../tooltip.tokens';
 
 const sourceDirectory = fileURLToPath(new URL('../../../', import.meta.url));
 const packageDirectory = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -88,9 +90,15 @@ test('Tooltip plain slots retain description composition, actual primitive anato
   await expect(page.getByTestId('tooltip-slot-arrow')).toHaveCSS('width', '16px');
   await expect(page.getByTestId('tooltip-slot-arrow')).toHaveCSS('height', '8px');
 
-  for (const part of ['root', 'popper', 'tooltip', 'arrow', 'body']) {
+  for (const part of ['root', 'popper', 'tooltip', 'arrow', 'body'] as const) {
     await expect(page.getByTestId(`tooltip-slot-${part}`)).toHaveAttribute('data-custom-tooltip-part', '');
+    await expect(page.getByTestId(`tooltip-slot-${part}`)).toHaveClass(new RegExp(`\\b${tooltipClasses[part]}\\b`));
   }
+
+  await expect(trigger).toHaveClass(new RegExp(`\\b${tooltipClasses.trigger}\\b`));
+  await expect(trigger).toHaveClass(new RegExp(`\\b${tooltipClasses.open}\\b`));
+  await expect(tooltip).toHaveClass(new RegExp(`\\b${tooltipClasses.plain}\\b`));
+  await expect(tooltip).toHaveClass(new RegExp(`\\b${tooltipClasses.withArrow}\\b`));
 
   expect(
     await page.evaluate(() => {
@@ -118,6 +126,7 @@ test('Tooltip plain slots retain description composition, actual primitive anato
   await page.keyboard.press('Escape');
   await expect(tooltip).toHaveCount(0);
   await expect(trigger).toBeFocused();
+  await expect(trigger).not.toHaveClass(new RegExp(`\\b${tooltipClasses.open}\\b`));
   expect(
     await page.evaluate(() =>
       ['root', 'popper', 'tooltip', 'arrow', 'body'].map((name) => window.tooltipSlotEvidence.nodes[name]),
@@ -166,6 +175,12 @@ test('Tooltip rich slots keep dialog naming, action focus navigation and Escape 
   await expect(tooltip.getByTestId('rich-slot-headline')).toHaveJSProperty('tagName', 'H2');
   await expect(tooltip.getByTestId('rich-slot-body')).toHaveJSProperty('tagName', 'SECTION');
   await expect(tooltip.getByTestId('rich-slot-actions')).toHaveJSProperty('tagName', 'FOOTER');
+
+  for (const part of ['headline', 'body', 'actions'] as const) {
+    await expect(tooltip.getByTestId(`rich-slot-${part}`)).toHaveClass(new RegExp(`\\b${tooltipClasses[part]}\\b`));
+  }
+
+  await expect(tooltip).toHaveClass(new RegExp(`\\b${tooltipClasses.rich}\\b`));
   await trigger.press('Tab');
 
   const action = tooltip.getByRole('button', { name: 'Review details' });
@@ -192,6 +207,9 @@ test('Tooltip default, empty, disabled and persistent states retain public behav
   );
   await page.getByRole('button', { name: 'Disabled slot trigger', exact: true }).focus();
   await expect(page.getByRole('button', { name: 'Disabled slot trigger', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Disabled slot trigger', exact: true })).toHaveClass(
+    new RegExp(`\\b${tooltipClasses.disabled}\\b`),
+  );
   await expect(page.getByRole('button', { name: 'Disabled slot trigger', exact: true })).toHaveAttribute(
     'aria-describedby',
     'original-description',
@@ -222,10 +240,100 @@ test('Tooltip default, empty, disabled and persistent states retain public behav
   await expect(page.getByRole('dialog', { name: 'Persistent details' })).toHaveCount(0);
   await persistent.click();
   await expect(page.getByRole('dialog', { name: 'Persistent details' })).toBeVisible();
+  await expect(persistent).toHaveClass(new RegExp(`\\b${tooltipClasses.persistent}\\b`));
   await page.getByRole('heading', { level: 1 }).hover();
   await expect(page.getByRole('dialog', { name: 'Persistent details' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Persistent details' })).toHaveCount(0);
+});
+
+test('Tooltip tokens inherit through actual portal ancestry and retain rich-specific precedence', async ({ page }) => {
+  const trigger = page.getByRole('button', { name: 'Plain slot trigger', exact: true });
+
+  await trigger.focus();
+
+  const tooltip = page.getByRole('tooltip');
+  const arrow = page.getByTestId('tooltip-slot-arrow');
+
+  await expect(tooltip).toHaveCSS('opacity', '1');
+
+  const originalBackground = await tooltip.evaluate((element) => getComputedStyle(element).backgroundColor);
+
+  await trigger.evaluate(
+    (element, token) => element.style.setProperty(token, 'rgb(3, 17, 29)'),
+    tooltipTokens.containerColor,
+  );
+  await expect(tooltip).toHaveCSS('background-color', originalBackground);
+  await page.getByTestId('tooltip-theme').evaluate((element, tokens) => {
+    element.style.setProperty(tokens.containerColor, 'rgb(14, 38, 62)');
+    element.style.setProperty(tokens.padding, '13px 17px');
+    element.style.setProperty(tokens.fontSize, '19px');
+    element.style.setProperty(tokens.minHeight, '44px');
+  }, tooltipTokens);
+  await expect(tooltip).toHaveCSS('background-color', 'rgb(14, 38, 62)');
+  await expect(arrow).toHaveCSS('background-color', 'rgb(14, 38, 62)');
+  await expect(tooltip).toHaveCSS('padding', '13px 17px');
+  await expect(tooltip).toHaveCSS('font-size', '19px');
+  await expect(tooltip).toHaveCSS('min-height', '44px');
+  await page.keyboard.press('Escape');
+  await expect(tooltip).toHaveCount(0);
+  await page.getByRole('button', { name: 'Rich slot trigger', exact: true }).focus();
+
+  const rich = page.getByRole('dialog', { name: 'Rich slot heading' });
+  const richArrow = rich.locator(`.${tooltipClasses.arrow}`);
+
+  await expect(rich).toHaveCSS('background-color', 'rgb(14, 38, 62)');
+  await expect(richArrow).toHaveCSS('background-color', 'rgb(14, 38, 62)');
+  await expect(rich).toHaveCSS('padding', '13px 17px');
+  await page.getByTestId('tooltip-theme').evaluate((element, tokens) => {
+    element.style.setProperty(tokens.richContainerColor, 'rgb(26, 52, 78)');
+    element.style.setProperty(tokens.richPadding, '21px 23px');
+    element.style.setProperty(tokens.actionsGap, '12px');
+    element.style.setProperty(tokens.actionsSpacing, '24px');
+  }, tooltipTokens);
+  await expect(rich).toHaveCSS('background-color', 'rgb(26, 52, 78)');
+  await expect(richArrow).toHaveCSS('background-color', 'rgb(26, 52, 78)');
+  await expect(rich).toHaveCSS('padding', '21px 23px');
+  await expect(rich.getByTestId('rich-slot-actions')).toHaveCSS('gap', '12px');
+  await expect(rich.getByTestId('rich-slot-actions')).toHaveCSS('margin-top', '24px');
+});
+
+test('Tooltip classes reach registered replacement native roots and resolved noninteractive state', async ({
+  page,
+}) => {
+  const trigger = page.getByRole('button', { name: 'Registered slot trigger', exact: true });
+
+  await trigger.focus();
+
+  const popup = page.getByRole('dialog', { name: 'Registered rich heading' });
+
+  await expect(popup).toBeVisible();
+  await expect(trigger).toHaveClass(/\boriginal-registered-trigger\b/);
+  await expect(trigger).toHaveClass(/\bregistered-trigger\b/);
+  await expect(trigger).toHaveClass(new RegExp(`\\b${tooltipClasses.trigger}\\b`));
+
+  for (const part of ['root', 'popper', 'tooltip', 'arrow', 'headline', 'body', 'actions'] as const) {
+    const nativePart = page.getByTestId(`registered-${part}`);
+
+    await expect(nativePart).toHaveClass(new RegExp(`\\b${tooltipClasses[part]}\\b`));
+    await expect(nativePart).toHaveClass(new RegExp(`\\bregistered-${part}\\b`));
+    await expect(nativePart).toHaveJSProperty('tagName', 'DIV');
+  }
+
+  expect(await popup.evaluate((element) => element.parentElement?.parentElement?.dataset.testid)).toBe(
+    'registered-root',
+  );
+  await trigger.press('Tab');
+  await expect(popup.getByRole('link', { name: 'Registered details' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(popup).toHaveCount(0);
+
+  const noninteractive = page.getByRole('button', { name: 'Noninteractive slot trigger', exact: true });
+
+  await noninteractive.focus();
+  await expect(page.getByRole('tooltip')).toHaveClass(new RegExp(`\\b${tooltipClasses.noninteractive}\\b`));
+  await expect(page.getByRole('tooltip')).toHaveCSS('pointer-events', 'none');
+  await expect(noninteractive).toHaveClass(new RegExp(`\\b${tooltipClasses.noninteractive}\\b`));
 });
 
 test('Tooltip rich replacement fits a narrow viewport and retains reduced motion', async ({ page }) => {

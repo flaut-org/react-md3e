@@ -82,10 +82,14 @@ spring motion, source revisions, web adaptations and unverified Figma parity.
 ## Verification boundaries
 
 Dated invariants and source evidence live under
-`test-results/ui-review/all-slots-2026-12-02/tab-list/`. Colocated type checks and six source
+`test-results/ui-review/all-slots-2026-12-02/tab-list/`. Colocated type checks and seven source
 SSR/adapter tests cover exclusions, aliases, callbacks, child structure, semantics, native refs/events,
-registered roots, null selection and protected indicator metadata. Source runtime checks use existing
-class strings, not fresh CSS extraction. Actual DOM ref attachment, keyboard/touch/scroll/RTL behavior,
+registered roots, null selection, semantic class mounts, direct token forwarding and protected
+indicator metadata. The CSS rollout inventory and report live under
+`test-results/ui-review/css-customization/tab-list/`. Source runtime checks use previously emitted
+private class strings, not fresh CSS extraction. The two new browser contracts cover actual emitted
+CSS order, inherited/local token precedence and hydrated primitive selection, but remain unexecuted
+until parent integration. Actual DOM ref attachment, keyboard/touch/scroll/RTL behavior,
 geometry, viewed images, normal/reduced native intermediate motion, compiled CSS, production
 RSC/hydration and independent QA remain UNVERIFIED for parent integration.
 
@@ -94,18 +98,40 @@ RSC/hydration and independent QA remain UNVERIFIED for parent integration.
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `tabListClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import the readonly `tabListClasses` / `TabListClassKey` and
+`tabListTokens` / `TabListTokenKey` from `/tabs` or the package root. All three list aliases share
+one actual Base UI List element; semantic classes add no wrappers.
 
-| Key         | Stable class             | Target and purpose                                                                    |
-| ----------- | ------------------------ | ------------------------------------------------------------------------------------- |
-| `root`      | `md3e-TabList-root`      | The Base UI List element and usual destination for former native props                |
-| `scroller`  | `md3e-TabList-scroller`  | Alias of root; the same node owns native horizontal overflow when scrollable          |
-| `list`      | `md3e-TabList-list`      | Alias of root; the same node groups direct tab children and owns tablist semantics    |
-| `indicator` | `md3e-TabList-indicator` | The actual Base UI Indicator, with its registration and measured coordinates retained |
+| Key          | Stable class              | Target and purpose                                                                          |
+| ------------ | ------------------------- | ------------------------------------------------------------------------------------------- |
+| `root`       | `md3e-TabList-root`       | The Base UI List element and usual destination for former native props                      |
+| `scroller`   | `md3e-TabList-scroller`   | Alias of root; the same node owns native horizontal overflow when scrollable                |
+| `list`       | `md3e-TabList-list`       | Alias of root; the same node groups direct tab children and owns tablist semantics          |
+| `indicator`  | `md3e-TabList-indicator`  | The actual Base UI Indicator, with its registration and measured coordinates retained       |
+| `scrollable` | `md3e-TabList-scrollable` | The same List element only when `scrollable` is true; native overflow and its leading inset |
+
+| Token key        | CSS custom property                  | Consumption and exact fallback                                                                                                                        |
+| ---------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `containerColor` | `--md-comp-tab-list-container-color` | List background: own public token, then `tabsTokens.containerColor`, then `var(--md-sys-color-surface, light-dark(#fdf7fe, #0f0d12))`.                |
+| `dividerColor`   | `--md-comp-tab-list-divider-color`   | Inside 1px divider color: own public token, then `tabsTokens.dividerColor`, then `var(--md-sys-color-outline-variant, light-dark(#b5b0bb, #4a4650))`. |
+
+Tokens work on the actual List root or any physical ancestor, including the owning Tabs root.
+No descendant public defaults shadow inheritance. A TabList token is more specific than its
+corresponding Tabs token even when the TabList value is inherited. Locally declared values of the
+same token win by the normal cascade. Token colors do not change row geometry or selection.
+
+Indicator color, height and shape deliberately delegate to `tabsTokens.indicatorColor`,
+`tabsTokens.indicatorHeight` and `tabsTokens.indicatorShape` on the owning **Tabs root or its
+ancestor**. The parent resolves shared private values there so the static selected-tab SSR underline,
+live Base UI indicator and selected focus clearance remain coupled. Defaults are primary color in
+both variants, primary `3px` / secondary `2px` height, primary `3px 3px 0 0` / secondary `0px` radius;
+the focus frame retains an additional 1px clearance. Setting these coupled parent tokens only on a
+descendant List or indicator does not re-resolve the Tabs-root aliases. Local indicator classes can
+deliberately alter presentation, but do not provide a coupled design-token override.
 
 Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Native `hidden` still controls the measured indicator; ARIA selection, keyboard state and geometry
+remain Base UI-owned. Ordinary unlayered slot classes override library CSS in either stylesheet
+order without selector repetition or `!important`; forced colors retain the system divider and
+indicator. Use parent tokens for coupled design changes and slot `className` for local overrides.
 <!-- customization-contract:end -->

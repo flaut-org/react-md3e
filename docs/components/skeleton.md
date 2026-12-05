@@ -25,16 +25,33 @@ never supplies loading status by itself. See `/essentials`, Storybook, and coloc
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### Skeleton
 
-Export: `skeletonClasses`. [Complete slot and class contract](../slots/skeleton.md).
+Export: `skeletonClasses`. [Authoritative slot and class contract](../slots/skeleton.md).
 
-| Key    | Stable class         | Target and purpose                                                           |
-| ------ | -------------------- | ---------------------------------------------------------------------------- |
-| `root` | `md3e-Skeleton-root` | The component-owned native root; exact forwarding follows the slot contract. |
+| Key            | Stable class                 | Target, state or fallback                                                 |
+| -------------- | ---------------------------- | ------------------------------------------------------------------------- |
+| `root`         | `md3e-Skeleton-root`         | Every native root.                                                        |
+| `text`         | `md3e-Skeleton-text`         | Root with `variant="text"` (the default).                                 |
+| `rectangular`  | `md3e-Skeleton-rectangular`  | Root with `variant="rectangular"`.                                        |
+| `rounded`      | `md3e-Skeleton-rounded`      | Root with `variant="rounded"`.                                            |
+| `circular`     | `md3e-Skeleton-circular`     | Root with `variant="circular"`.                                           |
+| `pulse`        | `md3e-Skeleton-pulse`        | Root with `animation="pulse"` (the default).                              |
+| `wave`         | `md3e-Skeleton-wave`         | Root with `animation="wave"`; its `::after` paints the wave.              |
+| `withChildren` | `md3e-Skeleton-withChildren` | Root when `Boolean(children)` is true, matching `ownerState.hasChildren`. |
+
+Export: `skeletonTokens`.
+
+| Key                 | CSS custom property                     | Target, state or fallback                                                                                                                                                    |
+| ------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `containerColor`    | `--md-comp-skeleton-container-color`    | Root `background-color`; `onSurface` mixed at 12% with transparent.                                                                                                          |
+| `borderRadius`      | `--md-comp-skeleton-border-radius`      | Root `border-radius` in every variant; rectangular `0px`, text `--md-sys-shape-corner-extra-small` / `4px`, rounded `--md-sys-shape-corner-medium` / `12px`, circular `50%`. |
+| `blockSize`         | `--md-comp-skeleton-block-size`         | Root `block-size`; `1em`, or `auto` when an actual direct element child supplies size.                                                                                       |
+| `waveColor`         | `--md-comp-skeleton-wave-color`         | The middle color stop of the wave pseudo-element gradient; `onSurface` mixed at 8% with transparent.                                                                         |
+| `animationDuration` | `--md-comp-skeleton-animation-duration` | Pulse and wave cycle duration; `1.8s`, preserving their existing easing and trajectories.                                                                                    |
 
 <!-- customization-contract:end -->

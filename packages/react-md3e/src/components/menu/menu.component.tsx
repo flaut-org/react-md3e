@@ -5,10 +5,11 @@ import { Menu as BaseMenu } from '@base-ui/react/menu';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { useInheritedDirection } from '../../internal/hooks/use-inherited-direction.hook';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
-import { getSlotElementId, renderSlotElement } from '../../internal/slots/render-slot-element';
+import { getSlotElementId, renderSlotElement, resolveSlotElement } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { MenuContext } from './contexts/menu.context';
 import { MenuPopup } from './menu-popup/menu-popup.component';
+import { menuClasses } from './menu.classes';
 import { changeMenuOpen } from './menu.helpers';
 import { menuTrigger } from './menu.styles';
 import type { MenuOwnerState, MenuProps } from './menu.types';
@@ -16,7 +17,7 @@ import type { MenuOwnerState, MenuProps } from './menu.types';
 export function Menu(inProps: MenuProps) {
   const { slots, slotProps, ...ownProps } = inProps;
   const {
-    trigger,
+    trigger: triggerElement,
     open,
     defaultOpen,
     onOpenChange,
@@ -35,11 +36,13 @@ export function Menu(inProps: MenuProps) {
     anchorEl,
     ...surfaceProps
   } = ownProps;
+  const trigger = resolveSlotElement(triggerElement);
   const id = useId();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
   const isDisabled = disabled || Boolean(trigger.props.disabled);
   const ownerState: MenuOwnerState = {
     ...ownProps,
+    trigger,
     open: open ?? uncontrolledOpen,
     disabled: isDisabled,
     loopFocus,
@@ -54,7 +57,7 @@ export function Menu(inProps: MenuProps) {
     keepMounted,
   };
   const triggerProps = mergeSlotProps<'button'>(
-    { className: menuTrigger },
+    { className: [menuTrigger, menuClasses.trigger, isDisabled && menuClasses.disabled].filter(Boolean).join(' ') },
     resolveSlotProps(slotProps?.trigger, ownerState),
   );
   const popupSlotProps = {

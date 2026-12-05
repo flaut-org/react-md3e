@@ -79,9 +79,10 @@ UNVERIFIED for parent integration. The dated invariant inventory and executed ev
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `popoverCloseClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import `popoverCloseClasses`, `PopoverCloseClassKey`,
+`popoverCloseTokens` and `PopoverCloseTokenKey` from `/popover` or the package root.
+Each class is attached to the existing native Button slot alongside its Button class and merged
+consumer class, including callback slot props, replacement roots and link/loading branches.
 
 | Key                | Stable class                         | Target and purpose                                                        |
 | ------------------ | ------------------------------------ | ------------------------------------------------------------------------- |
@@ -91,7 +92,21 @@ Import `popoverCloseClasses` from the component's public entry or the package ro
 | `label`            | `md3e-PopoverClose-label`            | Existing MD3 content wrapper; an extension beyond MUI's formal Button API |
 | `loadingIndicator` | `md3e-PopoverClose-loadingIndicator` | Existing centered loading wrapper and fallback, while loading             |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+PopoverClose is a transparent behavior composition with no independent visual skin:
+`popoverCloseTokens` is an empty readonly map and `PopoverCloseTokenKey` is `never`. Use
+[Button's classes and tokens](button.md#css-customization) for appearance, finite variant/size/shape,
+selected/disabled/loading/full-width states, focus and ripple. No duplicate PopoverClose state
+classes or unused `--md-comp-popover-close-*` controls are introduced. The built-in loading spinner
+is Button-owned and retains `buttonClasses.loadingSpinner` rather than adding a new close slot.
+
+Button tokens inherit physically from the close control or its DOM ancestors; declare them on
+`slotProps.root.style`, a class on that root, or the actual portal container/theme ancestor.
+A portaled close control does not inherit from an unrelated trigger. No public defaults are
+redeclared and no computed styles are copied. [Popover](popover.md#css-customization) separately
+owns popup, positioning, backdrop and fallback-dismiss appearance.
+
+Browser/primitive state attributes remain internal CSS inputs, not consumer structural selectors.
+Ordinary app-layer or unlayered slot classes override the delegated layered Button skin without
+selector repetition or `!important`. Existing native semantics, cancellation, handlers, refs and
+client boundaries are unaffected; no extra host wrapper or stylesheet is added.
 <!-- customization-contract:end -->

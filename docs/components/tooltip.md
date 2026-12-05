@@ -172,22 +172,71 @@ retains a partial verification status.
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### Tooltip
 
-Export: `tooltipClasses`. [Complete slot and class contract](../slots/tooltip.md).
+Export: `tooltipClasses`. [Authoritative slot and class contract](../slots/tooltip.md).
 
-| Key        | Stable class            | Target and purpose                                                      |
-| ---------- | ----------------------- | ----------------------------------------------------------------------- |
-| `root`     | `md3e-Tooltip-root`     | Actual portal wrapper; mounts with Base UI presence.                    |
-| `popper`   | `md3e-Tooltip-popper`   | Actual fixed Base UI positioner; retains collision/anchor tracking.     |
-| `tooltip`  | `md3e-Tooltip-tooltip`  | Actual Base UI popup, compiled surface/motion and plain/rich semantics. |
-| `arrow`    | `md3e-Tooltip-arrow`    | Base UI positioned Material caret, rendered only when arrow is true.    |
-| `headline` | `md3e-Tooltip-headline` | Rich-only nonempty headline, used as the default dialog name.           |
-| `body`     | `md3e-Tooltip-body`     | title content in both variants.                                         |
-| `actions`  | `md3e-Tooltip-actions`  | Rich-only nonempty actions.                                             |
+| Key              | Stable class                  | Target, state or fallback                                                                                        |
+| ---------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `root`           | `md3e-Tooltip-root`           | Actual portal wrapper; mounts with Base UI presence.                                                             |
+| `popper`         | `md3e-Tooltip-popper`         | Actual fixed Base UI positioner; retains collision/anchor tracking.                                              |
+| `tooltip`        | `md3e-Tooltip-tooltip`        | Actual Base UI popup, compiled surface/motion and plain/rich semantics.                                          |
+| `arrow`          | `md3e-Tooltip-arrow`          | Base UI positioned Material caret, rendered only when arrow is true.                                             |
+| `headline`       | `md3e-Tooltip-headline`       | Rich-only nonempty headline, used as the default dialog name.                                                    |
+| `body`           | `md3e-Tooltip-body`           | title content in both variants.                                                                                  |
+| `actions`        | `md3e-Tooltip-actions`        | Rich-only nonempty actions.                                                                                      |
+| `trigger`        | `md3e-Tooltip-trigger`        | Existing native trigger child, including Button/IconButton's native root.                                        |
+| `plain`          | `md3e-Tooltip-plain`          | Resolved variant on portal root, trigger, popper, popup and optional caret.                                      |
+| `rich`           | `md3e-Tooltip-rich`           | Resolved variant on portal root, trigger, popper, popup and optional caret.                                      |
+| `open`           | `md3e-Tooltip-open`           | Accepted open state on portal root, trigger and popup; removed when state closes, even if exit presence remains. |
+| `disabled`       | `md3e-Tooltip-disabled`       | Effective disabled/empty-title state on portal root, trigger and popup; never disables the child action.         |
+| `persistent`     | `md3e-Tooltip-persistent`     | Persistent rich mode on portal root, trigger and popup.                                                          |
+| `noninteractive` | `md3e-Tooltip-noninteractive` | Resolved plain-only disableInteractive/alias on portal root, trigger and popup.                                  |
+| `withArrow`      | `md3e-Tooltip-withArrow`      | Arrow prop enabled on portal root, trigger and popup. The optional caret still mounts only with popup presence.  |
+
+Export: `tooltipTokens`.
+
+| Key                     | CSS custom property                         | Target, state or fallback                                                                                                                                             |
+| ----------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `zIndex`                | `--md-comp-tooltip-z-index`                 | Portal root and popper stacking: `1700`.                                                                                                                              |
+| `maxWidth`              | `--md-comp-tooltip-max-width`               | Popper inline limit: plain `200px`; rich `richMaxWidth` → `maxWidth` → `320px`. Both retain available-width/viewport constraints.                                     |
+| `richMaxWidth`          | `--md-comp-tooltip-rich-max-width`          | Popper inline limit: plain `200px`; rich `richMaxWidth` → `maxWidth` → `320px`. Both retain available-width/viewport constraints.                                     |
+| `minWidth`              | `--md-comp-tooltip-min-width`               | Popup minimum inline/block sizes: `40px` (still limited by available width) / `24px`.                                                                                 |
+| `minHeight`             | `--md-comp-tooltip-min-height`              | Popup minimum inline/block sizes: `40px` (still limited by available width) / `24px`.                                                                                 |
+| `padding`               | `--md-comp-tooltip-padding`                 | Popup padding: plain `4px 8px`; rich `richPadding` → `padding` → `12px 16px 8px`.                                                                                     |
+| `richPadding`           | `--md-comp-tooltip-rich-padding`            | Popup padding: plain `4px 8px`; rich `richPadding` → `padding` → `12px 16px 8px`.                                                                                     |
+| `borderRadius`          | `--md-comp-tooltip-border-radius`           | Popup corners: plain extraSmall (`4px`); rich-specific → general → medium (`12px`).                                                                                   |
+| `richBorderRadius`      | `--md-comp-tooltip-rich-border-radius`      | Popup corners: plain extraSmall (`4px`); rich-specific → general → medium (`12px`).                                                                                   |
+| `containerColor`        | `--md-comp-tooltip-container-color`         | Shared popup/caret background: plain inverseSurface; rich-specific → general → surfaceContainer.                                                                      |
+| `richContainerColor`    | `--md-comp-tooltip-rich-container-color`    | Shared popup/caret background: plain inverseSurface; rich-specific → general → surfaceContainer.                                                                      |
+| `color`                 | `--md-comp-tooltip-color`                   | Popup foreground: plain inverseOnSurface; rich-specific → general → onSurfaceVariant.                                                                                 |
+| `richColor`             | `--md-comp-tooltip-rich-color`              | Popup foreground: plain inverseOnSurface; rich-specific → general → onSurfaceVariant.                                                                                 |
+| `boxShadow`             | `--md-comp-tooltip-box-shadow`              | Popup elevation: plain `none`; rich-specific → general → existing elevation 2.                                                                                        |
+| `richBoxShadow`         | `--md-comp-tooltip-rich-box-shadow`         | Popup elevation: plain `none`; rich-specific → general → existing elevation 2.                                                                                        |
+| `fontFamily`            | `--md-comp-tooltip-font-family`             | Popup typography, inherited by body: bodySmall for plain, bodyMedium for rich; each uses its matching existing system font/size/line-height/weight/tracking fallback. |
+| `fontSize`              | `--md-comp-tooltip-font-size`               | Popup typography, inherited by body: bodySmall for plain, bodyMedium for rich; each uses its matching existing system font/size/line-height/weight/tracking fallback. |
+| `lineHeight`            | `--md-comp-tooltip-line-height`             | Popup typography, inherited by body: bodySmall for plain, bodyMedium for rich; each uses its matching existing system font/size/line-height/weight/tracking fallback. |
+| `fontWeight`            | `--md-comp-tooltip-font-weight`             | Popup typography, inherited by body: bodySmall for plain, bodyMedium for rich; each uses its matching existing system font/size/line-height/weight/tracking fallback. |
+| `letterSpacing`         | `--md-comp-tooltip-letter-spacing`          | Popup typography, inherited by body: bodySmall for plain, bodyMedium for rich; each uses its matching existing system font/size/line-height/weight/tracking fallback. |
+| `headlineFontFamily`    | `--md-comp-tooltip-headline-font-family`    | Rich headline typography: corresponding titleSmall system properties.                                                                                                 |
+| `headlineFontSize`      | `--md-comp-tooltip-headline-font-size`      | Rich headline typography: corresponding titleSmall system properties.                                                                                                 |
+| `headlineLineHeight`    | `--md-comp-tooltip-headline-line-height`    | Rich headline typography: corresponding titleSmall system properties.                                                                                                 |
+| `headlineFontWeight`    | `--md-comp-tooltip-headline-font-weight`    | Rich headline typography: corresponding titleSmall system properties.                                                                                                 |
+| `headlineLetterSpacing` | `--md-comp-tooltip-headline-letter-spacing` | Rich headline typography: corresponding titleSmall system properties.                                                                                                 |
+| `headlineGap`           | `--md-comp-tooltip-headline-gap`            | Headline bottom margin: `4px`.                                                                                                                                        |
+| `linkColor`             | `--md-comp-tooltip-link-color`              | Links within body content: primary. This styles user-authored native links, not a library structural slot.                                                            |
+| `actionsFontFamily`     | `--md-comp-tooltip-actions-font-family`     | Rich action-row typography: corresponding labelLarge system properties. Child components retain their own typography contract.                                        |
+| `actionsFontSize`       | `--md-comp-tooltip-actions-font-size`       | Rich action-row typography: corresponding labelLarge system properties. Child components retain their own typography contract.                                        |
+| `actionsLineHeight`     | `--md-comp-tooltip-actions-line-height`     | Rich action-row typography: corresponding labelLarge system properties. Child components retain their own typography contract.                                        |
+| `actionsFontWeight`     | `--md-comp-tooltip-actions-font-weight`     | Rich action-row typography: corresponding labelLarge system properties. Child components retain their own typography contract.                                        |
+| `actionsLetterSpacing`  | `--md-comp-tooltip-actions-letter-spacing`  | Rich action-row typography: corresponding labelLarge system properties. Child components retain their own typography contract.                                        |
+| `actionsGap`            | `--md-comp-tooltip-actions-gap`             | Rich row gap `8px`, minimum block size `36px`, top margin `16px`, foreground primary.                                                                                 |
+| `actionsMinHeight`      | `--md-comp-tooltip-actions-min-height`      | Rich row gap `8px`, minimum block size `36px`, top margin `16px`, foreground primary.                                                                                 |
+| `actionsSpacing`        | `--md-comp-tooltip-actions-spacing`         | Rich row gap `8px`, minimum block size `36px`, top margin `16px`, foreground primary.                                                                                 |
+| `actionsColor`          | `--md-comp-tooltip-actions-color`           | Rich row gap `8px`, minimum block size `36px`, top margin `16px`, foreground primary.                                                                                 |
 
 <!-- customization-contract:end -->

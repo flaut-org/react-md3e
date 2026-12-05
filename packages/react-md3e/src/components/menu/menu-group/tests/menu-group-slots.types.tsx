@@ -2,6 +2,10 @@ import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { MenuGroup } from '../menu-group.component';
 import type { MenuGroupProps, MenuGroupSlotProps, MenuGroupSlots } from '../../menu.types';
+import { menuGroupClasses } from '../menu-group.classes';
+import type { MenuGroupClassKey } from '../menu-group.classes';
+import { menuGroupTokens } from '../menu-group.tokens';
+import type { MenuGroupTokenKey } from '../menu-group.tokens';
 
 function ForwardRoot(props: ComponentPropsWithRef<'div'>) {
   return <div {...props} />;
@@ -13,11 +17,16 @@ export const slotProps: MenuGroupSlotProps = {
     'aria-label': typeof state.label === 'string' ? state.label : 'Options',
     'data-has-content': state.children != null,
     'className': 'consumer-root',
-    'style': { padding: 8 },
+    'style': { padding: 8, [menuGroupTokens.gap]: '6px', [menuGroupTokens.groupedOuterShape]: '24px' },
     'ref': createRef<HTMLDivElement>(),
     'onKeyDown': (event) => event.currentTarget.getAttribute('role'),
   }),
-  label: { id: 'caption', ref: createRef<HTMLDivElement>() },
+  label: {
+    id: 'caption',
+    className: menuGroupClasses.label,
+    style: { [menuGroupTokens.labelFontSize]: '13px' },
+    ref: createRef<HTMLDivElement>(),
+  },
 };
 export const group = (
   <MenuGroup label="Actions" slots={slots} slotProps={slotProps}>
@@ -25,6 +34,13 @@ export const group = (
   </MenuGroup>
 );
 export const own: MenuGroupProps = { label: 'Caption', children: 'Content' };
+export const classKey: MenuGroupClassKey = 'label';
+export const tokenKey: MenuGroupTokenKey = 'groupedOuterShape';
+
+// @ts-expect-error Only documented native class keys are public.
+export const invalidClassKey: MenuGroupClassKey = 'paper';
+// @ts-expect-error A group does not own a popup elevation token.
+export const invalidTokenKey: MenuGroupTokenKey = 'elevation';
 
 // @ts-expect-error Native attributes belong in slotProps.root.
 export const oldId: MenuGroupProps = { id: 'legacy' };

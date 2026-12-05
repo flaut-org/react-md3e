@@ -96,19 +96,81 @@ verification requirements.
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `switchClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import `switchClasses`, `SwitchClassKey`, `switchTokens` and
+`SwitchTokenKey` from the component's public entry or the package root. These are readonly literal
+maps/types, without a styling runtime. The following contract was recorded before CSS changes on
+2026-12-05.
 
-| Key          | Stable class             | Target and purpose                                                 |
-| ------------ | ------------------------ | ------------------------------------------------------------------ |
-| `root`       | `md3e-Switch-root`       | Visible span / Base UI Switch.Root, the 52×48 switch hit target    |
-| `switchBase` | `md3e-Switch-switchBase` | Moving span containing the ripple and thumb                        |
-| `track`      | `md3e-Switch-track`      | Decorative track span                                              |
-| `thumb`      | `md3e-Switch-thumb`      | Base UI Switch.Thumb rendered as a span                            |
-| `input`      | `md3e-Switch-input`      | Base UI's visually hidden native checkbox, beside the visible root |
+| Key          | Stable class             | Target and purpose                                                  |
+| ------------ | ------------------------ | ------------------------------------------------------------------- |
+| `root`       | `md3e-Switch-root`       | Visible span / Base UI Switch.Root, the 52×48 switch hit target     |
+| `switchBase` | `md3e-Switch-switchBase` | Moving span containing the ripple and thumb                         |
+| `track`      | `md3e-Switch-track`      | Decorative track span                                               |
+| `thumb`      | `md3e-Switch-thumb`      | Base UI Switch.Thumb rendered as a span                             |
+| `ripple`     | `md3e-Switch-ripple`     | Existing native span that clips private press ink inside switchBase |
+| `icon`       | `md3e-Switch-icon`       | Existing native span around the current optional decorative icon    |
+
+`ripple` and `icon` are styling-only parts, not replaceable slots. The icon class exists only when
+the selected icon prop has actual content. There is no `input` class: Base UI owns the sibling input
+and exposes no class/render route. The prior rollout scaffold's speculative `input` key is removed
+rather than mounting another input or mutating React-managed DOM. Native input routing remains
+restricted exactly as documented above. No extra finite-state classes are needed: Base UI's current
+checked/disabled/readOnly state and browser hover/focus/active inputs stay CSS-driven.
+
+### Component tokens
+
+All names below have the `--md-comp-switch-` prefix. Declare these on the visible `root` or a
+physical ancestor; the four visual parts are not portaled. Color state aliases are resolved on the
+root, so a token applied only to a descendant cannot configure a sibling or its root alias. Use a
+slot class for a direct local property override. No library rule declares public token defaults.
+
+Specific tokens fall back to their general token, then the exact existing state default. In
+disabled+checked state, the chain is disabled-checked-specific → disabled-specific → general →
+existing disabled-checked default; enabled checked/interaction controls cannot defeat disabled
+controls. System-color mode intentionally bypasses color tokens to retain the forced-color contract.
+
+| Exported key                       | CSS property suffix                    | Existing fallback / precedence                                                                               |
+| ---------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `trackColor`                       | `track-color`                          | `surfaceContainerHighest`; general track background across states                                            |
+| `checkedTrackColor`                | `checked-track-color`                  | `trackColor` → `primary`                                                                                     |
+| `disabledTrackColor`               | `disabled-track-color`                 | `trackColor` → 12% `surfaceContainerHighest` / transparent                                                   |
+| `disabledCheckedTrackColor`        | `disabled-checked-track-color`         | `disabledTrackColor` → `trackColor` → 12% `onSurface` / transparent                                          |
+| `trackOutlineColor`                | `track-outline-color`                  | `outline`; general track boundary across states                                                              |
+| `checkedTrackOutlineColor`         | `checked-track-outline-color`          | `trackOutlineColor` → transparent                                                                            |
+| `disabledTrackOutlineColor`        | `disabled-track-outline-color`         | `trackOutlineColor` → 12% `onSurface` / transparent                                                          |
+| `disabledCheckedTrackOutlineColor` | `disabled-checked-track-outline-color` | `disabledTrackOutlineColor` → `trackOutlineColor` → transparent                                              |
+| `thumbColor`                       | `thumb-color`                          | `outline`; general handle background across states                                                           |
+| `checkedThumbColor`                | `checked-thumb-color`                  | `thumbColor` → `onPrimary`                                                                                   |
+| `interactionThumbColor`            | `interaction-thumb-color`              | `thumbColor` → `onSurfaceVariant` for hover/focus/press/drag                                                 |
+| `checkedInteractionThumbColor`     | `checked-interaction-thumb-color`      | `interactionThumbColor` → `checkedThumbColor` → `thumbColor` → `primaryContainer`                            |
+| `disabledThumbColor`               | `disabled-thumb-color`                 | `thumbColor` → 38% `onSurface` / transparent                                                                 |
+| `disabledCheckedThumbColor`        | `disabled-checked-thumb-color`         | `disabledThumbColor` → `thumbColor` → `surface`                                                              |
+| `iconColor`                        | `icon-color`                           | `surfaceContainerHighest`; general icon foreground across states                                             |
+| `checkedIconColor`                 | `checked-icon-color`                   | `iconColor` → `onPrimaryContainer`                                                                           |
+| `disabledIconColor`                | `disabled-icon-color`                  | `iconColor` → 38% `surfaceContainerHighest` / transparent                                                    |
+| `disabledCheckedIconColor`         | `disabled-checked-icon-color`          | `disabledIconColor` → `iconColor` → 38% `onSurface` / transparent                                            |
+| `stateLayerColor`                  | `state-layer-color`                    | `onSurface`; general state layer and ripple color                                                            |
+| `checkedStateLayerColor`           | `checked-state-layer-color`            | `stateLayerColor` → `primary`                                                                                |
+| `stateLayerOpacity`                | `state-layer-opacity`                  | 0.08 hover; 0.1 focus/press/drag; affects the existing CSS state-layer pseudo-element, not shared ripple ink |
+| `trackOutlineWidth`                | `track-outline-width`                  | 2px, every track state                                                                                       |
+| `trackBorderRadius`                | `track-border-radius`                  | `--md-sys-shape-corner-full` → 9999px, every track state                                                     |
+| `thumbBorderRadius`                | `thumb-border-radius`                  | `--md-sys-shape-corner-full` → 9999px, every handle state/size                                               |
+| `iconSize`                         | `icon-size`                            | 16px inline/block/font size in either icon state; keep within the handle                                     |
+| `focusOutlineColor`                | `focus-outline-color`                  | `secondary`; forced colors use Highlight                                                                     |
+| `focusOutlineWidth`                | `focus-outline-width`                  | 3px on the moving 40px frame                                                                                 |
+| `focusOutlineOffset`               | `focus-outline-offset`                 | 2px outside that frame                                                                                       |
+
+Colors above refer to existing `--md-sys-color-*` roles. Opacity mixes preserve their original
+per-part values instead of fading the entire control. There is no public track/target/handle/travel
+size token: `use-switch-drag.hook.ts` currently uses a 20px travel/clamp and 10px midpoint, so changing
+that geometry requires coordinated gesture work. The fixed 16/24/28px handle states and 52×48px hit
+target remain unchanged. Corner, outline and icon controls do not redefine that travel contract.
 
 Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
 Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Own structural selectors use class constants. The existing private ripple-ink presence predicate is
+retained as a transient animation-lifecycle input, not an exposed slot or consumer selector; the
+direct-child SVG rule only normalizes consumer-supplied icon content. Reduced motion and system
+color behavior remain active. Ordinary consumer classes in `app` or unlayered CSS override library
+state properties without selector repetition or `!important`.
 <!-- customization-contract:end -->

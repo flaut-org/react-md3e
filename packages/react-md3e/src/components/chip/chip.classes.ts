@@ -1,0 +1,31 @@
+/** Stable semantic classes. See docs/slots/chip.md. */
+export const chipClasses = {
+  root: 'md3e-Chip-root',
+  action: 'md3e-Chip-action',
+  label: 'md3e-Chip-label',
+  avatar: 'md3e-Chip-avatar',
+  icon: 'md3e-Chip-icon',
+  selectedIcon: 'md3e-Chip-selectedIcon',
+  trailingIcon: 'md3e-Chip-trailingIcon',
+  deleteButton: 'md3e-Chip-deleteButton',
+  deleteIcon: 'md3e-Chip-deleteIcon',
+  kindAssist: 'md3e-Chip-kindAssist',
+  kindFilter: 'md3e-Chip-kindFilter',
+  kindInput: 'md3e-Chip-kindInput',
+  kindSuggestion: 'md3e-Chip-kindSuggestion',
+  outlined: 'md3e-Chip-outlined',
+  elevated: 'md3e-Chip-elevated',
+  shapeStandard: 'md3e-Chip-shapeStandard',
+  shapeExpressive: 'md3e-Chip-shapeExpressive',
+  selected: 'md3e-Chip-selected',
+  disabled: 'md3e-Chip-disabled',
+  dragged: 'md3e-Chip-dragged',
+  readOnly: 'md3e-Chip-readOnly',
+  removable: 'md3e-Chip-removable',
+  hasAvatar: 'md3e-Chip-hasAvatar',
+  hasLeadingIcon: 'md3e-Chip-hasLeadingIcon',
+  hasTrailingIcon: 'md3e-Chip-hasTrailingIcon',
+  passive: 'md3e-Chip-passive',
+} as const;
+
+export type ChipClassKey = keyof typeof chipClasses;

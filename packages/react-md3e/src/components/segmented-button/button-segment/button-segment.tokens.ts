@@ -1,0 +1,31 @@
+/** Inherited leaf design controls. Shared group geometry remains an explicit CSS fallback. */
+export const buttonSegmentTokens = {
+  minInlineSize: '--md-comp-button-segment-min-inline-size',
+  minBlockSize: '--md-comp-button-segment-min-block-size',
+  containerMinBlockSize: '--md-comp-button-segment-container-min-block-size',
+  containerPaddingBlock: '--md-comp-button-segment-container-padding-block',
+  containerPaddingInline: '--md-comp-button-segment-container-padding-inline',
+  contentGap: '--md-comp-button-segment-content-gap',
+  iconSize: '--md-comp-button-segment-icon-size',
+  labelFontFamily: '--md-comp-button-segment-label-font-family',
+  labelFontSize: '--md-comp-button-segment-label-font-size',
+  labelLineHeight: '--md-comp-button-segment-label-line-height',
+  labelFontWeight: '--md-comp-button-segment-label-font-weight',
+  labelLetterSpacing: '--md-comp-button-segment-label-letter-spacing',
+  outlineWidth: '--md-comp-button-segment-outline-width',
+  outlineColor: '--md-comp-button-segment-outline-color',
+  disabledOutlineColor: '--md-comp-button-segment-disabled-outline-color',
+  containerColor: '--md-comp-button-segment-container-color',
+  selectedContainerColor: '--md-comp-button-segment-selected-container-color',
+  contentColor: '--md-comp-button-segment-content-color',
+  selectedContentColor: '--md-comp-button-segment-selected-content-color',
+  disabledContentColor: '--md-comp-button-segment-disabled-content-color',
+  focusIndicatorColor: '--md-comp-button-segment-focus-indicator-color',
+  focusIndicatorWidth: '--md-comp-button-segment-focus-indicator-width',
+  focusIndicatorOffset: '--md-comp-button-segment-focus-indicator-offset',
+  hoverStateLayerOpacity: '--md-comp-button-segment-hover-state-layer-opacity',
+  focusStateLayerOpacity: '--md-comp-button-segment-focus-state-layer-opacity',
+  pressedStateLayerOpacity: '--md-comp-button-segment-pressed-state-layer-opacity',
+} as const;
+
+export type ButtonSegmentTokenKey = keyof typeof buttonSegmentTokens;

@@ -70,15 +70,53 @@ and independent QA remain parent integration checks and are UNVERIFIED in this s
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `dialogActionsClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import `dialogActionsClasses`, `DialogActionsClassKey`,
+`dialogActionsTokens` and `DialogActionsTokenKey` from the Dialog public entry or package root.
 
-| Key    | Stable class              | Target and purpose                                                                    |
-| ------ | ------------------------- | ------------------------------------------------------------------------------------- |
-| `root` | `md3e-DialogActions-root` | Existing action layout, native attributes, ARIA/data, generic events, class/style/ref |
+| Key       | Stable class                 | Target and purpose                                                                                    |
+| --------- | ---------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `root`    | `md3e-DialogActions-root`    | Actual action layout root; native attributes, ARIA/data, generic events, class/style/ref              |
+| `stacked` | `md3e-DialogActions-stacked` | Same native root only when `stacked` is true; reversed-column layout without changing DOM child order |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Stable classes accompany the private extracted class on default, native, forwarding and registered
+replacement roots without wrappers. Compatibility `data-md3-dialog-actions` and protected
+`data-stacked` markers remain. Dialog fullscreen, Title adjacency and Content divider adjacency use
+the stable action root rather than diagnostic attributes. Browser/primitive state inputs remain
+internal CSS inputs, not new consumer structural selectors.
+
+### Tokens and exact fallback scope
+
+These readonly names are consumed by the action container's extracted skin. No public default is
+declared on the root or its descendants.
+
+| Key                 | Custom property                                | Fallback and scope                                                                                                                                                                     |
+| ------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gap`               | `--md-comp-dialog-actions-gap`                 | `8px` between actions, including wrapped and stacked layouts                                                                                                                           |
+| `justifyContent`    | `--md-comp-dialog-actions-justify-content`     | `flex-end` on the native action container                                                                                                                                              |
+| `alignItems`        | `--md-comp-dialog-actions-align-items`         | `center` normally; `flex-end` when stacked                                                                                                                                             |
+| `minHeight`         | `--md-comp-dialog-actions-min-height`          | `auto` normally; fullscreen private contextual default `56px`                                                                                                                          |
+| `paddingInline`     | `--md-comp-dialog-actions-padding-inline`      | `24px` on both logical inline edges                                                                                                                                                    |
+| `paddingBlock`      | `--md-comp-dialog-actions-padding-block`       | General value for both block edges; accepts **one CSS length/percentage**, not a two-edge shorthand; exact edge defaults below                                                         |
+| `paddingBlockStart` | `--md-comp-dialog-actions-padding-block-start` | General paddingBlock token, then `0px` normally, `24px` as first child/after divided Content, `8px` directly after Title; fullscreen contextual default `4px` wins over these defaults |
+| `paddingBlockEnd`   | `--md-comp-dialog-actions-padding-block-end`   | General paddingBlock token, then `24px` normally; fullscreen contextual default `4px`                                                                                                  |
+
+Specific public start/end tokens outrank the general public `paddingBlock` token; all public tokens
+outrank private contextual defaults and the exact original literals. Declare a general scalar such
+as `12px` for both edges, or set specific edges for unequal padding. The build-only `componentValue()`
+helper produces this fallback chain; private context/effective variables are not public APIs or
+runtime resolvers. The actual edge properties and fullscreen's more-specific block shorthand read
+the same effective start/end values, preserving specific controls in every composition.
+
+Root style accepts computed token keys without assertions, for example
+`style: { [dialogActionsTokens.paddingBlock]: '12px', [dialogActionsTokens.paddingBlockEnd]: '20px' }`.
+An ordinary app class overrides the `md3e` layer without doubled selectors, hashes or important
+declarations. Tokens inherit through physical DOM ancestry: put dialog-wide overrides on a shared
+theme/portal-host ancestor or this root, not an unrelated trigger. No computed styles are copied
+across portal boundaries. Existing action order, native semantics, passive server boundary and
+parent-owned focus/dismissal/motion remain unchanged.
+
+The dated pre-test inventory and scoped evidence are under
+`test-results/ui-review/css-customization/dialog-actions/`. Source checks cannot establish fresh
+compiled CSS, browser geometry, viewed images, portal/RSC integration or independent QA PASS; those
+remain parent integration checks until executed.
 <!-- customization-contract:end -->

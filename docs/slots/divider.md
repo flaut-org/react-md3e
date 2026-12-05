@@ -58,15 +58,55 @@ integration verification; this work does not claim Figma parity.
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `dividerClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. The following contract was recorded before the CSS changes on
+2026-12-05. Import `dividerClasses`, `DividerClassKey`, `dividerTokens` and `DividerTokenKey` from
+the component's public entry or the package root. These are readonly literal maps and finite key types.
 
-| Key    | Stable class        | Target and purpose                                                           |
-| ------ | ------------------- | ---------------------------------------------------------------------------- |
-| `root` | `md3e-Divider-root` | Separator attributes, id, dir, ARIA labels, className, style, events and ref |
+Every class is attached to the actual root separator, alongside its private extracted style and any
+consumer class. Native, forwarding and registered library replacement roots retain the same classes;
+no wrapper is added. State classes reflect resolved props, not user-supplied diagnostic attributes.
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+| Key          | Stable class              | Target and purpose                                                          |
+| ------------ | ------------------------- | --------------------------------------------------------------------------- |
+| `root`       | `md3e-Divider-root`       | Every root; native separator attributes, styles, events and ref             |
+| `horizontal` | `md3e-Divider-horizontal` | Root when `orientation="horizontal"` (default)                              |
+| `vertical`   | `md3e-Divider-vertical`   | Root when `orientation="vertical"`                                          |
+| `fullWidth`  | `md3e-Divider-fullWidth`  | Root when `variant="fullWidth"` (default)                                   |
+| `inset`      | `md3e-Divider-inset`      | Root when `variant="inset"`                                                 |
+| `middle`     | `md3e-Divider-middle`     | Root when `variant="middle"`                                                |
+| `flexItem`   | `md3e-Divider-flexItem`   | Root when `flexItem` is true; stretching geometry applies to vertical rules |
+| `decorative` | `md3e-Divider-decorative` | Root when `decorative` is true; no visual difference is imposed             |
+
+| Token key   | CSS custom property            | Property, fallback and scope                                                                            |
+| ----------- | ------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `color`     | `--md-comp-divider-color`      | Root background color; existing `outlineVariant` system color fallback. This existing name is retained. |
+| `thickness` | `--md-comp-divider-thickness`  | Root block size horizontally and inline size vertically; `1px` fallback.                                |
+| `insetSize` | `--md-comp-divider-inset-size` | Inset/middle margin along the rule's length; `16px` fallback. Unused for `fullWidth`.                   |
+
+All three controls work on the root or a physical DOM ancestor. No public defaults are written
+inline or redeclared on descendants. The closest token declaration wins through ordinary inheritance;
+native slot styles/classes can also override presentation directly. Dimension token values require
+CSS units. A horizontal inset is logical inline-start; middle uses both inline ends. A vertical
+inset is block-start; middle uses both block ends. RTL therefore mirrors horizontal start insets.
+The vertical `min-block-size: 1em`, definite-height requirement and flexItem stretching are unchanged.
+Forced colors intentionally uses `CanvasText` instead of the color token; thickness/insets remain effective.
+
+```tsx
+<Divider
+  variant="middle"
+  slotProps={{
+    root: {
+      className: 'trip-divider',
+      style: { [dividerTokens.color]: '#123456', [dividerTokens.thickness]: '2px' },
+    },
+  }}
+/>
+```
+
+Browser/native state inputs remain internal CSS predicates. Compatibility data markers remain in
+markup, but library structural styling uses the exported classes. The component adds no client
+boundary, hooks, runtime styling or portal. The dated
+[pre-test inventory](../../test-results/ui-review/css-customization/divider/invariants-2026-12-05.md)
+and [verification report](../../test-results/ui-review/css-customization/divider/report.md) distinguish
+source checks from the coordinator's fresh-built browser, image and packaged RSC verification.
 <!-- customization-contract:end -->

@@ -3,8 +3,16 @@ import { indicatorState } from '../../internal/indicators/indicator-state';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { loadingIndicatorClasses } from './loading-indicator.classes';
 import { loadingRoot, loadingRotor, loadingMorph } from './loading-indicator.styles';
 import type { LoadingIndicatorOwnerState, LoadingIndicatorProps } from './loading-indicator.types';
+
+const colorClasses = {
+  primary: loadingIndicatorClasses.colorPrimary,
+  secondary: loadingIndicatorClasses.colorSecondary,
+  tertiary: loadingIndicatorClasses.colorTertiary,
+  inherit: loadingIndicatorClasses.colorInherit,
+} as const;
 
 /** Passive progress semantics and CSS-only motion; safe in RSC and streamed fallbacks. */
 export function LoadingIndicator({
@@ -30,15 +38,24 @@ export function LoadingIndicator({
   };
   const variables = { '--_loading-progress': state.fraction } as CSSProperties;
   const rootProps = mergeSlotProps<'span'>(
-    { className: loadingRoot, style: { ...variables, inlineSize: size, blockSize: size } },
+    {
+      className: [
+        loadingRoot,
+        loadingIndicatorClasses.root,
+        loadingIndicatorClasses[variant],
+        colorClasses[color],
+        state.indeterminate ? loadingIndicatorClasses.indeterminate : loadingIndicatorClasses.determinate,
+      ].join(' '),
+      style: { ...variables, inlineSize: size, blockSize: size },
+    },
     resolveSlotProps(slotProps?.root, ownerState),
   );
   const rotorProps = mergeSlotProps<'span'>(
-    { className: loadingRotor },
+    { className: `${loadingRotor} ${loadingIndicatorClasses.rotor}` },
     resolveSlotProps(slotProps?.rotor, ownerState),
   );
   const shapeProps = mergeSlotProps<'span'>(
-    { className: loadingMorph },
+    { className: `${loadingMorph} ${loadingIndicatorClasses.shape}` },
     resolveSlotProps(slotProps?.shape, ownerState),
   );
 

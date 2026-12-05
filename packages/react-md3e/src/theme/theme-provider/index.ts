@@ -5,3 +5,8 @@ export type {
   ThemeProviderSlotProps,
   ThemeProviderSlots,
 } from './theme-provider.types';
+
+export { themeProviderClasses } from './theme-provider.classes';
+export type { ThemeProviderClassKey } from './theme-provider.classes';
+export { themeProviderTokens } from './theme-provider.tokens';
+export type { ThemeProviderTokenKey } from './theme-provider.tokens';

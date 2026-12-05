@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Popover as BasePopover } from '@base-ui/react/popover';
-import { PopoverClose } from '@flaut-travel/react-md3e/popover';
+import { PopoverClose, popoverCloseClasses } from '@flaut-travel/react-md3e/popover';
 
 const { registerSlotComponent, renderSlotElement } = await import(
   new URL('../../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
@@ -215,4 +215,65 @@ test('PC-S05/08 registered close composition retains native payload and both Rea
   assert.match(html, /data-own-root=""/);
   assert.match(html, /Native root/);
   assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
+});
+
+test('PCSS-01/02/04/05 stable classes reach every actual replacement slot with one callback resolution', () => {
+  const calls = [];
+  const slotProps = Object.fromEntries(
+    Object.keys(popoverCloseClasses).map((part) => [
+      part,
+      (state) => {
+        calls.push([part, state]);
+
+        return { id: `close-${part}`, className: `consumer-${part}` };
+      },
+    ]),
+  );
+  const html = render({
+    children: 'Finish',
+    href: '/done',
+    loading: true,
+    startIcon: '+',
+    endIcon: '→',
+    loadingIndicator: 'Wait',
+    slots: { root: 'a', startIcon: 'i', endIcon: 'i', label: 'strong', loadingIndicator: 'em' },
+    slotProps,
+  });
+
+  assert.match(html, /^<a\b/);
+  assert.equal((html.match(/<a\b/g) ?? []).length, 1);
+  assert.doesNotMatch(html, /<button\b|href=/);
+
+  for (const [part, className] of Object.entries(popoverCloseClasses)) {
+    const tag = html.match(new RegExp(`<[^>]*id="close-${part}"[^>]*>`))?.[0];
+
+    assert.ok(tag, `${part} must be an actual rendered native slot`);
+    assert.match(tag, new RegExp(`class="[^"]*\\b${className}\\b`));
+    assert.match(tag, new RegExp(`class="[^"]*\\bmd3e-Button-${part}\\b`));
+    assert.match(tag, new RegExp(`class="[^"]*\\bconsumer-${part}\\b`));
+    assert.equal(calls.filter(([name]) => name === part).length, 1);
+  }
+
+  assert.ok(calls.every(([, state]) => state.disabled && state.loading));
+  assert.match(html, /aria-disabled="true"/);
+  assert.match(html, /<strong[^>]*>Finish<\/strong>/);
+  assert.match(html, /<em[^>]*aria-hidden="true"[^>]*>Wait<\/em>/);
+});
+
+test('PCSS-01/06/07 primitive and consumer classes survive the close-to-Button native bridge', () => {
+  const primitive = PopoverClose({
+    children: 'Done',
+    slotProps: { root: { className: 'consumer-close' } },
+  });
+  const button = primitive.props.render({ className: 'primitive-close' });
+  const native = button.props.slotProps.root;
+  const classes = native.className.split(/\s+/);
+
+  assert.ok(classes.includes(popoverCloseClasses.root));
+  assert.ok(classes.includes('consumer-close'));
+  assert.ok(classes.includes('primitive-close'));
+  assert.equal(primitive.props.nativeButton, true);
+  assert.equal(PopoverClose({ component: 'a', href: '/done' }).props.nativeButton, false);
+  assert.equal(button.props.className, undefined);
+  assert.equal(button.props.children, 'Done');
 });

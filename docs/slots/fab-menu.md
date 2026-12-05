@@ -99,23 +99,58 @@ in this component task; the parent coordinates final integration.
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `fabMenuClasses` from the component's public entry or the package root.
+Contract extended before CSS changes, 2026-12-05. The [customization contract](../customization.md)
+defines the `md3e` layer, ordinary application-class priority and physical inheritance. Import
+`fabMenuClasses` / `FabMenuClassKey` and `fabMenuTokens` / `FabMenuTokenKey` from `/fab-menu`
+or the package root. Stable class values are `md3e-FabMenu-<key>`.
 
-| Key          | Stable class              | Target and purpose                      |
-| ------------ | ------------------------- | --------------------------------------- |
-| `root`       | `md3e-FabMenu-root`       | The corresponding semantic native slot. |
-| `fab`        | `md3e-FabMenu-fab`        | The corresponding semantic native slot. |
-| `icons`      | `md3e-FabMenu-icons`      | The corresponding semantic native slot. |
-| `icon`       | `md3e-FabMenu-icon`       | The corresponding semantic native slot. |
-| `openIcon`   | `md3e-FabMenu-openIcon`   | The corresponding semantic native slot. |
-| `portal`     | `md3e-FabMenu-portal`     | The corresponding semantic native slot. |
-| `backdrop`   | `md3e-FabMenu-backdrop`   | The corresponding semantic native slot. |
-| `positioner` | `md3e-FabMenu-positioner` | The corresponding semantic native slot. |
+| Key                                                                  | Target and purpose                                                                                         |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `root`                                                               | Existing outer native square-reservation element, including replacements.                                  |
+| `fab`                                                                | Actual native FabButton/Button toggle, including forwarding/registered replacements.                       |
+| `icons`                                                              | Existing inner icon-choreography span, including replacements.                                             |
+| `icon`                                                               | Existing action-icon span, including replacements.                                                         |
+| `openIcon`                                                           | Existing close SVG/path container, including replacements.                                                 |
+| `portal`                                                             | Menu's native portal root, when mounted.                                                                   |
+| `backdrop`                                                           | Optional configured native Base UI backdrop; absent by default.                                            |
+| `positioner`                                                         | Actual Menu native positioner, when mounted.                                                               |
+| `actions`, `paper`, `list`                                           | All three classes on the same actual native popup/menu; no extra wrapper.                                  |
+| `sizeRegular`, `sizeMedium`, `sizeLarge`                             | Exactly one normalized own-size class on root, toggle and popup.                                           |
+| `colorPrimary`, `colorSecondary`, `colorTertiary`                    | Exactly one normalized own-color class on root, toggle and popup.                                          |
+| `itemCount2`, `itemCount3`, `itemCount4`, `itemCount5`, `itemCount6` | Exactly one accepted flattened action-count class on root, toggle and popup; finite stagger configuration. |
+| `open`, `closed`                                                     | Exactly one accepted effective-state class on root, toggle and popup. Disabled forces closed.              |
+| `lowered`                                                            | Root, toggle and popup when own lowered is true.                                                           |
+| `disabled`                                                           | Root, toggle and popup when own disabled is true; native semantics remain authoritative.                   |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+All classes merge with consumer decoration on actual native slots. Hover/focus, Menu presence and
+native disabled semantics remain CSS/primitive inputs; no styling-only state is introduced.
+
+| Token key            | CSS custom property                       | Target / fallback                                                                                                                                 |
+| -------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `reservedSize`       | `--md-comp-fab-menu-reserved-size`        | Both outer reservation dimensions, all states; public Fab containerSize, then regular/medium/large 56/80/96px.                                    |
+| `openContainerSize`  | `--md-comp-fab-menu-open-container-size`  | Open toggle dimensions; public Fab containerSize, then 56px.                                                                                      |
+| `openContainerShape` | `--md-comp-fab-menu-open-container-shape` | Open toggle radius; public Fab containerShape, then full corner capped at half effective height.                                                  |
+| `openIconSize`       | `--md-comp-fab-menu-open-icon-size`       | Open shared icon-wrapper size; public Fab iconSize, then 20px.                                                                                    |
+| `openContainerColor` | `--md-comp-fab-menu-open-container-color` | Open toggle background; public Fab containerColor, then primary/secondary/tertiary tone.                                                          |
+| `openColor`          | `--md-comp-fab-menu-open-color`           | Open toggle foreground; public Fab color, then matching on-tone.                                                                                  |
+| `openElevation`      | `--md-comp-fab-menu-open-elevation`       | Open resting shadow; applicable public Fab loweredElevation/elevation, then original level 3.                                                     |
+| `openHoverElevation` | `--md-comp-fab-menu-open-hover-elevation` | Open hover shadow before applicable Fab hover/lowered controls and general openElevation/Fab elevation; original level 4, including lowered open. |
+| `openZIndex`         | `--md-comp-fab-menu-open-z-index`         | Open outer root stacking level, original 1401; no closed stacking level is imposed.                                                               |
+| `actionsGap`         | `--md-comp-fab-menu-actions-gap`          | Native popup gap between actions, original 4px. Trigger offset remains Menu's native offset option (8px default), not a CSS token.                |
+| `actionsFilter`      | `--md-comp-fab-menu-actions-filter`       | Popup group elevation filter, original two themed drop shadows; forced colors preserves none.                                                     |
+
+Public specific controls precede public general controls, then private contextual defaults, then the
+exact original state fallback. General Fab size/shape/icon/color/elevation controls therefore remain
+effective even while FabMenu applies its open presentation; no public defaults are declared inline
+or on descendants. Closed/disabled toggle paint, shared button geometry/ripple/focus and system
+forced colors are delegated to [Fab's token contract](fab.md), not duplicated as FabMenu base tokens.
+Menu retains positioning, presence, scrolling, portal/backdrop, keyboard and focus behavior and its
+shared skin; FabMenu adds only the floating-action popup arrangement and open choreography.
+The separate [FabMenuItem contract](fab-menu-item.md) owns action-pill skin and its own design controls.
+
+Tokens inherit through real DOM only. Toggle/root controls can be placed on root or an ancestor.
+For portaled actionsGap/actionsFilter or item/Menu controls, use the native popup aliases or a shared
+theme/container ancestor; a trigger-root-local token is not copied to the portal. Consumer classes
+may override presentation with one ordinary class; keep broad resets in a lower `reset` layer.
+Default geometry, build-time 2–6 item stagger, RTL, reduced motion and forced colors remain intact.
 <!-- customization-contract:end -->

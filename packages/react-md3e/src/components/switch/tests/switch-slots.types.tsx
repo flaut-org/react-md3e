@@ -1,6 +1,8 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { Switch } from '../switch.component';
+import { switchClasses, switchTokens } from '..';
+import type { SwitchClassKey, SwitchTokenKey } from '..';
 import type { SwitchInputSlotProps, SwitchOwnerState, SwitchProps, SwitchSlots } from '../switch.types';
 
 function ForwardingSpan(props: ComponentPropsWithRef<'span'>) {
@@ -35,7 +37,12 @@ export const example = (
         'aria-label': 'Notifications',
         'className': state.checked ? 'checked' : 'unchecked',
         'data-disabled': state.disabled,
-        'style': { cursor: state.readOnly ? 'default' : 'pointer' },
+        'style': {
+          cursor: state.readOnly ? 'default' : 'pointer',
+          [switchTokens.trackColor]: 'rebeccapurple',
+          [switchTokens.thumbColor]: 'white',
+          [switchTokens.iconSize]: '12px',
+        },
         'onKeyDown': (event) => event.currentTarget.focus(),
       }),
       switchBase: (state) => ({ 'data-icon': state.hasIcon, 'ref': createRef<HTMLSpanElement>() }),
@@ -77,3 +84,10 @@ export const inputCallback = <Switch slotProps={{ input: () => ({ id: 'notificat
 export const inputChecked = <Switch slotProps={{ input: { checked: true } }} />;
 // @ts-expect-error Native input value routing retains Switch's explicit string value contract.
 export const numericInputValue = <Switch slotProps={{ input: { value: 42 } }} />;
+
+export const nativeClassKey: SwitchClassKey = 'thumb';
+export const inheritedTokenKey: SwitchTokenKey = 'disabledCheckedThumbColor';
+// @ts-expect-error Stable maps expose readonly literal members.
+switchClasses.thumb = 'consumer-thumb';
+// @ts-expect-error Token maps expose readonly literal members.
+switchTokens.thumbColor = '--consumer-thumb';

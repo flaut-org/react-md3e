@@ -24,6 +24,10 @@ Native structural parts carry both their stable class and the private Linaria cl
 structural selectors use the exported class constants, not private `data-md3-*` markers, tag names or
 generated hashes. Existing data markers may remain for compatibility and diagnostics but are not the
 customization API. Finite states already known during render may expose namespaced state classes.
+For truly private shared anatomy with no public slot contract, reuse the native part's existing
+extracted class constant rather than adding duplicate styling-only DOM labels. Those private classes
+are not exported from public entry points and are not a consumer API; public-part selectors must
+continue to use their documented semantic constants.
 Browser-derived states stay in CSS (`:focus`, `:focus-visible`, `:has()`, autofill, etc.); do not add
 React state, observers or effects just to manufacture a focused/floating class. Base UI-owned state
 attributes and real native semantics remain valid internal inputs where the primitive owns the state.
@@ -53,6 +57,10 @@ rules still apply: compare final settled state when testing a changed animated p
 Internal selector priority must remain coherent. Use `:where()` for nonessential selector weight
 when helpful, but do not mechanically lower state selectors below their own base styles. Do not
 ask consumers to repeat a class, depend on generated hashes, or escalate `!important`.
+
+Unavailable-state controls take precedence over ordinary variant/selection controls. A disabled
+toggle consumes its disabled tokens even when selected/unselected tokens are also supplied. Lower
+nonessential state-selector specificity instead of escalating consumer overrides.
 
 ## Example: TextField
 
@@ -97,10 +105,30 @@ line height, weight, tracking and transform), including geometry derived from li
 root tokens for this coupled change: arbitrary slot-only CSS cannot automatically style a sibling
 legend without reading computed styles, which the library deliberately does not do.
 
+Native slot `style` also accepts CSS custom properties directly, including computed keys from a
+token map, without a type assertion. The public `ComponentStyle` type combines React CSS properties
+with `--*` properties for reusable style objects while still rejecting misspelled ordinary properties.
+Custom-property values are strings or numbers; dimensions need explicit CSS units.
+
+Tokens follow **physical DOM inheritance**. A portaled popup does not inherit from an unrelated
+trigger/field root. Put popup tokens on a shared theme/container ancestor or the documented popup
+slot's style/class. Component guides identify the relevant boundary. The library does not read or
+copy computed styles to pretend portals are DOM descendants.
+
+Composed components use private contextual defaults, never public child-token declarations that
+shadow an application's ancestor overrides. Precedence is public specific token, public general
+token, private contextual specific/general default, then the original system/literal default.
+The build-time-only `componentValue()` helper forms that fallback chain; private context names use
+`--_md3e-context-<component>-<property>` and are not a new public customization API.
+
 ## Component author checklist
 
 Before editing component CSS, document its semantic classes, their targets and any state conditions
 in its component/slot guide. Follow [the implementation guide](customization-implementation.md).
+
+Slot guides may group related state keys by their prop/condition; the generated component guides and
+complete reference enumerate every literal identifier. This avoids hand-maintaining duplicate
+classnames while retaining both the exact API and its semantic target/condition documentation.
 
 - Keep `*.classes.ts` and `*.tokens.ts` next to their owner; export them from its existing barrel.
 - Use explicit readonly literal objects, not runtime factories or class-name generators. Expose

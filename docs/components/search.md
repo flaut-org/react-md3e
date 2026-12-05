@@ -244,46 +244,124 @@ not treated as a second border box.
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### Search
 
-Export: `searchClasses`. [Complete slot and class contract](../slots/search.md).
+Export: `searchClasses`. [Authoritative slot and class contract](../slots/search.md).
 
-| Key                | Stable class                   | Target and purpose                                                       |
-| ------------------ | ------------------------------ | ------------------------------------------------------------------------ |
-| `root`             | `md3e-Search-root`             | Persistent enclosing Search layout and generated root id                 |
-| `anchor`           | `md3e-Search-anchor`           | Outer-margin wrapper that hides during expanded-view handoff             |
-| `bar`              | `md3e-Search-bar`              | Persistent SearchBar's native surface                                    |
-| `input`            | `md3e-Search-input`            | Persistent Base UI Input's actual searchbox                              |
-| `clearButton`      | `md3e-Search-clearButton`      | Persistent clear IconButton's native root, when clearable                |
-| `portal`           | `md3e-Search-portal`           | Actual Base UI Dialog portal root                                        |
-| `backdrop`         | `md3e-Search-backdrop`         | Actual Base UI Dialog backdrop                                           |
-| `paper`            | `md3e-Search-paper`            | Actual Base UI Dialog popup, including header/results/status             |
-| `header`           | `md3e-Search-header`           | Expanded header containing its live bar and private inert source picture |
-| `viewBar`          | `md3e-Search-viewBar`          | Expanded SearchBar's native surface                                      |
-| `viewInput`        | `md3e-Search-viewInput`        | Expanded Base UI Input's actual searchbox                                |
-| `viewClearButton`  | `md3e-Search-viewClearButton`  | Expanded clear IconButton's native root, when clearable                  |
-| `backButton`       | `md3e-Search-backButton`       | IconButton root composed with the actual Base UI Dialog Close            |
-| `viewActions`      | `md3e-Search-viewActions`      | Inner measured/fading wrapper for viewTrailing content                   |
-| `results`          | `md3e-Search-results`          | Rounded results surface and its owned busy state                         |
-| `resultsContent`   | `md3e-Search-resultsContent`   | Named, focusable, scrolling results region and arrow-key delegation      |
-| `loadingIndicator` | `md3e-Search-loadingIndicator` | Progressbar rendered while loading                                       |
-| `empty`            | `md3e-Search-empty`            | Fallback when children are absent and loading/empty text is present      |
-| `status`           | `md3e-Search-status`           | Polite, atomic live status                                               |
+| Key                | Stable class                   | Target, state or fallback                                                  |
+| ------------------ | ------------------------------ | -------------------------------------------------------------------------- |
+| `root`             | `md3e-Search-root`             | Persistent enclosing Search layout and generated root id                   |
+| `anchor`           | `md3e-Search-anchor`           | Outer-margin wrapper that hides during expanded-view handoff               |
+| `bar`              | `md3e-Search-bar`              | Persistent SearchBar's native surface                                      |
+| `input`            | `md3e-Search-input`            | Persistent Base UI Input's actual searchbox                                |
+| `leading`          | `md3e-Search-leading`          | Persistent leading adornment wrapper, when present                         |
+| `trailing`         | `md3e-Search-trailing`         | Persistent trailing adornment wrapper, when present                        |
+| `clearButton`      | `md3e-Search-clearButton`      | Persistent clear IconButton's native root, when clearable                  |
+| `portal`           | `md3e-Search-portal`           | Actual Base UI Dialog portal root                                          |
+| `backdrop`         | `md3e-Search-backdrop`         | Actual Base UI Dialog backdrop                                             |
+| `paper`            | `md3e-Search-paper`            | Actual Base UI Dialog popup, including header/results/status               |
+| `header`           | `md3e-Search-header`           | Expanded header containing its live bar and private inert source picture   |
+| `viewBar`          | `md3e-Search-viewBar`          | Expanded SearchBar's native surface                                        |
+| `viewInput`        | `md3e-Search-viewInput`        | Expanded Base UI Input's actual searchbox                                  |
+| `viewLeading`      | `md3e-Search-viewLeading`      | Expanded leading wrapper containing Back                                   |
+| `viewTrailing`     | `md3e-Search-viewTrailing`     | Expanded trailing wrapper around viewActions                               |
+| `viewClearButton`  | `md3e-Search-viewClearButton`  | Expanded clear IconButton's native root, when clearable                    |
+| `backButton`       | `md3e-Search-backButton`       | IconButton root composed with the actual Base UI Dialog Close              |
+| `backIcon`         | `md3e-Search-backIcon`         | Existing decorative Back SVG; styling-only, not a replacement slot         |
+| `viewActions`      | `md3e-Search-viewActions`      | Inner measured/fading wrapper for viewTrailing content                     |
+| `results`          | `md3e-Search-results`          | Rounded results surface and its owned busy state                           |
+| `resultsContent`   | `md3e-Search-resultsContent`   | Named, focusable, scrolling results region and arrow-key delegation        |
+| `loadingIndicator` | `md3e-Search-loadingIndicator` | Progressbar rendered while loading                                         |
+| `empty`            | `md3e-Search-empty`            | Fallback when children are absent and loading/empty text is present        |
+| `status`           | `md3e-Search-status`           | Polite, atomic live status                                                 |
+| `fullWidth`        | `md3e-Search-fullWidth`        | Persistent root when fullWidth is true                                     |
+| `expanded`         | `md3e-Search-expanded`         | Anchor while the measured expanded view or its exit handoff is present     |
+| `layoutAuto`       | `md3e-Search-layoutAuto`       | Popup when layout is auto, including the CSS compact breakpoint            |
+| `layoutDocked`     | `md3e-Search-layoutDocked`     | Popup when layout is docked                                                |
+| `layoutFullScreen` | `md3e-Search-layoutFullScreen` | Popup when layout is fullScreen                                            |
+| `keyboardReturn`   | `md3e-Search-keyboardReturn`   | Popup when the existing interaction state retains the keyboard focus frame |
+
+Export: `searchTokens`.
+
+| Key                         | CSS custom property                              | Target, state or fallback                                                                                   |
+| --------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `containerWidth`            | `--md-comp-search-container-width`               | 408px persistent root, including two 24px outer margins                                                     |
+| `fullWidthMaxWidth`         | `--md-comp-search-full-width-max-width`          | 768px persistent full-width root cap                                                                        |
+| `anchorMargin`              | `--md-comp-search-anchor-margin`                 | 24px persistent anchor inline margin                                                                        |
+| `zIndex`                    | `--md-comp-search-z-index`                       | 1400 portal stacking level; unitless                                                                        |
+| `backdropColor`             | `--md-comp-search-backdrop-color`                | System scrim mixed at 32% with transparent                                                                  |
+| `viewMaxWidth`              | `--md-comp-search-view-max-width`                | 720px docked popup width cap                                                                                |
+| `viewViewportMargin`        | `--md-comp-search-view-viewport-margin`          | 12px docked viewport gutter and fullscreen results inline/bottom margins                                    |
+| `viewWidthIncrease`         | `--md-comp-search-view-width-increase`           | 24px added to measured anchor width before the docked cap                                                   |
+| `viewMinAvailableHeight`    | `--md-comp-search-view-min-available-height`     | 240px reserved when clamping the docked top near a viewport edge                                            |
+| `viewGap`                   | `--md-comp-search-view-gap`                      | 2px between header and results                                                                              |
+| `viewContentColor`          | `--md-comp-search-view-content-color`            | System onSurface; inherited popup text                                                                      |
+| `fullScreenContainerColor`  | `--md-comp-search-full-screen-container-color`   | System surfaceContainerLow fullscreen popup background                                                      |
+| `fullScreenHeaderMinHeight` | `--md-comp-search-full-screen-header-min-height` | 72px fullscreen header minimum                                                                              |
+| `fullScreenHeaderPadding`   | `--md-comp-search-full-screen-header-padding`    | 8px 12px fullscreen header inset                                                                            |
+| `resultsMinHeight`          | `--md-comp-search-results-min-height`            | min(182px, calc(100dvh - 84px)) docked results minimum                                                      |
+| `resultsMaxHeight`          | `--md-comp-search-results-max-height`            | min(calc(100dvh * 0.6667 - 58px), calc(100dvh - 84px)) docked results cap; fullscreen fills available space |
+| `resultsPadding`            | `--md-comp-search-results-padding`               | 4px results inset                                                                                           |
+| `resultsShape`              | `--md-comp-search-results-shape`                 | System extra-large corner, 28px fallback                                                                    |
+| `resultsContainerColor`     | `--md-comp-search-results-container-color`       | System surfaceContainerHigh                                                                                 |
+| `resultsContentColor`       | `--md-comp-search-results-content-color`         | Explicit viewContentColor, then system onSurface                                                            |
+| `resultsFocusColor`         | `--md-comp-search-results-focus-color`           | System secondary for the result region focus-visible outline                                                |
+| `loadingIndicatorHeight`    | `--md-comp-search-loading-indicator-height`      | 4px progressbar block size                                                                                  |
+| `loadingIndicatorShape`     | `--md-comp-search-loading-indicator-shape`       | 2px progressbar corner                                                                                      |
+| `loadingIndicatorColor`     | `--md-comp-search-loading-indicator-color`       | System primary                                                                                              |
+| `emptyPadding`              | `--md-comp-search-empty-padding`                 | 16px loading/empty fallback padding                                                                         |
+| `viewFontFamily`            | `--md-comp-search-view-font-family`              | System bodyLarge font family on popup content                                                               |
+| `viewFontSize`              | `--md-comp-search-view-font-size`                | System bodyLarge size on popup content                                                                      |
+| `viewLineHeight`            | `--md-comp-search-view-line-height`              | System bodyLarge line height on popup content                                                               |
+| `viewFontWeight`            | `--md-comp-search-view-font-weight`              | System bodyLarge weight on popup content                                                                    |
+| `viewLetterSpacing`         | `--md-comp-search-view-letter-spacing`           | System bodyLarge tracking on popup content                                                                  |
 
 ### SearchBar
 
-Export: `searchBarClasses`. [Complete slot and class contract](../slots/search-bar.md).
+Export: `searchBarClasses`. [Authoritative slot and class contract](../slots/search-bar.md).
 
-| Key           | Stable class                 | Target and purpose                                              |
+| Key           | Stable class                 | Target, state or fallback                                       |
 | ------------- | ---------------------------- | --------------------------------------------------------------- |
 | `root`        | `md3e-SearchBar-root`        | Rounded SearchBar surface and pointer-to-input focus delegation |
 | `input`       | `md3e-SearchBar-input`       | Actual Base UI Input searchbox                                  |
 | `leading`     | `md3e-SearchBar-leading`     | Leading adornment wrapper; absent for leading={null}            |
 | `trailing`    | `md3e-SearchBar-trailing`    | Trailing adornment wrapper when content is present              |
 | `clearButton` | `md3e-SearchBar-clearButton` | Actual clear IconButton native root when clearable              |
+| `disabled`    | `md3e-SearchBar-disabled`    | Root while the `disabled` prop is true                          |
+| `fullWidth`   | `md3e-SearchBar-fullWidth`   | Root while the `fullWidth` prop is true                         |
+
+Export: `searchBarTokens`.
+
+| Key                      | CSS custom property                              | Target, state or fallback                                                                   |
+| ------------------------ | ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `containerWidth`         | `--md-comp-search-bar-container-width`           | `360px`; `fullWidth` intentionally selects `100%`                                           |
+| `containerMaxWidth`      | `--md-comp-search-bar-container-max-width`       | `min(100%, 720px)` on the root                                                              |
+| `containerHeight`        | `--md-comp-search-bar-container-height`          | `56px`; shared with Search header geometry                                                  |
+| `containerPadding`       | `--md-comp-search-bar-container-padding`         | `4px` root padding                                                                          |
+| `contentGap`             | `--md-comp-search-bar-content-gap`               | `4px` between native parts                                                                  |
+| `containerShape`         | `--md-comp-search-bar-container-shape`           | System `corner-full`, then `9999px`                                                         |
+| `containerColor`         | `--md-comp-search-bar-container-color`           | Private composed Search/AppBar color, then system `surface-container-high`                  |
+| `hoverContainerColor`    | `--md-comp-search-bar-hover-container-color`     | Existing 8% onSurface mix over the effective container color; enabled, unfocused hover only |
+| `contentColor`           | `--md-comp-search-bar-content-color`             | System `on-surface`; inherited by the native input                                          |
+| `focusColor`             | `--md-comp-search-bar-focus-color`               | System `secondary`; native and retained focus                                               |
+| `focusWidth`             | `--md-comp-search-bar-focus-width`               | `2px` inset focus frame and forced-color outline                                            |
+| `disabledOpacity`        | `--md-comp-search-bar-disabled-opacity`          | `0.38` on disabled roots                                                                    |
+| `inputPaddingInline`     | `--md-comp-search-bar-input-padding-inline`      | `4px` native input inline padding                                                           |
+| `inputEdgePaddingInline` | `--md-comp-search-bar-input-edge-padding-inline` | `12px` where the native input is the first/last child                                       |
+| `placeholderColor`       | `--md-comp-search-bar-placeholder-color`         | System `on-surface-variant`                                                                 |
+| `leadingWidth`           | `--md-comp-search-bar-leading-width`             | `48px` leading wrapper minimum inline size                                                  |
+| `leadingHeight`          | `--md-comp-search-bar-leading-height`            | `48px` leading wrapper block size                                                           |
+| `leadingColor`           | `--md-comp-search-bar-leading-color`             | Private composed leading color, then system `on-surface`                                    |
+| `trailingColor`          | `--md-comp-search-bar-trailing-color`            | System `on-surface-variant` on the trailing wrapper                                         |
+| `iconSize`               | `--md-comp-search-bar-icon-size`                 | `24px` for a direct leading SVG                                                             |
+| `fontFamily`             | `--md-comp-search-bar-font-family`               | System bodyLarge font family                                                                |
+| `fontSize`               | `--md-comp-search-bar-font-size`                 | System bodyLarge font size                                                                  |
+| `lineHeight`             | `--md-comp-search-bar-line-height`               | System bodyLarge line height                                                                |
+| `fontWeight`             | `--md-comp-search-bar-font-weight`               | System bodyLarge font weight                                                                |
+| `letterSpacing`          | `--md-comp-search-bar-letter-spacing`            | System bodyLarge tracking                                                                   |
 
 <!-- customization-contract:end -->

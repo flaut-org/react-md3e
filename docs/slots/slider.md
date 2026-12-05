@@ -35,7 +35,8 @@ to the relevant slot. No MUI dependency, `.Mui*` selectors, MD2 geometry or inte
 | `valueLabel` | `span`  | Each thumb's formatted value pill, mounted when display is auto/on; same state as `thumb`.                                                                                                        |
 
 `rail`/`track` customize the actual visible segments, not an inert wrapper. The shared track canvas,
-control, visible field label, handle line, stop container and inset icon remain private anatomy.
+control, visible field label, handle line, stop container and inset icon have stable styling classes
+but remain owner-rendered anatomy rather than replacement slots.
 Owner-rendered contents are preserved. `slotProps` cannot supply `children` or raw HTML. Endpoint
 stop indices include implicit min/max dots where present; mark-label indices refer to resolved marks.
 
@@ -108,22 +109,87 @@ independent QA checks are coordinated by the parent; unexecuted checks remain UN
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `sliderClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import `sliderClasses`, `SliderClassKey`, `sliderTokens` and
+`SliderTokenKey` from the component's public entry or the package root. Classes are mounted on the
+actual native parts, including forwarding slot replacements; class/token maps are readonly literals.
 
-| Key          | Stable class             | Target and purpose                                                                                                                                                                            |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `root`       | `md3e-Slider-root`       | Base UI group wrapper. SliderOwnerState contains resolved variant, size, orientation, disabled, bounds, increments, marks, current values, active thumb index, dragging and value-label mode. |
-| `rail`       | `md3e-Slider-rail`       | Each inactive split-track segment; adds index, part, percentage from/to and active. Standard has one, centered/range have two.                                                                |
-| `track`      | `md3e-Slider-track`      | Selected split-track segment; same segment state as rail.                                                                                                                                     |
-| `thumb`      | `md3e-Slider-thumb`      | Each Base UI thumb target; adds index, scalar value, active, focused and label open.                                                                                                          |
-| `input`      | `md3e-Slider-input`      | Each registered native range input inside its thumb; same state as thumb.                                                                                                                     |
-| `mark`       | `md3e-Slider-mark`       | Step/custom stop dots and Material endpoint dots; adds index, value, active.                                                                                                                  |
-| `markLabel`  | `md3e-Slider-markLabel`  | Each supplied mark's decorative label; adds that mark's index, value, active.                                                                                                                 |
-| `valueLabel` | `md3e-Slider-valueLabel` | Each thumb's formatted value pill, mounted when display is auto/on; same state as thumb.                                                                                                      |
+| Key                                                                        | Stable class                   | Target and purpose                                                                                                                                                                            |
+| -------------------------------------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`                                                                     | `md3e-Slider-root`             | Base UI group wrapper. SliderOwnerState contains resolved variant, size, orientation, disabled, bounds, increments, marks, current values, active thumb index, dragging and value-label mode. |
+| `rail`                                                                     | `md3e-Slider-rail`             | Each inactive split-track segment; adds index, part, percentage from/to and active. Standard has one, centered/range have two.                                                                |
+| `track`                                                                    | `md3e-Slider-track`            | Selected split-track segment; same segment state as rail.                                                                                                                                     |
+| `thumb`                                                                    | `md3e-Slider-thumb`            | Each Base UI thumb target; adds index, scalar value, active, focused and label open.                                                                                                          |
+| `input`                                                                    | `md3e-Slider-input`            | Each registered native range input inside its thumb; same state as thumb.                                                                                                                     |
+| `mark`                                                                     | `md3e-Slider-mark`             | Step/custom stop dots and Material endpoint dots; adds index, value, active.                                                                                                                  |
+| `markLabel`                                                                | `md3e-Slider-markLabel`        | Each supplied mark's decorative label; adds that mark's index, value, active.                                                                                                                 |
+| `valueLabel`                                                               | `md3e-Slider-valueLabel`       | Each thumb's formatted value pill, mounted when display is auto/on; same state as thumb.                                                                                                      |
+| `label`                                                                    | `md3e-Slider-label`            | Owned visible field label, when `label` is supplied.                                                                                                                                          |
+| `control`                                                                  | `md3e-Slider-control`          | Native Base UI pointer/keyboard control containing the track and thumb targets.                                                                                                               |
+| `trackContainer`                                                           | `md3e-Slider-trackContainer`   | Shared absolute canvas containing all visible track segments and mark labels.                                                                                                                 |
+| `stops`                                                                    | `md3e-Slider-stops`            | Clipped stop-dot container inside each rail/track segment.                                                                                                                                    |
+| `handle`                                                                   | `md3e-Slider-handle`           | Visible handle line inside each thumb target.                                                                                                                                                 |
+| `insetIcon`                                                                | `md3e-Slider-insetIcon`        | Active and inactive copies of the optional decorative icon.                                                                                                                                   |
+| `markLabelContent`                                                         | `md3e-Slider-markLabelContent` | Owned text span inside each supplied mark label.                                                                                                                                              |
+| `standard`, `centered`, `range`                                            | `md3e-Slider-<key>`            | Root matching the resolved `variant`.                                                                                                                                                         |
+| `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` | `md3e-Slider-<key>`            | Root matching the resolved `size`.                                                                                                                                                            |
+| `horizontal`, `vertical`                                                   | `md3e-Slider-<key>`            | Root matching the resolved orientation.                                                                                                                                                       |
+| `disabled`                                                                 | `md3e-Slider-disabled`         | Root when the primitive reports disabled. Native input and Base UI disabled attributes remain authoritative.                                                                                  |
+| `marked`                                                                   | `md3e-Slider-marked`           | Root when at least one resolved mark has a label.                                                                                                                                             |
+| `rtl`                                                                      | `md3e-Slider-rtl`              | Root when the existing direction resolver reports RTL, including `slotProps.root.dir`.                                                                                                        |
+
+Focus, dragging, active segments/stops, current thumb and value-label presence remain CSS/native or
+Base UI-owned state inputs, not independently mirrored class state. Inset-icon `svg` sizing applies
+to consumer-projected SVG content, not to an owned structural part.
+
+### Component tokens
+
+All names below have the prefix `--md-comp-slider-`; the map keys identify the complete exported
+names. Tokens are read where consumed, never declared as public defaults by the library. Each read
+tries its public controls first, then their matching private composition defaults, then the exact
+previous system/literal default. An ancestor override therefore survives component composition.
+Unavailable-state controls take precedence over the ordinary color controls.
+
+| Key                         | CSS suffix                     | Fallback and scope                                                                                                                                            |
+| --------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `trackSize`                 | `track-size`                   | Root-coupled thickness, 16/24/40/56/96px for extraSmall/small/medium/large/extraLarge; applies in both orientations.                                          |
+| `handleSize`                | `handle-size`                  | Root-coupled handle length, 44/44/52/68/108px by size; also controls target cross-size, value/mark-label placement and field-label clearance.                 |
+| `targetSize`                | `target-size`                  | 48px. Shared native target/control minimum, root end space and thumb centering; keep at least 48px for accessible targets.                                    |
+| `trackShape`                | `track-shape`                  | Outer track corners use system small/medium/large/extra-large (8/12/16/28px); inner handle-facing corners remain fixed 2px.                                   |
+| `handleThickness`           | `handle-thickness`             | 4px resting handle, both orientations. The track gap includes half this thickness.                                                                            |
+| `activeHandleThickness`     | `active-handle-thickness`      | 2px focused/pressed handle, both orientations. Native focus and existing primitive state select it.                                                           |
+| `handleGap`                 | `handle-gap`                   | 6px clearance from the resting handle edge to split track ends; coupled to resting thickness.                                                                 |
+| `markSize`                  | `mark-size`                    | 4px stop-dot width/height; centering uses the same effective size.                                                                                            |
+| `activeColor`               | `active-color`                 | System primary for active track and, absent `handleColor`, handle.                                                                                            |
+| `inactiveColor`             | `inactive-color`               | System secondaryContainer for inactive segments.                                                                                                              |
+| `activeMarkColor`           | `active-mark-color`            | System onPrimary for active stop dots.                                                                                                                        |
+| `inactiveMarkColor`         | `inactive-mark-color`          | System onSecondaryContainer for inactive stop dots.                                                                                                           |
+| `handleColor`               | `handle-color`                 | `activeColor`, then system primary.                                                                                                                           |
+| `disabledActiveColor`       | `disabled-active-color`        | `activeColor`, then 38% system onSurface for disabled active segments and handle.                                                                             |
+| `disabledInactiveColor`     | `disabled-inactive-color`      | `inactiveColor`, then 12% system onSurface for disabled inactive segments.                                                                                    |
+| `disabledActiveMarkColor`   | `disabled-active-mark-color`   | `activeMarkColor`, then system inverseOnSurface.                                                                                                              |
+| `disabledInactiveMarkColor` | `disabled-inactive-mark-color` | `inactiveMarkColor`, then system onSurface.                                                                                                                   |
+| `disabledHandleColor`       | `disabled-handle-color`        | `disabledActiveColor`, `handleColor`, `activeColor`, then 38% system onSurface.                                                                               |
+| `labelColor`                | `label-color`                  | System onSurface for the owned visible field label.                                                                                                           |
+| `labelGap`                  | `label-gap`                    | 8px compact field-label gap and readable clearance above a horizontal value pill.                                                                             |
+| `markLabelColor`            | `mark-label-color`             | System onSurfaceVariant for decorative mark labels.                                                                                                           |
+| `valueLabelContainerColor`  | `value-label-container-color`  | System inverseSurface for the value pill.                                                                                                                     |
+| `valueLabelColor`           | `value-label-color`            | System inverseOnSurface for value-pill text.                                                                                                                  |
+| `valueLabelFontFamily`      | `value-label-font-family`      | System labelLarge font family.                                                                                                                                |
+| `valueLabelFontSize`        | `value-label-font-size`        | System labelLarge font size.                                                                                                                                  |
+| `valueLabelLineHeight`      | `value-label-line-height`      | System labelLarge line-height; shared with the horizontal field-label clearance calculation.                                                                  |
+| `valueLabelFontWeight`      | `value-label-font-weight`      | System labelLarge font weight.                                                                                                                                |
+| `valueLabelLetterSpacing`   | `value-label-letter-spacing`   | System labelLarge letter spacing.                                                                                                                             |
+| `valueLabelMinBlockSize`    | `value-label-min-block-size`   | 44px minimum pill height; shared with clearance. The inline minimum remains 48px.                                                                             |
+| `valueLabelPaddingBlock`    | `value-label-padding-block`    | 8px per block edge, a single CSS length; shared with clearance.                                                                                               |
+| `valueLabelPaddingInline`   | `value-label-padding-inline`   | 12px per inline edge.                                                                                                                                         |
+| `valueLabelOffset`          | `value-label-offset`           | 12px from the handle end to the pill, both orientations; shared with horizontal clearance. The scale-origin offset remains 6px beyond the pill's facing edge. |
 
 Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
 Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+All parts are physical descendants of the root; there is no portal boundary. Set coupled dimension
+and value-label typography tokens on the root or an ancestor so reservation and visible content
+resolve the same values. Slot-only value-label token/CSS changes cannot resize a sibling field
+label's reservation, and remain the application's responsibility. Forced colors retain system
+contrast instead of ordinary color overrides. Size/icon container-query thresholds and animation
+samples stay implementation details, not independent geometry tokens.
 <!-- customization-contract:end -->

@@ -136,21 +136,58 @@ UNVERIFIED for the parent integration. No visual baselines were changed or appro
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `datePickerClasses` from the component's public entry or the package root.
+Documented before implementation, 2026-12-05. Import `datePickerClasses`, `DatePickerClassKey`,
+`datePickerTokens` and `DatePickerTokenKey` from the component entry or package root. All values are
+readonly literals; the [customization contract](../customization.md) defines cascade-layer ordering.
 
-| Key            | Stable class                   | Target and purpose                      |
-| -------------- | ------------------------------ | --------------------------------------- |
-| `textField`    | `md3e-DatePicker-textField`    | The corresponding semantic native slot. |
-| `popper`       | `md3e-DatePicker-popper`       | The corresponding semantic native slot. |
-| `dialog`       | `md3e-DatePicker-dialog`       | The corresponding semantic native slot. |
-| `toolbar`      | `md3e-DatePicker-toolbar`      | The corresponding semantic native slot. |
-| `actionBar`    | `md3e-DatePicker-actionBar`    | The corresponding semantic native slot. |
-| `calendarRoot` | `md3e-DatePicker-calendarRoot` | The corresponding semantic native slot. |
+| Key                                               | Stable class                                                                                      | Actual native target / condition                                                                       |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `root` / `field`                                  | `md3e-DatePicker-root` / `md3e-DatePicker-field`                                                  | Same existing outer DateEntry scope; both aliases are present.                                         |
+| `textField`                                       | `md3e-DatePicker-textField`                                                                       | Every actual TextField root, including the modal input view.                                           |
+| `clearButton` / `clearIcon`                       | `md3e-DatePicker-clearButton` / `md3e-DatePicker-clearIcon`                                       | Existing field clear button / decorative SVG, when available.                                          |
+| `openPickerButton` / `openPickerIcon`             | `md3e-DatePicker-openPickerButton` / `md3e-DatePicker-openPickerIcon`                             | Existing opener native button / decorative SVG.                                                        |
+| `popper` / `dialog`                               | `md3e-DatePicker-popper` / `md3e-DatePicker-dialog`                                               | Active docked positioner / modal portal-root div.                                                      |
+| `layout`                                          | `md3e-DatePicker-layout`                                                                          | Actual active popup paper, not an extra wrapper.                                                       |
+| `desktopPaper` / `mobilePaper`                    | `md3e-DatePicker-desktopPaper` / `md3e-DatePicker-mobilePaper`                                    | Same active paper as layout, according to resolved presentation.                                       |
+| `toolbar`                                         | `md3e-DatePicker-toolbar`                                                                         | Modal header.                                                                                          |
+| `toolbarLabel` / `headlineRow` / `headline`       | `md3e-DatePicker-toolbarLabel` / `md3e-DatePicker-headlineRow` / `md3e-DatePicker-headline`       | Existing modal title, headline row and headline text; CSS-only parts, not replacement slots.           |
+| `switchModeButton` / `switchModeIcon`             | `md3e-DatePicker-switchModeButton` / `md3e-DatePicker-switchModeIcon`                             | Modal mode-switch native button / decorative SVG.                                                      |
+| `content` / `inputView`                           | `md3e-DatePicker-content` / `md3e-DatePicker-inputView`                                           | Scroll/focus body / modal input-view wrapper, retaining native hidden/inert semantics.                 |
+| `actionBar` / `clearAction`                       | `md3e-DatePicker-actionBar` / `md3e-DatePicker-clearAction`                                       | Existing action row / its optional Clear Button root; clearAction is CSS-only.                         |
+| `calendarRoot`                                    | `md3e-DatePicker-calendarRoot`                                                                    | Embedded Calendar native root, alongside Calendar's own classes.                                       |
+| `fullWidth`                                       | `md3e-DatePicker-fullWidth`                                                                       | Outer entry only when DatePicker's own fullWidth is true; nested TextField overrides do not select it. |
+| `modal` / `docked`                                | `md3e-DatePicker-modal` / `md3e-DatePicker-docked`                                                | Active paper's resolved presentation, not merely the requested variant.                                |
+| `calendarMode` / `inputMode`                      | `md3e-DatePicker-calendarMode` / `md3e-DatePicker-inputMode`                                      | Active paper's resolved mode.                                                                          |
+| `fullScreen` / `weekNumbers` / `reduceAnimations` | `md3e-DatePicker-fullScreen` / `md3e-DatePicker-weekNumbers` / `md3e-DatePicker-reduceAnimations` | Paper when resolved fullscreen / calendar week numbers / explicit reduceAnimations applies.            |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+The field skin belongs to [TextField](text-field.md); field clear, opener and mode-switch skins
+belong to [IconButton](icon-button.md). Calendar, action Buttons, Divider and Typography retain
+their own public classes/tokens. No duplicate field or calendar token family is introduced.
+
+| Token key                           | CSS custom property                                                                | Existing fallback / scope                                                                                                                            |
+| ----------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `containerColor`                    | `--md-comp-date-picker-container-color`                                            | Active paper; legacy --md-date-picker-container-color, then surfaceContainerHigh.                                                                    |
+| `color`                             | `--md-comp-date-picker-color`                                                      | Paper foreground; onSurface.                                                                                                                         |
+| `containerShape`                    | `--md-comp-date-picker-container-shape`                                            | Paper corners; legacy --md-date-picker-container-shape, then system extra-large / 28px; fullscreen retains its zero-corner layout.                   |
+| `containerWidth`                    | `--md-comp-date-picker-container-width`                                            | Paper width; legacy --md-date-picker-container-width, then 360px, or 408px for calendar mode with week numbers. Fullscreen remains viewport-filling. |
+| `toolbarMinHeight`                  | `--md-comp-date-picker-toolbar-min-height`                                         | Modal header; legacy --md-date-picker-header-height, then 120px.                                                                                     |
+| `toolbarPadding`                    | `--md-comp-date-picker-toolbar-padding`                                            | Modal header; 16px 24px 12px.                                                                                                                        |
+| `headlineColor`                     | `--md-comp-date-picker-headline-color`                                             | Modal headline; general picker color, then legacy --md-date-picker-headline-color / onSurface.                                                       |
+| `labelColor`                        | `--md-comp-date-picker-label-color`                                                | Modal title; general picker color, then onSurfaceVariant.                                                                                            |
+| `headlineGap` / `headlineMinHeight` | `--md-comp-date-picker-headline-gap` / `--md-comp-date-picker-headline-min-height` | Existing headline row; 8px / 48px.                                                                                                                   |
+| `inputPadding`                      | `--md-comp-date-picker-input-padding`                                              | Modal input-view wrapper; 24px.                                                                                                                      |
+| `actionGap` / `actionPadding`       | `--md-comp-date-picker-action-gap` / `--md-comp-date-picker-action-padding`        | Existing action row; 8px / 8px 12px 12px.                                                                                                            |
+
+Explicit picker tokens precede delegated Dialog/Popover paper tokens, which precede composition
+fallbacks for the same color/shape/width property. Typography's public color/typography controls
+remain effective before picker title/headline composition defaults. No public defaults are declared
+inline or on descendants; all defaults are var() consumption fallbacks.
+
+Tokens follow physical DOM inheritance. A field-root token does not cross the Popover/Dialog portal.
+Place popup tokens on a shared physical theme/portal-container ancestor, or in the active
+desktopPaper/mobilePaper/layout class/style. Field-owner tokens belong on the entry root or its
+ancestor. The library does not copy computed variables between these scopes. Native replacements
+and both aliases retain their public classes and consumer className, refs and events. Compatibility
+data markers remain; structural selectors use semantic constants, while primitive/native state
+inputs and existing behavior queries retain their original meaning.
 <!-- customization-contract:end -->

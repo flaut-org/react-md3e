@@ -185,7 +185,30 @@ function componentCss(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [wyw(), componentCss()],
+  // Native light-dark(), :has(), logical geometry and spring linear() already require modern
+  // engines. Do not multiply every selector/transition for obsolete engines that cannot run the
+  // theme contract. Explicit WebKit-only tap/text-fill properties remain authored and retained.
+  plugins: [wyw({ prefixer: false }), componentCss()],
+  css: {
+    postcss: {
+      plugins: [
+        {
+          postcssPlugin: 'react-md3e-cascade-layer',
+          OnceExit(root, { postcss }) {
+            // Run before Vite hashes/emits the canonical assets, not in generateBundle: changing
+            // an already named asset would reuse an immutable URL for different CSS content.
+            // Wrapping the original AST preserves rule locations and works for every CSS entry.
+            const nodes = [...root.nodes];
+            const layer = postcss.atRule({ name: 'layer', params: 'md3e' });
+
+            root.removeAll();
+            layer.append(nodes);
+            root.append(layer);
+          },
+        },
+      ],
+    },
+  },
   build: {
     outDir: fileURLToPath(new URL('./packages/react-md3e/dist/', import.meta.url)),
     emptyOutDir: false,

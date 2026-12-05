@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { skeletonClasses } from '../skeleton.classes';
+import { skeletonTokens } from '../skeleton.tokens';
 
 test('placeholders are decorative, size preserving and remove descendants from focus', async ({ page }) => {
   await page.goto('/essentials');
@@ -52,4 +54,112 @@ test('Skeleton arrives styled without JavaScript and honors reduced motion and f
   ).toBe('none');
   await page.emulateMedia({ forcedColors: 'active' });
   await expect(page.getByTestId('skeletons').locator('[data-md3-skeleton]').first()).toHaveCSS('outline-width', '1px');
+});
+
+test('SK-CSS-04 ancestor controls reach every root and child-sized roots retain local token precedence', async ({
+  page,
+}) => {
+  await page.goto('/essentials');
+
+  const region = page.getByTestId('skeletons');
+  const roots = region.locator(`.${skeletonClasses.root}`);
+
+  await expect(roots).toHaveCount(4);
+  await region.evaluate((node, tokens) => {
+    node.style.setProperty(tokens.containerColor, 'rgb(20, 30, 40)');
+    node.style.setProperty(tokens.borderRadius, '19px');
+    node.style.setProperty(tokens.blockSize, '72px');
+  }, skeletonTokens);
+
+  for (const root of await roots.all()) {
+    await expect(root).toHaveCSS('background-color', 'rgb(20, 30, 40)');
+    await expect(root).toHaveCSS('border-radius', '19px');
+    expect(
+      await root.evaluate((node, token) => node.style.getPropertyValue(token), skeletonTokens.containerColor),
+    ).toBe('');
+  }
+
+  await expect(roots.nth(0)).toHaveCSS('height', '24px');
+  await expect(roots.nth(1)).toHaveCSS('height', '80px');
+  await expect(roots.nth(2)).toHaveCSS('height', '48px');
+
+  const childSized = page.getByTestId('inert-skeleton');
+
+  await expect(childSized).toHaveCSS('height', '72px');
+  await expect(childSized.locator('button')).toHaveCSS('visibility', 'hidden');
+  await childSized.evaluate((node, tokens) => {
+    node.style.setProperty(tokens.containerColor, 'rgb(80, 90, 100)');
+    node.style.setProperty(tokens.borderRadius, '23px');
+    node.style.setProperty(tokens.blockSize, '96px');
+  }, skeletonTokens);
+  await expect(childSized).toHaveCSS('background-color', 'rgb(80, 90, 100)');
+  await expect(childSized).toHaveCSS('border-radius', '23px');
+  await expect(childSized).toHaveCSS('height', '96px');
+  await expect(roots.nth(0)).toHaveCSS('background-color', 'rgb(20, 30, 40)');
+});
+
+test('SK-CSS-04/06 wave tint and cycle controls inherit without enabling false or reduced animation', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/essentials');
+
+  const region = page.getByTestId('skeletons');
+  const pulse = region.locator(`.${skeletonClasses.pulse}`).first();
+  const wave = region.locator(`.${skeletonClasses.wave}`);
+  const unanimated = region.locator(`.${skeletonClasses.circular}`);
+
+  await region.evaluate((node, tokens) => {
+    node.style.setProperty(tokens.waveColor, 'rgb(30, 60, 90)');
+    node.style.setProperty(tokens.animationDuration, '3s');
+  }, skeletonTokens);
+  await expect(pulse).toHaveCSS('animation-duration', '3s');
+  await expect(unanimated).toHaveCSS('animation-name', 'none');
+
+  const waveStyle = await wave.evaluate((node) => {
+    const style = getComputedStyle(node, '::after');
+
+    return { background: style.backgroundImage, duration: style.animationDuration, animation: style.animationName };
+  });
+
+  expect(waveStyle.background).toContain('rgb(30, 60, 90)');
+  expect(waveStyle.duration).toBe('3s');
+  expect(waveStyle.animation).not.toBe('none');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(pulse).toHaveCSS('animation-name', 'none');
+  expect(await wave.evaluate((node) => getComputedStyle(node, '::after').animationName)).toBe('none');
+});
+
+test('SK-CSS-07 one ordinary consumer class wins before or after library styles', async ({ page }) => {
+  await page.goto('/essentials');
+
+  const roots = page.getByTestId('skeletons').locator(`.${skeletonClasses.root}`);
+
+  await roots.evaluateAll((nodes) => {
+    for (const node of nodes) {
+      node.classList.add('skeleton-consumer');
+    }
+  });
+
+  for (const before of [true, false]) {
+    await page.evaluate((prepend) => {
+      const style = document.createElement('style');
+
+      style.dataset.skeletonConsumer = '';
+      style.textContent = '.skeleton-consumer { background-color: rgb(120, 30, 80); border-radius: 27px; }';
+
+      if (prepend) {
+        document.head.prepend(style);
+      } else {
+        document.head.append(style);
+      }
+    }, before);
+
+    for (const root of await roots.all()) {
+      await expect(root).toHaveCSS('background-color', 'rgb(120, 30, 80)');
+      await expect(root).toHaveCSS('border-radius', '27px');
+    }
+
+    await page.locator('style[data-skeleton-consumer]').evaluate((node) => node.remove());
+  }
 });

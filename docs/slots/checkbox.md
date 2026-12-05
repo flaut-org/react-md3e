@@ -96,19 +96,63 @@ independent QA; those checks remain UNVERIFIED until their actual evidence is re
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `checkboxClasses` from the component's public entry or the package root.
+Import `checkboxClasses`, `CheckboxClassKey`, `checkboxTokens` and `CheckboxTokenKey` from
+`@flaut-travel/react-md3e/checkbox` or the package root. The [customization contract](../customization.md)
+defines cascade layers, physical inheritance and public-token precedence. Classes merge with the
+compiled skin and consumer slot classes on the actual native nodes, including replacements.
 
-| Key         | Stable class              | Target and purpose                                                 |
-| ----------- | ------------------------- | ------------------------------------------------------------------ |
-| `root`      | `md3e-Checkbox-root`      | slots.root; native span props or live owner-state callback         |
-| `input`     | `md3e-Checkbox-input`     | Restricted static slotProps.input; no replacement in Base UI 1.9   |
-| `indicator` | `md3e-Checkbox-indicator` | MD3 extension: slots.indicator; native span props or live callback |
-| `ripple`    | `md3e-Checkbox-ripple`    | MD3 extension: slots.ripple; native span props or live callback    |
+| Key             | Stable class                  | Native target / condition                                              |
+| --------------- | ----------------------------- | ---------------------------------------------------------------------- |
+| `root`          | `md3e-Checkbox-root`          | Visible `slots.root` control.                                          |
+| `indicator`     | `md3e-Checkbox-indicator`     | Decorative box/check/mixed `slots.indicator`.                          |
+| `ripple`        | `md3e-Checkbox-ripple`        | Decorative `slots.ripple` press-feedback surface.                      |
+| `checked`       | `md3e-Checkbox-checked`       | Root when Base UI reports checked and not indeterminate.               |
+| `indeterminate` | `md3e-Checkbox-indeterminate` | Root when Base UI reports indeterminate; supersedes the checked class. |
+| `disabled`      | `md3e-Checkbox-disabled`      | Root when Base UI reports effective disabled, including field context. |
+| `readOnly`      | `md3e-Checkbox-readOnly`      | Root when Base UI reports readOnly.                                    |
+| `error`         | `md3e-Checkbox-error`         | Root when the own `error` prop is true.                                |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+There is deliberately no `input` class key: Base UI 1.9 creates its hidden sibling input outside
+the root render callback and provides no input class/render route. Native input settings, registered
+refs and form behavior remain supported through the existing API. No DOM mutation adds a class.
+Uncontrolled state classes come from Base UI's live render state, not the `checked` prop. Focus,
+hover and press remain CSS predicates; native/ARIA and primitive state attributes stay intact.
+
+### Component tokens
+
+All identifiers below have the prefix `--md-comp-checkbox-`. Token values are consumed through
+`var()` fallbacks, never declared as public defaults. Put tokens on the visible root or a physical
+ancestor; root tokens inherit to the indicator and ripple. No portal is involved. Dimension values
+need CSS units; state-layer opacities are unitless. Specific public tokens precede general public
+tokens, then matching private composition defaults, then the exact system/literal fallback.
+
+| Key                        | Identifier suffix             | Control / fallback                                                             |
+| -------------------------- | ----------------------------- | ------------------------------------------------------------------------------ |
+| `touchTargetSize`          | `touch-target-size`           | Both root dimensions; `48px`.                                                  |
+| `stateLayerInset`          | `state-layer-inset`           | Shared state-layer and ripple inset; `4px` (40px at default target).           |
+| `indicatorSize`            | `indicator-size`              | Both box dimensions; `18px`; the SVG mark scales with the box.                 |
+| `indicatorBorderRadius`    | `indicator-border-radius`     | Box corner radius; `2px`.                                                      |
+| `indicatorOutlineWidth`    | `indicator-outline-width`     | Box outline width; `2px`.                                                      |
+| `indicatorColor`           | `indicator-color`             | General outline/selected box color; resting `onSurfaceVariant`.                |
+| `selectedIndicatorColor`   | `selected-indicator-color`    | Selected box; general indicator color, then `primary`.                         |
+| `errorIndicatorColor`      | `error-indicator-color`       | Error outline/selected box; general indicator color, then `error`.             |
+| `disabledIndicatorColor`   | `disabled-indicator-color`    | Disabled outline/selected box; general indicator color, then onSurface at 38%. |
+| `markColor`                | `mark-color`                  | Selected check/mixed mark; `onPrimary`.                                        |
+| `errorMarkColor`           | `error-mark-color`            | Error mark; general mark color, then `onError`.                                |
+| `disabledMarkColor`        | `disabled-mark-color`         | Disabled mark; general mark color, then `surface`.                             |
+| `stateLayerColor`          | `state-layer-color`           | General root/ripple/hover color; resting `onSurface`.                          |
+| `selectedStateLayerColor`  | `selected-state-layer-color`  | Checked/mixed state layer; general state-layer color, then `primary`.          |
+| `errorStateLayerColor`     | `error-state-layer-color`     | Error state layer; general state-layer color, then `error`.                    |
+| `hoverStateLayerOpacity`   | `hover-state-layer-opacity`   | Enabled hover overlay; `0.08`.                                                 |
+| `pressedStateLayerOpacity` | `pressed-state-layer-opacity` | Enabled fallback press overlay; `0.1`.                                         |
+| `focusOutlineColor`        | `focus-outline-color`         | Keyboard outline; `secondary`.                                                 |
+| `focusOutlineWidth`        | `focus-outline-width`         | Keyboard outline width; `3px`.                                                 |
+| `focusOutlineOffset`       | `focus-outline-offset`        | Keyboard outline offset; `-3px`.                                               |
+
+Disabled indicator/mark tokens win over selected/error tokens when those states coexist; each
+disabled-specific token still falls back to its general token. ReadOnly keeps the current visual
+state but suppresses activation/ripple/hover. Forced colors deliberately retain system indicator
+and focus colors instead of component color overrides. Reduced motion keeps geometry and state
+semantics while disabling transitions/ripple. Existing shared SelectionIndicator drawing remains
+the visual implementation; Checkbox's own class selectors apply only its documented design controls.
 <!-- customization-contract:end -->

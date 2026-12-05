@@ -6,6 +6,7 @@ import type { ElementType } from 'react';
 import { renderSlotElement } from '../../../internal/slots/render-slot-element';
 import { Chip } from '../../chip/chip.component';
 import type { AutocompleteChipSlotProps } from '../autocomplete.types';
+import { autocompleteClasses } from '../autocomplete.classes';
 
 export function AutocompleteChip({
   label,
@@ -38,6 +39,7 @@ export function AutocompleteChip({
   return (
     <Combobox.Chip
       {...nativeProps}
+      className={[autocompleteClasses.chip, nativeProps.className].filter(Boolean).join(' ')}
       aria-label={nativeProps['aria-label'] ?? label}
       tabIndex={-1}
       render={(props, state) =>

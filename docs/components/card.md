@@ -165,49 +165,104 @@ web adaptations; Shape's separate derived geometry has its own Apache-2.0 proven
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### Card
 
-Export: `cardClasses`. [Complete slot and class contract](../slots/card.md).
+Export: `cardClasses`. [Authoritative slot and class contract](../slots/card.md).
 
-| Key    | Stable class     | Target and purpose                                                           |
-| ------ | ---------------- | ---------------------------------------------------------------------------- |
-| `root` | `md3e-Card-root` | The component-owned native root; exact forwarding follows the slot contract. |
+| Key        | Stable class         | Target, state or fallback                                                |
+| ---------- | -------------------- | ------------------------------------------------------------------------ |
+| `root`     | `md3e-Card-root`     | Actual native Surface container; no extra Card wrapper.                  |
+| `filled`   | `md3e-Card-filled`   | Root when variant=filled, including the default.                         |
+| `elevated` | `md3e-Card-elevated` | Root when variant=elevated; Surface's underlying variant remains filled. |
+| `outlined` | `md3e-Card-outlined` | Root when variant=outlined.                                              |
+| `dragged`  | `md3e-Card-dragged`  | Root only while the controlled dragged prop is true.                     |
+
+Export: `cardTokens`.
+
+| Key                        | CSS custom property                          | Target, state or fallback                                                                                                                                                       |
+| -------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disabledContainerColor`   | `--md-comp-card-disabled-container-color`    | Background inherited privately by a disabled primary action: surfaceContainerHighest for filled; surface for elevated/outlined. Does not disable Card or sibling controls.      |
+| `focusOutlineColor`        | `--md-comp-card-focus-outline-color`         | Outlined Card border while a direct enabled primary action is focus-visible; then Surface outlineColor, then onSurface. The action's inset focus ring remains separately owned. |
+| `hoverBoxShadow`           | `--md-comp-card-hover-box-shadow`            | Shadow while a direct enabled primary action is hovered and not focus-visible. Filled/outlined fall back to delegated Surface level1 shadow; elevated falls back to level2.     |
+| `elevatedHoverBoxShadow`   | `--md-comp-card-elevated-hover-box-shadow`   | Elevated-only hover shadow, then hoverBoxShadow, then delegated Surface level2 shadow.                                                                                          |
+| `draggedBoxShadow`         | `--md-comp-card-dragged-box-shadow`          | Controlled dragged shadow for filled/outlined; then delegated Surface level3 shadow. Also acts as the general elevated dragged override.                                        |
+| `elevatedDraggedBoxShadow` | `--md-comp-card-elevated-dragged-box-shadow` | Elevated-only dragged shadow, then draggedBoxShadow, then delegated Surface level4 shadow.                                                                                      |
 
 ### CardContent
 
-Export: `cardContentClasses`. [Complete slot and class contract](../slots/card-content.md).
+Export: `cardContentClasses`. [Authoritative slot and class contract](../slots/card-content.md).
 
-| Key    | Stable class            | Target and purpose                                                    |
-| ------ | ----------------------- | --------------------------------------------------------------------- |
-| `root` | `md3e-CardContent-root` | Existing card body wrapper with extracted padding and wrapping styles |
+| Key    | Stable class            | Target, state or fallback                                                                                          |
+| ------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `root` | `md3e-CardContent-root` | Actual native body root, including forwarding/registered replacements; private and consumer classes remain merged. |
+
+Export: `cardContentTokens`.
+
+| Key             | CSS custom property                     | Target, state or fallback                                                                            |
+| --------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `paddingBlock`  | `--md-comp-card-content-padding-block`  | Root logical block padding; `16px` on both block edges. Accepts CSS one/two-value logical padding.   |
+| `paddingInline` | `--md-comp-card-content-padding-inline` | Root logical inline padding; `16px` on both inline edges. Accepts CSS one/two-value logical padding. |
 
 ### CardActions
 
-Export: `cardActionsClasses`. [Complete slot and class contract](../slots/card-actions.md).
+Export: `cardActionsClasses`. [Authoritative slot and class contract](../slots/card-actions.md).
 
-| Key    | Stable class            | Target and purpose                                                |
-| ------ | ----------------------- | ----------------------------------------------------------------- |
-| `root` | `md3e-CardActions-root` | Passive wrapping action container; children remain owner-rendered |
+| Key              | Stable class                      | Target, state or fallback                                                                                        |
+| ---------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `root`           | `md3e-CardActions-root`           | Actual native wrapping action container, including replacement roots; private and consumer classes merge.        |
+| `disableSpacing` | `md3e-CardActions-disableSpacing` | Same root only when `disableSpacing` is true; defaults the inter-action gap to zero, preserving token overrides. |
+
+Export: `cardActionsTokens`.
+
+| Key              | CSS custom property                      | Target, state or fallback                                                                      |
+| ---------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `padding`        | `--md-comp-card-actions-padding`         | Root padding shorthand; `16px`. Accepts ordinary CSS padding values.                           |
+| `gap`            | `--md-comp-card-actions-gap`             | Root wrapping flex gap in both spacing states; `8px`, or `0px` while `disableSpacing` is true. |
+| `alignItems`     | `--md-comp-card-actions-align-items`     | Root cross-axis alignment; `center`.                                                           |
+| `justifyContent` | `--md-comp-card-actions-justify-content` | Root main-axis alignment; `flex-end`, which remains trailing in RTL.                           |
 
 ### CardMedia
 
-Export: `cardMediaClasses`. [Complete slot and class contract](../slots/card-media.md).
+Export: `cardMediaClasses`. [Authoritative slot and class contract](../slots/card-media.md).
 
-| Key    | Stable class          | Target and purpose                                                           |
-| ------ | --------------------- | ---------------------------------------------------------------------------- |
-| `root` | `md3e-CardMedia-root` | The component-owned native root; exact forwarding follows the slot contract. |
+| Key    | Stable class          | Target, state or fallback                                                                                               |
+| ------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `root` | `md3e-CardMedia-root` | Actual native image, including forwarding and registered replacement roots; private and consumer classes remain merged. |
+
+Export: `cardMediaTokens`.
+
+| Key         | CSS custom property               | Target, state or fallback            |
+| ----------- | --------------------------------- | ------------------------------------ |
+| `width`     | `--md-comp-card-media-width`      | Logical inline size; `100%`.         |
+| `maxWidth`  | `--md-comp-card-media-max-width`  | Logical maximum inline size; `100%`. |
+| `objectFit` | `--md-comp-card-media-object-fit` | Native image object fit; `cover`.    |
 
 ### CardActionArea
 
-Export: `cardActionAreaClasses`. [Complete slot and class contract](../slots/card-action-area.md).
+Export: `cardActionAreaClasses`. [Authoritative slot and class contract](../slots/card-action-area.md).
 
-| Key      | Stable class                 | Target and purpose                                   |
-| -------- | ---------------------------- | ---------------------------------------------------- |
-| `root`   | `md3e-CardActionArea-root`   | The actual primary action; no extra host wrapper     |
-| `ripple` | `md3e-CardActionArea-ripple` | Existing decorative ripple surface inside the action |
+| Key      | Stable class                 | Target, state or fallback                                                                                               |
+| -------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `root`   | `md3e-CardActionArea-root`   | Actual native button or anchor, including forwarding/registered replacements; also owns the state-layer pseudo-element. |
+| `ripple` | `md3e-CardActionArea-ripple` | Decorative native ripple surface inside either branch, including replacements; no additional wrapper.                   |
+
+Export: `cardActionAreaTokens`.
+
+| Key                        | CSS custom property                                      | Target, state or fallback                                                                                                     |
+| -------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `minHeight`                | `--md-comp-card-action-area-min-height`                  | Root logical minimum block size; `48px`. Content may grow taller.                                                             |
+| `stateLayerColor`          | `--md-comp-card-action-area-state-layer-color`           | Root `::before` background for hover/focus/press; system `onSurface`.                                                         |
+| `hoverStateLayerOpacity`   | `--md-comp-card-action-area-hover-state-layer-opacity`   | Enabled, hovered, non-focus-visible state layer on hover-capable devices; `0.08`.                                             |
+| `focusStateLayerOpacity`   | `--md-comp-card-action-area-focus-state-layer-opacity`   | Focus-visible state layer; `0.1`. A simultaneous active state without ripple ink uses the pressed opacity.                    |
+| `pressedStateLayerOpacity` | `--md-comp-card-action-area-pressed-state-layer-opacity` | Active state layer while no ripple ink exists; `0.1`. Disabled always suppresses the layer.                                   |
+| `focusOutlineColor`        | `--md-comp-card-action-area-focus-outline-color`         | Inset focus-visible outline; system `secondary`. Forced colors uses `Highlight`.                                              |
+| `focusOutlineWidth`        | `--md-comp-card-action-area-focus-outline-width`         | Focus-visible outline width; `3px`. Its negative offset consumes the same width, keeping the ring inside the area.            |
+| `disabledContainerColor`   | `--md-comp-card-action-area-disabled-container-color`    | Disabled root background; inherited private `--_card-disabled-background` from Card. No standalone public default is written. |
+| `disabledColor`            | `--md-comp-card-action-area-disabled-color`              | Disabled root foreground; system `onSurface` at 38% mixed with transparent. Forced colors uses `GrayText`.                    |
+| `disabledMediaOpacity`     | `--md-comp-card-action-area-disabled-media-opacity`      | Descendant CardMedia opacity while the action is disabled; `0.38`. Does not dim independent sibling actions.                  |
 
 <!-- customization-contract:end -->

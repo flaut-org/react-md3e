@@ -10,6 +10,8 @@ import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { SelectionIndicator } from '../selection-indicator/selection-indicator.component';
+import { checkboxClasses } from './checkbox.classes';
+import { checkboxRoot } from './checkbox.styles';
 import type { CheckboxOwnerState, CheckboxProps } from './checkbox.types';
 
 export function Checkbox({
@@ -48,7 +50,20 @@ export function Checkbox({
       form={form ?? input?.form}
       id={input?.id}
       inputRef={mergeSlotRefs(inputRef, input?.ref)}
-      className={selectionControl}
+      className={(state) =>
+        [
+          selectionControl,
+          checkboxRoot,
+          checkboxClasses.root,
+          !state.indeterminate && state.checked && checkboxClasses.checked,
+          state.indeterminate && checkboxClasses.indeterminate,
+          state.disabled && checkboxClasses.disabled,
+          state.readOnly && checkboxClasses.readOnly,
+          error && checkboxClasses.error,
+        ]
+          .filter(Boolean)
+          .join(' ')
+      }
       onCheckedChange={(nextChecked, details) => {
         onChange?.(details.event, nextChecked);
 
@@ -99,7 +114,10 @@ export function Checkbox({
             'data-required': state.required ? '' : undefined,
           },
           createSlotElement(slots.ripple ?? 'span', {
-            ...mergeSlotProps<'span'>({ className: [rippleSurface, selectionRipple].join(' ') }, rippleSlotProps),
+            ...mergeSlotProps<'span'>(
+              { className: [rippleSurface, selectionRipple, checkboxClasses.ripple].join(' ') },
+              rippleSlotProps,
+            ),
             'ref': mergeSlotRefs(rippleRef, rippleSlotProps?.ref),
             'aria-hidden': true,
           }),
@@ -110,7 +128,7 @@ export function Checkbox({
             disabled={state.disabled}
             error={error}
             root={slots.indicator}
-            rootProps={indicatorSlotProps}
+            rootProps={mergeSlotProps<'span'>({ className: checkboxClasses.indicator }, indicatorSlotProps)}
           />,
         );
       }}

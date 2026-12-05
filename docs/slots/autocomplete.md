@@ -123,23 +123,117 @@ unexecuted browsers are not claimed.
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `autocompleteClasses` from the component's public entry or the package root.
+Read [the accepted customization contract](../customization.md). The following semantic class and
+token API is documented before implementation; generated hashes and diagnostic data markers are
+not consumer selectors. Imports are available from `/autocomplete` or the package root.
 
-| Key              | Stable class                       | Target and purpose                                                                                                                                          |
-| ---------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `root`           | `md3e-Autocomplete-root`           | Outer field wrapper. Native id, class/style, direction, events and ref.                                                                                     |
-| `listbox`        | `md3e-Autocomplete-listbox`        | Option collection; native classes/style, ARIA label, events and ref. Base UI retains the listbox role, generated id, virtual focus and option registration. |
-| `paper`          | `md3e-Autocomplete-paper`          | Popup surface. Retains compiled MD3 Menu classes, structural data, motion and Base UI popup/focus lifecycle.                                                |
-| `popper`         | `md3e-Autocomplete-popper`         | Positioned popup wrapper; native decorations/ref. Field anchoring, 4px offset, alignment and collision handling stay internal.                              |
-| `clearIndicator` | `md3e-Autocomplete-clearIndicator` | Clear-selection action, with native props/ref and consumer-first handlers.                                                                                  |
-| `popupIndicator` | `md3e-Autocomplete-popupIndicator` | Popup toggle, with native props/ref and consumer-first handlers. Default accessible label follows open/closed state.                                        |
-| `chip`           | `md3e-Autocomplete-chip`           | Replaces the complete selected-value presentation. Native props decorate its actual root; supported Chip own props are described below.                     |
-| `status`         | `md3e-Autocomplete-status`         | Message presentation inside Combobox.Empty; native decorations/ref. The persistent Base UI parent retains the polite atomic live region.                    |
+### `autocompleteClasses` / `AutocompleteClassKey`
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+| Key                  | Stable class                           | Native target / condition                                                         |
+| -------------------- | -------------------------------------- | --------------------------------------------------------------------------------- |
+| `root`               | `md3e-Autocomplete-root`               | Outer native field wrapper.                                                       |
+| `listbox`            | `md3e-Autocomplete-listbox`            | Base UI native listbox collection.                                                |
+| `paper`              | `md3e-Autocomplete-paper`              | Actual popup surface, including replacement surfaces.                             |
+| `popper`             | `md3e-Autocomplete-popper`             | Positioned popup native wrapper.                                                  |
+| `clearIndicator`     | `md3e-Autocomplete-clearIndicator`     | Actual clear button or its compatible replacement.                                |
+| `popupIndicator`     | `md3e-Autocomplete-popupIndicator`     | Actual popup toggle button or its replacement.                                    |
+| `chip`               | `md3e-Autocomplete-chip`               | Actual selected Chip root, including complete replacements.                       |
+| `status`             | `md3e-Autocomplete-status`             | Inner empty/loading message inside the persistent announcing parent.              |
+| `input`              | `md3e-Autocomplete-input`              | Actual native Combobox input supplied through the TextField adapter.              |
+| `option`             | `md3e-Autocomplete-option`             | Actual option native root, including renderOption output forwarding native props. |
+| `optionBody`         | `md3e-Autocomplete-optionBody`         | Existing motion-compensated body around option content.                           |
+| `statusBody`         | `md3e-Autocomplete-statusBody`         | Existing motion-compensated status text body.                                     |
+| `actionIcon`         | `md3e-Autocomplete-actionIcon`         | Owned SVG inside clear and popup controls.                                        |
+| `multiple`           | `md3e-Autocomplete-multiple`           | Outer root when multiple selection is enabled.                                    |
+| `fullWidth`          | `md3e-Autocomplete-fullWidth`          | Outer root for full-width layout.                                                 |
+| `disabled`           | `md3e-Autocomplete-disabled`           | Outer root when disabled.                                                         |
+| `readOnly`           | `md3e-Autocomplete-readOnly`           | Outer root when read-only.                                                        |
+| `open`               | `md3e-Autocomplete-open`               | Outer root while effective popup state is open.                                   |
+| `loading`            | `md3e-Autocomplete-loading`            | Outer root while loading.                                                         |
+| `optionSelected`     | `md3e-Autocomplete-optionSelected`     | Option root when Base UI reports selection.                                       |
+| `optionDisabled`     | `md3e-Autocomplete-optionDisabled`     | Option root when disabled.                                                        |
+| `optionFocusVisible` | `md3e-Autocomplete-optionFocusVisible` | Option root while keyboard-highlighted with the existing focus-visible state.     |
+
+Browser/primitive highlighted, selected, starting/ending and focus attributes remain valid internal
+state inputs. Their presence does not require a new React styling state. Input styling is still
+owned by TextField: Autocomplete exposes no competing input slot, only its adapter's native hook.
+
+### `autocompleteTokens` / `AutocompleteTokenKey`
+
+All token values are CSS custom-property names; exact existing MD3 values remain fallback defaults.
+No public override defaults are written inline or redeclared on descendants. Forced colors use
+system foreground/background colors and preserve usable focus.
+
+| Key                                   | CSS custom property                                               | Control / default                                                                |
+| ------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `width`                               | `--md-comp-autocomplete-width`                                    | Outer field width (280px).                                                       |
+| `multipleGap`                         | `--md-comp-autocomplete-multiple-gap`                             | Multiple-selection container gap (8px).                                          |
+| `multiplePaddingBlock`                | `--md-comp-autocomplete-multiple-padding-block`                   | Multiple-selection container block padding (8px).                                |
+| `multipleLabelInsetInlineStart`       | `--md-comp-autocomplete-multiple-label-inset-inline-start`        | Multiple outlined label start inset (16px).                                      |
+| `multipleFilledLabelInsetInlineStart` | `--md-comp-autocomplete-multiple-filled-label-inset-inline-start` | Multiple filled label start inset (52px).                                        |
+| `multipleInputMinWidth`               | `--md-comp-autocomplete-multiple-input-min-width`                 | Multiple input basis and width (64px).                                           |
+| `multipleInputPaddingBlock`           | `--md-comp-autocomplete-multiple-input-padding-block`             | Multiple input block padding (8px).                                              |
+| `popupZIndex`                         | `--md-comp-autocomplete-popup-z-index`                            | Positioner stack level (1400).                                                   |
+| `popupWidth`                          | `--md-comp-autocomplete-popup-width`                              | Positioner width (anchor width).                                                 |
+| `popupMaxWidth`                       | `--md-comp-autocomplete-popup-max-width`                          | Positioner width limit (available width).                                        |
+| `popupMaxHeight`                      | `--md-comp-autocomplete-popup-max-height`                         | Surface block limit (min(480px, available height)).                              |
+| `popupPadding`                        | `--md-comp-autocomplete-popup-padding`                            | Surface padding (4px).                                                           |
+| `popupBorderRadius`                   | `--md-comp-autocomplete-popup-border-radius`                      | Surface and coupled first/last item corner source (system large corner).         |
+| `popupBoxShadow`                      | `--md-comp-autocomplete-popup-box-shadow`                         | Surface shadow (existing elevation 3).                                           |
+| `popupContainerColor`                 | `--md-comp-autocomplete-popup-container-color`                    | Surface fill (surfaceContainerLow).                                              |
+| `popupLabelColor`                     | `--md-comp-autocomplete-popup-label-color`                        | Ordinary option label color (onSurface).                                         |
+| `popupIconColor`                      | `--md-comp-autocomplete-popup-icon-color`                         | Ordinary option leading icon color (onSurfaceVariant).                           |
+| `popupSupportingTextColor`            | `--md-comp-autocomplete-popup-supporting-text-color`              | Option/supporting color (onSurfaceVariant).                                      |
+| `popupSelectedContainerColor`         | `--md-comp-autocomplete-popup-selected-container-color`           | Selected option fill (tertiaryContainer).                                        |
+| `popupSelectedLabelColor`             | `--md-comp-autocomplete-popup-selected-label-color`               | Selected option label/icon/support color (onTertiaryContainer).                  |
+| `popupDisabledColor`                  | `--md-comp-autocomplete-popup-disabled-color`                     | Disabled foreground source (onSurface, then existing 38% blend).                 |
+| `listboxGap`                          | `--md-comp-autocomplete-listbox-gap`                              | Listbox option gap (2px).                                                        |
+| `optionMinHeight`                     | `--md-comp-autocomplete-option-min-height`                        | Option minimum block size (48px).                                                |
+| `optionPaddingBlock`                  | `--md-comp-autocomplete-option-padding-block`                     | Option block padding (8px).                                                      |
+| `optionPaddingInline`                 | `--md-comp-autocomplete-option-padding-inline`                    | Option inline padding (16px).                                                    |
+| `optionGap`                           | `--md-comp-autocomplete-option-gap`                               | Option/body content gap (12px).                                                  |
+| `optionBorderRadius`                  | `--md-comp-autocomplete-option-border-radius`                     | Ordinary option corner (system extra-small).                                     |
+| `optionSelectedBorderRadius`          | `--md-comp-autocomplete-option-selected-border-radius`            | Selected option corner; falls back to general option radius, then system medium. |
+| `statusFontFamily`                    | `--md-comp-autocomplete-status-font-family`                       | Status bodyMedium font family.                                                   |
+| `statusFontSize`                      | `--md-comp-autocomplete-status-font-size`                         | Status bodyMedium font size.                                                     |
+| `statusLineHeight`                    | `--md-comp-autocomplete-status-line-height`                       | Status bodyMedium line height.                                                   |
+| `statusFontWeight`                    | `--md-comp-autocomplete-status-font-weight`                       | Status bodyMedium weight.                                                        |
+| `statusLetterSpacing`                 | `--md-comp-autocomplete-status-letter-spacing`                    | Status bodyMedium tracking.                                                      |
+| `statusPadding`                       | `--md-comp-autocomplete-status-padding`                           | Status padding (16px).                                                           |
+| `statusColor`                         | `--md-comp-autocomplete-status-color`                             | Status color (surface supporting color).                                         |
+| `indicatorSize`                       | `--md-comp-autocomplete-indicator-size`                           | Clear/toggle hit target size (48px).                                             |
+| `indicatorIconSize`                   | `--md-comp-autocomplete-indicator-icon-size`                      | Owned indicator SVG size (24px).                                                 |
+| `indicatorColor`                      | `--md-comp-autocomplete-indicator-color`                          | Indicator foreground (onSurfaceVariant).                                         |
+| `indicatorBorderRadius`               | `--md-comp-autocomplete-indicator-border-radius`                  | Indicator state-layer corner (50%).                                              |
+| `indicatorStateInset`                 | `--md-comp-autocomplete-indicator-state-inset`                    | State-layer inset (4px).                                                         |
+| `indicatorFocusRingColor`             | `--md-comp-autocomplete-indicator-focus-ring-color`               | Focus ring foreground (secondary).                                               |
+| `indicatorDisabledOpacity`            | `--md-comp-autocomplete-indicator-disabled-opacity`               | Disabled opacity (0.38).                                                         |
+| `indicatorHoverOpacity`               | `--md-comp-autocomplete-indicator-hover-opacity`                  | Hover state opacity (0.08).                                                      |
+| `indicatorFocusOpacity`               | `--md-comp-autocomplete-indicator-focus-opacity`                  | Keyboard focus state opacity (0.1).                                              |
+| `indicatorPressedOpacity`             | `--md-comp-autocomplete-indicator-pressed-opacity`                | Pressed state opacity (0.1).                                                     |
+
+The width token remains effective with fullWidth; without an override, fullWidth still uses 100%.
+Field/multiple/indicator tokens inherit from the outer root or an ancestor. **Popup/listbox/option/
+status tokens belong to the popup DOM scope**: declare them on the nearest theme/custom portal
+container (a common ancestor), or through paper/popper slot styles. The default portal is not a
+descendant of the outer field root; CSS class-defined values on that root cannot cross the portal.
+The library does not copy computed styles with JavaScript. Explicitly choose a descendant custom
+container when that relationship is required. `popupBorderRadius` feeds the existing private menu
+radius channel, preserving coupled edge-item geometry; option-selected radius falls back to general
+radius when supplied. Shared Menu/Chip implementations are not changed by Autocomplete overrides.
+
+```css
+@layer reset, md3e, app;
+@layer app {
+  .search-scope {
+    --md-comp-autocomplete-popup-container-color: ivory;
+    --md-comp-autocomplete-listbox-gap: 6px;
+    --md-comp-autocomplete-option-padding-inline: 20px;
+  }
+  .search-scope .md3e-Autocomplete-option {
+    font-weight: 600;
+  }
+}
+```
+
 <!-- customization-contract:end -->

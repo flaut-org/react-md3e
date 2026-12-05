@@ -5,6 +5,7 @@ import { ThemeProvider } from '../../../../theme/theme-provider/theme-provider.c
 import { Surface } from '../../../surface/surface.component';
 import { Menu } from '../../menu.component';
 import { MenuCheckboxItem } from '../menu-checkbox-item.component';
+import { menuCheckboxItemTokens as tokens } from '../menu-checkbox-item.tokens';
 import type { MenuCheckboxItemOwnerState, MenuCheckboxItemSlotProps } from '../../menu.types';
 
 interface CheckboxEvidence {
@@ -74,9 +75,13 @@ const customSlotProps: MenuCheckboxItemSlotProps = {
     'data-md3-menu-item': 'incorrect',
     'onClick': () => window.menuCheckboxSlotEvidence.events.push('slot-click'),
   }),
-  content: (state) => ({ ...part('content', state), 'data-md3-menu-item-body': 'incorrect' }),
+  content: (state) => ({
+    ...part('content', state),
+    'className': 'custom-checkbox-content',
+    'data-md3-menu-item-body': 'incorrect',
+  }),
   leadingIcon: (state) => ({ ...part('leadingIcon', state), 'aria-hidden': false }),
-  label: (state) => ({ ...part('label', state), id: 'custom-setting-label' }),
+  label: (state) => ({ ...part('label', state), id: 'custom-setting-label', className: 'custom-checkbox-label' }),
   supportingText: (state) => ({ ...part('supportingText', state), id: 'custom-setting-description' }),
   trailing: (state) => part('trailing', state),
 };
@@ -91,6 +96,7 @@ function ForwardingSpan(props: ComponentPropsWithRef<'span'>) {
 
 function Fixture() {
   const [parentDisabled, setParentDisabled] = useState(false);
+  const [acceptedChecked, setAcceptedChecked] = useState(false);
 
   return (
     <ThemeProvider slotProps={{ root: { style: { minHeight: '100vh', padding: 16 } } }}>
@@ -165,6 +171,78 @@ function Fixture() {
           Surface setting
         </MenuCheckboxItem>
         <MenuCheckboxItem closeOnClick>Closing setting</MenuCheckboxItem>
+      </Menu>
+      <Menu
+        trigger={<button type="button">Token checkbox settings</button>}
+        modal={false}
+        variant="vibrant"
+        slotProps={{
+          trigger: { style: { [tokens.iconSize]: '3px' } },
+          root: {
+            style: {
+              [tokens.minHeight]: '62px',
+              [tokens.gap]: '17px',
+              [tokens.paddingBlock]: '11px',
+              [tokens.paddingInline]: '19px',
+              [tokens.containerShape]: '22px',
+              [tokens.containerColor]: 'rgb(20, 40, 60)',
+              [tokens.labelColor]: 'rgb(60, 80, 100)',
+              [tokens.iconColor]: 'rgb(70, 90, 110)',
+              [tokens.supportingTextColor]: 'rgb(80, 100, 120)',
+              [tokens.trailingColor]: 'rgb(90, 110, 130)',
+              [tokens.fontSize]: '17px',
+              [tokens.lineHeight]: '23px',
+              [tokens.supportingTextFontSize]: '13px',
+              [tokens.supportingTextLineHeight]: '18px',
+            },
+          },
+          paper: { 'aria-label': 'Token checkbox settings' },
+        }}
+      >
+        <MenuCheckboxItem leading="☆" trailing="⌘G" supportingText="General description">
+          General setting
+        </MenuCheckboxItem>
+        <MenuCheckboxItem defaultChecked leading="☆" trailing="⌘C" supportingText="Checked description">
+          General checked setting
+        </MenuCheckboxItem>
+        <MenuCheckboxItem
+          checked={acceptedChecked}
+          onChange={(_, checked) => setAcceptedChecked(checked)}
+          leading="☆"
+          trailing="⌘P"
+          supportingText="Specific description"
+          slotProps={{
+            root: {
+              style: {
+                [tokens.checkedContainerColor]: 'rgb(30, 50, 70)',
+                [tokens.checkedLabelColor]: 'rgb(100, 120, 140)',
+                [tokens.checkedContainerShape]: '26px',
+              },
+            },
+          }}
+        >
+          Controlled accepted setting
+        </MenuCheckboxItem>
+        <MenuCheckboxItem
+          defaultChecked
+          disabled
+          leading="☆"
+          trailing="⌘D"
+          supportingText="Disabled description"
+          slotProps={{
+            root: {
+              className: 'custom-disabled-checkbox',
+              style: {
+                [tokens.checkedContainerColor]: 'rgb(30, 50, 70)',
+                [tokens.checkedLabelColor]: 'rgb(100, 120, 140)',
+                [tokens.disabledContainerColor]: 'rgb(40, 60, 80)',
+                [tokens.disabledLabelColor]: 'rgb(110, 130, 150)',
+              },
+            },
+          }}
+        >
+          Disabled checked setting
+        </MenuCheckboxItem>
       </Menu>
       <Menu
         trigger={<button type="button">Lockable settings</button>}

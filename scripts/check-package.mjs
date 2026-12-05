@@ -412,7 +412,7 @@ async function inspectUi(relative) {
 
   assert.ok(!absolute.endsWith('/dist/theme.js'), 'The color generator leaked into the UI graph.');
   assert.ok(
-    !/@linaria|@wyw-in-js|@emotion|@material|insertRule|createTheme|TonalPalette|HctSolver|shapePaths|encodeURIComponent|RoundedPolygon|elevationShadow|surfaceColorStyles|createShapePolygon|createLoadingPolygons|createTypography|createMotion|createSpring|linearWaveMask|circularWave|waveFrames|emphasizedTypeScale|typeScaleTokenName/.test(
+    !/@linaria|@wyw-in-js|@emotion|@material|insertRule|createTheme|TonalPalette|HctSolver|shapePaths|encodeURIComponent|RoundedPolygon|elevationShadow|surfaceColorStyles|createShapePolygon|createLoadingPolygons|createTypography|createMotion|createSpring|componentValue|linearWaveMask|circularWave|waveFrames|emphasizedTypeScale|typeScaleTokenName/.test(
       code,
     ),
     `Styling or generation runtime leaked into ${relative}`,
@@ -553,7 +553,7 @@ for (const file of searchStyles) {
   }
 }
 
-assert.match(appBarCss, /data-md3-app-bar-search/);
+assert.match(appBarCss, /md3e-AppBar-search/);
 assert.ok(![...appBarStyles].some((file) => /\/(autocomplete|shape|menu)\//.test(file)));
 
 const buttonCss = await readCssTree(manifest.exports['./button/styles.css'], buttonStyles);
@@ -776,7 +776,11 @@ assert.ok(
   ![...loadingStyles].some((file) => file.includes('/shape/')),
   'A loader must not pull in the complete Shape stylesheet.',
 );
-assert.ok(!loadingCss.includes('data-variant=flower'), 'LoadingIndicator only ships its required silhouettes.');
+assert.doesNotMatch(
+  loadingCss,
+  /data-variant=flower|md3e-Shape-(?:flower|variantFlower)/,
+  'LoadingIndicator only ships its required silhouettes.',
+);
 assert.ok(
   progressCss.includes('md3-linear-first') &&
     progressCss.includes('md3-linear-second') &&
@@ -812,7 +816,7 @@ const css = await readCssTree(manifest.exports['./styles.css']);
 
 assert.ok(
   css.includes('light-dark(') &&
-    css.includes('data-variant') &&
+    css.includes('.md3e-Button-tonal') &&
     css.includes('linear(') &&
     css.includes('@keyframes') &&
     css.includes('ripple-enter'),

@@ -5,6 +5,10 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Locator } from '@playwright/test';
 import { build } from 'vite';
+import { readCss } from '../../../../tests/browser/css-assets';
+import { listItemClasses } from '../list-item/list-item.classes';
+import { listClasses } from '../list.classes';
+import { listTokens } from '../list.tokens';
 
 const sourceDirectory = fileURLToPath(new URL('../../../', import.meta.url));
 const packageDirectory = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -62,12 +66,12 @@ test.beforeAll(async () => {
     if (output.type === 'chunk' && output.isEntry) {
       script = output.code;
     }
-
-    if (output.type === 'asset' && output.fileName.endsWith('.css')) {
-      css += String(output.source);
-    }
   }
 
+  css = [
+    readCss(new URL('../../../../dist/list.css', import.meta.url)),
+    readCss(new URL('../../../../dist/theme-provider.css', import.meta.url)),
+  ].join('\n');
   expect(script).not.toBe('');
   expect(css).not.toBe('');
 });
@@ -76,7 +80,7 @@ test.beforeEach(async ({ page }) => {
   errors.length = 0;
   page.on('pageerror', (error) => errors.push(error.message));
   await page.setContent(
-    '<!doctype html><html lang="en"><head><title>List slots</title></head><body style="margin:0"><div id="root"></div></body></html>',
+    '<!doctype html><html lang="en"><head><title>List slots</title><style>@layer reset, md3e, app;</style></head><body style="margin:0"><div id="root"></div></body></html>',
   );
   await page.addStyleTag({ content: css });
   await page.addScriptTag({ content: script });
@@ -103,6 +107,9 @@ test('LS-SLOT-01/04/05/06 custom list root keeps primitive keyboard, selection a
   await expect(list).not.toHaveAttribute('aria-multiselectable');
   await expect(list).not.toHaveAttribute('aria-disabled');
   await expect(list).toHaveClass(/consumer-list-root/);
+  await expect(list).toHaveClass(new RegExp(listClasses.root));
+  await expect(list).toHaveClass(new RegExp(listClasses.selectionSingle));
+  await expect(list).toHaveClass(new RegExp(listClasses.indicatorRadio));
   await expect(list).toHaveCSS('outline-offset', '5px');
   await expect(list).toHaveCSS('padding-block-start', '8px');
   await expect(list).toHaveCSS('row-gap', '2px');
@@ -147,6 +154,8 @@ test('LS-SLOT-05/06/07 registered roots preserve multiple selection, prevented t
   const list = page.getByRole('listbox', { name: 'Interests', exact: true });
 
   await expect(list).toHaveAttribute('data-own-list-root', '');
+  await expect(list).toHaveClass(new RegExp(listClasses.root));
+  await expect(list).toHaveClass(new RegExp(listClasses.selectionMultiple));
   await expect(list).toHaveAttribute('aria-multiselectable', 'true');
   await expect(list.locator(':scope > li')).toHaveCount(3);
   expect(await list.evaluate((node) => node === window.listSlotEvidence.nodes.registered)).toBe(true);
@@ -245,3 +254,97 @@ test('LS-SLOT-01/02/03/04 narrow RTL roots preserve wrapping, parent geometry an
 
   expect(result.violations).toEqual([]);
 });
+
+test('L-CSS-01/02/03/07 native root classes retain default standard and segmented grouped geometry', async ({
+  page,
+}) => {
+  const segmented = page.locator('#css-segmented-list');
+  const standard = page.locator('#css-standard-list');
+  const rows = segmented.locator(`:scope > .${listItemClasses.root}`);
+
+  await expect(segmented).toHaveClass(new RegExp(listClasses.root));
+  await expect(segmented).toHaveClass(new RegExp(listClasses.segmented));
+  await expect(segmented).toHaveClass(new RegExp(listClasses.selectionNone));
+  await expect(segmented).not.toHaveClass(new RegExp(listClasses.controlEnd));
+  await expect(segmented).toHaveCSS('row-gap', '2px');
+  await expect(segmented).toHaveCSS('padding-block-start', '8px');
+  await expect(rows).toHaveCount(3);
+  await expect(rows.nth(0)).toHaveCSS('border-top-left-radius', '16px');
+  await expect(rows.nth(1)).toHaveCSS('border-top-left-radius', '4px');
+  await expect(rows.nth(2)).toHaveCSS('border-bottom-left-radius', '16px');
+  await expect(standard).toHaveClass(new RegExp(listClasses.standard));
+  await expect(standard).toHaveClass(new RegExp(listClasses.disablePadding));
+  await expect(standard).toHaveCSS('row-gap', '0px');
+  await expect(standard).toHaveCSS('padding-block-start', '0px');
+  await expect(standard.locator(`:scope > .${listItemClasses.root}`).first()).toHaveCSS(
+    'border-top-left-radius',
+    '0px',
+  );
+  await segmented.screenshot({ path: test.info().outputPath('css-list-default-segments.png') });
+});
+
+test('L-CSS-02/04/07 ancestor tokens and nearer roots customize both variants without descendant defaults', async ({
+  page,
+}) => {
+  await page.locator('#list-token-scope').evaluate((node, tokens) => {
+    node.style.setProperty(tokens.gap, '13px');
+    node.style.setProperty(tokens.paddingBlock, '7px');
+    node.style.setProperty(tokens.paddingInline, '5px');
+    node.style.setProperty(tokens.innerCornerRadius, '9px');
+    node.style.setProperty(tokens.outerCornerRadius, '23px');
+    node.style.setProperty(tokens.expandedSegmentedItemContainerColor, 'rgb(12, 34, 56)');
+  }, listTokens);
+
+  for (const id of ['css-segmented-list', 'css-standard-list']) {
+    const list = page.locator(`#${id}`);
+    const rows = list.locator(`:scope > .${listItemClasses.root}`);
+
+    await expect(list).toHaveCSS('row-gap', '13px');
+    await expect(list).toHaveCSS('padding-block-start', '7px');
+    await expect(list).toHaveCSS('padding-inline-start', '5px');
+    await expect(rows.first()).toHaveCSS('border-top-left-radius', '23px');
+    await expect(rows.first()).toHaveCSS('border-bottom-left-radius', '9px');
+    await expect(rows.last()).toHaveCSS('border-bottom-left-radius', '23px');
+    await expect(list).not.toHaveAttribute('style', /--md-comp-list-/);
+  }
+
+  await expect(page.locator(`#css-expansion-list > .${listItemClasses.root}`)).toHaveCSS(
+    'background-color',
+    'rgb(12, 34, 56)',
+  );
+  await page.locator('#css-standard-list').evaluate((node, tokens) => {
+    node.style.setProperty(tokens.gap, '6px');
+    node.style.setProperty(tokens.outerCornerRadius, '17px');
+  }, listTokens);
+  await expect(page.locator('#css-standard-list')).toHaveCSS('row-gap', '6px');
+  await expect(page.locator(`#css-standard-list > .${listItemClasses.root}`).first()).toHaveCSS(
+    'border-top-left-radius',
+    '17px',
+  );
+  await expect(page.locator('#css-segmented-list')).toHaveCSS('row-gap', '13px');
+  await page.locator('#list-token-scope').screenshot({ path: test.info().outputPath('css-list-inherited-tokens.png') });
+});
+
+for (const order of ['before', 'after'] as const) {
+  for (const layer of ['app', 'unlayered'] as const) {
+    test(`L-CSS-05 one ordinary ${layer} class overrides both List variants ${order} library styles`, async ({
+      page,
+    }) => {
+      const rule = '.list-ordinary-override { gap: 19px; padding-block: 11px; padding-inline: 3px; }';
+      const override = await page.addStyleTag({ content: layer === 'app' ? `@layer app { ${rule} }` : rule });
+
+      if (order === 'before') {
+        await override.evaluate((node) => document.head.prepend(node));
+      }
+
+      for (const id of ['css-segmented-list', 'css-standard-list', 'custom-list']) {
+        const list = page.locator(`#${id}`);
+
+        await list.evaluate((node) => node.classList.add('list-ordinary-override'));
+        await expect(list).toHaveCSS('row-gap', '19px');
+        await expect(list).toHaveCSS('padding-block-start', '11px');
+        await expect(list).toHaveCSS('padding-inline-start', '3px');
+      }
+    });
+  }
+}

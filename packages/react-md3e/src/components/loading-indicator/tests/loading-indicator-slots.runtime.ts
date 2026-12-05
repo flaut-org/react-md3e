@@ -1,4 +1,4 @@
-export { LoadingIndicator } from '../loading-indicator.component';
+export { LoadingIndicator, loadingIndicatorClasses, loadingIndicatorTokens } from '..';
 export {
   createSlotElement,
   registerSlotComponent,

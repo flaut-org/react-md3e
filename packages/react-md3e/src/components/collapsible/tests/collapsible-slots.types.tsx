@@ -2,6 +2,7 @@ import { createRef } from 'react';
 import { Collapsible } from '../collapsible.component';
 import type { CollapsibleProps, CollapsibleSlotProps, CollapsibleSlots } from '../collapsible.types';
 import { Button } from '../../button/button.component';
+import { collapsibleClasses, collapsibleTokens, type CollapsibleClassKey, type CollapsibleTokenKey } from '..';
 
 export const slots: CollapsibleSlots = { root: 'section', wrapper: 'article', wrapperInner: 'section' };
 export const slotProps: CollapsibleSlotProps = {
@@ -25,6 +26,28 @@ export const composition = (
   </Collapsible>
 );
 export const legacy = <Collapsible panelProps={{ ref: createRef<HTMLDivElement>(), id: 'legacy-panel' }} />;
+export const nativeCustomization = (
+  <Collapsible
+    slotProps={{
+      root: {
+        className: collapsibleClasses.root,
+        style: {
+          [collapsibleTokens.overflow]: 'clip',
+          [collapsibleTokens.heightTransition]: '180ms ease-out',
+          [collapsibleTokens.opacityTransition]: '120ms linear',
+        },
+      },
+    }}
+  />
+);
+export const classKey: CollapsibleClassKey = 'trigger';
+export const tokenKey: CollapsibleTokenKey = 'heightTransition';
+// @ts-expect-error Stable class maps are readonly.
+collapsibleClasses.root = 'replacement';
+// @ts-expect-error Component token maps are readonly.
+collapsibleTokens.overflow = '--replacement';
+// @ts-expect-error Token keys are a finite documented union.
+export const invalidTokenKey: CollapsibleTokenKey = 'height';
 // @ts-expect-error Generic native attributes belong in the root slot.
 export const nativeId: CollapsibleProps = { id: 'legacy' };
 // @ts-expect-error Native classes belong in the root slot.

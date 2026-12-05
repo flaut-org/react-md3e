@@ -56,6 +56,9 @@ An ordinary consumer class then overrides library state styles without selector 
 is required. See [the complete customization contract](docs/customization.md) and
 [component class reference](docs/customization-classes.md).
 
+Maintainers update the owning slot guide and literal class/token maps, then run
+`npm run docs:customization`; CI checks generated-reference drift with `npm run check:customization`.
+
 ## Component support
 
 Coverage follows Google's [Material 3 component catalog](https://m3.material.io/components), including

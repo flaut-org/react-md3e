@@ -110,18 +110,39 @@ independent QA remain the parent integration owner's checks; unexecuted claims r
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `dateFieldClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. This table describes the actual native targets; aliases
+share existing elements and add no wrappers.
+Import `dateFieldClasses` and `dateFieldTokens` from the component's public entry or the package root.
 
-| Key           | Stable class                 | Target and purpose                                                                       |
-| ------------- | ---------------------------- | ---------------------------------------------------------------------------------------- |
-| `root`        | `md3e-DateField-root`        | Existing outer DateEntry scope, including its text field and hidden canonical form value |
-| `textField`   | `md3e-DateField-textField`   | Actual field component with owned value, mask, validation and refs                       |
-| `clearButton` | `md3e-DateField-clearButton` | Existing native clear button, when clearable and neither disabled nor readOnly           |
-| `clearIcon`   | `md3e-DateField-clearIcon`   | Existing clear glyph; hidden from assistive technology                                   |
+| Key           | Stable class                 | Target and purpose                                                                          |
+| ------------- | ---------------------------- | ------------------------------------------------------------------------------------------- |
+| `root`        | `md3e-DateField-root`        | Existing outer DateEntry scope, including its text field and hidden canonical form value    |
+| `textField`   | `md3e-DateField-textField`   | Actual field component with owned value, mask, validation and refs                          |
+| `clearButton` | `md3e-DateField-clearButton` | Existing native clear button, when clearable and neither disabled nor readOnly              |
+| `clearIcon`   | `md3e-DateField-clearIcon`   | Existing clear glyph; hidden from assistive technology                                      |
+| `fullWidth`   | `md3e-DateField-fullWidth`   | Outer root when DateField's own `fullWidth` is true; does not track a nested field override |
 
 Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+The root and clear-part classes reach their actual native slots, including native/forwarding
+replacements. `textField` reaches the composed TextField's native root through `slotProps.root`;
+a replacement must forward that logical API. Consumer root classes and nested TextField root callbacks,
+styles and refs are retained. The full-width state is known from the own prop; focus, value and label
+floating remain browser/TextField inputs, not mirrored DateField state.
+
+### Tokens and visual ownership
+
+`dateFieldTokens` is an empty readonly map and `DateFieldTokenKey` is `never`. DateField is a
+behavior/composition scope, with no independent color, shape or typography skin. Its single native
+textbox, label/notch, helper and adornments use [TextField's tokens and classes](text-field.md);
+the default clear action uses [IconButton's tokens and classes](icon-button.md). Use those owners'
+tokens rather than a second DateField namespace. The shared flex scope only aligns the actual field
+and its trailing content; its range-field gap has no second visible field to separate here.
+
+TextField tokens declared on the DateField root or any physical ancestor inherit into the native
+field, including coupled outlined label/notch typography. IconButton tokens on that scope likewise
+reach the default clear action. Slot `className`/`style` can target the outer scope, each composed
+TextField root or the native clear button/glyph directly. A consumer replacement owns any replacement
+skin. DateField creates no portal; picker overlay tokens belong on their documented physical popup
+scope or shared ancestor, not this field root. No public token defaults are declared inline or on
+descendants, and no runtime token copying or styles are introduced.
 <!-- customization-contract:end -->

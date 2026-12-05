@@ -1,0 +1,31 @@
+/** Stable semantic classes. See docs/slots/fab-menu.md. */
+export const fabMenuClasses = {
+  root: 'md3e-FabMenu-root',
+  fab: 'md3e-FabMenu-fab',
+  icons: 'md3e-FabMenu-icons',
+  icon: 'md3e-FabMenu-icon',
+  openIcon: 'md3e-FabMenu-openIcon',
+  portal: 'md3e-FabMenu-portal',
+  backdrop: 'md3e-FabMenu-backdrop',
+  positioner: 'md3e-FabMenu-positioner',
+  actions: 'md3e-FabMenu-actions',
+  paper: 'md3e-FabMenu-paper',
+  list: 'md3e-FabMenu-list',
+  sizeRegular: 'md3e-FabMenu-sizeRegular',
+  sizeMedium: 'md3e-FabMenu-sizeMedium',
+  sizeLarge: 'md3e-FabMenu-sizeLarge',
+  colorPrimary: 'md3e-FabMenu-colorPrimary',
+  colorSecondary: 'md3e-FabMenu-colorSecondary',
+  colorTertiary: 'md3e-FabMenu-colorTertiary',
+  itemCount2: 'md3e-FabMenu-itemCount2',
+  itemCount3: 'md3e-FabMenu-itemCount3',
+  itemCount4: 'md3e-FabMenu-itemCount4',
+  itemCount5: 'md3e-FabMenu-itemCount5',
+  itemCount6: 'md3e-FabMenu-itemCount6',
+  open: 'md3e-FabMenu-open',
+  closed: 'md3e-FabMenu-closed',
+  lowered: 'md3e-FabMenu-lowered',
+  disabled: 'md3e-FabMenu-disabled',
+} as const;
+
+export type FabMenuClassKey = keyof typeof fabMenuClasses;

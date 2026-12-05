@@ -77,6 +77,7 @@ function Fixture() {
             overline="Saved journey"
             leading="L"
             trailing="Soon"
+            divider
             slotProps={{
               root: { id: 'static-row', className: 'consumer-row', style: { outlineOffset: 4 } },
               primary: { 'data-part': 'primary' },
@@ -181,6 +182,7 @@ function Fixture() {
           />
           <ListItem
             primary="Folder"
+            slots={{ root: NativeRow }}
             expansion={{
               content: <button type="button">Nested action</button>,
               keepMounted: true,
@@ -199,6 +201,15 @@ function Fixture() {
               expansionContent: { 'data-part': 'expansion-content' },
               expansionIndicator: { 'data-part': 'expansion-indicator', 'aria-hidden': false },
             }}
+          />
+        </List>
+        <List selectionMode="single" defaultValue="locked" slotProps={{ root: { 'aria-label': 'Unavailable choice' } }}>
+          <ListItem
+            value="locked"
+            primary="Locked selection"
+            disabled
+            readOnly
+            slotProps={{ root: { id: 'locked-row' } }}
           />
         </List>
         <button type="button" onClick={() => setMounted((next) => !next)}>

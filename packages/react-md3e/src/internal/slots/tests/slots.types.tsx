@@ -1,3 +1,4 @@
+import type { FunctionComponent } from 'react';
 import type { SlotProps, SlotPropsMap, Slots } from '../slots.types';
 
 interface Elements {
@@ -19,3 +20,18 @@ export const invalidChildren: SlotProps<'div'> = { children: 'Override' };
 export const invalidHtml: SlotProps<'div'> = { dangerouslySetInnerHTML: { __html: 'Override' } };
 // @ts-expect-error Only declared semantic slot names are accepted.
 export const invalidSlot: Slots<Elements> = { div: 'div' };
+
+export const tokenStyle = {
+  root: { style: { '--md-comp-text-field-label-font-size': '11px', 'color': 'blue' } },
+} satisfies SlotPropsMap<Elements>;
+
+// @ts-expect-error Custom-property support must not allow misspelled ordinary CSS properties.
+export const invalidStyle: SlotProps<'div'> = { style: { fontSzie: '11px' } };
+// @ts-expect-error CSS custom properties accept CSS scalar values, not nested JS objects.
+export const invalidVariable: SlotProps<'div'> = { style: { '--md-comp-test-size': { size: 11 } } };
+
+type CustomStyleRoot = FunctionComponent<{ style?: 'compact' | 'expanded' }>;
+
+export const customStyleProps: SlotProps<CustomStyleRoot> = { style: 'compact' };
+// @ts-expect-error A custom component's non-CSS style API is not widened into native CSS.
+export const invalidCustomStyle: SlotProps<CustomStyleRoot> = { style: { color: 'blue' } };

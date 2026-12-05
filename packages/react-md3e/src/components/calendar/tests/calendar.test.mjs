@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
-import { Calendar } from '@flaut-travel/react-md3e/calendar';
+import { Calendar, calendarClasses } from '@flaut-travel/react-md3e/calendar';
 
 const { calendarBounds, calendarWeeks, dateFormatter, findEnabledDate, toCalendarDate, weekInfo, weekNumber } =
   await import(new URL('../../../../dist/components/calendar/calendar-date.js', import.meta.url));
@@ -173,6 +173,35 @@ test('calendar slots route native decorations and protect group/grid relationshi
 
   assert.ok(headingId);
   assert.ok(html.includes(`aria-labelledby="${headingId}"`));
+
+  for (const key of [
+    'root',
+    'calendarHeader',
+    'heading',
+    'headingLabel',
+    'previousIconButton',
+    'nextIconButton',
+    'leftArrowIcon',
+    'rightArrowIcon',
+    'switchViewButton',
+    'switchViewIcon',
+    'grid',
+    'weekdays',
+    'weekdayLabel',
+    'table',
+    'tableBody',
+    'weekRow',
+    'dayCell',
+    'day',
+    'viewTransitionContainer',
+    'currentView',
+    'dayView',
+    'transitionForward',
+  ]) {
+    assert.ok(html.includes(calendarClasses[key]), `${key} has an actual rendered native target`);
+  }
+
+  assert.match(html.match(/<button[^>]*data-day="20"[^>]*>/)?.[0] ?? '', new RegExp(calendarClasses.day));
   assert.equal(states.length, 1);
   assert.equal(states[0].value.toString(), '2024-02-29');
   assert.equal(states[0].currentMonth.toString(), '2024-02-01');
@@ -223,6 +252,10 @@ test('month/year button callbacks receive individual state and cannot replace ra
     assert.ok(states.every((state) => state.date instanceof Temporal.PlainDate && state.view === view));
     assert.ok(states.some((state) => state.selected));
     assert.ok(states.some((state) => state.disabled));
+    assert.ok(
+      choices.every((button) => button.includes(calendarClasses[view === 'month' ? 'monthButton' : 'yearButton'])),
+    );
+    assert.ok(html.includes(calendarClasses.choices));
   }
 });
 
@@ -244,7 +277,7 @@ test('decorative icon slots receive SVG props without altering calendar-owned na
 
   assert.equal(icons.length, 3);
   assert.ok(icons.every((icon) => icon.includes('aria-hidden="true"')));
-  assert.match(html, /class="left-icon"/);
+  assert.ok(icons.some((icon) => icon.includes(calendarClasses.leftArrowIcon) && icon.includes('left-icon')));
   assert.match(html, /aria-label="Previous month"/);
   assert.match(html, /aria-label="Next month"/);
 });

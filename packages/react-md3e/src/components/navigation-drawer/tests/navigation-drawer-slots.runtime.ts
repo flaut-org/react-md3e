@@ -1,4 +1,7 @@
 export { NavigationDrawer } from '../navigation-drawer.component';
+export { navigationDrawerClasses } from '../navigation-drawer.classes';
+export { navigationDrawerTokens } from '../navigation-drawer.tokens';
+export { navigationAnatomyClasses } from '../../navigation/navigation-anatomy.classes';
 export { NavigationRail } from '../../navigation-rail/navigation-rail.component';
 export { NavigationBar } from '../../navigation-bar/navigation-bar.component';
 export { NavigationItem } from '../../navigation-item/navigation-item.component';

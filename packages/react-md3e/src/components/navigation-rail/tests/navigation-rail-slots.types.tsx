@@ -1,4 +1,6 @@
 import { createRef } from 'react';
+import { navigationRailClasses, navigationRailTokens } from '..';
+import type { NavigationRailClassKey, NavigationRailTokenKey } from '..';
 import { NavigationRail } from '../navigation-rail.component';
 import { Button } from '../../button/button.component';
 import type {
@@ -16,6 +18,8 @@ export const namedRoot: NavigationRailRootSlotProps = {
   'dir': 'rtl',
   'ref': createRef<HTMLElement>(),
   'onKeyDown': (event) => event.currentTarget.focus(),
+  'className': navigationRailClasses.root,
+  'style': { [navigationRailTokens.itemMinHeight]: '72px', '--consumer-rail-spacing': 2 },
 };
 export const slots: NavigationRailSlots = {
   root: 'aside',
@@ -30,7 +34,7 @@ export const slots: NavigationRailSlots = {
 };
 export const paper: NavigationRailPaperSlotProps = {
   id: 'dialog',
-  style: { maxInlineSize: '90vw' },
+  style: { maxInlineSize: '90vw', [navigationRailTokens.expandedWidth]: '280px' },
   ref: createRef<HTMLDivElement>(),
 };
 export const slotProps: NavigationRailSlotProps = {
@@ -111,3 +115,18 @@ export const invalidBaselineModal: NavigationRailProps = { variant: 'modal', slo
 type Assert<Condition extends true> = Condition;
 type NativeKeys = 'id' | 'dir' | 'className' | 'style' | 'ref' | 'onClick' | 'aria-label' | 'aria-labelledby';
 export type OwnPropsOnly = Assert<Extract<keyof NavigationRailProps, NativeKeys> extends never ? true : false>;
+
+export const classKey: NavigationRailClassKey = 'indicatorFullWidth';
+export const tokenKey: NavigationRailTokenKey = 'expandedWidth';
+export const literalClass: 'md3e-NavigationRail-paper' = navigationRailClasses.paper;
+export const literalToken: '--md-comp-navigation-rail-expanded-width' = navigationRailTokens.expandedWidth;
+// @ts-expect-error Stable semantic classes are readonly.
+navigationRailClasses.root = 'other';
+// @ts-expect-error Public design tokens are readonly.
+navigationRailTokens.expandedWidth = '--other';
+// @ts-expect-error Browser focus remains CSS-owned, not mirrored render state.
+export const unsupportedClass: NavigationRailClassKey = 'focused';
+// @ts-expect-error Design tokens are explicit, not arbitrary style names.
+export const unsupportedToken: NavigationRailTokenKey = 'arbitrary';
+// @ts-expect-error Ordinary styles retain native property validation.
+export const misspelledStyle: NavigationRailSlotProps = { root: { ...namedRoot, style: { minHeigth: '72px' } } };

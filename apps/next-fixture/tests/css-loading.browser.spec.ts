@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createTheme } from '@flaut-travel/react-md3e/theme';
+import { textFieldClasses } from '@flaut-travel/react-md3e/text-field';
 
 test('a direct page load receives automatic styles before JavaScript runs', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, ...(baseURL ? { baseURL } : {}) });
@@ -100,4 +101,30 @@ test('a single root import loads its CSS and token fallbacks without ThemeProvid
   await expect(page.getByTestId('automatic-button')).toHaveCSS('height', '40px');
   await expect(page.getByTestId('automatic-button')).toHaveCSS('background-color', 'rgb(101, 87, 137)');
   await context.close();
+});
+
+test('CSS-DX public class and token maps compile in a real Linaria application', async ({ page }) => {
+  const errors: string[] = [];
+
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('http://127.0.0.1:3200/linaria-customization/');
+
+  const ordinary = page.getByTestId('linaria-slot').locator(`.${textFieldClasses.inputLabel}`);
+  const root = page.getByTestId('linaria-tokens');
+
+  await expect(ordinary).toHaveCSS('font-size', '11px');
+  await expect(ordinary).toHaveCSS('line-height', '12px');
+  await expect(ordinary).toHaveCSS('font-weight', '700');
+
+  for (const part of [textFieldClasses.inputLabel, textFieldClasses.notch]) {
+    await expect(root.locator(`.${part}`)).toHaveCSS('font-size', '18px');
+    await expect(root.locator(`.${part}`)).toHaveCSS('line-height', '24px');
+    await expect(root.locator(`.${part}`)).toHaveCSS('font-weight', '700');
+  }
+
+  await expect(root.locator(`.${textFieldClasses.inputLabel}`)).toHaveCSS('color', 'rgb(21, 31, 41)');
+  expect(errors).toEqual([]);
+  await page.screenshot({ path: test.info().outputPath('linaria-customization.png') });
+  await page.goto('http://127.0.0.1:3200/customization-maps/');
+  await expect(page.locator('#root')).toHaveText('md3e-Button-root --md-comp-text-field-label-font-size');
 });

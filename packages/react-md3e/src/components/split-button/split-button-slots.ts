@@ -5,6 +5,7 @@ import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import type { SlotProps, SlotPropsValue } from '../../internal/slots/slots.types';
 import type { ButtonOwnerState, ButtonSlotProps, ButtonSlots } from '../button/button.types';
 import type { MenuOwnerState, MenuProps } from '../menu/menu.types';
+import { splitButtonClasses } from './split-button.classes';
 import type {
   SplitButtonMenuProps,
   SplitButtonOwnerState,
@@ -175,13 +176,22 @@ export function resolveSplitButtonSlots(
   const primaryProps: ButtonSlotProps = {
     root: primary,
     startIcon: mergeSpans(
-      ownerState.startIcon == null ? undefined : resolveSlotProps(actionProps?.startIcon, actionState),
-      startIcon,
+      { className: splitButtonClasses.startIcon },
+      mergeSpans(
+        ownerState.startIcon == null ? undefined : resolveSlotProps(actionProps?.startIcon, actionState),
+        startIcon,
+      ),
     ),
-    label: mergeSpans(resolveSlotProps(actionProps?.label, actionState), label),
+    label: mergeSpans(
+      { className: splitButtonClasses.label },
+      mergeSpans(resolveSlotProps(actionProps?.label, actionState), label),
+    ),
     loadingIndicator: mergeSpans(
-      ownerState.loading ? resolveSlotProps(actionProps?.loadingIndicator, actionState) : undefined,
-      indicator,
+      { className: splitButtonClasses.loadingIndicator },
+      mergeSpans(
+        ownerState.loading ? resolveSlotProps(actionProps?.loadingIndicator, actionState) : undefined,
+        indicator,
+      ),
     ),
   };
   const legacyMenu = splitMenuOptions(menuProps);
@@ -199,7 +209,10 @@ export function resolveSplitButtonSlots(
     ...(paperReplacement ? { paper: paperReplacement } : {}),
   };
   const legacyPaperProps = mergeLegacyPopupParts(
-    mergeLegacyPopupParts(legacyMenu.paper, legacyMenu.slotProps?.paper),
+    mergeLegacyPopupParts(
+      { className: `${splitButtonClasses.paper} ${splitButtonClasses.list}` },
+      mergeLegacyPopupParts(legacyMenu.paper, legacyMenu.slotProps?.paper),
+    ),
     legacyMenu.slotProps?.list,
   );
   const popupProps = mergePopupPart(
@@ -208,11 +221,25 @@ export function resolveSplitButtonSlots(
     ownerState,
   );
   const menuSlotProps: NonNullable<MenuProps['slotProps']> = {
-    root: mergePopupPart(legacyMenu.slotProps?.root, slotProps?.portal, ownerState),
-    positioner: mergePopupPart(legacyMenu.slotProps?.positioner, slotProps?.positioner, ownerState),
+    root: mergePopupPart(
+      mergeLegacyPopupParts({ className: splitButtonClasses.portal }, legacyMenu.slotProps?.root),
+      slotProps?.portal,
+      ownerState,
+    ),
+    positioner: mergePopupPart(
+      mergeLegacyPopupParts({ className: splitButtonClasses.positioner }, legacyMenu.slotProps?.positioner),
+      slotProps?.positioner,
+      ownerState,
+    ),
     paper: popupProps,
     ...(Backdrop || slotProps?.backdrop || legacyMenu.slotProps?.backdrop
-      ? { backdrop: mergePopupPart(legacyMenu.slotProps?.backdrop, slotProps?.backdrop, ownerState) }
+      ? {
+          backdrop: mergePopupPart(
+            mergeLegacyPopupParts({ className: splitButtonClasses.backdrop }, legacyMenu.slotProps?.backdrop),
+            slotProps?.backdrop,
+            ownerState,
+          ),
+        }
       : {}),
   };
   const legacyTrigger = legacyMenu.slotProps?.trigger;

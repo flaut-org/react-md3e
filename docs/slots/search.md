@@ -101,9 +101,10 @@ normal/reduced-motion/image review are required before claiming the complete fam
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `searchClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. This table describes the actual native targets; aliases
+share existing elements and add no wrappers.
+Import `searchClasses`, `SearchClassKey`, `searchTokens` and `SearchTokenKey` from the component's
+public entry or the package root. The contract below was extended before implementation on 2026-12-05.
 
 | Key                | Stable class                   | Target and purpose                                                       |
 | ------------------ | ------------------------------ | ------------------------------------------------------------------------ |
@@ -111,6 +112,8 @@ Import `searchClasses` from the component's public entry or the package root.
 | `anchor`           | `md3e-Search-anchor`           | Outer-margin wrapper that hides during expanded-view handoff             |
 | `bar`              | `md3e-Search-bar`              | Persistent SearchBar's native surface                                    |
 | `input`            | `md3e-Search-input`            | Persistent Base UI Input's actual searchbox                              |
+| `leading`          | `md3e-Search-leading`          | Persistent leading adornment wrapper, when present                       |
+| `trailing`         | `md3e-Search-trailing`         | Persistent trailing adornment wrapper, when present                      |
 | `clearButton`      | `md3e-Search-clearButton`      | Persistent clear IconButton's native root, when clearable                |
 | `portal`           | `md3e-Search-portal`           | Actual Base UI Dialog portal root                                        |
 | `backdrop`         | `md3e-Search-backdrop`         | Actual Base UI Dialog backdrop                                           |
@@ -118,8 +121,11 @@ Import `searchClasses` from the component's public entry or the package root.
 | `header`           | `md3e-Search-header`           | Expanded header containing its live bar and private inert source picture |
 | `viewBar`          | `md3e-Search-viewBar`          | Expanded SearchBar's native surface                                      |
 | `viewInput`        | `md3e-Search-viewInput`        | Expanded Base UI Input's actual searchbox                                |
+| `viewLeading`      | `md3e-Search-viewLeading`      | Expanded leading wrapper containing Back                                 |
+| `viewTrailing`     | `md3e-Search-viewTrailing`     | Expanded trailing wrapper around viewActions                             |
 | `viewClearButton`  | `md3e-Search-viewClearButton`  | Expanded clear IconButton's native root, when clearable                  |
 | `backButton`       | `md3e-Search-backButton`       | IconButton root composed with the actual Base UI Dialog Close            |
+| `backIcon`         | `md3e-Search-backIcon`         | Existing decorative Back SVG; styling-only, not a replacement slot       |
 | `viewActions`      | `md3e-Search-viewActions`      | Inner measured/fading wrapper for viewTrailing content                   |
 | `results`          | `md3e-Search-results`          | Rounded results surface and its owned busy state                         |
 | `resultsContent`   | `md3e-Search-resultsContent`   | Named, focusable, scrolling results region and arrow-key delegation      |
@@ -127,7 +133,73 @@ Import `searchClasses` from the component's public entry or the package root.
 | `empty`            | `md3e-Search-empty`            | Fallback when children are absent and loading/empty text is present      |
 | `status`           | `md3e-Search-status`           | Polite, atomic live status                                               |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+### Render-known state classes
+
+| Key                | Stable class                   | Condition and target                                                       |
+| ------------------ | ------------------------------ | -------------------------------------------------------------------------- |
+| `fullWidth`        | `md3e-Search-fullWidth`        | Persistent root when fullWidth is true                                     |
+| `expanded`         | `md3e-Search-expanded`         | Anchor while the measured expanded view or its exit handoff is present     |
+| `layoutAuto`       | `md3e-Search-layoutAuto`       | Popup when layout is auto, including the CSS compact breakpoint            |
+| `layoutDocked`     | `md3e-Search-layoutDocked`     | Popup when layout is docked                                                |
+| `layoutFullScreen` | `md3e-Search-layoutFullScreen` | Popup when layout is fullScreen                                            |
+| `keyboardReturn`   | `md3e-Search-keyboardReturn`   | Popup when the existing interaction state retains the keyboard focus frame |
+
+Each mounted popup has exactly one layout class. These classes mirror existing render-known state,
+without new hooks. Base UI starting/ending/hidden attributes and browser pseudo-classes remain
+internal CSS state inputs. Compatibility markers remain on their original targets for hooks/tests.
+The inert adornment picture remains private, uninteractive and outside the replaceable slot API.
+
+### Component tokens
+
+All values are consumption-site fallbacks, not public defaults written to a native element. Tokens
+can be declared on an appropriate physical ancestor or the native slot that consumes them. Persistent
+root tokens do **not** inherit into an unrelated portal: place shared expanded-view tokens on the
+theme/portal host, `slotProps.portal`, or `slotProps.paper`. The portal's own `zIndex` requires an
+ancestor or `slotProps.portal`; declaring it on paper cannot style its parent.
+
+Search composes the separately documented [SearchBar](search-bar.md) tokens for persistent/expanded
+bar and input design. Search tokens below control Search's outer/modal/results anatomy, not a second
+copy of SearchBar's design API. Measured anchor geometry and the bounded text-motion progress remain
+private. Existing MD3 system spring tokens remain the shared motion controls.
+The live header and inert source picture share SearchBar's `containerHeight`; expanded leading/gap
+interpolation uses its `leadingWidth` / `contentGap`, and keyboard return uses its `focusColor` /
+`focusWidth`. Declare these coupled bar tokens on a common physical theme/portal ancestor when both
+the persistent and expanded view should share the same design.
+
+| Key                         | CSS custom property                              | Fallback / effect                                                                                           |
+| --------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `containerWidth`            | `--md-comp-search-container-width`               | 408px persistent root, including two 24px outer margins                                                     |
+| `fullWidthMaxWidth`         | `--md-comp-search-full-width-max-width`          | 768px persistent full-width root cap                                                                        |
+| `anchorMargin`              | `--md-comp-search-anchor-margin`                 | 24px persistent anchor inline margin                                                                        |
+| `zIndex`                    | `--md-comp-search-z-index`                       | 1400 portal stacking level; unitless                                                                        |
+| `backdropColor`             | `--md-comp-search-backdrop-color`                | System scrim mixed at 32% with transparent                                                                  |
+| `viewMaxWidth`              | `--md-comp-search-view-max-width`                | 720px docked popup width cap                                                                                |
+| `viewViewportMargin`        | `--md-comp-search-view-viewport-margin`          | 12px docked viewport gutter and fullscreen results inline/bottom margins                                    |
+| `viewWidthIncrease`         | `--md-comp-search-view-width-increase`           | 24px added to measured anchor width before the docked cap                                                   |
+| `viewMinAvailableHeight`    | `--md-comp-search-view-min-available-height`     | 240px reserved when clamping the docked top near a viewport edge                                            |
+| `viewGap`                   | `--md-comp-search-view-gap`                      | 2px between header and results                                                                              |
+| `viewContentColor`          | `--md-comp-search-view-content-color`            | System onSurface; inherited popup text                                                                      |
+| `fullScreenContainerColor`  | `--md-comp-search-full-screen-container-color`   | System surfaceContainerLow fullscreen popup background                                                      |
+| `fullScreenHeaderMinHeight` | `--md-comp-search-full-screen-header-min-height` | 72px fullscreen header minimum                                                                              |
+| `fullScreenHeaderPadding`   | `--md-comp-search-full-screen-header-padding`    | 8px 12px fullscreen header inset                                                                            |
+| `resultsMinHeight`          | `--md-comp-search-results-min-height`            | min(182px, calc(100dvh - 84px)) docked results minimum                                                      |
+| `resultsMaxHeight`          | `--md-comp-search-results-max-height`            | min(calc(100dvh * 0.6667 - 58px), calc(100dvh - 84px)) docked results cap; fullscreen fills available space |
+| `resultsPadding`            | `--md-comp-search-results-padding`               | 4px results inset                                                                                           |
+| `resultsShape`              | `--md-comp-search-results-shape`                 | System extra-large corner, 28px fallback                                                                    |
+| `resultsContainerColor`     | `--md-comp-search-results-container-color`       | System surfaceContainerHigh                                                                                 |
+| `resultsContentColor`       | `--md-comp-search-results-content-color`         | Explicit viewContentColor, then system onSurface                                                            |
+| `resultsFocusColor`         | `--md-comp-search-results-focus-color`           | System secondary for the result region focus-visible outline                                                |
+| `loadingIndicatorHeight`    | `--md-comp-search-loading-indicator-height`      | 4px progressbar block size                                                                                  |
+| `loadingIndicatorShape`     | `--md-comp-search-loading-indicator-shape`       | 2px progressbar corner                                                                                      |
+| `loadingIndicatorColor`     | `--md-comp-search-loading-indicator-color`       | System primary                                                                                              |
+| `emptyPadding`              | `--md-comp-search-empty-padding`                 | 16px loading/empty fallback padding                                                                         |
+| `viewFontFamily`            | `--md-comp-search-view-font-family`              | System bodyLarge font family on popup content                                                               |
+| `viewFontSize`              | `--md-comp-search-view-font-size`                | System bodyLarge size on popup content                                                                      |
+| `viewLineHeight`            | `--md-comp-search-view-line-height`              | System bodyLarge line height on popup content                                                               |
+| `viewFontWeight`            | `--md-comp-search-view-font-weight`              | System bodyLarge weight on popup content                                                                    |
+| `viewLetterSpacing`         | `--md-comp-search-view-letter-spacing`           | System bodyLarge tracking on popup content                                                                  |
+
+Use component/ancestor tokens for coupled design changes and a slot `className` for local overrides.
+Forced-color system colors and reduced-motion rules retain their accessibility precedence. No token
+copying across portals, runtime CSS generation, styling-only state or new wrapper DOM is introduced.
 <!-- customization-contract:end -->

@@ -1,7 +1,8 @@
 /// <reference lib="esnext.temporal" preserve="true" />
 
-import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { ComponentPropsWithRef, CSSProperties, ReactNode } from 'react';
 import type { SlotProps, SlotPropsMap, SlotPropsValue, Slots } from '../../internal/slots/slots.types';
+import type { ComponentStyle } from '../../styles/component-style.types';
 
 /** Dates have no time zone. Exact instants require an explicit timezone. */
 export type CalendarDateInput =
@@ -51,8 +52,9 @@ export interface CalendarDayProps extends CalendarDayState {
 }
 
 /** Calendar day decorations route native props to the actual button, preserving semantic flags and content. */
-export type CalendarDaySlotProps = Omit<ComponentPropsWithRef<'button'>, 'value' | 'disabled'> &
-  Partial<Omit<CalendarDayState, 'day'>> &
+export type CalendarDaySlotProps = Omit<ComponentPropsWithRef<'button'>, 'value' | 'disabled' | 'style'> & {
+  readonly style?: CSSProperties | ComponentStyle | undefined;
+} & Partial<Omit<CalendarDayState, 'day'>> &
   Readonly<Record<`data-${string}`, string | number | boolean | undefined>>;
 
 /** Resolved calendar state supplied to non-day slot-prop callbacks. */

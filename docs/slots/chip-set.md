@@ -100,15 +100,45 @@ and unexecuted browser engines are not claimed.
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `chipSetClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import `chipSetClasses`, `ChipSetClassKey`, `chipSetTokens` and
+`ChipSetTokenKey` from the Chip family entry or the package root. Both maps are readonly literals;
+their key types are finite unions. Styling adds no DOM, runtime CSS, hooks or client boundary.
 
 | Key    | Stable class        | Target and purpose                                                      |
 | ------ | ------------------- | ----------------------------------------------------------------------- |
 | `root` | `md3e-ChipSet-root` | The existing actual Base UI Toolbar root containing the authored chips. |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+The root class is mounted on the actual Toolbar host, including native, forwarding and registered
+library replacements; consumer classes compose with it. Orientation and disabled state remain
+Base UI/ARIA-owned CSS inputs, not speculative styling state or extra public class keys. The root
+also scopes Chip's inherited disabled presentation, including passive/readOnly chips.
+
+### Component tokens
+
+Set these properties on `slotProps.root.style`, a root class or a physical DOM ancestor. Every
+default is a consumption-site fallback, never a public-property declaration that shadows an
+ancestor. Root-local values override inherited values. Dimensions require CSS units.
+
+| Token key              | CSS custom property                         | Control and fallback                                                |
+| ---------------------- | ------------------------------------------- | ------------------------------------------------------------------- |
+| `columnGap`            | `--md-comp-chip-set-column-gap`             | Flex column gap, 8px.                                               |
+| `rowGap`               | `--md-comp-chip-set-row-gap`                | Flex row gap, 16px; also the main-axis gap in vertical orientation. |
+| `paddingBlock`         | `--md-comp-chip-set-padding-block`          | Block-axis padding, 8px.                                            |
+| `focusIndicatorColor`  | `--md-comp-chip-set-focus-indicator-color`  | Toolbar root keyboard-focus outline, system secondary color.        |
+| `focusIndicatorWidth`  | `--md-comp-chip-set-focus-indicator-width`  | Toolbar root focus outline width, 3px.                              |
+| `focusIndicatorOffset` | `--md-comp-chip-set-focus-indicator-offset` | Toolbar root focus outline offset, 3px.                             |
+
+Horizontal groups wrap and center their chips; vertical groups stack and align at inline start.
+These tokens change spacing, not the orientation prop or its keyboard axis. Child Chip appearance,
+selection, typography and touch targets use [Chip's contract](chip.md), not child defaults declared
+by ChipSet. The default 32px Chip with a 48px touch target uses the 16px row gap and 8px block padding
+to avoid overlapping adjacent rows and contain block-axis hit expansion. If increasing
+`chipTokens.touchTargetSize`, increase row gap and block padding as needed for the authored content;
+ChipSet does not read or copy child styles at runtime.
+
+Use `slotProps.root.className` for ordinary layout/focus overrides; the `md3e` layer allows a single
+consumer class to override the library regardless of stylesheet arrival order. The root outline is
+shown on `:focus-visible` (for example after all removable children disappear), not whenever a child
+has focus. Chip owns the focused child outline. Browser forced colors remain native; ChipSet adds
+no animation, and reduced motion does not alter group layout.
 <!-- customization-contract:end -->

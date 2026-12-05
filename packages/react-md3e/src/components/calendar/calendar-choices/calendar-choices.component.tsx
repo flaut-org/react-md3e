@@ -8,6 +8,7 @@ import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { slotRender } from '../../../internal/slots/render-slot-element';
 import type { SlotProps, SlotPropsValue } from '../../../internal/slots/slots.types';
 import { calendarChoices } from '../calendar.styles';
+import { calendarClasses } from '../calendar.classes';
 import type { CalendarChoiceState, CalendarOwnerState } from '../calendar.types';
 
 interface CalendarChoice {
@@ -70,7 +71,9 @@ export function CalendarChoices({
   return (
     <div
       ref={groupRef}
-      className={calendarChoices}
+      className={[calendarChoices, calendarClasses.choices, columns === 4 && calendarClasses.fourColumns]
+        .filter(Boolean)
+        .join(' ')}
       role="radiogroup"
       aria-label={label}
       aria-readonly={readOnly || undefined}
@@ -81,6 +84,7 @@ export function CalendarChoices({
           key={item.date.toString()}
           {...mergeSlotProps<'button'>(
             {
+              className: ownerState.view === 'month' ? calendarClasses.monthButton : calendarClasses.yearButton,
               onFocus: (event) => {
                 if (!event.defaultPrevented) {
                   setFocused(index);

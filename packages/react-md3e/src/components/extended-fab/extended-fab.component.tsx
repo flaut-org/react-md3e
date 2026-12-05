@@ -2,8 +2,31 @@ import type { ReactElement } from 'react';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { FabButton } from '../fab-button/fab-button.component';
+import type { FabColor } from '../fab/fab.types';
+import { extendedFabClasses } from './extended-fab.classes';
 import { extendedFab } from './extended-fab.styles';
-import type { ExtendedFabProps, ExtendedFabLinkProps, ExtendedFabOwnerState } from './extended-fab.types';
+import type {
+  ExtendedFabProps,
+  ExtendedFabLinkProps,
+  ExtendedFabOwnerState,
+  ExtendedFabSize,
+} from './extended-fab.types';
+
+const sizeClasses = {
+  small: extendedFabClasses.sizeSmall,
+  medium: extendedFabClasses.sizeMedium,
+  large: extendedFabClasses.sizeLarge,
+} satisfies Record<ExtendedFabSize, string>;
+
+const colorClasses = {
+  primaryContainer: extendedFabClasses.colorPrimaryContainer,
+  secondaryContainer: extendedFabClasses.colorSecondaryContainer,
+  tertiaryContainer: extendedFabClasses.colorTertiaryContainer,
+  primary: extendedFabClasses.colorPrimary,
+  secondary: extendedFabClasses.colorSecondary,
+  tertiary: extendedFabClasses.colorTertiary,
+  surface: extendedFabClasses.colorSurface,
+} satisfies Record<FabColor, string>;
 
 export function ExtendedFab(props: ExtendedFabLinkProps): ReactElement;
 export function ExtendedFab(props: ExtendedFabProps): ReactElement;
@@ -59,16 +82,31 @@ export function ExtendedFab({
       rootProps={{
         ...rootProps,
         'aria-label': rootProps?.['aria-labelledby'] ? rootProps['aria-label'] : label,
-        'className': [extendedFab, rootProps?.className].filter(Boolean).join(' '),
+        'className': [
+          extendedFab,
+          extendedFabClasses.root,
+          sizeClasses[size],
+          colorClasses[color],
+          extended ? extendedFabClasses.expanded : extendedFabClasses.collapsed,
+          lowered && extendedFabClasses.lowered,
+          disabled && extendedFabClasses.disabled,
+          rootProps?.className,
+        ]
+          .filter(Boolean)
+          .join(' '),
         'data-md3-extended-fab': '',
       }}
       iconComponent={slots?.icon}
-      iconProps={iconProps}
+      iconProps={{
+        ...iconProps,
+        className: [extendedFabClasses.icon, iconProps?.className].filter(Boolean).join(' '),
+      }}
     >
       {createSlotElement(
         Label,
         {
           ...labelProps,
+          'className': [extendedFabClasses.label, labelProps?.className].filter(Boolean).join(' '),
           'data-md3-extended-fab-label': '',
           'aria-hidden': !extended || undefined,
           ...(labelProps?.tabIndex === undefined && Label === 'span' ? {} : { tabIndex: -1 }),

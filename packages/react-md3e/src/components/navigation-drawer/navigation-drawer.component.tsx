@@ -3,7 +3,13 @@ import { resolveNavigationSlotProps } from '../navigation/navigation.helpers';
 import type { NavigationModalOptions } from '../navigation/navigation.types';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { registerSlotComponent } from '../../internal/slots/render-slot-element';
-import { navigationDrawer } from './navigation-drawer.styles';
+import {
+  navigationDrawer,
+  navigationDrawerPortal,
+  navigationDrawerBackdrop,
+  navigationDrawerPaper,
+} from './navigation-drawer.styles';
+import { navigationDrawerClasses } from './navigation-drawer.classes';
 import type { NavigationDrawerOwnerState, NavigationDrawerProps } from './navigation-drawer.types';
 
 export function NavigationDrawer({
@@ -47,7 +53,10 @@ export function NavigationDrawer({
     footer: footer != null,
     trigger: Boolean(modalProps.trigger),
   });
-  const rootProps = mergeSlotProps<'nav'>({ className: navigationDrawer }, resolved.root);
+  const rootProps = mergeSlotProps<'nav'>(
+    { className: `${navigationDrawer} ${navigationDrawerClasses[variant]}` },
+    resolved.root,
+  );
 
   return (
     <Navigation
@@ -70,8 +79,15 @@ export function NavigationDrawer({
       container={modalProps.container}
       initialFocus={modalProps.initialFocus}
       finalFocus={modalProps.finalFocus}
+      classNames={navigationDrawerClasses}
       slots={slots}
-      slotProps={{ ...resolved, root: { ...rootProps, 'data-variant': variant } }}
+      slotProps={{
+        ...resolved,
+        portal: mergeSlotProps<'div'>({ className: navigationDrawerPortal }, resolved.portal),
+        backdrop: mergeSlotProps<'div'>({ className: navigationDrawerBackdrop }, resolved.backdrop),
+        paper: mergeSlotProps<'div'>({ className: navigationDrawerPaper }, resolved.paper),
+        root: { ...rootProps, 'data-variant': variant },
+      }}
     >
       {children}
     </Navigation>

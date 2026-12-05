@@ -42,7 +42,7 @@ are `{ component: 'div', variant: 'filled', shape: 'medium', dragged: false }`. 
 configuration never become DOM attributes. Children and raw HTML are excluded from slot props.
 
 Card classes merge with root classes, while native styles/events/ref flow through Surface to the
-same node. Required Card and Surface data selectors stay component-owned. Default filled/elevated/
+same node. Required Card and Surface data markers stay component-owned. Default filled/elevated/
 outlined color and elevation, clipping, medium shape, controlled dragged appearance and default DOM
 remain unchanged. Root replacement must preserve valid HTML and can deliberately alter appearance;
 its own styles are the replacement author's responsibility.
@@ -81,8 +81,9 @@ DOM are outside this API. No action, content or media feature is invented solely
 Initial discovery is retained in
 `test-results/ui-review/all-slots-2026-12-02/card/invariants-initial-2026-12-03.md`.
 Source type tests cover own-prop exclusion, callback state, replacement names and native ref typing.
-Five focused source SSR/runtime tests cover one-root variant composition, native attributes,
-protected selectors, replacement/child ordering, callbacks and composed handlers/ref cleanup.
+Eight focused source SSR/runtime tests cover one-root variant composition, native attributes,
+protected markers, replacement/child ordering, callbacks, composed handlers/ref cleanup, exact
+Card/Surface native class forwarding and inherited/local token declarations.
 Their source bundle substitutes class-name strings for style modules and does not establish CSS
 extraction or visual conformance. Production builds, hydration, real browser input/image/motion,
 forced colors, RTL and independent QA remain UNVERIFIED pending parent integration.
@@ -92,15 +93,75 @@ forced colors, RTL and independent QA remain UNVERIFIED pending parent integrati
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `cardClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import `cardClasses` / `CardClassKey` and `cardTokens` /
+`CardTokenKey` from `/card` or the package root. All classes target the same existing native
+Surface root, including polymorphic and replacement roots; consumer classes merge on that node.
 
-| Key    | Stable class     | Target and purpose                                                           |
-| ------ | ---------------- | ---------------------------------------------------------------------------- |
-| `root` | `md3e-Card-root` | The component-owned native root; exact forwarding follows the slot contract. |
+| Key        | Stable class         | Target and condition                                                     |
+| ---------- | -------------------- | ------------------------------------------------------------------------ |
+| `root`     | `md3e-Card-root`     | Actual native Surface container; no extra Card wrapper.                  |
+| `filled`   | `md3e-Card-filled`   | Root when variant=filled, including the default.                         |
+| `elevated` | `md3e-Card-elevated` | Root when variant=elevated; Surface's underlying variant remains filled. |
+| `outlined` | `md3e-Card-outlined` | Root when variant=outlined.                                              |
+| `dragged`  | `md3e-Card-dragged`  | Root only while the controlled dragged prop is true.                     |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Surface's root/shape/color/elevation/variant/clip classes remain on the **same native element**.
+Card's own variant classes distinguish the three Card appearances from Surface's two variants.
+Direct-child primary-action selectors use `cardActionAreaClasses.root`; native `:disabled`,
+`aria-disabled`, hover, active and focus-visible remain CSS inputs, not mirrored React state.
+Compatibility data markers remain but are not public structural selectors.
+
+### Component tokens
+
+Declare these custom properties on the Card root or a physical ancestor. No public defaults are
+written inline or redeclared on descendants. State-specific controls override delegated Surface
+shadow controls only in their documented state. Omitted tokens preserve existing appearance.
+
+| Key                        | CSS custom property                          | Consumption and fallback                                                                                                                                                        |
+| -------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disabledContainerColor`   | `--md-comp-card-disabled-container-color`    | Background inherited privately by a disabled primary action: surfaceContainerHighest for filled; surface for elevated/outlined. Does not disable Card or sibling controls.      |
+| `focusOutlineColor`        | `--md-comp-card-focus-outline-color`         | Outlined Card border while a direct enabled primary action is focus-visible; then Surface outlineColor, then onSurface. The action's inset focus ring remains separately owned. |
+| `hoverBoxShadow`           | `--md-comp-card-hover-box-shadow`            | Shadow while a direct enabled primary action is hovered and not focus-visible. Filled/outlined fall back to delegated Surface level1 shadow; elevated falls back to level2.     |
+| `elevatedHoverBoxShadow`   | `--md-comp-card-elevated-hover-box-shadow`   | Elevated-only hover shadow, then hoverBoxShadow, then delegated Surface level2 shadow.                                                                                          |
+| `draggedBoxShadow`         | `--md-comp-card-dragged-box-shadow`          | Controlled dragged shadow for filled/outlined; then delegated Surface level3 shadow. Also acts as the general elevated dragged override.                                        |
+| `elevatedDraggedBoxShadow` | `--md-comp-card-elevated-dragged-box-shadow` | Elevated-only dragged shadow, then draggedBoxShadow, then delegated Surface level4 shadow.                                                                                      |
+
+### Delegated Surface controls
+
+Card does not duplicate Surface tokens for its resting skin. Import `surfaceTokens` from `/surface`:
+
+- `containerColor` / `color` customize the selected variant's resting container/foreground;
+  `outlinedContainerColor` / `outlinedColor` take precedence on outlined cards.
+- `borderRadius` overrides the selected shape; `outlineWidth` / `outlineColor` control the border.
+  Outlined keyboard focus uses Card focusOutlineColor first, then Surface outlineColor.
+- `boxShadow` is the general shadow override. Surface `elevation0Shadow` through
+  `elevation4Shadow` take precedence for the actual state level: resting and focus/press use 0
+  (filled/outlined) or 1 (elevated); hover uses 1 or 2; dragged uses 3 or 4. A Card state-specific
+  shadow token takes precedence over those Surface controls in that state.
+
+Every delegated level falls back to Surface boxShadow and then the original MD3 shadow. Root and
+ancestor values inherit normally, including through public child parts. Card's disabled-action
+background remains a separate control; changing the resting container does not implicitly change
+disabled presentation. Forced colors intentionally keeps Canvas/CanvasText boundaries and no
+shadow, even when Card is dragged or custom shadows are supplied. Reduced motion removes Card's
+finite shadow transition. Use one ordinary `slotProps.root.className` for local overrides; do not
+target private hashes or repeat classes for specificity.
+
+```css
+@layer app {
+  .trip-card-scope {
+    --md-comp-surface-border-radius: 20px;
+    --md-comp-surface-container-color: #f2ecff;
+    --md-comp-card-hover-box-shadow: 0 3px 12px #27134a33;
+    --md-comp-card-dragged-box-shadow: 0 8px 24px #27134a44;
+    --md-comp-card-disabled-container-color: #e5ddef;
+  }
+}
+```
+
+The dated initial invariants and scoped verification report live under
+`test-results/ui-review/css-customization/card/`. Source SSR/types cannot establish fresh CSS
+extraction, browser state/cascade/geometry, image review, RSC or independent QA. Root state-style
+integration additionally requires CardActionArea to attach its declared stable native root class
+on both button and link branches; that public part has a separate implementation owner.
 <!-- customization-contract:end -->

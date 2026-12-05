@@ -152,49 +152,104 @@ coverage is Chromium; other browser engines and platform-native gestures are not
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### Tabs
 
-Export: `tabsClasses`. [Complete slot and class contract](../slots/tabs.md).
+Export: `tabsClasses`. [Authoritative slot and class contract](../slots/tabs.md).
 
-| Key    | Stable class     | Target and purpose                                                                     |
-| ------ | ---------------- | -------------------------------------------------------------------------------------- |
-| `root` | `md3e-Tabs-root` | The Base UI root grouping the supplied list and panels; root native attributes and ref |
+| Key         | Stable class          | Target, state or fallback                                                              |
+| ----------- | --------------------- | -------------------------------------------------------------------------------------- |
+| `root`      | `md3e-Tabs-root`      | The Base UI root grouping the supplied list and panels; root native attributes and ref |
+| `primary`   | `md3e-Tabs-primary`   | The same root when normalized `variant` is `primary` (including the default)           |
+| `secondary` | `md3e-Tabs-secondary` | The same root when `variant` is `secondary`                                            |
+
+Export: `tabsTokens`.
+
+| Key               | CSS custom property               | Target, state or fallback                                                                                                                                        |
+| ----------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeColor`     | `--md-comp-tabs-active-color`     | Selected label/icon color; primary `primary`, secondary `onSurface`. Disabled color retains its own precedence.                                                  |
+| `containerColor`  | `--md-comp-tabs-container-color`  | Row surface; `surface`. It is consumed on the actual TabList, not a new parent surface.                                                                          |
+| `dividerColor`    | `--md-comp-tabs-divider-color`    | The row's inside 1px divider color; `outlineVariant`. The token does not alter divider geometry.                                                                 |
+| `indicatorColor`  | `--md-comp-tabs-indicator-color`  | Both the selected tab's static SSR underline and the measured shared indicator; `primary` in either variant.                                                     |
+| `indicatorHeight` | `--md-comp-tabs-indicator-height` | Both underline implementations and selected keyboard-frame bottom clearance; primary `3px`, secondary `2px`. The frame retains its existing extra 1px clearance. |
+| `indicatorShape`  | `--md-comp-tabs-indicator-shape`  | Both underline border radii; primary `3px 3px 0 0`, secondary `0px`.                                                                                             |
 
 ### TabList
 
-Export: `tabListClasses`. [Complete slot and class contract](../slots/tab-list.md).
+Export: `tabListClasses`. [Authoritative slot and class contract](../slots/tab-list.md).
 
-| Key         | Stable class             | Target and purpose                                                                    |
-| ----------- | ------------------------ | ------------------------------------------------------------------------------------- |
-| `root`      | `md3e-TabList-root`      | The Base UI List element and usual destination for former native props                |
-| `scroller`  | `md3e-TabList-scroller`  | Alias of root; the same node owns native horizontal overflow when scrollable          |
-| `list`      | `md3e-TabList-list`      | Alias of root; the same node groups direct tab children and owns tablist semantics    |
-| `indicator` | `md3e-TabList-indicator` | The actual Base UI Indicator, with its registration and measured coordinates retained |
+| Key          | Stable class              | Target, state or fallback                                                                   |
+| ------------ | ------------------------- | ------------------------------------------------------------------------------------------- |
+| `root`       | `md3e-TabList-root`       | The Base UI List element and usual destination for former native props                      |
+| `scroller`   | `md3e-TabList-scroller`   | Alias of root; the same node owns native horizontal overflow when scrollable                |
+| `list`       | `md3e-TabList-list`       | Alias of root; the same node groups direct tab children and owns tablist semantics          |
+| `indicator`  | `md3e-TabList-indicator`  | The actual Base UI Indicator, with its registration and measured coordinates retained       |
+| `scrollable` | `md3e-TabList-scrollable` | The same List element only when `scrollable` is true; native overflow and its leading inset |
+
+Export: `tabListTokens`.
+
+| Key              | CSS custom property                  | Target, state or fallback                                                                                                                             |
+| ---------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `containerColor` | `--md-comp-tab-list-container-color` | List background: own public token, then `tabsTokens.containerColor`, then `var(--md-sys-color-surface, light-dark(#fdf7fe, #0f0d12))`.                |
+| `dividerColor`   | `--md-comp-tab-list-divider-color`   | Inside 1px divider color: own public token, then `tabsTokens.dividerColor`, then `var(--md-sys-color-outline-variant, light-dark(#b5b0bb, #4a4650))`. |
 
 ### Tab
 
-Export: `tabClasses`. [Complete slot and class contract](../slots/tab.md).
+Export: `tabClasses`. [Authoritative slot and class contract](../slots/tab.md).
 
-| Key         | Stable class         | Target and purpose                                                   |
-| ----------- | -------------------- | -------------------------------------------------------------------- |
-| `root`      | `md3e-Tab-root`      | The actual Base UI Tab and destination for former native props       |
-| `content`   | `md3e-Tab-content`   | The existing content wrapper used for label measurement              |
-| `icon`      | `md3e-Tab-icon`      | The optional, decorative wrapper around icon                         |
-| `label`     | `md3e-Tab-label`     | The optional, measured wrapper around label ?? children              |
-| `badge`     | `md3e-Tab-badge`     | The optional wrapper around badge                                    |
-| `ripple`    | `md3e-Tab-ripple`    | The existing ripple surface, preserving the internal interaction ref |
-| `focusRing` | `md3e-Tab-focusRing` | The existing keyboard focus ring                                     |
+| Key                 | Stable class                 | Target, state or fallback                                                  |
+| ------------------- | ---------------------------- | -------------------------------------------------------------------------- |
+| `root`              | `md3e-Tab-root`              | The actual Base UI Tab and destination for former native props             |
+| `content`           | `md3e-Tab-content`           | The existing content wrapper used for label measurement                    |
+| `icon`              | `md3e-Tab-icon`              | The optional, decorative wrapper around icon                               |
+| `label`             | `md3e-Tab-label`             | The optional, measured wrapper around label ?? children                    |
+| `badge`             | `md3e-Tab-badge`             | The optional wrapper around badge                                          |
+| `ripple`            | `md3e-Tab-ripple`            | The existing ripple surface, preserving the internal interaction ref       |
+| `focusRing`         | `md3e-Tab-focusRing`         | The existing keyboard focus ring                                           |
+| `selected`          | `md3e-Tab-selected`          | Root when Base UI reports the tab active, including uncontrolled selection |
+| `disabled`          | `md3e-Tab-disabled`          | Root when Base UI reports the tab disabled                                 |
+| `withIcon`          | `md3e-Tab-withIcon`          | Root when an icon is supplied                                              |
+| `withLabel`         | `md3e-Tab-withLabel`         | Root when `label ?? children` is supplied                                  |
+| `iconPositionTop`   | `md3e-Tab-iconPositionTop`   | Root only for an explicit `iconPosition="top"`                             |
+| `iconPositionStart` | `md3e-Tab-iconPositionStart` | Root only for an explicit `iconPosition="start"`                           |
+
+Export: `tabTokens`.
+
+| Key                  | CSS custom property                  | Target, state or fallback                                                                                      |
+| -------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `color`              | `--md-comp-tab-color`                | General content color; resting onSurfaceVariant, unselected hover/focus/press onSurface                        |
+| `selectedColor`      | `--md-comp-tab-selected-color`       | Selected content; general `color`, then Tabs `activeColor`, then existing primary/secondary active-color alias |
+| `disabledColor`      | `--md-comp-tab-disabled-color`       | Unavailable content, even when selected; general `color`, then onSurface at 38%                                |
+| `labelFontFamily`    | `--md-comp-tab-label-font-family`    | titleSmall font family                                                                                         |
+| `labelFontSize`      | `--md-comp-tab-label-font-size`      | titleSmall font size                                                                                           |
+| `labelLineHeight`    | `--md-comp-tab-label-line-height`    | titleSmall line height                                                                                         |
+| `labelFontWeight`    | `--md-comp-tab-label-font-weight`    | titleSmall font weight                                                                                         |
+| `labelLetterSpacing` | `--md-comp-tab-label-letter-spacing` | titleSmall tracking                                                                                            |
+| `paddingBlock`       | `--md-comp-tab-padding-block`        | Root block padding, 9px                                                                                        |
+| `paddingInline`      | `--md-comp-tab-padding-inline`       | Root inline padding, 16px                                                                                      |
+| `iconSize`           | `--md-comp-tab-icon-size`            | Existing icon wrapper inline/block/font size, 24px                                                             |
+| `stackedGap`         | `--md-comp-tab-stacked-gap`          | Content row gap for stacked icon/label, 2px                                                                    |
+| `inlineGap`          | `--md-comp-tab-inline-gap`           | Content column gap for inline icon/label, 8px                                                                  |
+| `focusRingColor`     | `--md-comp-tab-focus-ring-color`     | Existing focus frame border, secondary                                                                         |
+| `focusRingShape`     | `--md-comp-tab-focus-ring-shape`     | Existing focus frame corner, large (16px)                                                                      |
 
 ### TabPanel
 
-Export: `tabPanelClasses`. [Complete slot and class contract](../slots/tab-panel.md).
+Export: `tabPanelClasses`. [Authoritative slot and class contract](../slots/tab-panel.md).
 
-| Key    | Stable class         | Target and purpose                                                           |
-| ------ | -------------------- | ---------------------------------------------------------------------------- |
-| `root` | `md3e-TabPanel-root` | The component-owned native root; exact forwarding follows the slot contract. |
+| Key    | Stable class         | Target, state or fallback                                                                               |
+| ------ | -------------------- | ------------------------------------------------------------------------------------------------------- |
+| `root` | `md3e-TabPanel-root` | The actual Base UI Panel root, including native, forwarding-component and registered-root replacements. |
+
+Export: `tabPanelTokens`.
+
+| Key                  | CSS custom property                        | Target, state or fallback                                                                                               |
+| -------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `focusOutlineColor`  | `--md-comp-tab-panel-focus-outline-color`  | Root `:focus-visible` outline color; theme `secondary`, then its existing light/dark fallback.                          |
+| `focusOutlineWidth`  | `--md-comp-tab-panel-focus-outline-width`  | Root `:focus-visible` solid outline width; `3px`. Supply an explicit CSS length.                                        |
+| `focusOutlineOffset` | `--md-comp-tab-panel-focus-outline-offset` | Root `:focus-visible` outline offset; `-3px` keeps the default outline inside the panel. Supply an explicit CSS length. |
 
 <!-- customization-contract:end -->

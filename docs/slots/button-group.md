@@ -94,15 +94,54 @@ RSC/hydration and independent QA remain UNVERIFIED pending parent integration.
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `buttonGroupClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import `buttonGroupClasses`, `buttonGroupTokens`,
+`ButtonGroupClassKey` and `ButtonGroupTokenKey` from the component's public entry or package root.
+All root classes attach to the actual native host, including replacements and each selection mode.
 
-| Key    | Stable class            | Target and purpose                                                                |
-| ------ | ----------------------- | --------------------------------------------------------------------------------- |
-| `root` | `md3e-ButtonGroup-root` | The named group container; the actual Base UI ToggleGroup root in selection modes |
+| Key          | Stable class                  | Target and condition                                                 |
+| ------------ | ----------------------------- | -------------------------------------------------------------------- |
+| `root`       | `md3e-ButtonGroup-root`       | Named container; actual Base UI ToggleGroup root in selection modes. |
+| `connected`  | `md3e-ButtonGroup-connected`  | Root when `variant="connected"` (default).                           |
+| `standard`   | `md3e-ButtonGroup-standard`   | Root when `variant="standard"`.                                      |
+| `horizontal` | `md3e-ButtonGroup-horizontal` | Root when `orientation="horizontal"` (default).                      |
+| `vertical`   | `md3e-ButtonGroup-vertical`   | Root when `orientation="vertical"`.                                  |
+| `fullWidth`  | `md3e-ButtonGroup-fullWidth`  | Root when `fullWidth` is true.                                       |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+The following readonly map controls group-owned layout and direct Button-family children. Names
+are reads only: the library never declares public defaults on the root, children or inline styles.
+Values set on the root or a physical DOM ancestor inherit into the group. Nested groups can override
+them locally. ButtonGroupButton owns its separate native/content class map and Button skin controls;
+the parent introduces no grouped/first/middle/last wrapper or duplicate public child slot.
+
+| Token key                     | CSS custom property                                     | Scope and exact fallback                                                                                        |
+| ----------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `maxInlineSize`               | `--md-comp-button-group-max-inline-size`                | Root maximum inline size; `100%`.                                                                               |
+| `gap`                         | `--md-comp-button-group-gap`                            | General gap; connected `2px`, standard `12px`.                                                                  |
+| `connectedGap`                | `--md-comp-button-group-connected-gap`                  | Connected gap; `gap`, then `2px`.                                                                               |
+| `standardGap`                 | `--md-comp-button-group-standard-gap`                   | Standard gap; `gap`, then `12px`.                                                                               |
+| `buttonMinInlineSize`         | `--md-comp-button-group-button-min-inline-size`         | Direct Button-family child minimum inline size; `48px`.                                                         |
+| `buttonFlexGrow`              | `--md-comp-button-group-button-flex-grow`               | General direct-child flex growth; resting `1`, active standard `1.3`, adjacent standard `0.7`. Unitless number. |
+| `activeButtonFlexGrow`        | `--md-comp-button-group-active-button-flex-grow`        | Enabled active standard child; `buttonFlexGrow`, then `1.3`. Unitless number.                                   |
+| `adjacentButtonFlexGrow`      | `--md-comp-button-group-adjacent-button-flex-grow`      | Standard sibling adjacent to enabled active child; `buttonFlexGrow`, then `0.7`. Unitless number.               |
+| `connectedCornerSize`         | `--md-comp-button-group-connected-corner-size`          | General connected corners; inner system small (`--md-sys-shape-corner-small`, `8px`), outer/selected `9999px`.  |
+| `connectedOuterCornerSize`    | `--md-comp-button-group-connected-outer-corner-size`    | First/last child's outer logical corners; `connectedCornerSize`, then `9999px`.                                 |
+| `connectedSelectedCornerSize` | `--md-comp-button-group-connected-selected-corner-size` | Selected connected child's corners; `connectedCornerSize`, then `9999px`.                                       |
+
+Specific group tokens precede general group tokens, then the exact state fallback. The direct
+child minimum-size and connected-corner rules read Button's public `minWidth` or `containerShape`
+before the relevant group tokens, all public values before private contexts and the existing fallback.
+On an enabled active child, Button's specific `pressedShape` precedes `containerShape` and the
+group's connected shape controls without changing the uncustomized group shape.
+Thus an inherited explicit Button override remains effective inside a group; when both are supplied,
+the Button override wins. Do not set public Button token defaults on descendants.
+Gap/flex/corner overrides intentionally change the coupled group geometry. Arbitrary
+child-only CSS cannot automatically change its siblings. Native `:active`, `:disabled` and
+`aria-pressed` remain live state inputs; no React styling state mirrors them. Connected shape/flex
+transitions keep the shared spatial spring and are disabled by reduced motion. This parent adds no
+color, typography, focus, ripple or selection implementation.
+
+The CSS rollout invariant inventory is
+`test-results/ui-review/css-customization/button-group/invariants-2026-12-05.md`. Fresh extraction,
+browser geometry/interaction, intermediate motion, image review and independent QA are centralized
+integration gates and are not established by scoped source checks.
 <!-- customization-contract:end -->

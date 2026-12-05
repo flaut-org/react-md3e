@@ -85,25 +85,70 @@ package/RSC/streaming validation and independent QA remain the integration owner
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `listItemClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import readonly `listItemClasses`, `ListItemClassKey`,
+`listItemTokens` and `ListItemTokenKey` from `/list` or the package root. Classes merge with
+consumer classes on the existing native slots, including replacements; no wrapper is added.
 
-| Key                  | Stable class                       | Target and purpose                      |
-| -------------------- | ---------------------------------- | --------------------------------------- |
-| `root`               | `md3e-ListItem-root`               | The corresponding semantic native slot. |
-| `action`             | `md3e-ListItem-action`             | The corresponding semantic native slot. |
-| `content`            | `md3e-ListItem-content`            | The corresponding semantic native slot. |
-| `selectionIndicator` | `md3e-ListItem-selectionIndicator` | The corresponding semantic native slot. |
-| `actionRow`          | `md3e-ListItem-actionRow`          | The corresponding semantic native slot. |
-| `leadingAction`      | `md3e-ListItem-leadingAction`      | The corresponding semantic native slot. |
-| `secondaryAction`    | `md3e-ListItem-secondaryAction`    | The corresponding semantic native slot. |
-| `expansionIndicator` | `md3e-ListItem-expansionIndicator` | The corresponding semantic native slot. |
-| `expansionPanel`     | `md3e-ListItem-expansionPanel`     | The corresponding semantic native slot. |
-| `expansionContent`   | `md3e-ListItem-expansionContent`   | The corresponding semantic native slot. |
-| `ripple`             | `md3e-ListItem-ripple`             | The corresponding semantic native slot. |
+| Key                  | Stable class                       | Target and purpose                                                   |
+| -------------------- | ---------------------------------- | -------------------------------------------------------------------- |
+| `root`               | `md3e-ListItem-root`               | Native li in every static, selectable, action and disclosure branch. |
+| `action`             | `md3e-ListItem-action`             | Native option/button/link/disclosure trigger, not its li.            |
+| `content`            | `md3e-ListItem-content`            | Shared label-content span.                                           |
+| `primary`            | `md3e-ListItem-primary`            | Primary label span.                                                  |
+| `secondary`          | `md3e-ListItem-secondary`          | Optional supporting-text span.                                       |
+| `overline`           | `md3e-ListItem-overline`           | Optional overline span.                                              |
+| `leading`            | `md3e-ListItem-leading`            | Optional aria-hidden decorative span.                                |
+| `trailing`           | `md3e-ListItem-trailing`           | Optional decorative content/indicator span.                          |
+| `selectionIndicator` | `md3e-ListItem-selectionIndicator` | Shared decorative indicator span.                                    |
+| `actionRow`          | `md3e-ListItem-actionRow`          | Div containing primary/supplementary actions.                        |
+| `leadingAction`      | `md3e-ListItem-leadingAction`      | Independent leading-action span wrapper.                             |
+| `secondaryAction`    | `md3e-ListItem-secondaryAction`    | Independent trailing-action span wrapper.                            |
+| `expansionIndicator` | `md3e-ListItem-expansionIndicator` | Decorative disclosure-icon span.                                     |
+| `expansionPanel`     | `md3e-ListItem-expansionPanel`     | Native Base UI panel div.                                            |
+| `expansionContent`   | `md3e-ListItem-expansionContent`   | Panel's content div.                                                 |
+| `ripple`             | `md3e-ListItem-ripple`             | Native press-feedback span.                                          |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Root state keys are `static`, `selectable`, `actionable`, `expandable`, `divider`, `disabled`,
+`readOnly`, and `lines1` / `lines2` / `lines3`, with values `md3e-ListItem-<key>`.
+`actionable` also mounts on disclosure rows; `expandable` additionally identifies those rows.
+Resolved parent-disabled/readOnly selection values control their corresponding classes. The resolved
+line class also mounts on `actionRow` for its three-line alignment. Selected state stays driven by
+the option's real `aria-selected`; expansion uses Base UI `data-open`/`aria-expanded`. Browser focus,
+hover, pressed, reduced-motion and forced-colors states remain CSS inputs, without mirrored hooks.
+
+### Component tokens
+
+Unless marked **legacy**, names are `--md-comp-list-item-<kebab-case-key>`. Tokens inherit through
+the actual DOM from the li, List or a theme/container ancestor. Set root tokens for coordinated
+row/action geometry. Specific state controls fall back to the general control before the original
+value; disabled-specific controls win over ordinary/selected controls. The library never declares
+public defaults on descendants. Dimensions need CSS units; opacity values are unitless.
+
+| Keys                                                                                                                     | Defaults and scope                                                                                                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `minHeight`, `twoLineMinHeight`, `threeLineMinHeight`                                                                    | 56px / 72px / 88px; two/three-line values fall back to `minHeight` before their defaults. Wrapping may increase height.                                                                                                                       |
+| `paddingBlock`, `paddingInline`, `gap`                                                                                   | 10px / 16px / 12px; shared by the static row and primary interactive control. `gap` also controls supplementary-adjacent action insets.                                                                                                       |
+| `containerShape`                                                                                                         | One corner radius; falls back to List's inherited inner/outer radii (standalone 4px). Selected/disclosure shapes use their own fallback before this general control.                                                                          |
+| `containerColor`, `labelColor`, `supportingColor`, `iconColor`                                                           | surface / onSurface / onSurfaceVariant / onSurfaceVariant; root private channels feed shared text/decorative presentation.                                                                                                                    |
+| `selectedContainerColor`, `selectedLabelColor`, `selectedSupportingColor`, `selectedIconColor`, `selectedContainerShape` | secondaryContainer / onSecondaryContainer / onSecondaryContainer / onSecondaryContainer / large (16px). Each falls back to its general counterpart.                                                                                           |
+| `disabledContainerColor`, `disabledSelectedContainerColor`, `disabledColor`                                              | onSurface at 10% / onSurface at 38% / onSurface at 38%; disabled-selected container falls back to disabled container, then general container. Disabled foreground falls back to its corresponding general foreground.                         |
+| `dividerColor`, `dividerWidth`, `dividerInset`                                                                           | outlineVariant / 1px / 16px. Decorative divider only.                                                                                                                                                                                         |
+| `stateLayerColor`, `hoverStateLayerOpacity`, `focusStateLayerOpacity`, `pressedStateLayerOpacity`                        | onSurface / .08 / .1 / .1. Primary control's existing state layer; disabled state suppresses it.                                                                                                                                              |
+| `focusIndicatorColor`, `focusIndicatorWidth`                                                                             | secondary / 3px. The inset outline offset tracks the width.                                                                                                                                                                                   |
+| `supplementaryActionMinSize`, `supplementaryActionPaddingInline`                                                         | 48px / 8px. Wrapper target reservation and balanced inline inset; supplied controls own their skin/state.                                                                                                                                     |
+| `expandedContainerColor`                                                                                                 | **legacy** `--md-comp-list-expand-expanded-list-item-container-color`, falls back to `containerColor`, then List's segmented expanded color (segmented only), then surface. Explicit child controls precede the composition's design default. |
+| `expandedContainerShape`                                                                                                 | **legacy** `--md-comp-list-expand-container-shape`, then `containerShape`, then large (16px).                                                                                                                                                 |
+| `expansionIndicatorContainerColor`                                                                                       | **legacy** `--md-comp-list-expand-collapsed-list-item-trailing-icon-container-color`, surface.                                                                                                                                                |
+| `expandedExpansionIndicatorContainerColor`                                                                               | **legacy** `--md-comp-list-expand-expanded-list-item-trailing-icon-container-color`, surfaceContainer; falls back to the collapsed/general indicator control.                                                                                 |
+| `expansionIndicatorColor`                                                                                                | **legacy** `--md-comp-list-expand-collapsed-list-item-trailing-icon-icon-color`, resolved label color.                                                                                                                                        |
+| `expandedExpansionIndicatorColor`                                                                                        | **legacy** `--md-comp-list-expand-expanded-list-item-trailing-icon-icon-color`, resolved label color; falls back to the collapsed/general indicator control.                                                                                  |
+| `expansionIndicatorShape`                                                                                                | **legacy** `--md-comp-list-expand-trailing-icon-shape`, full (9999px).                                                                                                                                                                        |
+| `expansionIndicatorSize`, `expansionIndicatorIconSize`                                                                   | 40px / 20px. The decorative indicator and its SVG; no extra interactive target.                                                                                                                                                               |
+| `expansionContentColor`, `expansionContentPaddingInline`, `expansionContentPaddingBlockEnd`                              | onSurface / 16px / 10px; inner panel content, whose top padding stays 0.                                                                                                                                                                      |
+
+Shared ListItemContent owns label typography and decorative media geometry; shared SelectionIndicator
+owns its radio/checkbox/checkmark skin, and supplied supplementary controls retain their own APIs.
+Use the corresponding stable native classes for local overrides of those delegated parts. Projected
+SVG sizing, native/primitive state predicates and private ripple-ink presence checks remain narrowly
+internal; diagnostic data markers are retained, not the structural customization contract.
 <!-- customization-contract:end -->

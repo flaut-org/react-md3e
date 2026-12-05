@@ -194,52 +194,147 @@ See [Breakpoints](../breakpoints.md) for CSS overrides, nested scopes, and media
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### Dialog
 
-Export: `dialogClasses`. [Complete slot and class contract](../slots/dialog.md).
+Export: `dialogClasses`. [Authoritative slot and class contract](../slots/dialog.md).
 
-| Key         | Stable class            | Target and purpose                                 |
-| ----------- | ----------------------- | -------------------------------------------------- |
-| `root`      | `md3e-Dialog-root`      | Native div props, className, style, ref and events |
-| `backdrop`  | `md3e-Dialog-backdrop`  | Native div props, className, style, ref and events |
-| `container` | `md3e-Dialog-container` | Native div props, className, style, ref and events |
-| `paper`     | `md3e-Dialog-paper`     | Native div props, className, style, ref and events |
+| Key             | Stable class                | Target, state or fallback                                                                                                                      |
+| --------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`          | `md3e-Dialog-root`          | Actual Base UI portal div; owns portal stacking and inherited slot tokens                                                                      |
+| `backdrop`      | `md3e-Dialog-backdrop`      | Actual Base UI backdrop div; scrim and primitive-owned opacity transition                                                                      |
+| `container`     | `md3e-Dialog-container`     | Actual Base UI viewport div; positioning, gutters and scroll viewport                                                                          |
+| `paper`         | `md3e-Dialog-paper`         | Actual Base UI popup div; modal semantics, surface, sizing and motion                                                                          |
+| `fullScreen`    | `md3e-Dialog-fullScreen`    | Container and paper when `fullScreen=true`                                                                                                     |
+| `fullWidth`     | `md3e-Dialog-fullWidth`     | Paper when `fullWidth=true`                                                                                                                    |
+| `scrollPaper`   | `md3e-Dialog-scrollPaper`   | Container and paper with effective paper scrolling (including all full-screen dialogs)                                                         |
+| `scrollBody`    | `md3e-Dialog-scrollBody`    | Container and paper with effective body scrolling                                                                                              |
+| `maxWidthXs`    | `md3e-Dialog-maxWidthXs`    | `md3e-Dialog-<key>` — Paper for the corresponding explicit `maxWidth` prop; omitted prop emits none; full-screen ignores the cap geometrically |
+| `maxWidthSm`    | `md3e-Dialog-maxWidthSm`    | `md3e-Dialog-<key>` — Paper for the corresponding explicit `maxWidth` prop; omitted prop emits none; full-screen ignores the cap geometrically |
+| `maxWidthMd`    | `md3e-Dialog-maxWidthMd`    | `md3e-Dialog-<key>` — Paper for the corresponding explicit `maxWidth` prop; omitted prop emits none; full-screen ignores the cap geometrically |
+| `maxWidthLg`    | `md3e-Dialog-maxWidthLg`    | `md3e-Dialog-<key>` — Paper for the corresponding explicit `maxWidth` prop; omitted prop emits none; full-screen ignores the cap geometrically |
+| `maxWidthXl`    | `md3e-Dialog-maxWidthXl`    | `md3e-Dialog-<key>` — Paper for the corresponding explicit `maxWidth` prop; omitted prop emits none; full-screen ignores the cap geometrically |
+| `maxWidthFalse` | `md3e-Dialog-maxWidthFalse` | `md3e-Dialog-<key>` — Paper for the corresponding explicit `maxWidth` prop; omitted prop emits none; full-screen ignores the cap geometrically |
+
+Export: `dialogTokens`.
+
+| Key                      | CSS custom property                          | Target, state or fallback                                                                                                                              |
+| ------------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `zIndex`                 | `--md-comp-dialog-z-index`                   | Portal z-index; `1300`                                                                                                                                 |
+| `backdropColor`          | `--md-comp-dialog-backdrop-color`            | Backdrop background; scrim color mixed at `32%` with transparent                                                                                       |
+| `viewportPadding`        | `--md-comp-dialog-viewport-padding`          | Container padding; `clamp(24px, calc(24px + 100vi - var(--md-breakpoint-sm, 600px)), 56px)` for basic, `0` full-screen                                 |
+| `minWidth`               | `--md-comp-dialog-min-width`                 | Paper desired minimum; `280px`, still bounded by cap and available width                                                                               |
+| `maxWidth`               | `--md-comp-dialog-max-width`                 | Paper width cap; `560px` omitted, named theme breakpoint for explicit cap (`xs`: `max(444px, breakpoint-xs)`), `100%` for `false`; ignored full-screen |
+| `width`                  | `--md-comp-dialog-width`                     | Paper inline-size; `fit-content`, or `100%` with fullWidth/fullScreen; always bounded by applicable max-inline-size                                    |
+| `maxHeight`              | `--md-comp-dialog-max-height`                | Paper max-block-size; `100%`, or `none` for body scrolling; full-screen restores `100%`                                                                |
+| `borderRadius`           | `--md-comp-dialog-border-radius`             | Paper radius; theme extraLarge corner (`28px`), or `0` full-screen                                                                                     |
+| `containerColor`         | `--md-comp-dialog-container-color`           | Paper background; theme surfaceContainerHigh                                                                                                           |
+| `color`                  | `--md-comp-dialog-color`                     | Paper inherited text color; theme onSurface; independently styled public leaves own their color controls                                               |
+| `boxShadow`              | `--md-comp-dialog-box-shadow`                | Paper level-3 shadow: `0 1px 3px` shadow at 30%, `0 4px 8px 3px` shadow at 15%; `none` full-screen                                                     |
+| `fontFamily`             | `--md-comp-dialog-font-family`               | Paper font-family; bodyMedium font                                                                                                                     |
+| `fontSize`               | `--md-comp-dialog-font-size`                 | Paper font-size; bodyMedium size                                                                                                                       |
+| `lineHeight`             | `--md-comp-dialog-line-height`               | Paper line-height; bodyMedium line height                                                                                                              |
+| `fontWeight`             | `--md-comp-dialog-font-weight`               | Paper font-weight; bodyMedium weight                                                                                                                   |
+| `letterSpacing`          | `--md-comp-dialog-letter-spacing`            | Paper letter-spacing; bodyMedium tracking                                                                                                              |
+| `fullScreenBorderRadius` | `--md-comp-dialog-full-screen-border-radius` | Full-screen paper radius; general borderRadius token, then `0`                                                                                         |
+| `fullScreenBoxShadow`    | `--md-comp-dialog-full-screen-box-shadow`    | Full-screen paper shadow; general boxShadow token, then `none`                                                                                         |
 
 ### DialogTitle
 
-Export: `dialogTitleClasses`. [Complete slot and class contract](../slots/dialog-title.md).
+Export: `dialogTitleClasses`. [Authoritative slot and class contract](../slots/dialog-title.md).
 
-| Key    | Stable class            | Target and purpose                                                                 |
-| ------ | ----------------------- | ---------------------------------------------------------------------------------- |
-| `root` | `md3e-DialogTitle-root` | Actual Base UI Title heading; names its surrounding Dialog                         |
-| `icon` | `md3e-DialogTitle-icon` | Existing optional decorative icon wrapper above the heading content; MD3 extension |
+| Key       | Stable class               | Target, state or fallback                                                               |
+| --------- | -------------------------- | --------------------------------------------------------------------------------------- |
+| `root`    | `md3e-DialogTitle-root`    | Actual Base UI Title heading; names its surrounding Dialog                              |
+| `icon`    | `md3e-DialogTitle-icon`    | Existing optional decorative icon wrapper above the heading content; MD3 extension      |
+| `hasIcon` | `md3e-DialogTitle-hasIcon` | Heading root when a non-nullish decorative icon is supplied; centers the basic headline |
+
+Export: `dialogTitleTokens`.
+
+| Key             | CSS custom property                     | Target, state or fallback                                        |
+| --------------- | --------------------------------------- | ---------------------------------------------------------------- |
+| `fontFamily`    | `--md-comp-dialog-title-font-family`    | `headlineSmall` family; `titleLarge` in fullscreen               |
+| `fontSize`      | `--md-comp-dialog-title-font-size`      | `headlineSmall` size; `titleLarge` in fullscreen                 |
+| `lineHeight`    | `--md-comp-dialog-title-line-height`    | `headlineSmall` line height; `titleLarge` in fullscreen          |
+| `fontWeight`    | `--md-comp-dialog-title-font-weight`    | `headlineSmall` weight; `titleLarge` in fullscreen               |
+| `letterSpacing` | `--md-comp-dialog-title-letter-spacing` | `headlineSmall` tracking; `titleLarge` in fullscreen             |
+| `color`         | `--md-comp-dialog-title-color`          | `onSurface`; applies to the heading text                         |
+| `minHeight`     | `--md-comp-dialog-title-min-height`     | `auto` in normal block layout; `56px` fullscreen title row       |
+| `gap`           | `--md-comp-dialog-title-gap`            | `normal` in normal block layout; `8px` in fullscreen flex layout |
+| `paddingBlock`  | `--md-comp-dialog-title-padding-block`  | `24px 16px`; `24px` when last child; `4px` fullscreen            |
+| `paddingInline` | `--md-comp-dialog-title-padding-inline` | `24px` in both layouts                                           |
+| `iconSize`      | `--md-comp-dialog-title-icon-size`      | `24px`, shared inline/block size of the decorative wrapper       |
+| `iconColor`     | `--md-comp-dialog-title-icon-color`     | `secondary`; decorative icon only                                |
+| `iconGap`       | `--md-comp-dialog-title-icon-gap`       | `16px`, icon wrapper's block-end margin                          |
 
 ### DialogContent
 
-Export: `dialogContentClasses`. [Complete slot and class contract](../slots/dialog-content.md).
+Export: `dialogContentClasses`. [Authoritative slot and class contract](../slots/dialog-content.md).
 
-| Key    | Stable class              | Target and purpose                                                                                             |
-| ------ | ------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `root` | `md3e-DialogContent-root` | Dialog body container, existing compiled content/scroll styling and native attributes, events, class/style/ref |
+| Key        | Stable class                  | Target, state or fallback                                                                                        |
+| ---------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `root`     | `md3e-DialogContent-root`     | Actual dialog body root; content typography/insets/scroll styling and native attributes, events, class/style/ref |
+| `dividers` | `md3e-DialogContent-dividers` | Same native root only when `dividers` is true; top/bottom boundaries and divided-body insets                     |
+
+Export: `dialogContentTokens`.
+
+| Key                 | CSS custom property                            | Target, state or fallback                                                                                                                    |
+| ------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fontFamily`        | `--md-comp-dialog-content-font-family`         | `bodyMedium` system font family                                                                                                              |
+| `fontSize`          | `--md-comp-dialog-content-font-size`           | `bodyMedium` system font size                                                                                                                |
+| `lineHeight`        | `--md-comp-dialog-content-line-height`         | `bodyMedium` system line height                                                                                                              |
+| `fontWeight`        | `--md-comp-dialog-content-font-weight`         | `bodyMedium` system weight                                                                                                                   |
+| `letterSpacing`     | `--md-comp-dialog-content-letter-spacing`      | `bodyMedium` system tracking                                                                                                                 |
+| `color`             | `--md-comp-dialog-content-color`               | `onSurfaceVariant` system color on the body root; nested independently styled parts retain their own color controls                          |
+| `paddingInline`     | `--md-comp-dialog-content-padding-inline`      | `24px` at both logical inline edges in every state                                                                                           |
+| `paddingBlockStart` | `--md-comp-dialog-content-padding-block-start` | Normal body `0px`; first-child body `24px`; divided body `16px` (including first child); fullscreen body's private contextual default `24px` |
+| `paddingBlockEnd`   | `--md-comp-dialog-content-padding-block-end`   | `24px` normally; `16px` with dividers, including fullscreen                                                                                  |
+| `dividerColor`      | `--md-comp-dialog-content-divider-color`       | `outlineVariant` system color when `dividers` is true                                                                                        |
+| `dividerWidth`      | `--md-comp-dialog-content-divider-width`       | `1px` at both logical block boundaries when `dividers` is true                                                                               |
 
 ### DialogContentText
 
-Export: `dialogContentTextClasses`. [Complete slot and class contract](../slots/dialog-content-text.md).
+Export: `dialogContentTextClasses`. [Authoritative slot and class contract](../slots/dialog-content-text.md).
 
-| Key    | Stable class                  | Target and purpose                                                                      |
+| Key    | Stable class                  | Target, state or fallback                                                               |
 | ------ | ----------------------------- | --------------------------------------------------------------------------------------- |
 | `root` | `md3e-DialogContentText-root` | Actual Base UI description paragraph, compiled text class, native attributes/events/ref |
 
+Export: `dialogContentTextTokens`.
+
+| Key             | CSS custom property                            | Target, state or fallback                                               |
+| --------------- | ---------------------------------------------- | ----------------------------------------------------------------------- |
+| `fontFamily`    | `--md-comp-dialog-content-text-font-family`    | Description `bodyMedium` system family; `Roboto, system-ui, sans-serif` |
+| `fontSize`      | `--md-comp-dialog-content-text-font-size`      | Description `bodyMedium` system size; `0.875rem`                        |
+| `lineHeight`    | `--md-comp-dialog-content-text-line-height`    | Description `bodyMedium` system line height; `1.25rem`                  |
+| `fontWeight`    | `--md-comp-dialog-content-text-font-weight`    | Description `bodyMedium` system weight; `400`                           |
+| `letterSpacing` | `--md-comp-dialog-content-text-letter-spacing` | Description `bodyMedium` system tracking; `0.0125rem`                   |
+| `color`         | `--md-comp-dialog-content-text-color`          | `onSurfaceVariant`; fallback `light-dark(#615d68, #aea9b4)`             |
+| `margin`        | `--md-comp-dialog-content-text-margin`         | Description margin shorthand; `0px` on all edges                        |
+
 ### DialogActions
 
-Export: `dialogActionsClasses`. [Complete slot and class contract](../slots/dialog-actions.md).
+Export: `dialogActionsClasses`. [Authoritative slot and class contract](../slots/dialog-actions.md).
 
-| Key    | Stable class              | Target and purpose                                                                    |
-| ------ | ------------------------- | ------------------------------------------------------------------------------------- |
-| `root` | `md3e-DialogActions-root` | Existing action layout, native attributes, ARIA/data, generic events, class/style/ref |
+| Key       | Stable class                 | Target, state or fallback                                                                             |
+| --------- | ---------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `root`    | `md3e-DialogActions-root`    | Actual action layout root; native attributes, ARIA/data, generic events, class/style/ref              |
+| `stacked` | `md3e-DialogActions-stacked` | Same native root only when `stacked` is true; reversed-column layout without changing DOM child order |
+
+Export: `dialogActionsTokens`.
+
+| Key                 | CSS custom property                            | Target, state or fallback                                                                                                                                                              |
+| ------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gap`               | `--md-comp-dialog-actions-gap`                 | `8px` between actions, including wrapped and stacked layouts                                                                                                                           |
+| `justifyContent`    | `--md-comp-dialog-actions-justify-content`     | `flex-end` on the native action container                                                                                                                                              |
+| `alignItems`        | `--md-comp-dialog-actions-align-items`         | `center` normally; `flex-end` when stacked                                                                                                                                             |
+| `minHeight`         | `--md-comp-dialog-actions-min-height`          | `auto` normally; fullscreen private contextual default `56px`                                                                                                                          |
+| `paddingInline`     | `--md-comp-dialog-actions-padding-inline`      | `24px` on both logical inline edges                                                                                                                                                    |
+| `paddingBlock`      | `--md-comp-dialog-actions-padding-block`       | General value for both block edges; accepts **one CSS length/percentage**, not a two-edge shorthand; exact edge defaults below                                                         |
+| `paddingBlockStart` | `--md-comp-dialog-actions-padding-block-start` | General paddingBlock token, then `0px` normally, `24px` as first child/after divided Content, `8px` directly after Title; fullscreen contextual default `4px` wins over these defaults |
+| `paddingBlockEnd`   | `--md-comp-dialog-actions-padding-block-end`   | General paddingBlock token, then `24px` normally; fullscreen contextual default `4px`                                                                                                  |
 
 <!-- customization-contract:end -->

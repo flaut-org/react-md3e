@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { List, ListItem } from '@flaut-travel/react-md3e/list';
+import { List, ListItem, listItemClasses } from '@flaut-travel/react-md3e/list';
 
 const render = (props) => renderToStaticMarkup(createElement(List, undefined, createElement(ListItem, props)));
 
@@ -26,6 +26,15 @@ test('LI-SLOT-01/04 static native and text slots preserve ownership, classes and
 
   assert.match(html, /<ul[^>]*><li[^>]*id="trip"[^>]*>/);
   assert.match(html, /class="[^"]*consumer-row[^"]*"/);
+  assert.match(html, /<li(?=[^>]*class="[^"]*md3e-ListItem-root)(?=[^>]*class="[^"]*md3e-ListItem-static)[^>]*>/);
+
+  for (const key of ['content', 'primary', 'secondary', 'overline', 'leading', 'trailing']) {
+    assert.match(
+      html,
+      new RegExp(`<span(?=[^>]*data-part="${key}")(?=[^>]*class="[^"]*${listItemClasses[key]})[^>]*>`),
+    );
+  }
+
   assert.match(html, /data-lines="3"/);
   assert.match(html, /data-md3-list-item=""/);
   assert.match(html, /data-part="leading"[^>]*aria-hidden="true"/);
@@ -64,6 +73,7 @@ test('LI-SLOT-04/07 static callbacks receive resolved owner state and roots can 
   ]);
   assert.match(html, /title="Custom root"/);
   assert.match(html, /<strong[^>]*data-md3-list-primary="">Trip<\/strong>/);
+  assert.match(html, /<strong[^>]*class="[^"]*md3e-ListItem-primary/);
 });
 test('LI-SLOT-04/05 selectable callbacks follow primitive selection without exposing conflicting ARIA', () => {
   const states = [];
@@ -91,6 +101,10 @@ test('LI-SLOT-04/05 selectable callbacks follow primitive selection without expo
   assert.equal(states[0].selected, true);
   assert.match(html, /id="trip-row"[^>]*role="presentation"/);
   assert.match(html, /<button[^>]*aria-selected="true"[^>]*role="option"/);
+  assert.match(html, /<li[^>]*class="[^"]*md3e-ListItem-root[^>]*>/);
+  assert.match(html, /<button[^>]*class="[^"]*md3e-ListItem-action/);
+  assert.match(html, /<span[^>]*class="[^"]*md3e-ListItem-selectionIndicator/);
+  assert.match(html, /<span[^>]*class="[^"]*md3e-ListItem-ripple/);
   assert.match(html, /aria-label="Trip action"/);
   assert.match(
     html,
@@ -119,4 +133,44 @@ test('LI-SLOT-04/06 expansion panel overrides preserve association and hidden co
   assert.match(html, /inert="" aria-hidden="true"/);
   assert.match(html, /Nested/);
   assert.doesNotMatch(html, /id="legacy-panel"/);
+});
+
+test('LI-CSS-01 primary and disclosure replacements retain native slot classes without extra wrappers', () => {
+  const NativeRow = (props) => createElement('li', { ...props, 'data-custom-row': '' });
+
+  for (const action of [{}, { href: '/trip' }]) {
+    const tag = action.href ? 'a' : 'button';
+    const html = render({
+      primary: 'Trip',
+      action,
+      leadingAction: createElement('button', { type: 'button' }, 'Keep'),
+      trailingAction: createElement('button', { type: 'button' }, 'Save'),
+      slots: { root: NativeRow, action: tag },
+      slotProps: { root: { className: 'consumer-native-row' }, action: { className: 'consumer-native-action' } },
+    });
+
+    assert.match(
+      html,
+      /<ul[^>]*><li(?=[^>]*data-custom-row)(?=[^>]*class="[^"]*md3e-ListItem-root)(?=[^>]*class="[^"]*consumer-native-row)[^>]*><div[^>]*class="[^"]*md3e-ListItem-actionRow/,
+    );
+    assert.match(
+      html,
+      new RegExp(
+        `<${tag}(?=[^>]*class="[^"]*${listItemClasses.action})(?=[^>]*class="[^"]*consumer-native-action)[^>]*>`,
+      ),
+    );
+    assert.match(html, /<span[^>]*class="[^"]*md3e-ListItem-leadingAction/);
+    assert.match(html, /<span[^>]*class="[^"]*md3e-ListItem-secondaryAction/);
+  }
+
+  const html = render({
+    primary: 'Folder',
+    slots: { root: NativeRow, expansionPanel: 'section', expansionContent: 'article' },
+    expansion: { defaultOpen: true, content: 'Nested' },
+  });
+
+  assert.match(html, /<li(?=[^>]*data-custom-row)(?=[^>]*data-open="")(?=[^>]*class="[^"]*md3e-ListItem-root)[^>]*>/);
+  assert.match(html, /<span[^>]*class="[^"]*md3e-ListItem-expansionIndicator/);
+  assert.match(html, /<section[^>]*class="[^"]*md3e-ListItem-expansionPanel/);
+  assert.match(html, /<article[^>]*class="[^"]*md3e-ListItem-expansionContent/);
 });

@@ -1,14 +1,33 @@
 import { createRef } from 'react';
 import { DialogActions } from '../dialog-actions.component';
+import { dialogActionsClasses, type DialogActionsClassKey } from '../dialog-actions.classes';
+import { dialogActionsTokens, type DialogActionsTokenKey } from '../dialog-actions.tokens';
 import type { DialogActionsProps, DialogActionsSlotProps, DialogActionsSlots } from '../dialog-actions.types';
 
+export const classKeys: readonly DialogActionsClassKey[] = ['root', 'stacked'];
+export const tokenKeys: readonly DialogActionsTokenKey[] = [
+  'gap',
+  'justifyContent',
+  'alignItems',
+  'minHeight',
+  'paddingInline',
+  'paddingBlock',
+  'paddingBlockStart',
+  'paddingBlockEnd',
+];
 export const slots: DialogActionsSlots = { root: 'section' };
 export const slotProps: DialogActionsSlotProps = {
   root: ({ children, stacked }) => ({
     'id': 'dialog-actions',
     'dir': 'rtl',
-    'className': stacked ? 'vertical-actions' : 'horizontal-actions',
-    'style': { gap: 12 },
+    'className': stacked ? `${dialogActionsClasses.stacked} vertical-actions` : 'horizontal-actions',
+    'style': {
+      gap: 12,
+      [dialogActionsTokens.paddingBlock]: '10px',
+      [dialogActionsTokens.paddingBlockStart]: '14px',
+      [dialogActionsTokens.paddingBlockEnd]: '20px',
+      [dialogActionsTokens.minHeight]: '64px',
+    },
     'aria-label': 'Dialog commands',
     'data-has-content': children !== undefined,
     'ref': createRef<HTMLDivElement>(),
@@ -41,3 +60,11 @@ export const overriddenChildren: DialogActionsSlotProps = { root: { children: 'o
 export const rawHtml: DialogActionsSlotProps = { root: { dangerouslySetInnerHTML: { __html: 'override' } } };
 // @ts-expect-error MUI disableSpacing is not part of this existing MD3 layout contract.
 export const unsupportedSpacing: DialogActionsProps = { disableSpacing: true };
+// @ts-expect-error Stable classes are readonly literals.
+dialogActionsClasses.root = 'consumer-root';
+// @ts-expect-error Public tokens are readonly literals.
+dialogActionsTokens.gap = '--consumer-gap';
+// @ts-expect-error Only actual semantic root/state classes are public.
+export const unknownClass: DialogActionsClassKey = 'button';
+// @ts-expect-error Transition internals are not action-container controls.
+export const unknownToken: DialogActionsTokenKey = 'duration';

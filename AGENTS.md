@@ -70,6 +70,10 @@ changing the package. Treat the user's current instructions as the source of tas
 - Generate themes through the separate `/theme` entry in server/build code. Color utilities are
   build dependencies bundled only into that entry. Keep them out of the UI module graph.
 - ThemeProvider is a CSS scope without hooks or React context. Preserve its RSC compatibility.
+- JSX crossing an RSC boundary may be deferred. Before inspecting a trigger's props, use the
+  private `resolveSlotElement` adapter; it lets React traverse the opaque child and preserves the
+  resolved element's identity/key. Do not read React's private lazy payload fields or add a client
+  wrapper solely to inspect serialized JSX.
 - Component customization follows [the accepted CSS contract](docs/customization.md) and
   [ADR 0006](docs/decisions/0006-component-customization.md). Before modifying component CSS, update
   its documented class/token contract. Export readonly `<component>Classes` / `<Component>ClassKey`
@@ -79,6 +83,9 @@ changing the package. Treat the user's current instructions as the source of tas
   structural selectors. Keep compatibility data markers and native/ARIA semantics, but do not make
   consumers target diagnostic attributes or generated hashes. CSS/browser and Base UI-owned state
   inputs stay CSS-driven; do not add hooks or client state merely to create styling classes.
+- Truly private shared anatomy may reuse its existing extracted native-part class constant for
+  internal selectors, avoiding duplicate DOM labels. Never expose those hashes as a consumer API
+  or use them instead of an existing documented public semantic class.
 - All library CSS belongs to the named `md3e` cascade layer, consistently across automatic,
   compatibility and aggregate assets. Document reset/library/app layer ordering. Consumer ordinary
   classes must not need `&&`, hash knowledge or important declarations. Component tokens consume
@@ -87,6 +94,9 @@ changing the package. Treat the user's current instructions as the source of tas
 - Every component guide must enumerate stable class keys/targets and public token controls. Follow
   [component customization implementation](docs/customization-implementation.md) for ownership,
   per-component agent work, scoped checks and independent UI verification.
+- Individual slot guides are authoritative for class targets and token fallback/scope explanations.
+  Run `npm run docs:customization` after class/token changes to synchronize grouped component guides
+  and the complete reference; `npm run check:customization` checks drift without writing files.
 - Finite transitions use the shared --md-sys-motion-spring-* tokens. Generate standard/expressive
   curves in create-motion.ts at build/server time, never in UI code. Honor prefers-reduced-motion;
   circular progress indicator windup and sweeps also use these curves. Linear indeterminate

@@ -66,9 +66,16 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { NavigationItem, NavigationSelectionContext, Button, registerSlotComponent, renderSlotElement } = await import(
-  pathToFileURL(runtimePath)
-);
+const {
+  NavigationItem,
+  navigationItemClasses,
+  navigationItemTokens,
+  navigationAnatomyClasses,
+  NavigationSelectionContext,
+  Button,
+  registerSlotComponent,
+  renderSlotElement,
+} = await import(pathToFileURL(runtimePath));
 const render = (props = {}, context = null) =>
   renderToStaticMarkup(
     createElement(
@@ -126,8 +133,11 @@ test('NI-S02/04/05 initial value and router state preserve native button anatomy
   assert.match(rootTag(html), /aria-current="page"/);
   assert.equal((html.match(/>Home</g) ?? []).length, 2);
   assert.equal((html.match(/<span\b/g) ?? []).length, 11);
-  assert.match(html, /data-md3-navigation-inline-label=""><span>Home<\/span><\/span>/);
-  assert.match(html, /data-md3-navigation-bottom-label="" aria-hidden="true"><span>Home<\/span><\/span>/);
+  assert.match(
+    html,
+    new RegExp(`data-md3-navigation-inline-label=""><span class="${navigationAnatomyClasses.itemLabelContent}">Home`),
+  );
+  assert.match(html, /data-md3-navigation-bottom-label="" aria-hidden="true"><span[^>]*>Home<\/span><\/span>/);
   assert.match(html, /data-md3-navigation-icon="" aria-hidden="true">Filled<\/span>/);
   assert.match(html, /data-md3-navigation-badge="">8<\/span>/);
   assert.doesNotMatch(html, /Ignored|Outline|role="(?:tab|option|menuitem)"|aria-pressed|slotProps|ownerState/);
@@ -194,8 +204,12 @@ test('NI-S01/04/08 every rendered part resolves once and retains native props, c
     assert.equal(state.selected, true);
     assert.equal(state.disabled, false);
     assert.equal(state.label, 'Home');
-    assert.match(html, new RegExp(`id="part-${part}"`));
-    assert.match(html, new RegExp(`consumer-${part}`));
+
+    const nativeTag = html.match(new RegExp(`<[^>]+id="part-${part}"[^>]*>`))?.[0];
+
+    assert.ok(nativeTag, part);
+    assert.match(nativeTag, new RegExp(`consumer-${part}`));
+    assert.match(nativeTag, new RegExp(navigationItemClasses[part]));
   }
 
   assert.deepEqual(
@@ -203,7 +217,14 @@ test('NI-S01/04/08 every rendered part resolves once and retains native props, c
       .match(/class="([^"]+)"/)?.[1]
       .split(' ')
       .sort(),
-    ['consumer-root', 'source-navigationItem'],
+    [
+      'consumer-root',
+      'source-navigationItem',
+      navigationItemClasses.root,
+      navigationItemClasses.selected,
+      navigationItemClasses.withIcon,
+      navigationItemClasses.withLabel,
+    ].sort(),
   );
   assert.match(rootTag(html), /style="margin-inline:4px"/);
   assert.match(rootTag(html), /dir="rtl"/);
@@ -330,6 +351,9 @@ test('NI-S02/03 native link handlers retain cancellation and modified/external n
   assert.doesNotMatch(rootTag(disabled), /href=/);
   assert.match(rootTag(disabled), /aria-disabled="true"/);
   assert.match(rootTag(disabled), /tabindex="-1"/);
+  assert.match(rootTag(disabled), new RegExp(navigationItemClasses.disabled));
+  assert.match(rootTag(disabled), new RegExp(navigationItemClasses.link));
+  assert.doesNotMatch(rootTag(disabled), new RegExp(navigationItemClasses.selected));
   props().onClick(disabledClick);
   assert.equal(disabledClick.defaultPrevented, true);
   assert.deepEqual(calls, []);
@@ -430,7 +454,20 @@ test('NI-S04/08 registered own-prop roots and native injection retain root ident
   const html = render({
     label: 'Home',
     value: 'home',
-    slots: { root: StrictRoot, surface: StrictSpan },
+    icon: 'Icon',
+    badge: '8',
+    slots: {
+      root: StrictRoot,
+      surface: StrictSpan,
+      label: StrictSpan,
+      bottomLabel: StrictSpan,
+      indicator: StrictSpan,
+      icon: StrictSpan,
+      badge: StrictSpan,
+      ripple: StrictSpan,
+      focusRing: StrictSpan,
+      inlineFocusRing: StrictSpan,
+    },
     slotProps: { root: { id: 'home-action', className: 'consumer-home' } },
   });
 
@@ -438,7 +475,31 @@ test('NI-S04/08 registered own-prop roots and native injection retain root ident
   assert.match(rootTag(html), /id="home-action"/);
   assert.match(rootTag(html), /type="button"/);
   assert.match(rootTag(html), /consumer-home/);
-  assert.match(html, /data-md3-navigation-inline-label=""><span>Home<\/span>/);
+  assert.match(
+    html,
+    new RegExp(
+      `data-md3-navigation-inline-label=""[^>]*><span class="${navigationAnatomyClasses.itemLabelContent}">Home`,
+    ),
+  );
+  assert.match(rootTag(html), new RegExp(navigationItemClasses.root));
+  assert.match(html, new RegExp(`<span[^>]+${navigationItemClasses.surface}[^>]+data-strict-surface`));
+
+  for (const part of [
+    'surface',
+    'label',
+    'bottomLabel',
+    'indicator',
+    'icon',
+    'badge',
+    'ripple',
+    'focusRing',
+    'inlineFocusRing',
+  ]) {
+    const nativeTag = html.match(new RegExp(`<span[^>]*class="[^"]*${navigationItemClasses[part]}[^>]*>`))?.[0];
+
+    assert.ok(nativeTag, part);
+    assert.match(nativeTag, /data-strict-surface=""/);
+  }
 
   const composed = renderToStaticMarkup(
     renderSlotElement(createElement(NavigationItem, { label: 'Home' }), {
@@ -453,6 +514,7 @@ test('NI-S04/08 registered own-prop roots and native injection retain root ident
   assert.match(rootTag(composed), /aria-describedby="description"/);
   assert.match(rootTag(composed), /aria-expanded="true"/);
   assert.match(rootTag(composed), /native-injected/);
+  assert.match(rootTag(composed), new RegExp(navigationItemClasses.root));
 
   const button = render({
     slots: { root: Button },
@@ -462,4 +524,33 @@ test('NI-S04/08 registered own-prop roots and native injection retain root ident
   assert.match(button, /^<button[^>]*id="library-button"/);
   assert.match(button, /aria-describedby="help"/);
   assert.match(button, /data-md3-navigation-inline-label/);
+  assert.match(rootTag(button), new RegExp(navigationItemClasses.root));
+});
+
+test('NI-C01/03 stable configuration classes and custom properties survive actual native replacement slots', () => {
+  const html = render({
+    href: '/home',
+    selected: true,
+    disabled: true,
+    disableRipple: true,
+    icon: 'Icon',
+    badge: '2',
+    slots: { root: 'a', label: 'strong', surface: 'span' },
+    slotProps: {
+      root: { style: { [navigationItemTokens.labelFontSize]: '19px', [navigationItemTokens.disabledColor]: 'red' } },
+      badge: { style: { [navigationItemTokens.badgeGap]: '14px' } },
+    },
+  });
+
+  for (const key of ['root', 'selected', 'disabled', 'withIcon', 'withLabel', 'link', 'rippleDisabled']) {
+    assert.match(rootTag(html), new RegExp(navigationItemClasses[key]));
+  }
+
+  assert.match(rootTag(html), /aria-current="page"/);
+  assert.match(rootTag(html), /aria-disabled="true"/);
+  assert.doesNotMatch(rootTag(html), /href=/);
+  assert.match(rootTag(html), /--md-comp-navigation-item-label-font-size:19px/);
+  assert.match(rootTag(html), /--md-comp-navigation-item-disabled-color:red/);
+  assert.match(html, /--md-comp-navigation-item-badge-gap:14px/);
+  assert.match(html, new RegExp(`<strong[^>]*${navigationItemClasses.label}`));
 });

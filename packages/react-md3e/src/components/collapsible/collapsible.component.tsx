@@ -12,6 +12,7 @@ import {
   renderSlotElement,
 } from '../../internal/slots/render-slot-element';
 import { collapsiblePanel, collapsibleContent } from './collapsible.styles';
+import { collapsibleClasses } from './collapsible.classes';
 import type { CollapsibleOwnerState, CollapsibleProps } from './collapsible.types';
 
 function disclosureAttributes(state: {
@@ -69,7 +70,13 @@ export function Collapsible({
         return createSlotElement(
           slots.root ?? 'div',
           {
-            ...mergeSlotProps<'div'>(rootAttributes, rootProps),
+            ...mergeSlotProps<'div'>(
+              {
+                ...rootAttributes,
+                className: [collapsibleClasses.root, rootAttributes.className].filter(Boolean).join(' '),
+              },
+              rootProps,
+            ),
             ...disclosureAttributes(state),
             'ref': mergeSlotRefs(rootAttributes.ref, rootProps?.ref),
             'data-md3-collapsible': '',
@@ -81,7 +88,13 @@ export function Collapsible({
                 disabled={state.disabled || triggerProps?.disabled}
                 render={(attributes) =>
                   renderSlotElement(trigger, {
-                    ...mergeSlotProps<'button'>(attributes, triggerProps),
+                    ...mergeSlotProps<'button'>(
+                      {
+                        ...attributes,
+                        className: [collapsibleClasses.trigger, attributes.className].filter(Boolean).join(' '),
+                      },
+                      triggerProps,
+                    ),
                     'ref': mergeSlotRefs(attributes.ref, triggerProps?.ref),
                     'id': triggerId,
                     'disabled': state.disabled || triggerProps?.disabled,
@@ -98,7 +111,7 @@ export function Collapsible({
             <BaseCollapsible.Panel
               id={wrapperProps.id}
               keepMounted={keepMounted}
-              className={collapsiblePanel}
+              className={`${collapsibleClasses.wrapper} ${collapsiblePanel}`}
               style={wrapperProps.style}
               render={(attributes, panelState) =>
                 createSlotElement(
@@ -118,7 +131,7 @@ export function Collapsible({
                   createSlotElement(
                     slots.wrapperInner ?? 'div',
                     mergeSlotProps<'div'>(
-                      { className: collapsibleContent },
+                      { className: `${collapsibleClasses.wrapperInner} ${collapsibleContent}` },
                       resolveSlotProps(slotProps.wrapperInner, {
                         ...ownerState,
                         open: panelState.open,

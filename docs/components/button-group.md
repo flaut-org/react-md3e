@@ -52,23 +52,44 @@ The web adapter uses explicit child composition rather than Android's platform-s
 
 ## CSS customization
 
-See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
-reset ordering and local overrides. The semantic classes below are versioned API; private hashes
-and diagnostic data markers are not. Each class targets the corresponding existing native part.
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
 
 ### ButtonGroup
 
-Export: `buttonGroupClasses`. [Complete slot and class contract](../slots/button-group.md).
+Export: `buttonGroupClasses`. [Authoritative slot and class contract](../slots/button-group.md).
 
-| Key    | Stable class            | Target and purpose                                                                |
-| ------ | ----------------------- | --------------------------------------------------------------------------------- |
-| `root` | `md3e-ButtonGroup-root` | The named group container; the actual Base UI ToggleGroup root in selection modes |
+| Key          | Stable class                  | Target, state or fallback                                            |
+| ------------ | ----------------------------- | -------------------------------------------------------------------- |
+| `root`       | `md3e-ButtonGroup-root`       | Named container; actual Base UI ToggleGroup root in selection modes. |
+| `connected`  | `md3e-ButtonGroup-connected`  | Root when `variant="connected"` (default).                           |
+| `standard`   | `md3e-ButtonGroup-standard`   | Root when `variant="standard"`.                                      |
+| `horizontal` | `md3e-ButtonGroup-horizontal` | Root when `orientation="horizontal"` (default).                      |
+| `vertical`   | `md3e-ButtonGroup-vertical`   | Root when `orientation="vertical"`.                                  |
+| `fullWidth`  | `md3e-ButtonGroup-fullWidth`  | Root when `fullWidth` is true.                                       |
+
+Export: `buttonGroupTokens`.
+
+| Key                           | CSS custom property                                     | Target, state or fallback                                                                                       |
+| ----------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `maxInlineSize`               | `--md-comp-button-group-max-inline-size`                | Root maximum inline size; `100%`.                                                                               |
+| `gap`                         | `--md-comp-button-group-gap`                            | General gap; connected `2px`, standard `12px`.                                                                  |
+| `connectedGap`                | `--md-comp-button-group-connected-gap`                  | Connected gap; `gap`, then `2px`.                                                                               |
+| `standardGap`                 | `--md-comp-button-group-standard-gap`                   | Standard gap; `gap`, then `12px`.                                                                               |
+| `buttonMinInlineSize`         | `--md-comp-button-group-button-min-inline-size`         | Direct Button-family child minimum inline size; `48px`.                                                         |
+| `buttonFlexGrow`              | `--md-comp-button-group-button-flex-grow`               | General direct-child flex growth; resting `1`, active standard `1.3`, adjacent standard `0.7`. Unitless number. |
+| `activeButtonFlexGrow`        | `--md-comp-button-group-active-button-flex-grow`        | Enabled active standard child; `buttonFlexGrow`, then `1.3`. Unitless number.                                   |
+| `adjacentButtonFlexGrow`      | `--md-comp-button-group-adjacent-button-flex-grow`      | Standard sibling adjacent to enabled active child; `buttonFlexGrow`, then `0.7`. Unitless number.               |
+| `connectedCornerSize`         | `--md-comp-button-group-connected-corner-size`          | General connected corners; inner system small (`--md-sys-shape-corner-small`, `8px`), outer/selected `9999px`.  |
+| `connectedOuterCornerSize`    | `--md-comp-button-group-connected-outer-corner-size`    | First/last child's outer logical corners; `connectedCornerSize`, then `9999px`.                                 |
+| `connectedSelectedCornerSize` | `--md-comp-button-group-connected-selected-corner-size` | Selected connected child's corners; `connectedCornerSize`, then `9999px`.                                       |
 
 ### ButtonGroupButton
 
-Export: `buttonGroupButtonClasses`. [Complete slot and class contract](../slots/button-group-button.md).
+Export: `buttonGroupButtonClasses`. [Authoritative slot and class contract](../slots/button-group-button.md).
 
-| Key                | Stable class                              | Target and purpose                                                                  |
+| Key                | Stable class                              | Target, state or fallback                                                           |
 | ------------------ | ----------------------------------------- | ----------------------------------------------------------------------------------- |
 | `root`             | `md3e-ButtonGroupButton-root`             | Actual Button root composed with Base UI Toggle in single/multiple selection modes. |
 | `startIcon`        | `md3e-ButtonGroupButton-startIcon`        | Existing decorative start-icon wrapper, present when startIcon is supplied.         |

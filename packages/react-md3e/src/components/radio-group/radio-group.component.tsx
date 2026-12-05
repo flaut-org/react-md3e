@@ -5,6 +5,7 @@ import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { radioGroupClasses } from './radio-group.classes';
 import { radioGroup } from './radio-group.styles';
 import type { RadioGroupOwnerState, RadioGroupProps } from './radio-group.types';
 
@@ -34,7 +35,12 @@ export function RadioGroup({
     required,
     row,
   };
-  const rootProps = mergeSlotProps<'div'>({ className: radioGroup }, resolveSlotProps(slotProps?.root, ownerState));
+  const rootProps = mergeSlotProps<'div'>(
+    {
+      className: [radioGroup, radioGroupClasses.root, row && radioGroupClasses.row].filter(Boolean).join(' '),
+    },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
   const { dir } = rootProps;
   const group = (
     <BaseRadioGroup

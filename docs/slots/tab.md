@@ -102,21 +102,64 @@ compiled CSS, production RSC/hydration and independent QA remain UNVERIFIED for 
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `tabClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import readonly `tabClasses` / `TabClassKey` and
+`tabTokens` / `TabTokenKey` from `/tabs` or the package root. Classes mount beside private extracted
+classes on the existing native targets, including compatible replacement slots; no wrapper is added.
 
-| Key         | Stable class         | Target and purpose                                                   |
-| ----------- | -------------------- | -------------------------------------------------------------------- |
-| `root`      | `md3e-Tab-root`      | The actual Base UI Tab and destination for former native props       |
-| `content`   | `md3e-Tab-content`   | The existing content wrapper used for label measurement              |
-| `icon`      | `md3e-Tab-icon`      | The optional, decorative wrapper around icon                         |
-| `label`     | `md3e-Tab-label`     | The optional, measured wrapper around label ?? children              |
-| `badge`     | `md3e-Tab-badge`     | The optional wrapper around badge                                    |
-| `ripple`    | `md3e-Tab-ripple`    | The existing ripple surface, preserving the internal interaction ref |
-| `focusRing` | `md3e-Tab-focusRing` | The existing keyboard focus ring                                     |
+| Key                 | Stable class                 | Target and purpose                                                         |
+| ------------------- | ---------------------------- | -------------------------------------------------------------------------- |
+| `root`              | `md3e-Tab-root`              | The actual Base UI Tab and destination for former native props             |
+| `content`           | `md3e-Tab-content`           | The existing content wrapper used for label measurement                    |
+| `icon`              | `md3e-Tab-icon`              | The optional, decorative wrapper around icon                               |
+| `label`             | `md3e-Tab-label`             | The optional, measured wrapper around label ?? children                    |
+| `badge`             | `md3e-Tab-badge`             | The optional wrapper around badge                                          |
+| `ripple`            | `md3e-Tab-ripple`            | The existing ripple surface, preserving the internal interaction ref       |
+| `focusRing`         | `md3e-Tab-focusRing`         | The existing keyboard focus ring                                           |
+| `selected`          | `md3e-Tab-selected`          | Root when Base UI reports the tab active, including uncontrolled selection |
+| `disabled`          | `md3e-Tab-disabled`          | Root when Base UI reports the tab disabled                                 |
+| `withIcon`          | `md3e-Tab-withIcon`          | Root when an icon is supplied                                              |
+| `withLabel`         | `md3e-Tab-withLabel`         | Root when `label ?? children` is supplied                                  |
+| `iconPositionTop`   | `md3e-Tab-iconPositionTop`   | Root only for an explicit `iconPosition="top"`                             |
+| `iconPositionStart` | `md3e-Tab-iconPositionStart` | Root only for an explicit `iconPosition="start"`                           |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Browser/primitive state attributes remain internal inputs; browser focus and pointer state are CSS
+predicates, not mirrored state classes. Unspecified icon placement retains its parent variant default.
+
+### Tokens and precedence
+
+All values use the `--md-comp-tab-` prefix and are read through fallbacks, never declared as public
+defaults. Put tokens on the actual Tab root or a physical ancestor for all parts to inherit them;
+slot-local values affect that slot only. Nested Tab roots inherit intentionally and local values win.
+
+| Key                  | Custom property                      | Control / exact uncustomized fallback                                                                          |
+| -------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `color`              | `--md-comp-tab-color`                | General content color; resting onSurfaceVariant, unselected hover/focus/press onSurface                        |
+| `selectedColor`      | `--md-comp-tab-selected-color`       | Selected content; general `color`, then Tabs `activeColor`, then existing primary/secondary active-color alias |
+| `disabledColor`      | `--md-comp-tab-disabled-color`       | Unavailable content, even when selected; general `color`, then onSurface at 38%                                |
+| `labelFontFamily`    | `--md-comp-tab-label-font-family`    | titleSmall font family                                                                                         |
+| `labelFontSize`      | `--md-comp-tab-label-font-size`      | titleSmall font size                                                                                           |
+| `labelLineHeight`    | `--md-comp-tab-label-line-height`    | titleSmall line height                                                                                         |
+| `labelFontWeight`    | `--md-comp-tab-label-font-weight`    | titleSmall font weight                                                                                         |
+| `labelLetterSpacing` | `--md-comp-tab-label-letter-spacing` | titleSmall tracking                                                                                            |
+| `paddingBlock`       | `--md-comp-tab-padding-block`        | Root block padding, 9px                                                                                        |
+| `paddingInline`      | `--md-comp-tab-padding-inline`       | Root inline padding, 16px                                                                                      |
+| `iconSize`           | `--md-comp-tab-icon-size`            | Existing icon wrapper inline/block/font size, 24px                                                             |
+| `stackedGap`         | `--md-comp-tab-stacked-gap`          | Content row gap for stacked icon/label, 2px                                                                    |
+| `inlineGap`          | `--md-comp-tab-inline-gap`           | Content column gap for inline icon/label, 8px                                                                  |
+| `focusRingColor`     | `--md-comp-tab-focus-ring-color`     | Existing focus frame border, secondary                                                                         |
+| `focusRingShape`     | `--md-comp-tab-focus-ring-shape`     | Existing focus frame corner, large (16px)                                                                      |
+
+Content colors inherit into the icon/label and the existing currentColor state layer/ripple.
+Specific selected/disabled controls precede general `color`; disabled selectors win over selection
+and interaction. Explicit general `color` also applies to selected and unavailable content unless
+their specific token wins. Forced colors intentionally use system colors for legible state cues.
+Typography is consumed at the root so measured labels and inherited icon/badge text stay coherent.
+Dimension values require CSS units. No speculative composition context fallback is added.
+
+Coupled underline color/height/shape belong to `tabsTokens` on Tabs or a shared ancestor, not a
+Tab-only indicator control. Static SSR underline and live indicator use the same inherited aliases;
+the selected focus frame reserves that indicator height plus 1px. Focus pulse thickness/timing,
+48px/64px row geometry, width observation, truncation and badge anchors are unchanged. Consumer
+typography, spacing or icon values can deliberately change content geometry; the existing row and
+measurement owners remain responsible for fitting it.
 <!-- customization-contract:end -->

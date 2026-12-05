@@ -146,15 +146,57 @@ remain **UNVERIFIED**.
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `calendarDayClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import readonly `calendarDayClasses` / `CalendarDayClassKey`
+and `calendarDayTokens` / `CalendarDayTokenKey` from `/calendar` or the package root. The root and
+all state classes below target the actual Base UI day action, including native/custom replacements
+and Calendar composition. No wrapper, child-number part or focus/pressed React state is added.
 
-| Key    | Stable class            | Target and purpose                                                  |
-| ------ | ----------------------- | ------------------------------------------------------------------- |
-| `root` | `md3e-CalendarDay-root` | Native attributes, ARIA, id, dir, className, style, events and ref. |
+| Key                                        | Stable class / condition                                                                                    | Target and purpose                                                      |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `root`                                     | `md3e-CalendarDay-root`                                                                                     | Actual day button/replacement; native props, children and ref.          |
+| `selected`, `today`, `outsideCurrentMonth` | `md3e-CalendarDay-<key>` when the corresponding semantic prop is true.                                      | The same root.                                                          |
+| `disabled`                                 | `md3e-CalendarDay-disabled` when semantic `disabled` or the resolved root decoration disables the action.   | The same root; native disabled semantics remain authoritative.          |
+| `inRange`, `rangeStart`, `rangeEnd`        | `md3e-CalendarDay-<key>` for `isHighlighting`, `isStartOfHighlighting`, `isEndOfHighlighting` respectively. | The same root; range bands belong to Calendar's cells.                  |
+| `preview`, `previewStart`, `previewEnd`    | `md3e-CalendarDay-<key>` for `isPreviewing`, `isStartOfPreviewing`, `isEndOfPreviewing` respectively.       | The same root; the continuous dashed outline belongs to Calendar's row. |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+The existing data markers remain for compatibility. Browser/primitive focus, active and disabled
+selectors remain internal inputs; their native semantics are not replaced by styling classes.
+
+| Token key                                                             | Public custom property                                                                                                                                                                        | Control and original fallback                                                                                                       |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `targetSize`                                                          | `--md-comp-calendar-day-target-size`                                                                                                                                                          | Day block-size and target radius; Calendar's `cellSize`, inherited Calendar geometry, then 48px.                                    |
+| `indicatorSize`                                                       | `--md-comp-calendar-day-indicator-size`                                                                                                                                                       | Both date-circle/state-layer dimensions and centered inset; Calendar's `cellIndicatorSize`, inherited Calendar geometry, then 40px. |
+| `indicatorShape`                                                      | `--md-comp-calendar-day-indicator-shape`                                                                                                                                                      | Date-circle/state-layer radius; system full corner / 9999px.                                                                        |
+| `fontFamily`, `fontSize`, `lineHeight`, `fontWeight`, `letterSpacing` | `--md-comp-calendar-day-font-family`, `--md-comp-calendar-day-font-size`, `--md-comp-calendar-day-line-height`, `--md-comp-calendar-day-font-weight`, `--md-comp-calendar-day-letter-spacing` | Day label typography, then corresponding general Calendar control, then bodyLarge.                                                  |
+| `color`                                                               | `--md-comp-calendar-day-color`                                                                                                                                                                | General foreground, then Calendar `color`, then onSurface.                                                                          |
+| `containerColor`                                                      | `--md-comp-calendar-day-container-color`                                                                                                                                                      | General circle fill; transparent.                                                                                                   |
+| `outsideMonthColor`                                                   | `--md-comp-calendar-day-outside-month-color`                                                                                                                                                  | Outside-month foreground; general Day/Calendar color, then onSurfaceVariant.                                                        |
+| `inRangeColor`                                                        | `--md-comp-calendar-day-in-range-color`                                                                                                                                                       | Highlighted range foreground; general Day/Calendar color, then onSecondaryContainer.                                                |
+| `todayColor`                                                          | `--md-comp-calendar-day-today-color`                                                                                                                                                          | Today's foreground; general Day/Calendar color, then primary.                                                                       |
+| `todayOutlineColor`                                                   | `--md-comp-calendar-day-today-outline-color`                                                                                                                                                  | Today circle outline; `todayColor`, general Day/Calendar color, then primary.                                                       |
+| `todayOutlineWidth`                                                   | `--md-comp-calendar-day-today-outline-width`                                                                                                                                                  | Today circle outline width; 1px.                                                                                                    |
+| `selectedColor`                                                       | `--md-comp-calendar-day-selected-color`                                                                                                                                                       | Selected foreground; general Day/Calendar color, then onPrimary.                                                                    |
+| `selectedContainerColor`                                              | `--md-comp-calendar-day-selected-container-color`                                                                                                                                             | Selected circle fill/border; general `containerColor`, then primary.                                                                |
+| `disabledColor`                                                       | `--md-comp-calendar-day-disabled-color`                                                                                                                                                       | Unavailable foreground, overriding ordinary selected/today/range controls; general Day/Calendar color, then 38% onSurface.          |
+| `disabledSelectedContainerColor`                                      | `--md-comp-calendar-day-disabled-selected-container-color`                                                                                                                                    | Unavailable selected fill, overriding `selectedContainerColor`; general `containerColor`, then 12% onSurface.                       |
+| `stateLayerColor`                                                     | `--md-comp-calendar-day-state-layer-color`                                                                                                                                                    | Hover/press circle; currentColor.                                                                                                   |
+| `hoverOpacity`, `pressedOpacity`                                      | `--md-comp-calendar-day-hover-opacity`, `--md-comp-calendar-day-pressed-opacity`                                                                                                              | Enabled hover/press layer alpha; 0.08 / 0.12.                                                                                       |
+| `focusRingColor`                                                      | `--md-comp-calendar-day-focus-ring-color`                                                                                                                                                     | Focus-visible outline; general Day color, Calendar focus/general color, then secondary.                                             |
+| `focusRingWidth`                                                      | `--md-comp-calendar-day-focus-ring-width`                                                                                                                                                     | Focus-visible width and matching negative offset; Calendar focus width, then 3px.                                                   |
+
+Public specific Day values precede general Day values, then applicable Calendar controls and the
+original system/literal fallback. Disabled foreground/fill controls win over ordinary semantic-state
+controls; forced-colors mode retains system-color overrides. Public defaults are never declared on
+library roots or descendants. Private effective Day geometry aliases do not redeclare the inherited
+Calendar aliases, avoiding custom-property cycles.
+
+Geometry follows physical DOM inheritance. Put `targetSize` / `indicatorSize` on Calendar's root or
+a common ancestor to resize the cells, weekday/header spacing, range bands and reserved views
+together. A token on one Day changes that Day only: it cannot resize ancestor/sibling cells or the
+parent-owned range/preview bands and can therefore overflow an unchanged cell. The root's inline
+size remains 100% of its column/containing block, as before. For standalone use, its containing block
+owns inline sizing. `indicatorShape` changes the Day circles only, not parent range-end geometry.
+Use ordinary slot `className` for local overrides; no generated hash, repeated class or important
+declaration is needed. Existing keyboard, refs, event order, ARIA, RTL and reduced-motion behavior
+remain unchanged. Browser/visual evidence is recorded separately; source checks do not establish it.
 <!-- customization-contract:end -->

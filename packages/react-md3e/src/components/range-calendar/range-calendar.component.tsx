@@ -15,6 +15,7 @@ import {
   toCalendarDate,
 } from '../calendar/calendar-date';
 import { isInRange, selectRangeDate, toDateRange } from './range-calendar-date';
+import { rangeCalendarClasses } from './range-calendar.classes';
 import { rangeCalendarRoot } from './range-calendar.styles';
 import type { CalendarDayState, CalendarValueFormat } from '../calendar/calendar.types';
 import type { PlainDateRange } from './range-calendar-date';
@@ -335,7 +336,15 @@ export function RangeCalendar<Format extends CalendarValueFormat = 'temporal'>({
     {
       ...mergeSlotProps<'div'>(
         {
-          'className': [rangeCalendarRoot, rootClass].filter(Boolean).join(' '),
+          'className': [
+            rangeCalendarRoot,
+            rangeCalendarClasses.root,
+            calendars > 1 && rangeCalendarClasses.multipleCalendars,
+            dragging && rangeCalendarClasses.dragging,
+            rootClass,
+          ]
+            .filter(Boolean)
+            .join(' '),
           'aria-label': localeText?.calendarLabel ?? 'Date range calendar',
           'onPointerLeave': (event) => {
             if (!event.defaultPrevented) {
@@ -405,14 +414,41 @@ export function RangeCalendar<Format extends CalendarValueFormat = 'temporal'>({
           slots={{ ...calendarSlots, ...(MonthContainer ? { root: MonthContainer } : {}) }}
           {...(classes ? { classes: panelClasses } : {})}
           slotProps={{
-            root: resolveSlotProps(slotProps?.monthContainer, monthState) ?? {},
-            calendarHeader: resolveSlotProps(slotProps?.calendarHeader, monthState) ?? {},
-            grid: { ...resolveSlotProps(slotProps?.grid, monthState), 'aria-multiselectable': true },
-            viewTransitionContainer: resolveSlotProps(slotProps?.viewTransitionContainer, monthState) ?? {},
-            previousIconButton: resolveSlotProps(slotProps?.previousIconButton, monthState) ?? {},
-            nextIconButton: resolveSlotProps(slotProps?.nextIconButton, monthState) ?? {},
-            leftArrowIcon: resolveSlotProps(slotProps?.leftArrowIcon, monthState) ?? {},
-            rightArrowIcon: resolveSlotProps(slotProps?.rightArrowIcon, monthState) ?? {},
+            root: mergeSlotProps<'div'>(
+              { className: rangeCalendarClasses.monthContainer },
+              resolveSlotProps(slotProps?.monthContainer, monthState),
+            ),
+            calendarHeader: mergeSlotProps<'div'>(
+              { className: rangeCalendarClasses.calendarHeader },
+              resolveSlotProps(slotProps?.calendarHeader, monthState),
+            ),
+            grid: {
+              ...mergeSlotProps<'div'>(
+                { className: rangeCalendarClasses.grid },
+                resolveSlotProps(slotProps?.grid, monthState),
+              ),
+              'aria-multiselectable': true,
+            },
+            viewTransitionContainer: mergeSlotProps<'div'>(
+              { className: rangeCalendarClasses.viewTransitionContainer },
+              resolveSlotProps(slotProps?.viewTransitionContainer, monthState),
+            ),
+            previousIconButton: mergeSlotProps<'button'>(
+              { className: rangeCalendarClasses.previousIconButton },
+              resolveSlotProps(slotProps?.previousIconButton, monthState),
+            ),
+            nextIconButton: mergeSlotProps<'button'>(
+              { className: rangeCalendarClasses.nextIconButton },
+              resolveSlotProps(slotProps?.nextIconButton, monthState),
+            ),
+            leftArrowIcon: mergeSlotProps<'svg'>(
+              { className: rangeCalendarClasses.leftArrowIcon },
+              resolveSlotProps(slotProps?.leftArrowIcon, monthState),
+            ),
+            rightArrowIcon: mergeSlotProps<'svg'>(
+              { className: rangeCalendarClasses.rightArrowIcon },
+              resolveSlotProps(slotProps?.rightArrowIcon, monthState),
+            ),
             day: (state: CalendarDayState) => {
               const inRange = isInRange(state.day, range);
               const inPreview = isInRange(state.day, preview);
@@ -430,6 +466,7 @@ export function RangeCalendar<Format extends CalendarValueFormat = 'temporal'>({
               return {
                 ...extra,
                 ...rangeState,
+                className: [rangeCalendarClasses.day, extra?.className].filter(Boolean).join(' '),
                 onPointerEnter: (event) => {
                   extra?.onPointerEnter?.(event);
 

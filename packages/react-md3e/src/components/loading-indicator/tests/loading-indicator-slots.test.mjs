@@ -66,9 +66,14 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { LoadingIndicator, createSlotElement, registerSlotComponent, renderSlotElement } = await import(
-  pathToFileURL(runtimePath)
-);
+const {
+  LoadingIndicator,
+  loadingIndicatorClasses,
+  loadingIndicatorTokens,
+  createSlotElement,
+  registerSlotComponent,
+  renderSlotElement,
+} = await import(pathToFileURL(runtimePath));
 const named = { root: { 'aria-label': 'Loading results' } };
 const render = (props = {}) => renderToStaticMarkup(createElement(LoadingIndicator, { slotProps: named, ...props }));
 const tagById = (html, id) => html.match(new RegExp(`<[^>]*id="${id}"[^>]*>`))?.[0];
@@ -173,18 +178,25 @@ test('LI-SLOT-02/05/06 nested native decorations compose and component-owned sem
   assert.match(root, /data-color="primary"/);
   assert.deepEqual(
     new Set(root.match(/class="([^"]+)"/)[1].split(' ')),
-    new Set(['stub-loadingRoot', 'consumer-root']),
+    new Set([
+      'stub-loadingRoot',
+      loadingIndicatorClasses.root,
+      loadingIndicatorClasses.uncontained,
+      loadingIndicatorClasses.colorPrimary,
+      loadingIndicatorClasses.determinate,
+      'consumer-root',
+    ]),
   );
   assert.match(root, /--_loading-progress:0.45;inline-size:72px;margin-inline:12px/);
   assert.deepEqual(
     new Set(rotor.match(/class="([^"]+)"/)[1].split(' ')),
-    new Set(['stub-loadingRotor', 'consumer-rotor']),
+    new Set(['stub-loadingRotor', loadingIndicatorClasses.rotor, 'consumer-rotor']),
   );
   assert.match(rotor, /aria-hidden="true"/);
   assert.match(rotor, /style="opacity:0.9"/);
   assert.deepEqual(
     new Set(shape.match(/class="([^"]+)"/)[1].split(' ')),
-    new Set(['stub-loadingMorph', 'consumer-shape']),
+    new Set(['stub-loadingMorph', loadingIndicatorClasses.shape, 'consumer-shape']),
   );
   assert.match(shape, /style="background-color:red"/);
   assert.match(shape, /title="Decorative contour"/);
@@ -239,10 +251,70 @@ test('LI-SLOT-06/07 callbacks resolve once per actual part with validated config
     indeterminate: false,
   });
   assert.match(html, /^<div /);
+  assert.match(html, /class="[^"]*\bmd3e-LoadingIndicator-root\b[^"]*"/);
+  assert.match(html, /<span class="[^"]*\bmd3e-LoadingIndicator-rotor\b[^"]*"/);
+  assert.match(html, /<i class="[^"]*\bmd3e-LoadingIndicator-shape\b[^"]*"/);
   assert.match(html, /aria-label="Loading 80"/);
   assert.match(html, /data-custom-root=""/);
   assert.match(html, /<span [^>]*data-custom-rotor="false"[^>]*><i [^>]*data-fraction="1"[^>]*><\/i><\/span><\/div>$/);
   assert.doesNotMatch(html, /ownerState=|slots=|slotProps=/);
+});
+
+test('LI-C01/02/05/06/08 native classes cover every prop state and token styles remain caller-owned', () => {
+  const colors = [
+    ['primary', loadingIndicatorClasses.colorPrimary],
+    ['secondary', loadingIndicatorClasses.colorSecondary],
+    ['tertiary', loadingIndicatorClasses.colorTertiary],
+    ['inherit', loadingIndicatorClasses.colorInherit],
+  ];
+
+  for (const variant of ['uncontained', 'contained']) {
+    for (const [color, colorClass] of colors) {
+      for (const value of [undefined, 0, 130]) {
+        const html = render({
+          variant,
+          color,
+          value,
+          slotProps: {
+            root: {
+              'id': 'matrix-root',
+              'aria-label': 'Loading matrix',
+              'className': 'matrix-consumer',
+              'style': { [loadingIndicatorTokens.size]: '2rem', [loadingIndicatorTokens.color]: 'rebeccapurple' },
+            },
+            rotor: { id: 'matrix-rotor' },
+            shape: { id: 'matrix-shape' },
+          },
+        });
+        const root = tagById(html, 'matrix-root');
+
+        assert.deepEqual(
+          new Set(root.match(/class="([^"]+)"/)[1].split(' ')),
+          new Set([
+            'stub-loadingRoot',
+            loadingIndicatorClasses.root,
+            loadingIndicatorClasses[variant],
+            colorClass,
+            value === undefined ? loadingIndicatorClasses.indeterminate : loadingIndicatorClasses.determinate,
+            'matrix-consumer',
+          ]),
+        );
+        assert.match(tagById(html, 'matrix-rotor'), new RegExp(`\\b${loadingIndicatorClasses.rotor}\\b`));
+        assert.match(tagById(html, 'matrix-shape'), new RegExp(`\\b${loadingIndicatorClasses.shape}\\b`));
+        assert.match(root, /--md-comp-loading-indicator-size:2rem;--md-comp-loading-indicator-color:rebeccapurple/);
+        assert.equal((html.match(/--md-comp-/g) ?? []).length, 2, 'Only consumer-supplied public tokens are inline.');
+        assert.equal((html.match(/<span\b/g) ?? []).length, 3, 'Styling must not introduce a native wrapper.');
+
+        if (value === undefined) {
+          assert.doesNotMatch(root, /aria-valuenow=/);
+        } else {
+          assert.match(root, new RegExp(`aria-valuenow="${Math.min(value, 100)}"`));
+        }
+      }
+    }
+  }
+
+  assert.doesNotMatch(render(), /--md-comp-/);
 });
 
 test('LI-SLOT-07 each native event/ref forwards unchanged, including React 19 cleanup and custom elements', () => {

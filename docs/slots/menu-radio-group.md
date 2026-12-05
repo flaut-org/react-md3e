@@ -93,17 +93,43 @@ remain UNVERIFIED until parent integration evidence supplies them.
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `menuRadioGroupClasses` from the component's public entry or the package root.
+The [customization contract](../customization.md) defines the `md3e` layer, inherited component
+tokens and stable semantic classes. Import `menuRadioGroupClasses`, `MenuRadioGroupClassKey`,
+`menuRadioGroupTokens` and `MenuRadioGroupTokenKey` from `/menu` or the package root.
 
 | Key     | Stable class                | Target and purpose                                                                           |
 | ------- | --------------------------- | -------------------------------------------------------------------------------------------- |
 | `root`  | `md3e-MenuRadioGroup-root`  | The actual Base UI radio-menu group, retaining role="group" and inherited disabled semantics |
 | `label` | `md3e-MenuRadioGroup-label` | The optional Base UI GroupLabel; its existing private text-compensation span remains inside  |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Both classes merge with the private extracted class and consumer classes on the actual native
+slots, including native, forwarding and registered own-prop-only replacements. The optional label
+keeps its private inverse-text-scaling span. There are no selection or disabled styling classes:
+Base UI owns item selection and disabled state; browser/primitive attributes remain CSS inputs.
+Ordinary application classes override the layered skin without repeated selectors or `!important`.
+
+### Delegated visual controls
+
+`menuRadioGroupTokens` is an empty readonly map and `MenuRadioGroupTokenKey` is `never`.
+MenuRadioGroup adds selection/context behavior, not an independent visual skin. Its root and caption
+reuse the [MenuGroup visual owner](menu-group.md#component-tokens), so use `menuGroupTokens` for
+all 13 shared controls: `gap`, `groupedPadding`, `groupedContainerColor`, `groupedInnerShape`,
+`groupedOuterShape`, `labelFontFamily`, `labelFontSize`, `labelLineHeight`, `labelFontWeight`,
+`labelLetterSpacing`, `labelPaddingBlock`, `labelPaddingInline` and `labelColor`. No duplicate
+`--md-comp-menu-radio-group-*` aliases or unused controls are introduced.
+
+The shared skin reads these public properties with its existing fallbacks; it never declares public
+defaults. In both layouts, child gap defaults to `2px`. A direct group in a grouped Menu retains
+`4px` uniform padding, the parent Menu's standard/vibrant surface color, small/`8px` inner corners,
+and first/last outer corners coupled to Menu's effective active/inactive shape. The uniform padding
+and outer shape also govern the outer item corners. The caption keeps system labelMedium typography,
+`8px` block / `16px` inline insets and the parent Menu's supporting-text color. A standard group adds
+no surface or inset. Menu's own grouped-gap token controls the gap between surfaces; MenuRadioItem
+owns item typography, geometry and checked/disabled visuals.
+
+Set shared tokens on the radio-group root or a physical ancestor; caption-only tokens may also be
+set on its label. A group-root override does not affect sibling groups. Menu content is portaled:
+trigger-only tokens do not inherit into it. Use Menu's portal/paper slot or a common physical ancestor.
+Reduced-motion transition removal, forced-color outlines, native naming/registration, callbacks,
+selection and text compensation are unchanged. No public token is copied through JavaScript.
 <!-- customization-contract:end -->

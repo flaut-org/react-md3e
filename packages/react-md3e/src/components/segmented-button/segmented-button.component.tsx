@@ -8,6 +8,7 @@ import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { SegmentedButtonContext } from './contexts/segmented-button.context';
+import { segmentedButtonClasses } from './segmented-button.classes';
 import { segmentedButtonRoot } from './segmented-button.styles';
 import type { SegmentedButtonOwnerState, SegmentedButtonProps } from './segmented-button.types';
 
@@ -50,7 +51,9 @@ export function SegmentedButton({
     form,
   };
   const rootProps = mergeSlotProps<'div'>(
-    { className: segmentedButtonRoot },
+    {
+      className: `${segmentedButtonRoot} ${segmentedButtonClasses.root}${fullWidth ? ` ${segmentedButtonClasses.fullWidth}` : ''}`,
+    },
     resolveSlotProps(slotProps?.root, ownerState),
   );
   const { anchorRef, direction } = useInheritedDirection(rootProps.dir);

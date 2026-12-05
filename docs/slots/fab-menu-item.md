@@ -111,19 +111,47 @@ are updated or approved.
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `fabMenuItemClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import `fabMenuItemClasses` and `fabMenuItemTokens` from
+`@flaut-travel/react-md3e/fab-menu` or the package root. These hooks decorate the existing native
+parts, including compatible replacements, without adding wrappers.
 
-| Key           | Stable class                   | Target and purpose                      |
-| ------------- | ------------------------------ | --------------------------------------- |
-| `root`        | `md3e-FabMenuItem-root`        | The corresponding semantic native slot. |
-| `fab`         | `md3e-FabMenuItem-fab`         | The corresponding semantic native slot. |
-| `content`     | `md3e-FabMenuItem-content`     | The corresponding semantic native slot. |
-| `leadingIcon` | `md3e-FabMenuItem-leadingIcon` | The corresponding semantic native slot. |
-| `label`       | `md3e-FabMenuItem-label`       | The corresponding semantic native slot. |
+| Key           | Stable class                   | Target and purpose                                                                        |
+| ------------- | ------------------------------ | ----------------------------------------------------------------------------------------- |
+| `root`        | `md3e-FabMenuItem-root`        | Actual MenuItem native div/anchor action; also the parent's width/opacity stagger target. |
+| `fab`         | `md3e-FabMenuItem-fab`         | Alias class on that same native action, not an extra FAB or wrapper.                      |
+| `content`     | `md3e-FabMenuItem-content`     | Existing inverse-scale body span containing the icon and primary label.                   |
+| `leadingIcon` | `md3e-FabMenuItem-leadingIcon` | Decorative leading native slot, mounted only when `icon` exists.                          |
+| `label`       | `md3e-FabMenuItem-label`       | Existing native primary-label slot, inside MenuItem's primary text wrapper.               |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Each native part retains consumer classes. Static slot configuration remains static; configured
+callbacks run once per part with MenuItem's current effective disabled state. Browser focus and
+Base UI disabled/highlight state attributes remain internal inputs; there are no mirrored state classes.
+
+| Token key                | CSS custom property                                | Target and original fallback                                                                                             |
+| ------------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `minHeight`              | `--md-comp-fab-menu-item-min-height`               | Both action and content minimum block size: 56px.                                                                        |
+| `minWidth`               | `--md-comp-fab-menu-item-min-width`                | Content minimum inline size: 56px.                                                                                       |
+| `paddingBlock`           | `--md-comp-fab-menu-item-padding-block`            | Content block insets: 16px.                                                                                              |
+| `paddingInline`          | `--md-comp-fab-menu-item-padding-inline`           | Content leading/trailing insets: 24px.                                                                                   |
+| `contentGap`             | `--md-comp-fab-menu-item-content-gap`              | Content icon/label gap: 8px.                                                                                             |
+| `containerShape`         | `--md-comp-fab-menu-item-container-shape`          | All action corners, including first/last items: system full corner (9999px).                                             |
+| `containerColor`         | `--md-comp-fab-menu-item-container-color`          | Action background: parent primary/secondary/tertiary container role; disabled falls back to onSurface 10% / transparent. |
+| `disabledContainerColor` | `--md-comp-fab-menu-item-disabled-container-color` | Disabled background before `containerColor`; original onSurface 10% / transparent.                                       |
+| `iconSize`               | `--md-comp-fab-menu-item-icon-size`                | Leading icon's width, height and font size: 24px.                                                                        |
+| `labelFontFamily`        | `--md-comp-fab-menu-item-label-font-family`        | Label font family: system titleMedium.                                                                                   |
+| `labelFontSize`          | `--md-comp-fab-menu-item-label-font-size`          | Label font size: system titleMedium (1rem).                                                                              |
+| `labelLineHeight`        | `--md-comp-fab-menu-item-label-line-height`        | Label line height: system titleMedium (1.5rem).                                                                          |
+| `labelFontWeight`        | `--md-comp-fab-menu-item-label-font-weight`        | Label weight: system titleMedium (500).                                                                                  |
+| `labelLetterSpacing`     | `--md-comp-fab-menu-item-label-letter-spacing`     | Label tracking: system titleMedium (0.0125rem).                                                                          |
+
+Public controls are inherited reads, never descendant default declarations. Specific disabled
+background precedes general background, then private contextual defaults, then the original value.
+Label typography remains on the existing primary-text wrapper and inherits into the label slot;
+local label styles and native replacement semantics retain their ordinary precedence.
+Forced-color backgrounds use the same controls with Canvas/Highlight fallbacks; native focus and
+disabled distinctions remain MenuItem-owned. Label/icon colors, ripple, focus and interaction skin
+delegate to MenuItem and the owning Menu. Width/opacity motion and delays remain FabMenu-owned.
+Root tokens couple content/action geometry; slot classes can independently style native parts.
+Tokens follow physical DOM inheritance: apply them on the action, popup slot, or an ancestor of
+the portaled popup, not solely on the unrelated trigger. No computed style is copied across portals.
 <!-- customization-contract:end -->

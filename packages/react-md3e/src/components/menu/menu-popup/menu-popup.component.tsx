@@ -8,8 +8,16 @@ import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { mergeSlotRefs } from '../../../internal/slots/merge-slot-refs';
 import { MenuSurface } from '../../menu-surface/menu-surface.component';
 import { menuSurface } from '../../menu-surface/menu-surface.styles';
-import { menuPortal, menuPositioner, menuPopup } from '../menu.styles';
-import type { MenuPopupSlotProps, MenuPopupSlots, MenuProps, MenuSurfaceProps } from '../menu.types';
+import { menuClasses } from '../menu.classes';
+import { menuBackdrop, menuPortal, menuPositioner, menuPopup } from '../menu.styles';
+import type { MenuDensity, MenuPopupSlotProps, MenuPopupSlots, MenuProps, MenuSurfaceProps } from '../menu.types';
+
+const densityClasses = {
+  0: menuClasses.density0,
+  [-1]: menuClasses.densityMinus1,
+  [-2]: menuClasses.densityMinus2,
+  [-3]: menuClasses.densityMinus3,
+} satisfies Record<MenuDensity, string>;
 
 interface MenuPopupProps extends MenuSurfaceProps {
   readonly labelledBy: string;
@@ -48,14 +56,35 @@ export function MenuPopup({
   const surfaceRef = mergeSlotRefs(slotProps?.paper?.ref, slotProps?.list?.ref);
   const resolvedDirection =
     combinedSurfaceProps.dir ?? slotProps?.positioner?.dir ?? slotProps?.root?.dir ?? direction ?? inheritedDirection;
-  const rootProps = mergeSlotProps<'div'>({ className: menuPortal, dir: resolvedDirection }, slotProps?.root);
-  const positionerProps = mergeSlotProps<'div'>({ className: menuPositioner }, slotProps?.positioner);
+  const presentationClasses = [
+    variant === 'vibrant' ? menuClasses.variantVibrant : menuClasses.variantStandard,
+    layout === 'grouped' ? menuClasses.layoutGrouped : menuClasses.layoutStandard,
+    densityClasses[density],
+  ].join(' ');
+  const rootProps = mergeSlotProps<'div'>(
+    { className: `${menuPortal} ${menuClasses.root}`, dir: resolvedDirection },
+    slotProps?.root,
+  );
+  const positionerProps = mergeSlotProps<'div'>(
+    { className: `${menuPositioner} ${menuClasses.positioner} ${presentationClasses}` },
+    slotProps?.positioner,
+  );
   const surfaceProps = mergeSlotProps<'div'>(
-    { className: [Surface ? menuSurface : undefined, menuPopup].filter(Boolean).join(' ') },
+    {
+      className: [
+        Surface ? menuSurface : undefined,
+        menuPopup,
+        menuClasses.paper,
+        menuClasses.list,
+        presentationClasses,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    },
     combinedSurfaceProps,
   );
   const backdropProps = mergeSlotProps<'div'>(
-    { style: { position: 'fixed', inset: 0, pointerEvents: 'none' } },
+    { className: `${menuBackdrop} ${menuClasses.backdrop}` },
     slotProps?.backdrop,
   );
 

@@ -2,8 +2,33 @@ import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { ToolbarBehavior } from './toolbar-behavior/toolbar-behavior.component';
+import { toolbarClasses } from './toolbar.classes';
 import { toolbarRoot, toolbarControls, toolbarSurface, toolbarRegion, toolbarFab } from './toolbar.styles';
 import type { ToolbarOwnerState, ToolbarProps } from './toolbar.types';
+
+const placementClasses = {
+  top: toolbarClasses.placementTop,
+  bottom: toolbarClasses.placementBottom,
+  start: toolbarClasses.placementStart,
+  end: toolbarClasses.placementEnd,
+} satisfies Record<ToolbarOwnerState['placement'], string>;
+const alignmentClasses = {
+  'start': toolbarClasses.alignStart,
+  'center': toolbarClasses.alignCenter,
+  'end': toolbarClasses.alignEnd,
+  'space-between': toolbarClasses.alignSpaceBetween,
+  'responsive': toolbarClasses.alignResponsive,
+} satisfies Record<ToolbarOwnerState['align'], string>;
+const elevationClasses = {
+  0: toolbarClasses.elevation0,
+  1: toolbarClasses.elevation1,
+  2: toolbarClasses.elevation2,
+  3: toolbarClasses.elevation3,
+} satisfies Record<ToolbarOwnerState['elevation'], string>;
+const fabPositionClasses = {
+  start: toolbarClasses.fabPositionStart,
+  end: toolbarClasses.fabPositionEnd,
+} satisfies Record<ToolbarOwnerState['fabPosition'], string>;
 
 /** Server-owned layout and tokens; behavior is an independent, optional client boundary. */
 export function Toolbar({
@@ -67,7 +92,30 @@ export function Toolbar({
     hasFab,
     hasPrimary,
   };
-  const rootProps = mergeSlotProps<'div'>({ className: toolbarRoot }, resolveSlotProps(slotProps?.root, ownerState));
+  const rootProps = mergeSlotProps<'div'>(
+    {
+      className: [
+        toolbarRoot,
+        toolbarClasses.root,
+        toolbarClasses[variant],
+        toolbarClasses[color],
+        toolbarClasses[orientation],
+        toolbarClasses[position],
+        placementClasses[placement],
+        alignmentClasses[align],
+        variant === 'docked' && fullWidth && toolbarClasses.fullWidth,
+        variant === 'docked' && toolbarClasses[shape],
+        variant === 'docked' && dense && toolbarClasses.dense,
+        elevationClasses[ownerState.elevation],
+        hasPrimary && toolbarClasses.withPrimary,
+        hasFab && toolbarClasses.withFab,
+        hasFab && fabPositionClasses[fabPosition],
+      ]
+        .filter(Boolean)
+        .join(' '),
+    },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
   const { 'aria-label': label, 'aria-labelledby': labelledBy } = rootProps;
 
   if (!label?.trim() && !labelledBy?.trim()) {
@@ -91,11 +139,11 @@ export function Toolbar({
   }
 
   const surfaceProps = mergeSlotProps<'div'>(
-    { className: toolbarSurface },
+    { className: `${toolbarSurface} ${toolbarClasses.surface}` },
     resolveSlotProps(slotProps?.surface, ownerState),
   );
   const controlsProps = mergeSlotProps<'div'>(
-    { className: toolbarControls },
+    { className: `${toolbarControls} ${toolbarClasses.controls}` },
     resolveSlotProps(slotProps?.controls, ownerState),
   );
   const content = (
@@ -113,7 +161,10 @@ export function Toolbar({
           createSlotElement(
             slots?.leading ?? 'div',
             {
-              ...mergeSlotProps<'div'>({ className: toolbarRegion }, resolveSlotProps(slotProps?.leading, ownerState)),
+              ...mergeSlotProps<'div'>(
+                { className: `${toolbarRegion} ${toolbarClasses.leading}` },
+                resolveSlotProps(slotProps?.leading, ownerState),
+              ),
               'data-md3-toolbar-region': 'leading',
               'data-md3-toolbar-collapsible': '',
               'inert': !initialExpanded,
@@ -125,7 +176,10 @@ export function Toolbar({
           createSlotElement(
             slots?.middle ?? 'div',
             {
-              ...mergeSlotProps<'div'>({ className: toolbarRegion }, resolveSlotProps(slotProps?.middle, ownerState)),
+              ...mergeSlotProps<'div'>(
+                { className: `${toolbarRegion} ${toolbarClasses.middle}` },
+                resolveSlotProps(slotProps?.middle, ownerState),
+              ),
               'data-md3-toolbar-region': 'middle',
               'data-md3-toolbar-collapsible': '',
               'inert': !initialExpanded,
@@ -137,7 +191,7 @@ export function Toolbar({
             slots?.primaryAction ?? 'div',
             {
               ...mergeSlotProps<'div'>(
-                { className: toolbarRegion },
+                { className: `${toolbarRegion} ${toolbarClasses.primaryAction}` },
                 resolveSlotProps(slotProps?.primaryAction, ownerState),
               ),
               'data-md3-toolbar-region': 'primary',
@@ -149,7 +203,10 @@ export function Toolbar({
           createSlotElement(
             slots?.trailing ?? 'div',
             {
-              ...mergeSlotProps<'div'>({ className: toolbarRegion }, resolveSlotProps(slotProps?.trailing, ownerState)),
+              ...mergeSlotProps<'div'>(
+                { className: `${toolbarRegion} ${toolbarClasses.trailing}` },
+                resolveSlotProps(slotProps?.trailing, ownerState),
+              ),
               'data-md3-toolbar-region': 'trailing',
               'data-md3-toolbar-collapsible': '',
               'inert': !initialExpanded,
@@ -161,7 +218,10 @@ export function Toolbar({
         createSlotElement(
           slots?.fab ?? 'div',
           {
-            ...mergeSlotProps<'div'>({ className: toolbarFab }, resolveSlotProps(slotProps?.fab, ownerState)),
+            ...mergeSlotProps<'div'>(
+              { className: `${toolbarFab} ${toolbarClasses.fab}` },
+              resolveSlotProps(slotProps?.fab, ownerState),
+            ),
             'data-md3-toolbar-fab': '',
             'data-md3-toolbar-persistent': '',
           },

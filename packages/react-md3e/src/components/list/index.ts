@@ -29,3 +29,13 @@ export type {
   ListItemActionSlotProps,
   ListItemSlotProps,
 } from './list-item/list-item.types';
+
+export { listClasses } from './list.classes';
+export type { ListClassKey } from './list.classes';
+export { listTokens } from './list.tokens';
+export type { ListTokenKey } from './list.tokens';
+
+export { listItemClasses } from './list-item/list-item.classes';
+export type { ListItemClassKey } from './list-item/list-item.classes';
+export { listItemTokens } from './list-item/list-item.tokens';
+export type { ListItemTokenKey } from './list-item/list-item.tokens';

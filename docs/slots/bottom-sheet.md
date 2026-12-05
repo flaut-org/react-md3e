@@ -51,7 +51,7 @@ sheet.
 | `dragHandle`          | Decorative handle-region div                    | Present only when `showDragHandle` is true.                          |
 | `dragHandleIndicator` | Decorative span                                 | Existing visual handle inside `dragHandle`.                          |
 | `header`              | Header-row div                                  | Present when header content or a close button exists.                |
-| `headerContent`       | Header-content div                              | Present when `header` exists.                                        |
+| `headerContent`       | Header-content div                              | Existing host whenever the header row is present.                    |
 | `closeButton`         | IconButton's native button inside Base UI Close | Present when `showCloseButton` is true.                              |
 | `closeIcon`           | Decorative svg                                  | Existing close glyph; protected hidden/focus semantics.              |
 | `content`             | Base UI Content div                             | Scrollable sheet body with component-owned children.                 |
@@ -107,28 +107,79 @@ evidence are under `test-results/ui-review/all-slots-2026-12-02/bottom-sheet/`.
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
-must attach every class to its actual native target without adding wrappers.
-Import `bottomSheetClasses` from the component's public entry or the package root.
+tokens and stable semantic classes. Import readonly `bottomSheetClasses` / `BottomSheetClassKey`
+and `bottomSheetTokens` / `BottomSheetTokenKey` from the component's public entry or the package root.
+Classes merge with native slot classes and follow intrinsic, forwarding and registered own-only
+replacements. No additional wrapper or runtime stylesheet is introduced.
 
-| Key                   | Stable class                           | Target and purpose                                                   |
-| --------------------- | -------------------------------------- | -------------------------------------------------------------------- |
-| `root`                | `md3e-BottomSheet-root`                | MUI root convention adapted to the existing Base UI portal host.     |
-| `docked`              | `md3e-BottomSheet-docked`              | Standard-only alias of root, matching MUI's docked naming.           |
-| `portal`              | `md3e-BottomSheet-portal`              | Alias of root in modal; separate inner portal host in standard.      |
-| `backdrop`            | `md3e-BottomSheet-backdrop`            | Modal scrim; MUI name retained.                                      |
-| `viewport`            | `md3e-BottomSheet-viewport`            | Existing positioning and gesture container.                          |
-| `paper`               | `md3e-BottomSheet-paper`               | Named panel; MUI paper convention without a dependency on MUI Paper. |
-| `dragHandle`          | `md3e-BottomSheet-dragHandle`          | Present only when showDragHandle is true.                            |
-| `dragHandleIndicator` | `md3e-BottomSheet-dragHandleIndicator` | Existing visual handle inside dragHandle.                            |
-| `header`              | `md3e-BottomSheet-header`              | Present when header content or a close button exists.                |
-| `headerContent`       | `md3e-BottomSheet-headerContent`       | Present when header exists.                                          |
-| `closeButton`         | `md3e-BottomSheet-closeButton`         | Present when showCloseButton is true.                                |
-| `closeIcon`           | `md3e-BottomSheet-closeIcon`           | Existing close glyph; protected hidden/focus semantics.              |
-| `content`             | `md3e-BottomSheet-content`             | Scrollable sheet body with component-owned children.                 |
-| `actions`             | `md3e-BottomSheet-actions`             | Present when actions exists.                                         |
+| Key                   | Stable class                           | Target and purpose                                                       |
+| --------------------- | -------------------------------------- | ------------------------------------------------------------------------ |
+| `root`                | `md3e-BottomSheet-root`                | MUI root convention adapted to the existing Base UI portal host.         |
+| `docked`              | `md3e-BottomSheet-docked`              | Standard-only alias of root, matching MUI's docked naming.               |
+| `portal`              | `md3e-BottomSheet-portal`              | Alias of root in modal; separate inner portal host in standard.          |
+| `backdrop`            | `md3e-BottomSheet-backdrop`            | Modal scrim; MUI name retained.                                          |
+| `viewport`            | `md3e-BottomSheet-viewport`            | Existing positioning and gesture container.                              |
+| `paper`               | `md3e-BottomSheet-paper`               | Named panel; MUI paper convention without a dependency on MUI Paper.     |
+| `dragHandle`          | `md3e-BottomSheet-dragHandle`          | Present only when showDragHandle is true.                                |
+| `dragHandleIndicator` | `md3e-BottomSheet-dragHandleIndicator` | Existing visual handle inside dragHandle.                                |
+| `header`              | `md3e-BottomSheet-header`              | Present when header content or a close button exists.                    |
+| `headerContent`       | `md3e-BottomSheet-headerContent`       | Existing host whenever the header row exists; may be empty beside close. |
+| `closeButton`         | `md3e-BottomSheet-closeButton`         | Present when showCloseButton is true.                                    |
+| `closeIcon`           | `md3e-BottomSheet-closeIcon`           | Existing close glyph; protected hidden/focus semantics.                  |
+| `content`             | `md3e-BottomSheet-content`             | Scrollable sheet body with component-owned children.                     |
+| `actions`             | `md3e-BottomSheet-actions`             | Present when actions exists.                                             |
+| `trigger`             | `md3e-BottomSheet-trigger`             | Actual Base UI trigger button when the trigger element exists.           |
+| `modal`               | `md3e-BottomSheet-modal`               | Modal root/portal, viewport and paper, from `variant="modal"`.           |
+| `standard`            | `md3e-BottomSheet-standard`            | Standard root/docked, portal, viewport and paper.                        |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The implementation adds its exact token map and any prop-derived state classes here.
+Open, starting/ending, hidden and swiping states remain Base UI/native CSS inputs; there is no
+mirrored open class or new state observer. Compatibility data markers remain available, but are
+not the structural customization API. Close button sizing, hit target, ripple and focus presentation
+remain owned by IconButton; the close icon is the existing decorative SVG.
+
+### Component tokens and scope
+
+Every token is consumed with `var()` at its target; no public default is written inline or on
+descendants. More specific standard shape falls back to general shape before its original default.
+Dimensions need CSS units; unitless z-index, font weight and opacity remain unitless.
+
+| Token key                         | CSS custom property                                          | Target and unchanged fallback                                                                      |
+| --------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `zIndex`                          | `--md-comp-bottom-sheet-z-index`                             | Modal portal stacking level; `1400`.                                                               |
+| `backdropColor`                   | `--md-comp-bottom-sheet-backdrop-color`                      | Modal scrim; `color-mix(in srgb, scrim 32%, transparent)` using the system scrim role.             |
+| `width`                           | `--md-comp-bottom-sheet-width`                               | Paper inline size; `100%`, or `calc(100% - 112px)` for modal viewports at least 641px wide.        |
+| `maxHeight`                       | `--md-comp-bottom-sheet-max-height`                          | Paper block-size cap; `calc(100dvh - 72px)`, desktop modal `calc(100dvh - 56px)`, standard `none`. |
+| `borderRadius`                    | `--md-comp-bottom-sheet-border-radius`                       | Modal top corners; system extra-large corner (`28px`); general standard shape override.            |
+| `standardBorderRadius`            | `--md-comp-bottom-sheet-standard-border-radius`              | Standard paper corners; general `borderRadius`, then system large corner (`16px`).                 |
+| `containerColor`                  | `--md-comp-bottom-sheet-container-color`                     | Paper fill; system `surfaceContainerLow`.                                                          |
+| `color`                           | `--md-comp-bottom-sheet-color`                               | Inherited paper foreground; system `onSurface`.                                                    |
+| `fontFamily`                      | `--md-comp-bottom-sheet-font-family`                         | Paper typography; system `bodyLarge` font family.                                                  |
+| `fontSize`                        | `--md-comp-bottom-sheet-font-size`                           | Paper typography; system `bodyLarge` size.                                                         |
+| `lineHeight`                      | `--md-comp-bottom-sheet-line-height`                         | Paper typography; system `bodyLarge` line height.                                                  |
+| `fontWeight`                      | `--md-comp-bottom-sheet-font-weight`                         | Paper typography; system `bodyLarge` weight.                                                       |
+| `letterSpacing`                   | `--md-comp-bottom-sheet-letter-spacing`                      | Paper typography; system `bodyLarge` tracking.                                                     |
+| `dragHandleHeight`                | `--md-comp-bottom-sheet-drag-handle-height`                  | Decorative handle region height; `48px`.                                                           |
+| `dragHandleIndicatorWidth`        | `--md-comp-bottom-sheet-drag-handle-indicator-width`         | Indicator inline size; `32px`.                                                                     |
+| `dragHandleIndicatorHeight`       | `--md-comp-bottom-sheet-drag-handle-indicator-height`        | Indicator block size; `4px`.                                                                       |
+| `dragHandleIndicatorBorderRadius` | `--md-comp-bottom-sheet-drag-handle-indicator-border-radius` | Indicator corners; `2px`.                                                                          |
+| `dragHandleIndicatorColor`        | `--md-comp-bottom-sheet-drag-handle-indicator-color`         | Indicator fill; system `onSurfaceVariant`.                                                         |
+| `dragHandleIndicatorOpacity`      | `--md-comp-bottom-sheet-drag-handle-indicator-opacity`       | Indicator opacity; `0.4`.                                                                          |
+| `headerGap`                       | `--md-comp-bottom-sheet-header-gap`                          | Header row spacing; `12px`.                                                                        |
+| `headerPadding`                   | `--md-comp-bottom-sheet-header-padding`                      | Header padding; `16px 24px 0`.                                                                     |
+| `contentPadding`                  | `--md-comp-bottom-sheet-content-padding`                     | Scrollable body padding; `24px`.                                                                   |
+| `actionsGap`                      | `--md-comp-bottom-sheet-actions-gap`                         | Action spacing; `8px`.                                                                             |
+| `actionsPadding`                  | `--md-comp-bottom-sheet-actions-padding`                     | Action padding; `16px 24px 24px`.                                                                  |
+
+Tokens inherit through the **physical DOM**. In modal mode `root` and `portal` are the same node:
+put shared paper/backdrop tokens there or on the actual portal container/theme ancestor. Putting
+tokens only on the trigger or an unrelated surrounding element does not make them cross a portal.
+The existing default host is the nearest theme/portal scope, or the document body; an explicit
+`container` changes that DOM ancestry. In standard mode the paper portal mounts inside the existing
+inline `root`/`docked` host, so its descendants inherit that host's tokens. A paper-only token does
+not style its sibling backdrop. Local part tokens may instead be set on the actual part's native
+`slotProps.*.style` or class. The library never reads or copies computed public tokens.
+
+Forced colors continues to use Canvas/CanvasText rather than custom surface colors. Reduced motion,
+the private clamped swipe offset, safe-area padding, focus management and standard no-transform
+layout are unchanged. Standard mode has no backdrop or independent z-index styling target.
 <!-- customization-contract:end -->

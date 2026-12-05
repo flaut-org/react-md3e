@@ -1,180 +1,26 @@
 import { css } from '@linaria/core';
+import { rippleSurface } from '../../internal/ripple/ripple.styles';
+import { componentValue } from '../../styles/component-value';
 import { color, motion, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
+import { chipClasses } from './chip.classes';
+import { chipTokens } from './chip.tokens';
+import { chipSetClasses } from './chip-set/chip-set.classes';
+import { chipSetTokens } from './chip-set/chip-set.tokens';
 
 const elevation1 = `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 1px 3px color-mix(in srgb, ${color('shadow')} 15%, transparent)`;
 const elevation2 = `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 2px 6px color-mix(in srgb, ${color('shadow')} 15%, transparent)`;
 const elevation4 = `0 4px 4px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 6px 10px 4px color-mix(in srgb, ${color('shadow')} 15%, transparent)`;
+const labelTypography = typography('labelLarge');
+const controls = `:where(.${chipClasses.action}:not(.${chipClasses.passive}), .${chipClasses.deleteButton})` as const;
 
-const rootStyles = {
-  ...typography('labelLarge'),
-  '--_chip-spatial-motion': motion('spatial'),
-  '--_chip-effects-motion': motion('effects'),
-  '--_outline-width': '1px',
-  '--_chip-bg': 'transparent',
-  '--_chip-fg': color('onSurfaceVariant'),
-  '--_chip-icon': color('primary'),
-  '--_chip-leading-icon': 'var(--_chip-icon)',
-  '--_chip-border': color('outlineVariant'),
-  '--_chip-elevation': 'none',
-  '--_chip-radius': 'var(--md-sys-shape-corner-small, 8px)',
-  '--_chip-start': '16px',
-  '--_chip-end': '16px',
-  'position': 'relative',
-  'display': 'inline-flex',
-  'alignItems': 'center',
-  'boxSizing': 'border-box',
-  'blockSize': 32,
-  'maxInlineSize': '100%',
-  'minInlineSize': 48,
-  'flexShrink': 0,
-  'verticalAlign': 'middle',
-  'border': '1px solid var(--_chip-border)',
-  'borderRadius': 'var(--_chip-radius)',
-  'backgroundColor': 'var(--_chip-bg)',
-  'color': 'var(--_chip-fg)',
-  'boxShadow': 'var(--_chip-elevation)',
-  'isolation': 'isolate',
-  '&::before': {
-    content: "''",
-    position: 'absolute',
-    inset: -1,
-    borderRadius: 'inherit',
-    backgroundColor: 'var(--_chip-fg)',
-    opacity: 0,
-    pointerEvents: 'none',
-    transition: 'opacity var(--_chip-effects-motion)',
-  },
-  'transition': `border-radius var(--_chip-spatial-motion), background-color var(--_chip-effects-motion), color var(--_chip-effects-motion), box-shadow var(--_chip-effects-motion)`,
-  "&[data-kind='assist']": { '--_chip-fg': color('onSurface') },
-  "&[data-kind='input']": { '--_chip-icon': color('onSurfaceVariant'), '--_chip-start': '12px', '--_chip-end': '12px' },
-  "&[data-variant='elevated']": {
-    '--_chip-bg': color('surfaceContainerLow'),
-    '--_chip-border': 'transparent',
-    '--_chip-elevation': elevation1,
-  },
-  "&[data-leading-icon='true'], &[data-kind='filter'][data-selected='true']": { '--_chip-start': '8px' },
-  "&[data-avatar='true']": { '--_chip-start': '4px' },
-  "&[data-trailing-icon='true']": { '--_chip-end': '8px' },
-  "&[data-removable='true']": { '--_chip-end': '0px' },
-  "&[data-selected='true']": {
-    '--_chip-bg': color('secondaryContainer'),
-    '--_chip-fg': color('onSecondaryContainer'),
-    '--_chip-icon': color('onSecondaryContainer'),
-    '--_chip-border': 'transparent',
-  },
-  "&[data-kind='input'][data-selected='true']": { '--_chip-leading-icon': color('primary') },
-  "&[data-shape='expressive']": { '--_chip-radius': 'var(--md-sys-shape-corner-medium, 12px)' },
-  "&[data-shape='expressive'][data-selected='true']": {
-    '--_chip-radius': 'min(var(--md-sys-shape-corner-full, 9999px), 16px)',
-  },
-  "&[data-shape='expressive']:has(> button:active:not(:disabled):not([aria-disabled='true']))": {
-    '--_chip-radius': 'var(--md-sys-shape-corner-small, 8px)',
-  },
-  '&:focus-visible, &:has(> [data-md3-chip-action]:focus-visible)': {
-    outline: `3px solid ${color('secondary')}`,
-    outlineOffset: 2,
-  },
-  "&:focus-visible::before, &:has(> button:focus-visible:not(:disabled):not([aria-disabled='true']))::before": {
-    opacity: 0.1,
-  },
-  "&[data-kind='input']:has(> button:is(:focus-visible, :active))": {
-    '--_chip-leading-icon': color('primary'),
-  },
-  "&[data-variant='outlined']:not([data-selected='true']):has(> button:focus-visible), &:focus-visible": {
-    '--_chip-border': color('onSurfaceVariant'),
-  },
-  "&[data-kind='assist'][data-variant='outlined']:has(> button:focus-visible)": {
-    '--_chip-border': color('onSurface'),
-  },
-  "&[data-dragged='true']:not([data-disabled='true'])": { '--_chip-elevation': elevation4 },
-  "&[data-dragged='true']::after": {
-    content: "''",
-    position: 'absolute',
-    inset: -1,
-    borderRadius: 'inherit',
-    backgroundColor: 'var(--_chip-fg)',
-    opacity: 0.16,
-    pointerEvents: 'none',
-  },
-  "&[data-kind='input'][data-dragged='true']": {
-    '--_chip-icon': color('primary'),
-    '--_chip-leading-icon': 'var(--_chip-fg)',
-  },
-  '@media (hover: hover)': {
-    "&[data-variant='elevated']:hover:not([data-disabled='true']):not(:has(> button:disabled))": {
-      '--_chip-elevation': elevation2,
-    },
-    "&[data-kind='filter'][data-variant='outlined'][data-selected='true']:hover:not([data-disabled='true']):not(:has(> button:disabled))":
-      {
-        '--_chip-elevation': elevation1,
-      },
-    "&[data-kind='input']:hover:not([data-selected='true']):not([data-disabled='true']):not([data-read-only='true'])": {
-      '--_chip-leading-icon': color('primary'),
-    },
-    "&[data-dragged='true']:not([data-disabled='true'])": { '--_chip-elevation': elevation4 },
-  },
-  "&[data-variant='elevated']:has(> button:is(:active, :focus-visible))": { '--_chip-elevation': elevation1 },
-  "&[data-kind='filter'][data-variant='outlined']:has(> button:is(:active, :focus-visible))": {
-    '--_chip-elevation': 'none',
-  },
-  "&[data-disabled='true'], &:has(> button:disabled), &:is([data-md3-chip-set][data-disabled] [data-md3-chip])": {
-    '--_chip-fg': `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
-    '--_chip-icon': 'var(--_chip-fg)',
-    '--_chip-leading-icon': 'var(--_chip-fg)',
-    '--_chip-border': `color-mix(in srgb, ${color('onSurface')} 12%, transparent)`,
-    '--_chip-elevation': 'none',
-    "&[data-variant='elevated'], &[data-selected='true']": {
-      '--_chip-bg': `color-mix(in srgb, ${color('onSurface')} 12%, transparent)`,
-      '--_chip-border': 'transparent',
-    },
-    '& [data-md3-chip-avatar]': { opacity: 0.38 },
-    '&::before, &::after': { display: 'none' },
-  },
-  "&[data-kind='filter'] [data-md3-chip-original-icon]": { opacity: 1 },
-  '& [data-md3-chip-check]': { position: 'absolute', inset: 0, opacity: 0 },
-  "&[data-kind='filter'][data-selected='true'] [data-md3-chip-original-icon]": { opacity: 0 },
-  "&[data-kind='filter'][data-selected='true'] [data-md3-chip-check]": { opacity: 1 },
-  "&[data-kind='filter'][data-leading-icon='false']:not([data-selected='true']) [data-md3-chip-leading]": {
-    gridTemplateColumns: '0fr',
-    marginInlineEnd: -8,
-    opacity: 0,
-  },
-  '@media (prefers-reduced-motion: reduce)': { '&, &::before': { transition: 'none' } },
-  '@media (forced-colors: active)': {
-    '--_chip-bg': 'Canvas',
-    '--_chip-fg': 'ButtonText',
-    '--_chip-icon': 'ButtonText',
-    '--_chip-border': 'ButtonText',
-    'forcedColorAdjust': 'none',
-    "&[data-kind='assist'], &[data-kind='input'], &[data-variant='elevated']": {
-      '--_chip-bg': 'Canvas',
-      '--_chip-fg': 'ButtonText',
-      '--_chip-icon': 'ButtonText',
-      '--_chip-leading-icon': 'ButtonText',
-      '--_chip-border': 'ButtonText',
-      '--_chip-elevation': 'none',
-    },
-    "&[data-selected='true'], &[data-kind='input'][data-selected='true']": {
-      '--_chip-bg': 'Highlight',
-      '--_chip-fg': 'HighlightText',
-      '--_chip-icon': 'HighlightText',
-      '--_chip-leading-icon': 'HighlightText',
-    },
-    "&[data-disabled='true'], &:has(> button:disabled), &:is([data-md3-chip-set][data-disabled] [data-md3-chip])": {
-      '--_chip-bg': 'Canvas',
-      '--_chip-fg': 'GrayText',
-      '--_chip-icon': 'GrayText',
-      '--_chip-leading-icon': 'GrayText',
-      '--_chip-border': 'GrayText',
-    },
-    '&:focus-visible, &:has(> [data-md3-chip-action]:focus-visible)': { outlineColor: 'Highlight' },
-  },
-} satisfies StyleObject;
-
-export const chipRoot = css`
-  ${rootStyles}
-`;
+/** Build-time private hashes need a selector-only key type; declarations remain fully checked. */
+function privatePart<Rules extends StyleObject>(
+  selector: `&${string}`,
+  styles: Rules,
+): Readonly<Record<`&${string}`, Rules>> {
+  return { [selector]: styles };
+}
 
 const controlStyles = {
   'position': 'relative',
@@ -198,15 +44,20 @@ const controlStyles = {
   '&::before': {
     content: "''",
     position: 'absolute',
-    inset: -1,
+    inset: 'calc(-1 * var(--_outline-width))',
     borderRadius: 'inherit',
     backgroundColor: 'currentColor',
     opacity: 0,
     pointerEvents: 'none',
     transition: `opacity var(--_chip-effects-motion)`,
   },
-  // Keep a 48px touch target around the 32px visual container.
-  '&::after': { content: "''", position: 'absolute', insetInline: 0, insetBlock: -9 },
+  // Extend each independent control to the shared target without changing its painted surface.
+  '&::after': {
+    content: "''",
+    position: 'absolute',
+    insetInline: 0,
+    insetBlock: 'calc(min(0px, var(--_chip-height) - var(--_chip-touch-target)) / 2 - var(--_outline-width))',
+  },
   '&:focus-visible': { outline: 'none' },
   "&:active:not(:disabled):not([aria-disabled='true']):not(:has([data-md3-ripple-ink]))::before": { opacity: 0.1 },
   "&:disabled, &[aria-disabled='true']": { cursor: 'default' },
@@ -218,55 +69,31 @@ const controlStyles = {
   '@media (forced-colors: active)': { '&:focus-visible': { outlineColor: 'Highlight' } },
 } satisfies StyleObject;
 
+export const chipControl = css`
+  ${controlStyles}
+`;
+
 const actionStyles = {
-  ...controlStyles,
   'flex': '1 1 auto',
-  'gap': 8,
+  'gap': 'var(--_chip-gap)',
   'minInlineSize': 24,
-  // The 1px border counts toward MD3's outer-edge content padding.
-  'paddingInline': 'calc(var(--_chip-start) - 1px) calc(var(--_chip-end) - 1px)',
+  // The outline counts toward MD3's outer-edge content padding.
+  'paddingInline':
+    'calc(var(--_chip-padding-start) - var(--_outline-width)) calc(var(--_chip-padding-end) - var(--_outline-width))',
   '&:not(:last-child)': {
     paddingInlineEnd: 0,
   },
   // Primary actions highlight the entire chip, including its trailing icon. Keep the touch
   // target on the primary button so it cannot intercept the independent delete action.
-  '&:not(:last-child)::before, &:not(:last-child) > [data-md3-chip-ripple-surface]': { insetInlineEnd: -34 },
-  '&[data-md3-chip-passive]': { cursor: 'default' },
-  '&[data-md3-chip-passive]::before, &[data-md3-chip-passive]::after': { display: 'none' },
+  ...privatePart(`&:not(:last-child)::before, &:not(:last-child) > .${rippleSurface}`, {
+    insetInlineEnd: 'calc(-1 * var(--_chip-delete-width) - var(--_outline-width))',
+  }),
+  [`&.${chipClasses.passive}` as const]: { cursor: 'default' },
+  [`&.${chipClasses.passive}::before, &.${chipClasses.passive}::after` as const]: { display: 'none' },
 } satisfies StyleObject;
 
 export const chipAction = css`
   ${actionStyles}
-`;
-
-const deleteStyles = {
-  ...controlStyles,
-  'flex': '0 0 33px',
-  'inlineSize': 33,
-  'paddingInline': '8px 7px',
-  'color': 'var(--_chip-icon)',
-  // The invisible hit area stays separate from the 24px circular icon-button surface.
-  '&::before': { display: 'none', opacity: 0 },
-  '&:focus-visible > [data-md3-chip-delete-surface]': {
-    outline: `3px solid ${color('secondary')}`,
-    outlineOffset: 0,
-  },
-  '@media (hover: hover)': {
-    "&:hover:not(:disabled):not([aria-disabled='true']):not(:focus-visible) > [data-md3-chip-delete-surface]::before": {
-      opacity: 0.08,
-    },
-    "&:active:not(:disabled):not([aria-disabled='true']):not(:has([data-md3-ripple-ink])) > [data-md3-chip-delete-surface]::before":
-      { opacity: 0.1 },
-  },
-  "&:active:not(:disabled):not([aria-disabled='true']):not(:has([data-md3-ripple-ink])) > [data-md3-chip-delete-surface]::before":
-    { opacity: 0.1 },
-  '@media (forced-colors: active)': {
-    '&:focus-visible > [data-md3-chip-delete-surface]': { outlineColor: 'Highlight' },
-  },
-} satisfies StyleObject;
-
-export const chipDelete = css`
-  ${deleteStyles}
 `;
 
 const deleteSurfaceStyles = {
@@ -276,8 +103,8 @@ const deleteSurfaceStyles = {
   'alignItems': 'center',
   'justifyContent': 'center',
   'flexShrink': 0,
-  'inlineSize': 24,
-  'blockSize': 24,
+  'inlineSize': `var(${chipTokens.deleteSurfaceSize}, 24px)`,
+  'blockSize': `var(${chipTokens.deleteSurfaceSize}, 24px)`,
   'borderRadius': '50%',
   'pointerEvents': 'none',
   '&::before': {
@@ -294,6 +121,42 @@ const deleteSurfaceStyles = {
 
 export const chipDeleteSurface = css`
   ${deleteSurfaceStyles}
+`;
+
+const deleteStyles = {
+  'flex': '0 0 var(--_chip-delete-width)',
+  'inlineSize': 'var(--_chip-delete-width)',
+  'paddingInline': 'var(--_chip-gap) calc(var(--_chip-delete-end) - var(--_outline-width))',
+  'color': 'var(--_chip-icon)',
+  // The invisible hit area stays separate from the 24px circular icon-button surface.
+  '&::before': { display: 'none', opacity: 0 },
+  ...privatePart(`&:focus-visible > .${chipDeleteSurface}`, {
+    outline: `var(${chipTokens.focusIndicatorWidth}, 3px) solid var(${chipTokens.focusIndicatorColor}, ${color('secondary')})`,
+    outlineOffset: 0,
+  }),
+  '@media (hover: hover)': {
+    ...privatePart(
+      `&:hover:not(:disabled):not([aria-disabled='true']):not(:focus-visible) > .${chipDeleteSurface}::before`,
+      {
+        opacity: 0.08,
+      },
+    ),
+    ...privatePart(
+      `&:active:not(:disabled):not([aria-disabled='true']):not(:has([data-md3-ripple-ink])) > .${chipDeleteSurface}::before`,
+      { opacity: 0.1 },
+    ),
+  },
+  ...privatePart(
+    `&:active:not(:disabled):not([aria-disabled='true']):not(:has([data-md3-ripple-ink])) > .${chipDeleteSurface}::before`,
+    { opacity: 0.1 },
+  ),
+  '@media (forced-colors: active)': {
+    ...privatePart(`&:focus-visible > .${chipDeleteSurface}`, { outlineColor: 'Highlight' }),
+  },
+} satisfies StyleObject;
+
+export const chipDelete = css`
+  ${deleteStyles}
 `;
 
 const leadingStyles = {
@@ -326,9 +189,9 @@ const glyphStyles = {
   'alignItems': 'center',
   'justifyContent': 'center',
   'flexShrink': 0,
-  'inlineSize': 18,
-  'blockSize': 18,
-  'fontSize': 18,
+  'inlineSize': 'var(--_chip-icon-size)',
+  'blockSize': 'var(--_chip-icon-size)',
+  'fontSize': 'var(--_chip-icon-size)',
   'lineHeight': 1,
   'fill': 'currentColor',
   'transition': `opacity var(--_chip-effects-motion)`,
@@ -344,13 +207,13 @@ const avatarStyles = {
   'display': 'flex',
   'alignItems': 'center',
   'justifyContent': 'center',
-  'inlineSize': 24,
-  'blockSize': 24,
+  'inlineSize': `var(${chipTokens.avatarSize}, 24px)`,
+  'blockSize': `var(${chipTokens.avatarSize}, 24px)`,
   'borderRadius': 'var(--md-sys-shape-corner-full, 9999px)',
   'overflow': 'hidden',
   'fontSize': 12,
-  'backgroundColor': color('primaryContainer'),
-  'color': color('onPrimaryContainer'),
+  'backgroundColor': `var(${chipTokens.avatarContainerColor}, ${color('primaryContainer')})`,
+  'color': `var(${chipTokens.avatarColor}, ${color('onPrimaryContainer')})`,
   '& > *': { inlineSize: '100%', blockSize: '100%', objectFit: 'cover', fontSize: 'inherit' },
 } satisfies StyleObject;
 
@@ -376,15 +239,289 @@ export const chipTrailing = css`
   ${trailingStyles}
 `;
 
+const rootStyles = {
+  'fontFamily': `var(${chipTokens.labelFontFamily}, ${labelTypography.fontFamily})`,
+  'fontSize': `var(${chipTokens.labelFontSize}, ${labelTypography.fontSize})`,
+  'lineHeight': `var(${chipTokens.labelLineHeight}, ${labelTypography.lineHeight})`,
+  'fontWeight': `var(${chipTokens.labelFontWeight}, ${labelTypography.fontWeight})`,
+  'letterSpacing': `var(${chipTokens.labelLetterSpacing}, ${labelTypography.letterSpacing})`,
+  '--_chip-spatial-motion': motion('spatial'),
+  '--_chip-effects-motion': motion('effects'),
+  '--_outline-width': `var(${chipTokens.outlineWidth}, 1px)`,
+  '--_chip-height': `var(${chipTokens.height}, 32px)`,
+  '--_chip-touch-target': `var(${chipTokens.touchTargetSize}, 48px)`,
+  '--_chip-gap': `var(${chipTokens.contentGap}, 8px)`,
+  '--_chip-icon-size': `var(${chipTokens.iconSize}, 18px)`,
+  '--_chip-padding-start': componentValue(
+    [chipTokens.paddingInlineStart, chipTokens.paddingInline],
+    'var(--_chip-start)',
+    [],
+  ),
+  '--_chip-padding-end': componentValue(
+    [chipTokens.paddingInlineEnd, chipTokens.paddingInline],
+    'var(--_chip-end)',
+    [],
+  ),
+  '--_chip-delete-end': componentValue([chipTokens.paddingInlineEnd, chipTokens.paddingInline], '8px', []),
+  '--_chip-delete-width':
+    'calc(var(--_chip-icon-size) + var(--_chip-gap) + var(--_chip-delete-end) - var(--_outline-width))',
+  '--_chip-bg': `var(${chipTokens.containerColor}, transparent)`,
+  '--_chip-fg': `var(${chipTokens.labelColor}, ${color('onSurfaceVariant')})`,
+  '--_chip-icon': `var(${chipTokens.iconColor}, ${color('primary')})`,
+  '--_chip-leading-icon': 'var(--_chip-icon)',
+  '--_chip-border': `var(${chipTokens.outlineColor}, ${color('outlineVariant')})`,
+  '--_chip-elevation': `var(${chipTokens.elevation}, none)`,
+  '--_chip-radius': `var(${chipTokens.containerShape}, var(--md-sys-shape-corner-small, 8px))`,
+  '--_chip-start': '16px',
+  '--_chip-end': '16px',
+  'position': 'relative',
+  'display': 'inline-flex',
+  'alignItems': 'center',
+  'boxSizing': 'border-box',
+  'blockSize': 'var(--_chip-height)',
+  'maxInlineSize': '100%',
+  'minInlineSize': `var(${chipTokens.minWidth}, 48px)`,
+  'flexShrink': 0,
+  'verticalAlign': 'middle',
+  'border': 'var(--_outline-width) solid var(--_chip-border)',
+  'borderRadius': 'var(--_chip-radius)',
+  'backgroundColor': 'var(--_chip-bg)',
+  'color': 'var(--_chip-fg)',
+  'boxShadow': 'var(--_chip-elevation)',
+  'isolation': 'isolate',
+  '&::before': {
+    content: "''",
+    position: 'absolute',
+    inset: 'calc(-1 * var(--_outline-width))',
+    borderRadius: 'inherit',
+    backgroundColor: 'var(--_chip-fg)',
+    opacity: 0,
+    pointerEvents: 'none',
+    transition: 'opacity var(--_chip-effects-motion)',
+  },
+  'transition': `border-radius var(--_chip-spatial-motion), background-color var(--_chip-effects-motion), color var(--_chip-effects-motion), box-shadow var(--_chip-effects-motion)`,
+  [`&:where(.${chipClasses.kindAssist})` as const]: {
+    '--_chip-fg': `var(${chipTokens.labelColor}, ${color('onSurface')})`,
+  },
+  [`&:where(.${chipClasses.kindInput})` as const]: {
+    '--_chip-icon': `var(${chipTokens.iconColor}, ${color('onSurfaceVariant')})`,
+    '--_chip-start': '12px',
+    '--_chip-end': '12px',
+  },
+  [`&:where(.${chipClasses.elevated})` as const]: {
+    '--_chip-bg': componentValue(
+      [chipTokens.elevatedContainerColor, chipTokens.containerColor],
+      color('surfaceContainerLow'),
+      [],
+    ),
+    '--_chip-border': `var(${chipTokens.outlineColor}, transparent)`,
+    '--_chip-elevation': `var(${chipTokens.elevation}, ${elevation1})`,
+  },
+  [`&:where(.${chipClasses.hasLeadingIcon}), &:where(.${chipClasses.kindFilter}.${chipClasses.selected})` as const]: {
+    '--_chip-start': '8px',
+  },
+  [`&:where(.${chipClasses.hasAvatar})` as const]: { '--_chip-start': '4px' },
+  [`&:where(.${chipClasses.hasTrailingIcon})` as const]: { '--_chip-end': '8px' },
+  [`&:where(.${chipClasses.removable})` as const]: { '--_chip-end': '0px' },
+  [`&:where(.${chipClasses.selected})` as const]: {
+    '--_chip-bg': componentValue(
+      [chipTokens.selectedContainerColor, chipTokens.containerColor],
+      color('secondaryContainer'),
+      [],
+    ),
+    '--_chip-fg': componentValue(
+      [chipTokens.selectedLabelColor, chipTokens.labelColor],
+      color('onSecondaryContainer'),
+      [],
+    ),
+    '--_chip-icon': `var(${chipTokens.iconColor}, ${color('onSecondaryContainer')})`,
+    '--_chip-border': `var(${chipTokens.outlineColor}, transparent)`,
+    '--_chip-radius': componentValue(
+      [chipTokens.selectedShape, chipTokens.containerShape],
+      'var(--md-sys-shape-corner-small, 8px)',
+      [],
+    ),
+  },
+  [`&:where(.${chipClasses.kindInput}.${chipClasses.selected})` as const]: {
+    '--_chip-leading-icon': `var(${chipTokens.iconColor}, ${color('primary')})`,
+  },
+  [`&:where(.${chipClasses.shapeExpressive})` as const]: {
+    '--_chip-radius': componentValue(
+      [chipTokens.expressiveShape, chipTokens.containerShape],
+      'var(--md-sys-shape-corner-medium, 12px)',
+      [],
+    ),
+  },
+  [`&:where(.${chipClasses.shapeExpressive}.${chipClasses.selected})` as const]: {
+    '--_chip-radius': componentValue(
+      [chipTokens.selectedShape, chipTokens.containerShape],
+      'min(var(--md-sys-shape-corner-full, 9999px), calc(var(--_chip-height) / 2))',
+      [],
+    ),
+  },
+  [`&:where(.${chipClasses.shapeExpressive}:has(> ${controls}:active:not(:disabled):not([aria-disabled='true'])))` as const]:
+    {
+      '--_chip-radius': componentValue(
+        [chipTokens.pressedShape, chipTokens.containerShape],
+        'var(--md-sys-shape-corner-small, 8px)',
+        [],
+      ),
+    },
+  [`&:focus-visible, &:has(> .${chipClasses.action}:not(.${chipClasses.passive}):focus-visible)` as const]: {
+    outline: `var(${chipTokens.focusIndicatorWidth}, 3px) solid var(${chipTokens.focusIndicatorColor}, ${color('secondary')})`,
+    outlineOffset: `var(${chipTokens.focusIndicatorOffset}, 2px)`,
+  },
+  [`&:focus-visible::before, &:has(> ${controls}:focus-visible:not(:disabled):not([aria-disabled='true']))::before` as const]:
+    {
+      opacity: 0.1,
+    },
+  [`&:where(.${chipClasses.kindInput}:has(> ${controls}:is(:focus-visible, :active)))` as const]: {
+    '--_chip-leading-icon': `var(${chipTokens.iconColor}, ${color('primary')})`,
+  },
+  [`&:where(.${chipClasses.outlined}:not(.${chipClasses.selected}):has(> ${controls}:focus-visible), :focus-visible)` as const]:
+    {
+      '--_chip-border': `var(${chipTokens.outlineColor}, ${color('onSurfaceVariant')})`,
+    },
+  [`&:where(.${chipClasses.kindAssist}.${chipClasses.outlined}:has(> ${controls}:focus-visible))` as const]: {
+    '--_chip-border': `var(${chipTokens.outlineColor}, ${color('onSurface')})`,
+  },
+  [`&:where(.${chipClasses.dragged}:not(.${chipClasses.disabled}))` as const]: {
+    '--_chip-elevation': componentValue([chipTokens.draggedElevation, chipTokens.elevation], elevation4, []),
+  },
+  [`&:where(.${chipClasses.dragged})::after` as const]: {
+    content: "''",
+    position: 'absolute',
+    inset: 'calc(-1 * var(--_outline-width))',
+    borderRadius: 'inherit',
+    backgroundColor: 'var(--_chip-fg)',
+    opacity: 0.16,
+    pointerEvents: 'none',
+  },
+  [`&:where(.${chipClasses.kindInput}.${chipClasses.dragged})` as const]: {
+    '--_chip-icon': `var(${chipTokens.iconColor}, ${color('primary')})`,
+    '--_chip-leading-icon': `var(${chipTokens.iconColor}, var(--_chip-fg))`,
+  },
+  '@media (hover: hover)': {
+    [`&:where(.${chipClasses.elevated}:hover:not(.${chipClasses.disabled}):not(:has(> ${controls}:disabled)))` as const]:
+      {
+        '--_chip-elevation': componentValue([chipTokens.hoverElevation, chipTokens.elevation], elevation2, []),
+      },
+    [`&:where(.${chipClasses.kindFilter}.${chipClasses.outlined}.${chipClasses.selected}:hover:not(.${chipClasses.disabled}):not(:has(> ${controls}:disabled)))` as const]:
+      {
+        '--_chip-elevation': componentValue([chipTokens.hoverElevation, chipTokens.elevation], elevation1, []),
+      },
+    [`&:where(.${chipClasses.kindInput}:not(.${chipClasses.selected}):not(.${chipClasses.disabled}):not(.${chipClasses.readOnly}):hover)` as const]:
+      {
+        '--_chip-leading-icon': `var(${chipTokens.iconColor}, ${color('primary')})`,
+      },
+    [`&:where(.${chipClasses.dragged}:not(.${chipClasses.disabled}))` as const]: {
+      '--_chip-elevation': componentValue([chipTokens.draggedElevation, chipTokens.elevation], elevation4, []),
+    },
+  },
+  [`&:where(.${chipClasses.elevated}:has(> ${controls}:is(:active, :focus-visible)))` as const]: {
+    '--_chip-elevation': `var(${chipTokens.elevation}, ${elevation1})`,
+  },
+  [`&:where(.${chipClasses.kindFilter}.${chipClasses.outlined}:has(> ${controls}:is(:active, :focus-visible)))` as const]:
+    {
+      '--_chip-elevation': `var(${chipTokens.elevation}, none)`,
+    },
+  // Keep unavailable colors stronger than nonessential type/selection predicates, including
+  // input selected-leading color and a disabled ChipSet containing passive tokens.
+  [`&.${chipClasses.disabled}, &:has(> ${controls}:disabled), &:is(.${chipSetClasses.root}[data-disabled] .${chipClasses.root})` as const]:
+    {
+      '--_chip-bg': componentValue([chipTokens.disabledContainerColor, chipTokens.containerColor], 'transparent', []),
+      '--_chip-fg': componentValue(
+        [chipTokens.disabledLabelColor, chipTokens.labelColor],
+        `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
+        [],
+      ),
+      '--_chip-icon': componentValue([chipTokens.disabledIconColor, chipTokens.iconColor], 'var(--_chip-fg)', []),
+      '--_chip-leading-icon': componentValue(
+        [chipTokens.disabledIconColor, chipTokens.iconColor],
+        'var(--_chip-fg)',
+        [],
+      ),
+      '--_chip-border': componentValue(
+        [chipTokens.disabledOutlineColor, chipTokens.outlineColor],
+        `color-mix(in srgb, ${color('onSurface')} 12%, transparent)`,
+        [],
+      ),
+      '--_chip-elevation': 'none',
+      [`&:where(.${chipClasses.elevated}), &:where(.${chipClasses.selected})` as const]: {
+        '--_chip-bg': componentValue(
+          [chipTokens.disabledContainerColor, chipTokens.containerColor],
+          `color-mix(in srgb, ${color('onSurface')} 12%, transparent)`,
+          [],
+        ),
+        '--_chip-border': componentValue([chipTokens.disabledOutlineColor, chipTokens.outlineColor], 'transparent', []),
+      },
+      [`& .${chipClasses.avatar}` as const]: { opacity: 0.38 },
+      '&::before, &::after': { display: 'none' },
+    },
+  [`&:where(.${chipClasses.kindFilter}) .${chipClasses.icon}` as const]: { opacity: 1 },
+  [`& .${chipClasses.selectedIcon}` as const]: { position: 'absolute', inset: 0, opacity: 0 },
+  [`&:where(.${chipClasses.kindFilter}.${chipClasses.selected}) .${chipClasses.icon}` as const]: { opacity: 0 },
+  [`&:where(.${chipClasses.kindFilter}.${chipClasses.selected}) .${chipClasses.selectedIcon}` as const]: { opacity: 1 },
+  ...privatePart(
+    `&:where(.${chipClasses.kindFilter}:not(.${chipClasses.hasLeadingIcon}):not(.${chipClasses.selected})) .${chipLeading}`,
+    {
+      gridTemplateColumns: '0fr',
+      marginInlineEnd: 'calc(-1 * var(--_chip-gap))',
+      opacity: 0,
+    },
+  ),
+  '@media (prefers-reduced-motion: reduce)': { '&, &::before': { transition: 'none' } },
+  '@media (forced-colors: active)': {
+    '--_chip-bg': 'Canvas',
+    '--_chip-fg': 'ButtonText',
+    '--_chip-icon': 'ButtonText',
+    '--_chip-border': 'ButtonText',
+    'forcedColorAdjust': 'none',
+    [`&:where(.${chipClasses.kindAssist}), &:where(.${chipClasses.kindInput}), &:where(.${chipClasses.elevated})` as const]:
+      {
+        '--_chip-bg': 'Canvas',
+        '--_chip-fg': 'ButtonText',
+        '--_chip-icon': 'ButtonText',
+        '--_chip-leading-icon': 'ButtonText',
+        '--_chip-border': 'ButtonText',
+        '--_chip-elevation': 'none',
+      },
+    [`&:where(.${chipClasses.selected}), &:where(.${chipClasses.kindInput}.${chipClasses.selected})` as const]: {
+      '--_chip-bg': 'Highlight',
+      '--_chip-fg': 'HighlightText',
+      '--_chip-icon': 'HighlightText',
+      '--_chip-leading-icon': 'HighlightText',
+    },
+    [`&.${chipClasses.disabled}, &:has(> ${controls}:disabled), &:is(.${chipSetClasses.root}[data-disabled] .${chipClasses.root})` as const]:
+      {
+        '--_chip-bg': 'Canvas',
+        '--_chip-fg': 'GrayText',
+        '--_chip-icon': 'GrayText',
+        '--_chip-leading-icon': 'GrayText',
+        '--_chip-border': 'GrayText',
+      },
+    [`&:focus-visible, &:has(> .${chipClasses.action}:not(.${chipClasses.passive}):focus-visible)` as const]: {
+      outlineColor: 'Highlight',
+    },
+  },
+} satisfies StyleObject;
+
+export const chipRoot = css`
+  ${rootStyles}
+`;
+
 const setStyles = {
   'display': 'flex',
   'alignItems': 'center',
   'flexWrap': 'wrap',
-  'columnGap': 8,
-  'rowGap': 16,
-  'paddingBlock': 8,
+  'columnGap': `var(${chipSetTokens.columnGap}, 8px)`,
+  'rowGap': `var(${chipSetTokens.rowGap}, 16px)`,
+  'paddingBlock': `var(${chipSetTokens.paddingBlock}, 8px)`,
   '&[aria-orientation="vertical"]': { flexDirection: 'column', alignItems: 'flex-start' },
-  '&:focus-visible': { outline: `3px solid ${color('secondary')}`, outlineOffset: 3 },
+  '&:focus-visible': {
+    outline: `var(${chipSetTokens.focusIndicatorWidth}, 3px) solid var(${chipSetTokens.focusIndicatorColor}, ${color('secondary')})`,
+    outlineOffset: `var(${chipSetTokens.focusIndicatorOffset}, 3px)`,
+  },
 } satisfies StyleObject;
 
 export const chipSet = css`

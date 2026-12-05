@@ -1,6 +1,10 @@
 import { createRef } from 'react';
 import { SideSheet } from '../side-sheet.component';
 import type { SideSheetProps, SideSheetSlots, SideSheetSlotProps } from '../side-sheet.types';
+import { sideSheetClasses } from '../side-sheet.classes';
+import type { SideSheetClassKey } from '../side-sheet.classes';
+import { sideSheetTokens } from '../side-sheet.tokens';
+import type { SideSheetTokenKey } from '../side-sheet.tokens';
 
 export const slots: SideSheetSlots = {
   root: 'section',
@@ -36,6 +40,27 @@ export const slotProps: SideSheetSlotProps = {
   trigger: { id: 'options-toggle', ref: createRef<HTMLButtonElement>() },
 };
 export const sheet = <SideSheet anchor="start" slots={slots} slotProps={slotProps} header="Options" />;
+export const classKey: SideSheetClassKey = 'right';
+export const tokenKey: SideSheetTokenKey = 'standardBorderRadius';
+export const customizedSheet = (
+  <SideSheet
+    variant="standard"
+    slots={{ paper: 'aside' }}
+    slotProps={{
+      root: { style: { [sideSheetTokens.width]: '320px', '--consumer-setting': 1 } },
+      paper: { 'aria-label': 'Options', 'className': sideSheetClasses.paper },
+      content: { style: { [sideSheetTokens.contentPadding]: '20px' } },
+    }}
+  />
+);
+// @ts-expect-error Public class maps are readonly.
+sideSheetClasses.paper = 'consumer';
+// @ts-expect-error Public token maps are readonly.
+sideSheetTokens.width = '--consumer-width';
+// @ts-expect-error SideSheet has no decorative BottomSheet handle class.
+export const absentClass: SideSheetClassKey = 'dragHandle';
+// @ts-expect-error The token map does not expose private motion measurements.
+export const privateToken: SideSheetTokenKey = 'swipeOffset';
 // @ts-expect-error Generic DOM attributes belong to native slots.
 export const topNative: SideSheetProps = { id: 'legacy', slotProps: { paper: { 'aria-label': 'Options' } } };
 // @ts-expect-error Generic ARIA belongs to the named paper slot.
