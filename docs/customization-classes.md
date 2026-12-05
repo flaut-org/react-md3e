@@ -452,12 +452,13 @@ Export: `rangeCalendarTokens`.
 
 Export: `themeProviderClasses`. [Authoritative slot and class contract](slots/theme-provider.md).
 
-| Key      | Stable class                | Target, state or fallback                                               |
-| -------- | --------------------------- | ----------------------------------------------------------------------- |
-| `root`   | `md3e-ThemeProvider-root`   | The one CSS scope element, including native and forwarding replacements |
-| `light`  | `md3e-ThemeProvider-light`  | Root when `colorScheme="light"`; selects the light scheme               |
-| `dark`   | `md3e-ThemeProvider-dark`   | Root when `colorScheme="dark"`; selects the dark scheme                 |
-| `system` | `md3e-ThemeProvider-system` | Root when `colorScheme="system"` or omitted; follows the OS preference  |
+| Key       | Stable class                 | Target, state or fallback                                                       |
+| --------- | ---------------------------- | ------------------------------------------------------------------------------- |
+| `root`    | `md3e-ThemeProvider-root`    | The one CSS scope element, including native and forwarding replacements         |
+| `light`   | `md3e-ThemeProvider-light`   | Root when `colorScheme="light"`; selects the light scheme                       |
+| `dark`    | `md3e-ThemeProvider-dark`    | Root when `colorScheme="dark"`; selects the dark scheme                         |
+| `system`  | `md3e-ThemeProvider-system`  | Root when `colorScheme="system"` or omitted; follows the OS preference          |
+| `inherit` | `md3e-ThemeProvider-inherit` | Root when `colorScheme="inherit"`; follows the nearest ancestor/document scheme |
 
 Export: `themeProviderTokens`.
 

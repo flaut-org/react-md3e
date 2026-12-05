@@ -93,6 +93,8 @@ export type {
   ButtonSlotProps,
 } from './components/button';
 export { ThemeProvider } from './theme/theme-provider/theme-provider.component';
+export { InitColorSchemeScript } from './theme/init-color-scheme-script';
+export type { InitColorSchemeScriptProps } from './theme/init-color-scheme-script';
 export type {
   ThemeProviderProps,
   ThemeProviderSlotProps,
@@ -109,6 +111,7 @@ export type {
   Breakpoint,
   BreakpointValues,
   ColorSchemePreference,
+  ColorSchemeScope,
   TypeStyle,
   TypeScaleRole,
   TypographyTokenRole,

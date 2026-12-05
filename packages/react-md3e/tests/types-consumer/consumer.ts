@@ -1,4 +1,7 @@
 import { DateField } from '@flaut-travel/react-md3e/date-field';
+import { InitColorSchemeScript } from '@flaut-travel/react-md3e/init-color-scheme-script';
+import type { InitColorSchemeScriptProps } from '@flaut-travel/react-md3e/init-color-scheme-script';
+import type { ColorSchemePreference, ColorSchemeScope } from '@flaut-travel/react-md3e/theme-provider';
 import { Link } from '@flaut-travel/react-md3e/link';
 import type {
   LinkProps,
@@ -421,3 +424,7 @@ export const linkSlotProps: LinkSlotProps = {
   },
 };
 export const linkProps: LinkProps = { underline: linkUnderline, slots: linkSlots, slotProps: linkSlotProps };
+export const bootstrapComponent = InitColorSchemeScript;
+export const bootstrapProps: InitColorSchemeScriptProps = { storageKey: 'md3e-mode', defaultMode: 'system' };
+export const savedPreference: ColorSchemePreference = 'light';
+export const inheritedScheme: ColorSchemeScope = 'inherit';

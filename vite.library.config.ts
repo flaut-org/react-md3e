@@ -220,6 +220,7 @@ export default defineConfig({
       entry: {
         'index': `${source}index.ts`,
         'theme-provider': `${source}theme/theme-provider/index.ts`,
+        'init-color-scheme-script': `${source}theme/init-color-scheme-script/index.ts`,
         'calendar': `${source}components/calendar/index.ts`,
         'date-field': `${source}components/date-field/index.ts`,
         'date-range-field': `${source}components/date-range-field/index.ts`,

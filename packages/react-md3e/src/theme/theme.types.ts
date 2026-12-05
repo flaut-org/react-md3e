@@ -22,6 +22,8 @@ export type HexColor = `#${string}`;
 export type ColorRole = (typeof colorRoles)[number];
 export type ColorScheme = Readonly<Record<ColorRole, HexColor>>;
 export type ColorSchemePreference = 'light' | 'dark' | 'system';
+/** CSS scopes can inherit their parent's scheme independently of a stored user preference. */
+export type ColorSchemeScope = ColorSchemePreference | 'inherit';
 export type PaletteRole = 'primary' | 'secondary' | 'tertiary' | 'neutral' | 'neutralVariant' | 'error';
 export type ShapeRole =
   | 'extraSmall'

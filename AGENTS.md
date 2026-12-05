@@ -97,6 +97,11 @@ changing the package. Treat the user's current instructions as the source of tas
 - Individual slot guides are authoritative for class targets and token fallback/scope explanations.
   Run `npm run docs:customization` after class/token changes to synchronize grouped component guides
   and the complete reference; `npm run check:customization` checks drift without writing files.
+
+- Persisted document preferences use the optional RSC-safe InitColorSchemeScript bootstrap, not
+  an initial client effect. Its attribute and native color-scheme are document-owned; global scopes
+  use colorScheme="inherit", while system intentionally resets to OS choice. Keep the bootstrap
+  free of runtime styling and never introduce a mandatory client theme context. See docs/theming.md.
 - Finite transitions use the shared --md-sys-motion-spring-* tokens. Generate standard/expressive
   curves in create-motion.ts at build/server time, never in UI code. Honor prefers-reduced-motion;
   circular progress indicator windup and sweeps also use these curves. Linear indeterminate

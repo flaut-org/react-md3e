@@ -14,6 +14,8 @@ export type {
   HexColor,
   ColorRole,
   ColorScheme,
+  ColorSchemePreference,
+  ColorSchemeScope,
   PaletteRole,
   TypeStyle,
   TypeScaleRole,

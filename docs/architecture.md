@@ -259,6 +259,13 @@ classes, styles and ref through the shared internal slot contract. A server-crea
 values in its style attribute; static `themeToCss` export can deliver those values in a stylesheet
 instead. No theme context, style registry, effect, or CSS rule insertion is involved.
 
+The optional `/init-color-scheme-script` entry restores a saved document preference synchronously
+before displayed HTML, with a tiny compiled document stylesheet and no hooks or client directive. It owns the document's
+`data-color-scheme` and native `style.colorScheme`; consumer interaction controls update the same
+fields and storage, but mounting only reads them. ThemeProvider's additive `inherit` scheme follows
+the parent while its unchanged `system` default creates an independent OS-following scope. See
+[first-paint initialization](theming.md#restore-a-saved-preference-before-first-paint).
+
 CSS color-scheme and light-dark select modes. DOM attributes and pseudo-classes select Button
 states, sizes, and shapes. A sampled Expressive spring is compiled to CSS linear; it does not
 require animation JavaScript or promise velocity-preserving retargeting.

@@ -13,13 +13,19 @@ const classesOf = (html) => html.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
 
 test('TP-CSS-01 native and forwarding scopes merge exactly the selected semantic scheme without wrappers', () => {
   const ForwardingRoot = (props) => createElement('article', { ...props, 'data-forwarded': '' });
-  const schemeClasses = [themeProviderClasses.light, themeProviderClasses.dark, themeProviderClasses.system];
+  const schemeClasses = [
+    themeProviderClasses.light,
+    themeProviderClasses.dark,
+    themeProviderClasses.system,
+    themeProviderClasses.inherit,
+  ];
 
   for (const [scheme, selected] of [
     [undefined, themeProviderClasses.system],
     ['light', themeProviderClasses.light],
     ['dark', themeProviderClasses.dark],
     ['system', themeProviderClasses.system],
+    ['inherit', themeProviderClasses.inherit],
   ]) {
     for (const root of [undefined, 'section', ForwardingRoot]) {
       const html = render({
@@ -93,6 +99,11 @@ test('TP-CSS-02 scope tokens merge with generated variables and are never defaul
 
   assert.equal((nested.match(/--md-comp-theme-provider-color:/g) ?? []).length, 1);
   assert.equal((nested.match(/md3e-ThemeProvider-root/g) ?? []).length, 2);
+});
+
+test('TPI-003 inheriting scopes are explicit and leave existing system defaults unchanged', () => {
+  assert.match(render({ colorScheme: 'inherit' }), /data-color-scheme="inherit"/);
+  assert.match(render({}), /data-color-scheme="system"/);
 });
 
 test('ThemeProvider renders its default scope and accepts native props only through the root slot', () => {

@@ -14,6 +14,7 @@ const themeScopeStyles = {
   [`&.${themeProviderClasses.light}`]: { colorScheme: 'light' },
   [`&.${themeProviderClasses.dark}`]: { colorScheme: 'dark' },
   [`&.${themeProviderClasses.system}`]: { colorScheme: 'light dark' },
+  [`&.${themeProviderClasses.inherit}`]: { colorScheme: 'inherit' },
 } satisfies StyleObject;
 
 export const themeScope = css`

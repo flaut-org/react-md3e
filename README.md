@@ -59,6 +59,13 @@ is required. See [the complete customization contract](docs/customization.md) an
 Maintainers update the owning slot guide and literal class/token maps, then run
 `npm run docs:customization`; CI checks generated-reference drift with `npm run check:customization`.
 
+## Saved color-scheme preference
+
+Saved theme preferences can be restored before hydration with the optional server-compatible
+`InitColorSchemeScript` from `/init-color-scheme-script`. Use `ThemeProvider colorScheme="inherit"`
+for the application scope; keep `system` for independent OS-following scopes. No client theme
+provider or runtime CSS generation is required. See [the no-flash integration](docs/theming.md#restore-a-saved-preference-before-first-paint).
+
 ## Component support
 
 Coverage follows Google's [Material 3 component catalog](https://m3.material.io/components), including

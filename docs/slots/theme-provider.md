@@ -19,10 +19,11 @@ Move native attributes, `id`, `dir`, ARIA/data attributes, `className`, `style`,
 and `ref` into `slotProps.root`. Native top-level props are not accepted or forwarded.
 
 `ThemeProviderSlotProps.root` accepts a static object or a callback receiving
-`ThemeProviderOwnerState`: `{ theme: Theme | undefined, colorScheme: 'light' | 'dark' | 'system' }`.
+`ThemeProviderOwnerState`: `{ theme: Theme | undefined, colorScheme: 'light' | 'dark' | 'system' | 'inherit' }`.
 The callback receives the supplied theme object unchanged; an omitted theme is `undefined` because
 the compiled default scope supplies its values through CSS. An omitted color scheme resolves to
-`system`. The callback resolves once per render and its state never becomes a DOM attribute.
+`system`. Explicit `inherit` follows the nearest ancestor scheme instead of resetting to the OS.
+The callback resolves once per render and its state never becomes a DOM attribute.
 
 ```tsx
 <ThemeProvider
@@ -70,12 +71,13 @@ The [customization contract](../customization.md) defines the `md3e` layer, publ
 tokens and stable semantic classes. Import `themeProviderClasses`, `ThemeProviderClassKey`,
 `themeProviderTokens` and `ThemeProviderTokenKey` from the component's public entry or the package root.
 
-| Key      | Stable class                | Native target and condition                                             |
-| -------- | --------------------------- | ----------------------------------------------------------------------- |
-| `root`   | `md3e-ThemeProvider-root`   | The one CSS scope element, including native and forwarding replacements |
-| `light`  | `md3e-ThemeProvider-light`  | Root when `colorScheme="light"`; selects the light scheme               |
-| `dark`   | `md3e-ThemeProvider-dark`   | Root when `colorScheme="dark"`; selects the dark scheme                 |
-| `system` | `md3e-ThemeProvider-system` | Root when `colorScheme="system"` or omitted; follows the OS preference  |
+| Key       | Stable class                 | Native target and condition                                                     |
+| --------- | ---------------------------- | ------------------------------------------------------------------------------- |
+| `root`    | `md3e-ThemeProvider-root`    | The one CSS scope element, including native and forwarding replacements         |
+| `light`   | `md3e-ThemeProvider-light`   | Root when `colorScheme="light"`; selects the light scheme                       |
+| `dark`    | `md3e-ThemeProvider-dark`    | Root when `colorScheme="dark"`; selects the dark scheme                         |
+| `system`  | `md3e-ThemeProvider-system`  | Root when `colorScheme="system"` or omitted; follows the OS preference          |
+| `inherit` | `md3e-ThemeProvider-inherit` | Root when `colorScheme="inherit"`; follows the nearest ancestor/document scheme |
 
 Exactly one scheme class accompanies `root`; consumer classes merge with both semantic classes and
 the private extracted class. Only the explicit `system` rule sets `color-scheme: light dark`.

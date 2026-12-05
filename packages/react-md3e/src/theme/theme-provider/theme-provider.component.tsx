@@ -16,6 +16,7 @@ export function ThemeProvider({ theme, colorScheme = 'system', slots, slotProps,
         colorScheme === 'light' && themeProviderClasses.light,
         colorScheme === 'dark' && themeProviderClasses.dark,
         colorScheme === 'system' && themeProviderClasses.system,
+        colorScheme === 'inherit' && themeProviderClasses.inherit,
       ]
         .filter(Boolean)
         .join(' '),

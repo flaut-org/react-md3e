@@ -150,6 +150,21 @@ const providerUrl = new URL(
   '../packages/react-md3e/dist/node/theme/theme-provider/theme-provider.component.js',
   import.meta.url,
 ).href;
+const bootstrapUrl = new URL('../packages/react-md3e/dist/node/init-color-scheme-script.js', import.meta.url).href;
+
+execFileSync(
+  process.execPath,
+  ['--conditions=react-server', '--input-type=module', '--eval', `await import(${JSON.stringify(bootstrapUrl)});`],
+  { cwd: workspaceRoot, stdio: 'pipe' },
+);
+
+const bootstrapCode = await readFile(
+  path.join(packageRoot, 'dist/theme/init-color-scheme-script/init-color-scheme-script.component.js'),
+  'utf8',
+);
+
+assert.doesNotMatch(bootstrapCode, /use client|useState|useEffect|createContext|\.css["']|createTheme|insertRule/);
+
 const chipContentUrl = new URL(
   '../packages/react-md3e/dist/node/components/chip/chip-content/chip-content.component.js',
   import.meta.url,
@@ -806,10 +821,20 @@ assert.ok(![...dateFieldStyles].some((file) => /\/(?:calendar|dialog|popover|dat
 
 const pickerStyles = new Set();
 
-await readCssTree(manifest.exports['./date-range-picker/styles.css'], pickerStyles);
+const pickerCss = await readCssTree(manifest.exports['./date-range-picker/styles.css'], pickerStyles);
 
-for (const dependency of ['date-picker-panel', 'text-field', 'calendar', 'range-calendar', 'popover', 'dialog']) {
+// Shared panel recipes now extract into the owning public picker asset, not a legacy shared skin.
+for (const dependency of ['date-range-picker', 'text-field', 'calendar', 'range-calendar', 'popover', 'dialog']) {
   assert.ok([...pickerStyles].some((file) => file.includes(`/${dependency}/`)));
+}
+
+for (const part of ['toolbar', 'headline', 'content', 'actionBar', 'monthNavigation']) {
+  assert.ok(pickerCss.includes(`.md3e-DateRangePicker-${part}`), `Missing range-picker panel skin: ${part}.`);
+}
+
+// The layout owns the extracted root class; public aliases need no redundant self-selector.
+for (const control of ['container-color', 'container-shape', 'container-width']) {
+  assert.ok(pickerCss.includes(`var(--md-comp-date-range-picker-${control}`), `Missing panel root control: ${control}.`);
 }
 
 const css = await readCssTree(manifest.exports['./styles.css']);

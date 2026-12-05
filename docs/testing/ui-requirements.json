@@ -1525,5 +1525,124 @@
         "title": "MS-CSS-03/04 actual default and registered native triggers retain stable classes and live primitive disabled state"
       }
     ]
+  },
+  {
+    "id": "TPI-001",
+    "component": "ThemeProvider",
+    "description": "Saved explicit document preferences are visible before hydration, even when the OS uses the opposite scheme.",
+    "source": "docs/theming.md#restore-a-saved-preference-before-first-paint",
+    "category": "ssr-hydration",
+    "method": "Production browser rAF samples with framework JavaScript gated, viewed first-content screenshots and hydration console checks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/theme/init-color-scheme-script/tests/init-color-scheme-script.browser.spec.ts",
+        "title": "[TPI-001] saved light renders before hydration on a dark system"
+      },
+      {
+        "file": "packages/react-md3e/src/theme/init-color-scheme-script/tests/init-color-scheme-script.browser.spec.ts",
+        "title": "[TPI-001] saved dark renders before hydration on a light system"
+      }
+    ]
+  },
+  {
+    "id": "TPI-002",
+    "component": "ThemeProvider",
+    "description": "Invalid or inaccessible storage falls back safely; system mode follows live OS changes and JavaScript-disabled HTML remains readable.",
+    "source": "docs/theming.md#restore-a-saved-preference-before-first-paint",
+    "category": "theme",
+    "method": "VM fallback/serialization tests, unavailable storage and live-media/disabled-JavaScript production browser checks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/theme/init-color-scheme-script/tests/init-color-scheme-script.browser.spec.ts",
+        "title": "[TPI-002] invalid and inaccessible storage fall back to a live CSS-only system scheme"
+      },
+      {
+        "file": "packages/react-md3e/src/theme/init-color-scheme-script/tests/init-color-scheme-script.browser.spec.ts",
+        "title": "[TPI-002] entirely disabled JavaScript retains readable system server content"
+      }
+    ]
+  },
+  {
+    "id": "TPI-003",
+    "component": "ThemeProvider",
+    "description": "Inheriting scopes follow their nearest ancestor while explicit light/dark and existing default system scopes remain independent.",
+    "source": "docs/theming.md#restore-a-saved-preference-before-first-paint",
+    "category": "integration",
+    "method": "SSR/types and computed colors in nested scopes under opposing document/OS choices.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/theme/init-color-scheme-script/tests/init-color-scheme-script.browser.spec.ts",
+        "title": "[TPI-003] inherited and explicit nested scopes remain independent from document and OS choices"
+      }
+    ]
+  },
+  {
+    "id": "TPI-004",
+    "component": "ThemeProvider",
+    "description": "Consumer preference controls do not overwrite bootstrap during hydration and preserve native interaction, persistence and layout.",
+    "source": "docs/theming.md#restore-a-saved-preference-before-first-paint",
+    "category": "behavioral",
+    "method": "Pointer/keyboard controls, storage readback, DOM preference observations and 0.5 CSS px bounding-box comparisons.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/theme/init-color-scheme-script/tests/init-color-scheme-script.browser.spec.ts",
+        "title": "[TPI-004] consumer controls preserve bootstrap on mount and update appearance and storage without moving content"
+      }
+    ]
+  },
+  {
+    "id": "TPI-006",
+    "component": "ThemeProvider",
+    "description": "Bootstrap configuration remains data, nonce is preserved and permitted script execution restores the scheme under nonce-restricted CSP.",
+    "source": "docs/theming.md#restore-a-saved-preference-before-first-paint",
+    "category": "integration",
+    "method": "HTML/VM hostile-key checks and production-response CSP enforcement with framework hydration blocked.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/theme/init-color-scheme-script/tests/init-color-scheme-script.browser.spec.ts",
+        "title": "[TPI-006] the early bootstrap works when CSP requires its nonce and hydration cannot load"
+      }
+    ]
+  },
+  {
+    "id": "TPI-005",
+    "component": "ThemeProvider",
+    "description": "Initial scheme restoration stays RSC-compatible without runtime styling and precedes server shell and streamed content.",
+    "source": "docs/theming.md#restore-a-saved-preference-before-first-paint",
+    "category": "rsc",
+    "method": "Native react-server imports, UI dependency graph inspection and production HTTP HTML ordering.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "apps/next-fixture/tests/fixture.test.mjs",
+        "command": "npm run test:http",
+        "title": "TPI-005 the RSC bootstrap precedes the inheriting shell and streamed content in production HTML"
+      },
+      {
+        "file": "scripts/check-package.mjs",
+        "command": "npm run check:package"
+      }
+    ]
+  },
+  {
+    "id": "TPI-007",
+    "component": "ThemeProvider",
+    "description": "Bootstrap document CSS is inert when imported alone, including through an aggregate stylesheet, and only manages schemes while its script marker exists.",
+    "source": "docs/theming.md#restore-a-saved-preference-before-first-paint",
+    "category": "integration",
+    "method": "Browser consumption of the emitted public stylesheet before, during and after the script marker is present; explicit document attributes cannot activate it alone.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/theme/init-color-scheme-script/tests/init-color-scheme-script.browser.spec.ts",
+        "title": "[TPI-007] bootstrap stylesheet remains inert without its script marker"
+      }
+    ]
   }
 ]
