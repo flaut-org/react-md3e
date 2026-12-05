@@ -70,6 +70,10 @@ changing the package. Treat the user's current instructions as the source of tas
 - Generate themes through the separate `/theme` entry in server/build code. Color utilities are
   build dependencies bundled only into that entry. Keep them out of the UI module graph.
 - ThemeProvider is a CSS scope without hooks or React context. Preserve its RSC compatibility.
+- Persisted document preferences use the optional RSC-safe InitColorSchemeScript bootstrap, not
+  an initial client effect. Its attribute and native color-scheme are document-owned; global scopes
+  use colorScheme="inherit", while system intentionally resets to OS choice. Keep the bootstrap
+  free of runtime styling and never introduce a mandatory client theme context. See docs/theming.md.
 - Finite transitions use the shared --md-sys-motion-spring-* tokens. Generate standard/expressive
   curves in create-motion.ts at build/server time, never in UI code. Honor prefers-reduced-motion;
   circular progress indicator windup and sweeps also use these curves. Linear indeterminate

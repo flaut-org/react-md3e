@@ -150,6 +150,21 @@ const providerUrl = new URL(
   '../packages/react-md3e/dist/node/theme/theme-provider/theme-provider.component.js',
   import.meta.url,
 ).href;
+const bootstrapUrl = new URL('../packages/react-md3e/dist/node/init-color-scheme-script.js', import.meta.url).href;
+
+execFileSync(
+  process.execPath,
+  ['--conditions=react-server', '--input-type=module', '--eval', `await import(${JSON.stringify(bootstrapUrl)});`],
+  { cwd: workspaceRoot, stdio: 'pipe' },
+);
+
+const bootstrapCode = await readFile(
+  path.join(packageRoot, 'dist/theme/init-color-scheme-script/init-color-scheme-script.component.js'),
+  'utf8',
+);
+
+assert.doesNotMatch(bootstrapCode, /use client|useState|useEffect|createContext|\.css["']|createTheme|insertRule/);
+
 const chipContentUrl = new URL(
   '../packages/react-md3e/dist/node/components/chip/chip-content/chip-content.component.js',
   import.meta.url,

@@ -7,6 +7,9 @@ algorithms. Do not import the generator into UI components.
 ThemeProvider is a context-free CSS scope. Its compiled styles contain default tokens; custom values
 can be applied with server-rendered style attributes or a generated stylesheet. CSS color-scheme and
 light-dark() select light/dark/system modes without JavaScript listeners. See `docs/theming.md`.
+The additional `inherit` scope scheme follows its parent, unlike independent `system` mode.
+The optional `/init-color-scheme-script` entry and its tiny document stylesheet restore preferences on the
+document before content paints; it is RSC-safe and creates no context or theme-generation work.
 Its public props are `children`, `theme`, `colorScheme`, `slots` and `slotProps`. Native scope props
 belong in `slotProps.root`; `slots.root` supports a forwarding replacement. The common types and
 prop composition are owned by `internal/slots` and introduce no client boundary.

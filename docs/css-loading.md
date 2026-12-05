@@ -33,6 +33,12 @@ It remains a server-compatible CSS scope without hooks or React context. Compone
 provider still have their existing token fallbacks. Color generation stays in the separate `/theme`
 server/build utility, which imports no CSS.
 
+The optional `/init-color-scheme-script` loads a tiny compiled document stylesheet, not the full
+provider defaults. Its root selectors keep native and consumer-compiled `light-dark()` behavior
+aligned when the parser-executed bootstrap restores the document preference. The usual CSS-free
+native Node graph and explicit `/init-color-scheme-script/styles.css` entry remain available. Use
+an inheriting ThemeProvider for the displayed application.
+
 ## Dependencies and ordering
 
 Vite 7 and Linaria/WyW continue to extract private per-module assets with `cssCodeSplit: true` and

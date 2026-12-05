@@ -10,6 +10,11 @@ const { createSlotElement, registerSlotComponent, renderSlotElement } = await im
 );
 const render = (props) => renderToStaticMarkup(createElement(ThemeProvider, props, 'Scope content'));
 
+test('TPI-003 inheriting scopes are explicit and leave existing system defaults unchanged', () => {
+  assert.match(render({ colorScheme: 'inherit' }), /data-color-scheme="inherit"/);
+  assert.match(render({}), /data-color-scheme="system"/);
+});
+
 test('ThemeProvider renders its default scope and accepts native props only through the root slot', () => {
   const html = render({ slotProps: { root: { 'id': 'theme', 'dir': 'rtl', 'aria-label': 'Brand', 'data-value': 3 } } });
 
