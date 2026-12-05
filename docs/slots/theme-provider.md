@@ -25,6 +25,11 @@ the compiled default scope supplies its values through CSS. An omitted color sch
 `system`. Explicit `inherit` follows the nearest ancestor scheme instead of resetting to the OS.
 The callback resolves once per render and its state never becomes a DOM attribute.
 
+**Source-breaking alpha migration:** callbacks previously assigning this value to
+`ColorSchemePreference` must use `ColorSchemeScope` or explicitly exclude `inherit` before persisting
+a preference. This applies even when the particular provider never supplies `inherit`, because the
+owner-state type is shared. See [callback scheme migration](../theming.md#alpha-migration-callback-scheme-types).
+
 ```tsx
 <ThemeProvider
   theme={theme}

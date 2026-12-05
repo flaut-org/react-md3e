@@ -8,6 +8,7 @@ interface ThemeProviderElements {
 
 export interface ThemeProviderOwnerState {
   readonly theme: Theme | undefined;
+  /** Scope state includes inherit; narrow before using it as a stored ColorSchemePreference. */
   readonly colorScheme: ColorSchemeScope;
 }
 

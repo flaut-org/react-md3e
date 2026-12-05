@@ -45,6 +45,33 @@ reset an explicitly selected document or parent scheme back to the OS preference
 `ColorSchemePreference` type remains `light | dark | system` for stored user preferences;
 `ColorSchemeScope` additionally includes `inherit` for provider scopes.
 
+### Alpha migration: callback scheme types
+
+**Source-breaking change from alpha.5:** `ThemeProviderOwnerState.colorScheme` now has type
+`ColorSchemeScope`. This also affects existing `slotProps.root` callbacks whose providers only
+use `light`, `dark`, or `system`: the shared owner-state type includes the new `inherit` case.
+Change callback-local annotations and helper parameters from `ColorSchemePreference` to
+`ColorSchemeScope`, or explicitly narrow the scope before treating it as a stored preference:
+
+```tsx
+import type { ColorSchemePreference, ColorSchemeScope } from '@flaut-travel/react-md3e/theme-provider';
+
+<ThemeProvider
+  slotProps={{
+    root: (state) => {
+      const scope: ColorSchemeScope = state.colorScheme;
+      const preference: ColorSchemePreference | undefined = scope === 'inherit' ? undefined : scope;
+
+      return { 'data-scope': scope, 'data-preference': preference };
+    },
+  }}
+/>;
+```
+
+`inherit` is not a persisted user preference and is not an alias for `system`. Keep controller/storage
+values typed as `ColorSchemePreference`; resolve inherited choices through their actual ancestor or
+document controller when needed. There is no compatibility adapter that misreports an inherited scope.
+
 ## Restore a saved preference before first paint
 
 RSC cannot read browser localStorage. The optional `InitColorSchemeScript` writes the document's
@@ -75,6 +102,15 @@ loads a tiny compiled document stylesheet, never the theme generator. Props are 
 values are accepted. Missing/invalid/blocked storage falls back to defaultMode. Configuration is
 serialized as data with HTML-sensitive characters escaped. Pass a per-response nonce from the
 application when CSP requires one; never reuse a hard-coded nonce in production.
+
+Browsers [hide the nonce content attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce#accessing_nonces_and_nonce_hiding)
+while preserving the script's `nonce` property. Older
+supported React 19 releases can compare that hidden attribute during hydration. The bootstrap opts
+only its own nonced script into React's [local hydration escape hatch](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors);
+it adds no client boundary and does not
+suppress the document or sibling content. Without a nonce, configuration mismatches still produce
+normal hydration diagnostics. Keep the bootstrap's storage key and default mode consistent between
+server rendering and hydration in all cases.
 
 The global provider must use `inherit`: its existing default `system` deliberately establishes an
 independent OS-following scope. A nested `colorScheme="light"`, `"dark"` or `"system"` can still opt
