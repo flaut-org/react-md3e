@@ -147,7 +147,8 @@ The clear button delegates its independent skin, hit target, ripple and disabled
 IconButton; use its tokens or the native `clearButton` slot class for that skin. The optional leading
 and trailing content can contain independently styled consumer components; their own skins are not
 replaced by wrapper color tokens. Forced colors keep Canvas/CanvasText/Highlight system colors rather
-than custom color overrides, and reduced motion still disables the bar's finite transitions.
+than custom color overrides, and reduced motion disables the bar's finite transitions in both native
+focus and Search's retained-focus state without removing the visible focus frame.
 
 Search composes these same classes on both bars. Its expanded bar lives in a portal and cannot inherit
 tokens from the persistent root alone: set shared bar tokens on the theme/container ancestor that

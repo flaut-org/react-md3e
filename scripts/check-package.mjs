@@ -834,7 +834,10 @@ for (const part of ['toolbar', 'headline', 'content', 'actionBar', 'monthNavigat
 
 // The layout owns the extracted root class; public aliases need no redundant self-selector.
 for (const control of ['container-color', 'container-shape', 'container-width']) {
-  assert.ok(pickerCss.includes(`var(--md-comp-date-range-picker-${control}`), `Missing panel root control: ${control}.`);
+  assert.ok(
+    pickerCss.includes(`var(--md-comp-date-range-picker-${control}`),
+    `Missing panel root control: ${control}.`,
+  );
 }
 
 const css = await readCssTree(manifest.exports['./styles.css']);

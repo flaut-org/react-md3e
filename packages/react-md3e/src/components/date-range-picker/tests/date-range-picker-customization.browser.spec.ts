@@ -141,7 +141,17 @@ for (const mode of ['docked', 'modal'] as const) {
     await expect(paper).toHaveClass(new RegExp(classes[mode]));
     await expect(paper).toHaveClass(new RegExp(classes[mode === 'modal' ? 'mobilePaper' : 'desktopPaper']));
     await expect(paper).not.toHaveCSS('background-color', 'rgb(17, 34, 51)');
-    await expect(page.locator(`.${classes[mode === 'modal' ? 'dialog' : 'popper']}`)).toBeVisible();
+
+    const host = page.locator(`.${classes[mode === 'modal' ? 'dialog' : 'popper']}`);
+
+    await expect(host).toBeAttached();
+
+    if (mode === 'modal') {
+      await expect(host.getByRole('dialog', { name: 'Select date range', exact: true })).toBeVisible();
+    } else {
+      await expect(host).toBeVisible();
+    }
+
     await expect(calendar).toHaveCount(1);
     await expect(calendar.locator(`.${classes.day}`).first()).toBeVisible();
     await expect(calendar).toHaveCSS('flex-direction', mode === 'modal' ? 'column' : 'row');

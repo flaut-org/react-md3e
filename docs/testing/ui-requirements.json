@@ -1644,5 +1644,67 @@
         "title": "[TPI-007] bootstrap stylesheet remains inert without its script marker"
       }
     ]
+  },
+  {
+    "id": "CSS-012",
+    "component": "CSS layer/bootstrap integration",
+    "description": "Application reset ordering is established before every automatically imported library stylesheet, including the prepaint bootstrap, preserving MD3 typography, contrast and document mode.",
+    "source": "docs/theming.md",
+    "category": "integration",
+    "method": "Real Next build with early bootstrap, an independent reset/library/app color probe and existing exact typography, accessibility and first-paint checks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/tests/css-loading.browser.spec.ts",
+        "title": "CSS-LAYERS reset order is established before the early bootstrap stylesheet"
+      }
+    ]
+  },
+  {
+    "id": "CSS-013",
+    "component": "Calendar",
+    "description": "Reduced-motion month paging never starts native paging animations and retains stable view geometry.",
+    "source": "docs/slots/calendar.md",
+    "category": "motion",
+    "method": "Repeated real next/previous/next input with native animationstart recording, current animation:none, hidden outgoing frame and <=0.5px height change.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/calendar/tests/calendar.browser.spec.ts",
+        "title": "[CSS-013] reduced-motion month navigation never starts native paging animations"
+      }
+    ]
+  },
+  {
+    "id": "CSS-014",
+    "component": "SearchBar",
+    "description": "Reduced motion suppresses ordinary and retained-focus root transitions without changing the focus frame or token priority.",
+    "source": "docs/slots/search-bar.md",
+    "category": "motion",
+    "method": "Native base/focus/retained/released states with exact zero transition duration and unchanged frame/foreground metrics.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/search/search-bar/tests/search-bar-slots.browser.spec.ts",
+        "title": "SB-CSS-04/05: ancestor/root/nested tokens reach actual geometry, typography and CSS states"
+      }
+    ]
+  },
+  {
+    "id": "CSS-015",
+    "component": "DialogContent/DialogActions",
+    "description": "Fullscreen divided content keeps the composed Actions start inset at4px while basic divided content keeps24px; explicit general/specific action padding controls still win.",
+    "source": "docs/slots/dialog-actions.md",
+    "category": "layout",
+    "method": "Real basic/fullscreen and plain/divided matrix with exact initial/restored defaults, general11px and specific13px native computed padding.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/dialog/dialog-content/tests/dialog-content-customization.browser.spec.ts",
+        "command": "npm exec -- playwright test packages/react-md3e/src/components/dialog/dialog-content/tests/dialog-content-customization.browser.spec.ts",
+        "title": "body keeps defaults and inherited controls in every structural case"
+      }
+    ]
   }
 ]

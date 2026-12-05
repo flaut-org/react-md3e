@@ -163,6 +163,11 @@ property declarations. The following keys map to `--md-comp-calendar-<kebab-case
 | `rangeContainerColor`, `previewColor`                                                                                    | secondaryContainer range bands and outline preview dashes. Band/cap sizes share the effective day indicator geometry; forced colors retain system colors.                                                                                       |
 | `slideDuration`, `slideEasing`                                                                                           | Full-width opaque paging timing; fall back through existing `--md-calendar-slide-duration` / `--md-calendar-slide-easing`, then 375ms / cubic-bezier(0.35, 0.8, 0.4, 1). Reduced motion still removes motion.                                   |
 
+The system reduced-motion preference always removes incoming page animation and hides the inert
+outgoing frame, including while the viewport has its active-transition class or custom slide timing.
+Explicit `reduceAnimations` retains the same opt-out without a system preference. Neither opt-out
+changes the full-width adjacent-page choreography in normal motion.
+
 More-specific public tokens precede general public controls and then the original defaults. No
 computed styles, added observers or new client boundaries copy tokens. Native/ARIA semantics and
 compatibility markers remain intact; stable class constants, not markers or generated hashes,

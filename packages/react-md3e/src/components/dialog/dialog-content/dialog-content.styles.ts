@@ -29,7 +29,7 @@ const contentStyles = {
     'paddingBlockEnd': componentValue([dialogContentTokens.paddingBlockEnd], '16px'),
     'borderBlock': `${componentValue([dialogContentTokens.dividerWidth], '1px')} solid ${componentValue([dialogContentTokens.dividerColor], color('outlineVariant'))}`,
   },
-  [`&.${dialogContentClasses.dividers} + .${dialogActionsClasses.root}` as const]: {
+  [`&:where(.${dialogContentClasses.dividers}) + .${dialogActionsClasses.root}` as const]: {
     '--_md3e-context-dialog-actions-padding-block-start': '24px',
     'paddingBlockStart': 'var(--_dialog-actions-effective-padding-block-start, 24px)',
   },

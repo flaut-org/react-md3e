@@ -108,7 +108,7 @@ test('MS-G1/L1/I1 registered submenu slots retain keyboard entry, naming, aliase
   const errors: string[] = [];
 
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.getByRole('button', { name: 'Submenu commands' }).press('ArrowDown');
+  await page.getByRole('button', { name: 'Submenu commands', exact: true }).press('ArrowDown');
 
   const trigger = page.getByRole('menuitem', { name: 'Export', exact: true });
 
@@ -291,7 +291,7 @@ test('MS-S1/I1 accepted open callbacks follow keyboard entry/exit and cancelled 
   page,
 }) => {
   await mount(page);
-  await page.getByRole('button', { name: 'Submenu commands' }).press('ArrowDown');
+  await page.getByRole('button', { name: 'Submenu commands', exact: true }).press('ArrowDown');
 
   const trigger = page.getByRole('menuitem', { name: 'Export', exact: true });
 
@@ -310,7 +310,7 @@ test('MS-S1/I1 accepted open callbacks follow keyboard entry/exit and cancelled 
   await expect(page.getByTestId('submenu-arrow')).toHaveAttribute('data-open', 'false');
   await page.keyboard.press('Escape');
   await page.getByRole('checkbox', { name: 'Veto submenu opening' }).check();
-  await page.getByRole('button', { name: 'Submenu commands' }).press('ArrowDown');
+  await page.getByRole('button', { name: 'Submenu commands', exact: true }).press('ArrowDown');
   await expect(trigger).toBeFocused();
   await trigger.press('ArrowRight');
   await expect(trigger).toBeFocused();
@@ -324,7 +324,7 @@ test('MS-X1 inherited RTL direction retains matching arrow direction, keyboard e
   page,
 }) => {
   await mount(page, 'rtl');
-  await page.getByRole('button', { name: 'Submenu commands' }).press('ArrowDown');
+  await page.getByRole('button', { name: 'Submenu commands', exact: true }).press('ArrowDown');
 
   const trigger = page.getByRole('menuitem', { name: 'Export', exact: true });
 

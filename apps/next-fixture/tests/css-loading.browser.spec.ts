@@ -2,6 +2,28 @@ import { expect, test } from '@playwright/test';
 import { createTheme } from '@flaut-travel/react-md3e/theme';
 import { textFieldClasses } from '@flaut-travel/react-md3e/text-field';
 
+test('CSS-LAYERS reset order is established before the early bootstrap stylesheet', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('script[data-md3-color-scheme-init]')).toHaveCount(1);
+  await page.addStyleTag({
+    content:
+      '@layer reset { #layer-order-probe { color: rgb(170, 30, 40); } } @layer md3e { #layer-order-probe { color: rgb(30, 170, 40); } }',
+  });
+  await page.evaluate(() => {
+    const probe = document.createElement('span');
+
+    probe.id = 'layer-order-probe';
+    probe.textContent = 'Layer order';
+    document.body.append(probe);
+  });
+
+  const probe = page.locator('#layer-order-probe');
+
+  await expect(probe).toHaveCSS('color', 'rgb(30, 170, 40)');
+  await page.addStyleTag({ content: '@layer app { #layer-order-probe { color: rgb(30, 40, 170); } }' });
+  await expect(probe).toHaveCSS('color', 'rgb(30, 40, 170)');
+});
+
 test('a direct page load receives automatic styles before JavaScript runs', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, ...(baseURL ? { baseURL } : {}) });
   const page = await context.newPage();

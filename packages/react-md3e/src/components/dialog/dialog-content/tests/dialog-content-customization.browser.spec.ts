@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { dialogClasses } from '../../dialog.classes';
 import { dialogActionsClasses } from '../../dialog-actions/dialog-actions.classes';
 import { dialogTitleClasses } from '../../dialog-title/dialog-title.classes';
 import { dialogContentClasses } from '../dialog-content.classes';
@@ -18,17 +19,26 @@ for (const fullScreen of [false, true]) {
       );
       await page.getByRole('button', { name: 'Open dialog', exact: true }).click();
 
-      const paper = page.getByRole(fullScreen ? 'dialog' : 'alertdialog', {
-        name: 'Save this collection?',
-        exact: true,
-      });
+      // Keep the actual native paper target after this test deliberately removes its title sibling.
+      // Assert its exact semantics first, including the fullscreen title's embedded close control.
+      const paper = page.locator(`.${dialogClasses.paper}`);
+      const title = paper.locator(`:scope > .${dialogTitleClasses.root}`);
       const content = paper.locator(`:scope > .${dialogContentClasses.root}`);
       const actions = paper.locator(`:scope > .${dialogActionsClasses.root}`);
+      const role = fullScreen ? 'dialog' : 'alertdialog';
+      const accessibleName = fullScreen ? 'Close dialog Save this collection?' : 'Save this collection?';
       const basicStart = dividers ? '16px' : '0px';
       const normalStart = fullScreen ? '24px' : basicStart;
       const firstChildStart = fullScreen || !dividers ? '24px' : '16px';
       const basicActionsStart = dividers ? '24px' : '0px';
 
+      await expect(paper).toHaveCount(1);
+      await expect(paper).toHaveAttribute('role', role);
+      await expect(paper).toHaveAttribute('aria-modal', 'true');
+      await expect(paper).toHaveAccessibleName(accessibleName);
+      await expect(title).toHaveAccessibleName(accessibleName);
+      await expect(title).toHaveAttribute('id', /\S+/);
+      await expect(paper).toHaveAttribute('aria-labelledby', (await title.getAttribute('id')) ?? 'missing-title-id');
       await expect(content).toHaveCount(1);
       await expect(content).toHaveAttribute('data-md3-dialog-content', '');
       await expect(content).toHaveAttribute('data-dividers', String(dividers));
@@ -44,7 +54,7 @@ for (const fullScreen of [false, true]) {
       await expect(content).toHaveCSS('font-size', '14px');
       await expect(content).toHaveCSS('line-height', '20px');
       await expect(content).toHaveCSS('font-weight', '400');
-      await expect(content).toHaveCSS('letter-spacing', '0.25px');
+      await expect(content).toHaveCSS('letter-spacing', '0.2px');
       await expect(content).toHaveCSS('padding-block-start', normalStart);
       await expect(content).toHaveCSS('padding-block-end', dividers ? '16px' : '24px');
       await expect(content).toHaveCSS('padding-inline-start', '24px');
@@ -141,7 +151,7 @@ for (const fullScreen of [false, true]) {
 
       // Remove only a sibling to expose :first-child on the real rendered content root. No leaf
       // classes, divider state, private aliases or padding declarations are simulated by the test.
-      await paper.locator(`:scope > .${dialogTitleClasses.root}`).evaluate((node) => node.remove());
+      await title.evaluate((node) => node.remove());
       await expect(content).toHaveCSS('padding-block-start', '20px');
       await page.evaluate((token) => document.body.style.removeProperty(token), dialogContentTokens.paddingBlockStart);
       await expect(content).toHaveCSS('padding-block-start', firstChildStart);

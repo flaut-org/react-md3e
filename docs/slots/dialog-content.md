@@ -89,7 +89,9 @@ parent Dialog's stable structural selectors match this native root, including fu
 body-scroll composition. The divided-content/following-actions selector uses the stable part/state
 class constants instead of diagnostic markers. Its existing `24px` following-actions start inset is
 a private contextual default read through the action root's effective padding-start alias, allowing
-public DialogActions padding controls to take precedence; fullscreen retains its own action inset.
+public DialogActions padding controls to take precedence. Its nonessential divider-state selector
+weight is removed with `:where()`, so fullscreen's existing action inset takes precedence regardless
+of component CSS arrival order.
 
 ### Tokens and exact fallback scope
 
@@ -110,7 +112,8 @@ name starts with `--md-comp-dialog-content-`; no public defaults are written on 
 | `dividerColor`      | `--md-comp-dialog-content-divider-color`       | `outlineVariant` system color when `dividers` is true                                                                                        |
 | `dividerWidth`      | `--md-comp-dialog-content-divider-width`       | `1px` at both logical block boundaries when `dividers` is true                                                                               |
 
-Typography retains the existing `bodyMedium` system-token/literal fallback chain. General padding
+Typography retains the existing `bodyMedium` system-token/literal fallback chain, including its
+baseline `0.2px` tracking (`0.0125rem` at a 16px root), not emphasized body typography. General padding
 tokens apply to first-child, after-title, divided and fullscreen content; a public value on the
 native root or a physical ancestor outranks all private contextual defaults. The build-only
 `componentValue()` helper establishes public-token → private composition default → exact original

@@ -91,7 +91,16 @@ for (const mode of ['docked', 'modal'] as const) {
     await expect(paper).toHaveClass(new RegExp(datePickerClasses[mode === 'modal' ? 'mobilePaper' : 'desktopPaper']));
     await expect(paper).not.toHaveCSS('background-color', 'rgb(17, 34, 51)');
     await expect(paper.locator(`.${datePickerClasses.calendarRoot}`)).toHaveCount(1);
-    await expect(page.locator(`.${datePickerClasses[mode === 'modal' ? 'dialog' : 'popper']}`)).toBeVisible();
+
+    const host = page.locator(`.${datePickerClasses[mode === 'modal' ? 'dialog' : 'popper']}`);
+
+    await expect(host).toBeAttached();
+
+    if (mode === 'modal') {
+      await expect(host.getByRole('dialog', { name: 'Select date', exact: true })).toBeVisible();
+    } else {
+      await expect(host).toBeVisible();
+    }
 
     await page.locator('body').evaluate((node, tokens) => {
       node.style.setProperty(tokens.containerColor, '#aabbcc');

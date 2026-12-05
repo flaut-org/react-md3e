@@ -80,7 +80,7 @@ test.beforeEach(async ({ page }) => {
   errors.length = 0;
   page.on('pageerror', (error) => errors.push(error.message));
   await page.setContent(
-    '<!doctype html><html lang="en"><head><title>List slots</title><style>@layer reset, md3e, app;</style></head><body style="margin:0"><div id="root"></div></body></html>',
+    '<!doctype html><html lang="en"><head><title>List slots</title><style id="list-layer-order">@layer reset, md3e, app;</style></head><body style="margin:0"><div id="root"></div></body></html>',
   );
   await page.addStyleTag({ content: css });
   await page.addScriptTag({ content: script });
@@ -334,7 +334,15 @@ for (const order of ['before', 'after'] as const) {
       const override = await page.addStyleTag({ content: layer === 'app' ? `@layer app { ${rule} }` : rule });
 
       if (order === 'before') {
-        await override.evaluate((node) => document.head.prepend(node));
+        await override.evaluate((node) => {
+          const prelude = document.getElementById('list-layer-order');
+
+          if (!prelude) {
+            throw new Error('The named layer order must precede both stylesheet orders.');
+          }
+
+          prelude.after(node);
+        });
       }
 
       for (const id of ['css-segmented-list', 'css-standard-list', 'custom-list']) {

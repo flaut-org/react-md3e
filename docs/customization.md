@@ -54,6 +54,10 @@ of CSS chunk order. Layers do not override inline styles or reverse `!important`
 library must not use important declarations to defeat customization. Animation/transition origin
 rules still apply: compare final settled state when testing a changed animated property.
 
+The ordering prelude must precede every library stylesheet, including the automatic stylesheet of
+`InitColorSchemeScript`. Import application globals before the bootstrap in a Next root layout;
+declaring the order after `md3e` first appears cannot move an already established layer.
+
 Internal selector priority must remain coherent. Use `:where()` for nonessential selector weight
 when helpful, but do not mechanically lower state selectors below their own base styles. Do not
 ask consumers to repeat a class, depend on generated hashes, or escalate `!important`.

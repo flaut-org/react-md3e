@@ -470,7 +470,7 @@ const transitionStyles = {
     minInlineSize: 0,
   },
   [`& .${calendarClasses.dayView}` as const]: { minBlockSize: `calc(6 * ${targetSize})` },
-  [`&.${calendarClasses.transitionActive} > .${calendarClasses.currentView}` as const]: {
+  [`&:where(.${calendarClasses.transitionActive}) > .${calendarClasses.currentView}` as const]: {
     animation: `md3-calendar-enter var(${calendarTokens.slideDuration}, var(--md-calendar-slide-duration, 375ms)) var(${calendarTokens.slideEasing}, var(--md-calendar-slide-easing, cubic-bezier(0.35, 0.8, 0.4, 1))) both`,
   },
   [`& > .${calendarClasses.previousView}` as const]: {

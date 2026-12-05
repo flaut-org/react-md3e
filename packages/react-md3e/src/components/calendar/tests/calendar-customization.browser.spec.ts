@@ -198,13 +198,15 @@ test('CAL-CSS-01/04/05 root geometry and specific heading/choice controls outran
     await expect(selected).toHaveCSS('letter-spacing', '2px');
     await expect(selected).toHaveCSS('color', 'rgb(255, 255, 255)');
     await expect(choices.getByRole('radio', { checked: false }).first()).toHaveCSS('color', 'rgb(18, 52, 86)');
-    expect(
-      await selected.evaluate((element) => {
-        const style = getComputedStyle(element, '::before');
+    await expect
+      .poll(() =>
+        selected.evaluate((element) => {
+          const style = getComputedStyle(element, '::before');
 
-        return { width: style.width, height: style.height, radius: style.borderRadius, color: style.backgroundColor };
-      }),
-    ).toEqual({ width: '80px', height: '38px', radius: '19px', color: 'rgb(101, 67, 33)' });
+          return { width: style.width, height: style.height, radius: style.borderRadius, color: style.backgroundColor };
+        }),
+      )
+      .toEqual({ width: '80px', height: '38px', radius: '19px', color: 'rgb(101, 67, 33)' });
     await expect(root.getByRole('radio')).toHaveCount(view === 'month' ? 12 : 3);
     await expect(root.locator('[role="radio"][tabindex="0"]')).toHaveCount(1);
   }

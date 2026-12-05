@@ -292,6 +292,53 @@ test('calendars honor reduced motion, forced colors, accessible grids and compil
   );
 });
 
+test('[CSS-013] reduced-motion month navigation never starts native paging animations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/calendars');
+
+  const calendar = page.getByRole('group', { name: 'Single date', exact: true });
+  const initialHeight = await calendar.evaluate((element) => element.getBoundingClientRect().height);
+  const pagingStarts = await calendar.evaluateHandle((element) => {
+    const names: string[] = [];
+
+    element.addEventListener('animationstart', (event) => {
+      if (event instanceof AnimationEvent && event.animationName.startsWith('md3-calendar-')) {
+        names.push(event.animationName);
+      }
+    });
+
+    return names;
+  });
+
+  try {
+    for (const [button, month] of [
+      ['Next month', 'March 2024'],
+      ['Previous month', 'February 2024'],
+      ['Next month', 'March 2024'],
+    ] as const) {
+      await calendar.getByRole('button', { name: button, exact: true }).click();
+      await expect(calendar.getByRole('grid', { name: month, exact: true })).toBeVisible();
+      await expect(calendar.locator('[data-calendar-current]')).toHaveCSS('animation-name', 'none');
+      await expect(calendar.locator('[data-calendar-previous]')).toHaveCSS('display', 'none');
+      await calendar.evaluate(
+        () =>
+          new Promise<void>((resolve) => {
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+          }),
+      );
+      expect(await pagingStarts.jsonValue()).toEqual([]);
+      expect(
+        await calendar.evaluate(
+          (element, height) => Math.abs(element.getBoundingClientRect().height - height),
+          initialHeight,
+        ),
+      ).toBeLessThanOrEqual(0.5);
+    }
+  } finally {
+    await pagingStarts.dispose();
+  }
+});
+
 test('Storybook serves the isolated Calendar styles with themes and animation opt-out', async ({ page }) => {
   await page.goto(
     'http://127.0.0.1:6106/iframe.html?id=components-calendar--reduced-motion&viewMode=story&globals=brand:forest;colorScheme:dark',

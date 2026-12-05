@@ -48,7 +48,11 @@ const barStyles = {
   },
   [fullWidthSelector]: { inlineSize: '100%' },
   [disabledSelector]: { opacity: `var(${searchBarTokens.disabledOpacity}, 0.38)`, cursor: 'default' },
-  '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+  '@media (prefers-reduced-motion: reduce)': {
+    'transition': 'none',
+    // Match retained-focus specificity so its background transition cannot override reduced motion.
+    "&[data-retain-focus='true']": { transition: 'none' },
+  },
   '@media (forced-colors: active)': {
     'borderColor': 'CanvasText',
     'backgroundColor': 'Canvas',

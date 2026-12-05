@@ -328,6 +328,7 @@ test('SB-CSS-04/05: ancestor/root/nested tokens reach actual geometry, typograph
   await expect(bar).toHaveCSS('width', '400px');
   await expect(bar).toHaveCSS('border-radius', '20px');
   await expect(bar).toHaveCSS('background-color', 'rgb(220, 230, 240)');
+  await expect(bar).toHaveCSS('transition-duration', '0s');
   await expect(input).toHaveCSS('color', 'rgb(20, 30, 40)');
 
   for (const target of [bar, input]) {
@@ -347,15 +348,20 @@ test('SB-CSS-04/05: ancestor/root/nested tokens reach actual geometry, typograph
   await expect(bar).toHaveCSS('background-color', 'rgb(200, 210, 220)');
   await input.focus();
   await expect(bar).toHaveCSS('box-shadow', 'rgb(80, 90, 100) 0px 0px 0px 4px inset');
+  await expect(bar).toHaveCSS('transition-duration', '0s');
   await expect(bar).toHaveCSS('background-color', 'rgb(220, 230, 240)');
   await page.getByRole('button', { name: 'Toggle standalone', exact: true }).focus();
   await bar.evaluate((node) => node.setAttribute('data-retain-focus', 'true'));
   await expect(bar).toHaveCSS('box-shadow', 'rgb(80, 90, 100) 0px 0px 0px 4px inset');
+  await expect(bar).toHaveCSS('transition-duration', '0s');
   await bar.evaluate((node, token) => node.style.setProperty(token, '21px'), searchBarTokens.fontSize);
   await expect(input).toHaveCSS('font-size', '21px');
   await expect(page.getByTestId('nested-token-input')).toHaveCSS('font-size', '17px');
   await expect(bar).toHaveCSS('transition-duration', '0s');
   await bar.screenshot({ path: test.info().outputPath('search-bar-inherited-tokens.png') });
+  await bar.evaluate((node) => node.removeAttribute('data-retain-focus'));
+  await expect(bar).toHaveCSS('box-shadow', 'none');
+  await expect(bar).toHaveCSS('transition-duration', '0s');
 });
 
 for (const order of ['before', 'after'] as const) {
