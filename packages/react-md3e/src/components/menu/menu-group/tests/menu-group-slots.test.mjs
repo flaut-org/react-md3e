@@ -61,7 +61,9 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { MenuGroup, createSlotElement, registerSlotComponent } = await import(pathToFileURL(runtimePath));
+const { MenuGroup, menuGroupClasses, menuGroupTokens, createSlotElement, registerSlotComponent } = await import(
+  pathToFileURL(runtimePath)
+);
 const render = (props, children = 'Command') => renderToStaticMarkup(createElement(MenuGroup, props, children));
 
 function OwnRoot({ children, slotProps }) {
@@ -76,6 +78,8 @@ test('MG-G1/L1 optional captions precede content without additional host wrapper
   const zero = render({ label: 0 });
 
   assert.match(html, /^<div(?=[^>]*role="group")(?=[^>]*data-md3-menu-group="")/);
+  assert.match(html, new RegExp(`^<div[^>]*class="[^"]*\\b${menuGroupClasses.root}\\b[^"]*"`));
+  assert.match(html, new RegExp(`<div[^>]*class="[^"]*\\b${menuGroupClasses.label}\\b[^"]*"`));
   assert.match(html, /<div[^>]*aria-hidden="true"[^>]*><span[^>]*>Actions<\/span><\/div>Command<\/div>$/);
   assert.equal((html.match(/<div\b/g) ?? []).length, 2);
   assert.equal((absent.match(/<div\b/g) ?? []).length, 1);
@@ -122,7 +126,7 @@ test('MG-V1/I1/X1 registered root and label replacements retain native decoratio
         'id': 'group',
         'role': 'wrong',
         'className': 'consumer-root',
-        'style': { padding: 7 },
+        'style': { padding: 7, [menuGroupTokens.gap]: '9px' },
         'aria-label': 'Commands',
         'data-md3-menu-group': 'wrong',
       },
@@ -131,10 +135,13 @@ test('MG-V1/I1/X1 registered root and label replacements retain native decoratio
   });
 
   assert.match(html, /^<section(?=[^>]*id="group")(?=[^>]*role="group")/);
-  assert.match(html, /class="[^"]*consumer-root[^"]*"/);
-  assert.match(html, /style="padding:7px"/);
+  assert.match(html, new RegExp(`^<section[^>]*class="[^"]*\\b${menuGroupClasses.root}\\b`));
+  assert.match(html, /class="[^"]*consumer-root/);
+  assert.match(html, /style="padding:7px;--md-comp-menu-group-gap:9px"/);
   assert.match(html, /data-md3-menu-group=""/);
   assert.match(html, /<section(?=[^>]*id="caption")(?=[^>]*aria-hidden="true")/);
+  assert.match(html, new RegExp(`<section[^>]*class="[^"]*\\b${menuGroupClasses.label}\\b`));
+  assert.match(html, /class="[^"]*consumer-label/);
   assert.equal((html.match(/data-custom-root=""/g) ?? []).length, 2);
   assert.match(html, /aria-label="Commands"/);
   assert.doesNotMatch(html, /wrong|ownerState=|slots=|slotProps=/);

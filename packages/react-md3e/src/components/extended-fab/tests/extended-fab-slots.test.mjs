@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ExtendedFab } from '@flaut-travel/react-md3e/extended-fab';
+import { ExtendedFab, extendedFabClasses, extendedFabTokens } from '@flaut-travel/react-md3e/extended-fab';
 
 const { registerSlotComponent, renderSlotElement } = await import(
   new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
@@ -19,7 +19,7 @@ test('EF-S01/02/03 default ExtendedFab retains one control and its existing labe
   assert.match(html, /data-fab-size="regular"/);
   assert.match(html, /data-extended="true"/);
   assert.match(html, /data-md3-icon="start" aria-hidden="true">\+<\/span>/);
-  assert.match(html, /<span data-md3-extended-fab-label="">Compose<\/span>/);
+  assert.match(html, /<span class="md3e-ExtendedFab-label" data-md3-extended-fab-label="">Compose<\/span>/);
   assert.equal((html.match(/<button\b/g) ?? []).length, 1);
   assert.equal((html.match(/data-md3-extended-fab-label=""/g) ?? []).length, 1);
   assert.doesNotMatch(html, /aria-pressed=|ownerState=|slotProps=|slots=/);
@@ -124,7 +124,7 @@ test('EF-S04/05/07 slot callbacks share normalized configuration once and preser
   assert.match(html, /id="compose-action"/);
   assert.match(html, /class="[^"]*consumer-root[^"]*"/);
   assert.match(html, /class="[^"]*consumer-icon[^"]*"/);
-  assert.match(html, /class="consumer-label"/);
+  assert.match(html, /class="md3e-ExtendedFab-label consumer-label"/);
   assert.match(html, /style="margin-inline-end:16px"/);
   assert.match(html, /type="submit"/);
   assert.match(html, /name="intent"/);
@@ -256,4 +256,117 @@ test('EF-S06 registered root composition retains consumer-first handlers and bot
   assert.match(html, /class="[^"]*primitive-root[^"]*"/);
   assert.deepEqual(calls, ['consumer', 'primitive']);
   assert.deepEqual(cleanups, ['consumer', 'primitive']);
+});
+
+test('EF-CSS-05/07 native and replacement slots retain semantic state classes and root/label token input', () => {
+  const sizes = {
+    small: extendedFabClasses.sizeSmall,
+    medium: extendedFabClasses.sizeMedium,
+    large: extendedFabClasses.sizeLarge,
+  };
+  const colors = {
+    primaryContainer: extendedFabClasses.colorPrimaryContainer,
+    secondaryContainer: extendedFabClasses.colorSecondaryContainer,
+    tertiaryContainer: extendedFabClasses.colorTertiaryContainer,
+    primary: extendedFabClasses.colorPrimary,
+    secondary: extendedFabClasses.colorSecondary,
+    tertiary: extendedFabClasses.colorTertiary,
+    surface: extendedFabClasses.colorSurface,
+  };
+
+  function OwnRoot({ children, slotProps }) {
+    return createElement('button', slotProps.root, children);
+  }
+
+  function OwnPart({ children, slotProps }) {
+    return createElement('span', slotProps.root, children);
+  }
+
+  function ForwardingRoot(props) {
+    return createElement('button', props);
+  }
+
+  function ForwardingLink(props) {
+    return createElement('a', props);
+  }
+
+  registerSlotComponent(OwnRoot);
+  registerSlotComponent(OwnPart);
+
+  for (const [size, sizeClass] of Object.entries(sizes)) {
+    for (const [color, colorClass] of Object.entries(colors)) {
+      for (const extended of [true, false]) {
+        for (const configuration of [
+          {},
+          { slots: { root: ForwardingRoot, icon: 'i', label: 'em' } },
+          { slots: { root: OwnRoot, icon: OwnPart, label: OwnPart } },
+          { href: '/compose' },
+          { href: '/compose', slots: { root: ForwardingLink, icon: 'i', label: 'em' } },
+        ]) {
+          const lowered = size === 'medium';
+          const disabled = color === 'secondary';
+          const html = render({
+            ...configuration,
+            size,
+            color,
+            extended,
+            lowered,
+            disabled,
+            startIcon: '+',
+            slotProps: {
+              root: {
+                className: 'consumer-root',
+                style: { [extendedFabTokens.paddingInline]: '22px', [extendedFabTokens.contentGap]: '7px' },
+              },
+              icon: { className: 'consumer-icon' },
+              label: { className: 'consumer-label', style: { [extendedFabTokens.labelFontSize]: '19px' } },
+            },
+          });
+          const root = html.match(/^<(button|a)\b[^>]*>/)?.[0];
+          const classes = root?.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
+          const icon = html.match(/<(span|i)\b[^>]*data-md3-icon="start"[^>]*>/)?.[0];
+          const label = html.match(/<(span|em)\b[^>]*data-md3-extended-fab-label=""[^>]*>/)?.[0];
+
+          assert.ok(root, 'The native control is the root, without a styling wrapper.');
+
+          for (const expected of [extendedFabClasses.root, sizeClass, colorClass, 'consumer-root']) {
+            assert.ok(classes.includes(expected), `Missing native root class ${expected}.`);
+          }
+
+          assert.equal(Object.values(sizes).filter((className) => classes.includes(className)).length, 1);
+          assert.equal(Object.values(colors).filter((className) => classes.includes(className)).length, 1);
+          assert.equal(classes.includes(extendedFabClasses.expanded), extended);
+          assert.equal(classes.includes(extendedFabClasses.collapsed), !extended);
+          assert.equal(classes.includes(extendedFabClasses.lowered), lowered);
+          assert.equal(classes.includes(extendedFabClasses.disabled), disabled);
+          assert.match(
+            root,
+            /style="--md-comp-extended-fab-padding-inline:22px;--md-comp-extended-fab-content-gap:7px"/,
+          );
+          assert.match(icon ?? '', /class="[^"]*md3e-ExtendedFab-icon[^"]*consumer-icon[^"]*"/);
+          assert.match(icon ?? '', /aria-hidden="true"/);
+          assert.match(label ?? '', /class="md3e-ExtendedFab-label consumer-label"/);
+          assert.match(label ?? '', /style="--md-comp-extended-fab-label-font-size:19px"/);
+          assert.equal(/aria-hidden="true"/.test(label ?? ''), !extended);
+          assert.equal((html.match(/<(button|a)\b/g) ?? []).length, 1);
+          assert.doesNotMatch(html, /ownerState=|slotProps=|slots=|--_md3e-context-/);
+        }
+      }
+    }
+  }
+
+  let iconCalls = 0;
+  const textOnly = render({
+    slotProps: {
+      icon: () => {
+        iconCalls += 1;
+
+        return { className: 'absent-icon' };
+      },
+    },
+  });
+
+  assert.equal(iconCalls, 0);
+  assert.doesNotMatch(textOnly, /md3e-ExtendedFab-icon|absent-icon|data-md3-icon=/);
+  assert.doesNotMatch(textOnly, /style=/, 'No public or contextual defaults are written inline.');
 });

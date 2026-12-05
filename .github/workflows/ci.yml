@@ -155,6 +155,8 @@ jobs:
             command: npm run lint
           - name: Prettier
             command: npm run format:check
+          - name: Customization reference
+            command: npm run check:customization
           - name: Package validation
             command: npm run check:package
           - name: UI contract

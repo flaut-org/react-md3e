@@ -57,9 +57,64 @@ component; styling adds no client boundary or runtime CSS. Static configuration 
 RSC, while consumer events, callbacks and refs must respect React's client serialization rules.
 The [menu design document](../components/menu.md) retains MD3/AndroidX provenance and visual limits.
 
-Focused source type and four SSR/composition tests cover the boundary, callbacks, registration,
+Focused source type and five SSR/composition tests cover the boundary, callbacks, registration,
 protected semantics and direct native callback/ref cleanup. They use existing compiled class-name
 modules and do not establish fresh CSS extraction. The dated discovery inventory and report live
 under `test-results/ui-review/all-slots-2026-12-02/menu-divider/`. Final browser keyboard/focus,
 actual viewed images, normal/reduced popup integration, hydration, distribution/RSC checks and
 independent QA remain parent integration work and are UNVERIFIED in this component task.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import `menuDividerClasses`, `MenuDividerClassKey`,
+`menuDividerTokens` and `MenuDividerTokenKey` from `/menu` or the package root.
+
+| Key    | Stable class            | Target and purpose                             |
+| ------ | ----------------------- | ---------------------------------------------- |
+| `root` | `md3e-MenuDivider-root` | Actual horizontal separator between menu items |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+The root class is attached to the actual Base UI separator alongside its private extracted class,
+including native, forwarding and registered library root replacements. There are no prop-derived
+state classes: orientation remains horizontal.
+
+| Token key      | CSS custom property                    | Control and fallback                                                            |
+| -------------- | -------------------------------------- | ------------------------------------------------------------------------------- |
+| `color`        | `--md-comp-menu-divider-color`         | Painted line color; system `outlineVariant`. Forced colors retain `CanvasText`. |
+| `thickness`    | `--md-comp-menu-divider-thickness`     | Horizontal line block size; `1px`.                                              |
+| `marginBlock`  | `--md-comp-menu-divider-margin-block`  | Logical block spacing; `8px`.                                                   |
+| `marginInline` | `--md-comp-menu-divider-margin-inline` | Logical inline inset; `12px`.                                                   |
+
+Tokens are read where the native separator is styled, with existing values as CSS `var()` fallbacks.
+They work from `slotProps.root.style`, a root class or any physical DOM ancestor; the library does
+not declare public defaults that shadow an ancestor. Thickness and margins accept CSS lengths (and
+valid native CSS values); use explicit units for dimensional custom properties. This is MenuDivider's
+own skin, not the generic Divider token namespace. Flex shrink remains disabled.
+
+```tsx
+<MenuDivider
+  slotProps={{
+    root: {
+      className: 'command-boundary',
+      style: {
+        [menuDividerTokens.thickness]: '2px',
+        [menuDividerTokens.marginInline]: '16px',
+      },
+    },
+  }}
+/>
+```
+
+Use ordinary consumer classes for local property overrides; they override the library's `md3e`
+layer without hash selectors or `!important`. Tokens follow physical inheritance: a portaled menu
+does not inherit from its unrelated trigger, so put them on the actual popup/container ancestor or
+separator root. There is no style copying, runtime CSS, added DOM or new client boundary.
+
+The 2026-12-05 CSS inventory/report is under
+`test-results/ui-review/css-customization/menu-divider/`. Scoped render/type checks cover the source
+contract. Browser coverage uses the shared emitted-CSS loader and must run after fresh extraction;
+final distribution/layer, popup integration, viewed visuals and independent QA remain parent work.
+<!-- customization-contract:end -->

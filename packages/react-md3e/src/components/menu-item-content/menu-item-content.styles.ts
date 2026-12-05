@@ -1,6 +1,8 @@
 import { css } from '@linaria/core';
 import { color, motion, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
+import { listPrimary, listSecondary } from '../list-item-content/list-item-content.styles';
+import { menuItemRoots } from './menu-item-selectors';
 
 const itemStyles = {
   ...typography('labelLarge'),
@@ -29,14 +31,14 @@ const itemStyles = {
   'userSelect': 'none',
   'WebkitTapHighlightColor': 'transparent',
   'transition': `background-color var(--_menu-item-effects), border-radius ${motion('spatial')}`,
-  '& > [data-md3-list-primary], & [data-md3-list-primary]': { ...typography('labelLarge') },
-  '& [data-md3-list-secondary]': { ...typography('bodySmall') },
+  [`& > .${listPrimary}, & .${listPrimary}` as const]: { ...typography('labelLarge') },
+  [`& .${listSecondary}` as const]: { ...typography('bodySmall') },
   '&:first-child': {
     borderStartStartRadius: 'var(--_menu-item-start-radius)',
     borderStartEndRadius: 'var(--_menu-item-start-radius)',
   },
   // Portals append nonvisual anchor/focus siblings. Count items without overriding selected shapes.
-  '&:nth-last-child(1 of :where([data-md3-menu-item]:not([hidden])))': {
+  [`&:nth-last-child(1 of :where(${menuItemRoots}:not([hidden])))` as const]: {
     borderEndStartRadius: 'var(--_menu-item-end-radius)',
     borderEndEndRadius: 'var(--_menu-item-end-radius)',
   },

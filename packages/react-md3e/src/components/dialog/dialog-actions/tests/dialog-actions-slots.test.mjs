@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { DialogActions } from '@flaut-travel/react-md3e/dialog';
+import { DialogActions, dialogActionsClasses, dialogActionsTokens } from '@flaut-travel/react-md3e/dialog';
 
 const { createSlotElement, registerSlotComponent, renderSlotElement } = await import(
   new URL('../../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
 );
 const render = (props = {}) => renderToStaticMarkup(createElement(DialogActions, props, 'Dialog commands'));
+const rootClasses = (html) => html.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
 
 function nativeRoot(props) {
   let element = DialogActions(props);
@@ -24,6 +25,8 @@ test('DA-SLOT-01/02/05 default DialogActions remains one passive root with norma
 
   assert.match(html, /^<div\b[^>]*>Dialog commands<\/div>$/);
   assert.match(html, /class="[^"]+"/);
+  assert.ok(rootClasses(html).includes(dialogActionsClasses.root));
+  assert.ok(!rootClasses(html).includes(dialogActionsClasses.stacked));
   assert.match(html, /data-md3-dialog-actions=""/);
   assert.match(html, /data-stacked="false"/);
   assert.equal((html.match(/<div\b/g) ?? []).length, 1);
@@ -67,6 +70,8 @@ test('DA-SLOT-02/03/04 callbacks preserve action order and native decorations wi
   assert.match(html, /id="dialog-commands"/);
   assert.match(html, /dir="rtl"/);
   assert.match(html, /class="[^"]*consumer-actions[^"]*"/);
+  assert.ok(rootClasses(html).includes(dialogActionsClasses.root));
+  assert.ok(rootClasses(html).includes(dialogActionsClasses.stacked));
   assert.notEqual(html.match(/class="([^"]*)"/)?.[1], 'consumer-actions');
   assert.match(html, /gap:12px/);
   assert.match(html, /padding-inline:20px/);
@@ -115,6 +120,8 @@ test('DA-SLOT-04/05 forwarding roots retain native handlers and React 19 ref cle
   assert.equal(root.type, 'article');
   assert.equal(root.props.ref, ref);
   assert.equal(root.props.children, 'Forwarded commands');
+  assert.ok(root.props.className.split(' ').includes(dialogActionsClasses.root));
+  assert.ok(!root.props.className.split(' ').includes(dialogActionsClasses.stacked));
   assert.deepEqual(calls, [node, event]);
   assert.deepEqual(cleanups, [node]);
 });
@@ -132,6 +139,8 @@ test('DA-SLOT-06 registered replacements and parent composition retain content a
   assert.match(html, /id="own-actions"/);
   assert.match(html, /data-md3-dialog-actions=""/);
   assert.match(html, /data-own-root=""/);
+  assert.ok(rootClasses(html).includes(dialogActionsClasses.root));
+  assert.ok(!rootClasses(html).includes(dialogActionsClasses.stacked));
   assert.match(html, />Dialog commands<\/article>$/);
 
   const calls = [];
@@ -165,6 +174,8 @@ test('DA-SLOT-06 registered replacements and parent composition retain content a
   assert.equal(root.props.children, 'Composed commands');
   assert.match(root.props.className, /consumer-actions/);
   assert.match(root.props.className, /parent-actions/);
+  assert.ok(root.props.className.split(' ').includes(dialogActionsClasses.root));
+  assert.ok(root.props.className.split(' ').includes(dialogActionsClasses.stacked));
   assert.deepEqual(calls, ['consumer', 'parent']);
   assert.deepEqual(cleanups, ['consumer', 'parent']);
 
@@ -172,4 +183,40 @@ test('DA-SLOT-06 registered replacements and parent composition retain content a
 
   assert.match(passive, /id="passive-actions"/);
   assert.match(passive, />Passive commands<\/div>$/);
+});
+
+test('DA-CSS-03/04/06 root and ancestor token styles remain native input without copied public defaults', () => {
+  const html = render({
+    stacked: true,
+    slotProps: {
+      root: {
+        style: {
+          [dialogActionsTokens.paddingBlock]: '12px',
+          [dialogActionsTokens.paddingBlockStart]: '16px',
+          [dialogActionsTokens.paddingBlockEnd]: '20px',
+          [dialogActionsTokens.minHeight]: '64px',
+        },
+      },
+    },
+  });
+
+  assert.match(html, /--md-comp-dialog-actions-padding-block:12px/);
+  assert.match(html, /--md-comp-dialog-actions-padding-block-start:16px/);
+  assert.match(html, /--md-comp-dialog-actions-padding-block-end:20px/);
+  assert.match(html, /--md-comp-dialog-actions-min-height:64px/);
+  assert.ok(rootClasses(html).includes(dialogActionsClasses.root));
+  assert.ok(rootClasses(html).includes(dialogActionsClasses.stacked));
+
+  const inherited = renderToStaticMarkup(
+    createElement(
+      'section',
+      { style: { [dialogActionsTokens.paddingBlock]: '12px', [dialogActionsTokens.paddingBlockEnd]: '20px' } },
+      createElement(DialogActions, { stacked: true }, 'Inherited commands'),
+    ),
+  );
+
+  assert.equal((inherited.match(/style=/g) ?? []).length, 1);
+  assert.equal((inherited.match(/--md-comp-dialog-actions-padding-block:/g) ?? []).length, 1);
+  assert.equal((inherited.match(/--md-comp-dialog-actions-padding-block-end:/g) ?? []).length, 1);
+  assert.doesNotMatch(inherited, /--_dialog-actions|--_md3e-context/);
 });

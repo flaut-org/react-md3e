@@ -9,6 +9,7 @@ import { mergeSlotRefs } from '../../../internal/slots/merge-slot-refs';
 import { createSlotElement, slotRender } from '../../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { ListSelectionContext } from '../contexts/list-selection.context';
+import { listClasses } from '../list.classes';
 import { listRoot } from '../list.styles';
 import type { ListOwnerState, SelectableListProps } from '../list.types';
 
@@ -43,7 +44,25 @@ export function SelectableList({
   const typeahead = useListTypeahead();
   const { ref: entryRef, onBlur: handleBlur } = useListEntryFocus(undefined);
   const { ref: rootRef, ...rootProps } = mergeSlotProps<'ul'>(
-    { className: listRoot, onKeyDown: typeahead, onBlur: handleBlur },
+    {
+      className: [
+        listRoot,
+        listClasses.root,
+        listClasses[variant],
+        multiple ? listClasses.selectionMultiple : listClasses.selectionSingle,
+        disablePadding && listClasses.disablePadding,
+        disabled && listClasses.disabled,
+        readOnly && listClasses.readOnly,
+        controlPosition === 'start' ? listClasses.controlStart : listClasses.controlEnd,
+        indicator === 'radio' && listClasses.indicatorRadio,
+        indicator === 'checkbox' && listClasses.indicatorCheckbox,
+        indicator === 'checkmark' && listClasses.indicatorCheckmark,
+      ]
+        .filter(Boolean)
+        .join(' '),
+      onKeyDown: typeahead,
+      onBlur: handleBlur,
+    },
     resolvedRootProps,
   );
   const config = useMemo(

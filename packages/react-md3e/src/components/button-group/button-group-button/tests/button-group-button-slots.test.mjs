@@ -66,8 +66,17 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { ButtonGroup, ButtonGroupButton, ButtonGroupContext, Button, registerSlotComponent, renderSlotElement } =
-  await import(pathToFileURL(runtimePath));
+const {
+  ButtonGroup,
+  ButtonGroupButton,
+  ButtonGroupContext,
+  Button,
+  buttonClasses,
+  buttonGroupButtonClasses,
+  buttonGroupButtonTokens,
+  registerSlotComponent,
+  renderSlotElement,
+} = await import(pathToFileURL(runtimePath));
 const named = { root: { 'aria-label': 'Appearance' } };
 const child = (value, props = {}) =>
   createElement(ButtonGroupButton, { key: value, value, slotProps: { root: { id: value } }, ...props }, value);
@@ -105,7 +114,8 @@ test('BGB-G1/L1/S1 defaults remain direct native buttons with group-owned initia
   assert.match(tagById(html, 'light'), /data-variant="tonal"/);
   assert.match(tagById(html, 'light'), /data-size="small"/);
   assert.match(tagById(html, 'light'), /type="button"/);
-  assert.match(html, /class="stub-buttonLabel">light<\/span>/);
+  assert.match(html, /class="[^"]*stub-buttonLabel[^"]*">light<\/span>/);
+  assert.match(html, new RegExp(`class="[^"]*${buttonGroupButtonClasses.label}[^"]*">light</span>`));
   assert.doesNotMatch(html, /ownerState=|slotProps=|slots=|type="hidden"/);
   assert.throws(() => renderToStaticMarkup(child('outside')), /must be inside ButtonGroup/);
 });
@@ -157,6 +167,8 @@ test('BGB-V1/S1/X1 all real parts accept replacements, native props and actual l
     assert.equal(state.fullWidth, true);
     assert.equal(state.disableRipple, true);
     assert.match(tagById(html, `part-${slot}`), new RegExp(`class="[^"]*consumer-${slot}[^"]*stub-`));
+    assert.match(tagById(html, `part-${slot}`), new RegExp(`class="[^"]*${buttonGroupButtonClasses[slot]}[^"]*"`));
+    assert.match(tagById(html, `part-${slot}`), new RegExp(`class="[^"]*${buttonClasses[slot]}[^"]*"`));
     assert.match(tagById(html, `part-${slot}`), /style="margin-inline:4px"/);
   }
 
@@ -337,4 +349,70 @@ test('BGB-I1/X1 none actions and own-only forwarding roots retain all native dec
   assert.equal(injected.props.id, undefined);
   assert.equal(injected.props.slotProps.root.id, 'bridge-native');
   assert.equal(injected.props.children, 'Bridge');
+});
+
+test('BGB-CSS-01/04/05/07 native child classes survive every selection mode and root replacement without a new skin', () => {
+  function ForwardingButton(props) {
+    return createElement('button', props);
+  }
+
+  function OwnButton({ children, slotProps }) {
+    return createElement('button', slotProps.root, children);
+  }
+
+  registerSlotComponent(OwnButton);
+  assert.deepEqual(buttonGroupButtonTokens, {});
+
+  for (const selectionMode of ['none', 'single', 'multiple']) {
+    for (const Root of ['button', ForwardingButton, OwnButton]) {
+      const states = [];
+      const html = render(
+        { selectionMode, defaultValue: selectionMode === 'multiple' ? ['action'] : 'action' },
+        child('action', {
+          slots: { root: Root },
+          loading: true,
+          slotProps: {
+            root: (state) => {
+              states.push(state);
+
+              return { id: 'action', className: 'consumer-root', style: { opacity: 0.5 }, name: 'action' };
+            },
+          },
+        }),
+      );
+      const root = tagById(html, 'action');
+
+      assert.equal(states.length, 1);
+      assert.equal(states[0].disabled, true);
+      assert.equal(states[0].selected, selectionMode === 'none' ? undefined : true);
+
+      for (const className of [
+        'consumer-root',
+        buttonGroupButtonClasses.root,
+        buttonClasses.root,
+        buttonClasses.tonal,
+        buttonClasses.sizeSmall,
+        buttonClasses.loading,
+        buttonClasses.disabled,
+      ]) {
+        assert.match(root, new RegExp(`class="[^"]*\\b${className}\\b[^"]*"`));
+      }
+
+      assert.match(html, /data-md3-button-group=""[^>]*><button/);
+      assert.match(root, /type="button"/);
+      assert.match(root, /name="action"/);
+      assert.match(root, /style="opacity:0.5"/);
+      assert.match(root, /disabled=""/);
+      assert.match(root, /aria-busy="true"/);
+
+      if (selectionMode === 'none') {
+        assert.doesNotMatch(root, /aria-pressed=|md3e-Button-selected|md3e-Button-unselected/);
+      } else {
+        assert.match(root, /aria-pressed="true"/);
+        assert.match(root, new RegExp(`class="[^"]*${buttonClasses.selected}[^"]*"`));
+      }
+
+      assert.doesNotMatch(html, /type="hidden"|--md-comp-button-group-button-/);
+    }
+  }
 });

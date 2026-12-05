@@ -2,6 +2,10 @@ import type { ComponentPropsWithRef } from 'react';
 import { Tooltip } from '../tooltip.component';
 import type { TooltipOwnerState, TooltipSlotProps, TooltipSlots } from '../tooltip.types';
 import { Button } from '../../button/button.component';
+import { tooltipClasses } from '../tooltip.classes';
+import type { TooltipClassKey } from '../tooltip.classes';
+import { tooltipTokens } from '../tooltip.tokens';
+import type { TooltipTokenKey } from '../tooltip.tokens';
 
 function ForwardingPart(props: ComponentPropsWithRef<'div'>) {
   return <div {...props} />;
@@ -40,6 +44,33 @@ export const namedRich = (
     <Button>Details</Button>
   </Tooltip>
 );
+
+export const customizationClassKey: TooltipClassKey = 'trigger';
+export const customizationTokenKey: TooltipTokenKey = 'richContainerColor';
+export const customizedHint = (
+  <Tooltip
+    title="Inherited popup customization"
+    slotProps={{
+      root: { style: { [tooltipTokens.containerColor]: '#17324d', [tooltipTokens.fontSize]: '1rem' } },
+      tooltip: (state) => ({
+        className: tooltipClasses[state.variant],
+        style: { [tooltipTokens.padding]: '8px 12px' },
+      }),
+      trigger: { className: tooltipClasses.trigger },
+    }}
+  >
+    <Button>Hint</Button>
+  </Tooltip>
+);
+
+// @ts-expect-error Class keys are the finite native/prop-state contract.
+export const invalidCustomizationClassKey: TooltipClassKey = 'focused';
+// @ts-expect-error Token keys expose only supported design controls.
+export const invalidCustomizationTokenKey: TooltipTokenKey = 'arrowHeight';
+// @ts-expect-error The public token map is readonly.
+tooltipTokens.padding = '--consumer-padding';
+// @ts-expect-error The public class map is readonly.
+tooltipClasses.body = 'consumer-body';
 
 export const nativeClass = (
   // @ts-expect-error Native className belongs to the popup slot.

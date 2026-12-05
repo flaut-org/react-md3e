@@ -2,6 +2,7 @@ import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { Surface } from '../surface/surface.component';
+import { cardClasses } from './card.classes';
 import { cardRoot } from './card.styles';
 import type { SurfaceElement } from '../surface/surface.types';
 import type { CardOwnerState, CardProps } from './card.types';
@@ -20,7 +21,11 @@ export function Card<C extends SurfaceElement = 'div'>({
 }: CardProps<C>) {
   const ownerState: CardOwnerState = { component: component ?? 'div', variant, shape, dragged };
   const rootProps = mergeSlotProps<SurfaceElement>(
-    { className: cardRoot },
+    {
+      className: [cardRoot, cardClasses.root, cardClasses[variant], dragged && cardClasses.dragged]
+        .filter(Boolean)
+        .join(' '),
+    },
     resolveSlotProps(slotProps?.root, ownerState),
   );
 

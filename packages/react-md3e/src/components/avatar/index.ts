@@ -9,3 +9,8 @@ export type {
   AvatarSlots,
   AvatarVariant,
 } from './avatar.types';
+
+export { avatarClasses } from './avatar.classes';
+export type { AvatarClassKey } from './avatar.classes';
+export { avatarTokens } from './avatar.tokens';
+export type { AvatarTokenKey } from './avatar.tokens';

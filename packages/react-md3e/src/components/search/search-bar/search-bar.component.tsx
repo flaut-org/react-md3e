@@ -11,6 +11,7 @@ import { createSlotElement, registerSlotComponent, slotRender } from '../../../i
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { SearchIcon } from '../search-icons/search-icons.component';
 import { searchBar, searchInput, searchLeading, searchTrailing } from './search-bar.styles';
+import { searchBarClasses } from './search-bar.classes';
 import type { SearchBarOwnerState, SearchBarProps } from './search-bar.types';
 
 /** Keep event/ref props opaque to render-time execution while composing native/library roots. */
@@ -77,10 +78,22 @@ export function SearchBar({
   const forwardedRef = useMergedRefs(inputRef, inputSlotProps?.ref);
   const mergedRef = useMergedRefs(localRef, forwardedRef);
   const inputNativeProps = mergeSlotProps<'input'>(inputProps, inputSlotProps);
-  const rootProps = mergeSlotProps<'div'>({ className: searchBar }, rootSlotProps);
+  const rootProps = mergeSlotProps<'div'>(
+    {
+      className: [
+        searchBar,
+        searchBarClasses.root,
+        disabled && searchBarClasses.disabled,
+        fullWidth && searchBarClasses.fullWidth,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    },
+    rootSlotProps,
+  );
   const fieldProps = mergeSlotProps<'input'>(
     {
-      className: searchInput,
+      className: `${searchInput} ${searchBarClasses.input}`,
       onChange: (event) => {
         if (!event.defaultPrevented && !disabled && !readOnly) {
           changeValue(event.nativeEvent, event.target.value, 'input');
@@ -135,7 +148,7 @@ export function SearchBar({
         createSlotElement(
           slots?.leading ?? 'span',
           {
-            ...mergeSlotProps<'span'>({ className: searchLeading }, leadingSlotProps),
+            ...mergeSlotProps<'span'>({ className: `${searchLeading} ${searchBarClasses.leading}` }, leadingSlotProps),
             'data-md3-search-leading': '',
           },
           leading ?? <SearchIcon kind="search" />,
@@ -168,6 +181,7 @@ export function SearchBar({
           slotProps={{
             root: {
               ...clearProps,
+              'className': [searchBarClasses.clearButton, clearProps.className].filter(Boolean).join(' '),
               ...(clearLabelledBy !== undefined && { 'aria-labelledby': clearLabelledBy }),
               'aria-label': clearProps['aria-label'] ?? clearText,
               'type': 'button',
@@ -190,7 +204,10 @@ export function SearchBar({
         createSlotElement(
           slots?.trailing ?? 'span',
           {
-            ...mergeSlotProps<'span'>({ className: searchTrailing }, trailingSlotProps),
+            ...mergeSlotProps<'span'>(
+              { className: `${searchTrailing} ${searchBarClasses.trailing}` },
+              trailingSlotProps,
+            ),
             'data-md3-search-trailing': '',
           },
           trailing,

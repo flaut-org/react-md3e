@@ -44,6 +44,14 @@ export interface DateEntryProps {
   readonly resetKey?: number;
   readonly slots?: DateEntrySlots | undefined;
   readonly slotProps?: DateEntrySlotProps | undefined;
+  /** Private public-owner class bridge; does not change native or logical slot ownership. */
+  readonly presentation?: {
+    readonly root: string;
+    readonly textField: string;
+    readonly clearButton: string;
+    readonly clearIcon: string;
+    readonly fullWidth?: string;
+  };
 }
 
 export function DateEntry({
@@ -66,6 +74,7 @@ export function DateEntry({
   resetKey = 0,
   slots = {},
   slotProps = {},
+  presentation,
 }: DateEntryProps) {
   const locale = rules.locale ?? 'en-US';
   const formatter = useMemo(() => createDateFormat(locale, format), [locale, format]);
@@ -174,7 +183,7 @@ export function DateEntry({
       <SlotElement
         elementType={slots.clearButton ?? DateEntryClearButton}
         nativeProps={{
-          ...clearButtonProps,
+          ...mergeSlotProps<'button'>({ className: presentation?.clearButton }, clearButtonProps),
           'aria-label': clearButtonProps?.['aria-label'] ?? text.clear,
           'onClick': (event: MouseEvent<HTMLButtonElement>) => {
             clearButtonProps?.onClick?.(event);
@@ -190,7 +199,7 @@ export function DateEntry({
         <SlotElement
           elementType={slots.clearIcon ?? 'svg'}
           nativeProps={{
-            ...mergeSlotProps<'svg'>({ viewBox: '0 0 24 24' }, clearIconProps),
+            ...mergeSlotProps<'svg'>({ viewBox: '0 0 24 24', className: presentation?.clearIcon }, clearIconProps),
             'aria-hidden': true,
             'focusable': false,
             ...(clearIconProps?.tabIndex !== undefined ? { tabIndex: -1 } : {}),
@@ -208,7 +217,14 @@ export function DateEntry({
     <SlotElement
       elementType={slots.root ?? 'div'}
       nativeProps={{
-        ...mergeSlotProps<'div'>({ className: dateEntryRoot }, rootProps),
+        ...mergeSlotProps<'div'>(
+          {
+            className: [dateEntryRoot, presentation?.root, native.fullWidth && presentation?.fullWidth]
+              .filter(Boolean)
+              .join(' '),
+          },
+          rootProps,
+        ),
         'data-md3-date-entry': '',
         'data-full-width': native.fullWidth,
       }}
@@ -247,6 +263,18 @@ export function DateEntry({
             }}
             fieldProps={{
               ...field,
+              ...(presentation
+                ? {
+                    slotProps: {
+                      ...field.slotProps,
+                      root: (textFieldState) =>
+                        mergeSlotProps<'div'>(
+                          { className: presentation.textField },
+                          resolveSlotProps(field.slotProps?.root, textFieldState),
+                        ),
+                    },
+                  }
+                : {}),
               disabled: native.disabled,
               required: native.required,
               readOnly: native.readOnly,

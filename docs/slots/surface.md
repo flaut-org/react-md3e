@@ -49,8 +49,9 @@ contains resolved `component`, `shape`, `color`, `elevation`, `variant` and `cli
 `slots.root` selects a different root. Owner state and slot configuration never reach the native DOM.
 Children remain owned by the top-level `children` prop.
 
-Consumer classes merge with the compiled class, and styles/events/refs reach the native root. Required
-`data-md3-surface`, shape/color/elevation/variant/clip selectors stay component-owned. Surface is
+Consumer classes merge with the compiled and stable semantic classes, and styles/events/refs reach
+the native root. Diagnostic `data-md3-surface`, shape/color/elevation/variant/clip markers stay
+component-owned for compatibility; library appearance selectors use semantic class constants. Surface is
 registered with the internal native-slot bridge so a Dialog/Popover paper slot, a passive parent, or
 a Base UI render owner can inject native classes, ARIA, handlers and refs into `slotProps.root` while
 preserving Surface own appearance choices and child content. Generic composition merges both refs
@@ -89,3 +90,101 @@ attributes, protected selectors, callback resolution, root replacement and primi
 Focused source checks do not establish browser visual, real input/ref attachment, hydration, forced
 colors, RTL, reduced-motion, built package or independent QA claims. Those remain UNVERIFIED until
 the parent completes aggregate validation. No Figma parity or visual baseline approval is claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+Import `surfaceClasses` / `SurfaceClassKey` and `surfaceTokens` / `SurfaceTokenKey` from `/surface`
+or the package root. Every class is attached to the existing native root, including polymorphic
+and replacement roots; no wrappers or client behavior are introduced. Diagnostic data markers
+remain for compatibility but own styling selectors use class constants. Native `[hidden]` keeps
+its normal removal behavior, including the distinct `until-found` exception.
+
+| Key                            | Stable class                                | Target and condition                                                                |
+| ------------------------------ | ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `root`                         | `md3e-Surface-root`                         | Native root; retains the structural tag and consumer class.                         |
+| `shapeNone`                    | `md3e-Surface-shapeNone`                    | Root when shape=none.                                                               |
+| `shapeExtraSmall`              | `md3e-Surface-shapeExtraSmall`              | Root when shape=extraSmall.                                                         |
+| `shapeSmall`                   | `md3e-Surface-shapeSmall`                   | Root when shape=small.                                                              |
+| `shapeMedium`                  | `md3e-Surface-shapeMedium`                  | Root when shape=medium.                                                             |
+| `shapeLarge`                   | `md3e-Surface-shapeLarge`                   | Root when shape=large.                                                              |
+| `shapeLargeIncreased`          | `md3e-Surface-shapeLargeIncreased`          | Root when shape=largeIncreased.                                                     |
+| `shapeExtraLarge`              | `md3e-Surface-shapeExtraLarge`              | Root when shape=extraLarge.                                                         |
+| `shapeExtraLargeIncreased`     | `md3e-Surface-shapeExtraLargeIncreased`     | Root when shape=extraLargeIncreased.                                                |
+| `shapeExtraExtraLarge`         | `md3e-Surface-shapeExtraExtraLarge`         | Root when shape=extraExtraLarge.                                                    |
+| `shapeFull`                    | `md3e-Surface-shapeFull`                    | Root when shape=full.                                                               |
+| `colorSurface`                 | `md3e-Surface-colorSurface`                 | Root when color=surface; pairs container and content system colors.                 |
+| `colorSurfaceDim`              | `md3e-Surface-colorSurfaceDim`              | Root when color=surfaceDim; pairs container and content system colors.              |
+| `colorSurfaceBright`           | `md3e-Surface-colorSurfaceBright`           | Root when color=surfaceBright; pairs container and content system colors.           |
+| `colorSurfaceContainerLowest`  | `md3e-Surface-colorSurfaceContainerLowest`  | Root when color=surfaceContainerLowest; pairs container and content system colors.  |
+| `colorSurfaceContainerLow`     | `md3e-Surface-colorSurfaceContainerLow`     | Root when color=surfaceContainerLow; pairs container and content system colors.     |
+| `colorSurfaceContainer`        | `md3e-Surface-colorSurfaceContainer`        | Root when color=surfaceContainer; pairs container and content system colors.        |
+| `colorSurfaceContainerHigh`    | `md3e-Surface-colorSurfaceContainerHigh`    | Root when color=surfaceContainerHigh; pairs container and content system colors.    |
+| `colorSurfaceContainerHighest` | `md3e-Surface-colorSurfaceContainerHighest` | Root when color=surfaceContainerHighest; pairs container and content system colors. |
+| `colorInverseSurface`          | `md3e-Surface-colorInverseSurface`          | Root when color=inverseSurface; pairs container and content system colors.          |
+| `colorPrimary`                 | `md3e-Surface-colorPrimary`                 | Root when color=primary; pairs container and content system colors.                 |
+| `colorPrimaryContainer`        | `md3e-Surface-colorPrimaryContainer`        | Root when color=primaryContainer; pairs container and content system colors.        |
+| `colorSecondary`               | `md3e-Surface-colorSecondary`               | Root when color=secondary; pairs container and content system colors.               |
+| `colorSecondaryContainer`      | `md3e-Surface-colorSecondaryContainer`      | Root when color=secondaryContainer; pairs container and content system colors.      |
+| `colorTertiary`                | `md3e-Surface-colorTertiary`                | Root when color=tertiary; pairs container and content system colors.                |
+| `colorTertiaryContainer`       | `md3e-Surface-colorTertiaryContainer`       | Root when color=tertiaryContainer; pairs container and content system colors.       |
+| `colorError`                   | `md3e-Surface-colorError`                   | Root when color=error; pairs container and content system colors.                   |
+| `colorErrorContainer`          | `md3e-Surface-colorErrorContainer`          | Root when color=errorContainer; pairs container and content system colors.          |
+| `elevation0`                   | `md3e-Surface-elevation0`                   | Root when elevation=0.                                                              |
+| `elevation1`                   | `md3e-Surface-elevation1`                   | Root when elevation=1.                                                              |
+| `elevation2`                   | `md3e-Surface-elevation2`                   | Root when elevation=2.                                                              |
+| `elevation3`                   | `md3e-Surface-elevation3`                   | Root when elevation=3.                                                              |
+| `elevation4`                   | `md3e-Surface-elevation4`                   | Root when elevation=4.                                                              |
+| `elevation5`                   | `md3e-Surface-elevation5`                   | Root when elevation=5.                                                              |
+| `filled`                       | `md3e-Surface-filled`                       | Root when variant=filled.                                                           |
+| `outlined`                     | `md3e-Surface-outlined`                     | Root when variant=outlined.                                                         |
+| `clip`                         | `md3e-Surface-clip`                         | Root while clip=true; clips descendants without adding wrappers.                    |
+
+### Component tokens
+
+Public tokens are CSS custom-property names, not runtime values. Declare them on the Surface root
+or an ancestor; Surface only consumes them and does not redeclare public defaults on descendants.
+For outlined surfaces, outlined-specific color tokens take precedence over their general tokens.
+For shadows, the selected elevation-specific token takes precedence over `boxShadow`. All omitted
+tokens preserve the pre-existing MD3 role/corner/shadow defaults. Forced colors intentionally uses
+Canvas/CanvasText and no shadow so platform contrast remains perceivable.
+
+| Key                      | CSS custom property                          | Consumption and fallback                                                                    |
+| ------------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `containerColor`         | `--md-comp-surface-container-color`          | Container color for every color role; role-specific MD3 container fallback.                 |
+| `color`                  | `--md-comp-surface-color`                    | Content foreground paired with the selected container role.                                 |
+| `outlinedContainerColor` | `--md-comp-surface-outlined-container-color` | Outlined-only container override, then containerColor, then the selected role.              |
+| `outlinedColor`          | `--md-comp-surface-outlined-color`           | Outlined-only foreground override, then color, then the paired role.                        |
+| `outlineColor`           | `--md-comp-surface-outline-color`            | Border color; transparent for filled and outlineVariant for outlined by default.            |
+| `outlineWidth`           | `--md-comp-surface-outline-width`            | Border width; 0px for filled and 1px for outlined by default.                               |
+| `borderRadius`           | `--md-comp-surface-border-radius`            | Corner radius overriding the selected shape; falls back to the exact shape role.            |
+| `boxShadow`              | `--md-comp-surface-box-shadow`               | General shadow override used at every elevation level.                                      |
+| `elevation0Shadow`       | `--md-comp-surface-elevation-0-shadow`       | Selected elevation 0 shadow override, then boxShadow, then the existing MD3 level 0 shadow. |
+| `elevation1Shadow`       | `--md-comp-surface-elevation-1-shadow`       | Selected elevation 1 shadow override, then boxShadow, then the existing MD3 level 1 shadow. |
+| `elevation2Shadow`       | `--md-comp-surface-elevation-2-shadow`       | Selected elevation 2 shadow override, then boxShadow, then the existing MD3 level 2 shadow. |
+| `elevation3Shadow`       | `--md-comp-surface-elevation-3-shadow`       | Selected elevation 3 shadow override, then boxShadow, then the existing MD3 level 3 shadow. |
+| `elevation4Shadow`       | `--md-comp-surface-elevation-4-shadow`       | Selected elevation 4 shadow override, then boxShadow, then the existing MD3 level 4 shadow. |
+| `elevation5Shadow`       | `--md-comp-surface-elevation-5-shadow`       | Selected elevation 5 shadow override, then boxShadow, then the existing MD3 level 5 shadow. |
+
+`outlineWidth` and `outlineColor` may intentionally add a border to a filled surface.
+`borderRadius` intentionally overrides even `shape="none"` or `shape="full"`; omit it to use the
+requested shape. General shadow overrides remain effective at every level unless a level-specific
+override is set. All values follow normal CSS cascade/layer and inheritance rules.
+
+````css
+@layer app {
+  .trip-summary {
+    --md-comp-surface-container-color: #f2ecff;
+    --md-comp-surface-color: #27134a;
+    --md-comp-surface-border-radius: 18px;
+    --md-comp-surface-elevation-2-shadow: 0 4px 12px #27134a33;
+  }
+}n```
+
+Use an ordinary `slotProps.root.className` for local CSS or the stable root/state classes for
+scoped application rules. Do not target generated hashes or repeat a class for specificity. See
+[the layer and customization contract](../customization.md).
+
+<!-- customization-contract:end -->
+````

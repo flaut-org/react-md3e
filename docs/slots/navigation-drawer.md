@@ -100,3 +100,74 @@ Manual ref calls demonstrate transport/cleanup, not actual DOM attachment. Paren
 full package exports/declarations, CSS extraction, Next RSC/hydration, real input/focus/touch,
 responsive/RTL geometry, normal/reduced intermediate native-frame motion and viewed browser images.
 Those checks, independent QA, exact Figma parity and unexecuted engines remain UNVERIFIED here.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+Import readonly `navigationDrawerClasses` / `NavigationDrawerClassKey` and
+`navigationDrawerTokens` / `NavigationDrawerTokenKey` from `/navigation-drawer` or the package root.
+The [customization contract](../customization.md) defines the `md3e` layer and ordinary-class
+override guarantee. Classes merge onto existing native elements, including replacements; no
+wrapper, style observer, styling state or new client boundary is introduced.
+
+| Key                 | Stable class                     | Target and purpose                                                           |
+| ------------------- | -------------------------------- | ---------------------------------------------------------------------------- |
+| `root`              | `md3e-NavigationDrawer-root`     | Actual named navigation landmark in standard and modal variants.             |
+| `header`            | `md3e-NavigationDrawer-header`   | Existing optional header wrapper, present when header content is supplied.   |
+| `items`             | `md3e-NavigationDrawer-items`    | Existing destination layout wrapper.                                         |
+| `footer`            | `md3e-NavigationDrawer-footer`   | Existing optional footer wrapper, present when footer content is supplied.   |
+| `portal`            | `md3e-NavigationDrawer-portal`   | Actual Base UI portal host in modal mode.                                    |
+| `backdrop`          | `md3e-NavigationDrawer-backdrop` | Actual Base UI modal scrim, using the MUI name.                              |
+| `viewport`          | `md3e-NavigationDrawer-viewport` | Actual Base UI modal clipping and placement viewport.                        |
+| `paper`             | `md3e-NavigationDrawer-paper`    | Actual Base UI Popup/dialog in modal mode, using the MUI surface name.       |
+| `content`           | `md3e-NavigationDrawer-content`  | Actual Base UI Content wrapper around the navigation landmark in modal mode. |
+| `trigger`           | `md3e-NavigationDrawer-trigger`  | Actual modal trigger button, including registered own-only library controls. |
+| `standard`, `modal` | `md3e-NavigationDrawer-<key>`    | Corresponding `variant` on the native navigation landmark.                   |
+
+### Component tokens
+
+Keys below are exported by `navigationDrawerTokens`. Literal names use
+`--md-comp-navigation-drawer-` followed by the kebab-case key. Every control is read with its
+existing fallback; no public default is declared on a root or descendant.
+
+| Key                                                                                                 | Consumer and exact default                                                                                                                              |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `containerColor`                                                                                    | Standard root surface (`surface`); general fallback for modal root/paper surfaces.                                                                      |
+| `color`                                                                                             | Root inherited foreground (`onSurfaceVariant`); general modal paper foreground fallback. Destinations own their own skin.                               |
+| `width`                                                                                             | Standard root/modal paper inline size; legacy `--md-navigation-drawer-width`, then `360px`. Modal landmark fills its paper.                             |
+| `shape`                                                                                             | Logical-end root corners; `--md-sys-shape-corner-large` (`16px`), also general modal shape fallback.                                                    |
+| `paddingBlock`                                                                                      | General root block padding, `12px` standard; a single length shared by both edges.                                                                      |
+| `paddingBlockStart`, `paddingBlockEnd`                                                              | Specific root edges precede `paddingBlock`. Start defaults to `12px`; end is `12px` standard or `max(8px, env(safe-area-inset-bottom, 0px))` modal.     |
+| `itemsGap`                                                                                          | Destination wrapper gap, `0px`.                                                                                                                         |
+| `itemMinHeight`, `itemInset`                                                                        | Contextual destination minimum height (`56px`, retaining the native 48px floor) and outer inline inset (`12px`).                                        |
+| `indicatorMinWidth`, `indicatorHeight`, `indicatorPaddingInline`                                    | Contextual pill minimum width (`56px`), minimum height (`56px`) and inline padding (`16px`). The indicator still fills the row inside its outer insets. |
+| `inlineLabelGap`                                                                                    | Contextual inline icon-label gap (`12px`); no-icon destinations retain zero gap.                                                                        |
+| `selectedLabelColor`, `selectedIconColor`                                                           | Contextual selected destination label/icon color, both `onSecondaryContainer`.                                                                          |
+| `stateLayerColor`, `selectedStateLayerColor`                                                        | Contextual state-layer color: `onSurface` unselected; selected-specific, then general, then `onSecondaryContainer`.                                     |
+| `unselectedInteractiveColor`                                                                        | Enabled unselected hovered/focused/pressed destination content, `onSurface`. Item public foreground/icon controls take precedence.                      |
+| `headerMinHeight`, `headerPaddingInline`                                                            | Header minimum height (`56px`) and inline inset (`28px`).                                                                                               |
+| `headerFontFamily`, `headerFontSize`, `headerLineHeight`, `headerFontWeight`, `headerLetterSpacing` | Actual header typography, each falling back to its original `titleSmall` system role.                                                                   |
+| `footerPaddingInline`, `footerPaddingBlock`                                                         | Footer padding, `28px` inline / `16px` block.                                                                                                           |
+| `badgeGap`                                                                                          | Contextual trailing-badge padding before its text, `12px`; automatic trailing alignment remains. Item public badge spacing wins.                        |
+| `modalContainerColor`, `modalColor`                                                                 | Modal root/paper surface and paper foreground: specific, then general control, then `surfaceContainerLow` / `onSurface`.                                |
+| `modalShape`, `modalElevation`                                                                      | Inward paper corners: modal-specific, then `shape`, then large (`16px`). Paper shadow: original level-1 pair.                                           |
+| `modalViewportGap`                                                                                  | Minimum visible space beyond the modal paper on small viewports, `56px`.                                                                                |
+| `modalZIndex`, `modalBackdropColor`                                                                 | Portal stacking (`1200`) and scrim (`scrim` mixed at 32% with transparent).                                                                             |
+
+Root/ancestor tokens affect the root and its physical descendants. Modal paper, portal and scrim
+controls must be on their own slot or a **physical ancestor**, such as the portal/theme container.
+Inner `slotProps.root` tokens cannot inherit upward into those outer parts. In modal mode put width
+on the paper or its ancestor; the landmark fills that paper. The legacy width remains a fallback
+below the new public control. No computed styles are copied across portals.
+
+NavigationItem public controls precede Drawer private contextual values. Drawer supplies labelLarge
+on the actual inline label and badge, without changing the hidden stacked copy's labelMedium role.
+Those parts use Item effective typography aliases so both general and selected-specific public
+typography remain effective. Native Item classes select structural parts; the existing inline-label
+inner clipping span remains private. Forced colors retains Canvas/CanvasText and removes paper
+shadows. Reduced motion, logical-start RTL, native focus/dismissal/swipe and selection stay unchanged.
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+<!-- customization-contract:end -->

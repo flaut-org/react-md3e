@@ -4,6 +4,7 @@ import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import type { SlotProps } from '../../internal/slots/slots.types';
 import type { MenuOwnerState, MenuProps } from '../menu/menu.types';
+import { fabMenuClasses } from './fab-menu.classes';
 import type {
   FabMenuButtonProps,
   FabMenuOwnerState,
@@ -52,9 +53,18 @@ export function resolveFabMenuSlots(
   const icons = resolveSlotProps(slotProps?.icons, ownerState);
   const icon = resolveSlotProps(slotProps?.icon, ownerState);
   const openIcon = resolveSlotProps(slotProps?.openIcon, ownerState);
-  const portal = resolveSlotProps(slotProps?.portal, ownerState);
-  const backdrop = resolveSlotProps(slotProps?.backdrop, ownerState);
-  const positioner = resolveSlotProps(slotProps?.positioner, ownerState);
+  const portal = mergeSlotProps<'div'>(
+    { className: fabMenuClasses.portal },
+    resolveSlotProps(slotProps?.portal, ownerState),
+  );
+  const backdrop = mergeSlotProps<'div'>(
+    { className: fabMenuClasses.backdrop },
+    resolveSlotProps(slotProps?.backdrop, ownerState),
+  );
+  const positioner = mergeSlotProps<'div'>(
+    { className: fabMenuClasses.positioner },
+    resolveSlotProps(slotProps?.positioner, ownerState),
+  );
   const actions = resolveSlotProps(slotProps?.actions, ownerState);
   const paper = resolveSlotProps(slotProps?.paper, ownerState);
   const list = resolveSlotProps(slotProps?.list, ownerState);
@@ -62,7 +72,10 @@ export function resolveFabMenuSlots(
   const legacyProps = legacy?.slotProps;
   const selectedPaper = popupReplacement([slots?.actions, slots?.paper, slots?.list]);
   const legacyPaper = popupReplacement([legacySlots?.paper, legacySlots?.list]);
-  const parentSurfaceProps = mergeFabMenuPopupProps(mergeFabMenuPopupProps(actions, paper), list);
+  const parentSurfaceProps = mergeFabMenuPopupProps(
+    { className: `${fabMenuClasses.actions} ${fabMenuClasses.paper} ${fabMenuClasses.list}` },
+    mergeFabMenuPopupProps(mergeFabMenuPopupProps(actions, paper), list),
+  );
   const Portal = slots?.portal ?? legacySlots?.root;
   const Backdrop = slots?.backdrop ?? legacySlots?.backdrop;
   const Positioner = slots?.positioner ?? legacySlots?.positioner;

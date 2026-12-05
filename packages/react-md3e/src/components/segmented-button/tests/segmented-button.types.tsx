@@ -1,6 +1,8 @@
 import { createRef } from 'react';
 import { SegmentedButton } from '../segmented-button.component';
 import { ButtonSegment } from '../button-segment/button-segment.component';
+import { segmentedButtonClasses, segmentedButtonTokens } from '..';
+import type { SegmentedButtonClassKey, SegmentedButtonTokenKey } from '..';
 import type {
   ButtonSegmentProps,
   SegmentedButtonOwnerState,
@@ -54,11 +56,24 @@ export const rootProps: SegmentedButtonRootSlotProps = {
   'aria-labelledby': 'view-heading',
   'ref': createRef<HTMLDivElement>(),
   'className': 'calendar-view',
-  'style': { minWidth: 200 },
+  'style': { minWidth: 200, [segmentedButtonTokens.outlineWidth]: '2px' },
 };
 export const slotProps: SegmentedButtonSlotProps = { root: rootProps };
 export const slots: SegmentedButtonSlots = { root: 'section' };
 export const selectedValue: SegmentedButtonOwnerState['value'] = ['day'];
+export const classKey: SegmentedButtonClassKey = 'fullWidth';
+export const tokenKey: SegmentedButtonTokenKey = 'outlineWidth';
+export const fullWidthClass: 'md3e-SegmentedButton-fullWidth' = segmentedButtonClasses.fullWidth;
+export const outlineWidthToken: '--md-comp-segmented-button-outline-width' = segmentedButtonTokens.outlineWidth;
+
+// @ts-expect-error Semantic class maps are readonly.
+segmentedButtonClasses.root = 'md3e-SegmentedButton-root';
+// @ts-expect-error Component token maps are readonly.
+segmentedButtonTokens.outlineWidth = '--md-comp-segmented-button-outline-width';
+// @ts-expect-error Unimplemented semantic class keys are not public.
+export const invalidClassKey: SegmentedButtonClassKey = 'focused';
+// @ts-expect-error Private animation details are not design controls.
+export const invalidTokenKey: SegmentedButtonTokenKey = 'animationSample';
 
 // @ts-expect-error A group name belongs on a required root slot.
 export const missingName: SegmentedButtonProps = { value: 'day' };

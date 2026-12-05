@@ -1,0 +1,44 @@
+@layer reset, md3e, app;
+
+@layer app {
+  .customization-disabled-tokens {
+    --md-comp-button-container-color: rgb(220, 225, 230);
+    --md-comp-button-label-color: rgb(21, 31, 41);
+    --md-comp-button-disabled-container-color: rgb(190, 195, 200);
+    --md-comp-button-disabled-label-color: rgb(61, 71, 81);
+    --md-comp-button-tonal-selected-container-color: rgb(100, 120, 140);
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .customization-fields {
+    display: grid;
+    gap: 28px;
+    justify-items: start;
+    padding-block: 24px;
+  }
+
+  .customization-label {
+    font-size: 11px;
+    line-height: 12px;
+    font-weight: 700;
+  }
+
+  .customization-token-scope {
+    --md-comp-text-field-label-font-family: monospace;
+    --md-comp-text-field-label-font-size: 18px;
+    --md-comp-text-field-label-line-height: 24px;
+    --md-comp-text-field-label-font-weight: 700;
+    --md-comp-text-field-label-letter-spacing: 0.08em;
+    --md-comp-text-field-label-text-transform: uppercase;
+  }
+
+  .customization-button {
+    font-size: 19px;
+    font-weight: 700;
+    border-radius: 9px;
+    min-inline-size: 260px;
+  }
+}

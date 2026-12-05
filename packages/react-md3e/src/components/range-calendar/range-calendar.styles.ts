@@ -1,25 +1,44 @@
 import { css } from '@linaria/core';
+import { calendarClasses } from '../calendar/calendar.classes';
+import { calendarTokens } from '../calendar/calendar.tokens';
+import { calendarDayTokens } from '../calendar/calendar-day/calendar-day.tokens';
+import { rangeCalendarClasses } from './range-calendar.classes';
+import { rangeCalendarTokens } from './range-calendar.tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 
+const headerControlSize = `var(${rangeCalendarTokens.headerControlSize}, var(${calendarDayTokens.targetSize}, var(${calendarTokens.cellSize}, var(--_calendar-target-size, 48px))))`;
+
 const rootStyles = {
-  'display': 'flex',
-  'flexWrap': 'wrap',
-  'alignItems': 'flex-start',
-  'inlineSize': 'fit-content',
-  'maxInlineSize': '100%',
-  '& > [data-md3-calendar]': { flexShrink: 0 },
-  "&:not([data-calendars='1']) > [data-md3-calendar] [data-calendar-header]": {
-    gridTemplateColumns: '48px minmax(0, 1fr) 48px',
-    paddingInlineStart: 0,
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'flex-start',
+  inlineSize: 'fit-content',
+  maxInlineSize: `var(${rangeCalendarTokens.maxInlineSize}, 100%)`,
+  columnGap: `var(${rangeCalendarTokens.columnGap}, var(${rangeCalendarTokens.gap}, 0px))`,
+  rowGap: `var(${rangeCalendarTokens.rowGap}, var(${rangeCalendarTokens.gap}, 0px))`,
+  [`& > .${rangeCalendarClasses.monthContainer}` as const]: { flexShrink: 0 },
+  [`&.${rangeCalendarClasses.multipleCalendars} > .${rangeCalendarClasses.monthContainer} .${rangeCalendarClasses.calendarHeader}` as const]:
+    {
+      gridTemplateColumns: `${headerControlSize} minmax(0, 1fr) ${headerControlSize}`,
+      paddingInlineStart: `var(${rangeCalendarTokens.headerPaddingInlineStart}, var(${calendarTokens.headerPaddingInlineStart}, 0px))`,
+    },
+  [`&.${rangeCalendarClasses.multipleCalendars} > .${rangeCalendarClasses.monthContainer} .${calendarClasses.heading}` as const]:
+    {
+      gridColumn: 2,
+      textAlign: 'center',
+    },
+  [`&.${rangeCalendarClasses.multipleCalendars} > .${rangeCalendarClasses.monthContainer} .${rangeCalendarClasses.previousIconButton}` as const]:
+    {
+      gridColumn: 1,
+    },
+  [`& > .${rangeCalendarClasses.monthContainer}:not(:first-child) .${rangeCalendarClasses.previousIconButton}` as const]:
+    {
+      visibility: 'hidden',
+    },
+  [`& > .${rangeCalendarClasses.monthContainer}:not(:last-child) .${rangeCalendarClasses.nextIconButton}` as const]: {
+    visibility: 'hidden',
   },
-  "&:not([data-calendars='1']) > [data-md3-calendar] [data-calendar-heading]": {
-    gridColumn: 2,
-    textAlign: 'center',
-  },
-  "&:not([data-calendars='1']) > [data-md3-calendar] [data-calendar-previous-button]": { gridColumn: 1 },
-  '& > [data-md3-calendar]:not(:first-child) [data-calendar-previous-button]': { visibility: 'hidden' },
-  '& > [data-md3-calendar]:not(:last-child) [data-calendar-next-button]': { visibility: 'hidden' },
-  '&[data-dragging="true"]': { userSelect: 'none', cursor: 'grabbing' },
+  [`&.${rangeCalendarClasses.dragging}` as const]: { userSelect: 'none', cursor: 'grabbing' },
 } satisfies StyleObject;
 
 export const rangeCalendarRoot = css`

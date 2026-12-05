@@ -1,26 +1,61 @@
 import { css } from '@linaria/core';
+import { componentValue } from '../../styles/component-value';
 import type { StyleObject } from '../../styles/style-object.types';
 
 import { color, motion } from '../../styles/theme-tokens';
+import { buttonClasses } from './button.classes';
+import { buttonTokens } from './button.tokens';
+
+// Existing Toolbar/Snackbar compositions supply these colors, not hypothetical geometry channels.
+const contextualColors: ReadonlySet<string> = new Set([
+  buttonTokens.textColor,
+  buttonTokens.tonalContainerColor,
+  buttonTokens.tonalColor,
+  buttonTokens.tonalSelectedContainerColor,
+  buttonTokens.tonalSelectedColor,
+  buttonTokens.filledUnselectedContainerColor,
+  buttonTokens.filledUnselectedColor,
+  buttonTokens.disabledLabelColor,
+]);
+
+function buttonValue(names: readonly `--md-comp-${string}`[], fallback: string): string {
+  return componentValue(
+    names,
+    fallback,
+    names.filter((name) => contextualColors.has(name)),
+  );
+}
 
 const buttonRootStyles = {
-  '--_height': '40px',
-  '--_padding': '16px',
-  '--_icon': '20px',
-  '--_gap': '8px',
-  '--_outline-width': '1px',
-  '--_square': 'var(--md-sys-shape-corner-medium, 12px)',
-  '--_pressed': 'var(--md-sys-shape-corner-small, 8px)',
-  '--_radius': 'min(var(--md-sys-shape-corner-full, 9999px), calc(var(--_height) / 2))',
-  '--_font': 'var(--md-sys-typescale-label-large-font, Roboto, system-ui, sans-serif)',
-  '--_font-size': 'var(--md-sys-typescale-label-large-size, 0.875rem)',
-  '--_line': 'var(--md-sys-typescale-label-large-line-height, 1.25rem)',
-  '--_weight': 'var(--md-sys-typescale-label-large-weight, 500)',
-  '--_tracking': 'var(--md-sys-typescale-label-large-tracking, 0.00625rem)',
-  '--_bg': color('primary'),
-  '--_fg': color('onPrimary'),
-  '--_border': 'transparent',
-  '--_elevation': 'none',
+  '--_height': buttonValue([buttonTokens.height], '40px'),
+  '--_padding': buttonValue([buttonTokens.paddingInline], '16px'),
+  '--_icon': buttonValue([buttonTokens.iconSize], '20px'),
+  '--_gap': buttonValue([buttonTokens.contentGap], '8px'),
+  '--_outline-width': buttonValue([buttonTokens.outlineWidth], '1px'),
+  '--_square': buttonValue([buttonTokens.squareShape], 'var(--md-sys-shape-corner-medium, 12px)'),
+  '--_pressed': buttonValue(
+    [buttonTokens.pressedShape, buttonTokens.containerShape],
+    'var(--md-sys-shape-corner-small, 8px)',
+  ),
+  '--_radius': buttonValue(
+    [buttonTokens.containerShape],
+    'min(var(--md-sys-shape-corner-full, 9999px), calc(var(--_height) / 2))',
+  ),
+  '--_font': buttonValue(
+    [buttonTokens.labelFontFamily],
+    'var(--md-sys-typescale-label-large-font, Roboto, system-ui, sans-serif)',
+  ),
+  '--_font-size': buttonValue([buttonTokens.labelFontSize], 'var(--md-sys-typescale-label-large-size, 0.875rem)'),
+  '--_line': buttonValue([buttonTokens.labelLineHeight], 'var(--md-sys-typescale-label-large-line-height, 1.25rem)'),
+  '--_weight': buttonValue([buttonTokens.labelFontWeight], 'var(--md-sys-typescale-label-large-weight, 500)'),
+  '--_tracking': buttonValue(
+    [buttonTokens.labelLetterSpacing],
+    'var(--md-sys-typescale-label-large-tracking, 0.00625rem)',
+  ),
+  '--_bg': buttonValue([buttonTokens.containerColor], color('primary')),
+  '--_fg': buttonValue([buttonTokens.labelColor], color('onPrimary')),
+  '--_border': buttonValue([buttonTokens.outlineColor], 'transparent'),
+  '--_elevation': buttonValue([buttonTokens.elevation], 'none'),
   'position': 'relative',
   'display': 'inline-flex',
   'alignItems': 'center',
@@ -28,7 +63,7 @@ const buttonRootStyles = {
   'boxSizing': 'border-box',
   'verticalAlign': 'middle',
   'isolation': 'isolate',
-  'minInlineSize': '48px',
+  'minInlineSize': buttonValue([buttonTokens.minWidth], '48px'),
   'blockSize': 'var(--_height)',
   'paddingBlock': 0,
   'paddingInline': 'var(--_padding)',
@@ -51,8 +86,8 @@ const buttonRootStyles = {
   'touchAction': 'manipulation',
   'WebkitTapHighlightColor': 'transparent',
   'transition': `border-radius ${motion('spatial')}, box-shadow ${motion('effects')}`,
-  "&[data-full-width='true']": { inlineSize: '100%' },
-  "&[data-loading='true'] > [data-md3-icon], &[data-loading='true'] > span:not([data-md3-button-loading]):not([aria-hidden])":
+  [`&.${buttonClasses.fullWidth}` as const]: { inlineSize: '100%' },
+  [`&.${buttonClasses.loading} > .${buttonClasses.startIcon}, &.${buttonClasses.loading} > .${buttonClasses.endIcon}, &.${buttonClasses.loading} > .${buttonClasses.label}` as const]:
     { opacity: 0 },
   '&::before': {
     content: "''",
@@ -71,53 +106,62 @@ const buttonRootStyles = {
     insetInline: 0,
     insetBlock: 'min(0px, calc((100% - 48px) / 2))',
   },
-  "&[data-shape='square']": {
-    '--_radius': 'var(--_square)',
+  [`&.${buttonClasses.square}` as const]: {
+    '--_radius': buttonValue([buttonTokens.containerShape], 'var(--_square)'),
   },
-  "&[aria-pressed='true'][data-shape='round']": {
-    '--_radius': 'var(--_square)',
+  [`&.${buttonClasses.selected}.${buttonClasses.round}` as const]: {
+    '--_radius': buttonValue([buttonTokens.containerShape], 'var(--_square)'),
   },
-  "&[aria-pressed='true'][data-shape='square']": {
-    '--_radius': 'min(var(--md-sys-shape-corner-full, 9999px), calc(var(--_height) / 2))',
+  [`&.${buttonClasses.selected}.${buttonClasses.square}` as const]: {
+    '--_radius': buttonValue(
+      [buttonTokens.containerShape],
+      'min(var(--md-sys-shape-corner-full, 9999px), calc(var(--_height) / 2))',
+    ),
   },
-  "&[data-variant='tonal']": {
-    '--_bg': `var(--md-comp-button-tonal-container-color, ${color('secondaryContainer')})`,
-    '--_fg': `var(--md-comp-button-tonal-color, ${color('onSecondaryContainer')})`,
+  [`&.${buttonClasses.tonal}` as const]: {
+    '--_bg': buttonValue([buttonTokens.tonalContainerColor, buttonTokens.containerColor], color('secondaryContainer')),
+    '--_fg': buttonValue([buttonTokens.tonalColor, buttonTokens.labelColor], color('onSecondaryContainer')),
   },
-  "&[data-variant='outlined']": {
-    '--_bg': 'transparent',
-    '--_fg': color('onSurfaceVariant'),
-    '--_border': color('outlineVariant'),
+  [`&.${buttonClasses.outlined}` as const]: {
+    '--_bg': buttonValue([buttonTokens.containerColor], 'transparent'),
+    '--_fg': buttonValue([buttonTokens.labelColor], color('onSurfaceVariant')),
+    '--_border': buttonValue([buttonTokens.outlineColor], color('outlineVariant')),
   },
-  "&[data-variant='text']": {
-    '--_bg': 'transparent',
-    '--_fg': `var(--md-comp-button-text-color, ${color('primary')})`,
+  [`&.${buttonClasses.text}` as const]: {
+    '--_bg': buttonValue([buttonTokens.containerColor], 'transparent'),
+    '--_fg': buttonValue([buttonTokens.textColor, buttonTokens.labelColor], color('primary')),
   },
-  "&[data-variant='elevated']": {
-    '--_bg': color('surfaceContainerLow'),
-    '--_fg': color('primary'),
-    '--_elevation': `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 1px 3px color-mix(in srgb, ${color('shadow')} 15%, transparent)`,
+  [`&.${buttonClasses.elevated}` as const]: {
+    '--_bg': buttonValue([buttonTokens.containerColor], color('surfaceContainerLow')),
+    '--_fg': buttonValue([buttonTokens.labelColor], color('primary')),
+    '--_elevation': buttonValue(
+      [buttonTokens.elevation],
+      `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 1px 3px color-mix(in srgb, ${color('shadow')} 15%, transparent)`,
+    ),
   },
-  "&[data-variant='filled'][aria-pressed='false']": {
-    '--_bg': `var(--md-comp-button-filled-unselected-container-color, ${color('surfaceContainer')})`,
-    '--_fg': `var(--md-comp-button-filled-unselected-color, ${color('onSurfaceVariant')})`,
+  [`&.${buttonClasses.filled}:where(.${buttonClasses.unselected})` as const]: {
+    '--_bg': buttonValue(
+      [buttonTokens.filledUnselectedContainerColor, buttonTokens.containerColor],
+      color('surfaceContainer'),
+    ),
+    '--_fg': buttonValue([buttonTokens.filledUnselectedColor, buttonTokens.labelColor], color('onSurfaceVariant')),
   },
-  "&[data-variant='tonal'][aria-pressed='true']": {
-    '--_bg': `var(--md-comp-button-tonal-selected-container-color, ${color('secondary')})`,
-    '--_fg': `var(--md-comp-button-tonal-selected-color, ${color('onSecondary')})`,
+  [`&.${buttonClasses.tonal}:where(.${buttonClasses.selected})` as const]: {
+    '--_bg': buttonValue([buttonTokens.tonalSelectedContainerColor, buttonTokens.containerColor], color('secondary')),
+    '--_fg': buttonValue([buttonTokens.tonalSelectedColor, buttonTokens.labelColor], color('onSecondary')),
   },
-  "&[data-variant='elevated'][aria-pressed='true']": {
-    '--_bg': color('primary'),
-    '--_fg': color('onPrimary'),
+  [`&.${buttonClasses.elevated}:where(.${buttonClasses.selected})` as const]: {
+    '--_bg': buttonValue([buttonTokens.containerColor], color('primary')),
+    '--_fg': buttonValue([buttonTokens.labelColor], color('onPrimary')),
   },
-  "&[data-variant='outlined'][aria-pressed='true']": {
-    '--_bg': color('inverseSurface'),
-    '--_fg': color('inverseOnSurface'),
-    '--_border': 'transparent',
+  [`&.${buttonClasses.outlined}:where(.${buttonClasses.selected})` as const]: {
+    '--_bg': buttonValue([buttonTokens.containerColor], color('inverseSurface')),
+    '--_fg': buttonValue([buttonTokens.labelColor], color('inverseOnSurface')),
+    '--_border': buttonValue([buttonTokens.outlineColor], 'transparent'),
   },
   '&:focus-visible': {
-    outline: `3px solid ${color('secondary')}`,
-    outlineOffset: '3px',
+    outline: `${buttonValue([buttonTokens.focusIndicatorWidth], '3px')} solid ${buttonValue([buttonTokens.focusIndicatorColor], color('secondary'))}`,
+    outlineOffset: buttonValue([buttonTokens.focusIndicatorOffset], '3px'),
   },
   '&:focus-visible::before': {
     opacity: 0.1,
@@ -129,22 +173,34 @@ const buttonRootStyles = {
     opacity: 0.1,
   },
   "&:disabled, &[aria-disabled='true']": {
-    '--_bg': `color-mix(in srgb, ${color('onSurface')} 10%, transparent)`,
-    '--_fg': `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
-    '--_border': 'transparent',
-    '--_elevation': 'none',
+    '--_bg': buttonValue(
+      [buttonTokens.disabledContainerColor, buttonTokens.containerColor],
+      `color-mix(in srgb, ${color('onSurface')} 10%, transparent)`,
+    ),
+    '--_fg': buttonValue(
+      [buttonTokens.disabledLabelColor, buttonTokens.labelColor],
+      `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
+    ),
+    '--_border': buttonValue([buttonTokens.disabledOutlineColor, buttonTokens.outlineColor], 'transparent'),
+    '--_elevation': buttonValue([buttonTokens.elevation], 'none'),
     'cursor': 'default',
   },
-  "&:disabled[data-variant='text'], &:disabled[data-variant='outlined'], &[aria-disabled='true'][data-variant='text'], &[aria-disabled='true'][data-variant='outlined']":
+  [`&:disabled.${buttonClasses.text}, &:disabled.${buttonClasses.outlined}, &[aria-disabled='true'].${buttonClasses.text}, &[aria-disabled='true'].${buttonClasses.outlined}` as const]:
     {
-      '--_bg': 'transparent',
+      '--_bg': buttonValue([buttonTokens.disabledContainerColor, buttonTokens.containerColor], 'transparent'),
     },
-  "&:disabled[data-variant='outlined'], &[aria-disabled='true'][data-variant='outlined']": {
-    '--_border': `color-mix(in srgb, ${color('onSurface')} 10%, transparent)`,
+  [`&:disabled.${buttonClasses.outlined}, &[aria-disabled='true'].${buttonClasses.outlined}` as const]: {
+    '--_border': buttonValue(
+      [buttonTokens.disabledOutlineColor, buttonTokens.outlineColor],
+      `color-mix(in srgb, ${color('onSurface')} 10%, transparent)`,
+    ),
   },
   '@media (hover: hover)': {
-    "&[data-variant='elevated']:hover:not(:disabled):not([aria-disabled='true'])": {
-      '--_elevation': `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 2px 6px color-mix(in srgb, ${color('shadow')} 15%, transparent)`,
+    [`&.${buttonClasses.elevated}:hover:not(:disabled):not([aria-disabled='true'])` as const]: {
+      '--_elevation': buttonValue(
+        [buttonTokens.elevation],
+        `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 2px 6px color-mix(in srgb, ${color('shadow')} 15%, transparent)`,
+      ),
     },
     "&:hover:not(:disabled):not([aria-disabled='true']):not(:focus-visible)::before": {
       opacity: 0.08,
@@ -153,48 +209,78 @@ const buttonRootStyles = {
       opacity: 0.1,
     },
   },
-  "&[data-size='extraSmall']": {
-    '--_height': '32px',
+  [`&.${buttonClasses.sizeExtraSmall}` as const]: {
+    '--_height': buttonValue([buttonTokens.height], '32px'),
   },
-  "&[data-size='medium']": {
-    '--_height': '56px',
-    '--_padding': '24px',
-    '--_icon': '24px',
-    '--_square': 'var(--md-sys-shape-corner-large, 16px)',
-    '--_pressed': 'var(--md-sys-shape-corner-medium, 12px)',
-    '--_font': 'var(--md-sys-typescale-title-medium-font, Roboto, system-ui, sans-serif)',
-    '--_font-size': 'var(--md-sys-typescale-title-medium-size, 1rem)',
-    '--_line': 'var(--md-sys-typescale-title-medium-line-height, 1.5rem)',
-    '--_weight': 'var(--md-sys-typescale-title-medium-weight, 500)',
-    '--_tracking': 'var(--md-sys-typescale-title-medium-tracking, 0.0125rem)',
+  [`&.${buttonClasses.sizeMedium}` as const]: {
+    '--_height': buttonValue([buttonTokens.height], '56px'),
+    '--_padding': buttonValue([buttonTokens.paddingInline], '24px'),
+    '--_icon': buttonValue([buttonTokens.iconSize], '24px'),
+    '--_square': buttonValue([buttonTokens.squareShape], 'var(--md-sys-shape-corner-large, 16px)'),
+    '--_pressed': buttonValue(
+      [buttonTokens.pressedShape, buttonTokens.containerShape],
+      'var(--md-sys-shape-corner-medium, 12px)',
+    ),
+    '--_font': buttonValue(
+      [buttonTokens.labelFontFamily],
+      'var(--md-sys-typescale-title-medium-font, Roboto, system-ui, sans-serif)',
+    ),
+    '--_font-size': buttonValue([buttonTokens.labelFontSize], 'var(--md-sys-typescale-title-medium-size, 1rem)'),
+    '--_line': buttonValue([buttonTokens.labelLineHeight], 'var(--md-sys-typescale-title-medium-line-height, 1.5rem)'),
+    '--_weight': buttonValue([buttonTokens.labelFontWeight], 'var(--md-sys-typescale-title-medium-weight, 500)'),
+    '--_tracking': buttonValue(
+      [buttonTokens.labelLetterSpacing],
+      'var(--md-sys-typescale-title-medium-tracking, 0.0125rem)',
+    ),
   },
-  "&[data-size='large']": {
-    '--_height': '96px',
-    '--_padding': '48px',
-    '--_icon': '32px',
-    '--_gap': '12px',
-    '--_outline-width': '2px',
-    '--_square': 'var(--md-sys-shape-corner-extra-large, 28px)',
-    '--_pressed': 'var(--md-sys-shape-corner-large, 16px)',
-    '--_font': 'var(--md-sys-typescale-headline-small-font, Roboto, system-ui, sans-serif)',
-    '--_font-size': 'var(--md-sys-typescale-headline-small-size, 1.5rem)',
-    '--_line': 'var(--md-sys-typescale-headline-small-line-height, 2rem)',
-    '--_weight': 'var(--md-sys-typescale-headline-small-weight, 400)',
-    '--_tracking': 'var(--md-sys-typescale-headline-small-tracking, 0rem)',
+  [`&.${buttonClasses.sizeLarge}` as const]: {
+    '--_height': buttonValue([buttonTokens.height], '96px'),
+    '--_padding': buttonValue([buttonTokens.paddingInline], '48px'),
+    '--_icon': buttonValue([buttonTokens.iconSize], '32px'),
+    '--_gap': buttonValue([buttonTokens.contentGap], '12px'),
+    '--_outline-width': buttonValue([buttonTokens.outlineWidth], '2px'),
+    '--_square': buttonValue([buttonTokens.squareShape], 'var(--md-sys-shape-corner-extra-large, 28px)'),
+    '--_pressed': buttonValue(
+      [buttonTokens.pressedShape, buttonTokens.containerShape],
+      'var(--md-sys-shape-corner-large, 16px)',
+    ),
+    '--_font': buttonValue(
+      [buttonTokens.labelFontFamily],
+      'var(--md-sys-typescale-headline-small-font, Roboto, system-ui, sans-serif)',
+    ),
+    '--_font-size': buttonValue([buttonTokens.labelFontSize], 'var(--md-sys-typescale-headline-small-size, 1.5rem)'),
+    '--_line': buttonValue([buttonTokens.labelLineHeight], 'var(--md-sys-typescale-headline-small-line-height, 2rem)'),
+    '--_weight': buttonValue([buttonTokens.labelFontWeight], 'var(--md-sys-typescale-headline-small-weight, 400)'),
+    '--_tracking': buttonValue(
+      [buttonTokens.labelLetterSpacing],
+      'var(--md-sys-typescale-headline-small-tracking, 0rem)',
+    ),
   },
-  "&[data-size='extraLarge']": {
-    '--_height': '136px',
-    '--_padding': '64px',
-    '--_icon': '40px',
-    '--_gap': '16px',
-    '--_outline-width': '3px',
-    '--_square': 'var(--md-sys-shape-corner-extra-large, 28px)',
-    '--_pressed': 'var(--md-sys-shape-corner-large, 16px)',
-    '--_font': 'var(--md-sys-typescale-headline-large-font, Roboto, system-ui, sans-serif)',
-    '--_font-size': 'var(--md-sys-typescale-headline-large-size, 2rem)',
-    '--_line': 'var(--md-sys-typescale-headline-large-line-height, 2.5rem)',
-    '--_weight': 'var(--md-sys-typescale-headline-large-weight, 400)',
-    '--_tracking': 'var(--md-sys-typescale-headline-large-tracking, 0rem)',
+  [`&.${buttonClasses.sizeExtraLarge}` as const]: {
+    '--_height': buttonValue([buttonTokens.height], '136px'),
+    '--_padding': buttonValue([buttonTokens.paddingInline], '64px'),
+    '--_icon': buttonValue([buttonTokens.iconSize], '40px'),
+    '--_gap': buttonValue([buttonTokens.contentGap], '16px'),
+    '--_outline-width': buttonValue([buttonTokens.outlineWidth], '3px'),
+    '--_square': buttonValue([buttonTokens.squareShape], 'var(--md-sys-shape-corner-extra-large, 28px)'),
+    '--_pressed': buttonValue(
+      [buttonTokens.pressedShape, buttonTokens.containerShape],
+      'var(--md-sys-shape-corner-large, 16px)',
+    ),
+    '--_font': buttonValue(
+      [buttonTokens.labelFontFamily],
+      'var(--md-sys-typescale-headline-large-font, Roboto, system-ui, sans-serif)',
+    ),
+    '--_font-size': buttonValue([buttonTokens.labelFontSize], 'var(--md-sys-typescale-headline-large-size, 2rem)'),
+    '--_line': buttonValue(
+      [buttonTokens.labelLineHeight],
+      'var(--md-sys-typescale-headline-large-line-height, 2.5rem)',
+    ),
+    '--_weight': buttonValue([buttonTokens.labelFontWeight], 'var(--md-sys-typescale-headline-large-weight, 400)'),
+    '--_tracking': buttonValue(
+      [buttonTokens.labelLetterSpacing],
+      'var(--md-sys-typescale-headline-large-tracking, 0rem)',
+    ),
   },
   '@media (prefers-reduced-motion: reduce)': {
     '&, &::before': {
@@ -212,7 +298,7 @@ const buttonRootStyles = {
     '&:focus-visible': {
       outlineColor: 'Highlight',
     },
-    "&[aria-pressed='true']:not(:disabled):not([aria-disabled='true'])": {
+    [`&.${buttonClasses.selected}:not(:disabled):not([aria-disabled='true'])` as const]: {
       // These paired system colors already honor the user's palette; UA text backplates can obscure nested labels.
       forcedColorAdjust: 'none',
       background: 'Highlight',

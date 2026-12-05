@@ -61,7 +61,7 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { Tabs, BaseTabs, registerSlotComponent } = await import(pathToFileURL(runtimePath));
+const { Tabs, tabsClasses, tabsTokens, BaseTabs, registerSlotComponent } = await import(pathToFileURL(runtimePath));
 const children = (prefix = 'travel', firstBody = 'Flights panel') => [
   createElement(
     BaseTabs.List,
@@ -84,6 +84,9 @@ test('TS-G1/L1/S1 default root preserves one grouping wrapper, child order and B
   assert.equal((html.match(/data-md3-tabs=""/g) ?? []).length, 1);
   assert.match(rootTag(html), /data-variant="primary"/);
   assert.match(rootTag(html), /data-orientation="horizontal"/);
+  assert.match(rootTag(html), new RegExp(`class="[^"]*\\b${tabsClasses.root}\\b`));
+  assert.match(rootTag(html), new RegExp(`class="[^"]*\\b${tabsClasses.primary}\\b`));
+  assert.doesNotMatch(rootTag(html), new RegExp(`\\b${tabsClasses.secondary}\\b`));
   assert.match(html, /<span hidden=""><\/span><div[^>]*id="travel-list"/);
   assert.match(tagById(html, 'travel-flights'), /role="tab"/);
   assert.match(tagById(html, 'travel-flights'), /aria-selected="true"/);
@@ -168,12 +171,42 @@ test('TS-I1/X1 forwarding and registered root replacements retain native handler
     native.onKeyDown(event);
     assert.match(html, /^<section /);
     assert.match(rootTag(html), /data-native-decoration="kept"/);
+    assert.ok(native.className.split(/\s+/).includes(tabsClasses.root));
+    assert.ok(native.className.split(/\s+/).includes(tabsClasses.primary));
     assert.equal((html.match(/role="tablist"/g) ?? []).length, 1);
     assert.match(tagById(html, 'travel-flights'), /aria-selected="true"/);
     assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
   }
 
   assert.equal(events.length, 2);
+});
+
+test('TABS-CSS-02/04/07 literal classes and tokens reach the native root with local overrides intact', () => {
+  for (const variant of ['primary', 'secondary']) {
+    const html = render({
+      variant,
+      slots: { root: 'section' },
+      slotProps: {
+        root: {
+          className: 'consumer-tabs',
+          style: { [tabsTokens.indicatorHeight]: '5px', [tabsTokens.activeColor]: 'rebeccapurple', minInlineSize: 17 },
+        },
+      },
+    });
+    const root = rootTag(html);
+    const classes = root.match(/class="([^"]+)"/)[1].split(/\s+/);
+
+    assert.match(html, /^<section /);
+    assert.ok(classes.includes(tabsClasses.root));
+    assert.ok(classes.includes(tabsClasses[variant]));
+    assert.ok(classes.includes('consumer-tabs'));
+    assert.ok(!classes.includes(tabsClasses[variant === 'primary' ? 'secondary' : 'primary']));
+    assert.match(root, new RegExp(`${tabsTokens.indicatorHeight}:5px`));
+    assert.match(root, new RegExp(`${tabsTokens.activeColor}:rebeccapurple`));
+    assert.match(root, /min-inline-size:17px/);
+    assert.doesNotMatch(root, /role="tablist"/);
+    assert.equal((html.match(/data-md3-tabs=""/g) ?? []).length, 1);
+  }
 });
 
 test('TS-S1/X1 nested roots retain independent controlled selection and presentation', () => {

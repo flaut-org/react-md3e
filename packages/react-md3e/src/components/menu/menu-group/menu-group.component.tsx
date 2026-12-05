@@ -7,12 +7,16 @@ import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { menuItemBody } from '../../menu-item-content/menu-item-content.styles';
 import { menuGroup, menuGroupLabel } from '../menu.styles';
 import type { MenuGroupOwnerState, MenuGroupProps } from '../menu.types';
+import { menuGroupClasses } from './menu-group.classes';
 
 export function MenuGroup({ label, children, slots, slotProps }: MenuGroupProps) {
   const ownerState: MenuGroupOwnerState = { label, children };
-  const rootProps = mergeSlotProps<'div'>({ className: menuGroup }, resolveSlotProps(slotProps?.root, ownerState));
+  const rootProps = mergeSlotProps<'div'>(
+    { className: `${menuGroupClasses.root} ${menuGroup}` },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
   const labelProps = mergeSlotProps<'div'>(
-    { className: menuGroupLabel },
+    { className: `${menuGroupClasses.label} ${menuGroupLabel}` },
     resolveSlotProps(slotProps?.label, ownerState),
   );
 

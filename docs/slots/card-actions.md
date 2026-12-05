@@ -61,3 +61,37 @@ item wrapper, inferred custom-component API or Figma parity claim. Browser dimen
 images, built CSS/RSC/streaming and independent QA require parent integration verification. Focused
 source types/SSR/composition evidence is recorded under
 `test-results/ui-review/all-slots-2026-12-02/card-actions/`.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import the readonly `cardActionsClasses` / `CardActionsClassKey`
+and `cardActionsTokens` / `CardActionsTokenKey` from `/card` or the package root.
+
+| Key              | Stable class                      | Target and purpose                                                                                               |
+| ---------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `root`           | `md3e-CardActions-root`           | Actual native wrapping action container, including replacement roots; private and consumer classes merge.        |
+| `disableSpacing` | `md3e-CardActions-disableSpacing` | Same root only when `disableSpacing` is true; defaults the inter-action gap to zero, preserving token overrides. |
+
+| Token key        | CSS custom property                      | Target and fallback                                                                            |
+| ---------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `padding`        | `--md-comp-card-actions-padding`         | Root padding shorthand; `16px`. Accepts ordinary CSS padding values.                           |
+| `gap`            | `--md-comp-card-actions-gap`             | Root wrapping flex gap in both spacing states; `8px`, or `0px` while `disableSpacing` is true. |
+| `alignItems`     | `--md-comp-card-actions-align-items`     | Root cross-axis alignment; `center`.                                                           |
+| `justifyContent` | `--md-comp-card-actions-justify-content` | Root main-axis alignment; `flex-end`, which remains trailing in RTL.                           |
+
+Tokens are consumed through `var()` fallbacks, never assigned as library defaults. Set them on the
+root via `slotProps.root.style`/class or on a physical ancestor such as Card or ThemeProvider;
+nested CardActions inherit them unless a nearer consumer scope overrides them. CardActions owns no
+portal and does not copy styles to unrelated elements. Children retain their own component styling.
+`disableSpacing` changes only the gap fallback to zero; a supplied gap token remains effective in
+both spacing states. Ordinary application classes may override library declarations through the
+documented layer ordering. Alignment, spacing and padding do not add wrappers, roles, tab stops or
+action behavior.
+
+The compatibility data markers are retained but are not consumer structural selectors. Use the
+stable state class rather than `data-disable-spacing`. This intentionally exposes the existing
+MD3 gap behavior rather than MUI's per-child margin implementation.
+<!-- customization-contract:end -->

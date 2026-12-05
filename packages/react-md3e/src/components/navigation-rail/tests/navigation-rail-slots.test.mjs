@@ -66,9 +66,16 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { NavigationRail, Button, navigationPanelDirection, registerSlotComponent, renderSlotElement } = await import(
-  pathToFileURL(runtimePath)
-);
+const {
+  NavigationRail,
+  navigationRailClasses,
+  navigationRailTokens,
+  navigationAnatomyClasses,
+  Button,
+  navigationPanelDirection,
+  registerSlotComponent,
+  renderSlotElement,
+} = await import(pathToFileURL(runtimePath));
 const namedRoot = { 'aria-label': 'Primary destinations' };
 const render = (props = {}) =>
   renderToStaticMarkup(createElement(NavigationRail, { slotProps: { root: namedRoot }, ...props }, 'Destinations'));
@@ -103,6 +110,40 @@ test('NR-S01/02/06 standard default retains one named landmark, optional parts a
   assert.equal((html.match(/<div\b/g) ?? []).length, 3);
   assert.doesNotMatch(render(), /data-md3-navigation-header|data-md3-navigation-footer/);
   assert.doesNotMatch(html, /tabindex=|ownerState=|slots=|slotProps=/);
+
+  for (const part of ['root', 'header', 'items', 'footer']) {
+    assert.match(html, new RegExp(`class="[^"]*${navigationRailClasses[part]}[^"]*"`));
+  }
+});
+
+test('NR-C01/02 resolved presentation classes and authored token styles reach only the existing native root', () => {
+  const root = nativeRoot({
+    expanded: true,
+    hideWhenCollapsed: true,
+    alignment: 'center',
+    indicator: 'fullWidth',
+    slotProps: {
+      root: { ...namedRoot, style: { [navigationRailTokens.expandedWidth]: '300px', '--consumer-rail-gap': '9px' } },
+    },
+  });
+
+  for (const key of [
+    'root',
+    'standard',
+    'expressive',
+    'expanded',
+    'hideWhenCollapsed',
+    'alignmentCenter',
+    'indicatorFullWidth',
+  ]) {
+    assert.ok(root.props.className.split(' ').includes(navigationRailClasses[key]));
+  }
+
+  assert.equal(root.props.style[navigationRailTokens.expandedWidth], '300px');
+  assert.equal(root.props.style['--consumer-rail-gap'], '9px');
+  assert.equal(root.props.className.includes(navigationRailClasses.collapsed), false);
+  assert.equal(root.type, 'nav');
+  assert.equal(root.props.children.filter(Boolean).length, 1);
 });
 
 test('NR-S02/05/06 native slot attrs merge while role, family and presentation remain owned', () => {
@@ -140,7 +181,15 @@ test('NR-S02/05/06 native slot attrs merge while role, family and presentation r
       .match(/^<aside class="([^"]+)"/)?.[1]
       .split(' ')
       .sort(),
-    ['consumer-root', 'source-navigationRail', 'source-navigationRoot'],
+    [
+      'consumer-root',
+      'source-navigationRail',
+      'source-navigationRoot',
+      navigationAnatomyClasses.root,
+      ...['root', 'standard', 'baseline', 'collapsed', 'alignmentStart', 'indicatorContent'].map(
+        (key) => navigationRailClasses[key],
+      ),
+    ].sort(),
   );
   assert.match(html, /id="primary"/);
   assert.match(html, /dir="rtl"/);
@@ -153,7 +202,7 @@ test('NR-S02/05/06 native slot attrs merge while role, family and presentation r
       .match(/<header class="([^"]+)"/)?.[1]
       .split(' ')
       .sort(),
-    ['consumer-header', 'source-navigationHeader'],
+    ['consumer-header', 'source-navigationHeader', navigationRailClasses.header].sort(),
   );
   assert.match(html, /<section[^>]*id="items"[^>]*style="gap:8px"/);
   assert.deepEqual(
@@ -161,7 +210,7 @@ test('NR-S02/05/06 native slot attrs merge while role, family and presentation r
       .match(/<footer class="([^"]+)"/)?.[1]
       .split(' ')
       .sort(),
-    ['consumer-footer', 'source-navigationFooter'],
+    ['consumer-footer', 'source-navigationFooter', navigationRailClasses.footer].sort(),
   );
   assert.doesNotMatch(html, /wrong|presentation/);
   assert.doesNotMatch(render({ id: 'old-id', dir: 'rtl', className: 'old-class' }), /old-id|old-class|dir=/);
@@ -322,6 +371,10 @@ test('NR-S04/06/07 modal callbacks and options are handed to the existing panel 
   assert.equal(panel.props.disableEscapeKeyDown, true);
   assert.equal(panel.props.keepMounted, true);
   assert.equal(panel.props.slotProps.paper.id, 'paper');
+  assert.equal(panel.props.classNames, navigationRailClasses);
+  assert.ok(panel.props.slotProps.paper.className.includes('source-navigationRailPaper'));
+  assert.ok(panel.props.slotProps.portal.className.includes('source-navigationRailPortal'));
+  assert.ok(panel.props.slotProps.backdrop.className.includes('source-navigationRailBackdrop'));
   assert.equal(panel.props.children.props['data-expanded'], true);
   assert.equal(states.length, 8);
 });
@@ -365,5 +418,6 @@ test('NR-S05/06 actual Base UI Drawer trigger receives strict own-only Button na
   assert.match(button, /data-own-button=""/);
   assert.match(button, /data-trigger="rail"/);
   assert.match(button, /trigger-class/);
+  assert.match(button, new RegExp(navigationRailClasses.trigger));
   assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
 });

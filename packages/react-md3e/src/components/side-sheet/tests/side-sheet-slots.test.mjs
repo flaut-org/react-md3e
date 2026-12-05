@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SideSheet, Button } from '@flaut-travel/react-md3e';
+import { sideSheetClasses } from '@flaut-travel/react-md3e/side-sheet';
 
 const { sideSheetSlotProps } = await import(
   new URL('../../../../dist/node/components/side-sheet/side-sheet.helpers.js', import.meta.url)
@@ -16,6 +17,11 @@ const { SheetPanel } = await import(
 const { registerSlotComponent } = await import(
   new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
 );
+const { renderSheetCloseButton } = await import(
+  new URL('../../../../dist/node/components/sheet/sheet-panel/sheet-panel.helpers.js', import.meta.url)
+);
+
+const classNames = { ...sideSheetClasses, dragHandle: '', dragHandleIndicator: '' };
 
 const state = {
   open: true,
@@ -53,6 +59,7 @@ test('SS-I1/X2 real Drawer trigger routes native props to an own-only Button wit
 
   assert.match(html, /<button\b[^>]*id="options-toggle"/);
   assert.match(html, /class="[^"]*consumer-trigger[^"]*"/);
+  assert.match(html, new RegExp(`<button\\b[^>]*class="[^"]*${sideSheetClasses.trigger}[^"]*"`));
   assert.match(html, /data-trigger="native"/);
   assert.match(html, /aria-haspopup="dialog"/);
   assert.match(html, /Open options/);
@@ -91,6 +98,10 @@ test('SS-L1/X1 standard root and docked aliases retain one native host and rejec
 
   assert.equal(classes.filter((name) => name === 'root-class').length, 1);
   assert.equal(classes.filter((name) => name === 'docked-class').length, 1);
+  assert.ok(classes.includes(sideSheetClasses.root));
+  assert.ok(classes.includes(sideSheetClasses.docked));
+  assert.ok(classes.includes(sideSheetClasses.standard));
+  assert.ok(!classes.includes(sideSheetClasses.portal));
   assert.match(html, /dir="rtl"/);
   assert.doesNotMatch(html, /legacy-id|legacy-class|role="dialog"|ownerState=|slotProps=|slots=/);
   assert.throws(() => sheetRootSlot({ root: 'div', docked: 'section' }, false), /same component/);
@@ -173,7 +184,12 @@ test('SS-G1 nested paper direction resolves logical placement after callbacks in
         original,
       );
       const layout = resolveSheetLayout(resolved, original, { logicalAnchor: anchor, inheritedDirection: 'ltr' });
-      const panel = SheetPanel({ ownerState: layout.ownerState, slotProps: resolved, direction: layout.direction });
+      const panel = SheetPanel({
+        ownerState: layout.ownerState,
+        slotProps: resolved,
+        direction: layout.direction,
+        classNames,
+      });
 
       assert.equal(calls, 1);
       assert.equal(layout.direction, dir);
@@ -182,6 +198,9 @@ test('SS-G1 nested paper direction resolves logical placement after callbacks in
       assert.equal(panel.props.dir, dir);
       assert.equal(panel.props.role, variant === 'modal' ? 'dialog' : 'complementary');
       assert.equal(panel.props['aria-modal'], variant === 'modal' ? true : undefined);
+      assert.ok(panel.props.className.includes(sideSheetClasses.paper));
+      assert.ok(panel.props.className.includes(sideSheetClasses[variant]));
+      assert.ok(panel.props.className.includes(sideSheetClasses[edge]));
     }
   }
 });
@@ -239,10 +258,11 @@ test('SS-X1/X2 named paper protects primitive semantics and preserves measured c
     ),
     state,
   );
-  const panel = SheetPanel({ ownerState: state, slots: { paper: Paper }, slotProps: resolved });
+  const panel = SheetPanel({ ownerState: state, slots: { paper: Paper }, slotProps: resolved, classNames });
   const native = panel.props.render({
     children: 'Native panel children',
     style: { 'animationName': 'none', '--drawer-swipe-movement-x': '12px' },
+    className: `${panel.props.className} primitive-popup`,
     id: 'options-paper',
   });
 
@@ -253,7 +273,88 @@ test('SS-X1/X2 named paper protects primitive semantics and preserves measured c
   assert.equal(native.props.slotProps.root.style.animationName, 'none');
   assert.equal(native.props.slotProps.root.style['--drawer-swipe-movement-x'], '12px');
   assert.equal(native.props.children, 'Native panel children');
+  assert.ok(native.props.slotProps.root.className.includes(sideSheetClasses.paper));
+  assert.ok(native.props.slotProps.root.className.includes(sideSheetClasses.right));
   assert.throws(() => render({ slotProps: {} }), /slotProps.paper/);
   assert.throws(() => render({ slotProps: { paper: { 'aria-label': ' ' } } }), /non-empty/);
   assert.throws(() => render({ slotProps: undefined }), /slotProps.paper/);
+});
+
+test('SS-CSS-02 native replacement parts receive semantic hooks without creating absent anatomy', () => {
+  for (const decorated of [false, true]) {
+    const ownerState = {
+      ...state,
+      showCloseButton: decorated,
+      header: decorated ? 'Options header' : null,
+      actions: decorated ? 'Options actions' : null,
+    };
+    const slots = decorated ? { header: 'header', headerContent: 'span', content: 'main', actions: 'footer' } : {};
+    const resolved = resolveSheetSlotProps(
+      { ...named, content: { className: 'consumer-content' }, headerContent: { className: 'consumer-heading' } },
+      ownerState,
+    );
+    const panel = SheetPanel({ ownerState, slots, slotProps: resolved, classNames });
+    const [handle, header, content, actions] = panel.props.children;
+
+    assert.equal(Boolean(handle), false);
+    assert.equal(Boolean(header), decorated);
+    assert.equal(Boolean(actions), decorated);
+    assert.ok(content.props.className.includes(sideSheetClasses.content));
+    assert.ok(content.props.className.includes('consumer-content'));
+
+    if (decorated) {
+      assert.equal(header.type, 'header');
+      assert.ok(header.props.className.includes(sideSheetClasses.header));
+      assert.equal(header.props.children[0].type, 'span');
+      assert.ok(header.props.children[0].props.className.includes(sideSheetClasses.headerContent));
+      assert.ok(header.props.children[0].props.className.includes('consumer-heading'));
+      assert.equal(actions.type, 'footer');
+      assert.ok(actions.props.className.includes(sideSheetClasses.actions));
+
+      const native = content.props.render({ className: content.props.className, children: 'Controls' });
+
+      assert.equal(native.type, 'main');
+      assert.ok(native.props.className.includes(sideSheetClasses.content));
+    }
+  }
+});
+
+test('SS-CSS-02/06 default and replacement close roots preserve native hooks, refs, glyph and cancellation', () => {
+  const ForwardedClose = (props) => createElement('button', { ...props, 'data-forwarded-close': '' });
+
+  for (const root of [undefined, 'button', ForwardedClose]) {
+    const calls = [];
+    const slotProps = resolveSheetSlotProps(
+      {
+        ...named,
+        closeButton: {
+          type: 'submit',
+          ref: () => () => calls.push('cleanup'),
+          onClick: (event) => {
+            calls.push('consumer');
+            event.preventDefault();
+          },
+        },
+      },
+      state,
+    );
+    const close = renderSheetCloseButton(root ? { closeButton: root } : undefined, slotProps, 'Dismiss', classNames);
+    const button = close.props.render({ onClick: () => calls.push('primitive') });
+    const native = button.props.slotProps.root;
+    const cleanup = native.ref({ id: 'close-node' });
+    const html = renderToStaticMarkup(button);
+
+    native.onClick(new Event('click', { cancelable: true }));
+    cleanup();
+    assert.equal(native.type, 'button');
+    assert.equal(native['aria-label'], 'Dismiss');
+    assert.deepEqual(calls, ['consumer', 'cleanup']);
+    assert.match(html, new RegExp(`<button\\b[^>]*class="[^"]*${sideSheetClasses.closeButton}[^"]*"`));
+    assert.match(html, new RegExp(`<svg\\b[^>]*class="[^"]*${sideSheetClasses.closeIcon}[^"]*"`));
+    assert.match(html, /<button\b[^>]*type="button"/);
+    assert.match(html, /data-md3-icon-button-container=""/);
+    assert.match(html, /m6 6 12 12M6 18 18 6/);
+    assert.equal(button.props.children.props['aria-hidden'], true);
+    assert.equal(button.props.children.props.focusable, false);
+  }
 });

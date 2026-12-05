@@ -7,10 +7,31 @@ import { createSlotElement, registerSlotComponent } from '../../internal/slots/r
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { FabButton } from '../fab-button/fab-button.component';
 import { Menu } from '../menu/menu.component';
+import { fabMenuClasses } from './fab-menu.classes';
 import { fabMenuItems, indexFabMenuItems } from './fab-menu.helpers';
 import { mergeFabMenuPopupProps, resolveFabMenuSlots } from './fab-menu-slots';
 import { fabMenuRoot, fabMenuToggle, fabMenuIcons, fabMenuPopup } from './fab-menu.styles';
 import type { FabMenuOwnerState, FabMenuProps } from './fab-menu.types';
+
+const sizeClasses = {
+  regular: fabMenuClasses.sizeRegular,
+  medium: fabMenuClasses.sizeMedium,
+  large: fabMenuClasses.sizeLarge,
+} satisfies Record<FabMenuOwnerState['size'], string>;
+
+const colorClasses = {
+  primary: fabMenuClasses.colorPrimary,
+  secondary: fabMenuClasses.colorSecondary,
+  tertiary: fabMenuClasses.colorTertiary,
+} satisfies Record<FabMenuOwnerState['color'], string>;
+
+const itemCountClasses = [
+  fabMenuClasses.itemCount2,
+  fabMenuClasses.itemCount3,
+  fabMenuClasses.itemCount4,
+  fabMenuClasses.itemCount5,
+  fabMenuClasses.itemCount6,
+] as const;
 
 export function FabMenu({
   children,
@@ -50,6 +71,16 @@ export function FabMenu({
     open,
     itemCount: items.length,
   };
+  const stateClasses = [
+    sizeClasses[size],
+    colorClasses[color],
+    itemCountClasses[items.length - 2],
+    open ? fabMenuClasses.open : fabMenuClasses.closed,
+    lowered && fabMenuClasses.lowered,
+    disabled && fabMenuClasses.disabled,
+  ]
+    .filter(Boolean)
+    .join(' ');
   const selected = resolveFabMenuSlots(slots, slotProps, ownerState, menuProps);
   const { disableRipple: legacyDisableRipple, id: legacyFabId, ...legacyFabProps } = fabProps ?? {};
   const { disableRipple: selectedDisableRipple, id: selectedFabId, ...selectedFabProps } = selected.fab ?? {};
@@ -75,7 +106,7 @@ export function FabMenu({
     'aria-label': open ? closeLabel : label,
     'aria-labelledby': undefined,
     'aria-pressed': undefined,
-    'className': [fabMenuToggle, nativeFabProps.className].filter(Boolean).join(' '),
+    'className': [fabMenuToggle, fabMenuClasses.fab, stateClasses, nativeFabProps.className].filter(Boolean).join(' '),
     'data-md3-fab-menu-toggle': '',
     'data-fab-menu-color': color,
     'data-popup-open': open ? '' : undefined,
@@ -88,13 +119,13 @@ export function FabMenu({
   const content = createSlotElement(
     Icons,
     {
-      ...mergeSlotProps<'span'>({ className: fabMenuIcons }, selected.icons),
+      ...mergeSlotProps<'span'>({ className: `${fabMenuIcons} ${fabMenuClasses.icons}` }, selected.icons),
       ...(selected.icons?.tabIndex === undefined && Icons === 'span' ? {} : { tabIndex: -1 }),
     },
     createSlotElement(
       ActionIcon,
       {
-        ...selected.icon,
+        ...mergeSlotProps<'span'>({ className: fabMenuClasses.icon }, selected.icon),
         'data-fab-menu-icon': 'action',
         ...(selected.icon?.tabIndex === undefined && ActionIcon === 'span' ? {} : { tabIndex: -1 }),
       },
@@ -103,7 +134,7 @@ export function FabMenu({
     createSlotElement(
       OpenIcon,
       {
-        ...selected.openIcon,
+        ...mergeSlotProps<'svg'>({ className: fabMenuClasses.openIcon }, selected.openIcon),
         'data-fab-menu-icon': 'close',
         'viewBox': '0 0 24 24',
         'focusable': false,
@@ -117,7 +148,7 @@ export function FabMenu({
   return createSlotElement(
     Root,
     {
-      ...mergeSlotProps<'div'>({ className: fabMenuRoot }, selected.root),
+      ...mergeSlotProps<'div'>({ className: `${fabMenuRoot} ${fabMenuClasses.root} ${stateClasses}` }, selected.root),
       'data-md3-fab-menu': '',
       'data-fab-size': size,
       'data-open': open,
@@ -160,7 +191,7 @@ export function FabMenu({
         },
         paper: (state) => ({
           ...mergeFabMenuPopupProps(
-            { 'className': fabMenuPopup, 'aria-label': label },
+            { 'className': `${fabMenuPopup} ${stateClasses}`, 'aria-label': label },
             resolveSlotProps(selected.menuSlotProps.paper, state),
           ),
           'data-md3-fab-menu-popup': '',

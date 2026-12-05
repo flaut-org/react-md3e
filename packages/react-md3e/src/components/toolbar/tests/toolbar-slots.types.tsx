@@ -1,6 +1,8 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { Toolbar } from '../toolbar.component';
+import { toolbarClasses, toolbarTokens } from '..';
+import type { ToolbarClassKey, ToolbarTokenKey } from '..';
 import type {
   ToolbarOwnerState,
   ToolbarProps,
@@ -53,6 +55,38 @@ export const floatingSlots = (
 export const labelledBy = (
   <Toolbar keyboardNavigation={false} slotProps={{ root: { 'aria-labelledby': 'commands' } }} />
 );
+
+export const parts: ToolbarClassKey[] = ['root', 'controls', 'primaryAction', 'fab', 'withPrimary', 'dense'];
+export const controls: ToolbarTokenKey[] = [
+  'containerColor',
+  'containerSize',
+  'containerShadow',
+  'verticalExternalMargin',
+];
+export const customized = (
+  <Toolbar
+    dense
+    shape="rounded"
+    slotProps={{
+      root: {
+        'aria-label': 'Customized tools',
+        'className': toolbarClasses.root,
+        'style': { [toolbarTokens.containerSize]: '72px', [toolbarTokens.dockedContainerShape]: '19px' },
+      },
+      controls: { className: toolbarClasses.controls },
+      surface: { className: toolbarClasses.surface },
+    }}
+  />
+);
+
+// @ts-expect-error Toolbar owns no native ripple slot.
+export const invalidPart: ToolbarClassKey = 'ripple';
+// @ts-expect-error Unknown design-control keys are rejected.
+export const invalidToken: ToolbarTokenKey = 'arbitraryCss';
+// @ts-expect-error Semantic class identifiers are readonly.
+toolbarClasses.root = 'other';
+// @ts-expect-error Component token identifiers are readonly.
+toolbarTokens.containerSize = '--other';
 
 // @ts-expect-error A toolbar requires a named root slot.
 export const unnamed = <Toolbar />;

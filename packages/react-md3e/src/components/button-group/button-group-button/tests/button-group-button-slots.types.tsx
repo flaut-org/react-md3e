@@ -1,6 +1,11 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { ButtonGroupButton } from '../button-group-button.component';
+import { buttonGroupButtonClasses } from '../button-group-button.classes';
+import type { ButtonGroupButtonClassKey } from '../button-group-button.classes';
+import { buttonGroupButtonTokens } from '../button-group-button.tokens';
+import type { ButtonGroupButtonTokenKey } from '../button-group-button.tokens';
+import { buttonTokens } from '../../../button/button.tokens';
 import type {
   ButtonGroupButtonOwnerState,
   ButtonGroupButtonProps,
@@ -61,6 +66,18 @@ export const ownState: ButtonGroupButtonOwnerState = {
   disableRipple: false,
   selected: true,
 };
+
+export const classKey: ButtonGroupButtonClassKey = 'root';
+export const delegatedSkin: ButtonGroupButtonSlotProps = {
+  root: { className: buttonGroupButtonClasses.root, style: { [buttonTokens.height]: '64px' } },
+};
+type AssertNever<Value extends never> = Value;
+export type NoIndependentTokens = AssertNever<ButtonGroupButtonTokenKey>;
+
+// @ts-expect-error The class map remains readonly.
+buttonGroupButtonClasses.root = 'consumer-root';
+// @ts-expect-error Transparent children have no independent height token; use buttonTokens.
+buttonGroupButtonTokens.height = '--md-comp-button-group-button-height';
 
 // @ts-expect-error Every child retains a required unique string value.
 export const missingValue: ButtonGroupButtonProps = {};

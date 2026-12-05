@@ -6,6 +6,7 @@ import { Surface } from '../../../surface/surface.component';
 import { Menu } from '../../menu.component';
 import { MenuRadioGroup } from '../../menu-radio-group/menu-radio-group.component';
 import { MenuRadioItem } from '../menu-radio-item.component';
+import { menuRadioItemTokens as tokens } from '../menu-radio-item.tokens';
 import type { MenuRadioItemOwnerState, MenuRadioItemSlotProps } from '../../menu.types';
 
 interface RadioEvidence {
@@ -75,9 +76,13 @@ const customSlotProps: MenuRadioItemSlotProps = {
     'data-md3-menu-item': 'incorrect',
     'onClick': () => window.menuRadioSlotEvidence.events.push('slot-click'),
   }),
-  content: (state) => ({ ...part('content', state), 'data-md3-menu-item-body': 'incorrect' }),
+  content: (state) => ({
+    ...part('content', state),
+    'className': 'custom-radio-content',
+    'data-md3-menu-item-body': 'incorrect',
+  }),
   leadingIcon: (state) => ({ ...part('leadingIcon', state), 'aria-hidden': false }),
-  label: (state) => ({ ...part('label', state), id: 'metric-label' }),
+  label: (state) => ({ ...part('label', state), id: 'metric-label', className: 'custom-radio-label' }),
   supportingText: (state) => ({ ...part('supportingText', state), id: 'metric-description' }),
   trailing: (state) => part('trailing', state),
 };
@@ -92,6 +97,7 @@ function ForwardingSpan(props: ComponentPropsWithRef<'span'>) {
 
 function Fixture() {
   const [locked, setLocked] = useState(false);
+  const [acceptedValue, setAcceptedValue] = useState('initial');
 
   return (
     <ThemeProvider slotProps={{ root: { style: { minHeight: '100vh', padding: 16 } } }}>
@@ -185,6 +191,99 @@ function Fixture() {
         <MenuRadioGroup label="Veto group" defaultValue="old" onChange={() => false}>
           <MenuRadioItem value="new" closeOnClick={false}>
             Veto group change
+          </MenuRadioItem>
+        </MenuRadioGroup>
+      </Menu>
+      <Menu
+        trigger={<button type="button">Token radio settings</button>}
+        modal={false}
+        variant="vibrant"
+        slotProps={{
+          trigger: { style: { [tokens.iconSize]: '3px' } },
+          root: {
+            style: {
+              [tokens.minHeight]: '62px',
+              [tokens.gap]: '17px',
+              [tokens.paddingBlock]: '11px',
+              [tokens.paddingInline]: '19px',
+              [tokens.containerShape]: '22px',
+              [tokens.containerColor]: 'rgb(20, 40, 60)',
+              [tokens.labelColor]: 'rgb(60, 80, 100)',
+              [tokens.iconColor]: 'rgb(70, 90, 110)',
+              [tokens.supportingTextColor]: 'rgb(80, 100, 120)',
+              [tokens.trailingColor]: 'rgb(90, 110, 130)',
+              [tokens.fontSize]: '17px',
+              [tokens.lineHeight]: '23px',
+              [tokens.supportingTextFontSize]: '13px',
+              [tokens.supportingTextLineHeight]: '18px',
+            },
+          },
+          paper: { 'aria-label': 'Token radio settings' },
+        }}
+      >
+        <MenuRadioGroup defaultValue="checked">
+          <MenuRadioItem
+            value="general"
+            closeOnClick={false}
+            leading="☆"
+            trailing="⌘G"
+            supportingText="General description"
+          >
+            General choice
+          </MenuRadioItem>
+          <MenuRadioItem
+            value="checked"
+            closeOnClick={false}
+            leading="☆"
+            trailing="⌘C"
+            supportingText="Checked description"
+          >
+            General checked choice
+          </MenuRadioItem>
+        </MenuRadioGroup>
+        <MenuRadioGroup value={acceptedValue} onChange={(_, value) => setAcceptedValue(value)}>
+          <MenuRadioItem
+            value="specific"
+            closeOnClick={false}
+            leading="☆"
+            trailing="⌘P"
+            supportingText="Specific description"
+            slotProps={{
+              root: {
+                style: {
+                  [tokens.checkedContainerColor]: 'rgb(30, 50, 70)',
+                  [tokens.checkedLabelColor]: 'rgb(100, 120, 140)',
+                  [tokens.checkedContainerShape]: '26px',
+                },
+              },
+            }}
+          >
+            Controlled accepted choice
+          </MenuRadioItem>
+          <MenuRadioItem value="initial" closeOnClick={false}>
+            Controlled initial choice
+          </MenuRadioItem>
+        </MenuRadioGroup>
+        <MenuRadioGroup defaultValue="disabled" disabled>
+          <MenuRadioItem
+            value="disabled"
+            closeOnClick={false}
+            leading="☆"
+            trailing="⌘D"
+            supportingText="Disabled description"
+            slotProps={{
+              root: {
+                className: 'custom-disabled-radio',
+                style: {
+                  [tokens.checkedContainerColor]: 'rgb(30, 50, 70)',
+                  [tokens.checkedLabelColor]: 'rgb(100, 120, 140)',
+                  [tokens.disabledContainerColor]: 'rgb(40, 60, 80)',
+                  [tokens.disabledLabelColor]: 'rgb(110, 130, 150)',
+                },
+              },
+            }}
+          >
+            Disabled checked choice
           </MenuRadioItem>
         </MenuRadioGroup>
       </Menu>

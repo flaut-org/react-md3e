@@ -1,6 +1,8 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { Radio } from '../radio.component';
+import { radioClasses, radioTokens } from '..';
+import type { RadioClassKey, RadioTokenKey } from '..';
 import type { RadioProps, RadioSlotProps, RadioSlots } from '../radio.types';
 
 function NativeRoot(props: ComponentPropsWithRef<'span'>) {
@@ -21,6 +23,36 @@ export const slotProps: RadioSlotProps = {
   input: { id: 'cabin-economy', ref: createRef<HTMLInputElement>(), required: true, disabled: false, readOnly: false },
 };
 export const composition = <Radio value="economy" slots={slots} slotProps={slotProps} />;
+export const rootClass: 'md3e-Radio-root' = radioClasses.root;
+export const checkedClass: RadioClassKey = 'checked';
+export const dotToken: '--md-comp-radio-dot-size' = radioTokens.dotSize;
+export const disabledToken: RadioTokenKey = 'disabledIndicatorColor';
+export const customized = (
+  <Radio
+    value="economy"
+    slotProps={{
+      root: (state) => ({
+        className: state.checked ? radioClasses.checked : 'available-choice',
+        style: {
+          [radioTokens.indicatorSize]: '24px',
+          [radioTokens.dotSize]: '12px',
+          [radioTokens.hoverStateLayerOpacity]: 0.12,
+          display: 'inline-flex',
+        },
+      }),
+    }}
+  />
+);
+// @ts-expect-error Base UI's hidden sibling input has no class/render route.
+export const unsupportedClass: RadioClassKey = 'input';
+// @ts-expect-error Tokens expose a finite design API.
+export const unsupportedToken: RadioTokenKey = 'fontSize';
+// @ts-expect-error Class maps preserve readonly literal identifiers.
+radioClasses.root = 'other';
+// @ts-expect-error Token maps preserve readonly literal identifiers.
+radioTokens.dotSize = '--other';
+// @ts-expect-error Custom properties do not allow misspelled ordinary CSS properties.
+export const misspelledStyle = <Radio value="economy" slotProps={{ root: { style: { bordrRadius: '4px' } } }} />;
 // @ts-expect-error Native className belongs to the root slot.
 export const invalidClass: RadioProps = { value: 'economy', className: 'legacy' };
 // @ts-expect-error Native visible root refs belong to the root slot.
@@ -49,6 +81,8 @@ export const invalidInputForm: RadioSlotProps = { input: { form: 'booking' } };
 export const invalidInputValue: RadioSlotProps = { input: { value: 'business' } };
 // @ts-expect-error Input native events have no functional route through this Base UI input.
 export const invalidInputEvent: RadioSlotProps = { input: { onChange: () => {} } };
+// @ts-expect-error Base UI does not forward arbitrary classes to the registered sibling input.
+export const invalidInputClass: RadioSlotProps = { input: { className: 'input-class' } };
 // @ts-expect-error Decoration cannot replace indicator content.
 export const invalidChildren: RadioSlotProps = { indicator: { children: 'Text' } };
 // @ts-expect-error Raw HTML cannot replace owned slot content.

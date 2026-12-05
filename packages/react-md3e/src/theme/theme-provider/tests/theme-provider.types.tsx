@@ -9,6 +9,49 @@ import type {
   ThemeProviderSlots,
 } from '../theme-provider.types';
 import type { ColorSchemePreference, ColorSchemeScope, Theme } from '../../theme.types';
+import { themeProviderClasses, themeProviderTokens } from '..';
+import type { ThemeProviderClassKey, ThemeProviderTokenKey } from '..';
+import type { ComponentStyle } from '../../../styles/component-style.types';
+
+export const classKeys: readonly ThemeProviderClassKey[] = ['root', 'light', 'dark', 'system', 'inherit'];
+export const tokenKeys: readonly ThemeProviderTokenKey[] = ['color', 'backgroundColor', 'fontFamily'];
+export const scopeStyle = {
+  [themeProviderTokens.color]: '#102030',
+  [themeProviderTokens.backgroundColor]: '#d0e0f0',
+  [themeProviderTokens.fontFamily]: 'Georgia, serif',
+  '--consumer-scope-size': 2,
+  'padding': 12,
+} satisfies ComponentStyle;
+export const customizedProvider = (
+  <ThemeProvider
+    colorScheme="light"
+    slotProps={{
+      root: {
+        'className': themeProviderClasses.root,
+        'style': scopeStyle,
+        'ref': createRef<HTMLDivElement>(),
+        'aria-label': 'Customized scope',
+        'onClick': (event) => event.currentTarget.focus(),
+      },
+    }}
+  />
+);
+export const callbackScopeStyle = (
+  <ThemeProvider slotProps={{ root: () => ({ style: { [themeProviderTokens.color]: '#102030', '--scope': 1 } }) }} />
+);
+
+// @ts-expect-error Semantic class exports are readonly.
+themeProviderClasses.light = 'consumer-light';
+// @ts-expect-error Public token identities are readonly.
+themeProviderTokens.color = '--consumer-color';
+// @ts-expect-error Only documented semantic keys are public.
+export const invalidClassKey: ThemeProviderClassKey = 'scope';
+// @ts-expect-error Only documented design controls are public.
+export const invalidTokenKey: ThemeProviderTokenKey = 'colorScheme';
+// @ts-expect-error Custom-property values retain their CSS string/number contract.
+export const invalidTokenValue: ComponentStyle = { [themeProviderTokens.color]: false };
+// @ts-expect-error Accepting custom properties does not weaken ordinary CSS property checking.
+export const invalidOrdinaryStyle: ComponentStyle = { colro: 'red' };
 
 function Root(props: ComponentPropsWithRef<'div'>) {
   return <div {...props} />;

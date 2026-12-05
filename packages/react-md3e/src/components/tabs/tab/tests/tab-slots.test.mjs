@@ -61,7 +61,7 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { Tab, BaseTabs, registerSlotComponent } = await import(pathToFileURL(runtimePath));
+const { Tab, BaseTabs, registerSlotComponent, tabClasses, tabTokens } = await import(pathToFileURL(runtimePath));
 const render = (props = {}, selected = 'flights') =>
   renderToStaticMarkup(
     createElement(
@@ -342,4 +342,110 @@ test('TB-X1 static IDs reach primitive registration, explicit controls stay mean
   assert.doesNotThrow(() =>
     render({ label: undefined, icon: '◇', slotProps: { root: { 'aria-labelledby': 'external-label' } } }),
   );
+});
+
+test('TB-CSS-01/02 every native part and live state class survives default, native, forwarding and registered slots', () => {
+  function NativeButton(props) {
+    return createElement('button', props);
+  }
+
+  function NativeSpan(props) {
+    return createElement('span', props);
+  }
+
+  function OwnButton({ children, slotProps }) {
+    return createElement('button', slotProps.root, children);
+  }
+
+  function OwnSpan({ children, slotProps }) {
+    return createElement('span', slotProps.root, children);
+  }
+
+  registerSlotComponent(OwnButton);
+  registerSlotComponent(OwnSpan);
+
+  const parts = ['root', 'content', 'icon', 'label', 'badge', 'ripple', 'focusRing'];
+  const replacements = [undefined, ['button', 'span'], [NativeButton, NativeSpan], [OwnButton, OwnSpan]];
+  const contentCases = [
+    { label: 'Flights', icon: '◇', badge: '3', iconPosition: 'top' },
+    { label: 'Flights' },
+    { label: undefined, icon: '◇', iconPosition: 'start' },
+  ];
+
+  for (const replacement of replacements) {
+    for (const content of contentCases) {
+      for (const selected of ['flights', 'hotels', null]) {
+        for (const disabled of [false, true]) {
+          const seen = [];
+          const html = render(
+            {
+              ...content,
+              disabled,
+              slots: replacement
+                ? Object.fromEntries(parts.map((part) => [part, replacement[part === 'root' ? 0 : 1]]))
+                : undefined,
+              slotProps: Object.fromEntries(
+                parts.map((part) => [
+                  part,
+                  (ownerState) => {
+                    seen.push([part, ownerState.selected, ownerState.disabled]);
+
+                    return {
+                      'className': `consumer-${part}`,
+                      'data-css-part': part,
+                      ...(part === 'root'
+                        ? {
+                            'aria-label': 'Flights',
+                            'style': { [tabTokens.color]: '#123456', [tabTokens.selectedColor]: '#abcdef' },
+                          }
+                        : {}),
+                    };
+                  },
+                ]),
+              ),
+            },
+            selected,
+          );
+          const mounted = parts.filter((part) => !['icon', 'label', 'badge'].includes(part) || content[part] != null);
+          const nativeTags = html.match(/<\w+\b[^>]*data-css-part="[^"]+"[^>]*>/g) ?? [];
+
+          assert.equal(nativeTags.length, mounted.length);
+          assert.deepEqual(new Set(seen.map(([part]) => part)), new Set(mounted));
+          assert.ok(
+            seen.every(([, active, unavailable]) => active === (selected === 'flights') && unavailable === disabled),
+          );
+
+          for (const part of mounted) {
+            const tag = nativeTags.find((candidate) => candidate.includes(`data-css-part="${part}"`));
+            const classes = new Set(tag.match(/class="([^"]+)"/)[1].split(/\s+/));
+
+            assert.ok(classes.has(tabClasses[part]), `${part} must mount its native semantic class.`);
+            assert.ok(classes.has(`consumer-${part}`), `${part} must retain its consumer class.`);
+          }
+
+          const root = rootTag(html);
+          const rootClasses = new Set(root.match(/class="([^"]+)"/)[1].split(/\s+/));
+
+          assert.equal(rootClasses.has(tabClasses.selected), selected === 'flights');
+          assert.equal(rootClasses.has(tabClasses.disabled), disabled);
+          assert.equal(rootClasses.has(tabClasses.withIcon), content.icon != null);
+          assert.equal(rootClasses.has(tabClasses.withLabel), content.label != null);
+          assert.equal(rootClasses.has(tabClasses.iconPositionTop), content.iconPosition === 'top');
+          assert.equal(rootClasses.has(tabClasses.iconPositionStart), content.iconPosition === 'start');
+          assert.match(root, /--md-comp-tab-color:#123456/);
+          assert.match(root, /--md-comp-tab-selected-color:#abcdef/);
+          assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
+        }
+      }
+    }
+  }
+
+  const primitive = capturePrimitive();
+  const actual = primitive.props.render({ className: 'primitive-class' }, { ...state, active: false, disabled: true });
+  const classes = new Set(actual.props.className.split(/\s+/));
+
+  assert.ok(classes.has('primitive-class'));
+  assert.ok(classes.has(tabClasses.root));
+  assert.ok(classes.has(tabClasses.disabled));
+  assert.equal(classes.has(tabClasses.selected), false);
 });

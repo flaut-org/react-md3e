@@ -9,6 +9,7 @@ import { SlotElement } from '../../../../internal/slots/slot-element.component';
 import { revealTab } from '../../tabs-geometry';
 import { tabContent, tabIcon, tabLabel, tabBadge } from '../../tabs.styles';
 import type { TabOwnerState, TabSlotProps, TabSlots } from '../../tabs.types';
+import { tabClasses } from '../tab.classes';
 
 export function TabContent({
   ownerState,
@@ -57,7 +58,7 @@ export function TabContent({
     <SlotElement
       elementType={slots?.content ?? 'span'}
       nativeProps={{
-        ...mergeSlotProps<'span'>({ className: tabContent }, contentProps),
+        ...mergeSlotProps<'span'>({ className: `${tabContent} ${tabClasses.content}` }, contentProps),
         'ref': contentNativeRef,
         'data-md3-tab-content': '',
         'tabIndex': slots?.content || contentProps?.tabIndex !== undefined ? -1 : undefined,
@@ -67,7 +68,7 @@ export function TabContent({
         createSlotElement(
           slots?.icon ?? 'span',
           {
-            ...mergeSlotProps<'span'>({ className: tabIcon }, iconProps),
+            ...mergeSlotProps<'span'>({ className: `${tabIcon} ${tabClasses.icon}` }, iconProps),
             'aria-hidden': true,
             'tabIndex': slots?.icon || iconProps?.tabIndex !== undefined ? -1 : undefined,
           },
@@ -77,7 +78,7 @@ export function TabContent({
         <SlotElement
           elementType={slots?.label ?? 'span'}
           nativeProps={{
-            ...mergeSlotProps<'span'>({ className: tabLabel }, labelProps),
+            ...mergeSlotProps<'span'>({ className: `${tabLabel} ${tabClasses.label}` }, labelProps),
             'ref': labelNativeRef,
             'data-md3-tab-label': '',
             'tabIndex': slots?.label || labelProps?.tabIndex !== undefined ? -1 : undefined,
@@ -90,7 +91,7 @@ export function TabContent({
         createSlotElement(
           slots?.badge ?? 'span',
           {
-            ...mergeSlotProps<'span'>({ className: tabBadge }, badgeProps),
+            ...mergeSlotProps<'span'>({ className: `${tabBadge} ${tabClasses.badge}` }, badgeProps),
             tabIndex: slots?.badge || badgeProps?.tabIndex !== undefined ? -1 : undefined,
           },
           badge,

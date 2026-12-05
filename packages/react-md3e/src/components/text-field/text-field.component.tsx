@@ -9,6 +9,7 @@ import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { SlotElement } from '../../internal/slots/slot-element.component';
 import { splitInputSlotProps } from './split-input-slot-props';
+import { textFieldClasses } from './text-field.classes';
 import {
   textFieldRoot,
   textFieldContainer,
@@ -99,6 +100,22 @@ export function TextField({
   const effectiveDisabled = input.controlProps.disabled ?? disabled;
   const effectiveRequired = input.controlProps.required ?? required;
   const effectiveReadOnly = input.controlProps.readOnly ?? readOnly;
+  const rootClassName = [
+    textFieldRoot,
+    textFieldClasses.root,
+    textFieldClasses[variant],
+    error && textFieldClasses.error,
+    effectiveDisabled && textFieldClasses.disabled,
+    fullWidth && textFieldClasses.fullWidth,
+    hasLabel && textFieldClasses.hasLabel,
+    startAdornment != null && textFieldClasses.hasStartAdornment,
+    endAdornment != null && textFieldClasses.hasEndAdornment,
+    multiline && textFieldClasses.multiline,
+    shrink === true && textFieldClasses.shrink,
+    shrink === false && textFieldClasses.notShrink,
+  ]
+    .filter(Boolean)
+    .join(' ');
   const handleContainerClick = (event: MouseEvent<HTMLDivElement>) => {
     onClick?.(event);
 
@@ -114,7 +131,7 @@ export function TextField({
   return createSlotElement(
     Root,
     {
-      ...mergeSlotProps<'div'>({ className: textFieldRoot }, rootSlotProps),
+      ...mergeSlotProps<'div'>({ className: rootClassName }, rootSlotProps),
       'data-md3-text-field': '',
       'data-variant': variant,
       'data-error': error,
@@ -130,14 +147,17 @@ export function TextField({
       <SlotElement
         elementType={Container}
         nativeProps={{
-          ...mergeSlotProps<'div'>({ className: textFieldContainer }, containerNativeProps),
+          ...mergeSlotProps<'div'>(
+            { className: `${textFieldContainer} ${textFieldClasses.input}` },
+            containerNativeProps,
+          ),
           'ref': containerRef,
           'data-md3-field-container': '',
           'onClick': handleContainerClick,
         }}
       >
         {startAdornment != null && (
-          <span className={textFieldAdornment} data-md3-field-leading="">
+          <span className={`${textFieldAdornment} ${textFieldClasses.startAdornment}`} data-md3-field-leading="">
             {startAdornment}
           </span>
         )}
@@ -154,14 +174,17 @@ export function TextField({
           'aria-labelledby': labelledBy,
           'aria-describedby': describedBy,
           'aria-invalid': error || native['aria-invalid'],
-          'className': [textFieldInput, native.className].filter(Boolean).join(' '),
+          'className': [textFieldInput, textFieldClasses.htmlInput, native.className].filter(Boolean).join(' '),
           'data-md3-field-input': '',
         })}
         {hasLabel &&
           createSlotElement(
             Label,
             {
-              ...mergeSlotProps<'label'>({ className: textFieldLabel }, labelNativeProps),
+              ...mergeSlotProps<'label'>(
+                { className: `${textFieldLabel} ${textFieldClasses.inputLabel}` },
+                labelNativeProps,
+              ),
               'id': labelId,
               'htmlFor': id,
               'data-md3-field-label': '',
@@ -172,14 +195,14 @@ export function TextField({
             </>,
           )}
         {endAdornment != null && (
-          <span className={textFieldAdornment} data-md3-field-trailing="">
+          <span className={`${textFieldAdornment} ${textFieldClasses.endAdornment}`} data-md3-field-trailing="">
             {endAdornment}
           </span>
         )}
         {variant === 'outlined' && (
-          <fieldset className={textFieldOutline} aria-hidden="true">
-            <legend>
-              <span>
+          <fieldset className={`${textFieldOutline} ${textFieldClasses.notchedOutline}`} aria-hidden="true">
+            <legend className={textFieldClasses.notch}>
+              <span className={textFieldClasses.notchText}>
                 {label}
                 {effectiveRequired && ' *'}
               </span>
@@ -191,7 +214,10 @@ export function TextField({
         createSlotElement(
           Helper,
           {
-            ...mergeSlotProps<'p'>({ className: textFieldHelper }, helperSlotProps),
+            ...mergeSlotProps<'p'>(
+              { className: `${textFieldHelper} ${textFieldClasses.formHelperText}` },
+              helperSlotProps,
+            ),
             id: helperId,
           },
           <>{helperText}</>,

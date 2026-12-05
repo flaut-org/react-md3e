@@ -7,13 +7,22 @@ import { createElement } from 'react';
 import type { ComponentPropsWithRef, ElementType, MouseEvent, ReactElement } from 'react';
 import { registerSlotComponent, slotRender, createSlotElement } from '../../internal/slots/render-slot-element';
 import { ButtonLoadingIndicator } from './button-loading-indicator/button-loading-indicator.component';
-import type { ButtonProps, ButtonLinkProps, ButtonOwnerState } from './button.types';
+import type { ButtonProps, ButtonLinkProps, ButtonOwnerState, ButtonSize } from './button.types';
+import { buttonClasses } from './button.classes';
 import { buttonRoot, buttonIcon, buttonLabel } from './button.styles';
 import { rippleSurface } from '../../internal/ripple/ripple.styles';
 import { useRipple } from '../../internal/hooks/use-ripple.hook';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import type { SlotProps } from '../../internal/slots/slots.types';
+
+const sizeClasses = {
+  extraSmall: buttonClasses.sizeExtraSmall,
+  small: buttonClasses.sizeSmall,
+  medium: buttonClasses.sizeMedium,
+  large: buttonClasses.sizeLarge,
+  extraLarge: buttonClasses.sizeExtraLarge,
+} satisfies Record<ButtonSize, string>;
 
 /** Base UI owns button semantics; our client behavior adds the MD3 press ripple. */
 export function Button(props: ButtonLinkProps): ReactElement;
@@ -47,8 +56,22 @@ export function Button<C extends ElementType = 'button'>({
   }
 
   const unavailable = disabled || loading;
+  const className = [
+    buttonRoot,
+    buttonClasses.root,
+    buttonClasses[variant],
+    sizeClasses[size],
+    buttonClasses[shape],
+    selected === true && buttonClasses.selected,
+    selected === false && buttonClasses.unselected,
+    unavailable && buttonClasses.disabled,
+    loading && buttonClasses.loading,
+    fullWidth && buttonClasses.fullWidth,
+  ]
+    .filter(Boolean)
+    .join(' ');
   const rootProps = mergeSlotProps<'button'>(
-    { className: buttonRoot, ...(href === undefined ? {} : { href }) },
+    { className, ...(href === undefined ? {} : { href }) },
     rootSlotProps as SlotProps<'button'> | undefined,
   );
   const link = ('href' in rootProps && typeof rootProps.href === 'string') || rootComponent === 'a';
@@ -59,7 +82,10 @@ export function Button<C extends ElementType = 'button'>({
         createSlotElement(
           slots?.startIcon ?? 'span',
           {
-            ...mergeSlotProps<'span'>({ className: buttonIcon }, resolveSlotProps(slotProps?.startIcon, ownerState)),
+            ...mergeSlotProps<'span'>(
+              { className: `${buttonIcon} ${buttonClasses.startIcon}` },
+              resolveSlotProps(slotProps?.startIcon, ownerState),
+            ),
             'data-md3-icon': 'start',
             'aria-hidden': true,
           },
@@ -67,14 +93,20 @@ export function Button<C extends ElementType = 'button'>({
         )}
       {createSlotElement(
         slots?.label ?? 'span',
-        mergeSlotProps<'span'>({ className: buttonLabel }, resolveSlotProps(slotProps?.label, ownerState)),
+        mergeSlotProps<'span'>(
+          { className: `${buttonLabel} ${buttonClasses.label}` },
+          resolveSlotProps(slotProps?.label, ownerState),
+        ),
         children,
       )}
       {endIcon != null &&
         createSlotElement(
           slots?.endIcon ?? 'span',
           {
-            ...mergeSlotProps<'span'>({ className: buttonIcon }, resolveSlotProps(slotProps?.endIcon, ownerState)),
+            ...mergeSlotProps<'span'>(
+              { className: `${buttonIcon} ${buttonClasses.endIcon}` },
+              resolveSlotProps(slotProps?.endIcon, ownerState),
+            ),
             'data-md3-icon': 'end',
             'aria-hidden': true,
           },

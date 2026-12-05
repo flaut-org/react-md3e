@@ -1,12 +1,37 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { MenuRadioItem } from '../menu-radio-item.component';
+import { menuRadioItemClasses, menuRadioItemTokens } from '../..';
+import type { MenuRadioItemClassKey, MenuRadioItemTokenKey } from '../..';
 import type {
   MenuRadioItemOwnerState,
   MenuRadioItemProps,
   MenuRadioItemSlotProps,
   MenuRadioItemSlots,
 } from '../../menu.types';
+
+export const radioClass: MenuRadioItemClassKey = 'supportingTextContainer';
+export const radioToken: MenuRadioItemTokenKey = 'disabledLabelColor';
+export const customized = (
+  <MenuRadioItem
+    value="customized"
+    slotProps={{
+      root: {
+        className: menuRadioItemClasses.root,
+        style: { [menuRadioItemTokens.fontSize]: '18px', [menuRadioItemTokens.checkedLabelColor]: 'purple' },
+      },
+    }}
+  >
+    Customized choice
+  </MenuRadioItem>
+);
+
+// @ts-expect-error The semantic map is readonly.
+menuRadioItemClasses.checked = 'application-checked';
+// @ts-expect-error The token map is readonly.
+menuRadioItemTokens.fontSize = '--md-comp-menu-radio-item-other-size';
+// @ts-expect-error Highlight remains a primitive CSS input rather than a public state class.
+export const privateHighlight: MenuRadioItemClassKey = 'highlighted';
 
 function Root(props: ComponentPropsWithRef<'div'>) {
   return <div {...props} />;

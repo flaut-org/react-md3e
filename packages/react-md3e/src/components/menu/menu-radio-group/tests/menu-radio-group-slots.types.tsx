@@ -2,6 +2,11 @@ import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { MenuRadioGroup } from '../menu-radio-group.component';
 import type { MenuRadioGroupProps, MenuRadioGroupSlotProps, MenuRadioGroupSlots } from '../../menu.types';
+import { menuGroupTokens } from '../../menu-group/menu-group.tokens';
+import { menuRadioGroupClasses } from '../menu-radio-group.classes';
+import type { MenuRadioGroupClassKey } from '../menu-radio-group.classes';
+import { menuRadioGroupTokens } from '../menu-radio-group.tokens';
+import type { MenuRadioGroupTokenKey } from '../menu-radio-group.tokens';
 
 function ForwardRoot(props: ComponentPropsWithRef<'div'>) {
   return <div {...props} />;
@@ -24,6 +29,25 @@ export const group = (
   </MenuRadioGroup>
 );
 export const own: MenuRadioGroupProps = { label: 'Label', value: 'first', disabled: true, onChange: () => false };
+export const classKey: MenuRadioGroupClassKey = 'label';
+export const delegatedSkin = (
+  <MenuRadioGroup
+    label="Sort"
+    slotProps={{
+      root: { className: menuRadioGroupClasses.root, style: { [menuGroupTokens.gap]: '7px' } },
+      label: { className: menuRadioGroupClasses.label, style: { [menuGroupTokens.labelFontSize]: '15px' } },
+    }}
+  />
+);
+
+// @ts-expect-error Stable semantic maps are readonly.
+menuRadioGroupClasses.root = 'consumer';
+// @ts-expect-error A behavior-only wrapper has no independent token key.
+export const independentToken: MenuRadioGroupTokenKey = 'labelFontSize';
+// @ts-expect-error Shared visuals belong to menuGroupTokens, not duplicate unused aliases.
+menuRadioGroupTokens.labelFontSize = '--md-comp-menu-radio-group-label-font-size';
+// @ts-expect-error Primitive-owned selection state is not a fabricated public class key.
+export const selectedClass: MenuRadioGroupClassKey = 'selected';
 
 // @ts-expect-error Native root ids belong in slotProps.root.
 export const nativeId: MenuRadioGroupProps = { id: 'old' };

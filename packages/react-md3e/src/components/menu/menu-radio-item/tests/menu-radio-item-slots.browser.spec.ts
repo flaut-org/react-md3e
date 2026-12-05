@@ -2,6 +2,8 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { build } from 'vite';
+import { readCss } from '../../../../../tests/browser/css-assets';
+import { menuRadioItemClasses as classes } from '../menu-radio-item.classes';
 
 const sourceDirectory = fileURLToPath(new URL('../../../../', import.meta.url));
 const packageDirectory = fileURLToPath(new URL('../../../../../', import.meta.url));
@@ -44,11 +46,13 @@ test.beforeAll(async () => {
     if (output.type === 'chunk' && output.isEntry) {
       script = output.code;
     }
-
-    if (output.type === 'asset' && output.fileName.endsWith('.css')) {
-      css += String(output.source);
-    }
   }
+
+  const visited = new Set<string>();
+
+  css = ['menu', 'surface', 'theme-provider']
+    .map((name) => readCss(new URL(`../../../../../dist/${name}.css`, import.meta.url), visited))
+    .join('\n');
 
   expect(script).not.toBe('');
   expect(css).not.toBe('');
@@ -86,6 +90,22 @@ test('MRI-SLOT-02/04/05/06 radio parts retain live exclusive state, callbacks, n
   await expect(metric).toHaveAttribute('data-md3-menu-item', '');
   await expect(metric).toHaveAttribute('data-forwarded-radio', '');
   await expect(metric).toHaveClass(/custom-radio-root/);
+  await expect(metric).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(metric).not.toHaveClass(new RegExp(`\\b${classes.disabled}\\b`));
+
+  for (const name of ['root', 'content', 'leadingIcon', 'label', 'supportingText', 'trailing'] as const) {
+    await expect(metric.locator(name === 'root' ? ':scope' : `[data-part="${name}"]`)).toHaveClass(
+      new RegExp(`\\b${classes[name]}\\b`),
+    );
+  }
+
+  for (const name of ['text', 'labelContainer', 'supportingTextContainer', 'trailingContainer'] as const) {
+    await expect(metric.locator(`.${classes[name]}`)).toHaveCount(1);
+  }
+
+  await expect(metric.locator(`.${classes.labelContainer}`)).toHaveCSS('font-size', '14px');
+  await expect(metric.locator(`.${classes.supportingTextContainer}`)).toHaveCSS('font-size', '12px');
+  await expect(metric.locator(`.${classes.leadingIcon}`)).toHaveCSS('width', '20px');
   await expect(metric).toHaveCSS('outline-offset', '-5px');
   expect(await metric.locator(':scope > span').count()).toBe(2);
   expect(await metric.locator('[data-forwarded-radio-part]').count()).toBe(5);
@@ -140,9 +160,12 @@ test('MRI-SLOT-02/04/05/06 radio parts retain live exclusive state, callbacks, n
   await page.keyboard.press(' ');
   await expect(imperial).toHaveAttribute('id', 'imperial-setting');
   await expect(imperial).toHaveAttribute('aria-checked', 'true');
+  await expect(imperial).toHaveClass(new RegExp(`\\b${classes.root}\\b`));
+  await expect(imperial).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
   await expect(imperial).toHaveAttribute('data-owner-checked', 'true');
   await expect(metric).toHaveAttribute('id', 'unselected-metric');
   await expect(metric).toHaveAttribute('aria-checked', 'false');
+  await expect(metric).not.toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
 
   for (const name of ['root', 'content', 'leadingIcon', 'label', 'supportingText', 'trailing']) {
     await expect(metric.locator(name === 'root' ? ':scope' : `[data-part="${name}"]`)).toHaveAttribute(
@@ -157,7 +180,9 @@ test('MRI-SLOT-02/04/05/06 radio parts retain live exclusive state, callbacks, n
   await page.keyboard.press('Enter');
   await expect(metric).toHaveAttribute('id', 'selected-metric');
   await expect(metric).toHaveAttribute('aria-checked', 'true');
+  await expect(metric).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
   await expect(imperial).toHaveAttribute('aria-checked', 'false');
+  await expect(imperial).not.toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
   await expect(menu).toBeVisible();
   expect(await page.evaluate(() => window.menuRadioSlotEvidence.events)).toEqual([
     'group:imperial:true',
@@ -187,6 +212,7 @@ test('MRI-SLOT-04/05 group-controlled state, disabled items and vetoes survive c
   await page.keyboard.press('ArrowDown');
   await expect(disabled).toBeFocused();
   await expect(disabled).toHaveAttribute('aria-disabled', 'true');
+  await expect(disabled).toHaveClass(new RegExp(`\\b${classes.disabled}\\b`));
   await expect(disabled).toHaveAttribute('aria-checked', 'false');
   await page.keyboard.press('Enter');
   await expect(disabled).toHaveAttribute('aria-checked', 'false');
@@ -196,6 +222,7 @@ test('MRI-SLOT-04/05 group-controlled state, disabled items and vetoes survive c
 
     await item.click();
     await expect(item).toHaveAttribute('aria-checked', 'false');
+    await expect(item).not.toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
     await expect(menu).toBeVisible();
   }
 
@@ -203,6 +230,7 @@ test('MRI-SLOT-04/05 group-controlled state, disabled items and vetoes survive c
 
   await controlled.click();
   await expect(controlled).toHaveAttribute('aria-checked', 'false');
+  await expect(controlled).not.toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
   await expect(controlled).toHaveAttribute('data-owner-checked', 'false');
   expect(await page.evaluate(() => window.menuRadioSlotEvidence.events)).toContain('controlled:other');
   await expect(menu.getByRole('menuitemradio', { name: 'Fixed choice', exact: true })).toHaveAttribute(
@@ -222,6 +250,104 @@ test('MRI-SLOT-04/05 group-controlled state, disabled items and vetoes survive c
   await expect(lock).toHaveAttribute('data-owner-checked', 'true');
   await expect(lock).toHaveAttribute('aria-disabled', 'true');
   await expect(lock).toHaveAttribute('data-owner-disabled', 'true');
+  await expect(lock).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(lock).toHaveClass(new RegExp(`\\b${classes.disabled}\\b`));
+});
+
+test('MRI-CSS-4/5/7 inherited tokens preserve general fallback, accepted group state and disabled priority', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('button', { name: 'Token radio settings', exact: true }).press('ArrowDown');
+
+  const menu = page.getByRole('menu', { name: 'Token radio settings', exact: true });
+  const general = menu.getByRole('menuitemradio', { name: 'General choice', exact: true });
+  const checked = menu.getByRole('menuitemradio', { name: 'General checked choice', exact: true });
+  const controlled = menu.getByRole('menuitemradio', { name: 'Controlled accepted choice', exact: true });
+  const initial = menu.getByRole('menuitemradio', { name: 'Controlled initial choice', exact: true });
+  const disabled = menu.getByRole('menuitemradio', { name: 'Disabled checked choice', exact: true });
+
+  for (const item of [general, checked, controlled, disabled]) {
+    await expect(item).toHaveCSS('min-height', '62px');
+    await expect(item).toHaveCSS('padding-block-start', '11px');
+    await expect(item).toHaveCSS('padding-inline-start', '19px');
+    await expect(item.locator(`.${classes.content}`)).toHaveCSS('gap', '17px');
+    await expect(item.locator(`.${classes.labelContainer}`)).toHaveCSS('font-size', '17px');
+    await expect(item.locator(`.${classes.labelContainer}`)).toHaveCSS('line-height', '23px');
+    await expect(item.locator(`.${classes.supportingTextContainer}`)).toHaveCSS('font-size', '13px');
+    await expect(item.locator(`.${classes.supportingTextContainer}`)).toHaveCSS('line-height', '18px');
+    await expect(item.locator(`.${classes.leadingIcon}`)).toHaveCSS('width', '20px');
+    await expect(item.locator(`.${classes.trailing}`)).toHaveCSS('font-size', '17px');
+    await expect(item.locator(`.${classes.trailing}`)).toHaveCSS('color', 'rgb(90, 110, 130)');
+  }
+
+  for (const item of [general, checked, controlled]) {
+    await expect(item).toHaveCSS('background-color', 'rgb(20, 40, 60)');
+    await expect(item).toHaveCSS('border-radius', '22px');
+    await expect(item.locator(`.${classes.label}`)).toHaveCSS('color', 'rgb(60, 80, 100)');
+    await expect(item.locator(`.${classes.leadingIcon}`)).toHaveCSS('color', 'rgb(70, 90, 110)');
+    await expect(item.locator(`.${classes.supportingText}`)).toHaveCSS('color', 'rgb(80, 100, 120)');
+  }
+
+  await expect(checked).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(controlled).not.toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await controlled.click();
+  await expect(controlled).toHaveAttribute('aria-checked', 'true');
+  await expect(controlled).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(initial).toHaveAttribute('aria-checked', 'false');
+  await expect(initial).not.toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(controlled).toHaveCSS('background-color', 'rgb(30, 50, 70)');
+  await expect(controlled).toHaveCSS('border-radius', '26px');
+  await expect(controlled.locator(`.${classes.label}`)).toHaveCSS('color', 'rgb(100, 120, 140)');
+  await initial.press(' ');
+  await expect(initial).toHaveAttribute('aria-checked', 'true');
+  await expect(controlled).toHaveAttribute('aria-checked', 'false');
+  await expect(controlled).not.toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(controlled).toHaveCSS('background-color', 'rgb(20, 40, 60)');
+  await expect(disabled).toHaveAttribute('aria-disabled', 'true');
+  await expect(disabled).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(disabled).toHaveClass(new RegExp(`\\b${classes.disabled}\\b`));
+  await expect(disabled).toHaveCSS('background-color', 'rgb(40, 60, 80)');
+  await expect(disabled.locator(`.${classes.label}`)).toHaveCSS('color', 'rgb(110, 130, 150)');
+  await expect(general).toHaveCSS('transition-duration', '0s');
+  await menu.screenshot({ path: test.info().outputPath('tokenized-radio-rows.png') });
+});
+
+test('MRI-CSS-4 ordinary classes override checked and disabled rows in either stylesheet order', async ({ page }) => {
+  const overrides = `
+    .custom-radio-root, .custom-disabled-radio {
+      background-color: rgb(120, 140, 160); border-radius: 9px; padding-inline: 21px;
+    }
+    .custom-radio-content { gap: 7px; }
+    .custom-radio-label { font-size: 19px; color: rgb(140, 160, 180); }
+  `;
+
+  for (const order of ['before', 'after']) {
+    await page.setContent('<!doctype html><html><body style="margin:0"><div id="root"></div></body></html>');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addStyleTag({ content: order === 'before' ? overrides : css });
+    await page.addStyleTag({ content: order === 'before' ? css : overrides });
+    await page.addScriptTag({ content: script });
+    await page.getByRole('button', { name: 'Radio settings', exact: true }).press('ArrowDown');
+
+    const metric = page.getByRole('menuitemradio', { name: 'Metric', exact: true });
+
+    await expect(metric).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+    await expect(metric).toHaveCSS('background-color', 'rgb(120, 140, 160)');
+    await expect(metric).toHaveCSS('border-radius', '9px');
+    await expect(metric).toHaveCSS('padding-inline-start', '21px');
+    await expect(metric.locator(`.${classes.content}`)).toHaveCSS('gap', '7px');
+    await expect(metric.locator(`.${classes.label}`)).toHaveCSS('font-size', '19px');
+    await expect(metric.locator(`.${classes.label}`)).toHaveCSS('color', 'rgb(140, 160, 180)');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Token radio settings', exact: true }).press('ArrowDown');
+
+    const disabled = page.getByRole('menuitemradio', { name: 'Disabled checked choice', exact: true });
+
+    await expect(disabled).toHaveCSS('background-color', 'rgb(120, 140, 160)');
+    await expect(disabled).toHaveCSS('border-radius', '9px');
+    await expect(disabled).toHaveCSS('padding-inline-start', '21px');
+  }
 });
 
 test('MRI-SLOT-03/06/07 RTL reduced-motion rows retain logical geometry and generated label IDs', async ({ page }) => {

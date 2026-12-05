@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import type { Locator } from '@playwright/test';
+import { readCss } from '../../../../tests/browser/css-assets';
+import { buttonSegmentClasses } from '../button-segment/button-segment.classes';
+import { segmentedButtonClasses } from '../segmented-button.classes';
+import { segmentedButtonTokens } from '../segmented-button.tokens';
 
 const container = (segment: Locator) => segment.locator('[data-md3-segment-container]');
 const check = (segment: Locator) => segment.locator('[data-md3-segment-check]');
@@ -318,3 +322,54 @@ test('Storybook exposes multiple selection, custom indicators and explicit RTL c
   await page.keyboard.press('ArrowLeft');
   await expect(page.getByRole('radio', { name: 'Week', exact: true })).toBeFocused();
 });
+
+for (const libraryLast of [false, true]) {
+  test(`SB-CSS-01/02 group ancestor tokens and ordinary root overrides survive library ${libraryLast ? 'last' : 'first'}`, async ({
+    page,
+  }) => {
+    await page.goto('/segmented-buttons');
+
+    const group = page.getByRole('radiogroup', { name: 'Full width', exact: true });
+    const segments = group.getByRole('radio');
+    const rtl = page.getByRole('radiogroup', { name: 'Inherited RTL', exact: true });
+    const disabled = rtl.getByRole('radio', { name: 'RTL disabled', exact: true });
+    const css = readCss(new URL('../../../../dist/segmented-button.css', import.meta.url));
+    const appCss = `
+      .segmented-token-scope {
+        ${segmentedButtonTokens.segmentMinInlineSize}: 80px;
+        ${segmentedButtonTokens.containerShape}: 12px;
+        ${segmentedButtonTokens.outlineWidth}: 2px;
+        ${segmentedButtonTokens.outlineColor}: rgb(12, 34, 56);
+      }
+      .ordinary-segmented-group { display: inline-grid; inline-size: 360px; }
+    `;
+
+    await page.locator('html').evaluate((node) => node.classList.add('segmented-token-scope'));
+    await group.evaluate((node) => node.classList.add('ordinary-segmented-group'));
+
+    for (const content of libraryLast ? [appCss, css] : [css, appCss]) {
+      await page.addStyleTag({ content });
+    }
+
+    await expect(group).toHaveClass(new RegExp(segmentedButtonClasses.root));
+    await expect(group).toHaveClass(new RegExp(segmentedButtonClasses.fullWidth));
+    await expect(group).toHaveCSS('display', 'inline-grid');
+    await expect(group).toHaveCSS('inline-size', '360px');
+    await expect(segments.nth(0)).toHaveClass(new RegExp(buttonSegmentClasses.root));
+    await expect(segments.nth(0)).toHaveCSS('min-inline-size', '80px');
+    await expect(segments.nth(0)).toHaveCSS('border-start-start-radius', '12px');
+    await expect(segments.nth(1)).toHaveCSS('border-radius', '0px');
+    await expect(segments.nth(2)).toHaveCSS('border-start-end-radius', '12px');
+    await expect(container(segments.nth(0))).toHaveCSS('border-inline-start-width', '2px');
+    await expect(container(segments.nth(1))).toHaveCSS('border-inline-start-width', '0px');
+    await expect(container(segments.nth(0))).toHaveCSS('border-top-color', 'rgb(12, 34, 56)');
+    await expect(container(disabled)).toHaveCSS('border-top-color', 'rgb(12, 34, 56)');
+    await expect(rtl.getByRole('radio').nth(0)).toHaveCSS('border-start-start-radius', '12px');
+
+    await page.addStyleTag({
+      content: `.segmented-token-scope { ${segmentedButtonTokens.disabledOutlineColor}: rgb(65, 43, 21); }`,
+    });
+    await expect(container(disabled)).toHaveCSS('border-top-color', 'rgb(65, 43, 21)');
+    await expect(container(disabled)).toHaveCSS('border-inline-end-color', 'rgb(12, 34, 56)');
+  });
+}

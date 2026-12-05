@@ -57,3 +57,50 @@ into the root slot. MD3 typography roles, named colors and separate emphasis fol
 MUI's MD2 aliases, Emotion sx/classes and `.MuiLink-*` contract are absent. No upstream implementation
 code was copied. See [Link](../components/link.md) for Material source provenance, native semantics
 and verification limits.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import readonly `linkClasses` / `LinkClassKey` and
+`linkTokens` / `LinkTokenKey` from `/link` or the package root. Every class below targets the same
+native root, including custom routing roots and `slots.root` replacements; no wrapper is added.
+
+| Key               | Stable class                | Target and purpose                        |
+| ----------------- | --------------------------- | ----------------------------------------- |
+| `root`            | `md3e-Link-root`            | Always on the native root.                |
+| `underlineAlways` | `md3e-Link-underlineAlways` | Root when `underline="always"` (default). |
+| `underlineHover`  | `md3e-Link-underlineHover`  | Root when `underline="hover"`.            |
+| `underlineNone`   | `md3e-Link-underlineNone`   | Root when `underline="none"`.             |
+
+The composed native root also carries Typography's documented classes and consumes its font and
+alignment tokens. Underline-hover activation, keyboard focus, native button disabled state and
+forced colors remain CSS-driven, without new hooks or styling state. Compatibility `data-md3-link`
+and `data-underline` attributes remain in markup but are not the structural styling API.
+
+### Tokens
+
+All tokens inherit from a root or ancestor; Link never writes their defaults into native `style`
+or redeclares them on descendants. Each key below maps to the exact property shown.
+
+| Key                  | CSS custom property                   | Default/fallback behavior                                                                    |
+| -------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `color`              | `--md-comp-link-color`                | Typography's `color` token, then the selected theme color role; `color="inherit"` inherits.  |
+| `underlineColor`     | `--md-comp-link-underline-color`      | `currentColor`, including hover/focus activation.                                            |
+| `underlineThickness` | `--md-comp-link-underline-thickness`  | `from-font`, including hover/focus activation.                                               |
+| `underlineOffset`    | `--md-comp-link-underline-offset`     | `0.15em`, including hover/focus activation.                                                  |
+| `focusOutlineColor`  | `--md-comp-link-focus-outline-color`  | Theme secondary color.                                                                       |
+| `focusOutlineWidth`  | `--md-comp-link-focus-outline-width`  | `3px`; supply an explicit CSS length.                                                        |
+| `focusOutlineOffset` | `--md-comp-link-focus-outline-offset` | `3px`; supply an explicit CSS length.                                                        |
+| `disabledColor`      | `--md-comp-link-disabled-color`       | General Link `color` token, then theme on-surface color. Applies only to native `:disabled`. |
+| `disabledOpacity`    | `--md-comp-link-disabled-opacity`     | `0.38`. Applies only to native `:disabled`.                                                  |
+
+The general `color` control remains effective for every selected role, inherited color, underline
+mode and native disabled button unless `disabledColor` overrides it. Without Link-specific color
+tokens, all prior Typography color defaults and the native disabled-button on-surface default remain
+unchanged. Forced-colors mode intentionally uses native `LinkText`, `ButtonText`, `GrayText` and
+`Highlight` in place of author color tokens; disabled opacity becomes `1` to preserve legibility.
+Underline tokens alter its appearance, not whether the chosen mode displays it. Use an ordinary
+`slotProps.root.className` for local CSS property overrides in the app layer or unlayered CSS.
+<!-- customization-contract:end -->

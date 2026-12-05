@@ -5,6 +5,7 @@ import { Toast as BaseToast } from '@base-ui/react/toast';
 import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { slotRender } from '../../../internal/slots/render-slot-element';
 import { snackbarActionElement, snackbarContentProps } from '../snackbar-slots';
+import { snackbarClasses } from '../snackbar.classes';
 import { snackbarPortal, snackbarViewport, snackbarMessage } from '../snackbar.styles';
 import type { SnackbarViewProps } from './snackbar-view.types';
 
@@ -17,6 +18,12 @@ export function SnackbarView({ ownerState, host, close, timer, dir, slots, slotP
   const Root = slots?.root;
   const Content = slots?.content;
   const Message = slots?.message;
+  const verticalClass = anchorOrigin.vertical === 'top' ? snackbarClasses.anchorTop : snackbarClasses.anchorBottom;
+  const horizontalClass = {
+    left: snackbarClasses.anchorLeft,
+    center: snackbarClasses.anchorCenter,
+    right: snackbarClasses.anchorRight,
+  }[anchorOrigin.horizontal];
 
   useEffect(() => {
     if (open) {
@@ -28,13 +35,16 @@ export function SnackbarView({ ownerState, host, close, timer, dir, slots, slotP
 
   return (
     <BaseToast.Portal
-      {...mergeSlotProps<'div'>({ className: snackbarPortal }, slotProps.portal)}
+      {...mergeSlotProps<'div'>({ className: `${snackbarPortal} ${snackbarClasses.portal}` }, slotProps.portal)}
       container={host}
       render={slotRender(Portal ? createElement(Portal) : undefined)}
       dir={dir}
     >
       <BaseToast.Viewport
-        {...mergeSlotProps<'div'>({ className: snackbarViewport }, slotProps.root)}
+        {...mergeSlotProps<'div'>(
+          { className: `${snackbarViewport} ${snackbarClasses.root} ${verticalClass} ${horizontalClass}` },
+          slotProps.root,
+        )}
         render={slotRender(Root ? createElement(Root) : undefined)}
         role="region"
         tabIndex={-1}
@@ -57,7 +67,10 @@ export function SnackbarView({ ownerState, host, close, timer, dir, slots, slotP
             render={slotRender(Content ? createElement(Content) : undefined)}
           >
             <BaseToast.Title
-              {...mergeSlotProps<'h2'>({ className: snackbarMessage }, slotProps.message)}
+              {...mergeSlotProps<'h2'>(
+                { className: `${snackbarMessage} ${snackbarClasses.message}` },
+                slotProps.message,
+              )}
               id={messageId}
               render={slotRender(Message ? createElement(Message) : undefined)}
             >

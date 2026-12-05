@@ -15,6 +15,7 @@ export function MenuItemContent({
   descriptionId,
   slots,
   slotProps,
+  classNames,
 }: MenuItemContentAdapterProps) {
   return (
     <ListItemContent
@@ -43,7 +44,13 @@ export function MenuItemContent({
           : undefined
       }
       slots={slots?.leadingIcon ? { leading: slots.leadingIcon } : undefined}
-      slotProps={slotProps?.leadingIcon ? { leading: slotProps.leadingIcon } : undefined}
+      slotProps={{
+        ...(slotProps?.leadingIcon ? { leading: slotProps.leadingIcon } : {}),
+        content: { className: classNames?.textLayout },
+        primary: { className: classNames?.primary },
+        secondary: { className: classNames?.secondary },
+        trailing: { className: classNames?.trailingContainer },
+      }}
     />
   );
 }

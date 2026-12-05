@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { checkboxClasses, checkboxTokens } from '@flaut-travel/react-md3e/checkbox';
 import { createTheme } from '@flaut-travel/react-md3e/theme';
 
 test('checkbox supports labels, Space, mixed state, controlled changes, event veto and both refs', async ({ page }) => {
@@ -10,11 +11,15 @@ test('checkbox supports labels, Space, mixed state, controlled changes, event ve
 
   await expect(updates).not.toBeChecked();
   await expect(mixed).toHaveAttribute('aria-checked', 'mixed');
+  await expect(mixed).toContainClass(checkboxClasses.indeterminate);
+  await expect(mixed).not.toContainClass(checkboxClasses.checked);
   await updates.focus();
   await page.keyboard.press('Space');
   await expect(updates).toBeChecked();
+  await expect(updates).toContainClass(checkboxClasses.checked);
   await mixed.click();
   await expect(mixed).toHaveAttribute('aria-checked', 'false');
+  await expect(mixed).not.toContainClass(checkboxClasses.indeterminate);
   await expect(updates).not.toBeChecked();
   await page.getByRole('checkbox', { name: 'Veto checkbox' }).click();
   await expect(page.getByRole('checkbox', { name: 'Veto checkbox' })).not.toBeChecked();
@@ -23,6 +28,49 @@ test('checkbox supports labels, Space, mixed state, controlled changes, event ve
   await page.getByRole('button', { name: 'Check control refs' }).click();
   await expect(updates).toHaveAttribute('data-ref-checked', 'true');
   await expect(page.getByRole('radio', { name: 'Economy', exact: true })).toHaveAttribute('data-ref-checked', 'true');
+});
+
+test('CBC-03/04 uncontrolled classes and inherited design tokens follow the live checkbox', async ({ page }) => {
+  await page.goto('/selection-controls');
+
+  const terms = page.getByRole('checkbox', { name: 'Accept terms' });
+  const indicator = terms.locator(`.${checkboxClasses.indicator}`);
+  const disabled = page.getByRole('checkbox', { name: 'Disabled checkbox' });
+
+  await expect(terms).not.toContainClass(checkboxClasses.checked);
+  await terms.click();
+  await expect(terms).toBeChecked();
+  await expect(terms).toContainClass(checkboxClasses.checked);
+  await terms.press('Space');
+  await expect(terms).not.toBeChecked();
+  await expect(terms).not.toContainClass(checkboxClasses.checked);
+  await page.getByRole('form', { name: 'Travel preferences' }).evaluate((element, tokens) => {
+    const form = element as HTMLElement;
+
+    form.style.setProperty(tokens.touchTargetSize, '56px');
+    form.style.setProperty(tokens.indicatorSize, '22px');
+    form.style.setProperty(tokens.indicatorColor, 'rgb(100, 20, 130)');
+    form.style.setProperty(tokens.selectedIndicatorColor, 'rgb(10, 110, 30)');
+    form.style.setProperty(tokens.disabledIndicatorColor, 'rgb(80, 80, 80)');
+    form.style.setProperty(tokens.errorIndicatorColor, 'rgb(180, 20, 20)');
+    form.style.setProperty(tokens.stateLayerColor, 'rgb(20, 30, 140)');
+  }, checkboxTokens);
+
+  await expect(terms).toHaveCSS('width', '56px');
+  await expect(indicator).toHaveCSS('width', '22px');
+  await expect(indicator).toHaveCSS('border-top-color', 'rgb(100, 20, 130)');
+  await expect(terms).toHaveCSS('color', 'rgb(20, 30, 140)');
+  await terms.click();
+  await expect(indicator).toHaveCSS('background-color', 'rgb(10, 110, 30)');
+  await expect(terms).toHaveCSS('color', 'rgb(20, 30, 140)');
+  await expect(disabled).toContainClass(checkboxClasses.disabled);
+  await expect(disabled.locator(`.${checkboxClasses.indicator}`)).toHaveCSS('background-color', 'rgb(80, 80, 80)');
+  await page.addStyleTag({
+    content: '.checkbox-local-override { border-radius: 7px; border-color: rgb(5, 70, 160); }',
+  });
+  await indicator.evaluate((element) => element.classList.add('checkbox-local-override'));
+  await expect(indicator).toHaveCSS('border-radius', '7px');
+  await expect(indicator).toHaveCSS('border-top-color', 'rgb(5, 70, 160)');
 });
 
 test('native form input names, values and required validation are preserved', async ({ page }) => {

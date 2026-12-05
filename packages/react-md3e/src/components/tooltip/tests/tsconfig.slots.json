@@ -1,8 +1,10 @@
 {
   "extends": "../../../../../../tsconfig.base.json",
-  "compilerOptions": {
-    "noEmit": true,
-    "types": ["react", "react-dom"]
-  },
-  "files": ["tooltip.types.tsx", "tooltip-slots.types.tsx", "tooltip-slots.fixture.tsx"]
+  "compilerOptions": { "noEmit": true, "types": ["react", "react-dom"] },
+  "files": [
+    "tooltip.types.tsx",
+    "tooltip-slots.types.tsx",
+    "tooltip-slots.fixture.tsx",
+    "tooltip-slots.browser.spec.ts"
+  ]
 }

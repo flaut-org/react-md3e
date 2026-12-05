@@ -61,7 +61,9 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { TabPanel, BaseTabs, registerSlotComponent } = await import(pathToFileURL(runtimePath));
+const { TabPanel, tabPanelClasses, tabPanelTokens, BaseTabs, registerSlotComponent } = await import(
+  pathToFileURL(runtimePath)
+);
 const render = (props = {}, selected = 'flights') =>
   renderToStaticMarkup(
     createElement(
@@ -91,6 +93,7 @@ test('TP-G1/L1/V1 default root and content stay on the actual primitive panel', 
   assert.ok(root);
   assert.match(root, /id="[^"]+"/);
   assert.match(root, /class="[^"]+"/);
+  assert.match(root, new RegExp(`\\b${tabPanelClasses.root}\\b`));
   assert.match(root, /tabindex="0"/);
   assert.equal((html.match(/role="tabpanel"/g) ?? []).length, 1);
   assert.match(html, /role="tabpanel"[^>]*>Flight panel<\/div>/);
@@ -115,6 +118,7 @@ test('TP-S1 inactive and null selection preserve primitive unmount and keepMount
     assert.match(root, /inert=""/);
     assert.match(root, /tabindex="-1"/);
     assert.match(root, /id="[^"]+"/);
+    assert.match(root, new RegExp(`\\b${tabPanelClasses.root}\\b`));
     assert.match(html, />Flight panel<\/div>/);
   }
 });
@@ -219,8 +223,44 @@ test('TP-X1/V1 registered own-only replacements receive native root props and ch
   assert.match(root, /dir="rtl"/);
   assert.match(root, /aria-labelledby="flights-heading"/);
   assert.match(root, /consumer-panel/);
+  assert.match(root, new RegExp(`\\b${tabPanelClasses.root}\\b`));
   assert.match(html, />Flight panel<\/div>/);
   assert.doesNotMatch(html, /ownerState=|slots=|slotProps=/);
+});
+
+test('TP-CSS-01/03 native and forwarding replacements retain root classes and inline token controls without a wrapper', () => {
+  function ForwardingRoot(props) {
+    return createElement('section', props);
+  }
+
+  for (const Root of ['section', ForwardingRoot]) {
+    const html = render({
+      slots: { root: Root },
+      slotProps: {
+        root: ({ hidden }) => ({
+          'className': hidden ? 'consumer-hidden' : 'consumer-visible',
+          'style': {
+            [tabPanelTokens.focusOutlineColor]: '#123456',
+            [tabPanelTokens.focusOutlineWidth]: '4px',
+            [tabPanelTokens.focusOutlineOffset]: '-4px',
+          },
+          'aria-label': 'Flight results',
+        }),
+      },
+    });
+    const panel = html.match(/<section\b[^>]*role="tabpanel"[^>]*>/)?.[0];
+
+    assert.ok(panel);
+    assert.match(panel, new RegExp(`\\b${tabPanelClasses.root}\\b`));
+    assert.match(panel, /consumer-visible/);
+    assert.match(panel, /--md-comp-tab-panel-focus-outline-color:#123456/);
+    assert.match(panel, /--md-comp-tab-panel-focus-outline-width:4px/);
+    assert.match(panel, /--md-comp-tab-panel-focus-outline-offset:-4px/);
+    assert.match(panel, /aria-label="Flight results"/);
+    assert.match(panel, /id="[^"]+"/);
+    assert.equal((html.match(/<section\b/g) ?? []).length, 1);
+    assert.match(html, /role="tabpanel"[^>]*>Flight panel<\/section>/);
+  }
 });
 
 test('TP-I1 consumer events compose once and both registration and consumer refs retain cleanup', () => {

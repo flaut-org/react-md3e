@@ -9,6 +9,7 @@ import {
   listSecondary,
   listOverline,
   listTrailing,
+  listTrailingIcon,
 } from './list-item-content.styles';
 import type { ListItemContentAdapterProps } from './list-item-content.types';
 
@@ -70,7 +71,9 @@ export function ListItemContent({
             ...mergeSlotProps<'span'>({ className: listTrailing }, slotProps?.trailing),
             'data-trailing-kind': trailingKind,
           },
-          trailing != null && <span>{trailing}</span>,
+          trailing != null && (
+            <span className={trailingKind === 'icon' ? listTrailingIcon : undefined}>{trailing}</span>
+          ),
           controlPosition === 'end' && indicator,
         )}
     </>

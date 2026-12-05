@@ -4,6 +4,8 @@ import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { mergeSlotRefs } from '../../../internal/slots/merge-slot-refs';
 import { createSlotElement } from '../../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
+import { navigationAnatomyClasses } from '../../navigation/navigation-anatomy.classes';
+import { navigationItemClasses } from '../navigation-item.classes';
 import {
   navigationItemSurface,
   navigationItemIndicator,
@@ -13,6 +15,7 @@ import {
   navigationItemBadge,
   navigationItemFocus,
   navigationItemInlineFocus,
+  navigationItemBottomLabelContent,
 } from '../navigation-item.styles';
 import type { NavigationItemOwnerState, NavigationItemSlotProps, NavigationItemSlots } from '../navigation-item.types';
 
@@ -39,7 +42,10 @@ export function NavigationItemContent({ ownerState, slots, slotProps, rippleRef 
   return (
     <>
       {createSlotElement(slots?.focusRing ?? 'span', {
-        ...mergeSlotProps<'span'>({ className: navigationItemFocus }, focusProps),
+        ...mergeSlotProps<'span'>(
+          { className: `${navigationItemFocus} ${navigationItemClasses.focusRing}` },
+          focusProps,
+        ),
         'data-md3-navigation-focus-ring': '',
         'aria-hidden': true,
         'tabIndex': slots?.focusRing || focusProps?.tabIndex !== undefined ? -1 : undefined,
@@ -47,23 +53,32 @@ export function NavigationItemContent({ ownerState, slots, slotProps, rippleRef 
       {createSlotElement(
         slots?.surface ?? 'span',
         {
-          ...mergeSlotProps<'span'>({ className: navigationItemSurface }, surfaceProps),
+          ...mergeSlotProps<'span'>(
+            { className: `${navigationItemSurface} ${navigationItemClasses.surface}` },
+            surfaceProps,
+          ),
           'data-md3-navigation-surface': '',
         },
         createSlotElement(slots?.inlineFocusRing ?? 'span', {
-          ...mergeSlotProps<'span'>({ className: navigationItemInlineFocus }, inlineFocusProps),
+          ...mergeSlotProps<'span'>(
+            { className: `${navigationItemInlineFocus} ${navigationItemClasses.inlineFocusRing}` },
+            inlineFocusProps,
+          ),
           'data-md3-navigation-inline-focus-ring': '',
           'aria-hidden': true,
           'tabIndex': slots?.inlineFocusRing || inlineFocusProps?.tabIndex !== undefined ? -1 : undefined,
         }),
         createSlotElement(slots?.indicator ?? 'span', {
-          ...mergeSlotProps<'span'>({ className: navigationItemIndicator }, indicatorProps),
+          ...mergeSlotProps<'span'>(
+            { className: `${navigationItemIndicator} ${navigationItemClasses.indicator}` },
+            indicatorProps,
+          ),
           'data-md3-navigation-indicator': '',
           'aria-hidden': true,
           'tabIndex': slots?.indicator || indicatorProps?.tabIndex !== undefined ? -1 : undefined,
         }),
         createSlotElement(slots?.ripple ?? 'span', {
-          ...mergeSlotProps<'span'>({ className: rippleSurface }, rippleProps),
+          ...mergeSlotProps<'span'>({ className: `${rippleSurface} ${navigationItemClasses.ripple}` }, rippleProps),
           'ref': mergeSlotRefs(rippleRef, rippleProps?.ref),
           'aria-hidden': true,
           'tabIndex': slots?.ripple || rippleProps?.tabIndex !== undefined ? -1 : undefined,
@@ -72,7 +87,10 @@ export function NavigationItemContent({ ownerState, slots, slotProps, rippleRef 
           ? createSlotElement(
               slots?.icon ?? 'span',
               {
-                ...mergeSlotProps<'span'>({ className: navigationItemIcon }, iconProps),
+                ...mergeSlotProps<'span'>(
+                  { className: `${navigationItemIcon} ${navigationItemClasses.icon}` },
+                  iconProps,
+                ),
                 'data-md3-navigation-icon': '',
                 'aria-hidden': true,
                 'tabIndex': slots?.icon || iconProps?.tabIndex !== undefined ? -1 : undefined,
@@ -84,17 +102,23 @@ export function NavigationItemContent({ ownerState, slots, slotProps, rippleRef 
           ? createSlotElement(
               slots?.label ?? 'span',
               {
-                ...mergeSlotProps<'span'>({ className: navigationItemInlineLabel }, labelProps),
+                ...mergeSlotProps<'span'>(
+                  { className: `${navigationItemInlineLabel} ${navigationItemClasses.label}` },
+                  labelProps,
+                ),
                 'data-md3-navigation-inline-label': '',
               },
-              <span>{label}</span>,
+              <span className={navigationAnatomyClasses.itemLabelContent}>{label}</span>,
             )
           : null,
         badge != null
           ? createSlotElement(
               slots?.badge ?? 'span',
               {
-                ...mergeSlotProps<'span'>({ className: navigationItemBadge }, badgeProps),
+                ...mergeSlotProps<'span'>(
+                  { className: `${navigationItemBadge} ${navigationItemClasses.badge}` },
+                  badgeProps,
+                ),
                 'data-md3-navigation-badge': '',
               },
               badge,
@@ -105,12 +129,15 @@ export function NavigationItemContent({ ownerState, slots, slotProps, rippleRef 
         createSlotElement(
           slots?.bottomLabel ?? 'span',
           {
-            ...mergeSlotProps<'span'>({ className: navigationItemBottomLabel }, bottomLabelProps),
+            ...mergeSlotProps<'span'>(
+              { className: `${navigationItemBottomLabel} ${navigationItemClasses.bottomLabel}` },
+              bottomLabelProps,
+            ),
             'data-md3-navigation-bottom-label': '',
             'aria-hidden': true,
             'tabIndex': slots?.bottomLabel || bottomLabelProps?.tabIndex !== undefined ? -1 : undefined,
           },
-          <span>{label}</span>,
+          <span className={navigationItemBottomLabelContent}>{label}</span>,
         )}
     </>
   );

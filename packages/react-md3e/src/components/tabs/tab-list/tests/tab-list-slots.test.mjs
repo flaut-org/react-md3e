@@ -61,7 +61,9 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { TabList, BaseTabs, registerSlotComponent } = await import(pathToFileURL(runtimePath));
+const { TabList, BaseTabs, registerSlotComponent, tabListClasses, tabListTokens } = await import(
+  pathToFileURL(runtimePath)
+);
 const tabs = () => [
   createElement(BaseTabs.Tab, { key: 'flights', value: 'flights' }, 'Flights'),
   createElement(BaseTabs.Tab, { key: 'hotels', value: 'hotels' }, 'Hotels'),
@@ -76,6 +78,7 @@ const render = (props = {}, value = 'flights') =>
   );
 const listTag = (html) => html.match(/<(?:div|section)\b[^>]*data-md3-tab-list=""[^>]*>/)?.[0];
 const indicatorTag = (html) => html.match(/<span\b[^>]*data-md3-tab-indicator=""[^>]*>/)?.[0];
+const classNames = (tag) => new Set(tag.match(/class="([^"]+)"/)[1].split(/\s+/));
 
 test('TL-G1/L1 default list retains direct tab order and one initially hidden measured indicator', () => {
   const html = render();
@@ -92,6 +95,14 @@ test('TL-G1/L1 default list retains direct tab order and one initially hidden me
   assert.match(indicatorTag(html), /role="presentation"/);
   assert.match(indicatorTag(html), /aria-hidden="true"/);
   assert.match(indicatorTag(html), /hidden=""/);
+  assert.deepEqual(
+    [tabListClasses.root, tabListClasses.scroller, tabListClasses.list].map((name) =>
+      classNames(listTag(html)).has(name),
+    ),
+    [true, true, true],
+  );
+  assert.equal(classNames(listTag(html)).has(tabListClasses.scrollable), false);
+  assert.ok(classNames(indicatorTag(html)).has(tabListClasses.indicator));
   assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
 });
 
@@ -150,9 +161,14 @@ test('TL-S1/I1 root scroller and list aliases resolve once with configuration an
   assert.match(root, /id="list-id"/);
   assert.match(root, /aria-label="List label"/);
 
-  const classes = new Set(root.match(/class="([^"]+)"/)[1].split(/\s+/));
+  const classes = classNames(root);
 
-  for (const name of ['root-class', 'scroller-class', 'list-class']) {
+  for (const name of [
+    'root-class',
+    'scroller-class',
+    'list-class',
+    ...Object.values(tabListClasses).filter((value) => value !== tabListClasses.indicator),
+  ]) {
     assert.ok(classes.has(name));
   }
 
@@ -185,6 +201,11 @@ test('TL-L1/X1 native and registered list aliases replace the same actual node a
     assert.match(listTag(html), new RegExp(`data-alias="${name}"`));
     assert.match(html, /Flights/);
     assert.match(html, /Hotels/);
+
+    for (const key of ['root', 'scroller', 'list']) {
+      assert.ok(classNames(listTag(html)).has(tabListClasses[key]));
+    }
+
     assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
   }
 
@@ -308,4 +329,31 @@ test('TL-I1/S1 missing names fail clearly and controlled null selection does not
   assert.match(listTag(labelled), /aria-labelledby="travel-heading"/);
   assert.doesNotMatch(empty, /data-md3-tab-indicator=""/);
   assert.equal((empty.match(/aria-selected="false"/g) ?? []).length, 2);
+});
+
+test('TL-CSS-01/02 native replacements retain all aliases and direct public token values without extra wrappers', () => {
+  const html = render({
+    scrollable: true,
+    slots: { root: 'section', indicator: 'span' },
+    slotProps: {
+      root: { 'aria-label': 'Travel views', 'style': { [tabListTokens.containerColor]: '#112233' } },
+      list: { style: { [tabListTokens.dividerColor]: '#445566' } },
+      indicator: { className: 'local-marker' },
+    },
+  });
+  const root = listTag(html);
+  const marker = indicatorTag(html);
+
+  assert.match(root, /^<section /);
+  assert.equal((html.match(/<section\b/g) ?? []).length, 1);
+
+  for (const key of ['root', 'scroller', 'list', 'scrollable']) {
+    assert.ok(classNames(root).has(tabListClasses[key]));
+  }
+
+  assert.match(root, /--md-comp-tab-list-container-color:#112233/);
+  assert.match(root, /--md-comp-tab-list-divider-color:#445566/);
+  assert.ok(classNames(marker).has(tabListClasses.indicator));
+  assert.ok(classNames(marker).has('local-marker'));
+  assert.match(html, /<\/button><span[^>]*data-md3-tab-indicator=""/);
 });

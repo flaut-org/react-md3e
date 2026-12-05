@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Typography } from '@flaut-travel/react-md3e/typography';
+import { Typography, typographyClasses } from '@flaut-travel/react-md3e/typography';
 
 const { createSlotElement, registerSlotComponent, renderSlotElement } = await import(
   new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
@@ -48,7 +48,18 @@ test('TY-SLOT-01/02/03 default Typography keeps its native root, rich text and M
 
       assert.match(html, new RegExp(`data-variant="${variant}"`));
       assert.match(html, new RegExp(`data-emphasized="${emphasized}"`));
-      assert.equal(html.match(/class="([^"]*)"/)?.[1], defaults.match(/class="([^"]*)"/)?.[1]);
+
+      const classes = html.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
+      const defaultClasses = defaults.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
+
+      assert.ok(classes.includes(typographyClasses.root));
+      assert.ok(classes.includes(typographyClasses[variant]));
+      assert.equal(classes.includes(typographyClasses.emphasized), emphasized);
+      assert.deepEqual(
+        classes.filter((name) => !name.startsWith('md3e-')),
+        defaultClasses.filter((name) => !name.startsWith('md3e-')),
+        'Visual states retain the one shared compiled style class rather than generating runtime rules.',
+      );
     }
   }
 });

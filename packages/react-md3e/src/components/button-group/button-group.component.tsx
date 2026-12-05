@@ -7,6 +7,7 @@ import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { ButtonGroupContext } from './contexts/button-group.context';
+import { buttonGroupClasses } from './button-group.classes';
 import { buttonGroupRoot } from './button-group.styles';
 import type { ButtonGroupOwnerState, ButtonGroupProps } from './button-group.types';
 
@@ -42,7 +43,17 @@ export function ButtonGroup({
     onChange,
   };
   const rootProps = mergeSlotProps<'div'>(
-    { className: buttonGroupRoot },
+    {
+      className: [
+        buttonGroupRoot,
+        buttonGroupClasses.root,
+        buttonGroupClasses[variant],
+        buttonGroupClasses[orientation],
+        fullWidth && buttonGroupClasses.fullWidth,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    },
     resolveSlotProps(slotProps?.root, ownerState),
   );
   const { anchorRef, direction } = useInheritedDirection(rootProps.dir);

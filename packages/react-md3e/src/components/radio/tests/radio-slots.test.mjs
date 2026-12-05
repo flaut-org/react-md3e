@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
-import { Radio } from '@flaut-travel/react-md3e/radio';
+import { Radio, radioClasses, radioTokens } from '@flaut-travel/react-md3e/radio';
 
 const { registerSlotComponent } = await import(
   new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
@@ -19,6 +19,10 @@ const render = (props = {}, groupProps = {}) =>
   );
 const radioTags = (html) => html.match(/<(?:span|div)\b[^>]*data-md3-radio=""[^>]*>/g) ?? [];
 const inputTags = (html) => html.match(/<input\b[^>]*>/g) ?? [];
+const classesOf = (tag) => tag.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
+const partTag = (html, key) =>
+  [...html.matchAll(/<[a-z][a-z0-9-]*\b[^>]*>/g)].find(([tag]) => classesOf(tag).includes(radioClasses[key]))?.[0] ??
+  '';
 
 test('RS-01/04/05 defaults retain grouped selection, decorative anatomy and registered native inputs', () => {
   const html = render();
@@ -31,6 +35,11 @@ test('RS-01/04/05 defaults retain grouped selection, decorative anatomy and regi
   assert.match(roots[0], /role="radio"/);
   assert.match(roots[0], /aria-checked="true"/);
   assert.match(roots[1], /aria-checked="false"/);
+  assert.ok(classesOf(roots[0]).includes(radioClasses.root));
+  assert.ok(classesOf(roots[0]).includes(radioClasses.checked));
+  assert.ok(!classesOf(roots[1]).includes(radioClasses.checked));
+  assert.match(partTag(html, 'indicator'), /^<span\b/);
+  assert.match(partTag(html, 'ripple'), /^<span\b/);
   assert.equal((html.match(/data-indicator="radio"/g) ?? []).length, 2);
   assert.equal((html.match(/data-selected="true"/g) ?? []).length, 1);
   assert.doesNotMatch(html, /<svg/);
@@ -72,6 +81,10 @@ test('RS-04/07/08 slot decorations reach their targets while primitive state and
   assert.match(root, /aria-label="Economy"/);
   assert.match(root, /aria-labelledby="cabin-label"/);
   assert.match(root, /class="[^"]*consumer-root[^"]*"/);
+  assert.ok(classesOf(root).includes(radioClasses.root));
+  assert.ok(classesOf(root).includes(radioClasses.error));
+  assert.ok(classesOf(partTag(html, 'indicator')).includes('consumer-indicator'));
+  assert.ok(classesOf(partTag(html, 'ripple')).includes('consumer-ripple'));
   assert.ok(root.match(/class="([^"]+)"/)[1].split(/\s+/).length >= 2);
   assert.match(root, /style="color:red"/);
   assert.match(root, /role="radio"/);
@@ -116,6 +129,11 @@ test('RS-05 callbacks share actual group-selected state and effective group rest
   });
   assert.match(radioTags(html)[0], /aria-checked="false"/);
   assert.match(radioTags(html)[0], /aria-disabled="true"/);
+  assert.ok(classesOf(radioTags(html)[0]).includes(radioClasses.disabled));
+  assert.ok(classesOf(radioTags(html)[0]).includes(radioClasses.readOnly));
+  assert.ok(classesOf(radioTags(html)[0]).includes(radioClasses.error));
+  assert.ok(!classesOf(radioTags(html)[0]).includes(radioClasses.checked));
+  assert.ok(classesOf(radioTags(html)[1]).includes(radioClasses.checked));
   assert.doesNotMatch(radioTags(html)[0], /aria-readonly/);
   assert.match(radioTags(html)[0], /data-readonly=""/);
   assert.match(radioTags(html)[0], /aria-required="true"/);
@@ -164,9 +182,51 @@ test('RS-06/07 forwarding and registered strict roots retain native decoration a
     assert.match(radioTags(html)[0], /aria-label="Custom economy"/);
     assert.match(radioTags(html)[0], /role="radio"/);
     assert.match(radioTags(html)[0], /aria-checked="true"/);
+    assert.ok(classesOf(radioTags(html)[0]).includes(radioClasses.root));
+    assert.match(partTag(html, 'indicator'), /^<i\b/);
+    assert.match(partTag(html, 'ripple'), /^<b\b/);
     assert.match(html, /<b class="[^"]+" aria-hidden="true"><\/b>/);
     assert.match(html, /<i class="[^"]+"[^>]*data-indicator="radio"[^>]*data-selected="true"/);
     assert.equal(inputTags(html).length, 2);
     assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
   }
+});
+
+test('RC-02/03 controlled and uncontrolled group classes match selection without descendant token defaults', () => {
+  for (const groupProps of [
+    { defaultValue: 'economy' },
+    { defaultValue: 'business' },
+    { value: 'business' },
+    { value: null },
+  ]) {
+    const html = render({}, groupProps);
+    const roots = radioTags(html);
+    const selected = groupProps.value !== undefined ? groupProps.value : groupProps.defaultValue;
+
+    assert.equal(classesOf(roots[0]).includes(radioClasses.checked), selected === 'economy');
+    assert.equal(classesOf(roots[1]).includes(radioClasses.checked), selected === 'business');
+    assert.ok(roots.every((root) => !classesOf(root).includes(radioClasses.disabled)));
+    assert.doesNotMatch(html, /--md-comp-radio-/);
+  }
+
+  const html = renderToStaticMarkup(
+    createElement(
+      'section',
+      { style: { [radioTokens.indicatorSize]: '24px', [radioTokens.indicatorColor]: 'rebeccapurple' } },
+      createElement(
+        BaseRadioGroup,
+        { defaultValue: 'economy' },
+        createElement(Radio, {
+          value: 'economy',
+          slotProps: { root: { style: { [radioTokens.dotSize]: '12px' } } },
+        }),
+      ),
+    ),
+  );
+
+  assert.equal((html.match(/--md-comp-radio-indicator-size:24px/g) ?? []).length, 1);
+  assert.equal((html.match(/--md-comp-radio-indicator-color:rebeccapurple/g) ?? []).length, 1);
+  assert.match(partTag(html, 'root'), /style="--md-comp-radio-dot-size:12px"/);
+  assert.doesNotMatch(partTag(html, 'indicator'), /style=/);
+  assert.doesNotMatch(partTag(html, 'ripple'), /style=/);
 });

@@ -72,3 +72,61 @@ handler/ref forwarding to the primitive. The source SSR harness uses existing cl
 new CSS extraction. Base UI omits merged DOM refs during server rendering, so actual attachment,
 cleanup, keyboard/focus, geometry, normal/reduced intermediate motion, viewed images, compiled CSS,
 production RSC/hydration and independent QA remain UNVERIFIED pending parent integration.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import the readonly `tabsClasses` / `TabsClassKey` and
+`tabsTokens` / `TabsTokenKey` from `/tabs` or the package root. The classes reach the actual Base UI
+root, including compatible native/custom replacements, alongside the consumer's class. No wrapper
+or mirrored selection state is introduced.
+
+| Key         | Stable class          | Target and purpose                                                                     |
+| ----------- | --------------------- | -------------------------------------------------------------------------------------- |
+| `root`      | `md3e-Tabs-root`      | The Base UI root grouping the supplied list and panels; root native attributes and ref |
+| `primary`   | `md3e-Tabs-primary`   | The same root when normalized `variant` is `primary` (including the default)           |
+| `secondary` | `md3e-Tabs-secondary` | The same root when `variant` is `secondary`                                            |
+
+The parent owns coupled row presentation. Tokens are read where the design value is consumed;
+the library never assigns public token defaults on the root or descendants. A value on an ancestor
+or `slotProps.root.style` therefore inherits naturally through the list and tabs, including nested
+Tabs unless the application overrides the token there. Private variant defaults reset for each
+Tabs root, so an uncustomized nested secondary row retains secondary geometry.
+
+| Token key         | CSS custom property               | Control and exact fallback                                                                                                                                       |
+| ----------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeColor`     | `--md-comp-tabs-active-color`     | Selected label/icon color; primary `primary`, secondary `onSurface`. Disabled color retains its own precedence.                                                  |
+| `containerColor`  | `--md-comp-tabs-container-color`  | Row surface; `surface`. It is consumed on the actual TabList, not a new parent surface.                                                                          |
+| `dividerColor`    | `--md-comp-tabs-divider-color`    | The row's inside 1px divider color; `outlineVariant`. The token does not alter divider geometry.                                                                 |
+| `indicatorColor`  | `--md-comp-tabs-indicator-color`  | Both the selected tab's static SSR underline and the measured shared indicator; `primary` in either variant.                                                     |
+| `indicatorHeight` | `--md-comp-tabs-indicator-height` | Both underline implementations and selected keyboard-frame bottom clearance; primary `3px`, secondary `2px`. The frame retains its existing extra 1px clearance. |
+| `indicatorShape`  | `--md-comp-tabs-indicator-shape`  | Both underline border radii; primary `3px 3px 0 0`, secondary `0px`.                                                                                             |
+
+Color fallbacks use the corresponding `--md-sys-color-*` roles. General indicator geometry controls
+remain coupled without reading computed styles: the existing private inherited aliases carry the
+same effective value to both underline implementations and the focus-frame inset. Primary measured
+label width, secondary full width, focus-pulse timing, label measurement and scroll behavior remain
+component/primitive-owned and are not exposed as independent animation or measurement tokens.
+TabList, Tab and TabPanel retain their separately documented native slots and visual controls.
+
+```tsx
+<Tabs
+  slotProps={{
+    root: {
+      className: 'travel-tabs',
+      style: { [tabsTokens.indicatorHeight]: '4px', [tabsTokens.indicatorColor]: 'rebeccapurple' },
+    },
+  }}
+>
+  {children}
+</Tabs>
+```
+
+Browser/primitive-owned state remains a native/ARIA/CSS input, not a new parent state class. Normal
+application classes override layered library rules without hash knowledge or selector repetition.
+Forced colors intentionally retains system selection/divider colors; reduced-motion behavior and
+the existing client/RSC boundaries are unchanged. Fresh emitted CSS/browser/independent QA evidence
+is owned by parent integration; scoped source checks do not establish those claims.
+<!-- customization-contract:end -->

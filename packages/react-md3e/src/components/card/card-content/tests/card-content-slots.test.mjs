@@ -1,13 +1,82 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { after, test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { CardContent } from '@flaut-travel/react-md3e/card';
+import { build } from 'vite';
 
-const { createSlotElement, registerSlotComponent, renderSlotElement } = await import(
-  new URL('../../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
+// Current source SSR without shared dist writes. Private class stubs establish native composition,
+// not CSS extraction, computed token behavior, mounted events/refs or a built RSC import graph.
+const temporaryDirectory = mkdtempSync(resolve(tmpdir(), 'react-md3e-card-content-slots-'));
+const runtimePath = resolve(temporaryDirectory, 'runtime.mjs');
+const previousNodeEnv = process.env.NODE_ENV;
+const runtime = await build({
+  configFile: false,
+  logLevel: 'error',
+  plugins: [
+    {
+      name: 'card-content-source-classnames',
+      enforce: 'pre',
+      resolveId(source, importer) {
+        if (importer && source.endsWith('.styles')) {
+          return `\0card-content-style:${resolve(dirname(importer), `${source}.ts`)}`;
+        }
+
+        return undefined;
+      },
+      load(id) {
+        if (id.startsWith('\0card-content-style:')) {
+          const content = readFileSync(id.slice('\0card-content-style:'.length), 'utf8');
+
+          return [...content.matchAll(/export const (\w+)\s*=/g)]
+            .map(([, name]) => `export const ${name} = ${JSON.stringify(`source-${name}`)};`)
+            .join('\n');
+        }
+
+        return undefined;
+      },
+    },
+  ],
+  build: {
+    ssr: fileURLToPath(new URL('./card-content-slots.runtime.ts', import.meta.url)),
+    write: false,
+    minify: false,
+    rollupOptions: { external: [/^react(?:-dom)?(?:\/.*)?$/, /^@base-ui\/react(?:\/.*)?$/] },
+  },
+});
+
+if (previousNodeEnv === undefined) {
+  Reflect.deleteProperty(process.env, 'NODE_ENV');
+} else {
+  process.env.NODE_ENV = previousNodeEnv;
+}
+
+const output = (Array.isArray(runtime) ? runtime : [runtime]).flatMap((entry) => entry.output ?? []);
+const entry = output.find((item) => item.type === 'chunk' && item.isEntry);
+
+assert.ok(entry, 'The source CardContent runtime must be available.');
+writeFileSync(
+  runtimePath,
+  entry.code.replace(
+    /from (["'])(react(?:-dom)?(?:\/[^"']*)?|@base-ui\/react(?:\/[^"']*)?)\1/g,
+    (_, quote, specifier) => `from ${quote}${import.meta.resolve(specifier)}${quote}`,
+  ),
 );
+after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
+
+const {
+  CardContent,
+  cardContentClasses,
+  cardContentTokens,
+  createSlotElement,
+  registerSlotComponent,
+  renderSlotElement,
+} = await import(pathToFileURL(runtimePath));
 const render = (props = {}) => renderToStaticMarkup(createElement(CardContent, props, 'Card body'));
+const classesOf = (html) => html.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
 
 function nativeRoot(props) {
   let element = CardContent(props);
@@ -24,6 +93,8 @@ test('CC-S01/03 default CardContent remains one passive native content wrapper',
 
   assert.match(html, /^<div class="[^"]+" data-md3-card-content="">Card body<\/div>$/);
   assert.equal((html.match(/<div\b/g) ?? []).length, 1);
+  assert.ok(classesOf(html).includes(cardContentClasses.root));
+  assert.equal(classesOf(html).length, 2, 'The actual root merges private and stable classes.');
   assert.doesNotMatch(html, /role=|tabindex=|ownerState=|slotProps=|slots=/);
   assert.doesNotMatch(render({ id: 'legacy-id', className: 'legacy-class' }), /legacy-id|legacy-class/);
 });
@@ -59,6 +130,7 @@ test('CC-S02/04/05 root callbacks receive current children once and preserve nat
   assert.match(html, /id="journey-body"/);
   assert.match(html, /dir="rtl"/);
   assert.match(html, /class="[^"]*consumer-class[^"]*"/);
+  assert.ok(classesOf(html).includes(cardContentClasses.root));
   assert.notEqual(html.match(/class="([^"]*)"/)?.[1], 'consumer-class');
   assert.match(html, /style="padding-inline:20px"/);
   assert.match(html, /aria-label="Journey details"/);
@@ -103,6 +175,7 @@ test('CC-S06 native handlers and React 19 callback-ref cleanup reach the forward
   cleanup();
   assert.equal(root.type, 'article');
   assert.equal(root.props.ref, ref);
+  assert.ok(root.props.className.split(/\s+/).includes(cardContentClasses.root));
   assert.deepEqual(calls, [node, event]);
   assert.deepEqual(cleanups, [node]);
   assert.equal(root.props.children, 'Interactive child content');
@@ -121,6 +194,7 @@ test('CC-S07 registered own-only roots and CardContent composition retain native
   assert.match(custom, /id="custom-content"/);
   assert.match(custom, /data-md3-card-content=""/);
   assert.match(custom, /data-own-root=""/);
+  assert.ok(classesOf(custom).includes(cardContentClasses.root));
   assert.match(custom, />Card body<\/article>$/);
 
   const calls = [];
@@ -151,6 +225,7 @@ test('CC-S07 registered own-only roots and CardContent composition retain native
   assert.equal(root.props.id, 'composed-content');
   assert.match(root.props.className, /consumer-class/);
   assert.match(root.props.className, /primitive-class/);
+  assert.ok(root.props.className.split(/\s+/).includes(cardContentClasses.root));
   assert.deepEqual(calls, ['consumer', 'primitive']);
   assert.deepEqual(cleanups, ['consumer', 'primitive']);
   assert.equal(root.props.children, 'Composed content');
@@ -158,5 +233,57 @@ test('CC-S07 registered own-only roots and CardContent composition retain native
   const passive = renderToStaticMarkup(createSlotElement(CardContent, { id: 'passive-content' }, 'Passive content'));
 
   assert.match(passive, /id="passive-content"/);
+  assert.ok(classesOf(passive).includes(cardContentClasses.root));
   assert.match(passive, />Passive content<\/div>$/);
+});
+
+test('CC-CSS-003/009 native and forwarding replacements retain one stable body root without extra semantics', () => {
+  function ForwardRoot(props) {
+    return createElement('article', { ...props, 'data-forwarded-root': '' });
+  }
+
+  for (const root of ['section', ForwardRoot]) {
+    const html = render({
+      slots: { root },
+      slotProps: { root: { 'id': 'replacement', 'className': 'consumer-body', 'aria-label': 'Details' } },
+    });
+
+    assert.match(html, /^<(?:section|article) /);
+    assert.equal((html.match(/<(?:section|article)\b/g) ?? []).length, 1);
+    assert.ok(classesOf(html).includes(cardContentClasses.root));
+    assert.ok(classesOf(html).includes('consumer-body'));
+    assert.equal(classesOf(html).length, 3);
+    assert.match(html, /id="replacement"/);
+    assert.match(html, /aria-label="Details"/);
+    assert.match(html, /data-md3-card-content=""/);
+    assert.match(html, />Card body<\/(?:section|article)>$/);
+    assert.doesNotMatch(html, /<div\b|role=|tabindex=|ownerState=|slotProps=|slots=/);
+  }
+});
+
+test('CC-CSS-005/006 public token styles remain on intended native/ancestor scopes without injected defaults', () => {
+  const nested = renderToStaticMarkup(
+    createElement(
+      'section',
+      { style: { [cardContentTokens.paddingBlock]: '11px', [cardContentTokens.paddingInline]: '23px' } },
+      createElement(CardContent, { children: 'Inherited body' }),
+      createElement(CardContent, {
+        children: 'Local body',
+        slots: { root: 'article' },
+        slotProps: {
+          root: {
+            dir: 'rtl',
+            style: { [cardContentTokens.paddingBlock]: '7px 13px', paddingInline: 5 },
+          },
+        },
+      }),
+    ),
+  );
+
+  assert.equal((nested.match(/--md-comp-card-content-padding-block:/g) ?? []).length, 2);
+  assert.equal((nested.match(/--md-comp-card-content-padding-inline:/g) ?? []).length, 1);
+  assert.match(nested, /<div class="[^"]*md3e-CardContent-root[^"]*" data-md3-card-content="">Inherited body<\/div>/);
+  assert.match(nested, /<article[^>]*dir="rtl"/);
+  assert.match(nested, /--md-comp-card-content-padding-block:7px 13px;padding-inline:5px/);
+  assert.doesNotMatch(render(), /style=|--md-comp-card-content-/);
 });

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Fab } from '@flaut-travel/react-md3e/fab';
+import { Fab, fabClasses, fabTokens } from '@flaut-travel/react-md3e/fab';
 
 const { registerSlotComponent, renderSlotElement } = await import(
   new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
@@ -23,7 +23,10 @@ test('FAB-S01/02/07 default Fab retains one named Button control and its decorat
   assert.match(html, /data-fab-size="regular"/);
   assert.match(html, /data-fab-color="primaryContainer"/);
   assert.match(html, /data-lowered="false"/);
-  assert.match(html, /<span data-md3-fab-icon="" aria-hidden="true">\+<\/span>/);
+  assert.match(
+    html,
+    /<span[^>]*class="[^"]*md3e-Fab-icon[^"]*"[^>]*data-md3-fab-icon="" aria-hidden="true">\+<\/span>/,
+  );
   assert.equal((html.match(/<button\b/g) ?? []).length, 1);
   assert.equal((html.match(/data-md3-fab-icon=""/g) ?? []).length, 1);
   assert.doesNotMatch(html, /aria-pressed=|ownerState=|slotProps=|slots=/);
@@ -91,7 +94,7 @@ test('FAB-S04/05/07 callbacks share normalized state and native attributes reach
   assert.match(html, /data-fab-size="medium"/);
   assert.match(html, /data-fab-color="tertiaryContainer"/);
   assert.match(html, /data-ripple="disabled"/);
-  assert.match(html, /class="consumer-icon"/);
+  assert.match(html, /class="[^"]*md3e-Fab-icon[^"]*consumer-icon[^"]*"/);
   assert.match(html, /data-icon-owner="tertiaryContainer"/);
   assert.match(html, /aria-hidden="true" tabindex="-1"/);
   assert.doesNotMatch(html, /incorrect|aria-pressed=|ownerState=|slotProps=|slots=/);
@@ -225,4 +228,83 @@ test('FAB-S06 root composition preserves consumer-first activation and both Reac
   assert.match(html, /class="[^"]*consumer-root[^"]*primitive-root[^"]*"/);
   assert.deepEqual(calls, ['consumer', 'primitive']);
   assert.deepEqual(cleanups, ['consumer', 'primitive']);
+});
+
+test('FAB-CSS-05 actual button/link/replacement slots retain semantic state classes and root token input', () => {
+  const sizes = {
+    small: fabClasses.sizeSmall,
+    regular: fabClasses.sizeRegular,
+    medium: fabClasses.sizeMedium,
+    large: fabClasses.sizeLarge,
+  };
+  const colors = {
+    primaryContainer: fabClasses.colorPrimaryContainer,
+    secondaryContainer: fabClasses.colorSecondaryContainer,
+    tertiaryContainer: fabClasses.colorTertiaryContainer,
+    primary: fabClasses.colorPrimary,
+    secondary: fabClasses.colorSecondary,
+    tertiary: fabClasses.colorTertiary,
+    surface: fabClasses.colorSurface,
+  };
+
+  function OwnRoot({ children, slotProps }) {
+    return createElement('button', slotProps.root, children);
+  }
+
+  function ForwardingLink(props) {
+    return createElement('a', props);
+  }
+
+  registerSlotComponent(OwnRoot);
+
+  for (const [size, sizeClass] of Object.entries(sizes)) {
+    for (const [color, colorClass] of Object.entries(colors)) {
+      for (const configuration of [
+        {},
+        { slots: { root: 'button', icon: 'i' } },
+        { slots: { root: OwnRoot, icon: 'i' } },
+        { href: '/create' },
+        { href: '/create', slots: { root: ForwardingLink, icon: 'i' } },
+      ]) {
+        const lowered = size === 'medium';
+        const disabled = color === 'secondary';
+        const html = render({
+          ...configuration,
+          size,
+          color,
+          lowered,
+          disabled,
+          slotProps: {
+            root: {
+              'aria-label': 'Create',
+              'className': 'consumer-root',
+              'style': { [fabTokens.containerSize]: '68px', [fabTokens.elevation]: 'none' },
+            },
+            icon: { className: 'consumer-icon' },
+          },
+        });
+        const root = html.match(/^<(button|a)\b[^>]*>/)?.[0];
+        const classes = root?.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
+        const icon = html.match(/<(span|i)\b[^>]*data-md3-fab-icon=""[^>]*>/)?.[0];
+
+        assert.ok(root, 'The native control is the root, without a styling wrapper.');
+
+        for (const expected of [fabClasses.root, sizeClass, colorClass, 'consumer-root']) {
+          assert.ok(classes.includes(expected), `Missing native root class ${expected}.`);
+        }
+
+        assert.equal(Object.values(sizes).filter((className) => classes.includes(className)).length, 1);
+        assert.equal(Object.values(colors).filter((className) => classes.includes(className)).length, 1);
+        assert.equal(classes.includes(fabClasses.lowered), lowered);
+        assert.equal(classes.includes(fabClasses.disabled), disabled);
+        assert.match(root, /style="--md-comp-fab-container-size:68px;--md-comp-fab-elevation:none"/);
+        assert.match(icon ?? '', /class="[^"]*md3e-Fab-icon[^"]*consumer-icon[^"]*"/);
+        assert.match(icon ?? '', /aria-hidden="true"/);
+        assert.equal((html.match(/<(button|a)\b/g) ?? []).length, 1);
+        assert.doesNotMatch(html, /ownerState=|slotProps=|slots=|--_md3e-context-/);
+      }
+    }
+  }
+
+  assert.doesNotMatch(render(), /style=/, 'No public or contextual defaults are written inline.');
 });

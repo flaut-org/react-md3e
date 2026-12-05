@@ -2,6 +2,8 @@ import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { Slider } from '../slider.component';
 import type { SliderProps, SliderSlotProps, SliderSlots } from '../slider.types';
+import { sliderClasses, sliderTokens } from '..';
+import type { SliderClassKey, SliderTokenKey } from '..';
 
 function NativeInput(props: ComponentPropsWithRef<'input'>) {
   return <input {...props} />;
@@ -44,6 +46,25 @@ export const slotProps: SliderSlotProps = {
 export const composition = <Slider label="Level" defaultValue={25} slots={slots} slotProps={slotProps} />;
 export const nativeInputLabel = <Slider slotProps={{ input: { 'aria-label': 'Input label' } }} />;
 export const nativeRootLabel = <Slider slotProps={{ root: { 'aria-label': 'Root label' } }} />;
+export const classKey: SliderClassKey = 'trackContainer';
+export const tokenKey: SliderTokenKey = 'valueLabelLineHeight';
+export const customized = (
+  <Slider
+    label="Custom value feedback"
+    slotProps={{
+      root: { style: { [sliderTokens.trackSize]: '30px', [sliderTokens.valueLabelLineHeight]: '40px' } },
+      thumb: { className: sliderClasses.thumb },
+    }}
+  />
+);
+
+export function readonlyCustomization() {
+  // @ts-expect-error The public class map is readonly.
+  sliderClasses.root = 'custom-root';
+  // @ts-expect-error The public token map is readonly.
+  sliderTokens.trackSize = '--consumer-track-size';
+}
+
 // @ts-expect-error Native root props belong in slotProps.root.
 export const topLevelClassName: SliderProps = { className: 'legacy' };
 // @ts-expect-error Root refs belong in slotProps.root.

@@ -103,10 +103,17 @@ export function pickerCalendarSlots(slots: DatePickerSlots = {}): CalendarSlots 
   return { ...pickProperties(slots, calendarKeys), ...(slots.calendarRoot ? { root: slots.calendarRoot } : {}) };
 }
 
-export function pickerCalendarSlotProps(slotProps: DatePickerSlotProps = {}): CalendarSlotProps {
+export function pickerCalendarSlotProps(
+  slotProps: DatePickerSlotProps = {},
+  rootClassName?: string,
+): CalendarSlotProps {
+  const root: CalendarSlotProps['root'] = rootClassName
+    ? (state) => mergeSlotProps<'div'>({ className: rootClassName }, resolveSlotProps(slotProps.calendarRoot, state))
+    : slotProps.calendarRoot;
+
   return {
     ...pickProperties(slotProps, calendarKeys),
-    ...(slotProps.calendarRoot ? { root: slotProps.calendarRoot } : {}),
+    ...(root ? { root } : {}),
   };
 }
 
@@ -123,9 +130,25 @@ export function pickerRangeCalendarSlots(slots: RangePickerCalendarSlots = {}): 
   return { ...pickProperties(slots, rangeKeys), ...(slots.calendarRoot ? { root: slots.calendarRoot } : {}) };
 }
 
-export function pickerRangeCalendarSlotProps(slotProps: RangePickerCalendarSlotProps = {}): RangeCalendarSlotProps {
+export function pickerRangeCalendarSlotProps(
+  slotProps: RangePickerCalendarSlotProps = {},
+  classes?: Readonly<{ calendarRoot: string; day: string }>,
+): RangeCalendarSlotProps {
+  const root: RangeCalendarSlotProps['root'] = classes
+    ? (state) =>
+        mergeSlotProps<'div'>({ className: classes.calendarRoot }, resolveSlotProps(slotProps.calendarRoot, state))
+    : slotProps.calendarRoot;
+  const day: RangeCalendarSlotProps['day'] = classes
+    ? (state) => {
+        const props = resolveSlotProps(slotProps.day, state);
+
+        return { ...props, className: [classes.day, props?.className].filter(Boolean).join(' ') };
+      }
+    : slotProps.day;
+
   return {
     ...pickProperties(slotProps, rangeKeys),
-    ...(slotProps.calendarRoot ? { root: slotProps.calendarRoot } : {}),
+    ...(root ? { root } : {}),
+    ...(day ? { day } : {}),
   };
 }

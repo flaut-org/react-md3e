@@ -1,4 +1,6 @@
 import { createRef } from 'react';
+import { navigationDrawerClasses, navigationDrawerTokens } from '..';
+import type { NavigationDrawerClassKey, NavigationDrawerTokenKey } from '..';
 import { NavigationDrawer } from '../navigation-drawer.component';
 import { Button } from '../../button/button.component';
 import type {
@@ -16,6 +18,8 @@ export const root: NavigationDrawerRootSlotProps = {
   'ref': createRef<HTMLElement>(),
   'data-testid': 'drawer',
   'onKeyDown': (event) => event.currentTarget.focus(),
+  'className': navigationDrawerClasses.root,
+  'style': { [navigationDrawerTokens.itemMinHeight]: '64px', '--consumer-drawer-spacing': 2 },
 };
 export const slots: NavigationDrawerSlots = {
   root: 'aside',
@@ -30,7 +34,7 @@ export const slots: NavigationDrawerSlots = {
 };
 export const paper: NavigationDrawerPaperSlotProps = {
   id: 'drawer-dialog',
-  style: { maxInlineSize: '90vw' },
+  style: { maxInlineSize: '90vw', [navigationDrawerTokens.width]: '320px' },
   ref: createRef<HTMLDivElement>(),
 };
 export const slotProps: NavigationDrawerSlotProps = {
@@ -119,3 +123,18 @@ export const invalidStandard: NavigationDrawerProps = { variant: 'standard', slo
 type Assert<Condition extends true> = Condition;
 type NativeKeys = 'id' | 'dir' | 'className' | 'style' | 'ref' | 'onClick' | 'aria-label' | 'aria-labelledby';
 export type OwnPropsOnly = Assert<Extract<keyof NavigationDrawerProps, NativeKeys> extends never ? true : false>;
+
+export const classKey: NavigationDrawerClassKey = 'trigger';
+export const tokenKey: NavigationDrawerTokenKey = 'modalShape';
+export const literalClass: 'md3e-NavigationDrawer-paper' = navigationDrawerClasses.paper;
+export const literalToken: '--md-comp-navigation-drawer-width' = navigationDrawerTokens.width;
+// @ts-expect-error Stable semantic class maps are readonly.
+navigationDrawerClasses.root = 'other';
+// @ts-expect-error Public design token maps are readonly.
+navigationDrawerTokens.width = '--other';
+// @ts-expect-error Focus remains owned by native CSS state.
+export const unsupportedClass: NavigationDrawerClassKey = 'focused';
+// @ts-expect-error Design controls are explicit keys, not arbitrary names.
+export const unsupportedToken: NavigationDrawerTokenKey = 'arbitrary';
+// @ts-expect-error Custom properties do not bypass ordinary native CSS property validation.
+export const misspelledStyle: NavigationDrawerSlotProps = { root: { ...root, style: { minHeigth: '64px' } } };

@@ -7,7 +7,16 @@ import { usePortalContainer } from '../../internal/hooks/use-portal-container.ho
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { dialogPortal, dialogBackdrop, dialogViewport, dialogPopup } from './dialog.styles';
+import { dialogClasses } from './dialog.classes';
 import type { DialogOwnerState, DialogProps } from './dialog.types';
+
+const maxWidthClasses = {
+  xs: dialogClasses.maxWidthXs,
+  sm: dialogClasses.maxWidthSm,
+  md: dialogClasses.maxWidthMd,
+  lg: dialogClasses.maxWidthLg,
+  xl: dialogClasses.maxWidthXl,
+} as const;
 
 export function Dialog(inProps: DialogProps) {
   const {
@@ -29,6 +38,10 @@ export function Dialog(inProps: DialogProps) {
   } = inProps;
   const { anchorRef, host, direction } = usePortalContainer(container);
   const scrollMode = fullScreen ? 'paper' : scroll;
+  const layoutClasses = [
+    fullScreen && dialogClasses.fullScreen,
+    scrollMode === 'body' ? dialogClasses.scrollBody : dialogClasses.scrollPaper,
+  ];
   const ownerState: DialogOwnerState = {
     ...inProps,
     fullScreen,
@@ -39,21 +52,29 @@ export function Dialog(inProps: DialogProps) {
     role,
   };
   const rootProps = mergeSlotProps<'div'>(
-    { className: dialogPortal, dir: direction },
+    { className: `${dialogPortal} ${dialogClasses.root}`, dir: direction },
     resolveSlotProps(slotProps?.root, ownerState),
   );
   const backdropProps = mergeSlotProps<'div'>(
-    { className: dialogBackdrop },
+    { className: `${dialogBackdrop} ${dialogClasses.backdrop}` },
     resolveSlotProps(slotProps?.backdrop, ownerState),
   );
   const containerProps = mergeSlotProps<'div'>(
-    { className: dialogViewport },
+    { className: [dialogViewport, dialogClasses.container, ...layoutClasses].filter(Boolean).join(' ') },
     resolveSlotProps(slotProps?.container, ownerState),
   );
   const paperSlotProps = resolveSlotProps(slotProps?.paper, ownerState);
   const paperProps = mergeSlotProps<'div'>(
     {
-      className: dialogPopup,
+      className: [
+        dialogPopup,
+        dialogClasses.paper,
+        ...layoutClasses,
+        fullWidth && dialogClasses.fullWidth,
+        maxWidth === false ? dialogClasses.maxWidthFalse : maxWidth && maxWidthClasses[maxWidth],
+      ]
+        .filter(Boolean)
+        .join(' '),
       dir: containerProps.dir ?? rootProps.dir,
     },
     paperSlotProps,

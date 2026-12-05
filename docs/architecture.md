@@ -4,6 +4,13 @@ Status: Button, Fab, ExtendedFab, FabMenu/FabMenuItem, IconButton, AppBar, Toolb
 
 ## Ownership and boundaries
 
+Component styling has a versioned semantic API: readonly class maps identify native parts and
+prop-derived states; readonly component-token maps expose supported design controls. Private Linaria
+classes remain implementation details. Extracted CSS consistently uses the `md3e` cascade layer,
+with reset/library/application ordering independent of chunk arrival. Styling never adds client
+boundaries, context or runtime rule generation. See [CSS customization](customization.md),
+[the class reference](customization-classes.md), and [ADR 0006](decisions/0006-component-customization.md).
+
 List/ListItem retain passive server wrappers and static rows. ActionListItem owns primary
 button/link actions and Base UI Collapsible expansion; its private ActionListControl shares ripple
 and compiled interaction styles. Independent action slots are siblings of the primary control.

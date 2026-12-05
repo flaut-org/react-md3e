@@ -8,6 +8,7 @@ import { DateEntry } from '../date-entry/date-entry.component';
 import { normalizeDates } from '../date-entry/date-entry-validation';
 import type { DateValidationError } from '../date-entry/date-entry.types';
 import type { DateRangeFieldProps } from './date-range-field.types';
+import { dateRangeFieldClasses } from './date-range-field.classes';
 
 const emptyRange = [null, null] as const;
 
@@ -62,6 +63,7 @@ export function DateRangeField<Format extends CalendarValueFormat = 'temporal'>(
 
   return (
     <DateEntry
+      presentation={dateRangeFieldClasses}
       values={dates}
       rules={rules}
       fieldProps={fieldProps}

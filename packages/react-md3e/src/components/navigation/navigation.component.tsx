@@ -4,6 +4,7 @@ import { navigationRoot, navigationHeader, navigationItems, navigationFooter } f
 import type { NavigationInternalProps } from './navigation.types';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement } from '../../internal/slots/render-slot-element';
+import { navigationAnatomyClasses } from './navigation-anatomy.classes';
 
 /** Native server layout; only the nested selection owner and individual controls hydrate. */
 export function Navigation({
@@ -27,10 +28,14 @@ export function Navigation({
   container,
   initialFocus,
   finalFocus,
+  classNames,
   slots,
   slotProps,
 }: NavigationInternalProps) {
-  const rootProps = mergeSlotProps<'nav'>({ className: navigationRoot }, slotProps.root);
+  const rootProps = mergeSlotProps<'nav'>(
+    { className: `${navigationRoot} ${navigationAnatomyClasses.root} ${classNames?.root ?? ''}` },
+    slotProps.root,
+  );
 
   if (!rootProps['aria-label']?.trim() && !rootProps['aria-labelledby']?.trim()) {
     throw new TypeError('Navigation requires a non-empty aria-label or aria-labelledby.');
@@ -47,7 +52,10 @@ export function Navigation({
       ? createSlotElement(
           slots?.header ?? 'div',
           {
-            ...mergeSlotProps<'div'>({ className: navigationHeader }, slotProps?.header),
+            ...mergeSlotProps<'div'>(
+              { className: `${navigationHeader} ${classNames?.header ?? ''}` },
+              slotProps?.header,
+            ),
             'data-md3-navigation-header': '',
           },
           header,
@@ -56,7 +64,7 @@ export function Navigation({
     createSlotElement(
       slots?.items ?? 'div',
       {
-        ...mergeSlotProps<'div'>({ className: navigationItems }, slotProps?.items),
+        ...mergeSlotProps<'div'>({ className: `${navigationItems} ${classNames?.items ?? ''}` }, slotProps?.items),
         'data-md3-navigation-items': '',
       },
       children,
@@ -65,7 +73,10 @@ export function Navigation({
       ? createSlotElement(
           slots?.footer ?? 'div',
           {
-            ...mergeSlotProps<'div'>({ className: navigationFooter }, slotProps?.footer),
+            ...mergeSlotProps<'div'>(
+              { className: `${navigationFooter} ${classNames?.footer ?? ''}` },
+              slotProps?.footer,
+            ),
             'data-md3-navigation-footer': '',
           },
           footer,
@@ -93,6 +104,7 @@ export function Navigation({
           container={container}
           initialFocus={initialFocus}
           finalFocus={finalFocus}
+          classNames={classNames}
           slots={slots}
           slotProps={slotProps}
         >

@@ -1,14 +1,85 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { after, test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Card } from '@flaut-travel/react-md3e/card';
+import { build } from 'vite';
 
-const { createSlotElement, registerSlotComponent, renderSlotElement } = await import(
-  new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
+// Current source rendering without touching dist. Style strings are substituted, so these tests
+// establish native/slot composition only, not CSS extraction or browser presentation.
+const temporaryDirectory = mkdtempSync(resolve(tmpdir(), 'react-md3e-card-slots-'));
+const runtimePath = resolve(temporaryDirectory, 'runtime.mjs');
+const previousNodeEnv = process.env.NODE_ENV;
+const runtime = await build({
+  configFile: false,
+  logLevel: 'error',
+  plugins: [
+    {
+      name: 'card-slots-source-classnames',
+      enforce: 'pre',
+      resolveId(source, importer) {
+        if (importer && source.endsWith('.styles')) {
+          return `\0card-slots-style:${resolve(dirname(importer), `${source}.ts`)}`;
+        }
+
+        return undefined;
+      },
+      load(id) {
+        if (id.startsWith('\0card-slots-style:')) {
+          const content = readFileSync(id.slice('\0card-slots-style:'.length), 'utf8');
+
+          return [...content.matchAll(/export const (\w+)\s*=/g)]
+            .map(([, name]) => `export const ${name} = ${JSON.stringify(`source-${name}`)};`)
+            .join('\n');
+        }
+
+        return undefined;
+      },
+    },
+  ],
+  build: {
+    ssr: fileURLToPath(new URL('./card-slots.runtime.ts', import.meta.url)),
+    write: false,
+    minify: false,
+    rollupOptions: { external: [/^react(?:-dom)?(?:\/.*)?$/, /^@base-ui\/react(?:\/.*)?$/] },
+  },
+});
+
+if (previousNodeEnv === undefined) {
+  Reflect.deleteProperty(process.env, 'NODE_ENV');
+} else {
+  process.env.NODE_ENV = previousNodeEnv;
+}
+
+const output = (Array.isArray(runtime) ? runtime : [runtime]).flatMap((entry) => entry.output ?? []);
+const entry = output.find((item) => item.type === 'chunk' && item.isEntry);
+
+assert.ok(entry, 'The source Card runtime must be available.');
+writeFileSync(
+  runtimePath,
+  entry.code.replace(
+    /from (["'])(react(?:-dom)?(?:\/[^"']*)?|@base-ui\/react(?:\/[^"']*)?)\1/g,
+    (_, quote, specifier) => `from ${quote}${import.meta.resolve(specifier)}${quote}`,
+  ),
 );
+after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
+
+const {
+  Card,
+  cardClasses,
+  cardTokens,
+  surfaceClasses,
+  surfaceTokens,
+  createSlotElement,
+  registerSlotComponent,
+  renderSlotElement,
+} = await import(pathToFileURL(runtimePath));
 
 const render = (props = {}) => renderToStaticMarkup(createElement(Card, props, 'Card content'));
+const classesOf = (html) => html.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
 const nativeRoot = (props) => {
   let element = Card(props);
 
@@ -235,4 +306,133 @@ test('CA-S06/07 registered Card and own-only root replacements preserve native c
   assert.match(replacement, />Card content<\/article>$/);
   assert.match(passive, /id="passive-card"/);
   assert.match(passive, />Passive content<\/div>$/);
+});
+
+test('CARD-CSS-01/04: every variant and controlled drag state decorate the same native Surface', () => {
+  for (const variant of ['filled', 'elevated', 'outlined']) {
+    for (const dragged of [false, true]) {
+      const html = render({ variant, dragged, slotProps: { root: { className: 'consumer-card' } } });
+      const classes = classesOf(html);
+
+      assert.deepEqual(
+        classes.filter((name) => Object.values(cardClasses).includes(name)).sort(),
+        [cardClasses.root, cardClasses[variant], ...(dragged ? [cardClasses.dragged] : [])].sort(),
+      );
+
+      for (const expected of [
+        surfaceClasses.root,
+        surfaceClasses.shapeMedium,
+        surfaceClasses.clip,
+        surfaceClasses[variant === 'outlined' ? 'outlined' : 'filled'],
+        surfaceClasses[variant === 'elevated' ? 'elevation1' : 'elevation0'],
+        'consumer-card',
+      ]) {
+        assert.ok(classes.includes(expected));
+      }
+
+      assert.equal((html.match(/<div\b/g) ?? []).length, 1);
+      assert.match(html, new RegExp(`data-dragged="${dragged}"`));
+      assert.doesNotMatch(html, /style=|role=|tabindex=|ownerState=|slotProps=|slots=/);
+    }
+  }
+});
+
+test('CARD-CSS-01/09: native, forwarding and registered own-prop replacements retain Card/Surface classes', () => {
+  function ForwardingRoot(props) {
+    return createElement('article', props);
+  }
+
+  function OwnRoot({ children, slotProps }) {
+    return createElement('section', slotProps.root, children);
+  }
+
+  registerSlotComponent(OwnRoot, 'root');
+
+  for (const root of ['article', ForwardingRoot, OwnRoot]) {
+    const states = [];
+    const html = render({
+      component: 'article',
+      variant: 'elevated',
+      dragged: true,
+      shape: 'full',
+      slots: { root },
+      slotProps: {
+        root: (state) => {
+          states.push(state);
+
+          return { 'className': 'replacement-card', 'aria-label': 'Trip', 'hidden': true };
+        },
+      },
+    });
+
+    for (const expected of [
+      cardClasses.root,
+      cardClasses.elevated,
+      cardClasses.dragged,
+      surfaceClasses.root,
+      surfaceClasses.shapeFull,
+      surfaceClasses.colorSurfaceContainerLow,
+      surfaceClasses.elevation1,
+      surfaceClasses.filled,
+      surfaceClasses.clip,
+      'replacement-card',
+    ]) {
+      assert.ok(classesOf(html).includes(expected));
+    }
+
+    assert.deepEqual(states, [{ component: 'article', variant: 'elevated', shape: 'full', dragged: true }]);
+    assert.equal((html.match(/<(?:article|section)\b/g) ?? []).length, 1);
+    assert.match(html, /aria-label="Trip"/);
+    assert.match(html, /hidden=""/);
+    assert.match(html, />Card content<\/(?:article|section)>$/);
+    assert.doesNotMatch(html, /ownerState=|slotProps=|slots=|style=/);
+  }
+});
+
+test('CARD-CSS-06: Card and delegated Surface token declarations flow natively without public defaults', () => {
+  const html = renderToStaticMarkup(
+    createElement(
+      'section',
+      {
+        style: {
+          [cardTokens.hoverBoxShadow]: '0 2px 8px navy',
+          [cardTokens.disabledContainerColor]: '#eee',
+          [surfaceTokens.borderRadius]: '20px',
+          [surfaceTokens.containerColor]: '#f2ecff',
+        },
+      },
+      createElement(Card, { slotProps: { root: { id: 'inherited-card' } } }, 'Inherited'),
+      createElement(
+        Card,
+        {
+          variant: 'elevated',
+          dragged: true,
+          slotProps: {
+            root: {
+              id: 'local-card',
+              style: { [cardTokens.elevatedDraggedBoxShadow]: 'none', paddingInline: 12 },
+            },
+          },
+        },
+        'Local',
+      ),
+    ),
+  );
+  const inheritedRoot = html.match(/<div [^>]*id="inherited-card"[^>]*>/)?.[0] ?? '';
+
+  assert.ok(classesOf(inheritedRoot).includes(cardClasses.root));
+  assert.doesNotMatch(inheritedRoot, /style=/);
+
+  for (const declaration of [
+    '--md-comp-card-hover-box-shadow:0 2px 8px navy',
+    '--md-comp-card-disabled-container-color:#eee',
+    '--md-comp-card-elevated-dragged-box-shadow:none',
+    '--md-comp-surface-border-radius:20px',
+    '--md-comp-surface-container-color:#f2ecff',
+  ]) {
+    assert.equal(html.split(declaration).length - 1, 1);
+  }
+
+  assert.match(html, /padding-inline:12px/);
+  assert.doesNotMatch(render(), /style=|--md-comp-(?:card|surface)-/);
 });

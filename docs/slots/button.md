@@ -54,3 +54,61 @@ MD3 variants/sizes remain native; there is no contained alias or MUI styling run
   Continue
 </Button>
 ```
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table describes the actual native targets; aliases
+share existing elements and add no wrappers.
+Import `buttonClasses` from the component's public entry or the package root.
+
+| Key                | Stable class                   | Target and purpose                                                                                                  |
+| ------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `root`             | `md3e-Button-root`             | Native root props; custom button roots stay composed through Base UI. Existing guarded anchor behavior is retained. |
+| `startIcon`        | `md3e-Button-startIcon`        | Existing decorative startIcon wrapper; rendered only when startIcon is supplied.                                    |
+| `endIcon`          | `md3e-Button-endIcon`          | Existing decorative endIcon wrapper; rendered only when endIcon is supplied.                                        |
+| `loadingIndicator` | `md3e-Button-loadingIndicator` | Existing centered loading wrapper; rendered while loading; retains spinner fallback.                                |
+| `label`            | `md3e-Button-label`            | Library-specific text wrapper preserving MD3 content layout.                                                        |
+
+`buttonClasses.loadingSpinner` (`md3e-Button-loadingSpinner`) identifies the built-in decorative
+spinner, present only when loading without a custom indicator. It is a styling part, not a new slot.
+
+The native root also carries these render-known state classes:
+
+| Keys                                                                       | Condition                                                                  |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `filled`, `tonal`, `outlined`, `text`, `elevated`                          | The resolved `variant`; exactly one is present.                            |
+| `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` | The resolved `size`; exactly one is present.                               |
+| `round`, `square`                                                          | The resolved `shape`; exactly one is present.                              |
+| `selected`, `unselected`                                                   | `selected === true` / `selected === false`; neither on an ordinary button. |
+| `disabled`                                                                 | Activation is unavailable through `disabled` or `loading`.                 |
+| `loading`                                                                  | `loading === true`.                                                        |
+| `fullWidth`                                                                | `fullWidth === true`.                                                      |
+
+All values follow `md3e-Button-<key>`. Existing diagnostic data markers and native/ARIA semantics
+remain in the DOM. Focus, hover, press and reduced/forced-color behavior stay CSS-driven. The private
+ripple controller's transient ink marker remains an internal state input, not a styling API.
+
+### Component tokens
+
+Import `buttonTokens` and `ButtonTokenKey` alongside `buttonClasses` and `ButtonClassKey` from
+`@flaut-travel/react-md3e/button` or the package root. Token values use `--md-comp-button-<property>`;
+the exact strings are exported so consumers need not duplicate them.
+
+| Keys                                                                                                                                                             | Effect and unchanged fallback                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `height`, `minWidth`, `paddingInline`, `contentGap`, `iconSize`, `outlineWidth`                                                                                  | Container/content geometry. Existing per-size MD3 values remain the fallback; minimum width is 48px. The icon token also sizes the built-in loading spinner.                                                    |
+| `containerShape`, `squareShape`, `pressedShape`                                                                                                                  | Resting corner override, square/selected corner role, and active corner override. Existing round/selection/size morphs remain the fallback. `pressedShape` takes precedence over `containerShape` while active. |
+| `labelFontFamily`, `labelFontSize`, `labelLineHeight`, `labelFontWeight`, `labelLetterSpacing`                                                                   | Typography; existing per-size system-role values remain the fallback.                                                                                                                                           |
+| `containerColor`, `labelColor`, `outlineColor`, `elevation`                                                                                                      | General container, foreground, outline and shadow values across variants/states; existing color roles, transparent outline/background and elevation remain the fallback.                                        |
+| `focusIndicatorColor`, `focusIndicatorWidth`, `focusIndicatorOffset`                                                                                             | Focus ring; defaults to secondary, 3px and 3px respectively.                                                                                                                                                    |
+| `disabledContainerColor`, `disabledLabelColor`, `disabledOutlineColor`                                                                                           | Unavailable-state overrides, then general color tokens, then the existing disabled role/opacity defaults. Text/outlined disabled containers still default to transparent.                                       |
+| `tonalContainerColor`, `tonalColor`, `textColor`, `filledUnselectedContainerColor`, `filledUnselectedColor`, `tonalSelectedContainerColor`, `tonalSelectedColor` | Existing variant/selection tokens retain their original names and behavior. An explicitly set specific token takes precedence over its corresponding general color token.                                       |
+
+Public tokens are consumed through CSS fallbacks on the root, never assigned public defaults inline
+or on descendants, so declarations on ancestors work as well as root-local declarations. In forced
+colors, native system-color treatment intentionally takes precedence over author palette overrides.
+`slotProps.<part>.className` remains the independent local override path through CSS layer priority.
+<!-- customization-contract:end -->

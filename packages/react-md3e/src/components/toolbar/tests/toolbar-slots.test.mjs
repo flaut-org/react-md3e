@@ -66,9 +66,15 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { Toolbar, ToolbarBehavior, mergeToolbarBehaviorProps, registerSlotComponent, renderSlotElement } = await import(
-  pathToFileURL(runtimePath)
-);
+const {
+  Toolbar,
+  toolbarClasses,
+  toolbarTokens,
+  ToolbarBehavior,
+  mergeToolbarBehaviorProps,
+  registerSlotComponent,
+  renderSlotElement,
+} = await import(pathToFileURL(runtimePath));
 const named = { root: { 'aria-label': 'Document tools' } };
 const render = (props = {}, content = 'Content') =>
   renderToStaticMarkup(createElement(Toolbar, { slotProps: named, ...props }, content));
@@ -90,7 +96,7 @@ test('TB-SLOT-02/05/08 passive root/frame and named controls retain existing ana
   assert.equal(tree.type, 'div');
   assert.equal(tree.props.children.type, 'div');
   assert.notEqual(tree.props.children.type, ToolbarBehavior);
-  assert.match(tag(html, 'data-md3-toolbar=""'), /class="source-toolbarRoot"/);
+  assert.match(tag(html, 'data-md3-toolbar=""'), /class="source-toolbarRoot md3e-Toolbar-root\b/);
   assert.doesNotMatch(tag(html, 'data-md3-toolbar=""'), /aria-label=|role=/);
   assert.match(tag(html, 'data-md3-toolbar-controls'), /role="group"/);
   assert.match(tag(html, 'data-md3-toolbar-controls'), /aria-label="Document tools"/);
@@ -176,9 +182,17 @@ test('TB-SLOT-03/04/06 all existing wrappers replace/decorate once with normaliz
   assert.match(tag(html, 'data-md3-toolbar-controls'), /role="toolbar"/);
   assert.match(tag(html, 'data-md3-toolbar-controls'), /aria-orientation="vertical"/);
   assert.match(tag(html, 'data-md3-toolbar-controls'), /aria-label="Configured tools"/);
-  assertClasses(tag(html, 'data-md3-toolbar-surface'), ['source-toolbarSurface', 'consumer-surface']);
-  assertClasses(tag(html, 'data-md3-toolbar-region="primary"'), ['source-toolbarRegion', 'consumer-primaryAction']);
-  assertClasses(tag(html, 'data-md3-toolbar-fab'), ['source-toolbarFab', 'consumer-fab']);
+  assertClasses(tag(html, 'data-md3-toolbar-surface'), [
+    'source-toolbarSurface',
+    toolbarClasses.surface,
+    'consumer-surface',
+  ]);
+  assertClasses(tag(html, 'data-md3-toolbar-region="primary"'), [
+    'source-toolbarRegion',
+    toolbarClasses.primaryAction,
+    'consumer-primaryAction',
+  ]);
+  assertClasses(tag(html, 'data-md3-toolbar-fab'), ['source-toolbarFab', toolbarClasses.fab, 'consumer-fab']);
 });
 
 test('TB-SLOT-03/05/08 registered native replacements preserve static children, handlers, refs and cleanup transport', () => {
@@ -233,6 +247,7 @@ test('TB-SLOT-03/05/08 registered native replacements preserve static children, 
     const props = captured.get(part);
     const cleanup = props.ref({ name: part });
 
+    assert.ok(props.className.split(/\s+/).includes(toolbarClasses[part]));
     props.onClick({});
     cleanup();
   }
@@ -398,4 +413,99 @@ test('TB-SLOT-04/05/08 registered controls retain the actual Base UI toolbar rol
   assert.match(html, /data-md3-toolbar-region="primary"[^>]*>Publish/);
   assert.equal(typeof native.ref, 'function');
   assert.equal(typeof native.onKeyDown, 'function');
+  assert.ok(native.className.split(/\s+/).includes(toolbarClasses.controls));
+});
+
+test('TB-CSS-01/03 stable native slots and normalized states merge without wrappers or inline defaults', () => {
+  for (const keyboardNavigation of [false, true]) {
+    const html = render({
+      keyboardNavigation,
+      dense: true,
+      shape: 'rounded',
+      leading: 'Leading',
+      trailing: 'Trailing',
+      slotProps: {
+        ...named,
+        root: {
+          ...named.root,
+          className: 'consumer-root',
+          style: { [toolbarTokens.containerSize]: '72px', [toolbarTokens.dockedContainerShape]: '19px' },
+        },
+        controls: { className: 'consumer-controls' },
+        middle: { className: 'consumer-middle' },
+      },
+    });
+    const root = tag(html, 'data-md3-toolbar=""');
+    const classes = root.match(/class="([^"]*)"/)[1].split(/\s+/);
+
+    for (const expected of [
+      toolbarClasses.root,
+      toolbarClasses.docked,
+      toolbarClasses.standard,
+      toolbarClasses.horizontal,
+      toolbarClasses.static,
+      toolbarClasses.placementBottom,
+      toolbarClasses.alignResponsive,
+      toolbarClasses.fullWidth,
+      toolbarClasses.rounded,
+      toolbarClasses.dense,
+      toolbarClasses.elevation0,
+      'consumer-root',
+    ]) {
+      assert.ok(classes.includes(expected), `Missing actual outer-root class ${expected}.`);
+    }
+
+    for (const [part, marker] of [
+      ['controls', 'data-md3-toolbar-controls'],
+      ['surface', 'data-md3-toolbar-surface'],
+      ['leading', 'data-md3-toolbar-region="leading"'],
+      ['middle', 'data-md3-toolbar-region="middle"'],
+      ['trailing', 'data-md3-toolbar-region="trailing"'],
+    ]) {
+      assert.ok(
+        tag(html, marker)
+          .match(/class="([^"]*)"/)[1]
+          .split(/\s+/)
+          .includes(toolbarClasses[part]),
+      );
+    }
+
+    assert.equal((html.match(/<div\b/g) ?? []).length, 6, 'Only the six original native layout slots render.');
+    assert.match(root, /style="--md-comp-toolbar-container-size:72px;--md-comp-toolbar-docked-container-shape:19px"/);
+    assert.doesNotMatch(render({ keyboardNavigation }), /style=/, 'No public or private defaults are inline.');
+  }
+
+  const floating = render({
+    variant: 'floating',
+    color: 'vibrant',
+    orientation: 'vertical',
+    position: 'absolute',
+    placement: 'start',
+    align: 'end',
+    elevation: 1,
+    fabPosition: 'start',
+    primaryAction: 'Primary',
+    fab: 'Fab',
+  });
+  const classes = tag(floating, 'data-md3-toolbar=""')
+    .match(/class="([^"]*)"/)[1]
+    .split(/\s+/);
+
+  for (const expected of [
+    toolbarClasses.floating,
+    toolbarClasses.vibrant,
+    toolbarClasses.vertical,
+    toolbarClasses.absolute,
+    toolbarClasses.placementStart,
+    toolbarClasses.alignEnd,
+    toolbarClasses.elevation1,
+    toolbarClasses.withPrimary,
+    toolbarClasses.withFab,
+    toolbarClasses.fabPositionStart,
+  ]) {
+    assert.ok(classes.includes(expected), `Missing normalized floating class ${expected}.`);
+  }
+
+  assert.ok(!classes.includes(toolbarClasses.fullWidth));
+  assert.ok(!classes.includes(toolbarClasses.square));
 });

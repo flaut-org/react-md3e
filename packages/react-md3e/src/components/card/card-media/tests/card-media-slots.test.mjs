@@ -1,13 +1,83 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { after, test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { CardMedia } from '@flaut-travel/react-md3e/card';
+import { build } from 'vite';
 
-const { registerSlotComponent, renderSlotElement } = await import(
-  new URL('../../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
+// Exercise current source without touching dist. Stubbed private class strings establish native
+// composition only, not extracted CSS, browser behavior or RSC integration.
+const temporaryDirectory = mkdtempSync(resolve(tmpdir(), 'react-md3e-card-media-slots-'));
+const runtimePath = resolve(temporaryDirectory, 'runtime.mjs');
+const previousNodeEnv = process.env.NODE_ENV;
+const runtime = await build({
+  configFile: false,
+  logLevel: 'error',
+  plugins: [
+    {
+      name: 'card-media-source-classnames',
+      enforce: 'pre',
+      resolveId(source, importer) {
+        if (importer && source.endsWith('.styles')) {
+          return `\0card-media-style:${resolve(dirname(importer), `${source}.ts`)}`;
+        }
+
+        return undefined;
+      },
+      load(id) {
+        if (id.startsWith('\0card-media-style:')) {
+          const content = readFileSync(id.slice('\0card-media-style:'.length), 'utf8');
+
+          return [...content.matchAll(/export const (\w+)\s*=/g)]
+            .map(([, name]) => `export const ${name} = ${JSON.stringify(`source-${name}`)};`)
+            .join('\n');
+        }
+
+        return undefined;
+      },
+    },
+  ],
+  build: {
+    ssr: fileURLToPath(new URL('./card-media-slots.runtime.ts', import.meta.url)),
+    write: false,
+    minify: false,
+    rollupOptions: { external: [/^react(?:-dom)?(?:\/.*)?$/, /^@base-ui\/react(?:\/.*)?$/] },
+  },
+});
+
+if (previousNodeEnv === undefined) {
+  Reflect.deleteProperty(process.env, 'NODE_ENV');
+} else {
+  process.env.NODE_ENV = previousNodeEnv;
+}
+
+const output = (Array.isArray(runtime) ? runtime : [runtime]).flatMap((entry) => entry.output ?? []);
+const entry = output.find((item) => item.type === 'chunk' && item.isEntry);
+
+assert.ok(entry, 'The source CardMedia runtime must be available.');
+writeFileSync(
+  runtimePath,
+  entry.code.replace(
+    /from (["'])(react(?:-dom)?(?:\/[^"']*)?|@base-ui\/react(?:\/[^"']*)?)\1/g,
+    (_, quote, specifier) => `from ${quote}${import.meta.resolve(specifier)}${quote}`,
+  ),
 );
+after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
+
+const {
+  CardMedia,
+  cardMediaClasses,
+  cardMediaTokens,
+  CardActionArea,
+  cardActionAreaClasses,
+  registerSlotComponent,
+  renderSlotElement,
+} = await import(pathToFileURL(runtimePath));
 const render = (props = {}) => renderToStaticMarkup(createElement(CardMedia, { alt: 'An alpine lake', ...props }));
+const classesOf = (html) => html.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
 
 function nativeRoot(props) {
   let element = CardMedia(props);
@@ -26,6 +96,8 @@ test('CM-S01/03 default CardMedia remains one passive image with explicit descri
   assert.equal((html.match(/<img\b/g) ?? []).length, 1);
   assert.match(html, /alt="An alpine lake"/);
   assert.match(html, /class="[^"]+"/);
+  assert.ok(classesOf(html).includes(cardMediaClasses.root));
+  assert.equal(classesOf(html).length, 2, 'Stable and private classes must share the actual image root.');
   assert.match(html, /data-md3-card-media=""/);
   assert.doesNotMatch(html, /<(?:div|span)\b|role=|tabindex=|ownerState=|slotProps=|slots=/);
   assert.match(render({ alt: '' }), /alt=""/);
@@ -66,6 +138,7 @@ test('CM-S02/04/05 native root props preserve styles and the marker while own al
   assert.deepEqual(states, [{ alt: 'An alpine lake', src: '/own-lake.jpg', srcSet: '/own-lake@2x.jpg 2x' }]);
   assert.match(html, /<img[^>]*id="lake-media"/);
   assert.match(html, /class="[^"]*consumer-media[^"]*"/);
+  assert.ok(classesOf(html).includes(cardMediaClasses.root));
   assert.notEqual(html.match(/class="([^"]*)"/)?.[1], 'consumer-media');
   assert.match(html, /style="object-fit:contain;object-position:top"/);
   assert.match(html, /dir="rtl"/);
@@ -123,6 +196,7 @@ test('CM-S06 forwarding image roots receive native events and React 19 callback-
   assert.equal(root.props.ref, ref);
   assert.equal(root.props.alt, 'An alpine lake');
   assert.equal(root.props.decoding, 'async');
+  assert.ok(root.props.className.split(/\s+/).includes(cardMediaClasses.root));
   assert.deepEqual(calls, [node, event]);
   assert.deepEqual(cleanups, [node]);
 });
@@ -146,6 +220,7 @@ test('CM-S07 registered image roots and native CardMedia composition preserve na
   assert.match(custom, /alt="An alpine lake"/);
   assert.match(custom, /loading="lazy"/);
   assert.equal((custom.match(/<img\b/g) ?? []).length, 1);
+  assert.ok(classesOf(custom).includes(cardMediaClasses.root));
 
   const calls = [];
   const cleanups = [];
@@ -179,6 +254,71 @@ test('CM-S07 registered image roots and native CardMedia composition preserve na
   assert.equal(root.props['data-owner-alt'], 'Composed image');
   assert.match(root.props.className, /consumer-class/);
   assert.match(root.props.className, /primitive-class/);
+  assert.ok(root.props.className.split(/\s+/).includes(cardMediaClasses.root));
   assert.deepEqual(calls, ['consumer', 'primitive']);
   assert.deepEqual(cleanups, ['consumer', 'primitive']);
+});
+
+test('CM-CSS-03/06 token styles stay on native roots and ancestor tokens are never copied or defaulted inline', () => {
+  const nested = renderToStaticMarkup(
+    createElement(
+      'section',
+      { style: { [cardMediaTokens.width]: '75%', [cardMediaTokens.objectFit]: 'contain' } },
+      createElement(CardMedia, { alt: '' }),
+      createElement(CardMedia, {
+        alt: 'Local crop',
+        slotProps: {
+          root: {
+            className: 'local-image',
+            style: { [cardMediaTokens.maxWidth]: '18rem', objectFit: 'scale-down', objectPosition: 'top' },
+          },
+        },
+      }),
+    ),
+  );
+
+  assert.equal((nested.match(/--md-comp-card-media-width:/g) ?? []).length, 1);
+  assert.equal((nested.match(/--md-comp-card-media-object-fit:/g) ?? []).length, 1);
+  assert.equal((nested.match(/--md-comp-card-media-max-width:/g) ?? []).length, 1);
+  assert.match(nested, /<img class="[^"]*md3e-CardMedia-root[^"]*" alt="" data-md3-card-media=""\/>/);
+  assert.match(nested, /--md-comp-card-media-max-width:18rem;object-fit:scale-down;object-position:top/);
+  assert.doesNotMatch(render(), /style=|--md-comp-card-media-/);
+});
+
+test('CM-CSS-04/06 disabled button and link primary areas retain one selectable native media root', () => {
+  function ImageRoot(props) {
+    return createElement('img', { ...props, 'data-forwarded-image': '' });
+  }
+
+  for (const href of [undefined, '/unavailable']) {
+    for (const root of [undefined, ImageRoot]) {
+      const html = renderToStaticMarkup(
+        createElement(
+          CardActionArea,
+          { disabled: true, disableRipple: true, ...(href === undefined ? {} : { href }) },
+          createElement(CardMedia, {
+            alt: '',
+            ...(root === undefined ? {} : { slots: { root } }),
+            slotProps: { root: { className: 'action-image' } },
+          }),
+        ),
+      );
+      const image = html.match(/<img\b[^>]*>/)?.[0];
+
+      assert.ok(image, 'The action must still contain a native image.');
+      assert.ok(classesOf(image).includes(cardMediaClasses.root));
+      assert.ok(classesOf(image).includes('action-image'));
+      assert.equal(classesOf(image).length, 3);
+      assert.equal((html.match(/<img\b/g) ?? []).length, 1);
+      assert.match(image, /data-md3-card-media=""/);
+      assert.match(html, new RegExp(cardActionAreaClasses.root));
+
+      if (href === undefined) {
+        assert.match(html, /^<button\b[^>]*disabled=""/);
+      } else {
+        assert.match(html, /^<a\b[^>]*aria-disabled="true"/);
+        assert.doesNotMatch(html, /href=|role="button"/);
+      }
+    }
+  }
 });

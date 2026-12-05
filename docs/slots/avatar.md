@@ -87,3 +87,81 @@ Focused source type/SSR/event/ref verification is recorded under
 `test-results/ui-review/all-slots-2026-12-02/avatar/`. Browser image lifecycle, image inspection,
 cross-browser, full distribution/RSC checks and independent QA are coordinated by the parent and
 remain UNVERIFIED until executed. No visual baseline has been updated or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+Contract recorded before implementation, 2026-12-05. The [customization contract](../customization.md)
+defines the `md3e` layer, physical DOM inheritance and ordinary consumer-class overrides. Import
+readonly `avatarClasses` / `AvatarClassKey` and `avatarTokens` / `AvatarTokenKey` from
+`@flaut-travel/react-md3e/avatar` or the package root. Classes attach to actual native slots,
+including replacements, and merge with consumer classes without adding wrappers.
+
+| Key          | Stable class             | Target and purpose                                                                                                                                                                                                                                         |
+| ------------ | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`       | `md3e-Avatar-root`       | Whole avatar: id, dir, raw ARIA, className, style, native events and root ref. Own alt supplies its accessible name unless root ARIA supplies one.                                                                                                         |
+| `img`        | `md3e-Avatar-img`        | Actual Base UI image, mounted in server HTML when own src or srcSet is present. Accepts loading, sizes, decoding, native load/error callbacks and image ref.                                                                                               |
+| `fallback`   | `md3e-Avatar-fallback`   | Base UI fallback containing children, the first Unicode code point of trimmed alt or the existing person icon. Without an image, default content remains directly inside the root; explicitly configuring this slot adds its requested fallback container. |
+| `icon`       | `md3e-Avatar-icon`       | Existing native SVG person silhouette, only when children and a usable alt initial are absent; not its internal circle/path or arbitrary consumer icons.                                                                                                   |
+| `sizeSmall`  | `md3e-Avatar-sizeSmall`  | Root with `size="small"`.                                                                                                                                                                                                                                  |
+| `sizeMedium` | `md3e-Avatar-sizeMedium` | Root with `size="medium"`, including the default.                                                                                                                                                                                                          |
+| `sizeLarge`  | `md3e-Avatar-sizeLarge`  | Root with `size="large"`.                                                                                                                                                                                                                                  |
+| `circular`   | `md3e-Avatar-circular`   | Root with `variant="circular"`, including the default.                                                                                                                                                                                                     |
+| `rounded`    | `md3e-Avatar-rounded`    | Root with `variant="rounded"`.                                                                                                                                                                                                                             |
+| `square`     | `md3e-Avatar-square`     | Root with `variant="square"`.                                                                                                                                                                                                                              |
+| `hasImage`   | `md3e-Avatar-hasImage`   | Root when own `src` or `srcSet` is nonempty; this is source configuration, not load success.                                                                                                                                                               |
+
+The direct no-image fallback remains unwrapped, so no `fallback` class is emitted in that branch.
+Configuring its slot still creates the documented fallback container. The built-in icon receives
+its class in either branch. Base UI's `data-loading` / `data-error` remain CSS-driven lifecycle
+inputs; no public loading/success classes, hooks or style-only state are added. Compatibility
+`data-md3-avatar`, size and variant markers remain, while library structure uses stable classes.
+Arbitrary consumer SVG fallback content retains its existing 60% sizing through a narrow native SVG
+content selector; consumer nodes are not cloned, and that compatibility selector is not a library
+structural hook. The built-in silhouette has its precise semantic class.
+
+### Component tokens
+
+All names start with `--md-comp-avatar-`. Set tokens on the native root or a physical DOM ancestor;
+the library consumes them through CSS `var()` fallbacks without assigning public defaults inline or
+on descendants. Image/fallback inherit physically from the same root; Avatar owns no portal.
+
+| Key              | CSS custom property                 | Exact fallback / scope                                                                                                               |
+| ---------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `containerSize`  | `--md-comp-avatar-container-size`   | Root inline and block size: `40px` medium, `32px` small, `56px` large; one override remains effective in every size.                 |
+| `containerShape` | `--md-comp-avatar-container-shape`  | Root border radius: system `corner-full`, then `9999px` for circular; system `corner-small`, then `8px` for rounded; `0` for square. |
+| `containerColor` | `--md-comp-avatar-container-color`  | System `primary-container` on the root, with the existing generated light/dark fallback.                                             |
+| `contentColor`   | `--md-comp-avatar-content-color`    | System `on-primary-container` on the root, inherited by text and default icon.                                                       |
+| `fontFamily`     | `--md-comp-avatar-font-family`      | System `title-medium-font`, then the generated default font family.                                                                  |
+| `fontSize`       | `--md-comp-avatar-font-size`        | System `title-medium-size`, then `1rem`.                                                                                             |
+| `lineHeight`     | `--md-comp-avatar-line-height`      | System `title-medium-line-height`, then `1.5rem`.                                                                                    |
+| `fontWeight`     | `--md-comp-avatar-font-weight`      | System `title-medium-weight`, then `500`.                                                                                            |
+| `letterSpacing`  | `--md-comp-avatar-letter-spacing`   | System `title-medium-tracking`, then `0.0125rem`.                                                                                    |
+| `iconSize`       | `--md-comp-avatar-icon-size`        | `60%` inline/block size for the default silhouette and existing consumer SVG fallback content.                                       |
+| `imageObjectFit` | `--md-comp-avatar-image-object-fit` | `cover` on the actual native image.                                                                                                  |
+
+Typography is consumed once on the root and inherited by the fallback, including its Base UI branch.
+Forced colors deliberately retain Canvas/CanvasText colors and the `1px` visible boundary rather
+than custom colors. Consumer slot CSS can override individual parts, but root tokens are the coupled
+way to change the whole avatar. For example:
+
+```tsx
+<Avatar
+  src="/alex.jpg"
+  alt="Alex Morgan"
+  slotProps={{
+    root: {
+      className: 'profile-avatar',
+      style: { [avatarTokens.containerSize]: '48px', [avatarTokens.fontSize]: '18px' },
+    },
+    img: { className: 'profile-avatar-photo', style: { [avatarTokens.imageObjectFit]: 'contain' } },
+  }}
+>
+  AM
+</Avatar>
+```
+
+Ordinary unlayered consumer classes, or classes in an `app` layer declared after `md3e` with
+`@layer reset, md3e, app`, override library presentation without repeated selectors or `!important`.
+<!-- customization-contract:end -->

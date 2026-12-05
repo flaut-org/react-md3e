@@ -2,7 +2,25 @@ import type { ReactElement } from 'react';
 import { registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { FabButton } from '../fab-button/fab-button.component';
-import type { FabProps, FabLinkProps, FabOwnerState } from './fab.types';
+import { fabClasses } from './fab.classes';
+import type { FabProps, FabLinkProps, FabOwnerState, FabSize, FabColor } from './fab.types';
+
+const sizeClasses = {
+  small: fabClasses.sizeSmall,
+  regular: fabClasses.sizeRegular,
+  medium: fabClasses.sizeMedium,
+  large: fabClasses.sizeLarge,
+} satisfies Record<FabSize, string>;
+
+const colorClasses = {
+  primaryContainer: fabClasses.colorPrimaryContainer,
+  secondaryContainer: fabClasses.colorSecondaryContainer,
+  tertiaryContainer: fabClasses.colorTertiaryContainer,
+  primary: fabClasses.colorPrimary,
+  secondary: fabClasses.colorSecondary,
+  tertiary: fabClasses.colorTertiary,
+  surface: fabClasses.colorSurface,
+} satisfies Record<FabColor, string>;
 
 export function Fab(props: FabLinkProps): ReactElement;
 export function Fab(props: FabProps): ReactElement;
@@ -36,9 +54,22 @@ export function Fab({
       {...(href === undefined ? {} : { href })}
       iconOnly
       rootComponent={slots?.root}
-      rootProps={{ ...rootProps, 'data-md3-fab': '' }}
+      rootProps={{
+        ...rootProps,
+        'className': [
+          fabClasses.root,
+          sizeClasses[size],
+          colorClasses[color],
+          lowered && fabClasses.lowered,
+          disabled && fabClasses.disabled,
+          rootProps?.className,
+        ]
+          .filter(Boolean)
+          .join(' '),
+        'data-md3-fab': '',
+      }}
       iconComponent={slots?.icon}
-      iconProps={iconProps}
+      iconProps={{ ...iconProps, className: [fabClasses.icon, iconProps?.className].filter(Boolean).join(' ') }}
     >
       {children}
     </FabButton>

@@ -78,3 +78,53 @@ Focused source type/SSR/composition evidence and the pre-test inventory are reco
 `test-results/ui-review/all-slots-2026-12-02/card-action-area/`. Actual browser focus/forms/refs,
 intermediate normal/reduced motion, themed/RTL images, fresh CSS extraction, built RSC/hydration
 and independent QA remain parent integration checks.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import `cardActionAreaClasses`, `CardActionAreaClassKey`,
+`cardActionAreaTokens` and `CardActionAreaTokenKey` from `/card` or the package root.
+
+| Key      | Stable class                 | Target and purpose                                                                                                      |
+| -------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `root`   | `md3e-CardActionArea-root`   | Actual native button or anchor, including forwarding/registered replacements; also owns the state-layer pseudo-element. |
+| `ripple` | `md3e-CardActionArea-ripple` | Decorative native ripple surface inside either branch, including replacements; no additional wrapper.                   |
+
+Both semantic classes merge with the compiled and consumer classes. No hover, focus or press class
+is synthesized in React. Native `:disabled`/`aria-disabled`, browser pseudo-classes and the ripple
+controller's transient `[data-md3-ripple-ink]` presence remain private CSS state inputs. That ink
+predicate only prevents a simultaneous pressed state layer while ink is present; it is not a
+public structural selector or an additional slot. Library media structure uses `cardMediaClasses.root`.
+
+| Token key                  | CSS custom property                                      | Consumption and exact fallback                                                                                                |
+| -------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `minHeight`                | `--md-comp-card-action-area-min-height`                  | Root logical minimum block size; `48px`. Content may grow taller.                                                             |
+| `stateLayerColor`          | `--md-comp-card-action-area-state-layer-color`           | Root `::before` background for hover/focus/press; system `onSurface`.                                                         |
+| `hoverStateLayerOpacity`   | `--md-comp-card-action-area-hover-state-layer-opacity`   | Enabled, hovered, non-focus-visible state layer on hover-capable devices; `0.08`.                                             |
+| `focusStateLayerOpacity`   | `--md-comp-card-action-area-focus-state-layer-opacity`   | Focus-visible state layer; `0.1`. A simultaneous active state without ripple ink uses the pressed opacity.                    |
+| `pressedStateLayerOpacity` | `--md-comp-card-action-area-pressed-state-layer-opacity` | Active state layer while no ripple ink exists; `0.1`. Disabled always suppresses the layer.                                   |
+| `focusOutlineColor`        | `--md-comp-card-action-area-focus-outline-color`         | Inset focus-visible outline; system `secondary`. Forced colors uses `Highlight`.                                              |
+| `focusOutlineWidth`        | `--md-comp-card-action-area-focus-outline-width`         | Focus-visible outline width; `3px`. Its negative offset consumes the same width, keeping the ring inside the area.            |
+| `disabledContainerColor`   | `--md-comp-card-action-area-disabled-container-color`    | Disabled root background; inherited private `--_card-disabled-background` from Card. No standalone public default is written. |
+| `disabledColor`            | `--md-comp-card-action-area-disabled-color`              | Disabled root foreground; system `onSurface` at 38% mixed with transparent. Forced colors uses `GrayText`.                    |
+| `disabledMediaOpacity`     | `--md-comp-card-action-area-disabled-media-opacity`      | Descendant CardMedia opacity while the action is disabled; `0.38`. Does not dim independent sibling actions.                  |
+
+Declare these on `slotProps.root.style`, a root class, or a physical ancestor. Public tokens are
+consumed as `var()` fallbacks and never redeclared as descendant defaults. The action-specific
+disabled background takes precedence over Card's private inherited background; absent that token,
+Card still chooses the disabled fill for its variant. Card/Surface continue to own container shape,
+surface color and elevation; this component does not duplicate those controls. No portal is involved.
+
+The state layer remains inside the action's inherited corners, and ripple keeps its existing
+controller, color and motion. `disableRipple` changes feedback only, not click/keyboard behavior.
+Reduced motion removes the state-layer transition and suppresses ripple; forced colors retains
+system-color focus and disabled feedback. Ordinary consumer classes in `app` or unlayered CSS
+override the library's `md3e` layer without repeated selectors or `!important`.
+
+The dated customization inventory and scoped verification report are recorded under
+`test-results/ui-review/css-customization/card-action-area/`. Source checks do not establish fresh
+CSS extraction, browser presentation, hydration/RSC integration or independent visual QA; those
+remain parent integration checks until executed.
+<!-- customization-contract:end -->

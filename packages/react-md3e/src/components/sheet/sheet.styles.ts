@@ -1,6 +1,7 @@
 import { css } from '@linaria/core';
 import { color, typography, motion, motionDuration, motionEasing } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
+import { bottomSheetClasses } from '../bottom-sheet/bottom-sheet.classes';
 
 const portal = { position: 'relative', zIndex: 1400, isolation: 'isolate' } satisfies StyleObject;
 const backdrop = {
@@ -22,9 +23,6 @@ const viewport = {
   'overflow': 'clip',
   'paddingBlockEnd': 'var(--drawer-keyboard-inset, 0px)',
   'boxSizing': 'border-box',
-  "&[data-edge='bottom']": { alignItems: 'flex-end', justifyContent: 'center' },
-  "&[data-edge='left']": { justifyContent: 'flex-start' },
-  "&[data-edge='right']": { justifyContent: 'flex-end' },
   '&[hidden]': { display: 'none' },
 } satisfies StyleObject;
 const popup = {
@@ -45,36 +43,7 @@ const popup = {
   'transition': `--md3e-sheet-offset calc(${motionDuration('spatial', 'default')} * var(--drawer-swipe-strength, 1)) ${motionEasing('spatial', 'default')}`,
   '&[hidden]': { display: 'none' },
   '&[data-swiping]': { transition: 'none', userSelect: 'none' },
-  "&[data-edge='bottom']": {
-    'inlineSize': '100%',
-    'maxBlockSize': 'calc(100dvh - 72px)',
-    'borderStartStartRadius': 'var(--md-sys-shape-corner-extra-large, 28px)',
-    'borderStartEndRadius': 'var(--md-sys-shape-corner-extra-large, 28px)',
-    '--md3e-sheet-offset': 'var(--drawer-swipe-movement-y, 0px)',
-    'transform': 'translateY(clamp(0px, var(--md3e-sheet-offset), 100%))',
-    'paddingBlockEnd': 'env(safe-area-inset-bottom, 0px)',
-    '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '100%' },
-  },
-  "&[data-edge='left'], &[data-edge='right']": {
-    inlineSize: 360,
-    maxInlineSize: 'min(400px, calc(100vw - 16px))',
-    blockSize: '100dvh',
-  },
-  "&[data-edge='left']": {
-    '--md3e-sheet-offset': 'calc(-1 * var(--drawer-swipe-movement-x, 0px))',
-    'transform': 'translateX(calc(-1 * clamp(0px, var(--md3e-sheet-offset), 100%)))',
-    'borderTopRightRadius': 'var(--md-sys-shape-corner-large, 16px)',
-    'borderBottomRightRadius': 'var(--md-sys-shape-corner-large, 16px)',
-    '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '100%' },
-  },
-  "&[data-edge='right']": {
-    '--md3e-sheet-offset': 'var(--drawer-swipe-movement-x, 0px)',
-    'transform': 'translateX(clamp(0px, var(--md3e-sheet-offset), 100%))',
-    'borderTopLeftRadius': 'var(--md-sys-shape-corner-large, 16px)',
-    'borderBottomLeftRadius': 'var(--md-sys-shape-corner-large, 16px)',
-    '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '100%' },
-  },
-  "&[data-variant='standard']": {
+  [`&.${bottomSheetClasses.standard}` as const]: {
     'maxInlineSize': '100%',
     'blockSize': 'auto',
     'maxBlockSize': 'none',
@@ -83,39 +52,33 @@ const popup = {
     'flexShrink': 0,
     '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '0px', 'transform': 'none' },
   },
-  '@media (min-width: 641px)': {
-    "&[data-edge='bottom'][data-variant='modal']": {
-      inlineSize: 'calc(100% - 112px)',
-      maxBlockSize: 'calc(100dvh - 56px)',
-    },
-  },
   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
   '@media (forced-colors: active)': { backgroundColor: 'Canvas', color: 'CanvasText', border: '1px solid CanvasText' },
 } satisfies StyleObject;
 const handle = {
-  'display': 'grid',
-  'placeItems': 'center',
-  'blockSize': 48,
-  'flex': '0 0 auto',
-  'touchAction': 'none',
-  '& > span': {
-    inlineSize: 32,
-    blockSize: 4,
-    borderRadius: 2,
-    backgroundColor: color('onSurfaceVariant'),
-    opacity: 0.4,
-  },
+  display: 'grid',
+  placeItems: 'center',
+  blockSize: 48,
+  flex: '0 0 auto',
+  touchAction: 'none',
+} satisfies StyleObject;
+const handleIndicator = {
+  inlineSize: 32,
+  blockSize: 4,
+  borderRadius: 2,
+  backgroundColor: color('onSurfaceVariant'),
+  opacity: 0.4,
 } satisfies StyleObject;
 const header = {
-  'display': 'flex',
-  'alignItems': 'center',
-  'justifyContent': 'space-between',
-  'gap': 12,
-  'padding': '16px 24px 0',
-  'flex': '0 0 auto',
-  'minInlineSize': 0,
-  '& > div': { minInlineSize: 0 },
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: 12,
+  padding: '16px 24px 0',
+  flex: '0 0 auto',
+  minInlineSize: 0,
 } satisfies StyleObject;
+const headerContent = { minInlineSize: 0 } satisfies StyleObject;
 const content = {
   padding: 24,
   overflowY: 'auto',
@@ -147,8 +110,14 @@ export const sheetPopup = css`
 export const sheetHandle = css`
   ${handle}
 `;
+export const sheetHandleIndicator = css`
+  ${handleIndicator}
+`;
 export const sheetHeader = css`
   ${header}
+`;
+export const sheetHeaderContent = css`
+  ${headerContent}
 `;
 export const sheetContent = css`
   ${content}

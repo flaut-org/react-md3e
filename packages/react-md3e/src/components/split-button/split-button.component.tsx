@@ -5,8 +5,17 @@ import { Button } from '../button/button.component';
 import { Menu } from '../menu/menu.component';
 import { resolveSplitButtonSlots, splitButtonPrimaryClick } from './split-button-slots';
 import { SplitButtonMenuTrigger } from './split-button-menu-trigger/split-button-menu-trigger.component';
+import { splitButtonClasses } from './split-button.classes';
 import { splitButtonRoot, splitButtonAction, splitButtonMenuButton, splitButtonChevron } from './split-button.styles';
 import type { SplitButtonOwnerState, SplitButtonProps } from './split-button.types';
+
+const sizeClasses = {
+  extraSmall: splitButtonClasses.sizeExtraSmall,
+  small: splitButtonClasses.sizeSmall,
+  medium: splitButtonClasses.sizeMedium,
+  large: splitButtonClasses.sizeLarge,
+  extraLarge: splitButtonClasses.sizeExtraLarge,
+} as const;
 
 /** Passive composition: Button and Menu retain their own interaction/client boundaries. */
 export function SplitButton({
@@ -54,19 +63,22 @@ export function SplitButton({
   const resolved = resolveSplitButtonSlots(slots, slotProps, ownerState);
   const primaryLabel = resolved.primary['aria-label'] ?? (typeof children === 'string' ? children : undefined);
   const primaryProps = {
-    ...mergeSlotProps<'button'>({ className: splitButtonAction }, resolved.primary),
+    ...mergeSlotProps<'button'>({ className: `${splitButtonAction} ${splitButtonClasses.button}` }, resolved.primary),
     'onClick': splitButtonPrimaryClick(resolved.primary.onClick, onClick),
     'data-md3-split-action': '',
   };
   const trailingProps = {
-    ...mergeSlotProps<'button'>({ className: splitButtonMenuButton }, resolved.trailing),
+    ...mergeSlotProps<'button'>(
+      { className: `${splitButtonMenuButton} ${splitButtonClasses.menuButton}` },
+      resolved.trailing,
+    ),
     'type': 'button' as const,
     'aria-label': menuButtonLabel,
     'aria-labelledby': undefined,
     'data-md3-split-menu-button': '',
   };
   const iconProps = {
-    ...mergeSlotProps<'svg'>({ className: splitButtonChevron }, resolved.icon),
+    ...mergeSlotProps<'svg'>({ className: `${splitButtonChevron} ${splitButtonClasses.icon}` }, resolved.icon),
     'viewBox': '0 0 24 24',
     'aria-hidden': true,
     'focusable': false,
@@ -80,7 +92,22 @@ export function SplitButton({
   return createSlotElement(
     slots?.root ?? 'div',
     {
-      ...mergeSlotProps<'div'>({ className: splitButtonRoot }, resolved.root),
+      ...mergeSlotProps<'div'>(
+        {
+          className: [
+            splitButtonRoot,
+            splitButtonClasses.root,
+            splitButtonClasses[variant],
+            sizeClasses[size],
+            (disabled || loading) && splitButtonClasses.disabled,
+            loading && splitButtonClasses.loading,
+            fullWidth && splitButtonClasses.fullWidth,
+          ]
+            .filter(Boolean)
+            .join(' '),
+        },
+        resolved.root,
+      ),
       'role': 'group',
       'aria-label': resolved.root?.['aria-label'] ?? (resolved.root?.['aria-labelledby'] ? undefined : primaryLabel),
       'data-md3-split-button': '',

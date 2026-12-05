@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Snackbar } from '@flaut-travel/react-md3e/snackbar';
+import { Snackbar, snackbarClasses } from '@flaut-travel/react-md3e/snackbar';
 
 const { resolveSnackbarSlotProps, snackbarContentProps, snackbarActionElement } = await import(
   new URL('../../../../dist/node/components/snackbar/snackbar-slots.js', import.meta.url)
@@ -115,6 +115,7 @@ test('SN-S3/S5/S6 content preserves native decoration/ref and composes timer/foc
   assert.equal(props.ref, nativeRef);
   assert.equal(props.id, 'notice');
   assert.match(props.className, /consumer-content/);
+  assert.ok(props.className.split(' ').includes(snackbarClasses.content));
   assert.deepEqual(props.style, { maxWidth: 400 });
   assert.equal(props.role, 'group');
   assert.equal(props['aria-modal'], undefined);
@@ -176,8 +177,11 @@ test('SN-S2/S3/S6/S8 actual action parts render once and default IconButton rece
 
   assert.equal((html.match(/<button\b/g) ?? []).length, 1);
   assert.match(html, /class="[^"]*consumer-actions[^"]*"/);
+  assert.match(html, new RegExp(`class="[^"]*${snackbarClasses.action}[^"]*"`));
   assert.match(html, /id="dismiss-notice"/);
   assert.match(html, /class="[^"]*consumer-close[^"]*"/);
+  assert.match(html, new RegExp(`<button[^>]*class="[^"]*${snackbarClasses.closeButton}[^"]*"`));
+  assert.match(html, new RegExp(`<svg[^>]*class="[^"]*${snackbarClasses.closeIcon}[^"]*"`));
   assert.match(html, /type="button"/);
   assert.match(html, /aria-label="Close notification"/);
   assert.match(html, /data-variant="standard"/);
@@ -222,6 +226,7 @@ test('SN-S2/S5/S8 action/close replacements keep native refs, owned children and
   assert.equal(rootProps.ref, ref);
   assert.equal(rootProps['aria-label'], 'Close notification');
   assert.equal(rootProps.type, 'button');
+  assert.ok(rootProps.className.split(' ').includes(snackbarClasses.closeButton));
   assert.equal(closeButton.props.children.type, 'svg');
   rootProps.onClick({
     defaultPrevented: false,
@@ -238,6 +243,9 @@ test('SN-S2/S5/S8 action/close replacements keep native refs, owned children and
   assert.match(html, /data-close-replacement=""/);
   assert.match(html, /data-actions="native"/);
   assert.match(html, /data-icon="native"/);
+  assert.match(html, new RegExp(`<section[^>]*class="[^"]*${snackbarClasses.action}[^"]*"`));
+  assert.match(html, new RegExp(`<button[^>]*class="[^"]*${snackbarClasses.closeButton}[^"]*"`));
+  assert.match(html, new RegExp(`<svg[^>]*class="[^"]*${snackbarClasses.closeIcon}[^"]*"`));
 
   const nativeEvent = new Event('click');
   const activeElement = snackbarActionElement(

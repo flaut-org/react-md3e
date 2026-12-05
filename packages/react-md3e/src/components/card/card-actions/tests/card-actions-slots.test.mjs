@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { CardActions } from '@flaut-travel/react-md3e/card';
+import { CardActions, cardActionsClasses, cardActionsTokens } from '@flaut-travel/react-md3e/card';
 
 const { createSlotElement, registerSlotComponent, renderSlotElement } = await import(
   new URL('../../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
 );
 const render = (props = {}) => renderToStaticMarkup(createElement(CardActions, props, 'Action content'));
+const classesOf = (html) => html.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
 
 function nativeRoot(props) {
   let element = CardActions(props);
@@ -163,4 +164,68 @@ test('CA-S07 registered own-only root replacements and native composition preser
 
   assert.match(passive, /id="passive-actions"/);
   assert.match(passive, />Passive actions<\/div>$/);
+});
+
+test('CA-CSS-04/06 stable classes reach each actual replacement root and track normalized spacing', () => {
+  function ForwardRoot(props) {
+    return createElement('article', props);
+  }
+
+  function OwnRoot({ children, slotProps }) {
+    return createElement('section', slotProps.root, children);
+  }
+
+  registerSlotComponent(OwnRoot);
+
+  for (const root of ['div', 'section', ForwardRoot, OwnRoot]) {
+    for (const disableSpacing of [undefined, false, true]) {
+      const html = render({
+        ...(disableSpacing === undefined ? {} : { disableSpacing }),
+        slots: { root },
+        slotProps: { root: { className: 'consumer-actions' } },
+      });
+      const classes = classesOf(html);
+
+      assert.ok(classes.includes(cardActionsClasses.root));
+      assert.equal(classes.includes(cardActionsClasses.disableSpacing), disableSpacing === true);
+      assert.ok(classes.includes('consumer-actions'));
+      assert.equal(classes.length, disableSpacing === true ? 4 : 3);
+      assert.equal((html.match(/<(?:div|section|article)\b/g) ?? []).length, 1);
+      assert.match(html, new RegExp(`data-disable-spacing="${disableSpacing ?? false}"`));
+      assert.doesNotMatch(html, /role=|tabindex=|ownerState=|slotProps=|slots=/);
+    }
+  }
+});
+
+test('CA-CSS-03/06 token styles stay on consumer ancestor and native root scopes without injected defaults', () => {
+  const html = renderToStaticMarkup(
+    createElement(
+      'section',
+      {
+        style: {
+          [cardActionsTokens.padding]: '12px 20px',
+          [cardActionsTokens.gap]: '18px',
+          [cardActionsTokens.alignItems]: 'baseline',
+          [cardActionsTokens.justifyContent]: 'space-between',
+        },
+      },
+      createElement(CardActions, { children: 'Inherited actions', disableSpacing: true }),
+      createElement(CardActions, {
+        children: 'Local actions',
+        slots: { root: 'article' },
+        slotProps: { root: { style: { [cardActionsTokens.gap]: '6px', paddingInline: 4 }, dir: 'rtl' } },
+      }),
+    ),
+  );
+
+  assert.equal((html.match(/--md-comp-card-actions-padding:/g) ?? []).length, 1);
+  assert.equal((html.match(/--md-comp-card-actions-gap:/g) ?? []).length, 2);
+  assert.equal((html.match(/--md-comp-card-actions-align-items:/g) ?? []).length, 1);
+  assert.equal((html.match(/--md-comp-card-actions-justify-content:/g) ?? []).length, 1);
+  assert.match(
+    html,
+    /<div class="[^"]*md3e-CardActions-disableSpacing[^"]*" data-md3-card-actions="" data-disable-spacing="true">Inherited actions<\/div>/,
+  );
+  assert.match(html, /<article[^>]*style="--md-comp-card-actions-gap:6px;padding-inline:4px"[^>]*dir="rtl"/);
+  assert.doesNotMatch(render(), /style=|--md-comp-card-actions-/);
 });

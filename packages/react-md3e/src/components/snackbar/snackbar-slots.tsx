@@ -4,6 +4,7 @@ import { createSlotElement, renderSlotElement } from '../../internal/slots/rende
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import type { SlotProps } from '../../internal/slots/slots.types';
 import { IconButton } from '../icon-button/icon-button.component';
+import { snackbarClasses } from './snackbar.classes';
 import { snackbarActions, snackbarRoot } from './snackbar.styles';
 import type {
   SnackbarCloseReason,
@@ -41,7 +42,7 @@ export function snackbarContentProps(
   timer: SnackbarTimer,
   close: SnackbarClose,
 ): Omit<BaseToast.Root.Props, 'toast'> & { readonly 'data-md3-snackbar': string } {
-  const props = mergeSlotProps<'div'>({ className: snackbarRoot }, nativeProps);
+  const props = mergeSlotProps<'div'>({ className: `${snackbarRoot} ${snackbarClasses.content}` }, nativeProps);
 
   return {
     ...props,
@@ -89,7 +90,7 @@ function snackbarCloseButton(
   const icon = createSlotElement(
     slots?.closeIcon ?? 'svg',
     {
-      ...props.closeIcon,
+      ...mergeSlotProps<'svg'>({ className: snackbarClasses.closeIcon }, props.closeIcon),
       'viewBox': props.closeIcon?.viewBox ?? '0 0 24 24',
       'focusable': 'false',
       'aria-hidden': true,
@@ -98,7 +99,7 @@ function snackbarCloseButton(
     <path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" strokeWidth="2" />,
   );
   const buttonProps: SlotProps<'button'> = {
-    ...props.closeButton,
+    ...mergeSlotProps<'button'>({ className: snackbarClasses.closeButton }, props.closeButton),
     'type': 'button',
     'role': 'button',
     'aria-label': ownerState.closeText,
@@ -136,7 +137,7 @@ export function snackbarActionElement(
 
   return createSlotElement(
     slots?.action ?? 'div',
-    mergeSlotProps<'div'>({ className: snackbarActions }, props.action),
+    mergeSlotProps<'div'>({ className: `${snackbarActions} ${snackbarClasses.action}` }, props.action),
     ownerState.action,
     ownerState.showCloseButton ? snackbarCloseButton(ownerState, slots, props, close) : null,
   );

@@ -66,7 +66,9 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { ChipSet, Chip, Surface, registerSlotComponent, renderSlotElement } = await import(pathToFileURL(runtimePath));
+const { ChipSet, chipSetClasses, Chip, Surface, registerSlotComponent, renderSlotElement } = await import(
+  pathToFileURL(runtimePath)
+);
 const named = { root: { 'aria-label': 'Flight filters' } };
 const render = (props = {}, children = 'Filters') =>
   renderToStaticMarkup(createElement(ChipSet, { slotProps: named, ...props }, children));
@@ -100,7 +102,7 @@ test('CS-S01/02/04 default group remains one named actual toolbar with direct au
   assert.match(root, /role="toolbar"/);
   assert.match(root, /aria-label="Flight filters"/);
   assert.match(root, /aria-orientation="horizontal"/);
-  assert.match(root, /class="source-chipSet"/);
+  assert.deepEqual(root.match(/class="([^"]*)"/)[1].split(/\s+/), ['source-chipSet', chipSetClasses.root]);
   assert.equal((html.match(/data-md3-chip-set=/g) ?? []).length, 1);
   assert.match(html, /data-md3-chip-set=""[^>]*><span hidden=""><\/span><div[^>]*data-md3-chip=""/);
   assert.equal((html.match(/data-md3-chip=""/g) ?? []).length, 2);
@@ -173,7 +175,7 @@ test('CS-S01/02/04/06 root callbacks resolve once and protect toolbar semantics 
       .match(/class="([^"]*)"/)[1]
       .split(/\s+/)
       .sort(),
-    ['consumer-root', 'source-chipSet'],
+    ['consumer-root', chipSetClasses.root, 'source-chipSet'].sort(),
   );
   assert.match(root, /style="max-width:280px;padding-block:12px"/);
   assert.match(root, /role="toolbar"/);
@@ -226,6 +228,13 @@ test('CS-S02/05/08 native, forwarding and registered library replacements retain
     assert.match(rootTag(html), /data-decoration="forwarded"/);
     assert.match(rootTag(html), /role="toolbar"/);
     assert.match(rootTag(html), /source-chipSet/);
+    assert.equal(
+      rootTag(html)
+        .match(/class="([^"]*)"/)[1]
+        .split(/\s+/)
+        .filter((name) => name === chipSetClasses.root).length,
+      1,
+    );
     assert.match(html, /<span hidden=""><\/span>Filters<\/(?:div|section|article)>$/);
     assert.equal((html.match(/data-md3-chip-set=""/g) ?? []).length, 1);
     assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);

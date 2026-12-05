@@ -10,6 +10,8 @@ import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { SelectionIndicator } from '../selection-indicator/selection-indicator.component';
+import { radioClasses } from './radio.classes';
+import { radioRoot } from './radio.styles';
 import type { RadioOwnerState, RadioProps } from './radio.types';
 
 export function Radio({
@@ -37,7 +39,19 @@ export function Radio({
       required={required}
       id={input?.id}
       inputRef={mergeSlotRefs(inputRef, input?.ref)}
-      className={selectionControl}
+      className={(state) =>
+        [
+          selectionControl,
+          radioRoot,
+          radioClasses.root,
+          state.checked && radioClasses.checked,
+          state.disabled && radioClasses.disabled,
+          state.readOnly && radioClasses.readOnly,
+          error && radioClasses.error,
+        ]
+          .filter(Boolean)
+          .join(' ')
+      }
       render={(rootProps, state) => {
         const ownerState: RadioOwnerState = {
           value,
@@ -81,7 +95,10 @@ export function Radio({
             'data-required': state.required ? '' : undefined,
           },
           createSlotElement(slots.ripple ?? 'span', {
-            ...mergeSlotProps<'span'>({ className: [rippleSurface, selectionRipple].join(' ') }, rippleSlotProps),
+            ...mergeSlotProps<'span'>(
+              { className: [rippleSurface, selectionRipple, radioClasses.ripple].join(' ') },
+              rippleSlotProps,
+            ),
             'ref': mergeSlotRefs(rippleRef, rippleSlotProps?.ref),
             'aria-hidden': true,
           }),
@@ -91,7 +108,7 @@ export function Radio({
             disabled={state.disabled}
             error={error}
             root={slots.indicator}
-            rootProps={indicatorSlotProps}
+            rootProps={mergeSlotProps<'span'>({ className: radioClasses.indicator }, indicatorSlotProps)}
           />,
         );
       }}

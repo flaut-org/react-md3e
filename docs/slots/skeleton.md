@@ -70,3 +70,67 @@ cover SSR, structural semantics, all variants/animations, sizing and style mergi
 custom/registered roots, event forwarding and ref cleanup. Browser geometry, native intermediate
 motion, image inspection, hydration and built RSC/CSS validation require the parent's integration
 run and remain UNVERIFIED until that evidence exists. No visual baselines are changed or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import `skeletonClasses`, `SkeletonClassKey`, `skeletonTokens`
+and `SkeletonTokenKey` from `/skeleton` or the package root. Both maps are plain readonly constants.
+These classes merge with the compiled and consumer classes on the actual native root, including
+replacement and registered library roots; no extra native element is added.
+
+| Key            | Stable class                 | Target and condition                                                      |
+| -------------- | ---------------------------- | ------------------------------------------------------------------------- |
+| `root`         | `md3e-Skeleton-root`         | Every native root.                                                        |
+| `text`         | `md3e-Skeleton-text`         | Root with `variant="text"` (the default).                                 |
+| `rectangular`  | `md3e-Skeleton-rectangular`  | Root with `variant="rectangular"`.                                        |
+| `rounded`      | `md3e-Skeleton-rounded`      | Root with `variant="rounded"`.                                            |
+| `circular`     | `md3e-Skeleton-circular`     | Root with `variant="circular"`.                                           |
+| `pulse`        | `md3e-Skeleton-pulse`        | Root with `animation="pulse"` (the default).                              |
+| `wave`         | `md3e-Skeleton-wave`         | Root with `animation="wave"`; its `::after` paints the wave.              |
+| `withChildren` | `md3e-Skeleton-withChildren` | Root when `Boolean(children)` is true, matching `ownerState.hasChildren`. |
+
+`animation={false}` emits neither animation class. `withChildren` describes React owner state, not
+DOM child geometry: `0` is false, a text child is true, and fragments/custom components can render
+different native shapes. CSS still detects actual direct element children to hide their paint and
+infer block size; it does not use the class as a substitute for native child presence.
+Compatibility data markers remain, but library variant and animation selectors use the stable classes.
+
+| Token key           | CSS custom property                     | Consumed property and existing fallback                                                                                                                                      |
+| ------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `containerColor`    | `--md-comp-skeleton-container-color`    | Root `background-color`; `onSurface` mixed at 12% with transparent.                                                                                                          |
+| `borderRadius`      | `--md-comp-skeleton-border-radius`      | Root `border-radius` in every variant; rectangular `0px`, text `--md-sys-shape-corner-extra-small` / `4px`, rounded `--md-sys-shape-corner-medium` / `12px`, circular `50%`. |
+| `blockSize`         | `--md-comp-skeleton-block-size`         | Root `block-size`; `1em`, or `auto` when an actual direct element child supplies size.                                                                                       |
+| `waveColor`         | `--md-comp-skeleton-wave-color`         | The middle color stop of the wave pseudo-element gradient; `onSurface` mixed at 8% with transparent.                                                                         |
+| `animationDuration` | `--md-comp-skeleton-animation-duration` | Pulse and wave cycle duration; `1.8s`, preserving their existing easing and trajectories.                                                                                    |
+
+Declare tokens on `slotProps.root.style`, a root class, or a physical DOM ancestor. Root defaults are
+CSS `var()` fallbacks, not inline assignments or public defaults on descendants; the wave inherits
+its controls from the root. A general radius applies to all variants, and block size remains effective
+when direct element children infer the default size. Explicit `width`/`height` and native slot style
+retain their existing inline precedence. Dimensions require CSS units. Animation tokens do not enable
+motion when `animation={false}` or reduced motion disables it. Forced colors retains the Canvas fill
+and GrayText boundary rather than promising an arbitrary tint override in that accessibility mode.
+
+```tsx
+<Skeleton
+  variant="rounded"
+  animation="wave"
+  slotProps={{
+    root: {
+      className: 'trip-placeholder',
+      style: { [skeletonTokens.blockSize]: '6rem', [skeletonTokens.borderRadius]: '20px' },
+    },
+  }}
+/>
+```
+
+One ordinary consumer root class can override library skin through the documented `md3e` cascade
+layer; pseudo-element overrides can use `.trip-placeholder::after` or the exported wave class.
+Reduced motion, forced colors, inertness, hidden accessibility semantics and the server boundary
+remain unchanged. The independent CSS pre-test inventory and scoped execution report are retained
+under `test-results/ui-review/css-customization/skeleton/`; fresh-built browser/integration and
+independent QA remain the parent's responsibility, not a source-check claim.
+<!-- customization-contract:end -->

@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { build } from 'vite';
+import { readCss } from '../../../../../tests/browser/css-assets';
+import { menuItemClasses } from '../menu-item.classes';
 
 const sourceDirectory = fileURLToPath(new URL('../../../../', import.meta.url));
 const packageDirectory = fileURLToPath(new URL('../../../../../', import.meta.url));
@@ -45,11 +47,13 @@ test.beforeAll(async () => {
     if (output.type === 'chunk' && output.isEntry) {
       script = output.code;
     }
-
-    if (output.type === 'asset' && output.fileName.endsWith('.css')) {
-      css += String(output.source);
-    }
   }
+
+  const visited = new Set<string>();
+
+  css = ['menu', 'surface', 'theme-provider']
+    .map((name) => readCss(new URL(`../../../../../dist/${name}.css`, import.meta.url), visited))
+    .join('\n');
 
   expect(script).not.toBe('');
   expect(css).not.toBe('');
@@ -85,6 +89,9 @@ test('MI-SLOT-02/03/06/07 custom item slots retain anatomy, owned semantics, idr
   await expect(item).not.toHaveAttribute('tabindex', '8');
   await expect(item).toHaveAttribute('data-forwarded-menu-item', '');
   await expect(item).toHaveClass(/custom-item/);
+  await expect(item).toHaveClass(new RegExp(`\\b${menuItemClasses.root}\\b`));
+  await expect(item).toHaveClass(new RegExp(`\\b${menuItemClasses.selected}\\b`));
+  await expect(item).not.toHaveClass(new RegExp(`\\b${menuItemClasses.disabled}\\b`));
   await expect(item).toHaveCSS('min-height', '48px');
   await expect(item).toHaveCSS('outline-offset', '-5px');
   await expect(item.locator(':scope > [data-md3-menu-item-body]')).toHaveAttribute('data-md3-menu-item-body', '');
@@ -92,6 +99,25 @@ test('MI-SLOT-02/03/06/07 custom item slots retain anatomy, owned semantics, idr
   await expect(page.getByTestId('item-leading')).toHaveAttribute('aria-hidden', 'true');
   await expect(page.getByTestId('item-label')).toHaveText('Alpha command');
   await expect(page.getByTestId('item-trailing')).toHaveText('⌘A');
+
+  for (const key of ['content', 'leadingIcon', 'label', 'supportingText', 'trailing'] as const) {
+    expect(
+      await page.evaluate(
+        ({ name, className }) => window.menuItemSlotEvidence.nodes[name]?.classList.contains(className),
+        { name: key, className: menuItemClasses[key] },
+      ),
+    ).toBe(true);
+  }
+
+  for (const key of ['text', 'labelContainer', 'supportingTextContainer', 'trailingContainer'] as const) {
+    const part = item.locator(`.${menuItemClasses[key]}`);
+
+    await expect(part).toHaveCount(1);
+    expect(await part.evaluate((node) => node.tagName)).toBe('SPAN');
+  }
+
+  await expect(page.getByTestId('default-item')).toHaveClass(new RegExp(`\\b${menuItemClasses.root}\\b`));
+  await expect(page.getByTestId('surface-item')).toHaveClass(new RegExp(`\\b${menuItemClasses.root}\\b`));
   expect(await item.locator(':scope > span').count()).toBe(2);
   expect(await page.getByTestId('default-item').locator(':scope > span').count()).toBe(2);
   expect(
@@ -171,6 +197,7 @@ test('MI-SLOT-04/05 primitive replacement retains typeahead, disabled focus, cli
   await page.keyboard.press('ArrowDown');
   await expect(disabled).toBeFocused();
   await expect(disabled).toHaveAttribute('aria-disabled', 'true');
+  await expect(disabled).toHaveClass(new RegExp(`\\b${menuItemClasses.disabled}\\b`));
   await expect(disabled).not.toHaveAttribute('href');
   await page.keyboard.press('Enter');
   await expect(menu).toBeVisible();
@@ -198,6 +225,79 @@ test('MI-SLOT-04/05 primitive replacement retains typeahead, disabled focus, cli
   await page.keyboard.press('Enter');
   await expect(menu).toHaveCount(0);
   expect(await page.evaluate(() => window.menuItemSlotEvidence.events.slice(-2))).toEqual(['slot-alpha', 'own-alpha']);
+});
+
+test('MI-CSS-02/04 action tokens retain general fallback, disabled priority and physical portal inheritance', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('button', { name: 'Token item commands', exact: true }).press('ArrowDown');
+
+  const menu = page.getByRole('menu', { name: 'Token item commands', exact: true });
+  const general = menu.getByRole('menuitem', { name: 'General command', exact: true });
+  const selected = menu.getByRole('menuitem', { name: 'General selected command', exact: true });
+  const specific = menu.getByRole('menuitem', { name: 'Specific selected command', exact: true });
+  const disabled = menu.getByRole('menuitem', { name: 'Disabled selected command', exact: true });
+
+  for (const item of [general, selected, specific, disabled]) {
+    await expect(item).toHaveCSS('min-height', '62px');
+    await expect(item).toHaveCSS('padding-block-start', '11px');
+    await expect(item).toHaveCSS('padding-inline-start', '19px');
+    await expect(item.locator(`.${menuItemClasses.content}`)).toHaveCSS('gap', '17px');
+    await expect(item.locator(`.${menuItemClasses.labelContainer}`)).toHaveCSS('font-size', '17px');
+    await expect(item.locator(`.${menuItemClasses.labelContainer}`)).toHaveCSS('line-height', '23px');
+    await expect(item.locator(`.${menuItemClasses.supportingTextContainer}`)).toHaveCSS('font-size', '13px');
+    await expect(item.locator(`.${menuItemClasses.supportingTextContainer}`)).toHaveCSS('line-height', '18px');
+    await expect(item.locator(`.${menuItemClasses.leadingIcon}`)).toHaveCSS('width', '20px');
+    await expect(item.locator(`.${menuItemClasses.trailing}`)).toHaveCSS('font-size', '17px');
+    await expect(item.locator(`.${menuItemClasses.trailing}`)).toHaveCSS('color', 'rgb(90, 110, 130)');
+  }
+
+  for (const item of [general, selected]) {
+    await expect(item).toHaveCSS('background-color', 'rgb(20, 40, 60)');
+    await expect(item).toHaveCSS('border-radius', '22px');
+    await expect(item.locator(`.${menuItemClasses.label}`)).toHaveCSS('color', 'rgb(60, 80, 100)');
+  }
+
+  await expect(selected).toHaveClass(new RegExp(`\\b${menuItemClasses.selected}\\b`));
+  await expect(specific).toHaveCSS('background-color', 'rgb(30, 50, 70)');
+  await expect(specific).toHaveCSS('border-radius', '26px');
+  await expect(specific.locator(`.${menuItemClasses.label}`)).toHaveCSS('color', 'rgb(100, 120, 140)');
+  await expect(disabled).toHaveAttribute('aria-disabled', 'true');
+  await expect(disabled).toHaveClass(new RegExp(`\\b${menuItemClasses.selected}\\b`));
+  await expect(disabled).toHaveClass(new RegExp(`\\b${menuItemClasses.disabled}\\b`));
+  await expect(disabled).toHaveCSS('background-color', 'rgb(40, 60, 80)');
+  await expect(disabled.locator(`.${menuItemClasses.label}`)).toHaveCSS('color', 'rgb(110, 130, 150)');
+  await expect(general).toHaveCSS('transition-duration', '0s');
+  await menu.screenshot({ path: test.info().outputPath('tokenized-action-rows.png') });
+});
+
+test('MI-CSS-04 ordinary single classes override selected action skin before and after library CSS', async ({
+  page,
+}) => {
+  const overrides = `
+    .custom-item { background-color: rgb(120, 140, 160); border-radius: 9px; padding-inline: 21px; }
+    .custom-content { gap: 7px; }
+    .custom-item-label { font-size: 19px; color: rgb(140, 160, 180); }
+  `;
+
+  for (const order of ['before', 'after']) {
+    await page.setContent('<!doctype html><html><body style="margin:0"><div id="root"></div></body></html>');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addStyleTag({ content: order === 'before' ? overrides : css });
+    await page.addStyleTag({ content: order === 'before' ? css : overrides });
+    await page.addScriptTag({ content: script });
+    await page.getByRole('button', { name: 'Slot item commands', exact: true }).press('ArrowDown');
+
+    const item = page.getByRole('menuitem', { name: 'Alpha command', exact: true });
+
+    await expect(item).toHaveCSS('background-color', 'rgb(120, 140, 160)');
+    await expect(item).toHaveCSS('border-radius', '9px');
+    await expect(item).toHaveCSS('padding-inline-start', '21px');
+    await expect(item.locator(`.${menuItemClasses.content}`)).toHaveCSS('gap', '7px');
+    await expect(item.locator(`.${menuItemClasses.label}`)).toHaveCSS('font-size', '19px');
+    await expect(item.locator(`.${menuItemClasses.label}`)).toHaveCSS('color', 'rgb(140, 160, 180)');
+  }
 });
 
 test('MI-SLOT-09 RTL wrapped items retain logical parts and reachable targets at a short viewport', async ({

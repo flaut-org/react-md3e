@@ -1,6 +1,10 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { MenuItem } from '../menu-item.component';
+import { menuItemClasses } from '../menu-item.classes';
+import type { MenuItemClassKey } from '../menu-item.classes';
+import { menuItemTokens } from '../menu-item.tokens';
+import type { MenuItemTokenKey } from '../menu-item.tokens';
 import type {
   MenuItemBaseProps,
   MenuItemOwnerState,
@@ -8,6 +12,28 @@ import type {
   MenuItemSlotProps,
   MenuItemSlots,
 } from '../../menu.types';
+
+export const actionClass: MenuItemClassKey = 'labelContainer';
+export const actionToken: MenuItemTokenKey = 'disabledLabelColor';
+export const customized = (
+  <MenuItem
+    slotProps={{
+      root: {
+        className: menuItemClasses.root,
+        style: { [menuItemTokens.fontSize]: '18px', [menuItemTokens.selectedLabelColor]: 'rebeccapurple' },
+      },
+    }}
+  >
+    Customized command
+  </MenuItem>
+);
+
+// @ts-expect-error The literal token map is readonly.
+menuItemTokens.fontSize = '--md-comp-menu-item-other-size';
+// @ts-expect-error The literal semantic map is readonly.
+menuItemClasses.labelContainer = 'application-label';
+// @ts-expect-error Base UI highlight state remains primitive-owned rather than a public class key.
+export const privateHighlight: MenuItemClassKey = 'highlighted';
 
 function Root(props: ComponentPropsWithRef<'div'>) {
   return <div {...props} />;

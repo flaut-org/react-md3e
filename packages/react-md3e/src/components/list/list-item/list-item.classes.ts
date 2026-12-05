@@ -1,0 +1,31 @@
+/** Stable semantic classes. See docs/slots/list-item.md. */
+export const listItemClasses = {
+  root: 'md3e-ListItem-root',
+  action: 'md3e-ListItem-action',
+  content: 'md3e-ListItem-content',
+  primary: 'md3e-ListItem-primary',
+  secondary: 'md3e-ListItem-secondary',
+  overline: 'md3e-ListItem-overline',
+  leading: 'md3e-ListItem-leading',
+  trailing: 'md3e-ListItem-trailing',
+  selectionIndicator: 'md3e-ListItem-selectionIndicator',
+  actionRow: 'md3e-ListItem-actionRow',
+  leadingAction: 'md3e-ListItem-leadingAction',
+  secondaryAction: 'md3e-ListItem-secondaryAction',
+  expansionIndicator: 'md3e-ListItem-expansionIndicator',
+  expansionPanel: 'md3e-ListItem-expansionPanel',
+  expansionContent: 'md3e-ListItem-expansionContent',
+  ripple: 'md3e-ListItem-ripple',
+  static: 'md3e-ListItem-static',
+  selectable: 'md3e-ListItem-selectable',
+  actionable: 'md3e-ListItem-actionable',
+  expandable: 'md3e-ListItem-expandable',
+  divider: 'md3e-ListItem-divider',
+  disabled: 'md3e-ListItem-disabled',
+  readOnly: 'md3e-ListItem-readOnly',
+  lines1: 'md3e-ListItem-lines1',
+  lines2: 'md3e-ListItem-lines2',
+  lines3: 'md3e-ListItem-lines3',
+} as const;
+
+export type ListItemClassKey = keyof typeof listItemClasses;

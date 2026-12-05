@@ -79,3 +79,46 @@ protected semantics, callback state, custom/registered roots, selection, focus, 
 cleanup and narrow RTL layout. Browser checks use source implementations and existing extracted CSS
 without rebuilding the package or starting a server. Aggregate distribution, production RSC/streaming
 and independent QA are coordinated separately.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import the readonly `listClasses` / `listTokens` maps and
+`ListClassKey` / `ListTokenKey` types from `/list` or the package root. Every class below attaches
+to the actual list root, including native, forwarding and registered replacements; no wrapper is added.
+
+| Key / condition                                             | Stable class                                                                              | Target and purpose                                                                       |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `root`                                                      | `md3e-List-root`                                                                          | Static list or selectable Base UI ToggleGroup/listbox native root.                       |
+| `standard`, `segmented`                                     | `md3e-List-standard`, `md3e-List-segmented`                                               | Exactly one resolved visual variant.                                                     |
+| `disablePadding`                                            | `md3e-List-disablePadding`                                                                | `disablePadding=true`; defaults become zero without suppressing supplied padding tokens. |
+| `selectionNone`, `selectionSingle`, `selectionMultiple`     | `md3e-List-selectionNone`, `md3e-List-selectionSingle`, `md3e-List-selectionMultiple`     | Exactly one resolved selection configuration, not current selected values.               |
+| `disabled`, `readOnly`                                      | `md3e-List-disabled`, `md3e-List-readOnly`                                                | Corresponding true selectable-list prop; never emitted by a static list.                 |
+| `controlStart`, `controlEnd`                                | `md3e-List-controlStart`, `md3e-List-controlEnd`                                          | Resolved selectable indicator position; neither is emitted by a static list.             |
+| `indicatorRadio`, `indicatorCheckbox`, `indicatorCheckmark` | `md3e-List-indicatorRadio`, `md3e-List-indicatorCheckbox`, `md3e-List-indicatorCheckmark` | Resolved selectable indicator, including the mode's default; absent in static mode.      |
+
+| Token key                             | CSS custom property                                                  | Existing fallback and scope                                                                                                                                                                                     |
+| ------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gap`                                 | `--md-comp-list-gap`                                                 | Root item gap: segmented `2px`, standard `0px`.                                                                                                                                                                 |
+| `paddingBlock`                        | `--md-comp-list-padding-block`                                       | Root block padding `8px`; `0px` with `disablePadding`.                                                                                                                                                          |
+| `paddingInline`                       | `--md-comp-list-padding-inline`                                      | Root inline padding `0px`, including `disablePadding`.                                                                                                                                                          |
+| `innerCornerRadius`                   | `--md-comp-list-inner-corner-radius`                                 | Segmented inner row corners use `--md-sys-shape-corner-extra-small` / `4px`; standard `0px`.                                                                                                                    |
+| `outerCornerRadius`                   | `--md-comp-list-outer-corner-radius`                                 | Segmented first/last outer row corners use `--md-sys-shape-corner-large` / `16px`; standard `0px`.                                                                                                              |
+| `expandedSegmentedItemContainerColor` | `--md-comp-list-expand-expanded-list-item-segmented-container-color` | Existing expanded segmented row surface role (`--md-sys-color-surface`); the legacy name remains supported. Explicit ListItem expanded/general container colors take precedence over this composition fallback. |
+
+Tokens are consumed as CSS fallbacks, never declared as public defaults on children or inline.
+They work on the root or any physical DOM ancestor; a nearer declaration overrides an inherited one.
+General gap, padding and corner controls remain effective in both variants and with disabled padding.
+Private inherited geometry channels coordinate ListItem's first/last corners, so root tokens are the
+coupled geometry control. ListItem's own selected/expanded shapes and row skin retain their existing
+precedence and are customized through ListItem; List does not own selection colors or native form controls.
+The expanded segmented color targets a direct ListItem root using its semantic class and the existing
+primitive-owned open attribute. Other structural rules likewise use exported class constants.
+Compatibility data attributes, native/ARIA states and Base UI behavior remain unchanged.
+
+For ordinary local CSS use `slotProps.root.className`; application-layer or unlayered rules override
+the library layer before or after its assets load. None of these classes mirrors browser focus or
+uncontrolled selected state. Static List stays server-compatible and has no new client boundary.
+<!-- customization-contract:end -->

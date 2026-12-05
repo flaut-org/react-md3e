@@ -4,9 +4,17 @@ import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { progressRoot } from './progress-indicator.styles';
+import { progressIndicatorClasses } from './progress-indicator.classes';
 import { LinearProgress } from './linear-progress/linear-progress.component';
 import { CircularProgress } from './circular-progress/circular-progress.component';
 import type { ProgressIndicatorOwnerState, ProgressIndicatorProps } from './progress-indicator.types';
+
+const colorClasses = {
+  primary: progressIndicatorClasses.colorPrimary,
+  secondary: progressIndicatorClasses.colorSecondary,
+  tertiary: progressIndicatorClasses.colorTertiary,
+  inherit: progressIndicatorClasses.colorInherit,
+} as const;
 
 /** A passive RSC progress display; no client context, observers or SVG generation during animation. */
 export function ProgressIndicator({
@@ -55,7 +63,21 @@ export function ProgressIndicator({
   };
   const rootProps = mergeSlotProps<'span'>(
     {
-      className: progressRoot,
+      className: [
+        progressRoot,
+        progressIndicatorClasses.root,
+        progressIndicatorClasses[type],
+        progressIndicatorClasses[ownerState.variant],
+        progressIndicatorClasses[appearance],
+        progressIndicatorClasses[thickness === 8 ? 'thickness8' : 'thickness4'],
+        colorClasses[color],
+        !state.indeterminate && state.fraction === 0 && progressIndicatorClasses.empty,
+        !state.indeterminate && state.fraction === 1 && progressIndicatorClasses.complete,
+        !trackVisible && progressIndicatorClasses.trackHidden,
+        appearance === 'wavy' && ownerState.wave && progressIndicatorClasses.waveActive,
+      ]
+        .filter(Boolean)
+        .join(' '),
       style: { ...variables, inlineSize: size, ...(type === 'circular' ? { blockSize: size } : {}) },
     },
     resolveSlotProps(slotProps?.root, ownerState),

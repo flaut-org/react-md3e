@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
-import { DialogContentText } from '@flaut-travel/react-md3e/dialog';
+import { DialogContentText, dialogContentTextClasses, dialogContentTextTokens } from '@flaut-travel/react-md3e/dialog';
 
 const { registerSlotComponent, renderSlotElement } = await import(
   new URL('../../../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
@@ -16,7 +16,12 @@ test('DCT-S01/02/06 default description keeps one native paragraph and no implic
 
   assert.match(html, /^<p\b/);
   assert.equal((html.match(/<p\b/g) ?? []).length, 1);
-  assert.match(html, /class="[^"]+"/);
+  assert.ok(
+    html
+      .match(/class="([^"]+)"/)?.[1]
+      .split(' ')
+      .includes(dialogContentTextClasses.root),
+  );
   assert.match(html, />Choose a journey\.<\/p>$/);
   assert.doesNotMatch(html, /<span|tabindex=|slotProps=|ownerState=|slots=/);
   assert.doesNotMatch(
@@ -52,6 +57,12 @@ test('DCT-S02/04/05/07 callbacks preserve rich content and pass resolved native 
   assert.match(html, /aria-label="Travel details"/);
   assert.match(html, /data-description="travel"/);
   assert.match(html, /class="[^"]*consumer-description[^"]*"/);
+  assert.ok(
+    html
+      .match(/class="([^"]+)"/)?.[1]
+      .split(' ')
+      .includes(dialogContentTextClasses.root),
+  );
   assert.notEqual(html.match(/class="([^"]+)"/)?.[1], 'consumer-description');
   assert.match(html, /style="margin-inline:12px"/);
   assert.match(html, /<strong>Оберіть подорож<\/strong><\/div>$/);
@@ -132,10 +143,63 @@ test('DCT-S01/04/07 registered own-only paragraph roots retain class, native dec
 
   assert.match(html, /^<p\b/);
   assert.match(html, /id="own-description"/);
-  assert.match(html, /class="[^"]+"/);
+  assert.ok(
+    html
+      .match(/class="([^"]+)"/)?.[1]
+      .split(' ')
+      .includes(dialogContentTextClasses.root),
+  );
   assert.match(html, /data-own-description=""/);
   assert.match(html, /data-content="travel"/);
   assert.match(html, />Registered paragraph<\/p>$/);
   assert.equal((html.match(/<p\b/g) ?? []).length, 1);
   assert.doesNotMatch(html, /<div|<span|slotProps=|ownerState=|slots=/);
+});
+
+test('DCT-CSS-01/04 text token overrides reach forwarding roots and are not copied from ancestors', () => {
+  function Paragraph(props) {
+    return createElement('p', { ...props, 'data-forwarded-description': '' });
+  }
+
+  const style = {
+    [dialogContentTextTokens.fontSize]: '1rem',
+    [dialogContentTextTokens.margin]: '0 0 12px',
+    color: 'rebeccapurple',
+  };
+  const local = render({
+    children: 'Оберіть подорож.',
+    slots: { root: Paragraph },
+    slotProps: { root: { id: 'styled-description', className: 'consumer-description', style } },
+  });
+
+  assert.match(local, /^<p\b/);
+  assert.equal((local.match(/<p\b/g) ?? []).length, 1);
+  assert.ok(
+    local
+      .match(/class="([^"]+)"/)?.[1]
+      .split(' ')
+      .includes(dialogContentTextClasses.root),
+  );
+  assert.match(local, /consumer-description/);
+  assert.match(local, /id="styled-description"/);
+  assert.match(local, /data-forwarded-description=""/);
+  assert.match(local, /--md-comp-dialog-content-text-font-size:1rem/);
+  assert.match(local, /--md-comp-dialog-content-text-margin:0 0 12px/);
+  assert.match(local, /color:rebeccapurple/);
+  assert.match(local, />Оберіть подорож\.<\/p>$/);
+
+  const inherited = renderToStaticMarkup(
+    createElement(
+      BaseDialog.Root,
+      { open: true },
+      createElement('section', { style, dir: 'rtl' }, createElement(DialogContentText, null, 'Оберіть подорож.')),
+    ),
+  );
+
+  assert.equal((inherited.match(/style=/g) ?? []).length, 1);
+  assert.equal((inherited.match(/--md-comp-dialog-content-text-font-size:/g) ?? []).length, 1);
+  assert.equal((inherited.match(/--md-comp-dialog-content-text-margin:/g) ?? []).length, 1);
+  assert.match(inherited, /dir="rtl"/);
+  assert.match(inherited, /<p\b[^>]*>Оберіть подорож\.<\/p>/);
+  assert.doesNotMatch(inherited, /--_md3e-context-|ownerState=|slotProps=|slots=/);
 });

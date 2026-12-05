@@ -891,6 +891,21 @@
     ]
   },
   {
+    "id": "PPS-001",
+    "component": "Popover",
+    "description": "Native popup slot endpoint geometry is measured after finite spatial entry finishes, not merely after opacity reaches one; the configured anchor offset, focus and ref cleanup remain correct.",
+    "source": "docs/components/popover.md#public-api",
+    "category": "integration",
+    "method": "Fast-opacity/longer-transform fixture establishes an opaque but still-animating paper; native transition settlement precedes the unchanged strict 0.5 CSS px anchor-gap assertion and full slot/ref/focus journey.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/popover/tests/popover-slots.browser.spec.ts",
+        "title": "[PPS-001] slot geometry waits for spatial entry after opacity has settled"
+      }
+    ]
+  },
+  {
     "id": "PPM-001",
     "component": "Popover",
     "description": "Escape dismissal retains the inherited effects and spatial exit instead of instantly removing the surface; keyboard focus returns to the trigger.",
@@ -1351,6 +1366,182 @@
     ]
   },
   {
+    "id": "CSS-001",
+    "component": "Component customization",
+    "description": "An ordinary application class overrides normal library typography in floating, focused, disabled and error states through the md3e layer.",
+    "source": "docs/customization.md",
+    "category": "visual",
+    "method": "Reverse-order ordinary-class computed styles and native focus/value changes.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/tests/browser/css-customization.browser.spec.ts",
+        "title": "CSS-LAYER/CSS-LABEL an ordinary class overrides floating labels and button defaults"
+      }
+    ]
+  },
+  {
+    "id": "CSS-002",
+    "component": "TextField",
+    "description": "Inherited label tokens keep visible floated labels and outlined notch typography and width aligned in LTR and RTL.",
+    "source": "docs/customization.md",
+    "category": "layout",
+    "method": "Actual label/legend computed metrics and native bounding widths.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/tests/browser/css-customization.browser.spec.ts",
+        "title": "CSS-NOTCH root and ancestor typography tokens keep label and outlined notch metrics aligned"
+      }
+    ]
+  },
+  {
+    "id": "CSS-003",
+    "component": "Button",
+    "description": "Explicit disabled tokens outrank ordinary variant and selected/unselected colors for unavailable toggles.",
+    "source": "docs/customization.md",
+    "category": "behavioral",
+    "method": "All four toggle variants and both selection states with conflicting explicit colors and native disabled semantics.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/tests/browser/css-customization.browser.spec.ts",
+        "title": "CSS-STATE disabled toggle tokens outrank selected and unselected variant colors"
+      }
+    ]
+  },
+  {
+    "id": "CSS-004",
+    "component": "Composed component tokens",
+    "description": "Explicit ancestor child tokens outrank private composition defaults and removing the override restores the original composition skin.",
+    "source": "docs/customization.md",
+    "category": "integration",
+    "method": "AppBar navigation/action IconButtons with conflicting parent and child tokens plus override removal.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/tests/browser/css-customization.browser.spec.ts",
+        "title": "CSS-CONTEXT explicit ancestor child tokens outrank private composition defaults"
+      },
+      {
+        "file": "packages/react-md3e/tests/browser/css-customization.browser.spec.ts",
+        "title": "CSS-CONTEXT explicit ListItem colors outrank expanded segmented composition defaults"
+      }
+    ]
+  },
+  {
+    "id": "CSS-005",
+    "component": "CardActions",
+    "description": "An explicit inherited or root gap remains effective with disableSpacing while the uncustomized gap remains zero.",
+    "source": "docs/customization.md",
+    "category": "layout",
+    "method": "Actual computed gap for default, ancestor-token and native-root-token cases.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/tests/browser/css-customization.browser.spec.ts",
+        "title": "CSS-STATE explicit CardActions gap remains effective with disableSpacing while default stays zero"
+      }
+    ]
+  },
+  {
+    "id": "CSS-006",
+    "component": "RSC customization",
+    "description": "Server output contains consumer CSS overrides and stable composed Menu trigger classes before JavaScript; deferred JSX never requires a new client boundary.",
+    "source": "docs/customization.md",
+    "category": "rsc",
+    "method": "Production Next output in a browser context with JavaScript disabled, including passive SplitButton/Menu composition.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/tests/browser/css-customization.browser.spec.ts",
+        "title": "CSS-SERVER consumer overrides are present in server HTML without browser JavaScript"
+      }
+    ]
+  },
+  {
+    "id": "CSS-007",
+    "component": "PopoverClose",
+    "description": "Loading close actions report the same effective unavailable owner state for native buttons and links while preserving native form and ARIA semantics.",
+    "source": "docs/slots/popover-close.md",
+    "category": "behavioral",
+    "method": "Built-package rendered native/link unavailable semantics and slot callback state.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/popover/popover-close/tests/popover-close-slots.test.mjs",
+        "title": "PC-S03 loading, disabled and link roots retain unavailable and native form semantics"
+      }
+    ]
+  },
+  {
+    "id": "CSS-008",
+    "component": "Linaria customization consumer",
+    "description": "Public root/subpath class and token maps interpolate into real extracted app CSS, while constants-only imports load no styling runtime or CSS.",
+    "source": "docs/customization.md",
+    "category": "integration",
+    "method": "Real WyW/Vite consumer build, emitted asset/runtime inspection, browser computed label/notch metrics and page errors.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/tests/css-loading.browser.spec.ts",
+        "title": "CSS-DX public class and token maps compile in a real Linaria application"
+      }
+    ],
+    "externalChecks": [
+      {
+        "file": "scripts/build-vite-fixture.mjs",
+        "command": "npm run build:vite-fixture",
+        "title": "Constants-only imports must tree-shake React and component implementations."
+      }
+    ]
+  },
+  {
+    "id": "CSS-009",
+    "component": "SideSheet",
+    "description": "Action gap and padding retain default layout, inherit explicit ancestor tokens and honor native-root local overrides.",
+    "source": "docs/slots/side-sheet.md",
+    "category": "layout",
+    "method": "Real standard Sheet with actions and fresh emitted CSS; default, ancestor and root-local computed footer layout.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/tests/browser/css-customization.browser.spec.ts",
+        "title": "CSS-PARTS SideSheet action layout consumes ancestor and native-root controls"
+      }
+    ]
+  },
+  {
+    "id": "CSS-010",
+    "component": "TextField",
+    "description": "Focused validation-error fields retain error-specific label and outline colors instead of the ordinary focused palette.",
+    "source": "https://raw.githubusercontent.com/material-components/material-web/main/tokens/versions/v0_192/_md-comp-outlined-text-field.scss",
+    "category": "behavioral",
+    "method": "Real filled/outlined fields with conflicting general/focus/error tokens; native aria-invalid and exact colors before focus, during focus and after blur.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/tests/browser/css-customization.browser.spec.ts",
+        "title": "CSS-ERROR explicit error colors remain active when filled or outlined fields gain focus"
+      }
+    ]
+  },
+  {
+    "id": "CSS-011",
+    "component": "MenuSubmenu",
+    "description": "Default and registered native submenu triggers preserve semantic classes, inherited unavailable state and owned ARIA after their real Portal mounts.",
+    "source": "docs/slots/menu-submenu.md",
+    "category": "integration",
+    "method": "Mounted Base UI Portal context with a disabled open parent; native div/registered section class sets, native relationships and every real submenu part.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/menu/menu-submenu/tests/menu-submenu-slots.browser.spec.ts",
+        "title": "MS-CSS-03/04 actual default and registered native triggers retain stable classes and live primitive disabled state"
+      }
+    ]
+  },
+  {
     "id": "TPI-001",
     "component": "ThemeProvider",
     "description": "Saved explicit document preferences are visible before hydration, even when the OS uses the opposite scheme.",
@@ -1489,6 +1680,68 @@
       {
         "file": "packages/react-md3e/src/theme/init-color-scheme-script/tests/init-color-scheme-script.browser.spec.ts",
         "title": "[TPI-007] bootstrap stylesheet remains inert without its script marker"
+      }
+    ]
+  },
+  {
+    "id": "CSS-012",
+    "component": "CSS layer/bootstrap integration",
+    "description": "Application reset ordering is established before every automatically imported library stylesheet, including the prepaint bootstrap, preserving MD3 typography, contrast and document mode.",
+    "source": "docs/theming.md",
+    "category": "integration",
+    "method": "Real Next build with early bootstrap, an independent reset/library/app color probe and existing exact typography, accessibility and first-paint checks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/tests/css-loading.browser.spec.ts",
+        "title": "CSS-LAYERS reset order is established before the early bootstrap stylesheet"
+      }
+    ]
+  },
+  {
+    "id": "CSS-013",
+    "component": "Calendar",
+    "description": "Reduced-motion month paging never starts native paging animations and retains stable view geometry.",
+    "source": "docs/slots/calendar.md",
+    "category": "motion",
+    "method": "Repeated real next/previous/next input with native animationstart recording, current animation:none, hidden outgoing frame and <=0.5px height change.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/calendar/tests/calendar.browser.spec.ts",
+        "title": "[CSS-013] reduced-motion month navigation never starts native paging animations"
+      }
+    ]
+  },
+  {
+    "id": "CSS-014",
+    "component": "SearchBar",
+    "description": "Reduced motion suppresses ordinary and retained-focus root transitions without changing the focus frame or token priority.",
+    "source": "docs/slots/search-bar.md",
+    "category": "motion",
+    "method": "Native base/focus/retained/released states with exact zero transition duration and unchanged frame/foreground metrics.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/search/search-bar/tests/search-bar-slots.browser.spec.ts",
+        "title": "SB-CSS-04/05: ancestor/root/nested tokens reach actual geometry, typography and CSS states"
+      }
+    ]
+  },
+  {
+    "id": "CSS-015",
+    "component": "DialogContent/DialogActions",
+    "description": "Fullscreen divided content keeps the composed Actions start inset at4px while basic divided content keeps24px; explicit general/specific action padding controls still win.",
+    "source": "docs/slots/dialog-actions.md",
+    "category": "layout",
+    "method": "Real basic/fullscreen and plain/divided matrix with exact initial/restored defaults, general11px and specific13px native computed padding.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "packages/react-md3e/src/components/dialog/dialog-content/tests/dialog-content-customization.browser.spec.ts",
+        "command": "npm exec -- playwright test packages/react-md3e/src/components/dialog/dialog-content/tests/dialog-content-customization.browser.spec.ts",
+        "title": "body keeps defaults and inherited controls in every structural case"
       }
     ]
   }

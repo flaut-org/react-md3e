@@ -156,3 +156,40 @@ loops, resistance to overshooting theme overrides, and rendered contour profiles
 phases. Profile values encode half-pixel radii around the recorded center every two degrees;
 phase offsets align the arbitrary recording start and are not animation parameters.
 Browser coverage is Chromium; Figma parity and velocity-preserving morphing are not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
+
+### LoadingIndicator
+
+Export: `loadingIndicatorClasses`. [Authoritative slot and class contract](../slots/loading-indicator.md).
+
+| Key              | Stable class                           | Target, state or fallback                             |
+| ---------------- | -------------------------------------- | ----------------------------------------------------- |
+| `root`           | `md3e-LoadingIndicator-root`           | Native frame/progressbar, including root replacements |
+| `rotor`          | `md3e-LoadingIndicator-rotor`          | Native centered, aria-hidden rotating carrier         |
+| `shape`          | `md3e-LoadingIndicator-shape`          | Native CSS-clipped contour inside the carrier         |
+| `uncontained`    | `md3e-LoadingIndicator-uncontained`    | Root; exactly one resolved `variant`                  |
+| `contained`      | `md3e-LoadingIndicator-contained`      | Root; exactly one resolved `variant`                  |
+| `colorPrimary`   | `md3e-LoadingIndicator-colorPrimary`   | Root; exactly one resolved `color`                    |
+| `colorSecondary` | `md3e-LoadingIndicator-colorSecondary` | Root; exactly one resolved `color`                    |
+| `colorTertiary`  | `md3e-LoadingIndicator-colorTertiary`  | Root; exactly one resolved `color`                    |
+| `colorInherit`   | `md3e-LoadingIndicator-colorInherit`   | Root; exactly one resolved `color`                    |
+| `indeterminate`  | `md3e-LoadingIndicator-indeterminate`  | Root; absent/null versus validated numeric `value`    |
+| `determinate`    | `md3e-LoadingIndicator-determinate`    | Root; absent/null versus validated numeric `value`    |
+
+Export: `loadingIndicatorTokens`.
+
+| Key              | CSS custom property                           | Target, state or fallback                                                                                                                                                                                                                                                                                           |
+| ---------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`           | `--md-comp-loading-indicator-size`            | Root inline/block size → legacy `--md-loading-indicator-size` → `48px`; centered carrier keeps its existing 38/48 proportion. Explicit `size` or slot inline/block size retains precedence.                                                                                                                         |
+| `color`          | `--md-comp-loading-indicator-color`           | Root ink in **every** color/variant; contour uses `currentColor`. Primary uncontained → legacy `--md-loading-indicator-color` → system primary; contained primary → that legacy control → system onPrimaryContainer; secondary/tertiary → matching system role or contained on-container role; inherit → `inherit`. |
+| `containerColor` | `--md-comp-loading-indicator-container-color` | Contained root background in **every** color; primary/inherit → legacy `--md-loading-indicator-container-color` → system primaryContainer; secondary/tertiary → matching system container. No surface is introduced in the uncontained variant.                                                                     |
+| `borderRadius`   | `--md-comp-loading-indicator-border-radius`   | Root corners → `--md-sys-shape-corner-full` → `9999px`; controls the optional contained surface, not the morph contour.                                                                                                                                                                                             |
+
+<!-- customization-contract:end -->

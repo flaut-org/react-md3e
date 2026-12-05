@@ -1,8 +1,9 @@
+// Establish cascade-layer order before any library import, including the bootstrap stylesheet.
+import './globals.css';
+
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { InitColorSchemeScript } from '@flaut-travel/react-md3e/init-color-scheme-script';
-
-import './globals.css';
 
 export const metadata: Metadata = {
   title: 'react-md3e development fixture',

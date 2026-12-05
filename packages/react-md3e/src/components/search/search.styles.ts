@@ -1,12 +1,17 @@
 import { css } from '@linaria/core';
 import { color, motion } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
+import { searchClasses } from './search.classes';
+import { searchTokens } from './search.tokens';
 
 const rootStyles = {
-  'inlineSize': 408,
-  'maxInlineSize': '100%',
-  'boxSizing': 'border-box',
-  "&[data-full-width='true']": { inlineSize: '100%', maxInlineSize: 768 },
+  inlineSize: `var(${searchTokens.containerWidth}, 408px)`,
+  maxInlineSize: '100%',
+  boxSizing: 'border-box',
+  [`&.${searchClasses.fullWidth}` as const]: {
+    inlineSize: '100%',
+    maxInlineSize: `var(${searchTokens.fullWidthMaxWidth}, 768px)`,
+  },
 } satisfies StyleObject;
 
 export const searchRoot = css`
@@ -14,9 +19,9 @@ export const searchRoot = css`
 `;
 
 const anchorStyles = {
-  'marginInline': 24,
+  'marginInline': `var(${searchTokens.anchorMargin}, 24px)`,
   'transition': `margin ${motion('spatial', 'default')}`,
-  "&[data-expanded='true']": { visibility: 'hidden' },
+  [`&.${searchClasses.expanded}` as const]: { visibility: 'hidden' },
   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
 } satisfies StyleObject;
 
@@ -24,7 +29,11 @@ export const searchAnchor = css`
   ${anchorStyles}
 `;
 
-const portalStyles = { position: 'relative', zIndex: 1400, isolation: 'isolate' } satisfies StyleObject;
+const portalStyles = {
+  position: 'relative',
+  zIndex: `var(${searchTokens.zIndex}, 1400)`,
+  isolation: 'isolate',
+} satisfies StyleObject;
 
 export const searchPortal = css`
   ${portalStyles}
@@ -33,7 +42,7 @@ export const searchPortal = css`
 const backdropStyles = {
   'position': 'fixed',
   'inset': 0,
-  'backgroundColor': `color-mix(in srgb, ${color('scrim')} 32%, transparent)`,
+  'backgroundColor': `var(${searchTokens.backdropColor}, color-mix(in srgb, ${color('scrim')} 32%, transparent))`,
   'opacity': 1,
   'transition': `opacity ${motion('effects')}`,
   '&[data-starting-style], &[data-ending-style]': { opacity: 0 },

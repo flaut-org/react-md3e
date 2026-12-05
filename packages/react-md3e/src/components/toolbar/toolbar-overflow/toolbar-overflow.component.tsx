@@ -9,6 +9,7 @@ import { SlotElement } from '../../../internal/slots/slot-element.component';
 import { Menu } from '../../menu/menu.component';
 import { IconButton } from '../../icon-button/icon-button.component';
 import { ToolbarContext } from '../contexts/toolbar.context';
+import { toolbarOverflowClasses } from './toolbar-overflow.classes';
 import { distributeToolbarActions } from './toolbar-overflow.helpers';
 import { toolbarOverflow } from './toolbar-overflow.styles';
 import type { ToolbarOverflowOwnerState, ToolbarOverflowProps } from '../toolbar.types';
@@ -40,7 +41,7 @@ export function ToolbarOverflow({ actions, label, icon, slots, slotProps }: Tool
     hasCustomIcon: icon !== undefined,
   };
   const rootProps = mergeSlotProps<'div'>(
-    { className: toolbarOverflow },
+    { className: [toolbarOverflow, toolbarOverflowClasses.root, toolbarOverflowClasses[orientation]].join(' ') },
     resolveSlotProps(slotProps?.root, ownerState),
   );
   const triggerContainerProps = resolveSlotProps(slotProps?.triggerContainer, ownerState);
@@ -62,11 +63,30 @@ export function ToolbarOverflow({ actions, label, icon, slots, slotProps }: Tool
   const paperProps = resolveSlotProps(slotProps?.paper, ownerState);
   const listProps = resolveSlotProps(slotProps?.list, ownerState);
   const popupSlotProps = {
-    ...(portalProps ? { root: portalProps } : {}),
-    ...(backdropProps ? { backdrop: backdropProps } : {}),
-    ...(positionerProps ? { positioner: positionerProps } : {}),
-    ...(paperProps ? { paper: paperProps } : {}),
-    ...(listProps ? { list: listProps } : {}),
+    root: {
+      ...portalProps,
+      className: [toolbarOverflowClasses.portal, portalProps?.className].filter(Boolean).join(' '),
+    },
+    ...(backdropProps || slots?.backdrop
+      ? {
+          backdrop: {
+            ...backdropProps,
+            className: [toolbarOverflowClasses.backdrop, backdropProps?.className].filter(Boolean).join(' '),
+          },
+        }
+      : {}),
+    positioner: {
+      ...positionerProps,
+      className: [toolbarOverflowClasses.positioner, positionerProps?.className].filter(Boolean).join(' '),
+    },
+    paper: {
+      ...paperProps,
+      className: [toolbarOverflowClasses.paper, paperProps?.className].filter(Boolean).join(' '),
+    },
+    list: {
+      ...listProps,
+      className: [toolbarOverflowClasses.list, listProps?.className].filter(Boolean).join(' '),
+    },
   };
 
   if (!label.trim()) {
@@ -187,6 +207,13 @@ export function ToolbarOverflow({ actions, label, icon, slots, slotProps }: Tool
             elementType={slots?.action ?? 'div'}
             nativeProps={{
               ...actionProps,
+              'className': [
+                toolbarOverflowClasses.action,
+                overflowed && toolbarOverflowClasses.overflowed,
+                actionProps?.className,
+              ]
+                .filter(Boolean)
+                .join(' '),
               'data-md3-toolbar-overflow-action': action.id,
               'data-overflowed': overflowed,
               'inert': overflowed,
@@ -201,6 +228,13 @@ export function ToolbarOverflow({ actions, label, icon, slots, slotProps }: Tool
         elementType={slots?.triggerContainer ?? 'div'}
         nativeProps={{
           ...triggerContainerProps,
+          'className': [
+            toolbarOverflowClasses.triggerContainer,
+            hidden.length === 0 && toolbarOverflowClasses.empty,
+            triggerContainerProps?.className,
+          ]
+            .filter(Boolean)
+            .join(' '),
           'data-md3-toolbar-overflow-trigger': '',
           'data-empty': hidden.length === 0,
           'inert': hidden.length === 0,
@@ -215,6 +249,7 @@ export function ToolbarOverflow({ actions, label, icon, slots, slotProps }: Tool
               slotProps={{
                 root: {
                   ...triggerNativeProps,
+                  'className': [toolbarOverflowClasses.trigger, triggerNativeProps.className].filter(Boolean).join(' '),
                   'ref': mergedTriggerRef,
                   'type': 'button',
                   'aria-label': label,
@@ -224,7 +259,12 @@ export function ToolbarOverflow({ actions, label, icon, slots, slotProps }: Tool
               {icon === undefined ? (
                 <SlotElement
                   elementType={slots?.icon ?? 'svg'}
-                  nativeProps={{ ...iconProps, 'viewBox': '0 0 24 24', 'aria-hidden': true }}
+                  nativeProps={{
+                    ...iconProps,
+                    'className': [toolbarOverflowClasses.icon, iconProps?.className].filter(Boolean).join(' '),
+                    'viewBox': '0 0 24 24',
+                    'aria-hidden': true,
+                  }}
                 >
                   {moreIconPath}
                 </SlotElement>
@@ -263,6 +303,9 @@ export function ToolbarOverflow({ actions, label, icon, slots, slotProps }: Tool
                   elementType={slots?.menuItemContainer ?? 'div'}
                   nativeProps={{
                     ...menuItemProps,
+                    'className': [toolbarOverflowClasses.menuItemContainer, menuItemProps?.className]
+                      .filter(Boolean)
+                      .join(' '),
                     'role': 'presentation',
                     'data-md3-toolbar-overflow-menu-item': action.id,
                   }}

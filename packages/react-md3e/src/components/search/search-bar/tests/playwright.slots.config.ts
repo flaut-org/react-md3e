@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: '.',
   testMatch: 'search-bar-slots.browser.spec.ts',
-  outputDir: '../../../../../../../test-results/ui-review/all-slots-2026-12-02/search-bar/browser',
+  outputDir: '../../../../../../../test-results/ui-review/css-customization/search-bar/browser',
   forbidOnly: true,
   retries: 0,
   workers: 1,

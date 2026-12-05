@@ -22,4 +22,12 @@ export interface MenuItemContentAdapterProps extends MenuItemContentProps {
   readonly descriptionId?: string | undefined;
   readonly slots?: Slots<MenuItemContentElements> | undefined;
   readonly slotProps?: SlotPropsMap<MenuItemContentElements> | undefined;
+  readonly classNames?:
+    | {
+        readonly textLayout?: string | undefined;
+        readonly primary?: string | undefined;
+        readonly secondary?: string | undefined;
+        readonly trailingContainer?: string | undefined;
+      }
+    | undefined;
 }

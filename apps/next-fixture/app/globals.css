@@ -1,4 +1,24 @@
 /* Fixture-only CSS. This is not an implementation of the library's design tokens or reset. */
+@layer reset, md3e, app;
+
+@layer reset {
+  :root {
+    color-scheme: light dark;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+}
+
 :root {
   font-family: system-ui, sans-serif;
 }
@@ -11,11 +31,6 @@ main {
   max-width: 48rem;
   margin-inline: auto;
   padding: 2rem;
-}
-
-a {
-  color: inherit;
-  text-underline-offset: 0.2em;
 }
 
 .fixture-row {

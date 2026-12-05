@@ -1,5 +1,12 @@
 # Styling contract
 
+The public override API is defined by [CSS customization](customization.md) and
+[ADR 0006](decisions/0006-component-customization.md): semantic class maps, component-token maps,
+and the single `md3e` cascade layer. Component/slot guides list exact classes and targets. Read this
+contract before component CSS changes; generated hashes and diagnostic structural attributes are
+not consumer styling hooks. The [implementation guide](customization-implementation.md) owns the
+component-by-component rollout and shared-file coordination.
+
 Status: requirements accepted; Linaria extraction implemented for all current components, including
 Skeleton, Divider, Tooltip, Collapsible, ButtonGroup, BottomSheet, SideSheet and Snackbar. See
 `decisions/0002-styling-engine.md` for evidence and remaining scope.
@@ -10,9 +17,9 @@ All CSS rules, selectors, media queries, theme rules, keyframes, and predefined 
 generated at build time and delivered as normal CSS assets. No browser CSS rule generation, style
 insertion registry, or Emotion-style hydration is allowed.
 
-`styled` must be usable in a server-importable `*.styles.ts` module without `'use client'`, React
-context, or a client-only theme provider. Its use must not introduce a client boundary into a
-presentational component.
+Extracted styles must be usable in a server-importable `*.styles.ts` module without `'use client'`,
+React context, or a client-only theme provider. Their use must not introduce a client boundary into
+a presentational component. A future `styled` factory must meet the same requirement.
 
 This does not prohibit normal server rendering or JavaScript for interactive component behavior.
 Choosing a precompiled class or forwarding a value to an existing CSS variable is different from
@@ -59,14 +66,15 @@ Consumer-authored `styled` extensions are a separate integration: they may requi
 in the consumer's build. Document that requirement honestly. Precompiling the library does not
 automatically compile a consumer's `styles.ts`.
 
-Define CSS loading, ordering, scope, cascade layers, and per-component splitting when the engine is
-chosen. Never configure `sideEffects: false` for a package that imports CSS.
+Automatic per-component CSS loading, canonical assets, native Node imports and the `md3e` layer are
+defined by [CSS loading](css-loading.md). Never configure `sideEffects: false` for a package that
+imports CSS.
 
 ## Compiler acceptance evidence
 
 Before accepting a compiler, verify all of the following in the production fixture:
 
-1. A presentational component imports `styled` from a server module without a client directive or
+1. A presentational component imports extracted styles from a server module without a client directive or
    runtime theme context.
 2. Light/dark styles, a responsive condition, an interaction state, and a static variant become CSS
    files at build time.
@@ -78,10 +86,12 @@ Before accepting a compiler, verify all of the following in the production fixtu
    manifests; do not infer this from the absence of a handwritten directive.
 7. The emitted client artifacts do not contain a runtime CSS engine. List any remaining
    class-selection or dynamic-variable helper and explain its purpose.
-8. Consumer-authored `styled` extensions work under their documented integration.
+8. Consumer-authored extensions work under their documented and explicitly verified integration.
 
 The Button/theme slice now verifies emitted CSS, UI graph isolation, production Next/Turbopack and
 Storybook consumption, scoped/system themes, interaction without style insertion, and streamed
 styled content. Base UI and pointer-origin ripple justify the Button client boundary; ThemeProvider
-and its style module retain their server boundary. Consumer-authored styled extraction and
-exhaustive flash/order analysis are not yet implemented or claimed.
+and its style module retain their server boundary. A real Linaria `css` consumer verifies public
+root/subpath class/token interpolation, ordinary app overrides, and constants-only tree-shaking;
+its compiler is consumer build tooling, not a library runtime dependency. A public `styled` factory,
+consumer-authored `styled` wrappers and exhaustive flash/order analysis are not claimed.

@@ -52,6 +52,7 @@ export function ButtonDemo() {
           slotProps={{
             root: {
               onClick: () => setSelected(!selected),
+              className: 'button-customization-override',
             },
           }}
         >

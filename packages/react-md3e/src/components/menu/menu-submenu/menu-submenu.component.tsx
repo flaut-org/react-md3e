@@ -8,13 +8,14 @@ import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent, slotRender } from '../../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { MenuContext } from '../contexts/menu.context';
-import { menuItem } from '../../menu-item-content/menu-item-content.styles';
 import { menuItemPresentation } from '../menu-item-control/menu-item-presentation';
 import { MenuPopup } from '../menu-popup/menu-popup.component';
 import { changeMenuOpen, menuTextValue } from '../menu.helpers';
 import { menuArrow } from '../menu.styles';
 import type { MenuSubmenuOwnerState, MenuSubmenuProps } from '../menu.types';
 import { nativeSubmenuTriggerProps } from './menu-submenu.helpers';
+import { menuSubmenuClasses as classes } from './menu-submenu.classes';
+import { menuSubmenuTrigger } from './menu-submenu.styles';
 import { SubmenuContextProvider } from './submenu-context-provider/submenu-context-provider.component';
 
 export function MenuSubmenu(inProps: MenuSubmenuProps) {
@@ -63,7 +64,7 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
   const arrow = createSlotElement(
     slots?.arrow ?? 'svg',
     {
-      ...mergeSlotProps<'svg'>({ className: menuArrow }, arrowProps),
+      ...mergeSlotProps<'svg'>({ className: `${menuArrow} ${classes.arrow}` }, arrowProps),
       'data-md3-menu-arrow': '',
       'viewBox': '0 0 20 20',
       'aria-hidden': true,
@@ -97,15 +98,26 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
     generatedLabelId: `${id}-label`,
     generatedDescriptionId: `${id}-description`,
     rippleRef,
+    classNames: classes,
   });
   const triggerId = triggerSlotProps?.id ?? id;
-  const triggerProps = mergeSlotProps<'div'>(handlers, nativeSubmenuTriggerProps(triggerSlotProps));
+  const triggerProps = mergeSlotProps<'div'>(
+    { ...handlers, className: `${menuSubmenuTrigger} ${classes.trigger}` },
+    nativeSubmenuTriggerProps(triggerSlotProps),
+  );
+  const backdropSlotProps = resolveSlotProps(slotProps?.backdrop, ownerState);
   const popupSlotProps = {
-    root: resolveSlotProps(slotProps?.root, ownerState),
-    backdrop: resolveSlotProps(slotProps?.backdrop, ownerState),
-    positioner: resolveSlotProps(slotProps?.positioner, ownerState),
-    paper: resolveSlotProps(slotProps?.paper, ownerState),
-    list: resolveSlotProps(slotProps?.list, ownerState),
+    root: mergeSlotProps<'div'>({ className: classes.root }, resolveSlotProps(slotProps?.root, ownerState)),
+    backdrop:
+      slots?.backdrop || backdropSlotProps
+        ? mergeSlotProps<'div'>({ className: classes.backdrop }, backdropSlotProps)
+        : undefined,
+    positioner: mergeSlotProps<'div'>(
+      { className: classes.positioner },
+      resolveSlotProps(slotProps?.positioner, ownerState),
+    ),
+    paper: mergeSlotProps<'div'>({ className: classes.paper }, resolveSlotProps(slotProps?.paper, ownerState)),
+    list: mergeSlotProps<'div'>({ className: classes.list }, resolveSlotProps(slotProps?.list, ownerState)),
   };
   const direction =
     popupSlotProps.list?.dir ??
@@ -128,7 +140,8 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
       }}
     >
       <BaseMenu.SubmenuTrigger
-        {...mergeSlotProps<'div'>({ className: menuItem }, triggerProps)}
+        {...triggerProps}
+        className={(state) => `${triggerProps.className}${state.disabled ? ` ${classes.disabled}` : ''}`}
         {...presentation.ariaProps}
         id={triggerId}
         dir={direction}

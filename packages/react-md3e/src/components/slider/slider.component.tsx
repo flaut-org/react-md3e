@@ -12,7 +12,16 @@ import { defaultSliderValue, resolveSliderMarks, validateSlider } from './slider
 import { SliderTrack } from './slider-track/slider-track.component';
 import { SliderThumb } from './slider-thumb/slider-thumb.component';
 import { sliderRoot, sliderControl, sliderLabel } from './slider.styles';
+import { sliderClasses } from './slider.classes';
 import type { SliderOwnerState, SliderProps } from './slider.types';
+
+const sizeClasses = {
+  extraSmall: sliderClasses.sizeExtraSmall,
+  small: sliderClasses.sizeSmall,
+  medium: sliderClasses.sizeMedium,
+  large: sliderClasses.sizeLarge,
+  extraLarge: sliderClasses.sizeExtraLarge,
+} as const;
 
 export function Slider({
   label,
@@ -66,7 +75,7 @@ export function Slider({
       format={format}
       name={name}
       form={form}
-      className={sliderRoot}
+      className={`${sliderRoot} ${sliderClasses.root} ${sliderClasses[variant]} ${sizeClasses[size]}`}
       onValueChange={(next, details) => {
         const prevented = details.event.defaultPrevented;
         let cancelled = false;
@@ -118,6 +127,15 @@ export function Slider({
         return (
           <Root
             {...mergedRootProps}
+            className={[
+              mergedRootProps.className,
+              sliderClasses[state.orientation],
+              state.disabled && sliderClasses.disabled,
+              ownerState.marked && sliderClasses.marked,
+              rootDirection === 'rtl' && sliderClasses.rtl,
+            ]
+              .filter(Boolean)
+              .join(' ')}
             ref={mergeSlotRefs(rootProps.ref, resolvedRootProps?.ref)}
             role={rootProps.role}
             aria-labelledby={labelledBy}
@@ -133,11 +151,11 @@ export function Slider({
             <DirectionProvider direction={rootDirection === 'rtl' ? 'rtl' : 'ltr'}>
               <span hidden ref={anchorRef} />
               {label != null && (
-                <div id={labelId} className={sliderLabel}>
+                <div id={labelId} className={`${sliderLabel} ${sliderClasses.label}`}>
                   {label}
                 </div>
               )}
-              <BaseSlider.Control className={sliderControl} data-md3-slider-control="">
+              <BaseSlider.Control className={`${sliderControl} ${sliderClasses.control}`} data-md3-slider-control="">
                 <SliderTrack ownerState={ownerState} icon={icon} slots={slots} slotProps={slotProps} />
                 {thumbIndices.map((index) => (
                   <SliderThumb

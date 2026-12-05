@@ -1,0 +1,33 @@
+/** Inherited trigger/arrow design controls; popup presentation remains owned by Menu tokens. */
+export const menuSubmenuTokens = {
+  minHeight: '--md-comp-menu-submenu-min-height',
+  gap: '--md-comp-menu-submenu-gap',
+  paddingBlock: '--md-comp-menu-submenu-padding-block',
+  paddingInline: '--md-comp-menu-submenu-padding-inline',
+  containerShape: '--md-comp-menu-submenu-container-shape',
+  containerColor: '--md-comp-menu-submenu-container-color',
+  disabledContainerColor: '--md-comp-menu-submenu-disabled-container-color',
+  labelColor: '--md-comp-menu-submenu-label-color',
+  iconColor: '--md-comp-menu-submenu-icon-color',
+  trailingColor: '--md-comp-menu-submenu-trailing-color',
+  disabledLabelColor: '--md-comp-menu-submenu-disabled-label-color',
+  disabledIconColor: '--md-comp-menu-submenu-disabled-icon-color',
+  disabledTrailingColor: '--md-comp-menu-submenu-disabled-trailing-color',
+  fontFamily: '--md-comp-menu-submenu-font-family',
+  fontSize: '--md-comp-menu-submenu-font-size',
+  lineHeight: '--md-comp-menu-submenu-line-height',
+  fontWeight: '--md-comp-menu-submenu-font-weight',
+  letterSpacing: '--md-comp-menu-submenu-letter-spacing',
+  iconSize: '--md-comp-menu-submenu-icon-size',
+  arrowSize: '--md-comp-menu-submenu-arrow-size',
+  arrowColor: '--md-comp-menu-submenu-arrow-color',
+  openStateLayerColor: '--md-comp-menu-submenu-open-state-layer-color',
+  openStateLayerOpacity: '--md-comp-menu-submenu-open-state-layer-opacity',
+  hoverStateLayerOpacity: '--md-comp-menu-submenu-hover-state-layer-opacity',
+  pressedStateLayerOpacity: '--md-comp-menu-submenu-pressed-state-layer-opacity',
+  focusRingColor: '--md-comp-menu-submenu-focus-ring-color',
+  focusRingWidth: '--md-comp-menu-submenu-focus-ring-width',
+  focusRingOffset: '--md-comp-menu-submenu-focus-ring-offset',
+} as const;
+
+export type MenuSubmenuTokenKey = keyof typeof menuSubmenuTokens;

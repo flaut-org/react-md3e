@@ -48,5 +48,5 @@ export function measureSearchViewInput(bar: HTMLDivElement, input: HTMLInputElem
 
   popup.style.setProperty('--_search-view-input-base', `${base}px`);
   popup.style.setProperty('--_search-view-trailing-width', `${trailingWidth}px`);
-  popup.style.setProperty('--_search-view-trailing-gap', `${trailingWidth > 0 ? 4 : 0}px`);
+  popup.style.setProperty('--_search-view-trailing-present', trailingWidth > 0 ? '1' : '0');
 }

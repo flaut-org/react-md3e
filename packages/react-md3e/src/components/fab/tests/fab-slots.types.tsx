@@ -1,6 +1,10 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { Fab } from '../fab.component';
+import { fabClasses } from '../fab.classes';
+import type { FabClassKey } from '../fab.classes';
+import { fabTokens } from '../fab.tokens';
+import type { FabTokenKey } from '../fab.tokens';
 import type { FabLinkProps, FabProps, FabSlotProps, FabSlots } from '../fab.types';
 
 const named = { children: '+', slotProps: { root: { 'aria-label': 'Create' } } };
@@ -63,3 +67,31 @@ export const pressed: FabSlotProps = { root: { 'aria-label': 'Create', 'aria-pre
 export const phantom: FabSlots = { label: 'span' };
 // @ts-expect-error The component owns icon content.
 export const iconChildren: FabSlotProps = { root: named.slotProps.root, icon: { children: 'other' } };
+
+export const cssClassKey: FabClassKey = 'sizeMedium';
+export const cssTokenKey: FabTokenKey = 'loweredHoverElevation';
+export const cssTokenName: '--md-comp-fab-container-size' = fabTokens.containerSize;
+export const customized = (
+  <Fab
+    {...named}
+    slotProps={{
+      root: {
+        'aria-label': 'Create',
+        'className': fabClasses.root,
+        'style': {
+          [fabTokens.containerSize]: '68px',
+          [fabTokens.iconSize]: '30px',
+          [fabTokens.color]: 'rebeccapurple',
+          [fabTokens.disabledElevation]: 'none',
+        },
+      },
+      icon: { className: fabClasses.icon, style: { color: 'inherit' } },
+    }}
+  />
+);
+// @ts-expect-error Public token maps retain readonly literal properties.
+fabTokens.containerSize = '--md-comp-fab-different-size';
+// @ts-expect-error Browser focus state is CSS-owned, not a speculative class key.
+export const focusedClass: FabClassKey = 'focused';
+// @ts-expect-error Unimplemented controls are not exposed as token keys.
+export const phantomToken: FabTokenKey = 'placement';

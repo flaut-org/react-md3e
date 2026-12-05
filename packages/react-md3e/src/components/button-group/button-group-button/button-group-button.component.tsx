@@ -2,6 +2,7 @@
 
 import { useContext } from 'react';
 import { Toggle } from '@base-ui/react/toggle';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { registerSlotComponent, renderSlotElement } from '../../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { Button } from '../../button/button.component';
@@ -12,6 +13,7 @@ import type {
   ButtonGroupButtonProps,
   ButtonGroupButtonSlotProps,
 } from '../button-group.types';
+import { buttonGroupButtonClasses } from './button-group-button.classes';
 
 function resolveButtonSlots(
   slotProps: ButtonGroupButtonSlotProps | undefined,
@@ -24,11 +26,14 @@ function resolveButtonSlots(
   const loadingIndicator = resolveSlotProps(slotProps?.loadingIndicator, ownerState);
 
   return {
-    ...(root ? { root } : {}),
-    ...(startIcon ? { startIcon } : {}),
-    ...(endIcon ? { endIcon } : {}),
-    ...(label ? { label } : {}),
-    ...(loadingIndicator ? { loadingIndicator } : {}),
+    root: mergeSlotProps<'button'>({ className: buttonGroupButtonClasses.root }, root),
+    startIcon: mergeSlotProps<'span'>({ className: buttonGroupButtonClasses.startIcon }, startIcon),
+    endIcon: mergeSlotProps<'span'>({ className: buttonGroupButtonClasses.endIcon }, endIcon),
+    label: mergeSlotProps<'span'>({ className: buttonGroupButtonClasses.label }, label),
+    loadingIndicator: mergeSlotProps<'span'>(
+      { className: buttonGroupButtonClasses.loadingIndicator },
+      loadingIndicator,
+    ),
   };
 }
 

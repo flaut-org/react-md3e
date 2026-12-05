@@ -9,6 +9,7 @@ import { MenuContext } from '../contexts/menu.context';
 import { menuItemBody } from '../../menu-item-content/menu-item-content.styles';
 import { menuGroup, menuGroupLabel } from '../menu.styles';
 import type { MenuRadioGroupOwnerState, MenuRadioGroupProps } from '../menu.types';
+import { menuRadioGroupClasses } from './menu-radio-group.classes';
 
 export function MenuRadioGroup({
   label,
@@ -31,9 +32,12 @@ export function MenuRadioGroup({
     value: value ?? uncontrolledValue,
     disabled: context.disabled,
   };
-  const rootProps = mergeSlotProps<'div'>({ className: menuGroup }, resolveSlotProps(slotProps?.root, ownerState));
+  const rootProps = mergeSlotProps<'div'>(
+    { className: `${menuRadioGroupClasses.root} ${menuGroup}` },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
   const labelProps = mergeSlotProps<'div'>(
-    { className: menuGroupLabel },
+    { className: `${menuRadioGroupClasses.label} ${menuGroupLabel}` },
     resolveSlotProps(slotProps?.label, ownerState),
   );
 

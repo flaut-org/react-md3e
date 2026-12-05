@@ -8,13 +8,14 @@ import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import type { SlotProps } from '../../../internal/slots/slots.types';
 import { tabPanel } from '../tabs.styles';
 import type { TabPanelOwnerState, TabPanelProps } from '../tabs.types';
+import { tabPanelClasses } from './tab-panel.classes';
 
 export function TabPanel({ value, children, keepMounted = false, slots, slotProps }: TabPanelProps) {
   return (
     <BaseTabs.Panel
       value={value}
       keepMounted={keepMounted}
-      className={tabPanel}
+      className={`${tabPanel} ${tabPanelClasses.root}`}
       render={(attributes, state) => {
         const nativeProps = attributes as SlotProps<'div'>;
         const ownerState: TabPanelOwnerState = {

@@ -12,6 +12,7 @@ import { rippleSurface } from '../../../internal/ripple/ripple.styles';
 import { tabRoot, tabFocusRing } from '../tabs.styles';
 import { TabContent } from './tab-content/tab-content.component';
 import type { TabOwnerState, TabProps } from '../tabs.types';
+import { tabClasses } from './tab.classes';
 
 export function Tab({
   value,
@@ -58,7 +59,19 @@ export function Tab({
         const rootProps = resolveSlotProps(rootValue, ownerState);
         const rippleProps = resolveSlotProps(slotProps?.ripple, ownerState);
         const focusRingProps = resolveSlotProps(slotProps?.focusRing, ownerState);
-        const mergedRoot = mergeSlotProps<'button'>(nativeProps, rootProps);
+        const rootClassName = [
+          nativeProps.className,
+          tabClasses.root,
+          state.active && tabClasses.selected,
+          state.disabled && tabClasses.disabled,
+          icon != null && tabClasses.withIcon,
+          text != null && tabClasses.withLabel,
+          iconPosition === 'top' && tabClasses.iconPositionTop,
+          iconPosition === 'start' && tabClasses.iconPositionStart,
+        ]
+          .filter(Boolean)
+          .join(' ');
+        const mergedRoot = mergeSlotProps<'button'>({ ...nativeProps, className: rootClassName }, rootProps);
 
         if (typeof rootValue === 'function' && rootProps?.id !== undefined) {
           throw new TypeError(
@@ -107,13 +120,13 @@ export function Tab({
             },
           },
           createSlotElement(slots?.ripple ?? 'span', {
-            ...mergeSlotProps<'span'>({ className: rippleSurface }, rippleProps),
+            ...mergeSlotProps<'span'>({ className: `${rippleSurface} ${tabClasses.ripple}` }, rippleProps),
             'ref': mergeSlotRefs(rippleRef, rippleProps?.ref),
             'aria-hidden': true,
             'tabIndex': slots?.ripple || rippleProps?.tabIndex !== undefined ? -1 : undefined,
           }),
           createSlotElement(slots?.focusRing ?? 'span', {
-            ...mergeSlotProps<'span'>({ className: tabFocusRing }, focusRingProps),
+            ...mergeSlotProps<'span'>({ className: `${tabFocusRing} ${tabClasses.focusRing}` }, focusRingProps),
             'data-md3-tab-focus-ring': '',
             'aria-hidden': true,
             'tabIndex': slots?.focusRing || focusRingProps?.tabIndex !== undefined ? -1 : undefined,

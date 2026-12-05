@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import type { ComponentPropsWithRef } from 'react';
 import { ThemeProvider } from '../../../theme/theme-provider/theme-provider.component';
 import { Button } from '../../button/button.component';
+import { Surface } from '../../surface/surface.component';
 import { Tooltip } from '../tooltip.component';
 
 interface TooltipSlotEvidence {
@@ -46,7 +47,9 @@ function ForwardingPart(props: ComponentPropsWithRef<'div'>) {
 
 function Fixture() {
   return (
-    <ThemeProvider slotProps={{ root: { style: { padding: 24, minHeight: '100vh' } } }}>
+    <ThemeProvider
+      slotProps={{ root: { 'style': { padding: 24, minHeight: '100vh' }, 'data-testid': 'tooltip-theme' } }}
+    >
       <h1>Tooltip slots</h1>
       <p id="original-description">Original description.</p>
       <p id="slot-description">Slot description.</p>
@@ -176,6 +179,38 @@ function Fixture() {
       </Tooltip>
       <Tooltip title="Default anatomy" enterDelay={0}>
         <button type="button">Default slot trigger</button>
+      </Tooltip>
+      <Tooltip
+        variant="rich"
+        headline="Registered rich heading"
+        title={<a href="#registered-details">Registered details</a>}
+        actions={<button type="button">Registered action</button>}
+        arrow
+        enterDelay={0}
+        slots={{
+          root: Surface,
+          popper: Surface,
+          tooltip: Surface,
+          arrow: Surface,
+          headline: Surface,
+          body: Surface,
+          actions: Surface,
+        }}
+        slotProps={{
+          root: { 'className': 'registered-root', 'data-testid': 'registered-root' },
+          popper: { 'className': 'registered-popper', 'data-testid': 'registered-popper' },
+          tooltip: { 'className': 'registered-tooltip', 'data-testid': 'registered-tooltip' },
+          arrow: { 'className': 'registered-arrow', 'data-testid': 'registered-arrow' },
+          headline: { 'className': 'registered-headline', 'data-testid': 'registered-headline' },
+          body: { 'className': 'registered-body', 'data-testid': 'registered-body' },
+          actions: { 'className': 'registered-actions', 'data-testid': 'registered-actions' },
+          trigger: { className: 'registered-trigger' },
+        }}
+      >
+        <Button slotProps={{ root: { className: 'original-registered-trigger' } }}>Registered slot trigger</Button>
+      </Tooltip>
+      <Tooltip title="Noninteractive hint" disableInteractive enterDelay={0}>
+        <button type="button">Noninteractive slot trigger</button>
       </Tooltip>
     </ThemeProvider>
   );

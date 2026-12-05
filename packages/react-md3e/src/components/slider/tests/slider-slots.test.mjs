@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Slider } from '@flaut-travel/react-md3e/slider';
+import { Slider, sliderClasses } from '@flaut-travel/react-md3e/slider';
 
 const render = (props = {}) => renderToStaticMarkup(createElement(Slider, { label: 'Level', ...props }));
 const replacement = (element, name) => (props) => createElement(element, { ...props, [`data-slot-${name}`]: '' });
@@ -47,6 +47,23 @@ test('Slider named slots replace the generated anatomy and retain owner classes,
 
   for (const name of ['root', 'rail', 'track', 'thumb', 'input', 'mark', 'mark-label', 'value-label']) {
     assert.match(html, new RegExp(`data-slot-${name}=""`));
+  }
+
+  for (const [name, key] of [
+    ['root', 'root'],
+    ['rail', 'rail'],
+    ['track', 'track'],
+    ['thumb', 'thumb'],
+    ['input', 'input'],
+    ['mark', 'mark'],
+    ['mark-label', 'markLabel'],
+    ['value-label', 'valueLabel'],
+  ]) {
+    const tag = [...html.matchAll(/<[^/!][^>]*>/g)].find(([element]) => element.includes(`data-slot-${name}=""`))?.[0];
+
+    assert.ok(tag, `A native ${name} replacement is rendered.`);
+    assert.match(tag, new RegExp(`class="[^"]*\\b${sliderClasses[key]}\\b[^"]*"`));
+    assert.match(tag, new RegExp(`class="[^"]*\\bcustom-${name}\\b[^"]*"`));
   }
 
   const thumb = html.match(/<div[^>]*data-md3-slider-thumb=""[^>]*>/)?.[0] ?? '';
@@ -128,10 +145,55 @@ test('Slider native input slot labels work without a visible label and disabled 
   });
 
   assert.match(html, /data-disabled=""/);
+  assert.match(html, new RegExp(`class="[^"]*\\b${sliderClasses.disabled}\\b`));
   assert.match(html, /data-orientation="horizontal"/);
   assert.match(html, /aria-label="Value 35"/);
   assert.match(html, /aria-valuenow="35"/);
   assert.match(html, /disabled=""/);
   assert.doesNotMatch(html, /aria-valuenow="90"/);
   assert.doesNotThrow(() => render({ label: undefined, slotProps: { root: { 'aria-label': 'Root name' } } }));
+});
+
+test('Slider default native anatomy exposes stable styling parts, resolved root states and inherited token styles', () => {
+  const html = render({
+    variant: 'centered',
+    size: 'extraLarge',
+    orientation: 'vertical',
+    marks: [{ value: 50, label: 'Middle' }],
+    valueLabelDisplay: 'on',
+    slotProps: { root: { dir: 'rtl', style: { '--md-comp-slider-track-size': '30px' } } },
+  });
+
+  for (const key of [
+    'root',
+    'centered',
+    'sizeExtraLarge',
+    'vertical',
+    'rtl',
+    'marked',
+    'label',
+    'control',
+    'trackContainer',
+    'rail',
+    'track',
+    'stops',
+    'thumb',
+    'input',
+    'handle',
+    'mark',
+    'markLabel',
+    'markLabelContent',
+    'valueLabel',
+  ]) {
+    assert.match(html, new RegExp(`class="[^"]*\\b${sliderClasses[key]}\\b`));
+  }
+
+  assert.match(html, /--md-comp-slider-track-size:30px/);
+  assert.equal([...html.matchAll(/type="range"/g)].length, 1);
+  assert.match(html, /aria-orientation="vertical"/);
+
+  const icon = render({ size: 'medium', icon: createElement('svg') });
+
+  assert.equal([...icon.matchAll(new RegExp(`\\b${sliderClasses.insetIcon}\\b`, 'g'))].length, 2);
+  assert.doesNotMatch(icon, new RegExp(`\\b${sliderClasses.valueLabel}\\b`));
 });

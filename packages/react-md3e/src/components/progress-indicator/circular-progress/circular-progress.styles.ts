@@ -1,21 +1,25 @@
 import { css } from '@linaria/core';
 import { motionEasing } from '../../../styles/theme-tokens';
 import { circularWave, waveFrames } from '../progress-geometry';
-import type { WaveStyles } from '../progress-geometry';
 import type { StyleObject } from '../../../styles/style-object.types';
+import { progressIndicatorClasses } from '../progress-indicator.classes';
 
-const waves: WaveStyles = Object.fromEntries<WaveStyles[keyof WaveStyles]>(
+type CircularWaveSelector =
+  `&.${typeof progressIndicatorClasses.wavy}.${typeof progressIndicatorClasses.thickness4 | typeof progressIndicatorClasses.thickness8}.${typeof progressIndicatorClasses.waveActive}${'' | `.${typeof progressIndicatorClasses.indeterminate}`} .${typeof progressIndicatorClasses.circle}`;
+type CircularWaveStyles = Record<CircularWaveSelector, { d: string; animation: string }>;
+
+const waves = Object.fromEntries<CircularWaveStyles[keyof CircularWaveStyles]>(
   ([4, 8] as const).flatMap((thickness) => {
     const name = `md3-circular-wave-${thickness}`;
     const path = (phase: number) => circularWave(thickness, phase);
 
     return [
       [
-        `&[data-appearance='wavy'][data-thickness='${thickness}'][data-wave='true'] [data-md3-progress-active]`,
+        `&.${progressIndicatorClasses.wavy}.${progressIndicatorClasses[thickness === 8 ? 'thickness8' : 'thickness4']}.${progressIndicatorClasses.waveActive} .${progressIndicatorClasses.circle}`,
         { d: `path("${path(0)}")`, animation: `${name} 1s linear infinite` } satisfies StyleObject,
       ],
       [
-        `&[data-appearance='wavy'][data-thickness='${thickness}'][data-wave='true'][data-indeterminate='true'] [data-md3-progress-active]`,
+        `&.${progressIndicatorClasses.wavy}.${progressIndicatorClasses[thickness === 8 ? 'thickness8' : 'thickness4']}.${progressIndicatorClasses.waveActive}.${progressIndicatorClasses.indeterminate} .${progressIndicatorClasses.circle}`,
         {
           d: `path("${path(0)}")`,
           animation: `${name} 1s linear infinite, md3-circular-sweep 1333ms ${motionEasing('spatial', 'default')} infinite`,
@@ -23,7 +27,7 @@ const waves: WaveStyles = Object.fromEntries<WaveStyles[keyof WaveStyles]>(
       ],
     ];
   }),
-);
+) as CircularWaveStyles;
 const waveKeyframes = Object.fromEntries(
   ([4, 8] as const).map((thickness) => [
     `@keyframes md3-circular-wave-${thickness}`,
@@ -43,19 +47,19 @@ const root = {
   'fill': 'none',
   'strokeWidth': 'var(--_progress-thickness)',
   'strokeLinecap': 'round',
-  "&[data-indeterminate='true']": { animation: 'md3-circular-turn 1568ms linear infinite' },
-  "&[data-indeterminate='true'] [data-md3-progress-active]": {
+  [`&.${progressIndicatorClasses.indeterminate}` as const]: { animation: 'md3-circular-turn 1568ms linear infinite' },
+  [`&.${progressIndicatorClasses.indeterminate} .${progressIndicatorClasses.circle}` as const]: {
     strokeDasharray: '25 75',
     strokeDashoffset: '0',
     animation: `md3-circular-sweep 1333ms ${motionEasing('spatial', 'default')} infinite`,
   },
-  "&[data-indeterminate='true'] [data-md3-progress-track]": {
+  [`&.${progressIndicatorClasses.indeterminate} .${progressIndicatorClasses.track}` as const]: {
     strokeDasharray: 'max(0, calc(75 - 2 * var(--_progress-gap))) 100',
     strokeDashoffset: 'calc(-25 - var(--_progress-gap))',
     animation: `md3-circular-track 1333ms ${motionEasing('spatial', 'default')} infinite`,
   },
-  '& [data-md3-progress-orbit]': { transformOrigin: 'center', transformBox: 'view-box' },
-  "&[data-indeterminate='true'] [data-md3-progress-orbit]": {
+  [`& .${progressIndicatorClasses.orbit}` as const]: { transformOrigin: 'center', transformBox: 'view-box' },
+  [`&.${progressIndicatorClasses.indeterminate} .${progressIndicatorClasses.orbit}` as const]: {
     animation: `md3-circular-orbit 5332ms ${motionEasing('spatial')} infinite`,
   },
   '@keyframes md3-circular-orbit': orbitFrames,

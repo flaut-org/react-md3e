@@ -1,6 +1,8 @@
 import { createRef } from 'react';
 import { Snackbar } from '../snackbar.component';
 import type { SnackbarOwnerState, SnackbarSlotProps, SnackbarSlots } from '../snackbar.types';
+import { snackbarClasses, snackbarTokens } from '..';
+import type { SnackbarClassKey, SnackbarTokenKey } from '..';
 
 const viewportRef = createRef<HTMLDivElement>();
 const contentRef = createRef<HTMLDivElement>();
@@ -24,6 +26,22 @@ export const slotProps: SnackbarSlotProps = {
 };
 
 export const noticeWithSlots = <Snackbar message="Saved" showCloseButton slots={slots} slotProps={slotProps} />;
+
+export const customizationClasses: SnackbarClassKey[] = ['root', 'content', 'closeIcon', 'anchorTop', 'anchorRight'];
+export const customizationTokens: SnackbarTokenKey[] = ['viewportGutter', 'containerColor', 'actionColor'];
+export const customizationStyles: SnackbarSlotProps = {
+  root: { style: { [snackbarTokens.fontSize]: '18px', [snackbarTokens.viewportGutter]: '24px' } },
+  content: { className: snackbarClasses.content, style: { [snackbarTokens.containerColor]: 'navy' } },
+};
+
+// @ts-expect-error Stable classes are readonly literal identifiers.
+snackbarClasses.root = 'changed';
+// @ts-expect-error Token names are readonly literal identifiers.
+snackbarTokens.fontSize = '--changed';
+// @ts-expect-error Browser-derived focus is not mirrored as styling-only React state.
+export const focusedClass: SnackbarClassKey = 'focused';
+// @ts-expect-error Ordinary CSS properties still reject misspellings.
+export const invalidOrdinaryStyle: SnackbarSlotProps = { content: { style: { paddding: 2 } } };
 
 // @ts-expect-error Native styling belongs on the actual content or positioning slot.
 export const invalidClassName = <Snackbar message="Saved" className="notice" />;

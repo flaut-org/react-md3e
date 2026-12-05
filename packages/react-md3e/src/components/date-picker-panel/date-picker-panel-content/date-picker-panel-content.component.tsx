@@ -3,6 +3,7 @@
 import type { FocusEvent, ReactNode, RefObject } from 'react';
 import type { useDatePickerState } from '../../../internal/hooks/use-date-picker-state.hook';
 import { mergeSlotRefs } from '../../../internal/slots/merge-slot-refs';
+import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { SlotElement } from '../../../internal/slots/slot-element.component';
 import { pickerAccessibleName } from '../date-picker-panel-slots';
@@ -21,6 +22,7 @@ import type {
   DatePickerPanelOwnerState,
   DatePickerPanelSlots,
   DatePickerPanelSlotProps,
+  DatePickerPanelPresentation,
 } from '../date-picker-panel-slots.types';
 
 type Dates = readonly (Temporal.PlainDate | null)[];
@@ -54,6 +56,7 @@ export interface DatePickerPanelContentProps {
   readonly localeText: Partial<DatePickerLocaleText> | undefined;
   readonly startLabel: ReactNode;
   readonly endLabel: ReactNode;
+  readonly presentation?: DatePickerPanelPresentation;
 }
 
 /** Deferred inside the real overlay so its native part callbacks follow that overlay's lifecycle. */
@@ -84,6 +87,7 @@ export function DatePickerPanelContent({
   localeText,
   startLabel,
   endLabel,
+  presentation,
 }: DatePickerPanelContentProps) {
   const { modal, range, mode, disabled, readOnly, reduceAnimations, clearable, closeOnSelect } = ownerState;
   const toolbarProps = modal ? resolveSlotProps(slotProps.toolbar, ownerState) : undefined;
@@ -102,18 +106,24 @@ export function DatePickerPanelContent({
     <>
       {modal && (
         <>
-          <SlotElement elementType={slots.toolbar ?? 'div'} nativeProps={{ ...toolbarProps, 'data-picker-header': '' }}>
+          <SlotElement
+            elementType={slots.toolbar ?? 'div'}
+            nativeProps={{
+              ...mergeSlotProps<'div'>({ className: presentation?.toolbar }, toolbarProps),
+              'data-picker-header': '',
+            }}
+          >
             <Typography
               component="h2"
               variant="labelLarge"
-              slotProps={{ root: { 'id': titleId, 'data-picker-label': '' } }}
+              slotProps={{ root: { 'id': titleId, 'className': presentation?.toolbarLabel, 'data-picker-label': '' } }}
             >
               {title}
             </Typography>
-            <div data-picker-headline-row="">
+            <div className={presentation?.headlineRow} data-picker-headline-row="">
               <Typography
                 variant={range ? 'titleLarge' : 'headlineLarge'}
-                slotProps={{ root: { 'data-picker-headline': '' } }}
+                slotProps={{ root: { 'className': presentation?.headline, 'data-picker-headline': '' } }}
               >
                 {state.current
                   .map((day, index) => {
@@ -132,7 +142,7 @@ export function DatePickerPanelContent({
                 slotProps={{
                   root: {
                     ...pickerAccessibleName(
-                      modeButtonProps ?? {},
+                      mergeSlotProps<'button'>({ className: presentation?.switchModeButton }, modeButtonProps),
                       mode === 'calendar' ? text.inputMode : text.calendarMode,
                     ),
                     onClick: (event) => {
@@ -159,7 +169,7 @@ export function DatePickerPanelContent({
                 <SlotElement
                   elementType={slots.switchModeIcon ?? 'svg'}
                   nativeProps={{
-                    ...modeIconProps,
+                    ...mergeSlotProps<'svg'>({ className: presentation?.switchModeIcon }, modeIconProps),
                     ...(modeIconProps?.tabIndex !== undefined ? { tabIndex: -1 } : {}),
                     ...(modeIconProps?.focusable !== undefined ? { focusable: false } : {}),
                     'viewBox': modeIconProps?.viewBox ?? '0 0 24 24',
@@ -184,7 +194,7 @@ export function DatePickerPanelContent({
       <SlotElement
         elementType={slots.content ?? 'div'}
         nativeProps={{
-          ...contentProps,
+          ...mergeSlotProps<'div'>({ className: presentation?.content }, contentProps),
           'data-picker-content': '',
           'onFocusCapture': (event: FocusEvent<HTMLDivElement>) => {
             contentProps?.onFocusCapture?.(event);
@@ -220,13 +230,23 @@ export function DatePickerPanelContent({
           <SlotElement
             elementType={slots.inputView ?? 'div'}
             nativeProps={{
-              ...inputViewProps,
+              ...mergeSlotProps<'div'>({ className: presentation?.inputView }, inputViewProps),
               'data-picker-input': '',
               'hidden': mode !== 'input',
               'inert': mode !== 'input',
             }}
           >
             <DateEntry
+              {...(presentation
+                ? {
+                    presentation: {
+                      root: '',
+                      textField: presentation.textField,
+                      clearButton: '',
+                      clearIcon: '',
+                    },
+                  }
+                : {})}
               key={`input-${state.epoch}`}
               values={state.current}
               rules={rules}
@@ -256,7 +276,10 @@ export function DatePickerPanelContent({
               {modal && (
                 <SlotElement
                   elementType={slots.monthNavigation ?? 'div'}
-                  nativeProps={{ ...monthNavigationProps, 'data-picker-month-actions': '' }}
+                  nativeProps={{
+                    ...mergeSlotProps<'div'>({ className: presentation?.monthNavigation }, monthNavigationProps),
+                    'data-picker-month-actions': '',
+                  }}
                 >
                   <IconButton
                     variant="standard"
@@ -264,7 +287,10 @@ export function DatePickerPanelContent({
                     {...(slots.previousMonthsButton ? { slots: { root: slots.previousMonthsButton } } : {})}
                     slotProps={{
                       root: {
-                        ...pickerAccessibleName(previousProps ?? {}, text.previousMonths),
+                        ...pickerAccessibleName(
+                          mergeSlotProps<'button'>({ className: presentation?.previousMonthsButton }, previousProps),
+                          text.previousMonths,
+                        ),
                         onClick: (event) => {
                           previousProps?.onClick?.(event);
 
@@ -278,7 +304,7 @@ export function DatePickerPanelContent({
                     <SlotElement
                       elementType={slots.previousMonthsIcon ?? 'svg'}
                       nativeProps={{
-                        ...previousIconProps,
+                        ...mergeSlotProps<'svg'>({ className: presentation?.previousMonthsIcon }, previousIconProps),
                         ...(previousIconProps?.tabIndex !== undefined ? { tabIndex: -1 } : {}),
                         ...(previousIconProps?.focusable !== undefined ? { focusable: false } : {}),
                         'data-picker-arrow': '',
@@ -302,7 +328,10 @@ export function DatePickerPanelContent({
                     {...(slots.nextMonthsButton ? { slots: { root: slots.nextMonthsButton } } : {})}
                     slotProps={{
                       root: {
-                        ...pickerAccessibleName(nextProps ?? {}, text.nextMonths),
+                        ...pickerAccessibleName(
+                          mergeSlotProps<'button'>({ className: presentation?.nextMonthsButton }, nextProps),
+                          text.nextMonths,
+                        ),
                         onClick: (event) => {
                           nextProps?.onClick?.(event);
 
@@ -316,7 +345,7 @@ export function DatePickerPanelContent({
                     <SlotElement
                       elementType={slots.nextMonthsIcon ?? 'svg'}
                       nativeProps={{
-                        ...nextIconProps,
+                        ...mergeSlotProps<'svg'>({ className: presentation?.nextMonthsIcon }, nextIconProps),
                         ...(nextIconProps?.tabIndex !== undefined ? { tabIndex: -1 } : {}),
                         ...(nextIconProps?.focusable !== undefined ? { focusable: false } : {}),
                         'data-picker-arrow': '',
@@ -386,7 +415,10 @@ export function DatePickerPanelContent({
           <Divider />
           <SlotElement
             elementType={slots.actionBar ?? 'div'}
-            nativeProps={{ ...actionProps, 'data-picker-actions': '' }}
+            nativeProps={{
+              ...mergeSlotProps<'div'>({ className: presentation?.actionBar }, actionProps),
+              'data-picker-actions': '',
+            }}
           >
             {clearable && (
               <Button
@@ -394,6 +426,7 @@ export function DatePickerPanelContent({
                 disabled={disabled || readOnly}
                 slotProps={{
                   root: {
+                    'className': presentation?.clearAction,
                     'data-picker-clear': '',
                     'onClick': (event) => {
                       if (!event.defaultPrevented) {

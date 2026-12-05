@@ -22,6 +22,7 @@ import {
   buttonSegmentLabel,
 } from '../segmented-button.styles';
 import type { ButtonSegmentOwnerState, ButtonSegmentProps } from '../segmented-button.types';
+import { buttonSegmentClasses } from './button-segment.classes';
 
 type SpanSlot = 'container' | 'ripple' | 'content' | 'iconContainer' | 'selectedIcon' | 'icon' | 'label';
 
@@ -76,8 +77,20 @@ export function ButtonSegment({
           form: group.form,
         };
         const root = resolveSlotProps(slotProps?.root, ownerState);
+        const rootClassName = [
+          buttonSegmentRoot,
+          buttonSegmentClasses.root,
+          state.pressed && buttonSegmentClasses.selected,
+          state.disabled && buttonSegmentClasses.disabled,
+          group.readOnly && buttonSegmentClasses.readOnly,
+          iconOnly && buttonSegmentClasses.iconOnly,
+          leadingIcon && buttonSegmentClasses.leadingIcon,
+          group.hideSelectionIndicator && buttonSegmentClasses.hideSelectionIndicator,
+        ]
+          .filter(Boolean)
+          .join(' ');
         const rootProps = mergeSlotProps<'button'>(
-          mergeSlotProps<'button'>({ className: buttonSegmentRoot }, nativeProps),
+          mergeSlotProps<'button'>({ className: rootClassName }, nativeProps),
           root,
         );
 
@@ -96,7 +109,10 @@ export function ButtonSegment({
           return createSlotElement(
             slots?.[name] ?? 'span',
             {
-              ...mergeSlotProps<'span'>(defaults, external),
+              ...mergeSlotProps<'span'>(
+                mergeSlotProps<'span'>({ className: buttonSegmentClasses[name] }, defaults),
+                external,
+              ),
               ...owned,
               children: undefined,
               dangerouslySetInnerHTML: undefined,
@@ -152,7 +168,10 @@ export function ButtonSegment({
 
         if (group.name !== undefined) {
           input = createSlotElement(slots?.input ?? 'input', {
-            ...resolveSlotProps(slotProps?.input, ownerState),
+            ...mergeSlotProps<'input'>(
+              { className: buttonSegmentClasses.input },
+              resolveSlotProps(slotProps?.input, ownerState),
+            ),
             type: 'hidden',
             children: undefined,
             dangerouslySetInnerHTML: undefined,

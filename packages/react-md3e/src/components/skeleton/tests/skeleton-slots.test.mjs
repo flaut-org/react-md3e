@@ -1,14 +1,77 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { after, test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Skeleton } from '@flaut-travel/react-md3e/skeleton';
+import { build } from 'vite';
 
-const { createSlotElement, registerSlotComponent } = await import(
-  new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
+// Source-rendered native/slot coverage; style stubs do not establish extracted CSS/browser correctness.
+const temporaryDirectory = mkdtempSync(resolve(tmpdir(), 'react-md3e-skeleton-slots-'));
+const runtimePath = resolve(temporaryDirectory, 'runtime.mjs');
+const previousNodeEnv = process.env.NODE_ENV;
+const runtime = await build({
+  configFile: false,
+  logLevel: 'error',
+  plugins: [
+    {
+      name: 'skeleton-slots-source-classnames',
+      enforce: 'pre',
+      resolveId(source, importer) {
+        if (importer && source.endsWith('.styles')) {
+          return `\0skeleton-slots-style:${resolve(dirname(importer), `${source}.ts`)}`;
+        }
+
+        return undefined;
+      },
+      load(id) {
+        if (id.startsWith('\0skeleton-slots-style:')) {
+          const content = readFileSync(id.slice('\0skeleton-slots-style:'.length), 'utf8');
+
+          return [...content.matchAll(/export const (\w+)\s*=/g)]
+            .map(([, name]) => `export const ${name} = ${JSON.stringify(`source-${name}`)};`)
+            .join('\n');
+        }
+
+        return undefined;
+      },
+    },
+  ],
+  build: {
+    ssr: fileURLToPath(new URL('./skeleton-slots.runtime.ts', import.meta.url)),
+    write: false,
+    minify: false,
+    rollupOptions: { external: [/^react(?:-dom)?(?:\/.*)?$/, /^@base-ui\/react(?:\/.*)?$/] },
+  },
+});
+
+if (previousNodeEnv === undefined) {
+  Reflect.deleteProperty(process.env, 'NODE_ENV');
+} else {
+  process.env.NODE_ENV = previousNodeEnv;
+}
+
+const output = (Array.isArray(runtime) ? runtime : [runtime]).flatMap((entry) => entry.output ?? []);
+const entry = output.find((item) => item.type === 'chunk' && item.isEntry);
+
+assert.ok(entry, 'The source Skeleton runtime must be available.');
+writeFileSync(
+  runtimePath,
+  entry.code.replace(
+    /from (["'])(react(?:-dom)?(?:\/[^"']*)?|@base-ui\/react(?:\/[^"']*)?)\1/g,
+    (_, quote, specifier) => `from ${quote}${import.meta.resolve(specifier)}${quote}`,
+  ),
+);
+after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
+
+const { Skeleton, createSlotElement, registerSlotComponent, skeletonClasses, skeletonTokens } = await import(
+  pathToFileURL(runtimePath)
 );
 
 const render = (props = {}) => renderToStaticMarkup(createElement(Skeleton, props));
+const classesOf = (html) => html.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
 
 test('SK-SLOT-01/02/03/04/05 default anatomy, variants and animation selectors retain decorative semantics', () => {
   const defaults = render();
@@ -31,7 +94,14 @@ test('SK-SLOT-01/02/03/04/05 default anatomy, variants and animation selectors r
       assert.match(html, new RegExp(`data-variant="${variant}"`));
       assert.match(html, new RegExp(`data-animation="${animation}"`));
       assert.match(html, /style="width:160px;height:3rem"/);
-      assert.equal(html.match(/class="([^"]*)"/)?.[1], defaults.match(/class="([^"]*)"/)?.[1]);
+      assert.ok(classesOf(html).includes(skeletonClasses.root));
+      assert.ok(classesOf(html).includes(skeletonClasses[variant]));
+
+      for (const state of ['text', 'rectangular', 'rounded', 'circular', 'pulse', 'wave']) {
+        assert.equal(classesOf(html).includes(skeletonClasses[state]), state === variant || state === animation);
+      }
+
+      assert.ok(!classesOf(html).includes(skeletonClasses.withChildren));
     }
   }
 });
@@ -64,6 +134,9 @@ test('SK-SLOT-01/02/05 native root decorations merge while Skeleton owns content
   assert.match(html, /dir="rtl"/);
   assert.match(html, /class="[^"]*consumer-placeholder[^"]*"/);
   assert.notEqual(html.match(/class="([^"]*)"/)?.[1], 'consumer-placeholder');
+  assert.ok(classesOf(html).includes(skeletonClasses.root));
+  assert.ok(classesOf(html).includes(skeletonClasses.rounded));
+  assert.ok(classesOf(html).includes(skeletonClasses.withChildren));
   assert.match(html, /style="width:100%;height:100px;max-width:480px"/);
   assert.match(html, /data-custom="root"/);
   assert.match(html, /role="presentation"/);
@@ -101,6 +174,10 @@ test('SK-SLOT-02/05 callbacks resolve once and replacement roots preserve curren
   assert.match(html, /^<div /);
   assert.match(html, /data-custom-root=""/);
   assert.match(html, /data-callback="circular:true"/);
+  assert.ok(classesOf(html).includes(skeletonClasses.root));
+  assert.ok(classesOf(html).includes(skeletonClasses.circular));
+  assert.ok(classesOf(html).includes(skeletonClasses.wave));
+  assert.ok(classesOf(html).includes(skeletonClasses.withChildren));
   assert.match(html, /<span>Avatar<\/span><\/div>$/);
   assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
 
@@ -165,6 +242,8 @@ test('SK-SLOT-02/07 registered own-prop-only roots receive decorations and Skele
   assert.match(html, /data-own-root=""/);
   assert.match(html, /id="registered-root"/);
   assert.match(html, /class="[^"]*consumer-placeholder[^"]*"/);
+  assert.ok(classesOf(html).includes(skeletonClasses.root));
+  assert.ok(classesOf(html).includes(skeletonClasses.withChildren));
   assert.match(html, /aria-hidden="true"/);
   assert.match(html, /inert=""/);
   assert.match(html, /data-md3-skeleton=""/);
@@ -172,4 +251,46 @@ test('SK-SLOT-02/07 registered own-prop-only roots receive decorations and Skele
   assert.match(composed, /id="outer-root"/);
   assert.match(composed, /data-outer="placeholder"/);
   assert.match(composed, />Outer content<\/span>$/);
+  assert.ok(classesOf(composed).includes(skeletonClasses.root));
+});
+
+test('SK-CSS-02/08 owner-state child class preserves Boolean(children), not native element inference', () => {
+  for (const children of [0, '', null, false, 'Sizing text', createElement('span', undefined, 'Sizing child')]) {
+    assert.equal(classesOf(render({ children })).includes(skeletonClasses.withChildren), Boolean(children));
+  }
+
+  const defaults = classesOf(render());
+
+  assert.ok(defaults.includes(skeletonClasses.root));
+  assert.ok(defaults.includes(skeletonClasses.text));
+  assert.ok(defaults.includes(skeletonClasses.pulse));
+});
+
+test('SK-CSS-01/04 root and ancestor token values forward without injected public defaults', () => {
+  const html = renderToStaticMarkup(
+    createElement(
+      'section',
+      { style: { [skeletonTokens.containerColor]: 'navy', [skeletonTokens.animationDuration]: '3s' } },
+      createElement(Skeleton, {
+        variant: 'rounded',
+        animation: 'wave',
+        children: createElement('span', undefined, 'Sizing child'),
+        slotProps: {
+          root: { style: { [skeletonTokens.borderRadius]: '20px', [skeletonTokens.blockSize]: '6rem' } },
+        },
+      }),
+    ),
+  );
+
+  for (const declaration of [
+    '--md-comp-skeleton-container-color:navy',
+    '--md-comp-skeleton-animation-duration:3s',
+    '--md-comp-skeleton-border-radius:20px',
+    '--md-comp-skeleton-block-size:6rem',
+  ]) {
+    assert.equal(html.split(declaration).length - 1, 1);
+  }
+
+  assert.match(html, /<span>Sizing child<\/span>/);
+  assert.doesNotMatch(render(), /style=|--md-comp-skeleton-/);
 });

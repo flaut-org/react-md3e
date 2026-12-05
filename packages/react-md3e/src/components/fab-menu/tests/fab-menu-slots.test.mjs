@@ -65,8 +65,16 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { FabMenu, FabMenuItem, fabMenuItems, indexFabMenuItems, resolveFabMenuSlots, registerSlotComponent } =
-  await import(pathToFileURL(runtimePath));
+const {
+  FabMenu,
+  FabMenuItem,
+  fabMenuClasses,
+  fabMenuTokens,
+  fabMenuItems,
+  indexFabMenuItems,
+  resolveFabMenuSlots,
+  registerSlotComponent,
+} = await import(pathToFileURL(runtimePath));
 const children = () => [
   createElement(FabMenuItem, { key: 'document' }, 'Document'),
   createElement(FabMenuItem, { key: 'folder' }, 'Folder'),
@@ -173,7 +181,7 @@ test('FM-S04/05/07 native slot callbacks resolve once with accepted normalized s
   assert.match(html, /data-ripple="disabled"/);
   assert.match(html, /class="[^"]*consumer-root[^"]*"/);
   assert.match(html, /class="[^"]*consumer-toggle[^"]*"/);
-  assert.match(html, /class="consumer-close"/);
+  assert.match(html, /class="(?=[^"]*\bmd3e-FabMenu-openIcon\b)(?=[^"]*\bconsumer-close\b)[^"]*"/);
   assert.doesNotMatch(html, /incorrect|aria-hidden="false"|type="submit"/);
 });
 
@@ -223,7 +231,10 @@ test('FM-S02/07 popup aliases retain legacy Menu state and compose refs, handler
   assert.equal(selected.menuSlots.paper, OwnerRoot);
   assert.equal(props.id, 'list-id');
   assert.deepEqual(props.style, { padding: 4 });
-  assert.deepEqual(props.className.split(/\s+/).sort(), ['actions', 'legacy', 'list', 'paper']);
+  assert.deepEqual(
+    props.className.split(/\s+/).sort(),
+    ['actions', 'legacy', 'list', 'paper', fabMenuClasses.actions, fabMenuClasses.paper, fabMenuClasses.list].sort(),
+  );
   assert.equal(calls[0][1], menuState);
   props.onClick(new Event('click'));
   cleanup();
@@ -311,4 +322,143 @@ test('FM-S08 explicit fab IDs and legacy Menu trigger IDs register the actual to
   assert.match(open, /aria-label="Close creation actions"/);
   assert.match(open, /aria-expanded="true"/);
   assert.match(open, /data-open="true"/);
+});
+
+test('FM-CSS-05/06 native and replacement slots preserve semantic classes, accepted state and token decoration', () => {
+  function ForwardingRoot(props) {
+    return createElement('section', props);
+  }
+
+  function ForwardingFab(props) {
+    return createElement('button', props);
+  }
+
+  function OwnRoot({ children: content, slotProps }) {
+    return createElement('article', slotProps.root, content);
+  }
+
+  function OwnFab({ children: content, slotProps }) {
+    return createElement('button', slotProps.root, content);
+  }
+
+  registerSlotComponent(OwnRoot);
+  registerSlotComponent(OwnFab);
+
+  const sizes = {
+    regular: fabMenuClasses.sizeRegular,
+    medium: fabMenuClasses.sizeMedium,
+    large: fabMenuClasses.sizeLarge,
+  };
+  const colors = {
+    primary: fabMenuClasses.colorPrimary,
+    secondary: fabMenuClasses.colorSecondary,
+    tertiary: fabMenuClasses.colorTertiary,
+  };
+
+  for (const [size, sizeClass] of Object.entries(sizes)) {
+    for (const [color, colorClass] of Object.entries(colors)) {
+      for (const configuration of [
+        { open: false },
+        { open: true, lowered: true, slots: { root: ForwardingRoot, fab: ForwardingFab, icon: 'i' } },
+        { open: true, disabled: true, slots: { root: OwnRoot, fab: OwnFab } },
+      ]) {
+        const effectiveOpen = configuration.open && !configuration.disabled;
+        const html = render({
+          ...configuration,
+          size,
+          color,
+          slotProps: {
+            root: { className: 'consumer-scope', style: { [fabMenuTokens.reservedSize]: '72px' } },
+            fab: { className: 'consumer-toggle', style: { [fabMenuTokens.openIconSize]: '23px' } },
+            icons: { className: 'consumer-icons' },
+            icon: { className: 'consumer-icon' },
+            openIcon: { className: 'consumer-close' },
+          },
+        });
+        const root = html.match(/^<(div|section|article)\b[^>]*>/)?.[0] ?? '';
+        const toggle = html.match(/<button\b[^>]*>/)?.[0] ?? '';
+
+        for (const [target, part, consumer] of [
+          [root, fabMenuClasses.root, 'consumer-scope'],
+          [toggle, fabMenuClasses.fab, 'consumer-toggle'],
+        ]) {
+          const classes = target.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
+
+          for (const expected of [part, consumer, sizeClass, colorClass, fabMenuClasses.itemCount2]) {
+            assert.ok(classes.includes(expected), `Missing native ${part} class ${expected}.`);
+          }
+
+          assert.equal(Object.values(sizes).filter((name) => classes.includes(name)).length, 1);
+          assert.equal(Object.values(colors).filter((name) => classes.includes(name)).length, 1);
+          assert.equal(classes.includes(fabMenuClasses.open), effectiveOpen);
+          assert.equal(classes.includes(fabMenuClasses.closed), !effectiveOpen);
+          assert.equal(classes.includes(fabMenuClasses.lowered), configuration.lowered ?? false);
+          assert.equal(classes.includes(fabMenuClasses.disabled), configuration.disabled ?? false);
+        }
+
+        assert.match(root, /--md-comp-fab-menu-reserved-size:72px/);
+        assert.match(toggle, /--md-comp-fab-menu-open-icon-size:23px/);
+        assert.match(toggle, /type="button"/);
+        assert.ok(toggle.includes(`aria-expanded="${effectiveOpen}"`));
+        assert.ok(toggle.includes(`aria-label="${effectiveOpen ? 'Close menu' : 'Create'}"`));
+        assert.match(html, /class="(?=[^"]*\bmd3e-FabMenu-icons\b)(?=[^"]*\bconsumer-icons\b)[^"]*"/);
+        assert.match(html, /class="(?=[^"]*\bmd3e-FabMenu-icon\b)(?=[^"]*\bconsumer-icon\b)[^"]*"/);
+        assert.match(html, /class="(?=[^"]*\bmd3e-FabMenu-openIcon\b)(?=[^"]*\bconsumer-close\b)[^"]*"/);
+        assert.equal((html.match(/<button\b/g) ?? []).length, 1);
+        assert.doesNotMatch(html, /ownerState=|slotProps=|slots=|--_md3e-context-/);
+      }
+    }
+  }
+
+  for (let count = 2; count <= 6; count += 1) {
+    const html = render({
+      children: Array.from({ length: count }, (_, index) =>
+        createElement(FabMenuItem, { key: index }, `Action ${index}`),
+      ),
+    });
+
+    assert.match(html, new RegExp(`md3e-FabMenu-itemCount${count}(?: |")`));
+  }
+
+  assert.doesNotMatch(render(), /style=/, 'The library does not write component-token defaults inline.');
+});
+
+test('FM-CSS-05/07 deferred Menu native parts receive stable aliases without creating a backdrop', () => {
+  const selected = resolveFabMenuSlots(undefined, undefined, state(), undefined);
+
+  assert.equal(selected.menuSlotProps.backdrop, undefined, 'An unrequested backdrop remains absent.');
+
+  const decorated = resolveFabMenuSlots(
+    { portal: 'section', backdrop: 'aside', positioner: 'section', list: 'section' },
+    {
+      portal: { className: 'consumer-portal' },
+      backdrop: { className: 'consumer-backdrop' },
+      positioner: { className: 'consumer-positioner' },
+      list: { className: 'consumer-popup', style: { [fabMenuTokens.actionsGap]: '9px' } },
+    },
+    state(),
+    { slotProps: { root: { className: 'legacy-portal' }, paper: { className: 'legacy-popup' } } },
+  );
+  const menuState = { open: true, density: 0 };
+  const nativeParts = [
+    ['root', [fabMenuClasses.portal, 'consumer-portal', 'legacy-portal']],
+    ['backdrop', [fabMenuClasses.backdrop, 'consumer-backdrop']],
+    ['positioner', [fabMenuClasses.positioner, 'consumer-positioner']],
+    ['paper', [fabMenuClasses.actions, fabMenuClasses.paper, fabMenuClasses.list, 'consumer-popup', 'legacy-popup']],
+  ];
+
+  for (const [part, expected] of nativeParts) {
+    const value = decorated.menuSlotProps[part];
+    const props = typeof value === 'function' ? value(menuState) : value;
+    const html = renderToStaticMarkup(createElement(decorated.menuSlots[part], props));
+    const classes = html.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
+
+    for (const name of expected) {
+      assert.ok(classes.includes(name), `Missing native Menu ${part} class ${name}.`);
+    }
+
+    if (part === 'paper') {
+      assert.match(html, /--md-comp-fab-menu-actions-gap:9px/);
+    }
+  }
 });

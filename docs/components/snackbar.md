@@ -49,3 +49,60 @@ for actions. Button actions are regular library components, with inversePrimary 
 Precompiled appearance follows inverseSurface/inverseOnSurface, 4px corners, 48px minimum height,
 viewport-safe width, and reduced-motion/forced-colors behavior. The portal body mounts after hydration
 and inherits the CSS theme. Reference: [MD3 Snackbar specs](https://m3.material.io/components/snackbar/specs).
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
+
+### Snackbar
+
+Export: `snackbarClasses`. [Authoritative slot and class contract](../slots/snackbar.md).
+
+| Key            | Stable class                 | Target, state or fallback                                                                     |
+| -------------- | ---------------------------- | --------------------------------------------------------------------------------------------- |
+| `root`         | `md3e-Snackbar-root`         | MUI's positioning container; retains the actual Base UI Toast.Viewport region.                |
+| `content`      | `md3e-Snackbar-content`      | MUI's visible notification surface; retains the actual Base UI Toast.Root.                    |
+| `message`      | `md3e-Snackbar-message`      | Named for the SnackbarContent message part; retains Toast.Title registration.                 |
+| `action`       | `md3e-Snackbar-action`       | Named for the SnackbarContent action wrapper; contains action and the optional close control. |
+| `portal`       | `md3e-Snackbar-portal`       | Extension for the existing Toast.Portal node.                                                 |
+| `closeButton`  | `md3e-Snackbar-closeButton`  | Extension for the existing named close action.                                                |
+| `closeIcon`    | `md3e-Snackbar-closeIcon`    | Extension for the close control's decorative icon.                                            |
+| `anchorTop`    | `md3e-Snackbar-anchorTop`    | On `root` for the accepted vertical `anchorOrigin`.                                           |
+| `anchorBottom` | `md3e-Snackbar-anchorBottom` | On `root` for the accepted vertical `anchorOrigin`.                                           |
+| `anchorLeft`   | `md3e-Snackbar-anchorLeft`   | On `root` for the accepted horizontal `anchorOrigin`.                                         |
+| `anchorCenter` | `md3e-Snackbar-anchorCenter` | On `root` for the accepted horizontal `anchorOrigin`.                                         |
+| `anchorRight`  | `md3e-Snackbar-anchorRight`  | On `root` for the accepted horizontal `anchorOrigin`.                                         |
+
+Export: `snackbarTokens`.
+
+| Key                    | CSS custom property                         | Target, state or fallback                                                                                             |
+| ---------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `zIndex`               | `--md-comp-snackbar-z-index`                | `z-index` — Portal stacking level: `1600`.                                                                            |
+| `viewportGutter`       | `--md-comp-snackbar-viewport-gutter`        | `viewport-gutter` — Region inline inset and the matching width safety constraint: `16px`.                             |
+| `viewportOffset`       | `--md-comp-snackbar-viewport-offset`        | `viewport-offset` — Top/bottom offset before the corresponding safe-area inset: `16px`.                               |
+| `minWidth`             | `--md-comp-snackbar-min-width`              | `min-width` — Content minimum inline size: `344px`, clamped to viewport width minus twice the gutter.                 |
+| `maxWidth`             | `--md-comp-snackbar-max-width`              | `max-width` — Content maximum inline size: `560px`, with the same viewport constraint.                                |
+| `minHeight`            | `--md-comp-snackbar-min-height`             | `min-height` — Content minimum block size: `48px`.                                                                    |
+| `padding`              | `--md-comp-snackbar-padding`                | `padding` — Content padding: `0 8px 0 16px` (the existing physical shorthand).                                        |
+| `gap`                  | `--md-comp-snackbar-gap`                    | `gap` — Message/action spacing: `8px`.                                                                                |
+| `borderRadius`         | `--md-comp-snackbar-border-radius`          | `border-radius` — Content shape: system extra-small corner, then `4px`.                                               |
+| `color`                | `--md-comp-snackbar-color`                  | `color` — Content text: system `inverseOnSurface`.                                                                    |
+| `containerColor`       | `--md-comp-snackbar-container-color`        | `container-color` — Content fill: system `inverseSurface`.                                                            |
+| `boxShadow`            | `--md-comp-snackbar-box-shadow`             | `box-shadow` — Existing two-part level-3 shadow with system shadow color.                                             |
+| `fontFamily`           | `--md-comp-snackbar-font-family`            | `font-family` — Content font family: system `bodyMedium` font.                                                        |
+| `fontSize`             | `--md-comp-snackbar-font-size`              | `font-size` — Content font size: system `bodyMedium` size.                                                            |
+| `lineHeight`           | `--md-comp-snackbar-line-height`            | `line-height` — Content line height: system `bodyMedium` line height.                                                 |
+| `fontWeight`           | `--md-comp-snackbar-font-weight`            | `font-weight` — Content weight: system `bodyMedium` weight.                                                           |
+| `letterSpacing`        | `--md-comp-snackbar-letter-spacing`         | `letter-spacing` — Content tracking: system `bodyMedium` tracking.                                                    |
+| `messagePaddingBlock`  | `--md-comp-snackbar-message-padding-block`  | `message-padding-block` — Message block padding: `14px`.                                                              |
+| `actionGap`            | `--md-comp-snackbar-action-gap`             | `action-gap` — Action/close spacing: `8px`.                                                                           |
+| `actionColor`          | `--md-comp-snackbar-action-color`           | `action-color` — Private contextual text-Button color: system `inversePrimary`; public Button tokens take precedence. |
+| `focusIndicatorColor`  | `--md-comp-snackbar-focus-indicator-color`  | `focus-indicator-color` — Focus outline color: system `inversePrimary`.                                               |
+| `focusIndicatorWidth`  | `--md-comp-snackbar-focus-indicator-width`  | `focus-indicator-width` — Focus outline width: `2px`.                                                                 |
+| `focusIndicatorOffset` | `--md-comp-snackbar-focus-indicator-offset` | `focus-indicator-offset` — Focus outline offset: `2px`.                                                               |
+
+<!-- customization-contract:end -->

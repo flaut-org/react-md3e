@@ -1,6 +1,7 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
-import { LoadingIndicator } from '../loading-indicator.component';
+import { LoadingIndicator, loadingIndicatorClasses, loadingIndicatorTokens } from '..';
+import type { LoadingIndicatorClassKey, LoadingIndicatorTokenKey } from '..';
 import type {
   LoadingIndicatorOwnerState,
   LoadingIndicatorProps,
@@ -29,6 +30,41 @@ export const labelled: LoadingIndicatorProps = { slotProps: { root: { 'aria-labe
 export const callbackLabel = (
   <LoadingIndicator slotProps={{ root: (state) => ({ 'aria-label': `Loading ${state.value ?? 'unknown'}` }) }} />
 );
+
+export const semanticClass: 'md3e-LoadingIndicator-shape' = loadingIndicatorClasses.shape;
+export const stateClassKey: LoadingIndicatorClassKey = 'colorInherit';
+export const designToken: '--md-comp-loading-indicator-size' = loadingIndicatorTokens.size;
+export const designTokenKey: LoadingIndicatorTokenKey = 'containerColor';
+export const customized = (
+  <LoadingIndicator
+    color="secondary"
+    variant="contained"
+    slotProps={{
+      root: {
+        'aria-label': 'Custom progress',
+        'className': loadingIndicatorClasses.root,
+        'style': {
+          [loadingIndicatorTokens.size]: '3rem',
+          [loadingIndicatorTokens.color]: 'rebeccapurple',
+          [loadingIndicatorTokens.containerColor]: 'lavender',
+          [loadingIndicatorTokens.borderRadius]: '12px',
+        },
+      },
+      shape: { style: { opacity: 0.9 } },
+    }}
+  />
+);
+
+// @ts-expect-error Only documented semantic/configuration classes are public.
+export const invalidClassKey: LoadingIndicatorClassKey = 'spinningFrame';
+// @ts-expect-error The fixed choreography does not expose phase/sample controls.
+export const invalidTokenKey: LoadingIndicatorTokenKey = 'phaseDuration';
+// @ts-expect-error Public class maps are readonly.
+loadingIndicatorClasses.root = 'custom';
+// @ts-expect-error Public token maps are readonly.
+loadingIndicatorTokens.color = '--custom';
+// @ts-expect-error CSS custom properties do not permit misspelled ordinary CSS properties.
+export const invalidCss = <LoadingIndicator slotProps={{ root: { ...root, style: { colro: 'purple' } } }} />;
 
 // @ts-expect-error A non-decorative indicator must have a named root slot.
 export const unnamed = <LoadingIndicator />;

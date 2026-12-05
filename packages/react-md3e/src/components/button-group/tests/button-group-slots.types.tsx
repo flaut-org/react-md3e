@@ -1,6 +1,10 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { ButtonGroup } from '../button-group.component';
+import { buttonGroupClasses } from '../button-group.classes';
+import type { ButtonGroupClassKey } from '../button-group.classes';
+import { buttonGroupTokens } from '../button-group.tokens';
+import type { ButtonGroupTokenKey } from '../button-group.tokens';
 import type {
   ButtonGroupOwnerState,
   ButtonGroupProps,
@@ -43,6 +47,34 @@ export const composed = (
 export const nativeRoot = (
   <ButtonGroup slots={{ root: 'section' }} slotProps={{ root: { 'aria-labelledby': 'travel-heading' } }} />
 );
+export const stableRoot: 'md3e-ButtonGroup-root' = buttonGroupClasses.root;
+export const stableState: ButtonGroupClassKey = 'connected';
+export const gapToken: '--md-comp-button-group-gap' = buttonGroupTokens.gap;
+export const growthToken: ButtonGroupTokenKey = 'activeButtonFlexGrow';
+export const customizedGroup = (
+  <ButtonGroup
+    selectionMode="none"
+    slotProps={{
+      root: {
+        'aria-label': 'Actions',
+        'className': 'action-group',
+        'style': { [buttonGroupTokens.gap]: '0.5rem', [buttonGroupTokens.buttonFlexGrow]: 2, maxWidth: '30rem' },
+      },
+    }}
+  />
+);
+
+// @ts-expect-error Primitive-owned selection is not a parent styling state.
+export const unsupportedState: ButtonGroupClassKey = 'selected';
+// @ts-expect-error Button owns its color presentation; the parent owns coupled geometry.
+export const unsupportedToken: ButtonGroupTokenKey = 'containerColor';
+// @ts-expect-error Class maps retain readonly literal values.
+buttonGroupClasses.root = 'other';
+// @ts-expect-error Token maps retain readonly literal values.
+buttonGroupTokens.gap = '--other';
+// @ts-expect-error Supporting CSS custom properties must not allow misspelled ordinary properties.
+export const invalidStyle: ButtonGroupRootSlotProps = { 'aria-label': 'Actions', 'style': { gaap: '1rem' } };
+
 export const configuration: ButtonGroupOwnerState = {
   children: 'Content',
   variant: 'connected',

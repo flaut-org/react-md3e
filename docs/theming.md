@@ -81,6 +81,8 @@ are generated in the browser. Use it once in the persistent root layout, before 
 deferred Suspense boundaries:
 
 ```tsx
+// Includes @layer reset, md3e, app; before any automatically loaded library CSS.
+import './globals.css';
 import { InitColorSchemeScript } from '@flaut-travel/react-md3e/init-color-scheme-script';
 import { ThemeProvider } from '@flaut-travel/react-md3e/theme-provider';
 
@@ -97,6 +99,13 @@ export default function RootLayout({ children }) {
 ```
 
 The bootstrap is a server-compatible component, not a client provider. Its independent subpath
+automatically imports CSS, so the application layer-order prelude must load **before that import**,
+not only before visible components. In Next root layouts, import the stylesheet containing
+`@layer reset, md3e, app;` first as shown above. Declaring that order after a layer has already
+appeared cannot retroactively reorder it; a reset above `md3e` can mask component typography and
+the document's lowered light/dark compatibility flags.
+
+Its independent subpath
 loads a tiny compiled document stylesheet, never the theme generator. Props are `storageKey` (default `md3e-mode`),
 `defaultMode` (default `system`) and optional CSP `nonce`. Only saved `light`, `dark` and `system`
 values are accepted. Missing/invalid/blocked storage falls back to defaultMode. Configuration is

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Checkbox } from '@flaut-travel/react-md3e/checkbox';
+import { Checkbox, checkboxClasses, checkboxTokens } from '@flaut-travel/react-md3e/checkbox';
 
 const { createSlotElement, registerSlotComponent } = await import(
   new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
@@ -10,6 +10,10 @@ const { createSlotElement, registerSlotComponent } = await import(
 const render = (props = {}) => renderToStaticMarkup(createElement(Checkbox, props));
 const inputTag = (html) => html.match(/<input\b[^>]*>/g)?.[0] ?? '';
 const rootTag = (html) => html.match(/^<(?:span|div)\b[^>]*>/)?.[0] ?? '';
+const classesOf = (tag) => tag.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
+const partTag = (html, key) =>
+  [...html.matchAll(/<[a-z][a-z0-9-]*\b[^>]*>/g)].find(([tag]) => classesOf(tag).includes(checkboxClasses[key]))?.[0] ??
+  '';
 
 test('CBS-01/02 default checkbox retains one visible root, decorative siblings and one registered input', () => {
   const html = render({ defaultChecked: true, name: 'updates', value: 'yes' });
@@ -17,6 +21,10 @@ test('CBS-01/02 default checkbox retains one visible root, decorative siblings a
   assert.match(rootTag(html), /role="checkbox"/);
   assert.match(rootTag(html), /aria-checked="true"/);
   assert.match(rootTag(html), /data-md3-checkbox=""/);
+  assert.ok(classesOf(rootTag(html)).includes(checkboxClasses.root));
+  assert.ok(classesOf(rootTag(html)).includes(checkboxClasses.checked));
+  assert.match(partTag(html, 'indicator'), /^<span\b/);
+  assert.match(partTag(html, 'ripple'), /^<span\b/);
   assert.equal((html.match(/<span\b/g) ?? []).length, 3);
   assert.equal((html.match(/<input\b/g) ?? []).length, 1);
   assert.match(html, /data-indicator="checkbox"/);
@@ -58,6 +66,10 @@ test('CBS-04/07 native slot attributes merge while checkbox and decorative seman
   assert.match(root, /id="visible-checkbox"/);
   assert.match(root, /aria-label="Updates"/);
   assert.match(root, /class="[^"]*consumer-root[^"]*"/);
+  assert.ok(classesOf(root).includes(checkboxClasses.root));
+  assert.ok(classesOf(root).includes(checkboxClasses.error));
+  assert.ok(classesOf(partTag(html, 'indicator')).includes('consumer-box'));
+  assert.ok(classesOf(partTag(html, 'ripple')).includes('consumer-ripple'));
   assert.ok(root.match(/class="([^"]+)"/)[1].split(/\s+/).length >= 2);
   assert.match(root, /style="color:red"/);
   assert.match(root, /role="checkbox"/);
@@ -107,6 +119,11 @@ test('CBS-05 callbacks receive one shared resolved checkbox state and preserve m
     disableRipple: true,
   });
   assert.match(rootTag(html), /aria-checked="mixed"/);
+  assert.ok(classesOf(rootTag(html)).includes(checkboxClasses.indeterminate));
+  assert.ok(classesOf(rootTag(html)).includes(checkboxClasses.disabled));
+  assert.ok(classesOf(rootTag(html)).includes(checkboxClasses.readOnly));
+  assert.ok(classesOf(rootTag(html)).includes(checkboxClasses.error));
+  assert.ok(!classesOf(rootTag(html)).includes(checkboxClasses.checked));
   assert.doesNotMatch(rootTag(html), /data-checked=|data-unchecked=/);
   assert.match(rootTag(html), /aria-disabled="true"/);
   assert.match(rootTag(html), /aria-readonly="true"/);
@@ -174,6 +191,9 @@ test('CBS-07 forwarding and registered strict roots retain native decoration and
     assert.match(rootTag(html), /id="custom-checkbox"/);
     assert.match(rootTag(html), /aria-label="Custom updates"/);
     assert.match(rootTag(html), /role="checkbox"/);
+    assert.ok(classesOf(rootTag(html)).includes(checkboxClasses.root));
+    assert.match(partTag(html, 'indicator'), /^<i\b/);
+    assert.match(partTag(html, 'ripple'), /^<b\b/);
     assert.match(html, /<b class="[^"]+" aria-hidden="true"><\/b>/);
     assert.match(html, /<i class="[^"]+"[^>]*data-indicator="checkbox"/);
     assert.equal((html.match(/<input\b/g) ?? []).length, 1);
@@ -187,4 +207,43 @@ test('CBS-07 forwarding and registered strict roots retain native decoration and
   assert.match(rootTag(composed), /id="parent-id"/);
   assert.match(rootTag(composed), /aria-label="Parent name"/);
   assert.match(rootTag(composed), /role="checkbox"/);
+  assert.ok(classesOf(rootTag(composed)).includes(checkboxClasses.root));
+});
+
+test('CBC-02/03/04 native classes follow primitive initial state and ancestor tokens add no descendant defaults', () => {
+  for (const checkedState of [{ checked: true }, { defaultChecked: true }, { checked: false }, {}]) {
+    for (const indeterminate of [false, true]) {
+      const html = render({ ...checkedState, indeterminate });
+      const classes = classesOf(rootTag(html));
+      const selected = checkedState.checked ?? checkedState.defaultChecked ?? false;
+
+      assert.equal(classes.includes(checkboxClasses.checked), selected && !indeterminate);
+      assert.equal(classes.includes(checkboxClasses.indeterminate), indeterminate);
+      assert.equal(classes.includes(checkboxClasses.disabled), false);
+      assert.equal(classes.includes(checkboxClasses.readOnly), false);
+      assert.equal(classes.includes(checkboxClasses.error), false);
+      assert.doesNotMatch(html, /--md-comp-checkbox-/);
+
+      for (const key of ['root', 'indicator', 'ripple']) {
+        assert.doesNotMatch(partTag(html, key), /style=/);
+      }
+    }
+  }
+
+  const html = renderToStaticMarkup(
+    createElement(
+      'section',
+      { style: { [checkboxTokens.indicatorSize]: '22px', [checkboxTokens.indicatorColor]: 'rebeccapurple' } },
+      createElement(Checkbox, {
+        defaultChecked: true,
+        slotProps: { root: { style: { [checkboxTokens.focusOutlineWidth]: '4px' } } },
+      }),
+    ),
+  );
+
+  assert.equal((html.match(/--md-comp-checkbox-indicator-size:22px/g) ?? []).length, 1);
+  assert.equal((html.match(/--md-comp-checkbox-indicator-color:rebeccapurple/g) ?? []).length, 1);
+  assert.match(partTag(html, 'root'), /style="--md-comp-checkbox-focus-outline-width:4px"/);
+  assert.doesNotMatch(partTag(html, 'indicator'), /style=/);
+  assert.doesNotMatch(partTag(html, 'ripple'), /style=/);
 });

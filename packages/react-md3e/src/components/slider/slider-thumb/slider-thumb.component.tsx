@@ -11,6 +11,7 @@ import { createSlotElement, slotComponent } from '../../../internal/slots/render
 import type { SlotProps } from '../../../internal/slots/slots.types';
 import type { SliderOwnerState, SliderSlotProps, SliderSlots, SliderThumbOwnerState } from '../slider.types';
 import { sliderThumb, sliderHandle, sliderValueLabel } from '../slider.styles';
+import { sliderClasses } from '../slider.classes';
 
 interface SliderThumbProps {
   readonly index: number;
@@ -58,6 +59,7 @@ function renderSliderInput(child: ReactNode, Input: ElementType, slotProps: Slot
 
   return createSlotElement(Input, {
     ...merged,
+    'className': [sliderClasses.input, merged.className].filter(Boolean).join(' '),
     'key': input.key,
     'ref': mergeSlotRefs(original.ref, slotProps?.ref),
     'id': original.id,
@@ -120,7 +122,10 @@ export function SliderThumb({
     ariaLabel != null
       ? undefined
       : (resolvedInputProps?.['aria-labelledby'] ?? (resolvedInputProps?.['aria-label'] ? undefined : labelledBy));
-  const valueLabelProps = mergeSlotProps<'span'>({ className: sliderValueLabel }, resolvedValueLabelProps);
+  const valueLabelProps = mergeSlotProps<'span'>(
+    { className: `${sliderValueLabel} ${sliderClasses.valueLabel}` },
+    resolvedValueLabelProps,
+  );
   const Thumb = slotComponent(slots.thumb ?? 'div');
   const Input = slots.input ?? 'input';
 
@@ -139,7 +144,7 @@ export function SliderThumb({
       getAriaValueText={getAriaValueText}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      className={sliderThumb}
+      className={`${sliderThumb} ${sliderClasses.thumb}`}
       render={(thumbProps) => {
         const mergedThumbProps = mergeSlotProps<'div'>(
           { ...thumbProps, style: { ...thumbProps.style, translate: undefined } },
@@ -162,7 +167,7 @@ export function SliderThumb({
         );
       }}
     >
-      <span className={sliderHandle} data-md3-slider-handle="" aria-hidden="true" />
+      <span className={`${sliderHandle} ${sliderClasses.handle}`} data-md3-slider-handle="" aria-hidden="true" />
       {valueLabelDisplay !== 'off' &&
         createSlotElement(
           slots.valueLabel ?? 'span',

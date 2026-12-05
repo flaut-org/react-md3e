@@ -1,0 +1,30 @@
+/** SearchBar design controls. Defaults remain inherited CSS var() fallbacks, never inline values. */
+export const searchBarTokens = {
+  containerWidth: '--md-comp-search-bar-container-width',
+  containerMaxWidth: '--md-comp-search-bar-container-max-width',
+  containerHeight: '--md-comp-search-bar-container-height',
+  containerPadding: '--md-comp-search-bar-container-padding',
+  contentGap: '--md-comp-search-bar-content-gap',
+  containerShape: '--md-comp-search-bar-container-shape',
+  containerColor: '--md-comp-search-bar-container-color',
+  hoverContainerColor: '--md-comp-search-bar-hover-container-color',
+  contentColor: '--md-comp-search-bar-content-color',
+  focusColor: '--md-comp-search-bar-focus-color',
+  focusWidth: '--md-comp-search-bar-focus-width',
+  disabledOpacity: '--md-comp-search-bar-disabled-opacity',
+  inputPaddingInline: '--md-comp-search-bar-input-padding-inline',
+  inputEdgePaddingInline: '--md-comp-search-bar-input-edge-padding-inline',
+  placeholderColor: '--md-comp-search-bar-placeholder-color',
+  leadingWidth: '--md-comp-search-bar-leading-width',
+  leadingHeight: '--md-comp-search-bar-leading-height',
+  leadingColor: '--md-comp-search-bar-leading-color',
+  trailingColor: '--md-comp-search-bar-trailing-color',
+  iconSize: '--md-comp-search-bar-icon-size',
+  fontFamily: '--md-comp-search-bar-font-family',
+  fontSize: '--md-comp-search-bar-font-size',
+  lineHeight: '--md-comp-search-bar-line-height',
+  fontWeight: '--md-comp-search-bar-font-weight',
+  letterSpacing: '--md-comp-search-bar-letter-spacing',
+} as const;
+
+export type SearchBarTokenKey = keyof typeof searchBarTokens;

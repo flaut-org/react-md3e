@@ -19,6 +19,7 @@ import { AutocompleteInput } from './autocomplete-input/autocomplete-input.compo
 import { AutocompleteOption } from './autocomplete-option/autocomplete-option.component';
 import { AutocompleteChip } from './autocomplete-chip/autocomplete-chip.component';
 import { defaultOptionLabel, defaultOptionValue, normalizeOptionText } from './autocomplete.helpers';
+import { autocompleteClasses } from './autocomplete.classes';
 import {
   autocompleteRoot,
   autocompletePositioner,
@@ -306,21 +307,24 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
           {!disableClearable && !readOnly && (
             <Combobox.Clear
               {...mergeSlotProps<'button'>(
-                { 'className': autocompleteAction, 'aria-label': clearText },
+                { 'className': `${autocompleteAction} ${autocompleteClasses.clearIndicator}`, 'aria-label': clearText },
                 clearIndicatorSlotProps,
               )}
               type="button"
               disabled={disabled}
               render={(attributes) => renderSlotElement(createElement(slots?.clearIndicator ?? 'button'), attributes)}
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <svg className={autocompleteClasses.actionIcon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="m6 6 12 12M6 18 18 6" />
               </svg>
             </Combobox.Clear>
           )}
           <Combobox.Trigger
             {...mergeSlotProps<'button'>(
-              { 'className': autocompleteAction, 'aria-label': currentOpen ? closeText : openText },
+              {
+                'className': `${autocompleteAction} ${autocompleteClasses.popupIndicator}`,
+                'aria-label': currentOpen ? closeText : openText,
+              },
               popupIndicatorSlotProps,
             )}
             type="button"
@@ -332,7 +336,7 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
               })
             }
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <svg className={autocompleteClasses.actionIcon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="m6 9 6 6 6-6" />
             </svg>
           </Combobox.Trigger>
@@ -342,7 +346,18 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
   };
   const rootProps = mergeSlotProps<'div'>(
     {
-      className: autocompleteRoot,
+      className: [
+        autocompleteRoot,
+        autocompleteClasses.root,
+        multiple && autocompleteClasses.multiple,
+        fullWidth && autocompleteClasses.fullWidth,
+        disabled && autocompleteClasses.disabled,
+        readOnly && autocompleteClasses.readOnly,
+        currentOpen && autocompleteClasses.open,
+        loading && autocompleteClasses.loading,
+      ]
+        .filter(Boolean)
+        .join(' '),
       onKeyDownCapture: (event: KeyboardEvent<HTMLDivElement>) => {
         if (
           !event.defaultPrevented &&
@@ -454,7 +469,10 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
         {host && (
           <Combobox.Portal container={host} dir={dir ?? direction}>
             <Combobox.Positioner
-              {...mergeSlotProps<'div'>({ className: autocompletePositioner }, popperSlotProps)}
+              {...mergeSlotProps<'div'>(
+                { className: `${autocompletePositioner} ${autocompleteClasses.popper}` },
+                popperSlotProps,
+              )}
               anchor={anchor}
               sideOffset={4}
               align="start"
@@ -463,7 +481,11 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
             >
               <Combobox.Popup
                 {...mergeSlotProps<'div'>(
-                  { className: slots?.paper ? `${menuSurface} ${autocompletePopup}` : autocompletePopup },
+                  {
+                    className: [slots?.paper && menuSurface, autocompletePopup, autocompleteClasses.paper]
+                      .filter(Boolean)
+                      .join(' '),
+                  },
                   paperSlotProps,
                 )}
                 render={(attributes) => renderSlotElement(createElement(slots?.paper ?? MenuSurface), attributes)}
@@ -477,14 +499,21 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
               >
                 <Combobox.Empty>
                   {renderSlotElement(createElement(slots?.status ?? 'div'), {
-                    ...mergeSlotProps<'div'>({ className: autocompleteStatus }, statusSlotProps),
-                    children: <span className={menuItemBody}>{loading ? loadingText : noOptionsText}</span>,
+                    ...mergeSlotProps<'div'>(
+                      { className: `${autocompleteStatus} ${autocompleteClasses.status}` },
+                      statusSlotProps,
+                    ),
+                    children: (
+                      <span className={`${menuItemBody} ${autocompleteClasses.statusBody}`}>
+                        {loading ? loadingText : noOptionsText}
+                      </span>
+                    ),
                   })}
                 </Combobox.Empty>
                 <Combobox.List
                   {...mergeSlotProps<'div'>(
                     {
-                      'className': autocompleteList,
+                      'className': `${autocompleteList} ${autocompleteClasses.listbox}`,
                       'aria-label': typeof label === 'string' ? label : rootSlotProps?.['aria-label'],
                     },
                     listboxSlotProps,

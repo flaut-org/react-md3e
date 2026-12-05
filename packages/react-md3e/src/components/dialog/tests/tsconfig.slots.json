@@ -1,0 +1,10 @@
+{
+  "extends": "../../../../../../tsconfig.base.json",
+  "compilerOptions": { "noEmit": true, "types": ["react", "react-dom"] },
+  "files": [
+    "dialog-slots.types.tsx",
+    "dialog-customization.types.tsx",
+    "dialog-customization.browser.spec.ts",
+    "dialog-slots.browser.spec.ts"
+  ]
+}

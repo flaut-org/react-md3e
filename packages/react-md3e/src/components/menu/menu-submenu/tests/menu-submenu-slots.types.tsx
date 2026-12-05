@@ -1,6 +1,10 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { MenuSubmenu } from '../menu-submenu.component';
+import { menuSubmenuClasses } from '../menu-submenu.classes';
+import type { MenuSubmenuClassKey } from '../menu-submenu.classes';
+import { menuSubmenuTokens } from '../menu-submenu.tokens';
+import type { MenuSubmenuTokenKey } from '../menu-submenu.tokens';
 import type { MenuSubmenuOwnerState, MenuSubmenuProps, MenuSubmenuSlotProps, MenuSubmenuSlots } from '../../menu.types';
 
 function Trigger(props: ComponentPropsWithRef<'div'>) {
@@ -31,10 +35,11 @@ export const slotProps = {
     'data-appearance': `${state.variant}:${state.density}:${state.layout}`,
     'data-position': `${state.offset}:${state.collisionPadding}:${state.positionMethod}`,
   }),
-  list: { className: 'formats', style: { minWidth: 200 } },
+  list: { className: menuSubmenuClasses.list, style: { minWidth: 200 } },
   trigger: {
     id: 'export-trigger',
     ref: createRef<HTMLDivElement>(),
+    style: { [menuSubmenuTokens.fontSize]: '18px', [menuSubmenuTokens.arrowSize]: '24px' },
     onKeyDown: (event) => event.currentTarget.focus(),
   },
   content: { 'data-testid': 'export-body' },
@@ -49,6 +54,20 @@ export const submenu = (
     PDF
   </MenuSubmenu>
 );
+
+export const nativeClassKey: MenuSubmenuClassKey = 'paper';
+export const nativeStateKey: MenuSubmenuClassKey = 'disabled';
+export const tokenKey: MenuSubmenuTokenKey = 'disabledTrailingColor';
+// @ts-expect-error Class maps are readonly literal values.
+menuSubmenuClasses.trigger = 'other-trigger';
+// @ts-expect-error Token maps are readonly literal values.
+menuSubmenuTokens.arrowSize = '--other-arrow-size';
+// @ts-expect-error Open is primitive-owned; no speculative styling class is exported.
+export const absentClass: MenuSubmenuClassKey = 'open';
+// @ts-expect-error Popup geometry is delegated to Menu tokens, not a duplicate submenu token.
+export const absentToken: MenuSubmenuTokenKey = 'maxWidth';
+// @ts-expect-error Ordinary native style property names remain checked.
+export const invalidStyle: MenuSubmenuSlotProps = { trigger: { style: { fontSzie: '18px' } } };
 
 // @ts-expect-error Native popup classes belong in paper/list.
 export const nativeClass: MenuSubmenuProps = { label: 'Export', className: 'legacy' };
