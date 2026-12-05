@@ -8,7 +8,7 @@ import type {
   ThemeProviderSlotProps,
   ThemeProviderSlots,
 } from '../theme-provider.types';
-import type { ColorSchemeScope, Theme } from '../../theme.types';
+import type { ColorSchemePreference, ColorSchemeScope, Theme } from '../../theme.types';
 import { themeProviderClasses, themeProviderTokens } from '..';
 import type { ThemeProviderClassKey, ThemeProviderTokenKey } from '..';
 import type { ComponentStyle } from '../../../styles/component-style.types';
@@ -77,6 +77,7 @@ export const provider = (
 );
 export const semanticRoot = <ThemeProvider slots={{ root: 'section' }} />;
 export const inheritedRoot = <ThemeProvider colorScheme="inherit" />;
+export const inheritedOwnerScheme: ThemeProviderOwnerState['colorScheme'] = 'inherit';
 export const bootstrap = <InitColorSchemeScript defaultMode="system" storageKey="mui-mode" nonce="response-nonce" />;
 // @ts-expect-error Inherit describes a scope, not a stored user preference.
 export const invalidBootstrapMode = <InitColorSchemeScript defaultMode="inherit" />;
@@ -86,9 +87,11 @@ export const callbackProps = {
     const ownerState: ThemeProviderOwnerState = state;
     const theme: Theme | undefined = state.theme;
     const scheme: ColorSchemeScope = state.colorScheme;
+    const preference: ColorSchemePreference | undefined = scheme === 'inherit' ? undefined : scheme;
 
     return {
       'data-scheme': scheme,
+      'data-preference': preference,
       'data-has-theme': theme !== undefined,
       'title': ownerState.colorScheme,
       'ref': createRef<HTMLDivElement>(),

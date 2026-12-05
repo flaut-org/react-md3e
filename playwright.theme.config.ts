@@ -1,9 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Select server React before fixture builds; the nonce browser bundle explicitly uses development.
+process.env.NODE_ENV ??= 'production';
+
 /** Focused production consumer checks without starting unrelated Storybook/Vite fixtures. */
 export default defineConfig({
   testDir: '.',
-  testMatch: '**/init-color-scheme-script.browser.spec.ts',
+  testMatch: ['**/init-color-scheme-script.browser.spec.ts', '**/nonce-hydration.browser.spec.ts'],
   testIgnore: ['**/node_modules/**', '**/dist/**', '**/.next/**'],
   outputDir: 'test-results/theme-initialization',
   forbidOnly: true,

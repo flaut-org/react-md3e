@@ -1610,6 +1610,29 @@
     ]
   },
   {
+    "id": "TPI-008",
+    "component": "ThemeProvider",
+    "description": "A nonce-hidden bootstrap hydrates under CSP without reinitializing the scheme, while unrelated and non-nonced configuration mismatch diagnostics remain visible.",
+    "source": "docs/theming.md#restore-a-saved-preference-before-first-paint",
+    "category": "integration",
+    "method": "Development React SSR hydration under a real nonce CSP, hidden-attribute/property assertions, actual button activation and deliberate diagnostic controls.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/theme/init-color-scheme-script/tests/nonce-hydration.browser.spec.ts",
+        "title": "[TPI-008] nonce-hidden bootstrap hydrates under CSP without warnings or a second initialization"
+      },
+      {
+        "file": "packages/react-md3e/src/theme/init-color-scheme-script/tests/nonce-hydration.browser.spec.ts",
+        "title": "[TPI-008] non-nonced bootstrap still reports a real configuration mismatch"
+      },
+      {
+        "file": "packages/react-md3e/src/theme/init-color-scheme-script/tests/nonce-hydration.browser.spec.ts",
+        "title": "[TPI-008] nonced bootstrap does not suppress an unrelated sibling mismatch"
+      }
+    ]
+  },
+  {
     "id": "TPI-005",
     "component": "ThemeProvider",
     "description": "Initial scheme restoration stays RSC-compatible without runtime styling and precedes server shell and streamed content.",

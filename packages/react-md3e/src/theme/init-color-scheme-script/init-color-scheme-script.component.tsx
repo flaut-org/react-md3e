@@ -26,6 +26,8 @@ export function InitColorSchemeScript({
   return (
     <script
       className={documentScheme}
+      // Early React 19 compares CSP-hidden nonce attributes; keep ordinary diagnostics without a nonce.
+      suppressHydrationWarning={Boolean(nonce)}
       nonce={nonce}
       data-md3-color-scheme-init=""
       // eslint-disable-next-line react/no-danger

@@ -98,6 +98,49 @@ This independent QA is not a human PR approval or visual-baseline signoff. CI, f
 Storybook and Vite consumer rebuilds were not rerun for this targeted theme change and remain
 UNVERIFIED here. Other engines, physical devices, assistive technologies, forced colors, arbitrary
 consumer CSS conflicts and unrelated popup-family integrations remain UNVERIFIED. Existing package
-checks do not substitute for those jobs. No Figma parity is claimed. The changeset is additive/minor
-during the alpha series; package version and publication state are deliberately unchanged. Flaut's
-repository is untouched.
+checks do not substitute for those jobs. No Figma parity is claimed. The review follow-up below
+corrects the initial additive/minor changeset classification to flag the source-breaking owner-state
+type. Package version and publication state are deliberately unchanged. Flaut's repository is untouched.
+
+## PR177 review follow-up: nonce diagnostics and callback migration
+
+Recorded 2026-12-05 after the original verification. The retained original inventory is unchanged;
+new pre-test criteria and failed/passing evidence are under
+`test-results/ui-review/pr177-review-followup/`. This follow-up was verified by the implementing
+agent, not represented as a new independent QA signoff.
+
+The installed React19.3.1 reads a nonce through its DOM property during hydration, but the supported
+minimum [React19.0.0 reads the hidden attribute](https://github.com/facebook/react/blob/v19.0.0/packages/react-dom-bindings/src/client/DOMPropertyOperations.js#L18).
+An isolated React/React DOM19.0 development runtime reproduced a real nonce-only warning under an
+actual CSP response, despite matching server/client props and successful button hydration. The
+original warning, hidden attribute and unchanged nonce property were retained. No repository runtime
+dependency or lockfile was changed to run this minimum-peer check.
+
+The bootstrap now applies `suppressHydrationWarning` only when its own nonce is nonempty. It does not
+suppress the document, siblings or a non-nonced script's configuration. The unchanged minimum-peer
+harness subsequently passed three cases: matching nonce/CSP without warnings; different non-nonced
+storage key with a real warning; unrelated sibling mismatch with a real warning. These positive
+diagnostic controls prevent treating blanket suppression as the fix.
+
+Playwright chooses the server React runtime before test imports, independently of the explicitly
+development browser bundle. This reuses the already diagnosed Vite/SSR environment isolation from
+the CSS integration work; fixture compilation cannot silently mix cached development JSX with a
+production server renderer. An explicitly configured NODE_ENV is preserved.
+
+On the pinned runtime, `playwright.theme.config.ts` now runs **11 passing cases**: the original eight
+production no-flash checks and three new development SSR/hydration diagnostic cases. The new checks
+assert actual CSP nonce hiding, a single initialization, hidden script layout and a genuinely hydrated
+button increment. The `nonce-csp-hydrated.png` screenshot was opened with vision tooling; it shows only
+the expected native Count1 button, not a rendered bootstrap. No visual baselines were created or updated.
+
+Package/production Next builds, **490 unit tests**, **15 HTTP checks**, lint, full types (including
+NodeNext/Bundler consumers), formatting, package boundaries and UI-contract checks passed locally.
+Original fixture path and exact-optional-prop diagnostic setup failures were corrected without
+loosening acceptance criteria. Fresh full CI is recorded on the PR; unrelated visual/browser/device
+limits from the original report are not reclassified as newly tested by this small follow-up.
+
+`ThemeProviderOwnerState.colorScheme` intentionally remains the honest four-valued scope type.
+There is no callback compatibility shim or mapping of `inherit` to `system`. The changeset flags the
+source break, and [the migration](../theming.md#alpha-migration-callback-scheme-types) explains changing
+local/helper annotations to `ColorSchemeScope` or explicitly narrowing before persistence. Public type
+fixtures cover both the inherited owner-state value and the narrowed three-valued preference.
