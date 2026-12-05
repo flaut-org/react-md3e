@@ -1,4 +1,5 @@
 export { ThemeProvider } from './theme-provider.component';
+export type { ColorSchemePreference, ColorSchemeScope } from '../theme.types';
 export type {
   ThemeProviderOwnerState,
   ThemeProviderProps,

@@ -2,6 +2,11 @@
 
 Material 3 Expressive React components with precompiled CSS and a token-based theme API.
 
+Restore saved light/dark/system preferences before hydration with `InitColorSchemeScript` from
+`@flaut-travel/react-md3e/init-color-scheme-script`, then use `ThemeProvider colorScheme="inherit"`
+for the global scope. The bootstrap is optional and RSC-compatible with a tiny compiled document stylesheet; the default provider
+scheme remains an independent OS-following `system`. See the [no-flash recipe](https://github.com/flaut-org/react-md3e/blob/main/docs/theming.md#restore-a-saved-preference-before-first-paint).
+
 Components expose their own props plus `slots` and `slotProps`. Native HTML attributes, DOM events,
 className, style and ref belong to the appropriate native slot, usually `slotProps.root`.
 `slots` replaces existing parts; `slotProps` accepts native objects or documented owner-state

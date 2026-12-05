@@ -1,13 +1,14 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { ThemeProvider } from '../theme-provider.component';
+import { InitColorSchemeScript } from '../../init-color-scheme-script';
 import type {
   ThemeProviderOwnerState,
   ThemeProviderProps,
   ThemeProviderSlotProps,
   ThemeProviderSlots,
 } from '../theme-provider.types';
-import type { ColorSchemePreference, Theme } from '../../theme.types';
+import type { ColorSchemePreference, ColorSchemeScope, Theme } from '../../theme.types';
 
 function Root(props: ComponentPropsWithRef<'div'>) {
   return <div {...props} />;
@@ -32,15 +33,22 @@ export const provider = (
   </ThemeProvider>
 );
 export const semanticRoot = <ThemeProvider slots={{ root: 'section' }} />;
+export const inheritedRoot = <ThemeProvider colorScheme="inherit" />;
+export const inheritedOwnerScheme: ThemeProviderOwnerState['colorScheme'] = 'inherit';
+export const bootstrap = <InitColorSchemeScript defaultMode="system" storageKey="mui-mode" nonce="response-nonce" />;
+// @ts-expect-error Inherit describes a scope, not a stored user preference.
+export const invalidBootstrapMode = <InitColorSchemeScript defaultMode="inherit" />;
 export const ownProps = { colorScheme: 'dark', children: 'Content' } satisfies ThemeProviderProps;
 export const callbackProps = {
   root: (state) => {
     const ownerState: ThemeProviderOwnerState = state;
     const theme: Theme | undefined = state.theme;
-    const scheme: ColorSchemePreference = state.colorScheme;
+    const scheme: ColorSchemeScope = state.colorScheme;
+    const preference: ColorSchemePreference | undefined = scheme === 'inherit' ? undefined : scheme;
 
     return {
       'data-scheme': scheme,
+      'data-preference': preference,
       'data-has-theme': theme !== undefined,
       'title': ownerState.colorScheme,
       'ref': createRef<HTMLDivElement>(),

@@ -102,6 +102,19 @@ test('the production fixture consumes the built package from a server page', asy
   assert.match(html, /The built package is imported from a React Server Component/);
 });
 
+test('TPI-005 the RSC bootstrap precedes the inheriting shell and streamed content in production HTML', async () => {
+  const response = await fetch(`${baseUrl}/theme-initialization`, { signal: AbortSignal.timeout(10_000) });
+  const html = await response.text();
+  const script = html.indexOf('data-md3-color-scheme-init=""');
+  const scope = html.indexOf('data-testid="document-theme-scope"');
+
+  assert.equal(response.status, 200);
+  assert.ok(script >= 0 && scope > script, 'The parser must receive the bootstrap before displayed scope content.');
+  assert.match(html, /data-color-scheme="inherit"/);
+  assert.match(html, /data-testid="streamed-theme-scope"/);
+  assert.match(html, /nonce="md3e-fixture-nonce"/);
+});
+
 test('List action and disclosure composition is present in production server HTML', async () => {
   const response = await fetch(`${baseUrl}/lists`, { signal: AbortSignal.timeout(10_000) });
   const html = await response.text();

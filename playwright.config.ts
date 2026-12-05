@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Source-fixture Vite builds default NODE_ENV. Select React's runtime before test modules load,
+// so later built-package SSR cannot mix cached development JSX with a production renderer.
+process.env.NODE_ENV ??= 'production';
+
 export default defineConfig({
   testDir: '.',
   testMatch: '**/tests/**/*.browser.spec.ts',

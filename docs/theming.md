@@ -37,10 +37,126 @@ effect, or style insertion registry. In an RSC it renders HTML and CSS-variable 
 provider hydration. Passing a different `theme` into a client-rendered scope updates ordinary React
 style properties, not CSS rules.
 
-`colorScheme` accepts `light`, `dark`, or `system` (default). CSS `color-scheme` and `light-dark()`
+`colorScheme` accepts `light`, `dark`, `system` (default), or `inherit`. CSS `color-scheme` and `light-dark()`
 choose the corresponding values, including changes to the system preference. Nested providers reset
 the theme and select their own scheme. A provider without `theme` uses the compiled default Material
-theme.
+theme. `inherit` follows the nearest ancestor's native `color-scheme`; unlike `system`, it does not
+reset an explicitly selected document or parent scheme back to the OS preference. The
+`ColorSchemePreference` type remains `light | dark | system` for stored user preferences;
+`ColorSchemeScope` additionally includes `inherit` for provider scopes.
+
+### Alpha migration: callback scheme types
+
+**Source-breaking change from alpha.5:** `ThemeProviderOwnerState.colorScheme` now has type
+`ColorSchemeScope`. This also affects existing `slotProps.root` callbacks whose providers only
+use `light`, `dark`, or `system`: the shared owner-state type includes the new `inherit` case.
+Change callback-local annotations and helper parameters from `ColorSchemePreference` to
+`ColorSchemeScope`, or explicitly narrow the scope before treating it as a stored preference:
+
+```tsx
+import type { ColorSchemePreference, ColorSchemeScope } from '@flaut-travel/react-md3e/theme-provider';
+
+<ThemeProvider
+  slotProps={{
+    root: (state) => {
+      const scope: ColorSchemeScope = state.colorScheme;
+      const preference: ColorSchemePreference | undefined = scope === 'inherit' ? undefined : scope;
+
+      return { 'data-scope': scope, 'data-preference': preference };
+    },
+  }}
+/>;
+```
+
+`inherit` is not a persisted user preference and is not an alias for `system`. Keep controller/storage
+values typed as `ColorSchemePreference`; resolve inherited choices through their actual ancestor or
+document controller when needed. There is no compatibility adapter that misreports an inherited scope.
+
+## Restore a saved preference before first paint
+
+RSC cannot read browser localStorage. The optional `InitColorSchemeScript` writes the document's
+`data-color-scheme` attribute and native `style.colorScheme` before displayed content is parsed,
+independently of React hydration. Both palettes are already in the CSS; no rules or theme tokens
+are generated in the browser. Use it once in the persistent root layout, before content and outside
+deferred Suspense boundaries:
+
+```tsx
+import { InitColorSchemeScript } from '@flaut-travel/react-md3e/init-color-scheme-script';
+import { ThemeProvider } from '@flaut-travel/react-md3e/theme-provider';
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <InitColorSchemeScript storageKey="md3e-mode" defaultMode="system" />
+        <ThemeProvider colorScheme="inherit">{children}</ThemeProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+The bootstrap is a server-compatible component, not a client provider. Its independent subpath
+loads a tiny compiled document stylesheet, never the theme generator. Props are `storageKey` (default `md3e-mode`),
+`defaultMode` (default `system`) and optional CSP `nonce`. Only saved `light`, `dark` and `system`
+values are accepted. Missing/invalid/blocked storage falls back to defaultMode. Configuration is
+serialized as data with HTML-sensitive characters escaped. Pass a per-response nonce from the
+application when CSP requires one; never reuse a hard-coded nonce in production.
+
+Browsers [hide the nonce content attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce#accessing_nonces_and_nonce_hiding)
+while preserving the script's `nonce` property. Older
+supported React 19 releases can compare that hidden attribute during hydration. The bootstrap opts
+only its own nonced script into React's [local hydration escape hatch](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors);
+it adds no client boundary and does not
+suppress the document or sibling content. Without a nonce, configuration mismatches still produce
+normal hydration diagnostics. Keep the bootstrap's storage key and default mode consistent between
+server rendering and hydration in all cases.
+
+The global provider must use `inherit`: its existing default `system` deliberately establishes an
+independent OS-following scope. A nested `colorScheme="light"`, `"dark"` or `"system"` can still opt
+out of the document preference. Custom palette data is independent of this mode selection.
+Reserve the document's `data-color-scheme`, `style.colorScheme` and scheme CSS rules for the bootstrap/controller;
+do not separately control them with React state or a ThemeProvider rendered as the `html` element.
+The bootstrap supplies document scheme selectors as ordinary precompiled CSS. This matters when
+a consumer compiler lowers `light-dark()` into declarative compatibility variables: an inline
+native scheme alone cannot update those generated selectors. Keep generic resets below library
+styles (for example in a reset cascade layer), and remove duplicate document `color-scheme` rules
+when adopting this owner. The provider declares `system` only on its explicit system selector so
+an inheriting scope does not create local OS-driven compatibility variables. No private compiler
+variable names are part of this API.
+The document rules are gated by the bootstrap script's presence, so importing an aggregate stylesheet
+without rendering the bootstrap does not opt the document into global scheme management.
+
+An explicit `slotProps.root.style.colorScheme` on a scope also overrides its scheme CSS and is
+therefore intentionally outside the inheritance recipe.
+
+Keep preference interactions in a small consumer client component. Its initial state may be
+unknown during SSR/hydration; mounting should only read the initialized document, never write a
+temporary `system` value over it. On user input, update both document fields and storage:
+
+```ts
+function setPreference(mode: 'light' | 'dark' | 'system') {
+  document.documentElement.dataset.colorScheme = mode;
+  document.documentElement.style.colorScheme = mode === 'system' ? 'light dark' : mode;
+
+  try {
+    localStorage.setItem('md3e-mode', mode);
+  } catch {
+    // The selected appearance still works without persistence.
+  }
+}
+```
+
+Use the same key/default in the bootstrap and controller. To retain a previous MUI preference,
+configure both with `mui-mode`. Updating only React state or only the data attribute does not update
+this native document scheme. `system` stays `light dark`, so CSS follows OS changes without a JS
+media-query subscription. With all JavaScript disabled or the bootstrap disallowed by CSP, stored
+localStorage is unavailable: server-specified/system CSS remains the intentional fallback. A
+cookie-based server strategy is an alternative, not a requirement of this protocol.
+
+The fixture route `/theme-initialization` demonstrates the complete pattern with a server scope,
+consumer controls, independent nested scopes and delayed RSC content. Regression requirements and
+limits are recorded in [the initial invariant inventory](testing/theme-initialization-invariants.md).
 
 ## ThemeProvider slots
 
