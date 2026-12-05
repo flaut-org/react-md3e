@@ -208,3 +208,37 @@ This is an intentional payload increase; the test budget is 85,000 uncompressed 
 The existing root Button/Checkbox consumer remains byte-identical to the baseline: 37,642 CSS
 bytes and 244,169 JavaScript bytes. Its production CSS excludes Chip entirely. Shared Chip/ripple
 styles appear once when Autocomplete and standalone Chip are used together.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Chip
+
+Export: `chipClasses`. [Complete slot and class contract](../slots/chip.md).
+
+| Key            | Stable class             | Target and purpose                                                                                                               |
+| -------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `root`         | `md3e-Chip-root`         | Chip container; root native attributes, events, classes, styles and ref.                                                         |
+| `action`       | `md3e-Chip-action`       | Interactive primary action; Base UI Button/Toggle owns keyboard and selection.                                                   |
+| `label`        | `md3e-Chip-label`        | Owned label content, including passive/readOnly chips.                                                                           |
+| `avatar`       | `md3e-Chip-avatar`       | Input avatar wrapper when avatar is present.                                                                                     |
+| `icon`         | `md3e-Chip-icon`         | Leading decorative glyph wrapper when avatar is absent. Filter keeps its original glyph wrapper while selection shows the check. |
+| `selectedIcon` | `md3e-Chip-selectedIcon` | Filter check wrapper; selectedIcon owns the content.                                                                             |
+| `trailingIcon` | `md3e-Chip-trailingIcon` | Decorative trailing glyph when supplied.                                                                                         |
+| `deleteButton` | `md3e-Chip-deleteButton` | Independent removal action; retains the existing custom primitive composition API.                                               |
+| `deleteIcon`   | `md3e-Chip-deleteIcon`   | Decorative remove glyph inside the existing circular remove surface.                                                             |
+
+### ChipSet
+
+Export: `chipSetClasses`. [Complete slot and class contract](../slots/chip-set.md).
+
+| Key    | Stable class        | Target and purpose                                                      |
+| ------ | ------------------- | ----------------------------------------------------------------------- |
+| `root` | `md3e-ChipSet-root` | The existing actual Base UI Toolbar root containing the authored chips. |
+
+<!-- customization-contract:end -->

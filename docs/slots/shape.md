@@ -84,3 +84,21 @@ root replacement, event/ref forwarding and registered composition. No styles or 
 was changed. Source checks do not establish browser visual/input, actual DOM ref attachment,
 hydration/RSC distribution, motion/reduced-motion, forced-colors, RTL or independent QA claims;
 these remain UNVERIFIED pending aggregate validation. No visual baselines were updated or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `shapeClasses` from the component's public entry or the package root.
+
+| Key    | Stable class      | Target and purpose                                                           |
+| ------ | ----------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-Shape-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

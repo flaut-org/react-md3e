@@ -50,3 +50,34 @@ Autocomplete compose without closing their parent on the first Escape.
 
 Reference: [MD3 BottomSheet specs](https://m3.material.io/components/bottom-sheets/specs).
 Snap points, swipe-to-open regions and native platform parity are outside this initial API.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### BottomSheet
+
+Export: `bottomSheetClasses`. [Complete slot and class contract](../slots/bottom-sheet.md).
+
+| Key                   | Stable class                           | Target and purpose                                                   |
+| --------------------- | -------------------------------------- | -------------------------------------------------------------------- |
+| `root`                | `md3e-BottomSheet-root`                | MUI root convention adapted to the existing Base UI portal host.     |
+| `docked`              | `md3e-BottomSheet-docked`              | Standard-only alias of root, matching MUI's docked naming.           |
+| `portal`              | `md3e-BottomSheet-portal`              | Alias of root in modal; separate inner portal host in standard.      |
+| `backdrop`            | `md3e-BottomSheet-backdrop`            | Modal scrim; MUI name retained.                                      |
+| `viewport`            | `md3e-BottomSheet-viewport`            | Existing positioning and gesture container.                          |
+| `paper`               | `md3e-BottomSheet-paper`               | Named panel; MUI paper convention without a dependency on MUI Paper. |
+| `dragHandle`          | `md3e-BottomSheet-dragHandle`          | Present only when showDragHandle is true.                            |
+| `dragHandleIndicator` | `md3e-BottomSheet-dragHandleIndicator` | Existing visual handle inside dragHandle.                            |
+| `header`              | `md3e-BottomSheet-header`              | Present when header content or a close button exists.                |
+| `headerContent`       | `md3e-BottomSheet-headerContent`       | Present when header exists.                                          |
+| `closeButton`         | `md3e-BottomSheet-closeButton`         | Present when showCloseButton is true.                                |
+| `closeIcon`           | `md3e-BottomSheet-closeIcon`           | Existing close glyph; protected hidden/focus semantics.              |
+| `content`             | `md3e-BottomSheet-content`             | Scrollable sheet body with component-owned children.                 |
+| `actions`             | `md3e-BottomSheet-actions`             | Present when actions exists.                                         |
+
+<!-- customization-contract:end -->

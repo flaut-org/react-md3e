@@ -20,3 +20,21 @@ precompiled; reduced motion disables animation and forced colors preserves the b
 Skeleton is `aria-hidden` and `inert`; optional children are hidden while supplying intrinsic size.
 Put `aria-busy` and an accessible loading message on the surrounding application region. A placeholder
 never supplies loading status by itself. See `/essentials`, Storybook, and colocated tests.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Skeleton
+
+Export: `skeletonClasses`. [Complete slot and class contract](../slots/skeleton.md).
+
+| Key    | Stable class         | Target and purpose                                                           |
+| ------ | -------------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-Skeleton-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+<!-- customization-contract:end -->

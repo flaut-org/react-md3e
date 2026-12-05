@@ -118,3 +118,28 @@ that evidence is collected. The new `Components/Autocomplete slots` stories and 
 scenarios cover replacements, callback state, protected ARIA, refs/cleanup, whole-chip pointer/RTL
 keyboard removal, the status container and own-prop-only Button composition. Figma parity and
 unexecuted browsers are not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `autocompleteClasses` from the component's public entry or the package root.
+
+| Key              | Stable class                       | Target and purpose                                                                                                                                          |
+| ---------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`           | `md3e-Autocomplete-root`           | Outer field wrapper. Native id, class/style, direction, events and ref.                                                                                     |
+| `listbox`        | `md3e-Autocomplete-listbox`        | Option collection; native classes/style, ARIA label, events and ref. Base UI retains the listbox role, generated id, virtual focus and option registration. |
+| `paper`          | `md3e-Autocomplete-paper`          | Popup surface. Retains compiled MD3 Menu classes, structural data, motion and Base UI popup/focus lifecycle.                                                |
+| `popper`         | `md3e-Autocomplete-popper`         | Positioned popup wrapper; native decorations/ref. Field anchoring, 4px offset, alignment and collision handling stay internal.                              |
+| `clearIndicator` | `md3e-Autocomplete-clearIndicator` | Clear-selection action, with native props/ref and consumer-first handlers.                                                                                  |
+| `popupIndicator` | `md3e-Autocomplete-popupIndicator` | Popup toggle, with native props/ref and consumer-first handlers. Default accessible label follows open/closed state.                                        |
+| `chip`           | `md3e-Autocomplete-chip`           | Replaces the complete selected-value presentation. Native props decorate its actual root; supported Chip own props are described below.                     |
+| `status`         | `md3e-Autocomplete-status`         | Message presentation inside Combobox.Empty; native decorations/ref. The persistent Base UI parent retains the polite atomic live region.                    |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

@@ -66,3 +66,24 @@ native style/className or supply a forwarding component. No additional wrappers,
 boundaries are introduced when slots are omitted. There is no promise of `.Mui*` selectors or
 MUI's internal DOM structure. Existing `fullScreen`/`maxWidth`/focus/close-reason adaptations remain
 documented in [Dialog](../components/dialog.md).
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `dialogClasses` from the component's public entry or the package root.
+
+| Key         | Stable class            | Target and purpose                                 |
+| ----------- | ----------------------- | -------------------------------------------------- |
+| `root`      | `md3e-Dialog-root`      | Native div props, className, style, ref and events |
+| `backdrop`  | `md3e-Dialog-backdrop`  | Native div props, className, style, ref and events |
+| `container` | `md3e-Dialog-container` | Native div props, className, style, ref and events |
+| `paper`     | `md3e-Dialog-paper`     | Native div props, className, style, ref and events |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

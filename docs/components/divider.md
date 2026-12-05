@@ -19,3 +19,21 @@ Native hr attributes, style and ref are supported through `slotProps.root`. `dec
 The one-pixel rule uses `outlineVariant`; semantic dividers expose `aria-orientation`. No JS or
 hydration is required. Forced colors uses CanvasText. Dimensions are web adaptations of the
 [MD3 Divider specifications](https://m3.material.io/components/divider/specs).
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Divider
+
+Export: `dividerClasses`. [Complete slot and class contract](../slots/divider.md).
+
+| Key    | Stable class        | Target and purpose                                                           |
+| ------ | ------------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-Divider-root` | Separator attributes, id, dir, ARIA labels, className, style, events and ref |
+
+<!-- customization-contract:end -->

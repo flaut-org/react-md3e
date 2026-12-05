@@ -88,3 +88,22 @@ exclusion. Runtime checks use built CSS-free class-name modules and do not estab
 Real keyboard/pointer selection/cancellation, ref lifecycle, automatic label hydration, intermediate
 normal/reduced motion, viewed browser images, package declarations, RSC/hydration and independent QA
 remain UNVERIFIED until parent integration evidence supplies them.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `menuRadioGroupClasses` from the component's public entry or the package root.
+
+| Key     | Stable class                | Target and purpose                                                                           |
+| ------- | --------------------------- | -------------------------------------------------------------------------------------------- |
+| `root`  | `md3e-MenuRadioGroup-root`  | The actual Base UI radio-menu group, retaining role="group" and inherited disabled semantics |
+| `label` | `md3e-MenuRadioGroup-label` | The optional Base UI GroupLabel; its existing private text-compensation span remains inside  |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

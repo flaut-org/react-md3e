@@ -147,3 +147,54 @@ Consumer routing should not turn this content-switching button into a navigation
 
 Verification lives in `tabs/tests`, the Next fixture `/tabs` and Storybook Components/Tabs. Browser
 coverage is Chromium; other browser engines and platform-native gestures are not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Tabs
+
+Export: `tabsClasses`. [Complete slot and class contract](../slots/tabs.md).
+
+| Key    | Stable class     | Target and purpose                                                                     |
+| ------ | ---------------- | -------------------------------------------------------------------------------------- |
+| `root` | `md3e-Tabs-root` | The Base UI root grouping the supplied list and panels; root native attributes and ref |
+
+### TabList
+
+Export: `tabListClasses`. [Complete slot and class contract](../slots/tab-list.md).
+
+| Key         | Stable class             | Target and purpose                                                                    |
+| ----------- | ------------------------ | ------------------------------------------------------------------------------------- |
+| `root`      | `md3e-TabList-root`      | The Base UI List element and usual destination for former native props                |
+| `scroller`  | `md3e-TabList-scroller`  | Alias of root; the same node owns native horizontal overflow when scrollable          |
+| `list`      | `md3e-TabList-list`      | Alias of root; the same node groups direct tab children and owns tablist semantics    |
+| `indicator` | `md3e-TabList-indicator` | The actual Base UI Indicator, with its registration and measured coordinates retained |
+
+### Tab
+
+Export: `tabClasses`. [Complete slot and class contract](../slots/tab.md).
+
+| Key         | Stable class         | Target and purpose                                                   |
+| ----------- | -------------------- | -------------------------------------------------------------------- |
+| `root`      | `md3e-Tab-root`      | The actual Base UI Tab and destination for former native props       |
+| `content`   | `md3e-Tab-content`   | The existing content wrapper used for label measurement              |
+| `icon`      | `md3e-Tab-icon`      | The optional, decorative wrapper around icon                         |
+| `label`     | `md3e-Tab-label`     | The optional, measured wrapper around label ?? children              |
+| `badge`     | `md3e-Tab-badge`     | The optional wrapper around badge                                    |
+| `ripple`    | `md3e-Tab-ripple`    | The existing ripple surface, preserving the internal interaction ref |
+| `focusRing` | `md3e-Tab-focusRing` | The existing keyboard focus ring                                     |
+
+### TabPanel
+
+Export: `tabPanelClasses`. [Complete slot and class contract](../slots/tab-panel.md).
+
+| Key    | Stable class         | Target and purpose                                                           |
+| ------ | -------------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-TabPanel-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+<!-- customization-contract:end -->

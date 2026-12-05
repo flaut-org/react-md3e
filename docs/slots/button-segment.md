@@ -108,3 +108,29 @@ it does not verify CSS extraction. Manual ref/handler calls verify transport, no
 Browser keyboard/focus, hydration/reset, responsive/RTL bounds, viewed images, intermediate normal and
 reduced motion, actual extracted CSS, production declarations/consumers/RSC and independent QA remain
 UNVERIFIED pending parent integration. No visual baseline was generated or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `buttonSegmentClasses` from the component's public entry or the package root.
+
+| Key             | Stable class                       | Target and purpose                                                                           |
+| --------------- | ---------------------------------- | -------------------------------------------------------------------------------------------- |
+| `root`          | `md3e-ButtonSegment-root`          | Actual Base UI Toggle button, with radio/checkbox semantics.                                 |
+| `container`     | `md3e-ButtonSegment-container`     | Existing 40px visual surface inside the 48px interaction target.                             |
+| `ripple`        | `md3e-ButtonSegment-ripple`        | Existing decorative press-feedback surface, sibling of content.                              |
+| `content`       | `md3e-ButtonSegment-content`       | Existing layout wrapper for icon container and label/icon.                                   |
+| `iconContainer` | `md3e-ButtonSegment-iconContainer` | Existing decorative selection/leading-icon stack, when the indicator or leading icon exists. |
+| `selectedIcon`  | `md3e-ButtonSegment-selectedIcon`  | Existing group-selectedIcon/checkmark wrapper, unless hideSelectionIndicator.                |
+| `icon`          | `md3e-ButtonSegment-icon`          | Existing leading-icon wrapper, or icon-only identifying wrapper.                             |
+| `label`         | `md3e-ButtonSegment-label`         | Existing text-content wrapper, when children are supplied.                                   |
+| `input`         | `md3e-ButtonSegment-input`         | Existing hidden successful form value, only when group name is supplied.                     |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

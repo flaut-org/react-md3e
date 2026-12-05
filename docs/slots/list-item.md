@@ -79,3 +79,31 @@ Focused source type/SSR/browser checks and the dated invariant inventory are col
 and under `test-results/ui-review/all-slots-2026-12-02/list-item/`. The reduced-motion radio regression
 uses freshly WyW-extracted source CSS; it must never substitute stale dist or style stubs. Aggregate
 package/RSC/streaming validation and independent QA remain the integration owner's responsibility.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `listItemClasses` from the component's public entry or the package root.
+
+| Key                  | Stable class                       | Target and purpose                      |
+| -------------------- | ---------------------------------- | --------------------------------------- |
+| `root`               | `md3e-ListItem-root`               | The corresponding semantic native slot. |
+| `action`             | `md3e-ListItem-action`             | The corresponding semantic native slot. |
+| `content`            | `md3e-ListItem-content`            | The corresponding semantic native slot. |
+| `selectionIndicator` | `md3e-ListItem-selectionIndicator` | The corresponding semantic native slot. |
+| `actionRow`          | `md3e-ListItem-actionRow`          | The corresponding semantic native slot. |
+| `leadingAction`      | `md3e-ListItem-leadingAction`      | The corresponding semantic native slot. |
+| `secondaryAction`    | `md3e-ListItem-secondaryAction`    | The corresponding semantic native slot. |
+| `expansionIndicator` | `md3e-ListItem-expansionIndicator` | The corresponding semantic native slot. |
+| `expansionPanel`     | `md3e-ListItem-expansionPanel`     | The corresponding semantic native slot. |
+| `expansionContent`   | `md3e-ListItem-expansionContent`   | The corresponding semantic native slot. |
+| `ripple`             | `md3e-ListItem-ripple`             | The corresponding semantic native slot. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

@@ -76,3 +76,24 @@ FormData, themes, ripple, accessibility, streaming and pre-hydration HTML.
 
 Wrapping-label names are synchronized by Base UI during hydration. Supply explicit aria-label or
 aria-labelledby when the custom control must already have its accessible name in server-only HTML.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Checkbox
+
+Export: `checkboxClasses`. [Complete slot and class contract](../slots/checkbox.md).
+
+| Key         | Stable class              | Target and purpose                                                 |
+| ----------- | ------------------------- | ------------------------------------------------------------------ |
+| `root`      | `md3e-Checkbox-root`      | slots.root; native span props or live owner-state callback         |
+| `input`     | `md3e-Checkbox-input`     | Restricted static slotProps.input; no replacement in Base UI 1.9   |
+| `indicator` | `md3e-Checkbox-indicator` | MD3 extension: slots.indicator; native span props or live callback |
+| `ripple`    | `md3e-Checkbox-ripple`    | MD3 extension: slots.ripple; native span props or live callback    |
+
+<!-- customization-contract:end -->

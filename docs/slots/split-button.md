@@ -110,3 +110,30 @@ verification. The SSR bundle uses existing compiled class constants and does not
 extraction. Popup presence, real input/focus/ref lifecycles, forms/touch, intermediate normal/reduced
 motion geometry, viewed browser images, production RSC/hydration, independent QA, Figma parity and
 unexecuted engines remain UNVERIFIED in this component task; the parent coordinates final integration.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `splitButtonClasses` from the component's public entry or the package root.
+
+| Key                | Stable class                        | Target and purpose                      |
+| ------------------ | ----------------------------------- | --------------------------------------- |
+| `root`             | `md3e-SplitButton-root`             | The corresponding semantic native slot. |
+| `button`           | `md3e-SplitButton-button`           | The corresponding semantic native slot. |
+| `menuButton`       | `md3e-SplitButton-menuButton`       | The corresponding semantic native slot. |
+| `icon`             | `md3e-SplitButton-icon`             | The corresponding semantic native slot. |
+| `startIcon`        | `md3e-SplitButton-startIcon`        | The corresponding semantic native slot. |
+| `label`            | `md3e-SplitButton-label`            | The corresponding semantic native slot. |
+| `loadingIndicator` | `md3e-SplitButton-loadingIndicator` | The corresponding semantic native slot. |
+| `portal`           | `md3e-SplitButton-portal`           | The corresponding semantic native slot. |
+| `backdrop`         | `md3e-SplitButton-backdrop`         | The corresponding semantic native slot. |
+| `positioner`       | `md3e-SplitButton-positioner`       | The corresponding semantic native slot. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

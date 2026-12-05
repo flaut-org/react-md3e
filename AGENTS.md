@@ -70,6 +70,23 @@ changing the package. Treat the user's current instructions as the source of tas
 - Generate themes through the separate `/theme` entry in server/build code. Color utilities are
   build dependencies bundled only into that entry. Keep them out of the UI module graph.
 - ThemeProvider is a CSS scope without hooks or React context. Preserve its RSC compatibility.
+- Component customization follows [the accepted CSS contract](docs/customization.md) and
+  [ADR 0006](docs/decisions/0006-component-customization.md). Before modifying component CSS, update
+  its documented class/token contract. Export readonly `<component>Classes` / `<Component>ClassKey`
+  and `<component>Tokens` / `<Component>TokenKey` from its public boundary. Stable class values are
+  `md3e-<Component>-<key>`; meaningful design tokens use `--md-comp-<component>-<property>`.
+- Attach semantic classes to the actual native slots and use their constants for library-owned
+  structural selectors. Keep compatibility data markers and native/ARIA semantics, but do not make
+  consumers target diagnostic attributes or generated hashes. CSS/browser and Base UI-owned state
+  inputs stay CSS-driven; do not add hooks or client state merely to create styling classes.
+- All library CSS belongs to the named `md3e` cascade layer, consistently across automatic,
+  compatibility and aggregate assets. Document reset/library/app layer ordering. Consumer ordinary
+  classes must not need `&&`, hash knowledge or important declarations. Component tokens consume
+  existing defaults through `var()` fallbacks; do not shadow ancestor overrides with inline or
+  descendant public defaults. Share coupled geometry/typography tokens across related parts.
+- Every component guide must enumerate stable class keys/targets and public token controls. Follow
+  [component customization implementation](docs/customization-implementation.md) for ownership,
+  per-component agent work, scoped checks and independent UI verification.
 - Finite transitions use the shared --md-sys-motion-spring-* tokens. Generate standard/expressive
   curves in create-motion.ts at build/server time, never in UI code. Honor prefers-reduced-motion;
   circular progress indicator windup and sweeps also use these curves. Linear indeterminate

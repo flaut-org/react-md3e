@@ -348,3 +348,44 @@ Toolbar contributes 5 owner unit tests and 25 browser scenarios, including axe a
 captures. Actual Flight references confirm that `/toolbars/server` adds no library client modules.
 The existing Vite Button/Checkbox root and subpath consumers both contain 37,958 CSS bytes and
 244,169 JavaScript bytes; their CSS excludes Toolbar. These checks do not establish Figma parity.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Toolbar
+
+Export: `toolbarClasses`. [Complete slot and class contract](../slots/toolbar.md).
+
+| Key             | Stable class                 | Target and purpose                                                               |
+| --------------- | ---------------------------- | -------------------------------------------------------------------------------- |
+| `root`          | `md3e-Toolbar-root`          | Existing outer placement/token scope; the usual native migration and ref target. |
+| `controls`      | `md3e-Toolbar-controls`      | Actual Base UI Toolbar root, or named group for passive keyboard behavior.       |
+| `surface`       | `md3e-Toolbar-surface`       | Existing main action surface.                                                    |
+| `leading`       | `md3e-Toolbar-leading`       | Leading content; also contains children when primaryAction is present.           |
+| `middle`        | `md3e-Toolbar-middle`        | Children region, only without primaryAction and when children are provided.      |
+| `primaryAction` | `md3e-Toolbar-primaryAction` | Persistent embedded action wrapper, only with primaryAction.                     |
+| `trailing`      | `md3e-Toolbar-trailing`      | Trailing content wrapper, only when provided.                                    |
+| `fab`           | `md3e-Toolbar-fab`           | Existing separate persistent FAB wrapper, only with a FAB.                       |
+
+### ToolbarOverflow
+
+Export: `toolbarOverflowClasses`. [Complete slot and class contract](../slots/toolbar-overflow.md).
+
+| Key                 | Stable class                             | Target and purpose                                                                    |
+| ------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------- |
+| `root`              | `md3e-ToolbarOverflow-root`              | Existing available-space root; native/ref migration target.                           |
+| `action`            | `md3e-ToolbarOverflow-action`            | Each existing measured control wrapper, including retained hidden controls.           |
+| `triggerContainer`  | `md3e-ToolbarOverflow-triggerContainer`  | Existing reserved overflow-button wrapper, inert when no actions overflow.            |
+| `trigger`           | `md3e-ToolbarOverflow-trigger`           | Actual standard IconButton native button, still composed with Menu/Base UI.           |
+| `icon`              | `md3e-ToolbarOverflow-icon`              | Existing default decorative more-icon host; only when the own icon prop is undefined. |
+| `menuItemContainer` | `md3e-ToolbarOverflow-menuItemContainer` | Existing presentation wrapper around each authored overflow menuItem.                 |
+| `portal`            | `md3e-ToolbarOverflow-portal`            | Menu's actual root/portal host.                                                       |
+| `backdrop`          | `md3e-ToolbarOverflow-backdrop`          | Optional actual Menu backdrop when configured.                                        |
+| `positioner`        | `md3e-ToolbarOverflow-positioner`        | Existing Menu anchor/collision positioner.                                            |
+
+<!-- customization-contract:end -->

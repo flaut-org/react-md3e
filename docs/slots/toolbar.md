@@ -112,3 +112,28 @@ handler/ref transport. Real mounted events/refs/focus and dynamic expansion rema
 Full declarations/builds, CSS extraction, production RSC/hydration, actual browser images/geometry,
 normal/reduced intermediate motion, touch, independent QA and unexecuted engines remain UNVERIFIED
 in this component task and are coordinated by the parent.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `toolbarClasses` from the component's public entry or the package root.
+
+| Key             | Stable class                 | Target and purpose                                                               |
+| --------------- | ---------------------------- | -------------------------------------------------------------------------------- |
+| `root`          | `md3e-Toolbar-root`          | Existing outer placement/token scope; the usual native migration and ref target. |
+| `controls`      | `md3e-Toolbar-controls`      | Actual Base UI Toolbar root, or named group for passive keyboard behavior.       |
+| `surface`       | `md3e-Toolbar-surface`       | Existing main action surface.                                                    |
+| `leading`       | `md3e-Toolbar-leading`       | Leading content; also contains children when primaryAction is present.           |
+| `middle`        | `md3e-Toolbar-middle`        | Children region, only without primaryAction and when children are provided.      |
+| `primaryAction` | `md3e-Toolbar-primaryAction` | Persistent embedded action wrapper, only with primaryAction.                     |
+| `trailing`      | `md3e-Toolbar-trailing`      | Trailing content wrapper, only when provided.                                    |
+| `fab`           | `md3e-Toolbar-fab`           | Existing separate persistent FAB wrapper, only with a FAB.                       |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

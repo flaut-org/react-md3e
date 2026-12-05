@@ -57,3 +57,21 @@ Focused source types and SSR/composition checks live under `card-content/tests`.
 inventory and actual outcomes are in `test-results/ui-review/all-slots-2026-12-02/card-content/`.
 CSS extraction, browser layout/visual/input checks, built RSC/hydration and independent QA require
 parent integration evidence and remain UNVERIFIED in this component task.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `cardContentClasses` from the component's public entry or the package root.
+
+| Key    | Stable class            | Target and purpose                                                    |
+| ------ | ----------------------- | --------------------------------------------------------------------- |
+| `root` | `md3e-CardContent-root` | Existing card body wrapper with extracted padding and wrapping styles |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

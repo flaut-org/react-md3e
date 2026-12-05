@@ -160,3 +160,25 @@ Disabled/loading links remove href, expose aria-disabled and leave the tab order
 ButtonLinkProps for the native href shorthand, or ButtonProps<typeof Link> for a routing component.
 
 Current motion token mapping and web adaptation are documented in [Motion](../motion.md).
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Button
+
+Export: `buttonClasses`. [Complete slot and class contract](../slots/button.md).
+
+| Key                | Stable class                   | Target and purpose                                                                                                  |
+| ------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `root`             | `md3e-Button-root`             | Native root props; custom button roots stay composed through Base UI. Existing guarded anchor behavior is retained. |
+| `startIcon`        | `md3e-Button-startIcon`        | Existing decorative startIcon wrapper; rendered only when startIcon is supplied.                                    |
+| `endIcon`          | `md3e-Button-endIcon`          | Existing decorative endIcon wrapper; rendered only when endIcon is supplied.                                        |
+| `loadingIndicator` | `md3e-Button-loadingIndicator` | Existing centered loading wrapper; rendered while loading; retains spinner fallback.                                |
+| `label`            | `md3e-Button-label`            | Library-specific text wrapper preserving MD3 content layout.                                                        |
+
+<!-- customization-contract:end -->

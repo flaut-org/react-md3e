@@ -79,3 +79,25 @@ unchanged. Focused source-import type and isolated source-behavior browser tests
 directory. The isolated browser harness uses existing extracted style output and writes no package
 artifacts. Complete distribution/RSC and independent normal/reduced-motion verification remain part
 of the coordinator's integration checks.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `searchBarClasses` from the component's public entry or the package root.
+
+| Key           | Stable class                 | Target and purpose                                              |
+| ------------- | ---------------------------- | --------------------------------------------------------------- |
+| `root`        | `md3e-SearchBar-root`        | Rounded SearchBar surface and pointer-to-input focus delegation |
+| `input`       | `md3e-SearchBar-input`       | Actual Base UI Input searchbox                                  |
+| `leading`     | `md3e-SearchBar-leading`     | Leading adornment wrapper; absent for leading={null}            |
+| `trailing`    | `md3e-SearchBar-trailing`    | Trailing adornment wrapper when content is present              |
+| `clearButton` | `md3e-SearchBar-clearButton` | Actual clear IconButton native root when clearable              |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

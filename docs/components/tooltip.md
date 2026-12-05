@@ -167,3 +167,27 @@ Figma access, frame/pixel parity, manual screen-reader and other-browser verific
 Tests attach screenshots and assert computed styles; there is no existing whole-tooltip screenshot
 baseline suite. Colocated tests and `/tooltips` / Storybook demonstrate reproducible cases. README
 retains a partial verification status.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Tooltip
+
+Export: `tooltipClasses`. [Complete slot and class contract](../slots/tooltip.md).
+
+| Key        | Stable class            | Target and purpose                                                      |
+| ---------- | ----------------------- | ----------------------------------------------------------------------- |
+| `root`     | `md3e-Tooltip-root`     | Actual portal wrapper; mounts with Base UI presence.                    |
+| `popper`   | `md3e-Tooltip-popper`   | Actual fixed Base UI positioner; retains collision/anchor tracking.     |
+| `tooltip`  | `md3e-Tooltip-tooltip`  | Actual Base UI popup, compiled surface/motion and plain/rich semantics. |
+| `arrow`    | `md3e-Tooltip-arrow`    | Base UI positioned Material caret, rendered only when arrow is true.    |
+| `headline` | `md3e-Tooltip-headline` | Rich-only nonempty headline, used as the default dialog name.           |
+| `body`     | `md3e-Tooltip-body`     | title content in both variants.                                         |
+| `actions`  | `md3e-Tooltip-actions`  | Rich-only nonempty actions.                                             |
+
+<!-- customization-contract:end -->

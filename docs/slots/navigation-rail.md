@@ -76,3 +76,29 @@ Focused source types, SSR and ref/handler/trigger/owner-state/direction checks e
 slot contract. Actual browser geometry/images, intermediate normal/reduced motion, keyboard/touch,
 selection/open/focus lifecycles, CSS extraction, production Next hydration/RSC distribution and
 independent QA are aggregate parent checks, not claims established by source SSR.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `navigationRailClasses` from the component's public entry or the package root.
+
+| Key        | Stable class                   | Target and purpose                                                               |
+| ---------- | ------------------------------ | -------------------------------------------------------------------------------- |
+| `root`     | `md3e-NavigationRail-root`     | Named landmark; own role and family/presentation data markers remain protected.  |
+| `header`   | `md3e-NavigationRail-header`   | Existing optional header wrapper; rendered only when header content is supplied. |
+| `items`    | `md3e-NavigationRail-items`    | Existing destination layout wrapper.                                             |
+| `footer`   | `md3e-NavigationRail-footer`   | Existing optional footer wrapper; rendered only when footer content is supplied. |
+| `portal`   | `md3e-NavigationRail-portal`   | Existing Base UI portal host in modal mode.                                      |
+| `backdrop` | `md3e-NavigationRail-backdrop` | Existing Base UI modal scrim, with the familiar MUI name.                        |
+| `viewport` | `md3e-NavigationRail-viewport` | Existing Base UI clipping/placement viewport in modal mode.                      |
+| `paper`    | `md3e-NavigationRail-paper`    | Existing Base UI Popup/dialog in modal mode, with the familiar MUI surface name. |
+| `content`  | `md3e-NavigationRail-content`  | Existing Base UI Content wrapper around the landmark in modal mode.              |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

@@ -69,3 +69,22 @@ Dated pre-test invariants and focused source type/SSR/composition evidence are u
 forwarding and explicit associations only; client implicit association, live input/ref lifecycle,
 images, intermediate normal/reduced motion, extracted CSS, hydration and independent QA require
 parent integration evidence and remain UNVERIFIED in this component task.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `menuGroupClasses` from the component's public entry or the package root.
+
+| Key     | Stable class           | Target and purpose                                                           |
+| ------- | ---------------------- | ---------------------------------------------------------------------------- |
+| `root`  | `md3e-MenuGroup-root`  | Actual Base UI group enclosing the related menu items                        |
+| `label` | `md3e-MenuGroup-label` | Existing optional group caption, including its private compensated text span |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

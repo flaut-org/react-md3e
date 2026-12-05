@@ -117,3 +117,26 @@ ListItemContentProps remains content-only. Neither adapter adds a public entry o
 MenuCheckboxItem and MenuRadioItem continue through the shared MenuItemControl. Their public slot
 contracts and checked owner-state callbacks are migrated separately. The temporary private native
 bridge in that control preserves their existing native behavior until those migrations remove it.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `menuItemClasses` from the component's public entry or the package root.
+
+| Key              | Stable class                   | Target and purpose                      |
+| ---------------- | ------------------------------ | --------------------------------------- |
+| `root`           | `md3e-MenuItem-root`           | The corresponding semantic native slot. |
+| `content`        | `md3e-MenuItem-content`        | The corresponding semantic native slot. |
+| `leadingIcon`    | `md3e-MenuItem-leadingIcon`    | The corresponding semantic native slot. |
+| `label`          | `md3e-MenuItem-label`          | The corresponding semantic native slot. |
+| `supportingText` | `md3e-MenuItem-supportingText` | The corresponding semantic native slot. |
+| `trailing`       | `md3e-MenuItem-trailing`       | The corresponding semantic native slot. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

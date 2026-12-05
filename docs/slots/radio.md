@@ -91,3 +91,24 @@ Source checks stub class modules and cannot establish CSS extraction, visual/mot
 hydrated ref/keyboard/form behavior. Parent integration owns real browser input, actual images,
 normal/reduced-motion frames, compiled CSS, Next/RSC/hydration, built declarations and independent
 QA; those remain UNVERIFIED until executed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `radioClasses` from the component's public entry or the package root.
+
+| Key         | Stable class           | Target and purpose                                                     |
+| ----------- | ---------------------- | ---------------------------------------------------------------------- |
+| `root`      | `md3e-Radio-root`      | Replacement plus native props or live owner-state callback             |
+| `input`     | `md3e-Radio-input`     | Five supported static settings only; no replacement API in Base UI 1.9 |
+| `indicator` | `md3e-Radio-indicator` | Replacement plus native props or live callback; MD3 extension          |
+| `ripple`    | `md3e-Radio-ripple`    | Replacement plus native props or live callback; MD3 extension          |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

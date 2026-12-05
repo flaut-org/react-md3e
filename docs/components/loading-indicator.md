@@ -156,3 +156,23 @@ loops, resistance to overshooting theme overrides, and rendered contour profiles
 phases. Profile values encode half-pixel radii around the recorded center every two degrees;
 phase offsets align the arbitrary recording start and are not animation parameters.
 Browser coverage is Chromium; Figma parity and velocity-preserving morphing are not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### LoadingIndicator
+
+Export: `loadingIndicatorClasses`. [Complete slot and class contract](../slots/loading-indicator.md).
+
+| Key     | Stable class                  | Target and purpose |
+| ------- | ----------------------------- | ------------------ |
+| `root`  | `md3e-LoadingIndicator-root`  | HTMLSpanElement    |
+| `rotor` | `md3e-LoadingIndicator-rotor` | HTMLSpanElement    |
+| `shape` | `md3e-LoadingIndicator-shape` | HTMLSpanElement    |
+
+<!-- customization-contract:end -->

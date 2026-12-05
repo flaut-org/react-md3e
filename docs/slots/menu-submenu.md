@@ -102,3 +102,29 @@ parity is introduced. Source types and focused browser checks are colocated unde
 Dated pre-test invariants, retained harness/oracle investigations and executed verification live in
 `test-results/ui-review/all-slots-2026-12-02/menu-submenu/`. Fresh CSS extraction, built-package/RSC
 hydration, intermediate motion, other engines and independent QA require parent integration evidence.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `menuSubmenuClasses` from the component's public entry or the package root.
+
+| Key           | Stable class                   | Target and purpose                      |
+| ------------- | ------------------------------ | --------------------------------------- |
+| `root`        | `md3e-MenuSubmenu-root`        | The corresponding semantic native slot. |
+| `backdrop`    | `md3e-MenuSubmenu-backdrop`    | The corresponding semantic native slot. |
+| `positioner`  | `md3e-MenuSubmenu-positioner`  | The corresponding semantic native slot. |
+| `trigger`     | `md3e-MenuSubmenu-trigger`     | The corresponding semantic native slot. |
+| `content`     | `md3e-MenuSubmenu-content`     | The corresponding semantic native slot. |
+| `leadingIcon` | `md3e-MenuSubmenu-leadingIcon` | The corresponding semantic native slot. |
+| `label`       | `md3e-MenuSubmenu-label`       | The corresponding semantic native slot. |
+| `trailing`    | `md3e-MenuSubmenu-trailing`    | The corresponding semantic native slot. |
+| `arrow`       | `md3e-MenuSubmenu-arrow`       | The corresponding semantic native slot. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

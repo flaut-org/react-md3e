@@ -1,5 +1,12 @@
 # Styling contract
 
+The public override API is defined by [CSS customization](customization.md) and
+[ADR 0006](decisions/0006-component-customization.md): semantic class maps, component-token maps,
+and the single `md3e` cascade layer. Component/slot guides list exact classes and targets. Read this
+contract before component CSS changes; generated hashes and diagnostic structural attributes are
+not consumer styling hooks. The [implementation guide](customization-implementation.md) owns the
+component-by-component rollout and shared-file coordination.
+
 Status: requirements accepted; Linaria extraction implemented for all current components, including
 Skeleton, Divider, Tooltip, Collapsible, ButtonGroup, BottomSheet, SideSheet and Snackbar. See
 `decisions/0002-styling-engine.md` for evidence and remaining scope.

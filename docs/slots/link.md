@@ -57,3 +57,21 @@ into the root slot. MD3 typography roles, named colors and separate emphasis fol
 MUI's MD2 aliases, Emotion sx/classes and `.MuiLink-*` contract are absent. No upstream implementation
 code was copied. See [Link](../components/link.md) for Material source provenance, native semantics
 and verification limits.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `linkClasses` from the component's public entry or the package root.
+
+| Key    | Stable class     | Target and purpose                                                           |
+| ------ | ---------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-Link-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

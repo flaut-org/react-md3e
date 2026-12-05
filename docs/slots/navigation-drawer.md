@@ -100,3 +100,29 @@ Manual ref calls demonstrate transport/cleanup, not actual DOM attachment. Paren
 full package exports/declarations, CSS extraction, Next RSC/hydration, real input/focus/touch,
 responsive/RTL geometry, normal/reduced intermediate native-frame motion and viewed browser images.
 Those checks, independent QA, exact Figma parity and unexecuted engines remain UNVERIFIED here.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `navigationDrawerClasses` from the component's public entry or the package root.
+
+| Key        | Stable class                     | Target and purpose                                                           |
+| ---------- | -------------------------------- | ---------------------------------------------------------------------------- |
+| `root`     | `md3e-NavigationDrawer-root`     | Actual named navigation landmark in standard and modal variants.             |
+| `header`   | `md3e-NavigationDrawer-header`   | Existing optional header wrapper, present when header content is supplied.   |
+| `items`    | `md3e-NavigationDrawer-items`    | Existing destination layout wrapper.                                         |
+| `footer`   | `md3e-NavigationDrawer-footer`   | Existing optional footer wrapper, present when footer content is supplied.   |
+| `portal`   | `md3e-NavigationDrawer-portal`   | Actual Base UI portal host in modal mode.                                    |
+| `backdrop` | `md3e-NavigationDrawer-backdrop` | Actual Base UI modal scrim, using the MUI name.                              |
+| `viewport` | `md3e-NavigationDrawer-viewport` | Actual Base UI modal clipping and placement viewport.                        |
+| `paper`    | `md3e-NavigationDrawer-paper`    | Actual Base UI Popup/dialog in modal mode, using the MUI surface name.       |
+| `content`  | `md3e-NavigationDrawer-content`  | Actual Base UI Content wrapper around the navigation landmark in modal mode. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

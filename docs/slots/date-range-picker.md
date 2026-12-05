@@ -131,3 +131,24 @@ focus/ref/reset behavior, live portals/ARIA, pointer/touch/RTL input, intermedia
 motion, hydration, built RSC and independent QA remain UNVERIFIED for the parent integration.
 No baseline images were generated, changed or approved. No shared implementation changes were
 needed; existing DatePicker/DateEntry behavior is reused.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `dateRangePickerClasses` from the component's public entry or the package root.
+
+| Key               | Stable class                           | Target and purpose                      |
+| ----------------- | -------------------------------------- | --------------------------------------- |
+| `textField`       | `md3e-DateRangePicker-textField`       | The corresponding semantic native slot. |
+| `monthNavigation` | `md3e-DateRangePicker-monthNavigation` | The corresponding semantic native slot. |
+| `calendarRoot`    | `md3e-DateRangePicker-calendarRoot`    | The corresponding semantic native slot. |
+| `day`             | `md3e-DateRangePicker-day`             | The corresponding semantic native slot. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

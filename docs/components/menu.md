@@ -242,3 +242,107 @@ and type tests cover keyboard/typeahead, disabled items, cancelable state, nativ
 persistence, nested/RTL menus, pointer paths, viewport scrolling, theme inheritance, dialogs and
 accessibility preferences. Package checks verify extracted CSS dependency closure, client/server
 boundaries and packed declaration consumers. Browser verification is Chromium.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Menu
+
+Export: `menuClasses`. [Complete slot and class contract](../slots/menu.md).
+
+| Key          | Stable class           | Target and purpose                |
+| ------------ | ---------------------- | --------------------------------- |
+| `root`       | `md3e-Menu-root`       | slots.root                        |
+| `positioner` | `md3e-Menu-positioner` | slots.positioner                  |
+| `paper`      | `md3e-Menu-paper`      | slots.paper                       |
+| `list`       | `md3e-Menu-list`       | slots.list                        |
+| `backdrop`   | `md3e-Menu-backdrop`   | slots.backdrop                    |
+| `trigger`    | `md3e-Menu-trigger`    | Existing required trigger element |
+
+### MenuItem
+
+Export: `menuItemClasses`. [Complete slot and class contract](../slots/menu-item.md).
+
+| Key              | Stable class                   | Target and purpose                      |
+| ---------------- | ------------------------------ | --------------------------------------- |
+| `root`           | `md3e-MenuItem-root`           | The corresponding semantic native slot. |
+| `content`        | `md3e-MenuItem-content`        | The corresponding semantic native slot. |
+| `leadingIcon`    | `md3e-MenuItem-leadingIcon`    | The corresponding semantic native slot. |
+| `label`          | `md3e-MenuItem-label`          | The corresponding semantic native slot. |
+| `supportingText` | `md3e-MenuItem-supportingText` | The corresponding semantic native slot. |
+| `trailing`       | `md3e-MenuItem-trailing`       | The corresponding semantic native slot. |
+
+### MenuCheckboxItem
+
+Export: `menuCheckboxItemClasses`. [Complete slot and class contract](../slots/menu-checkbox-item.md).
+
+| Key              | Stable class                           | Target and purpose                      |
+| ---------------- | -------------------------------------- | --------------------------------------- |
+| `root`           | `md3e-MenuCheckboxItem-root`           | The corresponding semantic native slot. |
+| `content`        | `md3e-MenuCheckboxItem-content`        | The corresponding semantic native slot. |
+| `leadingIcon`    | `md3e-MenuCheckboxItem-leadingIcon`    | The corresponding semantic native slot. |
+| `label`          | `md3e-MenuCheckboxItem-label`          | The corresponding semantic native slot. |
+| `supportingText` | `md3e-MenuCheckboxItem-supportingText` | The corresponding semantic native slot. |
+| `trailing`       | `md3e-MenuCheckboxItem-trailing`       | The corresponding semantic native slot. |
+
+### MenuRadioItem
+
+Export: `menuRadioItemClasses`. [Complete slot and class contract](../slots/menu-radio-item.md).
+
+| Key              | Stable class                        | Target and purpose                      |
+| ---------------- | ----------------------------------- | --------------------------------------- |
+| `root`           | `md3e-MenuRadioItem-root`           | The corresponding semantic native slot. |
+| `content`        | `md3e-MenuRadioItem-content`        | The corresponding semantic native slot. |
+| `leadingIcon`    | `md3e-MenuRadioItem-leadingIcon`    | The corresponding semantic native slot. |
+| `label`          | `md3e-MenuRadioItem-label`          | The corresponding semantic native slot. |
+| `supportingText` | `md3e-MenuRadioItem-supportingText` | The corresponding semantic native slot. |
+| `trailing`       | `md3e-MenuRadioItem-trailing`       | The corresponding semantic native slot. |
+
+### MenuRadioGroup
+
+Export: `menuRadioGroupClasses`. [Complete slot and class contract](../slots/menu-radio-group.md).
+
+| Key     | Stable class                | Target and purpose                                                                           |
+| ------- | --------------------------- | -------------------------------------------------------------------------------------------- |
+| `root`  | `md3e-MenuRadioGroup-root`  | The actual Base UI radio-menu group, retaining role="group" and inherited disabled semantics |
+| `label` | `md3e-MenuRadioGroup-label` | The optional Base UI GroupLabel; its existing private text-compensation span remains inside  |
+
+### MenuGroup
+
+Export: `menuGroupClasses`. [Complete slot and class contract](../slots/menu-group.md).
+
+| Key     | Stable class           | Target and purpose                                                           |
+| ------- | ---------------------- | ---------------------------------------------------------------------------- |
+| `root`  | `md3e-MenuGroup-root`  | Actual Base UI group enclosing the related menu items                        |
+| `label` | `md3e-MenuGroup-label` | Existing optional group caption, including its private compensated text span |
+
+### MenuDivider
+
+Export: `menuDividerClasses`. [Complete slot and class contract](../slots/menu-divider.md).
+
+| Key    | Stable class            | Target and purpose                             |
+| ------ | ----------------------- | ---------------------------------------------- |
+| `root` | `md3e-MenuDivider-root` | Actual horizontal separator between menu items |
+
+### MenuSubmenu
+
+Export: `menuSubmenuClasses`. [Complete slot and class contract](../slots/menu-submenu.md).
+
+| Key           | Stable class                   | Target and purpose                      |
+| ------------- | ------------------------------ | --------------------------------------- |
+| `root`        | `md3e-MenuSubmenu-root`        | The corresponding semantic native slot. |
+| `backdrop`    | `md3e-MenuSubmenu-backdrop`    | The corresponding semantic native slot. |
+| `positioner`  | `md3e-MenuSubmenu-positioner`  | The corresponding semantic native slot. |
+| `trigger`     | `md3e-MenuSubmenu-trigger`     | The corresponding semantic native slot. |
+| `content`     | `md3e-MenuSubmenu-content`     | The corresponding semantic native slot. |
+| `leadingIcon` | `md3e-MenuSubmenu-leadingIcon` | The corresponding semantic native slot. |
+| `label`       | `md3e-MenuSubmenu-label`       | The corresponding semantic native slot. |
+| `trailing`    | `md3e-MenuSubmenu-trailing`    | The corresponding semantic native slot. |
+| `arrow`       | `md3e-MenuSubmenu-arrow`       | The corresponding semantic native slot. |
+
+<!-- customization-contract:end -->

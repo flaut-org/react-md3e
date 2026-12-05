@@ -178,3 +178,28 @@ Storybook Components/Slider and the Next `/sliders` fixture demonstrate all vari
 Colocated type, Node and browser checks cover values, validation, forms, controlled state, change
 vetoes, pointer/touch, keyboard, RTL, labels, extracted CSS, RSC/streaming and accessibility preferences.
 Browser verification is Chromium.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Slider
+
+Export: `sliderClasses`. [Complete slot and class contract](../slots/slider.md).
+
+| Key          | Stable class             | Target and purpose                                                                                                                                                                            |
+| ------------ | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`       | `md3e-Slider-root`       | Base UI group wrapper. SliderOwnerState contains resolved variant, size, orientation, disabled, bounds, increments, marks, current values, active thumb index, dragging and value-label mode. |
+| `rail`       | `md3e-Slider-rail`       | Each inactive split-track segment; adds index, part, percentage from/to and active. Standard has one, centered/range have two.                                                                |
+| `track`      | `md3e-Slider-track`      | Selected split-track segment; same segment state as rail.                                                                                                                                     |
+| `thumb`      | `md3e-Slider-thumb`      | Each Base UI thumb target; adds index, scalar value, active, focused and label open.                                                                                                          |
+| `input`      | `md3e-Slider-input`      | Each registered native range input inside its thumb; same state as thumb.                                                                                                                     |
+| `mark`       | `md3e-Slider-mark`       | Step/custom stop dots and Material endpoint dots; adds index, value, active.                                                                                                                  |
+| `markLabel`  | `md3e-Slider-markLabel`  | Each supplied mark's decorative label; adds that mark's index, value, active.                                                                                                                 |
+| `valueLabel` | `md3e-Slider-valueLabel` | Each thumb's formatted value pill, mounted when display is auto/on; same state as thumb.                                                                                                      |
+
+<!-- customization-contract:end -->

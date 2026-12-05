@@ -91,3 +91,24 @@ input precedence and registered strict-root composition. Source SSR checks stub 
 therefore do not prove CSS extraction or visual quality. Parent integration owns real browser input,
 ref lifecycles, normal/reduced-motion frames, images, Next hydration/RSC, built declarations and
 independent QA; those checks remain UNVERIFIED until their actual evidence is recorded.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `checkboxClasses` from the component's public entry or the package root.
+
+| Key         | Stable class              | Target and purpose                                                 |
+| ----------- | ------------------------- | ------------------------------------------------------------------ |
+| `root`      | `md3e-Checkbox-root`      | slots.root; native span props or live owner-state callback         |
+| `input`     | `md3e-Checkbox-input`     | Restricted static slotProps.input; no replacement in Base UI 1.9   |
+| `indicator` | `md3e-Checkbox-indicator` | MD3 extension: slots.indicator; native span props or live callback |
+| `ripple`    | `md3e-Checkbox-ripple`    | MD3 extension: slots.ripple; native span props or live callback    |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

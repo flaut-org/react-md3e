@@ -109,3 +109,26 @@ MenuItem, MenuCheckboxItem and MenuRadioItem share the same content/association 
 Checkable items resolve callbacks inside the Base UI render lifecycle using accepted checked and
 effective disabled state. Explicit callback-chosen root IDs reach the native element while primitive
 focus registration, roles, tab order and checked semantics remain intact.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `menuCheckboxItemClasses` from the component's public entry or the package root.
+
+| Key              | Stable class                           | Target and purpose                      |
+| ---------------- | -------------------------------------- | --------------------------------------- |
+| `root`           | `md3e-MenuCheckboxItem-root`           | The corresponding semantic native slot. |
+| `content`        | `md3e-MenuCheckboxItem-content`        | The corresponding semantic native slot. |
+| `leadingIcon`    | `md3e-MenuCheckboxItem-leadingIcon`    | The corresponding semantic native slot. |
+| `label`          | `md3e-MenuCheckboxItem-label`          | The corresponding semantic native slot. |
+| `supportingText` | `md3e-MenuCheckboxItem-supportingText` | The corresponding semantic native slot. |
+| `trailing`       | `md3e-MenuCheckboxItem-trailing`       | The corresponding semantic native slot. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

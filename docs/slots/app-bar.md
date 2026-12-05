@@ -71,3 +71,25 @@ Focused source type checks and five SSR/composition tests are recorded in
 verify rendering/composition; it does not establish CSS extraction or visual correctness. Final
 built package/RSC/hydration, browser input, responsive/RTL geometry, normal/reduced scroll motion,
 viewed images and independent QA remain UNVERIFIED until parent integration.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `appBarClasses` from the component's public entry or the package root.
+
+| Key              | Stable class                 | Target and purpose                                                             |
+| ---------------- | ---------------------------- | ------------------------------------------------------------------------------ |
+| `root`           | `md3e-AppBar-root`           | Actual app-bar surface, native attributes, class/style, generic events and ref |
+| `navigationIcon` | `md3e-AppBar-navigationIcon` | Existing wrapper around the supplied navigation control                        |
+| `actions`        | `md3e-AppBar-actions`        | Existing wrapper around the supplied action controls                           |
+| `title`          | `md3e-AppBar-title`          | Existing title wrapper when title content is rendered                          |
+| `subtitle`       | `md3e-AppBar-subtitle`       | Existing subtitle wrapper when a subtitle is rendered                          |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

@@ -354,3 +354,71 @@ uses `MotionSchemeKeyTokens.DefaultSpatial` for open and anchored drag settling 
 for close (lines 351–355 in that revision). Those mappings are preserved. The browser-specific
 edge-attachment envelope and registered-property projection are explicitly our web adaptation;
 no claim is made that Material prescribes this CSS mechanism or forbids all spring overshoot.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### NavigationBar
+
+Export: `navigationBarClasses`. [Complete slot and class contract](../slots/navigation-bar.md).
+
+| Key     | Stable class               | Target and purpose                                                                                                  |
+| ------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `root`  | `md3e-NavigationBar-root`  | Actual navigation landmark. Uses the familiar MUI root name; keeps navigation semantics even when replaced.         |
+| `items` | `md3e-NavigationBar-items` | Existing direct child that lays out destinations. An MD3 extension reflecting the actual shared navigation anatomy. |
+
+### NavigationRail
+
+Export: `navigationRailClasses`. [Complete slot and class contract](../slots/navigation-rail.md).
+
+| Key        | Stable class                   | Target and purpose                                                               |
+| ---------- | ------------------------------ | -------------------------------------------------------------------------------- |
+| `root`     | `md3e-NavigationRail-root`     | Named landmark; own role and family/presentation data markers remain protected.  |
+| `header`   | `md3e-NavigationRail-header`   | Existing optional header wrapper; rendered only when header content is supplied. |
+| `items`    | `md3e-NavigationRail-items`    | Existing destination layout wrapper.                                             |
+| `footer`   | `md3e-NavigationRail-footer`   | Existing optional footer wrapper; rendered only when footer content is supplied. |
+| `portal`   | `md3e-NavigationRail-portal`   | Existing Base UI portal host in modal mode.                                      |
+| `backdrop` | `md3e-NavigationRail-backdrop` | Existing Base UI modal scrim, with the familiar MUI name.                        |
+| `viewport` | `md3e-NavigationRail-viewport` | Existing Base UI clipping/placement viewport in modal mode.                      |
+| `paper`    | `md3e-NavigationRail-paper`    | Existing Base UI Popup/dialog in modal mode, with the familiar MUI surface name. |
+| `content`  | `md3e-NavigationRail-content`  | Existing Base UI Content wrapper around the landmark in modal mode.              |
+
+### NavigationDrawer
+
+Export: `navigationDrawerClasses`. [Complete slot and class contract](../slots/navigation-drawer.md).
+
+| Key        | Stable class                     | Target and purpose                                                           |
+| ---------- | -------------------------------- | ---------------------------------------------------------------------------- |
+| `root`     | `md3e-NavigationDrawer-root`     | Actual named navigation landmark in standard and modal variants.             |
+| `header`   | `md3e-NavigationDrawer-header`   | Existing optional header wrapper, present when header content is supplied.   |
+| `items`    | `md3e-NavigationDrawer-items`    | Existing destination layout wrapper.                                         |
+| `footer`   | `md3e-NavigationDrawer-footer`   | Existing optional footer wrapper, present when footer content is supplied.   |
+| `portal`   | `md3e-NavigationDrawer-portal`   | Actual Base UI portal host in modal mode.                                    |
+| `backdrop` | `md3e-NavigationDrawer-backdrop` | Actual Base UI modal scrim, using the MUI name.                              |
+| `viewport` | `md3e-NavigationDrawer-viewport` | Actual Base UI modal clipping and placement viewport.                        |
+| `paper`    | `md3e-NavigationDrawer-paper`    | Actual Base UI Popup/dialog in modal mode, using the MUI surface name.       |
+| `content`  | `md3e-NavigationDrawer-content`  | Actual Base UI Content wrapper around the navigation landmark in modal mode. |
+
+### NavigationItem
+
+Export: `navigationItemClasses`. [Complete slot and class contract](../slots/navigation-item.md).
+
+| Key               | Stable class                          | Target and purpose                                                                      |
+| ----------------- | ------------------------------------- | --------------------------------------------------------------------------------------- |
+| `root`            | `md3e-NavigationItem-root`            | Existing interactive destination, retaining Base UI Button for button behavior.         |
+| `label`           | `md3e-NavigationItem-label`           | Existing inline label wrapper, containing the owned clipping span and destination text. |
+| `surface`         | `md3e-NavigationItem-surface`         | Existing pill/content surface containing indicator, icon, label and badge.              |
+| `indicator`       | `md3e-NavigationItem-indicator`       | Existing decorative current-destination indicator.                                      |
+| `icon`            | `md3e-NavigationItem-icon`            | Existing decorative icon wrapper; selectedIcon/icon content follows current selection.  |
+| `bottomLabel`     | `md3e-NavigationItem-bottomLabel`     | Existing stacked visual label copy, always hidden from assistive technology.            |
+| `badge`           | `md3e-NavigationItem-badge`           | Existing authored status-content wrapper; present only when badge is supplied.          |
+| `ripple`          | `md3e-NavigationItem-ripple`          | Existing decorative ripple host, retaining the internal ripple ref.                     |
+| `focusRing`       | `md3e-NavigationItem-focusRing`       | Existing decorative outer keyboard-focus ring.                                          |
+| `inlineFocusRing` | `md3e-NavigationItem-inlineFocusRing` | Existing decorative inline keyboard-focus ring inside the surface.                      |
+
+<!-- customization-contract:end -->

@@ -75,3 +75,23 @@ The dated pre-test inventory and source evidence are under
 checks use CSS class stubs, so visual geometry, actual focus/form/ref lifecycle, normal/reduced-motion
 intermediate frames, CSS extraction, production hydration/RSC, independent QA, Figma parity and
 unexecuted browsers remain UNVERIFIED until parent integration evidence is available.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `extendedFabClasses` from the component's public entry or the package root.
+
+| Key     | Stable class             | Target and purpose                                                                                              |
+| ------- | ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `root`  | `md3e-ExtendedFab-root`  | Actual Button/Base UI interaction root; native attributes, style/class, handlers and ref                        |
+| `icon`  | `md3e-ExtendedFab-icon`  | Existing leading Button icon wrapper, present only with startIcon; decorative and outside the tab sequence      |
+| `label` | `md3e-ExtendedFab-label` | Existing ExtendedFab label/opacity-transition target; contains owned children and is aria-hidden when collapsed |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

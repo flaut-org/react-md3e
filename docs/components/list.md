@@ -413,3 +413,39 @@ The standalone [Checkbox](checkbox.md) and [Radio/RadioGroup](radio.md) own form
 reuses their decorative indicator without creating form controls. Use [Avatar](avatar.md) in an
 avatar leading slot (`leading={<Avatar>AB</Avatar>}`, `leadingKind="avatar"`); plain text in that slot
 is also wrapped in Avatar. List only reserves the default 40px slot.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### List
+
+Export: `listClasses`. [Complete slot and class contract](../slots/list.md).
+
+| Key    | Stable class     | Target and purpose                                                               |
+| ------ | ---------------- | -------------------------------------------------------------------------------- |
+| `root` | `md3e-List-root` | The list itself; selectable modes retain Base UI ToggleGroup and role="listbox". |
+
+### ListItem
+
+Export: `listItemClasses`. [Complete slot and class contract](../slots/list-item.md).
+
+| Key                  | Stable class                       | Target and purpose                      |
+| -------------------- | ---------------------------------- | --------------------------------------- |
+| `root`               | `md3e-ListItem-root`               | The corresponding semantic native slot. |
+| `action`             | `md3e-ListItem-action`             | The corresponding semantic native slot. |
+| `content`            | `md3e-ListItem-content`            | The corresponding semantic native slot. |
+| `selectionIndicator` | `md3e-ListItem-selectionIndicator` | The corresponding semantic native slot. |
+| `actionRow`          | `md3e-ListItem-actionRow`          | The corresponding semantic native slot. |
+| `leadingAction`      | `md3e-ListItem-leadingAction`      | The corresponding semantic native slot. |
+| `secondaryAction`    | `md3e-ListItem-secondaryAction`    | The corresponding semantic native slot. |
+| `expansionIndicator` | `md3e-ListItem-expansionIndicator` | The corresponding semantic native slot. |
+| `expansionPanel`     | `md3e-ListItem-expansionPanel`     | The corresponding semantic native slot. |
+| `expansionContent`   | `md3e-ListItem-expansionContent`   | The corresponding semantic native slot. |
+| `ripple`             | `md3e-ListItem-ripple`             | The corresponding semantic native slot. |
+
+<!-- customization-contract:end -->

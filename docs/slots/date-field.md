@@ -104,3 +104,24 @@ consumer handler order, ref cleanup and shared multi-input wiring. Source CSS cl
 that smoke bundle, so those results do not verify CSS extraction, browser layout, selection/focus,
 hydration, native reset, intermediate motion or physical keyboards. Final built-package/browser and
 independent QA remain the parent integration owner's checks; unexecuted claims remain UNVERIFIED.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `dateFieldClasses` from the component's public entry or the package root.
+
+| Key           | Stable class                 | Target and purpose                                                                       |
+| ------------- | ---------------------------- | ---------------------------------------------------------------------------------------- |
+| `root`        | `md3e-DateField-root`        | Existing outer DateEntry scope, including its text field and hidden canonical form value |
+| `textField`   | `md3e-DateField-textField`   | Actual field component with owned value, mask, validation and refs                       |
+| `clearButton` | `md3e-DateField-clearButton` | Existing native clear button, when clearable and neither disabled nor readOnly           |
+| `clearIcon`   | `md3e-DateField-clearIcon`   | Existing clear glyph; hidden from assistive technology                                   |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

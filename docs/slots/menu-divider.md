@@ -63,3 +63,21 @@ modules and do not establish fresh CSS extraction. The dated discovery inventory
 under `test-results/ui-review/all-slots-2026-12-02/menu-divider/`. Final browser keyboard/focus,
 actual viewed images, normal/reduced popup integration, hydration, distribution/RSC checks and
 independent QA remain parent integration work and are UNVERIFIED in this component task.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `menuDividerClasses` from the component's public entry or the package root.
+
+| Key    | Stable class            | Target and purpose                             |
+| ------ | ----------------------- | ---------------------------------------------- |
+| `root` | `md3e-MenuDivider-root` | Actual horizontal separator between menu items |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

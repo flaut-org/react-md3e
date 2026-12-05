@@ -95,3 +95,39 @@ Focused source-import type cases and browser cases live in Search's `tests` dire
 browser bundle consumes source behavior with existing extracted style modules and writes no library
 build output. Type/browser verification across the delegated SearchBar migration and independent
 normal/reduced-motion/image review are required before claiming the complete family verified.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `searchClasses` from the component's public entry or the package root.
+
+| Key                | Stable class                   | Target and purpose                                                       |
+| ------------------ | ------------------------------ | ------------------------------------------------------------------------ |
+| `root`             | `md3e-Search-root`             | Persistent enclosing Search layout and generated root id                 |
+| `anchor`           | `md3e-Search-anchor`           | Outer-margin wrapper that hides during expanded-view handoff             |
+| `bar`              | `md3e-Search-bar`              | Persistent SearchBar's native surface                                    |
+| `input`            | `md3e-Search-input`            | Persistent Base UI Input's actual searchbox                              |
+| `clearButton`      | `md3e-Search-clearButton`      | Persistent clear IconButton's native root, when clearable                |
+| `portal`           | `md3e-Search-portal`           | Actual Base UI Dialog portal root                                        |
+| `backdrop`         | `md3e-Search-backdrop`         | Actual Base UI Dialog backdrop                                           |
+| `paper`            | `md3e-Search-paper`            | Actual Base UI Dialog popup, including header/results/status             |
+| `header`           | `md3e-Search-header`           | Expanded header containing its live bar and private inert source picture |
+| `viewBar`          | `md3e-Search-viewBar`          | Expanded SearchBar's native surface                                      |
+| `viewInput`        | `md3e-Search-viewInput`        | Expanded Base UI Input's actual searchbox                                |
+| `viewClearButton`  | `md3e-Search-viewClearButton`  | Expanded clear IconButton's native root, when clearable                  |
+| `backButton`       | `md3e-Search-backButton`       | IconButton root composed with the actual Base UI Dialog Close            |
+| `viewActions`      | `md3e-Search-viewActions`      | Inner measured/fading wrapper for viewTrailing content                   |
+| `results`          | `md3e-Search-results`          | Rounded results surface and its owned busy state                         |
+| `resultsContent`   | `md3e-Search-resultsContent`   | Named, focusable, scrolling results region and arrow-key delegation      |
+| `loadingIndicator` | `md3e-Search-loadingIndicator` | Progressbar rendered while loading                                       |
+| `empty`            | `md3e-Search-empty`            | Fallback when children are absent and loading/empty text is present      |
+| `status`           | `md3e-Search-status`           | Polite, atomic live status                                               |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

@@ -91,3 +91,21 @@ Read on 2026-11-15:
 
 Numeric measurements are adapted to CSS. No upstream component source or SVG icon was copied.
 Figma node parity is not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### IconButton
+
+Export: `iconButtonClasses`. [Complete slot and class contract](../slots/icon-button.md).
+
+| Key    | Stable class           | Target and purpose                                                                                                                      |
+| ------ | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `root` | `md3e-IconButton-root` | Native button props, data attributes, class/style, events, ref, and required accessible name. Replaced with Base UI render composition. |
+
+<!-- customization-contract:end -->

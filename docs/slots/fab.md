@@ -78,3 +78,22 @@ The source runtime smoke uses CSS class stubs and therefore does not establish e
 quality. Browser/form/focus/ref lifecycle, normal/reduced-motion frames, production RSC/hydration,
 automatic CSS loading, independent QA and unexecuted engines remain UNVERIFIED in this component task;
 the parent coordinates aggregate verification.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `fabClasses` from the component's public entry or the package root.
+
+| Key    | Stable class    | Target and purpose                                                                             |
+| ------ | --------------- | ---------------------------------------------------------------------------------------------- |
+| `root` | `md3e-Fab-root` | Actual Button/Base UI interactive root; native attrs, handlers, style/class and ref            |
+| `icon` | `md3e-Fab-icon` | Existing decorative wrapper around children; required icon marker and aria-hidden remain owned |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

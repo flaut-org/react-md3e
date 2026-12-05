@@ -73,3 +73,25 @@ Escape/outside dismissal, default backdrop absence and the real modal dismiss co
 browser fixture bundles source behavior in memory using existing extracted styles; it does not
 establish full distributed-package, cross-browser, motion or Figma parity. Evidence and outstanding
 checks live under `test-results/ui-review/all-slots-2026-12-02/popover/`.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `popoverClasses` from the component's public entry or the package root.
+
+| Key          | Stable class              | Target and purpose                                                                                                                                                              |
+| ------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`       | `md3e-Popover-root`       | Actual theme-inheriting Base UI portal.                                                                                                                                         |
+| `paper`      | `md3e-Popover-paper`      | Actual Base UI popup and the target for previous top-level native props.                                                                                                        |
+| `backdrop`   | `md3e-Popover-backdrop`   | Real Base UI backdrop, mounted only when a replacement or slot props are supplied. Defaults to a transparent fixed viewport overlay; native events and styles are configurable. |
+| `positioner` | `md3e-Popover-positioner` | Existing Base UI positioned wrapper; an extension for this anatomy.                                                                                                             |
+| `dismiss`    | `md3e-Popover-dismiss`    | Existing visually hidden modal fallback close control; present only with modal.                                                                                                 |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

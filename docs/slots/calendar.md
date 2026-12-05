@@ -106,3 +106,27 @@ separate popup/dialog/actions anatomy. Figma parity is **UNVERIFIED**.
 The initial invariant inventory and scoped evidence are under
 `test-results/ui-review/all-slots-2026-12-02/calendar/`. Parent integration owns aggregate builds,
 real-browser/visual/motion checks and independent QA; unexecuted checks remain **UNVERIFIED**.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `calendarClasses` from the component's public entry or the package root.
+
+| Key                       | Stable class                            | Target and purpose                                                                      |
+| ------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------- |
+| `root`                    | `md3e-Calendar-root`                    | Calendar group; native id, dir, ref, classes, styles, events and group accessible name. |
+| `calendarHeader`          | `md3e-Calendar-calendarHeader`          | Existing header wrapper with its calendar-owned heading and controls.                   |
+| `switchViewButton`        | `md3e-Calendar-switchViewButton`        | Heading/view switch through Base UI Button; rendered when multiple views are available. |
+| `switchViewIcon`          | `md3e-Calendar-switchViewIcon`          | Decorative indicator inside the view switch.                                            |
+| `day`                     | `md3e-Calendar-day`                     | Existing semantic day replacement/decorations, including range/preview state.           |
+| `grid`                    | `md3e-Calendar-grid`                    | Day-grid ARIA, including aria-multiselectable; also wraps the active month/year view.   |
+| `viewTransitionContainer` | `md3e-Calendar-viewTransitionContainer` | Existing page viewport; CSS class, transition state and presentation role remain owned. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

@@ -56,3 +56,27 @@ button keyboard semantics and focus behavior even when a forwarding custom compo
 Initial discovery and scoped evidence are recorded under
 `test-results/ui-review/all-slots-2026-12-02/snackbar/`. Browser layout, images, intermediate normal/reduced
 motion, timer/focus behavior, hydration and independent QA require the parent's aggregate verification.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `snackbarClasses` from the component's public entry or the package root.
+
+| Key           | Stable class                | Target and purpose                                                                            |
+| ------------- | --------------------------- | --------------------------------------------------------------------------------------------- |
+| `root`        | `md3e-Snackbar-root`        | MUI's positioning container; retains the actual Base UI Toast.Viewport region.                |
+| `content`     | `md3e-Snackbar-content`     | MUI's visible notification surface; retains the actual Base UI Toast.Root.                    |
+| `message`     | `md3e-Snackbar-message`     | Named for the SnackbarContent message part; retains Toast.Title registration.                 |
+| `action`      | `md3e-Snackbar-action`      | Named for the SnackbarContent action wrapper; contains action and the optional close control. |
+| `portal`      | `md3e-Snackbar-portal`      | Extension for the existing Toast.Portal node.                                                 |
+| `closeButton` | `md3e-Snackbar-closeButton` | Extension for the existing named close action.                                                |
+| `closeIcon`   | `md3e-Snackbar-closeIcon`   | Extension for the close control's decorative icon.                                            |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

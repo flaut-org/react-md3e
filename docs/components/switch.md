@@ -127,3 +127,25 @@ forms/required validation, application reset, inherited RTL and nested standard/
 Colocated type/browser checks cover these contracts, pointer/touch cancellation, keyboard focus,
 server-only/streamed HTML, accessibility, reduced motion and system colors. Browser verification
 uses Chromium.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Switch
+
+Export: `switchClasses`. [Complete slot and class contract](../slots/switch.md).
+
+| Key          | Stable class             | Target and purpose                                                 |
+| ------------ | ------------------------ | ------------------------------------------------------------------ |
+| `root`       | `md3e-Switch-root`       | Visible span / Base UI Switch.Root, the 52×48 switch hit target    |
+| `switchBase` | `md3e-Switch-switchBase` | Moving span containing the ripple and thumb                        |
+| `track`      | `md3e-Switch-track`      | Decorative track span                                              |
+| `thumb`      | `md3e-Switch-thumb`      | Base UI Switch.Thumb rendered as a span                            |
+| `input`      | `md3e-Switch-input`      | Base UI's visually hidden native checkbox, beside the visible root |
+
+<!-- customization-contract:end -->

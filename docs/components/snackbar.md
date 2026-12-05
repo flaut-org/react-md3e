@@ -49,3 +49,27 @@ for actions. Button actions are regular library components, with inversePrimary 
 Precompiled appearance follows inverseSurface/inverseOnSurface, 4px corners, 48px minimum height,
 viewport-safe width, and reduced-motion/forced-colors behavior. The portal body mounts after hydration
 and inherits the CSS theme. Reference: [MD3 Snackbar specs](https://m3.material.io/components/snackbar/specs).
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Snackbar
+
+Export: `snackbarClasses`. [Complete slot and class contract](../slots/snackbar.md).
+
+| Key           | Stable class                | Target and purpose                                                                            |
+| ------------- | --------------------------- | --------------------------------------------------------------------------------------------- |
+| `root`        | `md3e-Snackbar-root`        | MUI's positioning container; retains the actual Base UI Toast.Viewport region.                |
+| `content`     | `md3e-Snackbar-content`     | MUI's visible notification surface; retains the actual Base UI Toast.Root.                    |
+| `message`     | `md3e-Snackbar-message`     | Named for the SnackbarContent message part; retains Toast.Title registration.                 |
+| `action`      | `md3e-Snackbar-action`      | Named for the SnackbarContent action wrapper; contains action and the optional close control. |
+| `portal`      | `md3e-Snackbar-portal`      | Extension for the existing Toast.Portal node.                                                 |
+| `closeButton` | `md3e-Snackbar-closeButton` | Extension for the existing named close action.                                                |
+| `closeIcon`   | `md3e-Snackbar-closeIcon`   | Extension for the close control's decorative icon.                                            |
+
+<!-- customization-contract:end -->

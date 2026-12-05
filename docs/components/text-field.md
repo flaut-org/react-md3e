@@ -112,3 +112,25 @@ Read on 2026-11-15:
 
 This slice has no select mode, JS textarea autosizing/minRows/maxRows, density/legacy size aliases,
 counter, MUI System/sx or complete MUI slot API. Figma visual parity is not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### TextField
+
+Export: `textFieldClasses`. [Complete slot and class contract](../slots/text-field.md).
+
+| Key              | Stable class                    | Target and purpose                                                                                                                               |
+| ---------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `root`           | `md3e-TextField-root`           | Outer field's native attributes, className, style, dir, ref and events.                                                                          |
+| `input`          | `md3e-TextField-input`          | MD3 input container. Native container props/ref and startAdornment/endAdornment; input-component props listed below route to the actual control. |
+| `htmlInput`      | `md3e-TextField-htmlInput`      | Native control attributes, validation constraints, ARIA/data attributes, events and ref.                                                         |
+| `inputLabel`     | `md3e-TextField-inputLabel`     | Label native props/ref plus shrink; the association id and htmlFor remain coherent with the control.                                             |
+| `formHelperText` | `md3e-TextField-formHelperText` | Supporting text native props/ref; its id is included in the control's aria-describedby.                                                          |
+
+<!-- customization-contract:end -->

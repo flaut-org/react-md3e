@@ -62,3 +62,21 @@ Focused source types/SSR/composition checks and the pre-test inventory are recor
 `test-results/ui-review/all-slots-2026-12-02/radio-group/`. Actual browser selection/reset/ref/focus,
 RTL keyboard input, CSS extraction, images, hydration, built RSC and independent QA remain parent
 integration checks; source class stubs do not establish those claims.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `radioGroupClasses` from the component's public entry or the package root.
+
+| Key    | Stable class           | Target and purpose                                                                            |
+| ------ | ---------------------- | --------------------------------------------------------------------------------------------- |
+| `root` | `md3e-RadioGroup-root` | Actual Base UI radio group container, native attributes/events, class/style/ref and direction |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

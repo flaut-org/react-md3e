@@ -90,3 +90,25 @@ Focused source type and in-memory Chromium checks are colocated under `switch/te
 uses existing extracted CSS without rebuilding package artifacts. Broader SSR/hydration, full motion
 recording, cross-browser, physical touch, independent QA and visual baseline review remain separate
 verification requirements.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `switchClasses` from the component's public entry or the package root.
+
+| Key          | Stable class             | Target and purpose                                                 |
+| ------------ | ------------------------ | ------------------------------------------------------------------ |
+| `root`       | `md3e-Switch-root`       | Visible span / Base UI Switch.Root, the 52×48 switch hit target    |
+| `switchBase` | `md3e-Switch-switchBase` | Moving span containing the ripple and thumb                        |
+| `track`      | `md3e-Switch-track`      | Decorative track span                                              |
+| `thumb`      | `md3e-Switch-thumb`      | Base UI Switch.Thumb rendered as a span                            |
+| `input`      | `md3e-Switch-input`      | Base UI's visually hidden native checkbox, beside the visible root |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

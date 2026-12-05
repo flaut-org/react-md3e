@@ -67,3 +67,21 @@ inventory and executed results are under
 `test-results/ui-review/all-slots-2026-12-02/dialog-content/`. Browser geometry, native DOM ref/event
 lifecycles, viewed images, actual CSS extraction, built RSC/streaming/hydration and independent QA
 remain parent integration checks; source SSR success does not establish those claims.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `dialogContentClasses` from the component's public entry or the package root.
+
+| Key    | Stable class              | Target and purpose                                                                                             |
+| ------ | ------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `root` | `md3e-DialogContent-root` | Dialog body container, existing compiled content/scroll styling and native attributes, events, class/style/ref |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

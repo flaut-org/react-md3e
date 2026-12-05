@@ -94,3 +94,28 @@ use existing compiled class constants and do not verify fresh CSS extraction. Po
 actual input/focus/ref lifecycles, forms/touch, normal/reduced intermediate geometry, production
 RSC/hydration, browser images, independent QA, Figma parity and unexecuted engines remain UNVERIFIED
 in this component task; the parent coordinates final integration.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `fabMenuClasses` from the component's public entry or the package root.
+
+| Key          | Stable class              | Target and purpose                      |
+| ------------ | ------------------------- | --------------------------------------- |
+| `root`       | `md3e-FabMenu-root`       | The corresponding semantic native slot. |
+| `fab`        | `md3e-FabMenu-fab`        | The corresponding semantic native slot. |
+| `icons`      | `md3e-FabMenu-icons`      | The corresponding semantic native slot. |
+| `icon`       | `md3e-FabMenu-icon`       | The corresponding semantic native slot. |
+| `openIcon`   | `md3e-FabMenu-openIcon`   | The corresponding semantic native slot. |
+| `portal`     | `md3e-FabMenu-portal`     | The corresponding semantic native slot. |
+| `backdrop`   | `md3e-FabMenu-backdrop`   | The corresponding semantic native slot. |
+| `positioner` | `md3e-FabMenu-positioner` | The corresponding semantic native slot. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

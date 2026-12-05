@@ -70,3 +70,21 @@ cover SSR, structural semantics, all variants/animations, sizing and style mergi
 custom/registered roots, event forwarding and ref cleanup. Browser geometry, native intermediate
 motion, image inspection, hydration and built RSC/CSS validation require the parent's integration
 run and remain UNVERIFIED until that evidence exists. No visual baselines are changed or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `skeletonClasses` from the component's public entry or the package root.
+
+| Key    | Stable class         | Target and purpose                                                           |
+| ------ | -------------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-Skeleton-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

@@ -63,3 +63,22 @@ Focused source types and SSR/handler/ref tests cover the slot contract. Responsi
 keyboard/native-link behavior, selection cancellation, CSS extraction, RSC distribution, motion,
 real-browser image inspection and independent QA are aggregate parent checks; this document does
 not claim them verified from SSR.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `navigationBarClasses` from the component's public entry or the package root.
+
+| Key     | Stable class               | Target and purpose                                                                                                  |
+| ------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `root`  | `md3e-NavigationBar-root`  | Actual navigation landmark. Uses the familiar MUI root name; keeps navigation semantics even when replaced.         |
+| `items` | `md3e-NavigationBar-items` | Existing direct child that lays out destinations. An MD3 extension reflecting the actual shared navigation anatomy. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

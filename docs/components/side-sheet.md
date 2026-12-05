@@ -53,3 +53,32 @@ Snap points, swipe-to-open regions and native platform parity are outside this i
 
 Automated accessibility checks omit Base UI's empty focus guards, which redirect Tab through the
 inline portal; the standard panel's focus entry/exit is covered by keyboard tests.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### SideSheet
+
+Export: `sideSheetClasses`. [Complete slot and class contract](../slots/side-sheet.md).
+
+| Key             | Stable class                   | Target and purpose                                             |
+| --------------- | ------------------------------ | -------------------------------------------------------------- |
+| `root`          | `md3e-SideSheet-root`          | MUI root convention adapted to the existing Base UI host.      |
+| `docked`        | `md3e-SideSheet-docked`        | Standard-only alias of root, using MUI's name.                 |
+| `portal`        | `md3e-SideSheet-portal`        | Modal root alias; separate inner portal host in standard.      |
+| `backdrop`      | `md3e-SideSheet-backdrop`      | Modal scrim; MUI name retained.                                |
+| `viewport`      | `md3e-SideSheet-viewport`      | Existing positioning and gesture container.                    |
+| `paper`         | `md3e-SideSheet-paper`         | Named panel; MUI convention without a dependency on MUI Paper. |
+| `header`        | `md3e-SideSheet-header`        | Present when header content or a close button exists.          |
+| `headerContent` | `md3e-SideSheet-headerContent` | Present when header exists.                                    |
+| `closeButton`   | `md3e-SideSheet-closeButton`   | Present when showCloseButton is true.                          |
+| `closeIcon`     | `md3e-SideSheet-closeIcon`     | Existing glyph with protected hidden/focus semantics.          |
+| `content`       | `md3e-SideSheet-content`       | Scrollable sheet body with component-owned children.           |
+| `actions`       | `md3e-SideSheet-actions`       | Present when actions exists.                                   |
+
+<!-- customization-contract:end -->

@@ -87,3 +87,23 @@ Focused source type/SSR/event/ref verification is recorded under
 `test-results/ui-review/all-slots-2026-12-02/avatar/`. Browser image lifecycle, image inspection,
 cross-browser, full distribution/RSC checks and independent QA are coordinated by the parent and
 remain UNVERIFIED until executed. No visual baseline has been updated or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `avatarClasses` from the component's public entry or the package root.
+
+| Key        | Stable class           | Target and purpose                                                                                                                                                                                                                                         |
+| ---------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`     | `md3e-Avatar-root`     | Whole avatar: id, dir, raw ARIA, className, style, native events and root ref. Own alt supplies its accessible name unless root ARIA supplies one.                                                                                                         |
+| `img`      | `md3e-Avatar-img`      | Actual Base UI image, mounted in server HTML when own src or srcSet is present. Accepts loading, sizes, decoding, native load/error callbacks and image ref.                                                                                               |
+| `fallback` | `md3e-Avatar-fallback` | Base UI fallback containing children, the first Unicode code point of trimmed alt or the existing person icon. Without an image, default content remains directly inside the root; explicitly configuring this slot adds its requested fallback container. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

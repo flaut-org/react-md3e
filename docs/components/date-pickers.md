@@ -254,3 +254,59 @@ streaming, light/dark, localization and accessibility. Storybook has separate gr
 components and keeps standalone Calendar/RangeCalendar examples. Screenshot artifacts check local
 layout only. Figma access/parity, other browser engines, physical touch keyboards and exhaustive
 assistive-technology combinations remain unverified.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### DateField
+
+Export: `dateFieldClasses`. [Complete slot and class contract](../slots/date-field.md).
+
+| Key           | Stable class                 | Target and purpose                                                                       |
+| ------------- | ---------------------------- | ---------------------------------------------------------------------------------------- |
+| `root`        | `md3e-DateField-root`        | Existing outer DateEntry scope, including its text field and hidden canonical form value |
+| `textField`   | `md3e-DateField-textField`   | Actual field component with owned value, mask, validation and refs                       |
+| `clearButton` | `md3e-DateField-clearButton` | Existing native clear button, when clearable and neither disabled nor readOnly           |
+| `clearIcon`   | `md3e-DateField-clearIcon`   | Existing clear glyph; hidden from assistive technology                                   |
+
+### DateRangeField
+
+Export: `dateRangeFieldClasses`. [Complete slot and class contract](../slots/date-range-field.md).
+
+| Key           | Stable class                      | Target and purpose                                                                   |
+| ------------- | --------------------------------- | ------------------------------------------------------------------------------------ |
+| `root`        | `md3e-DateRangeField-root`        | Existing shared DateEntry scope around the text field(s) and canonical hidden values |
+| `textField`   | `md3e-DateRangeField-textField`   | One logical field in single-input mode, two in multi-input mode                      |
+| `clearButton` | `md3e-DateRangeField-clearButton` | Existing button that clears the entire range, when clearable and editable            |
+| `clearIcon`   | `md3e-DateRangeField-clearIcon`   | Existing decorative clear glyph                                                      |
+
+### DatePicker
+
+Export: `datePickerClasses`. [Complete slot and class contract](../slots/date-picker.md).
+
+| Key            | Stable class                   | Target and purpose                      |
+| -------------- | ------------------------------ | --------------------------------------- |
+| `textField`    | `md3e-DatePicker-textField`    | The corresponding semantic native slot. |
+| `popper`       | `md3e-DatePicker-popper`       | The corresponding semantic native slot. |
+| `dialog`       | `md3e-DatePicker-dialog`       | The corresponding semantic native slot. |
+| `toolbar`      | `md3e-DatePicker-toolbar`      | The corresponding semantic native slot. |
+| `actionBar`    | `md3e-DatePicker-actionBar`    | The corresponding semantic native slot. |
+| `calendarRoot` | `md3e-DatePicker-calendarRoot` | The corresponding semantic native slot. |
+
+### DateRangePicker
+
+Export: `dateRangePickerClasses`. [Complete slot and class contract](../slots/date-range-picker.md).
+
+| Key               | Stable class                           | Target and purpose                      |
+| ----------------- | -------------------------------------- | --------------------------------------- |
+| `textField`       | `md3e-DateRangePicker-textField`       | The corresponding semantic native slot. |
+| `monthNavigation` | `md3e-DateRangePicker-monthNavigation` | The corresponding semantic native slot. |
+| `calendarRoot`    | `md3e-DateRangePicker-calendarRoot`    | The corresponding semantic native slot. |
+| `day`             | `md3e-DateRangePicker-day`             | The corresponding semantic native slot. |
+
+<!-- customization-contract:end -->

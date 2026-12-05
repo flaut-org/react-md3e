@@ -96,3 +96,27 @@ protected semantics, registered roots, static IDs, click/focus cancellation and 
 The runtime harness uses existing class strings, not fresh CSS extraction. Actual DOM attachment,
 keyboard/scroll/RTL behavior, measured geometry, viewed images, normal/reduced intermediate motion,
 compiled CSS, production RSC/hydration and independent QA remain UNVERIFIED for parent integration.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `tabClasses` from the component's public entry or the package root.
+
+| Key         | Stable class         | Target and purpose                                                   |
+| ----------- | -------------------- | -------------------------------------------------------------------- |
+| `root`      | `md3e-Tab-root`      | The actual Base UI Tab and destination for former native props       |
+| `content`   | `md3e-Tab-content`   | The existing content wrapper used for label measurement              |
+| `icon`      | `md3e-Tab-icon`      | The optional, decorative wrapper around icon                         |
+| `label`     | `md3e-Tab-label`     | The optional, measured wrapper around label ?? children              |
+| `badge`     | `md3e-Tab-badge`     | The optional wrapper around badge                                    |
+| `ripple`    | `md3e-Tab-ripple`    | The existing ripple surface, preserving the internal interaction ref |
+| `focusRing` | `md3e-Tab-focusRing` | The existing keyboard focus ring                                     |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

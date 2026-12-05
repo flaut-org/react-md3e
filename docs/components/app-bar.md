@@ -263,3 +263,25 @@ wrapped RTL labels, resize, reduced motion, forced colors, accessibility, server
 Search app-bar transitions share Search's measured, opaque header handoff. They do not replace the
 bar with a fading popup: only the results fade. Pointer dismissal releases editing focus; keyboard
 return reactivates search on input or Enter. See [Search motion and keyboard behavior](search.md).
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### AppBar
+
+Export: `appBarClasses`. [Complete slot and class contract](../slots/app-bar.md).
+
+| Key              | Stable class                 | Target and purpose                                                             |
+| ---------------- | ---------------------------- | ------------------------------------------------------------------------------ |
+| `root`           | `md3e-AppBar-root`           | Actual app-bar surface, native attributes, class/style, generic events and ref |
+| `navigationIcon` | `md3e-AppBar-navigationIcon` | Existing wrapper around the supplied navigation control                        |
+| `actions`        | `md3e-AppBar-actions`        | Existing wrapper around the supplied action controls                           |
+| `title`          | `md3e-AppBar-title`          | Existing title wrapper when title content is rendered                          |
+| `subtitle`       | `md3e-AppBar-subtitle`       | Existing subtitle wrapper when a subtitle is rendered                          |
+
+<!-- customization-contract:end -->

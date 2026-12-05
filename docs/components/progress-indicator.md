@@ -176,3 +176,26 @@ declarations and distribution. Linear regression checks compare both segment edg
 native browser samples from MUI, trace three cycles for backward movement/visible stops and
 resets, and rasterize the actual track masks at multiple widths and overlapping phases.
 Browser coverage is currently Chromium.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### ProgressIndicator
+
+Export: `progressIndicatorClasses`. [Complete slot and class contract](../slots/progress-indicator.md).
+
+| Key             | Stable class                           | Target and purpose                                                          |
+| --------------- | -------------------------------------- | --------------------------------------------------------------------------- |
+| `root`          | `md3e-ProgressIndicator-root`          | Outer progressbar and width/diameter scope, both geometries.                |
+| `svg`           | `md3e-ProgressIndicator-svg`           | Existing decorative drawing surface, both geometries.                       |
+| `track`         | `md3e-ProgressIndicator-track`         | Remaining linear rectangle or circular path.                                |
+| `circle`        | `md3e-ProgressIndicator-circle`        | Active circular contour, circular only.                                     |
+| `orbit`         | `md3e-ProgressIndicator-orbit`         | Existing coupled circular track/active-path group, circular only.           |
+| `stopIndicator` | `md3e-ProgressIndicator-stopIndicator` | Existing linear completion marker; CSS hides it in unknown/complete states. |
+
+<!-- customization-contract:end -->

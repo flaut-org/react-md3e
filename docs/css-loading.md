@@ -35,6 +35,14 @@ server/build utility, which imports no CSS.
 
 ## Dependencies and ordering
 
+All extracted library rules belong to the named `md3e` cascade layer, including automatically
+imported private assets and compatibility/aggregate CSS entries. Declare
+`@layer reset, md3e, app;` in application CSS before styles can stream. Broad resets belong below
+the library in `reset`; intentional overrides belong in `app` or stay unlayered. This guarantees
+ordinary application-class precedence over library states without depending on chunk order or
+generated selector weight. See [CSS customization](customization.md) for inline styles, transition
+origins, important declarations and coupled token geometry.
+
 Vite 7 and Linaria/WyW continue to extract private per-module assets with `cssCodeSplit: true` and
 `preserveModules: true`. The existing `componentCss()` build plugin reads the final
 `viteMetadata.importedCss` after Vite removes pure CSS chunks. It generates ordinary static imports
@@ -60,11 +68,12 @@ inserted after the directive prologue; existing source-map columns and source de
 The emitted maps and their Node equivalents are checked against each other at original source
 locations. Repeated Vite consumer builds check deterministic assets and CSS order.
 
-Custom `themeToCss` output should follow the default scope in the cascade. Prefer a distinct custom
-class such as `.brand-theme` through `ThemeProvider slotProps.root.className` (or a more specific selector) instead of depending on
-framework chunk order for equal-specificity overrides. Application-authored component overrides
-likewise need deliberate specificity/layer ordering. No runtime rules, registry, style insertion,
-DOM styling engine or extra hydration is introduced.
+Custom `themeToCss` output should be placed in the application layer or left unlayered. A distinct
+custom class such as `.brand-theme` through `ThemeProvider slotProps.root.className` can override
+the default scope without a more specific selector. An explicit inline `theme` supplies inline
+system tokens, so change that theme through `createTheme` rather than expecting a class to beat
+inline declarations. Component tokens remain independently overridable. No runtime rules, registry,
+style insertion, DOM styling engine or extra hydration is introduced.
 
 ## Next.js Webpack root imports
 

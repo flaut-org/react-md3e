@@ -110,3 +110,22 @@ Components/Badge stories cover small/large badges, counts, zero, text, standalon
 composition and RTL. The `/badges` Next fixture adds controlled updates, refs and nested light/dark
 themes; `/streaming` includes a request-time badge. Colocated tests cover public types, formatting,
 server markup, RTL placement, interaction preservation, motion preferences and accessibility.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Badge
+
+Export: `badgeClasses`. [Complete slot and class contract](../slots/badge.md).
+
+| Key     | Stable class       | Target and purpose                                              |
+| ------- | ------------------ | --------------------------------------------------------------- |
+| `root`  | `md3e-Badge-root`  | Badge places anchor children before the indicator.              |
+| `badge` | `md3e-Badge-badge` | Badge derives the visible label from count/content and variant. |
+
+<!-- customization-contract:end -->

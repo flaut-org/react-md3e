@@ -264,3 +264,48 @@ validation, leap/DST/zone boundaries, ISO and Temporal values, locale weeks, sel
 focus, range composition/dragging, motion, reduced motion, forced colors, server HTML, refs and
 accessibility. Package validation checks the CSS dependency closure and preserved client boundaries.
 Browser verification is Chromium; other engines and assistive-technology combinations remain unverified.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Calendar
+
+Export: `calendarClasses`. [Complete slot and class contract](../slots/calendar.md).
+
+| Key                       | Stable class                            | Target and purpose                                                                      |
+| ------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------- |
+| `root`                    | `md3e-Calendar-root`                    | Calendar group; native id, dir, ref, classes, styles, events and group accessible name. |
+| `calendarHeader`          | `md3e-Calendar-calendarHeader`          | Existing header wrapper with its calendar-owned heading and controls.                   |
+| `switchViewButton`        | `md3e-Calendar-switchViewButton`        | Heading/view switch through Base UI Button; rendered when multiple views are available. |
+| `switchViewIcon`          | `md3e-Calendar-switchViewIcon`          | Decorative indicator inside the view switch.                                            |
+| `day`                     | `md3e-Calendar-day`                     | Existing semantic day replacement/decorations, including range/preview state.           |
+| `grid`                    | `md3e-Calendar-grid`                    | Day-grid ARIA, including aria-multiselectable; also wraps the active month/year view.   |
+| `viewTransitionContainer` | `md3e-Calendar-viewTransitionContainer` | Existing page viewport; CSS class, transition state and presentation role remain owned. |
+
+### CalendarDay
+
+Export: `calendarDayClasses`. [Complete slot and class contract](../slots/calendar-day.md).
+
+| Key    | Stable class            | Target and purpose                                                  |
+| ------ | ----------------------- | ------------------------------------------------------------------- |
+| `root` | `md3e-CalendarDay-root` | Native attributes, ARIA, id, dir, className, style, events and ref. |
+
+### RangeCalendar
+
+Export: `rangeCalendarClasses`. [Complete slot and class contract](../slots/range-calendar.md).
+
+| Key                       | Stable class                                 | Target and purpose                                                                              |
+| ------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `root`                    | `md3e-RangeCalendar-root`                    | The single outer range group; native id, dir, ref, classes, styles, events and accessible name. |
+| `monthContainer`          | `md3e-RangeCalendar-monthContainer`          | Each Calendar panel root, without adding a wrapper around its header/grid.                      |
+| `calendarHeader`          | `md3e-RangeCalendar-calendarHeader`          | Each panel's existing header wrapper and calendar-owned navigation/heading.                     |
+| `day`                     | `md3e-RangeCalendar-day`                     | Existing semantic day replacement/decorations, localized children and range/preview flags.      |
+| `grid`                    | `md3e-RangeCalendar-grid`                    | Each day grid, with its heading association and range-owned aria-multiselectable.               |
+| `viewTransitionContainer` | `md3e-RangeCalendar-viewTransitionContainer` | Each existing page viewport, preserving transition classes/data and presentation role.          |
+
+<!-- customization-contract:end -->

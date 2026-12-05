@@ -222,3 +222,37 @@ Chromium animation/opacity/bounding-rectangle samples in both themes and schemes
 entry, Escape/close-action/outside/focus-out exit, native intermediate poses, anchored geometry,
 interruption/repetition, retained values and reduced-motion compact RTL. These checks do not claim
 physical velocity preservation or untested-browser/Figma parity.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Popover
+
+Export: `popoverClasses`. [Complete slot and class contract](../slots/popover.md).
+
+| Key          | Stable class              | Target and purpose                                                                                                                                                              |
+| ------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`       | `md3e-Popover-root`       | Actual theme-inheriting Base UI portal.                                                                                                                                         |
+| `paper`      | `md3e-Popover-paper`      | Actual Base UI popup and the target for previous top-level native props.                                                                                                        |
+| `backdrop`   | `md3e-Popover-backdrop`   | Real Base UI backdrop, mounted only when a replacement or slot props are supplied. Defaults to a transparent fixed viewport overlay; native events and styles are configurable. |
+| `positioner` | `md3e-Popover-positioner` | Existing Base UI positioned wrapper; an extension for this anatomy.                                                                                                             |
+| `dismiss`    | `md3e-Popover-dismiss`    | Existing visually hidden modal fallback close control; present only with modal.                                                                                                 |
+
+### PopoverClose
+
+Export: `popoverCloseClasses`. [Complete slot and class contract](../slots/popover-close.md).
+
+| Key                | Stable class                         | Target and purpose                                                        |
+| ------------------ | ------------------------------------ | ------------------------------------------------------------------------- |
+| `root`             | `md3e-PopoverClose-root`             | Actual native close control, composed with Base UI Close and Button       |
+| `startIcon`        | `md3e-PopoverClose-startIcon`        | Existing decorative leading wrapper, when startIcon is supplied           |
+| `endIcon`          | `md3e-PopoverClose-endIcon`          | Existing decorative trailing wrapper, when endIcon is supplied            |
+| `label`            | `md3e-PopoverClose-label`            | Existing MD3 content wrapper; an extension beyond MUI's formal Button API |
+| `loadingIndicator` | `md3e-PopoverClose-loadingIndicator` | Existing centered loading wrapper and fallback, while loading             |
+
+<!-- customization-contract:end -->

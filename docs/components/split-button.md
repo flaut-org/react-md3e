@@ -121,3 +121,30 @@ Initial focus can arrive while popup geometry is still changing. The Storybook C
 baseline after the story is visible and excludes only Storybook's asynchronous
 `#storybook-highlights-menu` inspector stylesheet. It compares the remaining style contents, so
 component style insertion or changes still fail the check.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### SplitButton
+
+Export: `splitButtonClasses`. [Complete slot and class contract](../slots/split-button.md).
+
+| Key                | Stable class                        | Target and purpose                      |
+| ------------------ | ----------------------------------- | --------------------------------------- |
+| `root`             | `md3e-SplitButton-root`             | The corresponding semantic native slot. |
+| `button`           | `md3e-SplitButton-button`           | The corresponding semantic native slot. |
+| `menuButton`       | `md3e-SplitButton-menuButton`       | The corresponding semantic native slot. |
+| `icon`             | `md3e-SplitButton-icon`             | The corresponding semantic native slot. |
+| `startIcon`        | `md3e-SplitButton-startIcon`        | The corresponding semantic native slot. |
+| `label`            | `md3e-SplitButton-label`            | The corresponding semantic native slot. |
+| `loadingIndicator` | `md3e-SplitButton-loadingIndicator` | The corresponding semantic native slot. |
+| `portal`           | `md3e-SplitButton-portal`           | The corresponding semantic native slot. |
+| `backdrop`         | `md3e-SplitButton-backdrop`         | The corresponding semantic native slot. |
+| `positioner`       | `md3e-SplitButton-positioner`       | The corresponding semantic native slot. |
+
+<!-- customization-contract:end -->

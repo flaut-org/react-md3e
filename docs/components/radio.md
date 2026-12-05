@@ -91,3 +91,32 @@ names, Storybook, pre-hydration and streaming output. Checkbox's form test also 
 
 Wrapping-label names are synchronized by Base UI during hydration. Supply explicit aria-label or
 aria-labelledby when the custom control must already have its accessible name in server-only HTML.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Radio
+
+Export: `radioClasses`. [Complete slot and class contract](../slots/radio.md).
+
+| Key         | Stable class           | Target and purpose                                                     |
+| ----------- | ---------------------- | ---------------------------------------------------------------------- |
+| `root`      | `md3e-Radio-root`      | Replacement plus native props or live owner-state callback             |
+| `input`     | `md3e-Radio-input`     | Five supported static settings only; no replacement API in Base UI 1.9 |
+| `indicator` | `md3e-Radio-indicator` | Replacement plus native props or live callback; MD3 extension          |
+| `ripple`    | `md3e-Radio-ripple`    | Replacement plus native props or live callback; MD3 extension          |
+
+### RadioGroup
+
+Export: `radioGroupClasses`. [Complete slot and class contract](../slots/radio-group.md).
+
+| Key    | Stable class           | Target and purpose                                                                            |
+| ------ | ---------------------- | --------------------------------------------------------------------------------------------- |
+| `root` | `md3e-RadioGroup-root` | Actual Base UI radio group container, native attributes/events, class/style/ref and direction |
+
+<!-- customization-contract:end -->

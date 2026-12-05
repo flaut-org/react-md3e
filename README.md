@@ -41,6 +41,21 @@ className, style and ref belong in a native slot, usually `slotProps.root`. The
 [slot guide](docs/slots/README.md) lists each component's parts, native prop targets and Material UI
 compatibility differences.
 
+## CSS customization
+
+Use component tokens for design changes, exported semantic class maps for nested parts, and
+`slotProps.<part>.className` for local overrides. For example, `/text-field` exports
+`textFieldClasses.inputLabel` (`md3e-TextField-inputLabel`) and `textFieldTokens.labelFontSize`
+(`--md-comp-text-field-label-font-size`). Component guides enumerate every class and its target.
+Generated Linaria hashes and diagnostic data attributes are not the styling API.
+
+Library CSS lives in `@layer md3e`. Declare `@layer reset, md3e, app;` before styles load, place broad
+resets in `reset`, and application overrides in `app` (or leave intentional overrides unlayered).
+An ordinary consumer class then overrides library state styles without selector repetition or
+`!important`. Tokens and classes are plain constants; no runtime CSS engine or client theme context
+is required. See [the complete customization contract](docs/customization.md) and
+[component class reference](docs/customization-classes.md).
+
 ## Component support
 
 Coverage follows Google's [Material 3 component catalog](https://m3.material.io/components), including

@@ -100,3 +100,37 @@ aliases, density presets, vertical layouts or Expressive size variants on this b
 
 The Next fixture `/segmented-buttons`, Storybook Components/SegmentedButton and colocated browser/type
 tests cover the public contract. Browser evidence is Chromium only.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### SegmentedButton
+
+Export: `segmentedButtonClasses`. [Complete slot and class contract](../slots/segmented-button.md).
+
+| Key    | Stable class                | Target and purpose                                                                             |
+| ------ | --------------------------- | ---------------------------------------------------------------------------------------------- |
+| `root` | `md3e-SegmentedButton-root` | Actual Base UI ToggleGroup root; native attributes, handlers, class, style, direction and ref. |
+
+### ButtonSegment
+
+Export: `buttonSegmentClasses`. [Complete slot and class contract](../slots/button-segment.md).
+
+| Key             | Stable class                       | Target and purpose                                                                           |
+| --------------- | ---------------------------------- | -------------------------------------------------------------------------------------------- |
+| `root`          | `md3e-ButtonSegment-root`          | Actual Base UI Toggle button, with radio/checkbox semantics.                                 |
+| `container`     | `md3e-ButtonSegment-container`     | Existing 40px visual surface inside the 48px interaction target.                             |
+| `ripple`        | `md3e-ButtonSegment-ripple`        | Existing decorative press-feedback surface, sibling of content.                              |
+| `content`       | `md3e-ButtonSegment-content`       | Existing layout wrapper for icon container and label/icon.                                   |
+| `iconContainer` | `md3e-ButtonSegment-iconContainer` | Existing decorative selection/leading-icon stack, when the indicator or leading icon exists. |
+| `selectedIcon`  | `md3e-ButtonSegment-selectedIcon`  | Existing group-selectedIcon/checkmark wrapper, unless hideSelectionIndicator.                |
+| `icon`          | `md3e-ButtonSegment-icon`          | Existing leading-icon wrapper, or icon-only identifying wrapper.                             |
+| `label`         | `md3e-ButtonSegment-label`         | Existing text-content wrapper, when children are supplied.                                   |
+| `input`         | `md3e-ButtonSegment-input`         | Existing hidden successful form value, only when group name is supplied.                     |
+
+<!-- customization-contract:end -->

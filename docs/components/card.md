@@ -160,3 +160,54 @@ Read on 2026-11-15:
 
 No MUI/AndroidX Card implementation source was copied. Shadow rendering and composition APIs are
 web adaptations; Shape's separate derived geometry has its own Apache-2.0 provenance.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Card
+
+Export: `cardClasses`. [Complete slot and class contract](../slots/card.md).
+
+| Key    | Stable class     | Target and purpose                                                           |
+| ------ | ---------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-Card-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+### CardContent
+
+Export: `cardContentClasses`. [Complete slot and class contract](../slots/card-content.md).
+
+| Key    | Stable class            | Target and purpose                                                    |
+| ------ | ----------------------- | --------------------------------------------------------------------- |
+| `root` | `md3e-CardContent-root` | Existing card body wrapper with extracted padding and wrapping styles |
+
+### CardActions
+
+Export: `cardActionsClasses`. [Complete slot and class contract](../slots/card-actions.md).
+
+| Key    | Stable class            | Target and purpose                                                |
+| ------ | ----------------------- | ----------------------------------------------------------------- |
+| `root` | `md3e-CardActions-root` | Passive wrapping action container; children remain owner-rendered |
+
+### CardMedia
+
+Export: `cardMediaClasses`. [Complete slot and class contract](../slots/card-media.md).
+
+| Key    | Stable class          | Target and purpose                                                           |
+| ------ | --------------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-CardMedia-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+### CardActionArea
+
+Export: `cardActionAreaClasses`. [Complete slot and class contract](../slots/card-action-area.md).
+
+| Key      | Stable class                 | Target and purpose                                   |
+| -------- | ---------------------------- | ---------------------------------------------------- |
+| `root`   | `md3e-CardActionArea-root`   | The actual primary action; no extra host wrapper     |
+| `ripple` | `md3e-CardActionArea-ripple` | Existing decorative ripple surface inside the action |
+
+<!-- customization-contract:end -->

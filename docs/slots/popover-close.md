@@ -73,3 +73,25 @@ activation, focus restoration, controlled parent behavior, normal/reduced interm
 production hydration/RSC, CSS loading, accessibility scans, images and independent QA remain
 UNVERIFIED for parent integration. The dated invariant inventory and executed evidence are under
 `test-results/ui-review/all-slots-2026-12-02/popover-close/`.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `popoverCloseClasses` from the component's public entry or the package root.
+
+| Key                | Stable class                         | Target and purpose                                                        |
+| ------------------ | ------------------------------------ | ------------------------------------------------------------------------- |
+| `root`             | `md3e-PopoverClose-root`             | Actual native close control, composed with Base UI Close and Button       |
+| `startIcon`        | `md3e-PopoverClose-startIcon`        | Existing decorative leading wrapper, when startIcon is supplied           |
+| `endIcon`          | `md3e-PopoverClose-endIcon`          | Existing decorative trailing wrapper, when endIcon is supplied            |
+| `label`            | `md3e-PopoverClose-label`            | Existing MD3 content wrapper; an extension beyond MUI's formal Button API |
+| `loadingIndicator` | `md3e-PopoverClose-loadingIndicator` | Existing centered loading wrapper and fallback, while loading             |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

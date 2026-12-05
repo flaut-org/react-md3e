@@ -85,3 +85,25 @@ Default DOM layout, extracted CSS, label motion, forced colors and existing clie
 preserved. No styling runtime, observer, context or additional client entry is introduced. The new
 `Components/TextField slots` stories exercise all five replacements, callback owner state, legacy
 alias precedence, event counts, native constraints, refs/unmount cleanup, multiline and RTL.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `textFieldClasses` from the component's public entry or the package root.
+
+| Key              | Stable class                    | Target and purpose                                                                                                                               |
+| ---------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `root`           | `md3e-TextField-root`           | Outer field's native attributes, className, style, dir, ref and events.                                                                          |
+| `input`          | `md3e-TextField-input`          | MD3 input container. Native container props/ref and startAdornment/endAdornment; input-component props listed below route to the actual control. |
+| `htmlInput`      | `md3e-TextField-htmlInput`      | Native control attributes, validation constraints, ARIA/data attributes, events and ref.                                                         |
+| `inputLabel`     | `md3e-TextField-inputLabel`     | Label native props/ref plus shrink; the association id and htmlFor remain coherent with the control.                                             |
+| `formHelperText` | `md3e-TextField-formHelperText` | Supporting text native props/ref; its id is included in the control's aria-describedby.                                                          |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

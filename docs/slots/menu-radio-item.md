@@ -98,3 +98,26 @@ Source type checks and focused browser evidence do not establish fresh CSS extra
 package/RSC/hydration behavior, other browser engines, assistive technologies, physical devices,
 normal-motion intermediate geometry or independent QA. Those checks remain parent integration work;
 no Figma parity or visual-baseline approval is claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `menuRadioItemClasses` from the component's public entry or the package root.
+
+| Key              | Stable class                        | Target and purpose                      |
+| ---------------- | ----------------------------------- | --------------------------------------- |
+| `root`           | `md3e-MenuRadioItem-root`           | The corresponding semantic native slot. |
+| `content`        | `md3e-MenuRadioItem-content`        | The corresponding semantic native slot. |
+| `leadingIcon`    | `md3e-MenuRadioItem-leadingIcon`    | The corresponding semantic native slot. |
+| `label`          | `md3e-MenuRadioItem-label`          | The corresponding semantic native slot. |
+| `supportingText` | `md3e-MenuRadioItem-supportingText` | The corresponding semantic native slot. |
+| `trailing`       | `md3e-MenuRadioItem-trailing`       | The corresponding semantic native slot. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

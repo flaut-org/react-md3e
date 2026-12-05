@@ -106,3 +106,21 @@ documented library choices consistent with its existing controls.
 The pre-test inventory and actual evidence are retained under
 `test-results/ui-review/link-2026-12-04`. Unexecuted browsers, physical devices, assistive technology
 and Figma comparison remain UNVERIFIED. No visual baseline is created or approved by this change.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Link
+
+Export: `linkClasses`. [Complete slot and class contract](../slots/link.md).
+
+| Key    | Stable class     | Target and purpose                                                           |
+| ------ | ---------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-Link-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+<!-- customization-contract:end -->

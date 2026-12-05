@@ -78,3 +78,22 @@ Focused source type/SSR/composition evidence and the pre-test inventory are reco
 `test-results/ui-review/all-slots-2026-12-02/card-action-area/`. Actual browser focus/forms/refs,
 intermediate normal/reduced motion, themed/RTL images, fresh CSS extraction, built RSC/hydration
 and independent QA remain parent integration checks.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `cardActionAreaClasses` from the component's public entry or the package root.
+
+| Key      | Stable class                 | Target and purpose                                   |
+| -------- | ---------------------------- | ---------------------------------------------------- |
+| `root`   | `md3e-CardActionArea-root`   | The actual primary action; no extra host wrapper     |
+| `ripple` | `md3e-CardActionArea-ripple` | Existing decorative ripple surface inside the action |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

@@ -1,5 +1,11 @@
 # Styles
 
+Public customization uses stable semantic class maps and component-token maps; all extracted CSS
+belongs to the named `md3e` cascade layer. Read the repository's
+[customization contract](../../../../docs/customization.md) before changing styles. Public override
+tokens use CSS fallbacks instead of descendant/inline defaults, and structural selectors import
+the owning `*.classes.ts` constants. Consumers never need generated hashes or selector repetition.
+
 Colocated `*.styles.ts` files define objects checked with `satisfies StyleObject` from
 `style-object.types.ts`. Its csstype properties support CSS variables, nested selectors, conditional
 rules, keyframes, and typed `@property --*` registration descriptors without accepting arbitrary misspelled property keys. Type-level examples live

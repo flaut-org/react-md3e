@@ -188,3 +188,21 @@ all 35 endpoint silhouettes, resizing, opt-out and reduced motion. Artifact chec
 generators from the UI import graph.
 AndroidX geometry provenance is verified; visual conformance to Figma and testing outside Chromium
 are not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Shape
+
+Export: `shapeClasses`. [Complete slot and class contract](../slots/shape.md).
+
+| Key    | Stable class      | Target and purpose                                                           |
+| ------ | ----------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-Shape-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+<!-- customization-contract:end -->

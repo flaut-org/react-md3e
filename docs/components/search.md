@@ -239,3 +239,51 @@ RTL without advancing or finishing animations. They check native text bounds, re
 continuity at unmount, plus pointer, keyboard and IME reactivation during exit. Native text metrics
 use the input's border box with each padding/border removed once; its editing-area clientWidth is
 not treated as a second border box.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Search
+
+Export: `searchClasses`. [Complete slot and class contract](../slots/search.md).
+
+| Key                | Stable class                   | Target and purpose                                                       |
+| ------------------ | ------------------------------ | ------------------------------------------------------------------------ |
+| `root`             | `md3e-Search-root`             | Persistent enclosing Search layout and generated root id                 |
+| `anchor`           | `md3e-Search-anchor`           | Outer-margin wrapper that hides during expanded-view handoff             |
+| `bar`              | `md3e-Search-bar`              | Persistent SearchBar's native surface                                    |
+| `input`            | `md3e-Search-input`            | Persistent Base UI Input's actual searchbox                              |
+| `clearButton`      | `md3e-Search-clearButton`      | Persistent clear IconButton's native root, when clearable                |
+| `portal`           | `md3e-Search-portal`           | Actual Base UI Dialog portal root                                        |
+| `backdrop`         | `md3e-Search-backdrop`         | Actual Base UI Dialog backdrop                                           |
+| `paper`            | `md3e-Search-paper`            | Actual Base UI Dialog popup, including header/results/status             |
+| `header`           | `md3e-Search-header`           | Expanded header containing its live bar and private inert source picture |
+| `viewBar`          | `md3e-Search-viewBar`          | Expanded SearchBar's native surface                                      |
+| `viewInput`        | `md3e-Search-viewInput`        | Expanded Base UI Input's actual searchbox                                |
+| `viewClearButton`  | `md3e-Search-viewClearButton`  | Expanded clear IconButton's native root, when clearable                  |
+| `backButton`       | `md3e-Search-backButton`       | IconButton root composed with the actual Base UI Dialog Close            |
+| `viewActions`      | `md3e-Search-viewActions`      | Inner measured/fading wrapper for viewTrailing content                   |
+| `results`          | `md3e-Search-results`          | Rounded results surface and its owned busy state                         |
+| `resultsContent`   | `md3e-Search-resultsContent`   | Named, focusable, scrolling results region and arrow-key delegation      |
+| `loadingIndicator` | `md3e-Search-loadingIndicator` | Progressbar rendered while loading                                       |
+| `empty`            | `md3e-Search-empty`            | Fallback when children are absent and loading/empty text is present      |
+| `status`           | `md3e-Search-status`           | Polite, atomic live status                                               |
+
+### SearchBar
+
+Export: `searchBarClasses`. [Complete slot and class contract](../slots/search-bar.md).
+
+| Key           | Stable class                 | Target and purpose                                              |
+| ------------- | ---------------------------- | --------------------------------------------------------------- |
+| `root`        | `md3e-SearchBar-root`        | Rounded SearchBar surface and pointer-to-input focus delegation |
+| `input`       | `md3e-SearchBar-input`       | Actual Base UI Input searchbox                                  |
+| `leading`     | `md3e-SearchBar-leading`     | Leading adornment wrapper; absent for leading={null}            |
+| `trailing`    | `md3e-SearchBar-trailing`    | Trailing adornment wrapper when content is present              |
+| `clearButton` | `md3e-SearchBar-clearButton` | Actual clear IconButton native root when clearable              |
+
+<!-- customization-contract:end -->

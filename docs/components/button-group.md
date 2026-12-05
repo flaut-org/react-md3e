@@ -47,3 +47,33 @@ to presses by resizing the active/adjacent buttons. CSS spring motion honors red
 
 Reference: [MD3 Expressive Button groups](https://m3.material.io/components/button-groups/specs).
 The web adapter uses explicit child composition rather than Android's platform-specific APIs.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### ButtonGroup
+
+Export: `buttonGroupClasses`. [Complete slot and class contract](../slots/button-group.md).
+
+| Key    | Stable class            | Target and purpose                                                                |
+| ------ | ----------------------- | --------------------------------------------------------------------------------- |
+| `root` | `md3e-ButtonGroup-root` | The named group container; the actual Base UI ToggleGroup root in selection modes |
+
+### ButtonGroupButton
+
+Export: `buttonGroupButtonClasses`. [Complete slot and class contract](../slots/button-group-button.md).
+
+| Key                | Stable class                              | Target and purpose                                                                  |
+| ------------------ | ----------------------------------------- | ----------------------------------------------------------------------------------- |
+| `root`             | `md3e-ButtonGroupButton-root`             | Actual Button root composed with Base UI Toggle in single/multiple selection modes. |
+| `startIcon`        | `md3e-ButtonGroupButton-startIcon`        | Existing decorative start-icon wrapper, present when startIcon is supplied.         |
+| `endIcon`          | `md3e-ButtonGroupButton-endIcon`          | Existing decorative end-icon wrapper, present when endIcon is supplied.             |
+| `label`            | `md3e-ButtonGroupButton-label`            | Existing MD3 text/content wrapper.                                                  |
+| `loadingIndicator` | `md3e-ButtonGroupButton-loadingIndicator` | Existing decorative centered loading wrapper, present while loading.                |
+
+<!-- customization-contract:end -->

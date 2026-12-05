@@ -72,3 +72,29 @@ No style or default geometry changes were introduced. Passive input stays server
 interactive branches keep client primitives. Static CSS loading is unchanged. Inventory and scoped
 verification artifacts live under `test-results/ui-review/all-slots-2026-12-02/chip/`. Unexecuted
 production integration, full motion matrices, browsers and independent QA remain UNVERIFIED.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `chipClasses` from the component's public entry or the package root.
+
+| Key            | Stable class             | Target and purpose                                                                                                               |
+| -------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `root`         | `md3e-Chip-root`         | Chip container; root native attributes, events, classes, styles and ref.                                                         |
+| `action`       | `md3e-Chip-action`       | Interactive primary action; Base UI Button/Toggle owns keyboard and selection.                                                   |
+| `label`        | `md3e-Chip-label`        | Owned label content, including passive/readOnly chips.                                                                           |
+| `avatar`       | `md3e-Chip-avatar`       | Input avatar wrapper when avatar is present.                                                                                     |
+| `icon`         | `md3e-Chip-icon`         | Leading decorative glyph wrapper when avatar is absent. Filter keeps its original glyph wrapper while selection shows the check. |
+| `selectedIcon` | `md3e-Chip-selectedIcon` | Filter check wrapper; selectedIcon owns the content.                                                                             |
+| `trailingIcon` | `md3e-Chip-trailingIcon` | Decorative trailing glyph when supplied.                                                                                         |
+| `deleteButton` | `md3e-Chip-deleteButton` | Independent removal action; retains the existing custom primitive composition API.                                               |
+| `deleteIcon`   | `md3e-Chip-deleteIcon`   | Decorative remove glyph inside the existing circular remove surface.                                                             |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

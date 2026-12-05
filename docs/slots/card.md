@@ -86,3 +86,21 @@ protected selectors, replacement/child ordering, callbacks and composed handlers
 Their source bundle substitutes class-name strings for style modules and does not establish CSS
 extraction or visual conformance. Production builds, hydration, real browser input/image/motion,
 forced colors, RTL and independent QA remain UNVERIFIED pending parent integration.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `cardClasses` from the component's public entry or the package root.
+
+| Key    | Stable class     | Target and purpose                                                           |
+| ------ | ---------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-Card-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

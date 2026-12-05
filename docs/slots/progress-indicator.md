@@ -102,3 +102,26 @@ RSC/streaming integration, browser imagery and responsive/RTL geometry, intermed
 motion with adequate native-frame cadence, accessibility engines and independent QA remain
 UNVERIFIED in this component task and are coordinated by the parent. Live MD3/Figma visual parity
 and unexecuted browser engines are not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `progressIndicatorClasses` from the component's public entry or the package root.
+
+| Key             | Stable class                           | Target and purpose                                                          |
+| --------------- | -------------------------------------- | --------------------------------------------------------------------------- |
+| `root`          | `md3e-ProgressIndicator-root`          | Outer progressbar and width/diameter scope, both geometries.                |
+| `svg`           | `md3e-ProgressIndicator-svg`           | Existing decorative drawing surface, both geometries.                       |
+| `track`         | `md3e-ProgressIndicator-track`         | Remaining linear rectangle or circular path.                                |
+| `circle`        | `md3e-ProgressIndicator-circle`        | Active circular contour, circular only.                                     |
+| `orbit`         | `md3e-ProgressIndicator-orbit`         | Existing coupled circular track/active-path group, circular only.           |
+| `stopIndicator` | `md3e-ProgressIndicator-stopIndicator` | Existing linear completion marker; CSS hides it in unknown/complete states. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

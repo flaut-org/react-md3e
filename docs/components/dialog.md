@@ -189,3 +189,57 @@ Defaults are xs=0, sm=600, md=900, lg=1200, xl=1536 CSS px. As in MUI, xs denote
 range, so Dialog uses `max(444px, var(--md-breakpoint-xs))` for that cap. Larger custom xs values are
 honored. This documented floor is a compatibility convention, not an MD3 breakpoint.
 See [Breakpoints](../breakpoints.md) for CSS overrides, nested scopes, and media query limitations.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Dialog
+
+Export: `dialogClasses`. [Complete slot and class contract](../slots/dialog.md).
+
+| Key         | Stable class            | Target and purpose                                 |
+| ----------- | ----------------------- | -------------------------------------------------- |
+| `root`      | `md3e-Dialog-root`      | Native div props, className, style, ref and events |
+| `backdrop`  | `md3e-Dialog-backdrop`  | Native div props, className, style, ref and events |
+| `container` | `md3e-Dialog-container` | Native div props, className, style, ref and events |
+| `paper`     | `md3e-Dialog-paper`     | Native div props, className, style, ref and events |
+
+### DialogTitle
+
+Export: `dialogTitleClasses`. [Complete slot and class contract](../slots/dialog-title.md).
+
+| Key    | Stable class            | Target and purpose                                                                 |
+| ------ | ----------------------- | ---------------------------------------------------------------------------------- |
+| `root` | `md3e-DialogTitle-root` | Actual Base UI Title heading; names its surrounding Dialog                         |
+| `icon` | `md3e-DialogTitle-icon` | Existing optional decorative icon wrapper above the heading content; MD3 extension |
+
+### DialogContent
+
+Export: `dialogContentClasses`. [Complete slot and class contract](../slots/dialog-content.md).
+
+| Key    | Stable class              | Target and purpose                                                                                             |
+| ------ | ------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `root` | `md3e-DialogContent-root` | Dialog body container, existing compiled content/scroll styling and native attributes, events, class/style/ref |
+
+### DialogContentText
+
+Export: `dialogContentTextClasses`. [Complete slot and class contract](../slots/dialog-content-text.md).
+
+| Key    | Stable class                  | Target and purpose                                                                      |
+| ------ | ----------------------------- | --------------------------------------------------------------------------------------- |
+| `root` | `md3e-DialogContentText-root` | Actual Base UI description paragraph, compiled text class, native attributes/events/ref |
+
+### DialogActions
+
+Export: `dialogActionsClasses`. [Complete slot and class contract](../slots/dialog-actions.md).
+
+| Key    | Stable class              | Target and purpose                                                                    |
+| ------ | ------------------------- | ------------------------------------------------------------------------------------- |
+| `root` | `md3e-DialogActions-root` | Existing action layout, native attributes, ARIA/data, generic events, class/style/ref |
+
+<!-- customization-contract:end -->

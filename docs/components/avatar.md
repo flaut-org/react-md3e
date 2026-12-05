@@ -66,3 +66,23 @@ callbacks, failure/recovery, decorative/meaningful names, dark themes, system co
 - [Base UI Avatar](https://base-ui.com/react/components/avatar), including its keepMounted, stacking,
   server-rendering and loading/error guidance; documentation and installed 1.9.0 source inspected on
   2026-11-15. The CSS and fallback silhouette are independently authored. Figma parity is not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Avatar
+
+Export: `avatarClasses`. [Complete slot and class contract](../slots/avatar.md).
+
+| Key        | Stable class           | Target and purpose                                                                                                                                                                                                                                         |
+| ---------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`     | `md3e-Avatar-root`     | Whole avatar: id, dir, raw ARIA, className, style, native events and root ref. Own alt supplies its accessible name unless root ARIA supplies one.                                                                                                         |
+| `img`      | `md3e-Avatar-img`      | Actual Base UI image, mounted in server HTML when own src or srcSet is present. Accepts loading, sizes, decoding, native load/error callbacks and image ref.                                                                                               |
+| `fallback` | `md3e-Avatar-fallback` | Base UI fallback containing children, the first Unicode code point of trimmed alt or the existing person icon. Without an image, default content remains directly inside the root; explicitly configuring this slot adds its requested fallback container. |
+
+<!-- customization-contract:end -->

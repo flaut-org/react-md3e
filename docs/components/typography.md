@@ -134,3 +134,21 @@ semantics and rich text, native/custom props and refs, truncation, RTL, root fon
 colors, static exports, no-JS RSC rendering, streaming, Storybook and automated accessibility. Package
 validation checks a react-server import and rejects generation code in the UI module graph. Chromium
 is covered; Figma pixel parity and other browser engines are not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Typography
+
+Export: `typographyClasses`. [Complete slot and class contract](../slots/typography.md).
+
+| Key    | Stable class           | Target and purpose                                                           |
+| ------ | ---------------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-Typography-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+<!-- customization-contract:end -->

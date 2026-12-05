@@ -72,3 +72,21 @@ handler/ref forwarding to the primitive. The source SSR harness uses existing cl
 new CSS extraction. Base UI omits merged DOM refs during server rendering, so actual attachment,
 cleanup, keyboard/focus, geometry, normal/reduced intermediate motion, viewed images, compiled CSS,
 production RSC/hydration and independent QA remain UNVERIFIED pending parent integration.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `tabsClasses` from the component's public entry or the package root.
+
+| Key    | Stable class     | Target and purpose                                                                     |
+| ------ | ---------------- | -------------------------------------------------------------------------------------- |
+| `root` | `md3e-Tabs-root` | The Base UI root grouping the supplied list and panels; root native attributes and ref |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

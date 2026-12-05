@@ -96,3 +96,25 @@ existing built package; it cannot verify CSS extraction or visual output. Manual
 proves transport/cleanup preservation, not actual browser attachment. Full package declarations,
 consumer builds, browser keyboard/focus/ref, responsive/RTL geometry, normal/reduced intermediate
 motion, viewed images, RSC/hydration and independent QA remain UNVERIFIED pending parent integration.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `buttonGroupButtonClasses` from the component's public entry or the package root.
+
+| Key                | Stable class                              | Target and purpose                                                                  |
+| ------------------ | ----------------------------------------- | ----------------------------------------------------------------------------------- |
+| `root`             | `md3e-ButtonGroupButton-root`             | Actual Button root composed with Base UI Toggle in single/multiple selection modes. |
+| `startIcon`        | `md3e-ButtonGroupButton-startIcon`        | Existing decorative start-icon wrapper, present when startIcon is supplied.         |
+| `endIcon`          | `md3e-ButtonGroupButton-endIcon`          | Existing decorative end-icon wrapper, present when endIcon is supplied.             |
+| `label`            | `md3e-ButtonGroupButton-label`            | Existing MD3 text/content wrapper.                                                  |
+| `loadingIndicator` | `md3e-ButtonGroupButton-loadingIndicator` | Existing decorative centered loading wrapper, present while loading.                |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

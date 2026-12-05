@@ -131,3 +131,26 @@ Source smoke uses CSS class stubs. It does not establish actual CSS extraction, 
 real keyboard/mask/focus/reset behavior, touch, live portal IDs, hydration, RSC production boundaries,
 intermediate normal/reduced motion, image inspection or independent QA. Those checks remain
 UNVERIFIED for the parent integration. No visual baselines were changed or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `datePickerClasses` from the component's public entry or the package root.
+
+| Key            | Stable class                   | Target and purpose                      |
+| -------------- | ------------------------------ | --------------------------------------- |
+| `textField`    | `md3e-DatePicker-textField`    | The corresponding semantic native slot. |
+| `popper`       | `md3e-DatePicker-popper`       | The corresponding semantic native slot. |
+| `dialog`       | `md3e-DatePicker-dialog`       | The corresponding semantic native slot. |
+| `toolbar`      | `md3e-DatePicker-toolbar`      | The corresponding semantic native slot. |
+| `actionBar`    | `md3e-DatePicker-actionBar`    | The corresponding semantic native slot. |
+| `calendarRoot` | `md3e-DatePicker-calendarRoot` | The corresponding semantic native slot. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

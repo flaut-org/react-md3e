@@ -1,5 +1,16 @@
 # @flaut-travel/react-md3e
 
+## CSS customization
+
+Components export semantic class maps and component-token maps from their normal subpaths and the
+package root. For TextField, `textFieldClasses.inputLabel` identifies the label's stable
+`md3e-TextField-inputLabel` class; `textFieldTokens.labelFontSize` names its general typography token.
+Use `slotProps` to attach local classes/styles. Library CSS is in `@layer md3e`; declare
+`@layer reset, md3e, app;`, keep broad resets in `reset`, and put ordinary overrides in `app` or
+outside layers. No repeated classes, private hashes or runtime styling engine are needed.
+See [customization](https://github.com/flaut-org/react-md3e/blob/main/docs/customization.md) and the
+[component class reference](https://github.com/flaut-org/react-md3e/blob/main/docs/customization-classes.md).
+
 Material 3 Expressive React components with precompiled CSS and a token-based theme API.
 
 Components expose their own props plus `slots` and `slotProps`. Native HTML attributes, DOM events,

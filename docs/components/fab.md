@@ -133,3 +133,59 @@ schemes and verify unscaled glyphs and complete exits. Open-popup axe checks exc
 visually hidden focus sentinels, whose purpose is to redirect Tab immediately. Package checks verify
 CSS dependency closure, passive wrappers and absence of a UI spring solver. Browser evidence is
 limited to Chromium; intrinsic-width interpolation uses the browser's `interpolate-size` support.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Fab
+
+Export: `fabClasses`. [Complete slot and class contract](../slots/fab.md).
+
+| Key    | Stable class    | Target and purpose                                                                             |
+| ------ | --------------- | ---------------------------------------------------------------------------------------------- |
+| `root` | `md3e-Fab-root` | Actual Button/Base UI interactive root; native attrs, handlers, style/class and ref            |
+| `icon` | `md3e-Fab-icon` | Existing decorative wrapper around children; required icon marker and aria-hidden remain owned |
+
+### ExtendedFab
+
+Export: `extendedFabClasses`. [Complete slot and class contract](../slots/extended-fab.md).
+
+| Key     | Stable class             | Target and purpose                                                                                              |
+| ------- | ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `root`  | `md3e-ExtendedFab-root`  | Actual Button/Base UI interaction root; native attributes, style/class, handlers and ref                        |
+| `icon`  | `md3e-ExtendedFab-icon`  | Existing leading Button icon wrapper, present only with startIcon; decorative and outside the tab sequence      |
+| `label` | `md3e-ExtendedFab-label` | Existing ExtendedFab label/opacity-transition target; contains owned children and is aria-hidden when collapsed |
+
+### FabMenu
+
+Export: `fabMenuClasses`. [Complete slot and class contract](../slots/fab-menu.md).
+
+| Key          | Stable class              | Target and purpose                      |
+| ------------ | ------------------------- | --------------------------------------- |
+| `root`       | `md3e-FabMenu-root`       | The corresponding semantic native slot. |
+| `fab`        | `md3e-FabMenu-fab`        | The corresponding semantic native slot. |
+| `icons`      | `md3e-FabMenu-icons`      | The corresponding semantic native slot. |
+| `icon`       | `md3e-FabMenu-icon`       | The corresponding semantic native slot. |
+| `openIcon`   | `md3e-FabMenu-openIcon`   | The corresponding semantic native slot. |
+| `portal`     | `md3e-FabMenu-portal`     | The corresponding semantic native slot. |
+| `backdrop`   | `md3e-FabMenu-backdrop`   | The corresponding semantic native slot. |
+| `positioner` | `md3e-FabMenu-positioner` | The corresponding semantic native slot. |
+
+### FabMenuItem
+
+Export: `fabMenuItemClasses`. [Complete slot and class contract](../slots/fab-menu-item.md).
+
+| Key           | Stable class                   | Target and purpose                      |
+| ------------- | ------------------------------ | --------------------------------------- |
+| `root`        | `md3e-FabMenuItem-root`        | The corresponding semantic native slot. |
+| `fab`         | `md3e-FabMenuItem-fab`         | The corresponding semantic native slot. |
+| `content`     | `md3e-FabMenuItem-content`     | The corresponding semantic native slot. |
+| `leadingIcon` | `md3e-FabMenuItem-leadingIcon` | The corresponding semantic native slot. |
+| `label`       | `md3e-FabMenuItem-label`       | The corresponding semantic native slot. |
+
+<!-- customization-contract:end -->

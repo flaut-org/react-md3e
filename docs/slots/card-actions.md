@@ -61,3 +61,21 @@ item wrapper, inferred custom-component API or Figma parity claim. Browser dimen
 images, built CSS/RSC/streaming and independent QA require parent integration verification. Focused
 source types/SSR/composition evidence is recorded under
 `test-results/ui-review/all-slots-2026-12-02/card-actions/`.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `cardActionsClasses` from the component's public entry or the package root.
+
+| Key    | Stable class            | Target and purpose                                                |
+| ------ | ----------------------- | ----------------------------------------------------------------- |
+| `root` | `md3e-CardActions-root` | Passive wrapping action container; children remain owner-rendered |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

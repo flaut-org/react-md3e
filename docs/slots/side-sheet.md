@@ -113,3 +113,32 @@ normal/reduced-motion geometry, image inspection and independent UI QA are coord
 migration; their unexecuted portions remain UNVERIFIED. Evidence and the dated initial invariant
 inventory are under `test-results/ui-review/all-slots-2026-12-02/side-sheet/`. No baselines were updated
 or approved, and Figma parity is not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `sideSheetClasses` from the component's public entry or the package root.
+
+| Key             | Stable class                   | Target and purpose                                             |
+| --------------- | ------------------------------ | -------------------------------------------------------------- |
+| `root`          | `md3e-SideSheet-root`          | MUI root convention adapted to the existing Base UI host.      |
+| `docked`        | `md3e-SideSheet-docked`        | Standard-only alias of root, using MUI's name.                 |
+| `portal`        | `md3e-SideSheet-portal`        | Modal root alias; separate inner portal host in standard.      |
+| `backdrop`      | `md3e-SideSheet-backdrop`      | Modal scrim; MUI name retained.                                |
+| `viewport`      | `md3e-SideSheet-viewport`      | Existing positioning and gesture container.                    |
+| `paper`         | `md3e-SideSheet-paper`         | Named panel; MUI convention without a dependency on MUI Paper. |
+| `header`        | `md3e-SideSheet-header`        | Present when header content or a close button exists.          |
+| `headerContent` | `md3e-SideSheet-headerContent` | Present when header exists.                                    |
+| `closeButton`   | `md3e-SideSheet-closeButton`   | Present when showCloseButton is true.                          |
+| `closeIcon`     | `md3e-SideSheet-closeIcon`     | Existing glyph with protected hidden/focus semantics.          |
+| `content`       | `md3e-SideSheet-content`       | Scrollable sheet body with component-owned children.           |
+| `actions`       | `md3e-SideSheet-actions`       | Present when actions exists.                                   |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

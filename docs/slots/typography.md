@@ -105,3 +105,21 @@ used the existing unchanged compiled class module; it did not rebuild CSS or est
 parity. Built package exports, browser visuals, real input/ref attachment, hydration, RSC streaming,
 RTL geometry, forced colors, reduced motion, independent QA and Figma parity remain UNVERIFIED
 until aggregate verification. No visual baselines were generated or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `typographyClasses` from the component's public entry or the package root.
+
+| Key    | Stable class           | Target and purpose                                                           |
+| ------ | ---------------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-Typography-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

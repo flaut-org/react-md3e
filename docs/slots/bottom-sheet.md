@@ -101,3 +101,34 @@ establish browser focus, pointer dragging, intermediate motion geometry, rendere
 visual parity. Those checks, built distribution checks and independent UI QA are coordinated by the
 parent migration. Their unexecuted portions remain UNVERIFIED. The dated inventory and source
 evidence are under `test-results/ui-review/all-slots-2026-12-02/bottom-sheet/`.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `bottomSheetClasses` from the component's public entry or the package root.
+
+| Key                   | Stable class                           | Target and purpose                                                   |
+| --------------------- | -------------------------------------- | -------------------------------------------------------------------- |
+| `root`                | `md3e-BottomSheet-root`                | MUI root convention adapted to the existing Base UI portal host.     |
+| `docked`              | `md3e-BottomSheet-docked`              | Standard-only alias of root, matching MUI's docked naming.           |
+| `portal`              | `md3e-BottomSheet-portal`              | Alias of root in modal; separate inner portal host in standard.      |
+| `backdrop`            | `md3e-BottomSheet-backdrop`            | Modal scrim; MUI name retained.                                      |
+| `viewport`            | `md3e-BottomSheet-viewport`            | Existing positioning and gesture container.                          |
+| `paper`               | `md3e-BottomSheet-paper`               | Named panel; MUI paper convention without a dependency on MUI Paper. |
+| `dragHandle`          | `md3e-BottomSheet-dragHandle`          | Present only when showDragHandle is true.                            |
+| `dragHandleIndicator` | `md3e-BottomSheet-dragHandleIndicator` | Existing visual handle inside dragHandle.                            |
+| `header`              | `md3e-BottomSheet-header`              | Present when header content or a close button exists.                |
+| `headerContent`       | `md3e-BottomSheet-headerContent`       | Present when header exists.                                          |
+| `closeButton`         | `md3e-BottomSheet-closeButton`         | Present when showCloseButton is true.                                |
+| `closeIcon`           | `md3e-BottomSheet-closeIcon`           | Existing close glyph; protected hidden/focus semantics.              |
+| `content`             | `md3e-BottomSheet-content`             | Scrollable sheet body with component-owned children.                 |
+| `actions`             | `md3e-BottomSheet-actions`             | Present when actions exists.                                         |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

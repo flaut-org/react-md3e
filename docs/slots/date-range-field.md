@@ -105,3 +105,24 @@ callback labels being lost; the same assertion passes after the shared precedenc
 Source smoke CSS classes are stubbed, so browser layout, images, actual mask keyboard/focus/reset,
 responsive/RTL interaction, hydration, extracted CSS, built RSC and independent QA remain
 UNVERIFIED until the parent integration checks run. No visual baselines were changed or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `dateRangeFieldClasses` from the component's public entry or the package root.
+
+| Key           | Stable class                      | Target and purpose                                                                   |
+| ------------- | --------------------------------- | ------------------------------------------------------------------------------------ |
+| `root`        | `md3e-DateRangeField-root`        | Existing shared DateEntry scope around the text field(s) and canonical hidden values |
+| `textField`   | `md3e-DateRangeField-textField`   | One logical field in single-input mode, two in multi-input mode                      |
+| `clearButton` | `md3e-DateRangeField-clearButton` | Existing button that clears the entire range, when clearable and editable            |
+| `clearIcon`   | `md3e-DateRangeField-clearIcon`   | Existing decorative clear glyph                                                      |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

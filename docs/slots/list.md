@@ -79,3 +79,21 @@ protected semantics, callback state, custom/registered roots, selection, focus, 
 cleanup and narrow RTL layout. Browser checks use source implementations and existing extracted CSS
 without rebuilding the package or starting a server. Aggregate distribution, production RSC/streaming
 and independent QA are coordinated separately.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `listClasses` from the component's public entry or the package root.
+
+| Key    | Stable class     | Target and purpose                                                               |
+| ------ | ---------------- | -------------------------------------------------------------------------------- |
+| `root` | `md3e-List-root` | The list itself; selectable modes retain Base UI ToggleGroup and role="listbox". |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

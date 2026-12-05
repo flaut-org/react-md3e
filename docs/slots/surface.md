@@ -89,3 +89,21 @@ attributes, protected selectors, callback resolution, root replacement and primi
 Focused source checks do not establish browser visual, real input/ref attachment, hydration, forced
 colors, RTL, reduced-motion, built package or independent QA claims. Those remain UNVERIFIED until
 the parent completes aggregate validation. No Figma parity or visual baseline approval is claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `surfaceClasses` from the component's public entry or the package root.
+
+| Key    | Stable class        | Target and purpose                                                           |
+| ------ | ------------------- | ---------------------------------------------------------------------------- |
+| `root` | `md3e-Surface-root` | The component-owned native root; exact forwarding follows the slot contract. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

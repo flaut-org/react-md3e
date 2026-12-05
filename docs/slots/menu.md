@@ -88,3 +88,26 @@ Colocated source type tests reject top-level native props and unsupported slots.
 fixture bundles current component source in memory with existing extracted styles; it does not start
 a server, write distribution files, or verify a fresh extraction. Aggregate package/build/RSC checks
 and independent QA remain separate verification steps.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `menuClasses` from the component's public entry or the package root.
+
+| Key          | Stable class           | Target and purpose                |
+| ------------ | ---------------------- | --------------------------------- |
+| `root`       | `md3e-Menu-root`       | slots.root                        |
+| `positioner` | `md3e-Menu-positioner` | slots.positioner                  |
+| `paper`      | `md3e-Menu-paper`      | slots.paper                       |
+| `list`       | `md3e-Menu-list`       | slots.list                        |
+| `backdrop`   | `md3e-Menu-backdrop`   | slots.backdrop                    |
+| `trigger`    | `md3e-Menu-trigger`    | Existing required trigger element |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

@@ -24,3 +24,23 @@ Use `slotProps.trigger` to decorate the supplied trigger element.
 The trigger receives expanded/controls semantics and names the panel region by default. Base UI
 measures height; precompiled CSS animates it and opacity. It never generates style rules. Reduced
 motion removes transitions. Client behavior hydrates; initial root/trigger markup renders on the server.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Collapsible
+
+Export: `collapsibleClasses`. [Complete slot and class contract](../slots/collapsible.md).
+
+| Key            | Stable class                    | Target and purpose                                          |
+| -------------- | ------------------------------- | ----------------------------------------------------------- |
+| `root`         | `md3e-Collapsible-root`         | Existing Base UI grouping root containing trigger and panel |
+| `wrapper`      | `md3e-Collapsible-wrapper`      | Existing measured/animated Base UI Panel                    |
+| `wrapperInner` | `md3e-Collapsible-wrapperInner` | Existing flow-root content wrapper inside the panel         |
+
+<!-- customization-contract:end -->

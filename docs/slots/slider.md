@@ -102,3 +102,28 @@ regressions cover rendered anatomy, resolved identities, form/disabled semantics
 the Slider Slots Storybook browser regression covers registered-input keyboard updates, external
 form entries, owner-state updates and ref cleanup. Aggregate package/browser/image/motion and
 independent QA checks are coordinated by the parent; unexecuted checks remain UNVERIFIED.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `sliderClasses` from the component's public entry or the package root.
+
+| Key          | Stable class             | Target and purpose                                                                                                                                                                            |
+| ------------ | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`       | `md3e-Slider-root`       | Base UI group wrapper. SliderOwnerState contains resolved variant, size, orientation, disabled, bounds, increments, marks, current values, active thumb index, dragging and value-label mode. |
+| `rail`       | `md3e-Slider-rail`       | Each inactive split-track segment; adds index, part, percentage from/to and active. Standard has one, centered/range have two.                                                                |
+| `track`      | `md3e-Slider-track`      | Selected split-track segment; same segment state as rail.                                                                                                                                     |
+| `thumb`      | `md3e-Slider-thumb`      | Each Base UI thumb target; adds index, scalar value, active, focused and label open.                                                                                                          |
+| `input`      | `md3e-Slider-input`      | Each registered native range input inside its thumb; same state as thumb.                                                                                                                     |
+| `mark`       | `md3e-Slider-mark`       | Step/custom stop dots and Material endpoint dots; adds index, value, active.                                                                                                                  |
+| `markLabel`  | `md3e-Slider-markLabel`  | Each supplied mark's decorative label; adds that mark's index, value, active.                                                                                                                 |
+| `valueLabel` | `md3e-Slider-valueLabel` | Each thumb's formatted value pill, mounted when display is auto/on; same state as thumb.                                                                                                      |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

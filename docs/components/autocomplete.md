@@ -230,3 +230,28 @@ Autocomplete preserves its value and lets Escape reach a parent Dialog, Popover 
 
 Controlled inputValue updates during the closing animation remain authoritative after the popup
 unmounts. Deferred primitive cleanup does not emit an obsolete reset that overwrites that query.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted CSS contract](../customization.md) for component tokens, the `md3e` layer,
+reset ordering and local overrides. The semantic classes below are versioned API; private hashes
+and diagnostic data markers are not. Each class targets the corresponding existing native part.
+
+### Autocomplete
+
+Export: `autocompleteClasses`. [Complete slot and class contract](../slots/autocomplete.md).
+
+| Key              | Stable class                       | Target and purpose                                                                                                                                          |
+| ---------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`           | `md3e-Autocomplete-root`           | Outer field wrapper. Native id, class/style, direction, events and ref.                                                                                     |
+| `listbox`        | `md3e-Autocomplete-listbox`        | Option collection; native classes/style, ARIA label, events and ref. Base UI retains the listbox role, generated id, virtual focus and option registration. |
+| `paper`          | `md3e-Autocomplete-paper`          | Popup surface. Retains compiled MD3 Menu classes, structural data, motion and Base UI popup/focus lifecycle.                                                |
+| `popper`         | `md3e-Autocomplete-popper`         | Positioned popup wrapper; native decorations/ref. Field anchoring, 4px offset, alignment and collision handling stay internal.                              |
+| `clearIndicator` | `md3e-Autocomplete-clearIndicator` | Clear-selection action, with native props/ref and consumer-first handlers.                                                                                  |
+| `popupIndicator` | `md3e-Autocomplete-popupIndicator` | Popup toggle, with native props/ref and consumer-first handlers. Default accessible label follows open/closed state.                                        |
+| `chip`           | `md3e-Autocomplete-chip`           | Replaces the complete selected-value presentation. Native props decorate its actual root; supported Chip own props are described below.                     |
+| `status`         | `md3e-Autocomplete-status`         | Message presentation inside Combobox.Empty; native decorations/ref. The persistent Base UI parent retains the polite atomic live region.                    |
+
+<!-- customization-contract:end -->

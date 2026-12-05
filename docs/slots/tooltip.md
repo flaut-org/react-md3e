@@ -104,3 +104,27 @@ and event/ref composition, rich action focus, cancellation, disabled/empty/zero/
 narrow viewport and reduced motion. Source bundles reuse existing extracted CSS without changing
 dist or any visual baselines. Actual results and image-review limits are recorded in the review
 artifacts; passing types alone do not establish visual, motion or accessibility conformance.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `tooltipClasses` from the component's public entry or the package root.
+
+| Key        | Stable class            | Target and purpose                                                      |
+| ---------- | ----------------------- | ----------------------------------------------------------------------- |
+| `root`     | `md3e-Tooltip-root`     | Actual portal wrapper; mounts with Base UI presence.                    |
+| `popper`   | `md3e-Tooltip-popper`   | Actual fixed Base UI positioner; retains collision/anchor tracking.     |
+| `tooltip`  | `md3e-Tooltip-tooltip`  | Actual Base UI popup, compiled surface/motion and plain/rich semantics. |
+| `arrow`    | `md3e-Tooltip-arrow`    | Base UI positioned Material caret, rendered only when arrow is true.    |
+| `headline` | `md3e-Tooltip-headline` | Rich-only nonempty headline, used as the default dialog name.           |
+| `body`     | `md3e-Tooltip-body`     | title content in both variants.                                         |
+| `actions`  | `md3e-Tooltip-actions`  | Rich-only nonempty actions.                                             |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

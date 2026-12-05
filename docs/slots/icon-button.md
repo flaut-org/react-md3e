@@ -62,3 +62,21 @@ the controlled `selected` state.
 The existing client boundary, precompiled CSS, decorative anatomy and ripple measurement surface are
 preserved. No new animation or styling runtime is added. See [the existing design adaptations](../components/icon-button.md)
 for MD3 dimensions and token sources; fresh Figma parity is not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `iconButtonClasses` from the component's public entry or the package root.
+
+| Key    | Stable class           | Target and purpose                                                                                                                      |
+| ------ | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `root` | `md3e-IconButton-root` | Native button props, data attributes, class/style, events, ref, and required accessible name. Replaced with Base UI render composition. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

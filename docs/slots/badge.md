@@ -108,3 +108,22 @@ Scoped ESLint and Prettier checks pass. Built package exports, actual RSC/stream
 geometry, images, input, accessibility-tree behavior, normal/reduced motion, forced colors and
 independent visual QA remain **UNVERIFIED** in this component task and are parent-coordinated.
 No visual baselines were generated or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `badgeClasses` from the component's public entry or the package root.
+
+| Key     | Stable class       | Target and purpose                                              |
+| ------- | ------------------ | --------------------------------------------------------------- |
+| `root`  | `md3e-Badge-root`  | Badge places anchor children before the indicator.              |
+| `badge` | `md3e-Badge-badge` | Badge derives the visible label from count/content and variant. |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->

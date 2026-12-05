@@ -88,3 +88,24 @@ registered roots, null selection and protected indicator metadata. Source runtim
 class strings, not fresh CSS extraction. Actual DOM ref attachment, keyboard/touch/scroll/RTL behavior,
 geometry, viewed images, normal/reduced native intermediate motion, compiled CSS, production
 RSC/hydration and independent QA remain UNVERIFIED for parent integration.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table is the pre-implementation contract; the rollout
+must attach every class to its actual native target without adding wrappers.
+Import `tabListClasses` from the component's public entry or the package root.
+
+| Key         | Stable class             | Target and purpose                                                                    |
+| ----------- | ------------------------ | ------------------------------------------------------------------------------------- |
+| `root`      | `md3e-TabList-root`      | The Base UI List element and usual destination for former native props                |
+| `scroller`  | `md3e-TabList-scroller`  | Alias of root; the same node owns native horizontal overflow when scrollable          |
+| `list`      | `md3e-TabList-list`      | Alias of root; the same node groups direct tab children and owns tablist semantics    |
+| `indicator` | `md3e-TabList-indicator` | The actual Base UI Indicator, with its registration and measured coordinates retained |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The implementation adds its exact token map and any prop-derived state classes here.
+<!-- customization-contract:end -->
