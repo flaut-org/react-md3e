@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { InitColorSchemeScript } from '@flaut-travel/react-md3e/init-color-scheme-script';
 
 import './globals.css';
 
@@ -11,8 +12,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        {/* A fixed nonce is fixture-only; production applications supply a per-response nonce. */}
+        <InitColorSchemeScript storageKey="md3e-fixture-mode" nonce="md3e-fixture-nonce" />
+        {children}
+      </body>
     </html>
   );
 }

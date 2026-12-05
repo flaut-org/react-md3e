@@ -19,10 +19,11 @@ Move native attributes, `id`, `dir`, ARIA/data attributes, `className`, `style`,
 and `ref` into `slotProps.root`. Native top-level props are not accepted or forwarded.
 
 `ThemeProviderSlotProps.root` accepts a static object or a callback receiving
-`ThemeProviderOwnerState`: `{ theme: Theme | undefined, colorScheme: 'light' | 'dark' | 'system' }`.
+`ThemeProviderOwnerState`: `{ theme: Theme | undefined, colorScheme: 'light' | 'dark' | 'system' | 'inherit' }`.
 The callback receives the supplied theme object unchanged; an omitted theme is `undefined` because
 the compiled default scope supplies its values through CSS. An omitted color scheme resolves to
-`system`. The callback resolves once per render and its state never becomes a DOM attribute.
+`system`. Explicit `inherit` follows the nearest ancestor scheme instead of resetting to the OS.
+The callback resolves once per render and its state never becomes a DOM attribute.
 
 ```tsx
 <ThemeProvider

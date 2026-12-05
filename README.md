@@ -41,6 +41,11 @@ className, style and ref belong in a native slot, usually `slotProps.root`. The
 [slot guide](docs/slots/README.md) lists each component's parts, native prop targets and Material UI
 compatibility differences.
 
+Saved theme preferences can be restored before hydration with the optional server-compatible
+`InitColorSchemeScript` from `/init-color-scheme-script`. Use `ThemeProvider colorScheme="inherit"`
+for the application scope; keep `system` for independent OS-following scopes. No client theme
+provider or runtime CSS generation is required. See [the no-flash integration](docs/theming.md#restore-a-saved-preference-before-first-paint).
+
 ## Component support
 
 Coverage follows Google's [Material 3 component catalog](https://m3.material.io/components), including
