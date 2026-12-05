@@ -891,6 +891,21 @@
     ]
   },
   {
+    "id": "PPS-001",
+    "component": "Popover",
+    "description": "Native popup slot endpoint geometry is measured after finite spatial entry finishes, not merely after opacity reaches one; the configured anchor offset, focus and ref cleanup remain correct.",
+    "source": "docs/components/popover.md#public-api",
+    "category": "integration",
+    "method": "Fast-opacity/longer-transform fixture establishes an opaque but still-animating paper; native transition settlement precedes the unchanged strict 0.5 CSS px anchor-gap assertion and full slot/ref/focus journey.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/popover/tests/popover-slots.browser.spec.ts",
+        "title": "[PPS-001] slot geometry waits for spatial entry after opacity has settled"
+      }
+    ]
+  },
+  {
     "id": "PPM-001",
     "component": "Popover",
     "description": "Escape dismissal retains the inherited effects and spatial exit instead of instantly removing the surface; keyboard focus returns to the trigger.",

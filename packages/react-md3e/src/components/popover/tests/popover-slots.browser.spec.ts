@@ -1,8 +1,10 @@
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { build } from 'vite';
 import { readCss } from '../../../../tests/browser/css-assets';
+import { waitForOverlayEntry } from '../../../../tests/browser/ui-quality/assertions';
 import { popoverClasses } from '../popover.classes';
 
 const sourceDirectory = fileURLToPath(new URL('../../../', import.meta.url));
@@ -64,9 +66,7 @@ test.beforeEach(async ({ page }) => {
   await page.addScriptTag({ content: script });
 });
 
-test('Popover slots keep actual portal and positioned paper, trigger composition, focus and ref cleanup', async ({
-  page,
-}) => {
+async function expectPopoverSlotJourney(page: Page, independentSpatialMotion = false) {
   const errors: string[] = [];
 
   page.on('pageerror', (error) => errors.push(error.message));
@@ -119,7 +119,34 @@ test('Popover slots keep actual portal and positioned paper, trigger composition
       };
     }),
   ).toEqual({ sameTrigger: true, allAttached: true, anatomy: true });
-  await expect(paper).toHaveCSS('opacity', '1');
+
+  if (independentSpatialMotion) {
+    await expect(paper).toHaveCSS('opacity', '1');
+
+    const motion = await paper.evaluate((node) => ({
+      opacity: getComputedStyle(node).opacity,
+      transform: getComputedStyle(node).transform,
+      transitions: node
+        .getAnimations()
+        .flatMap((animation) =>
+          animation instanceof CSSTransition
+            ? [{ property: animation.transitionProperty, state: animation.playState }]
+            : [],
+        ),
+    }));
+
+    expect(motion.opacity).toBe('1');
+    expect(motion.transitions.some(({ property, state }) => property === 'transform' && state === 'running')).toBe(
+      true,
+    );
+    await test.info().attach('opaque-before-spatial-entry-completes', {
+      body: JSON.stringify(motion, null, 2),
+      contentType: 'application/json',
+    });
+  }
+
+  // Opacity settles before the independent spatial spring; measure the actual entry endpoint.
+  await waitForOverlayEntry(paper);
 
   const triggerBox = await trigger.boundingBox();
   const paperBox = await paper.boundingBox();
@@ -141,6 +168,20 @@ test('Popover slots keep actual portal and positioned paper, trigger composition
     ),
   ).toEqual([null, null, null, null]);
   expect(errors).toEqual([]);
+}
+
+test('Popover slots keep actual portal and positioned paper, trigger composition, focus and ref cleanup', async ({
+  page,
+}) => {
+  await expectPopoverSlotJourney(page);
+});
+
+test('[PPS-001] slot geometry waits for spatial entry after opacity has settled', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addStyleTag({
+    content: '.slot-paper-class { transition-duration: 16ms, 2000ms; transition-timing-function: linear; }',
+  });
+  await expectPopoverSlotJourney(page, true);
 });
 
 test('Popover trigger handlers compose and canceled dismissal preserves accepted owner state', async ({ page }) => {
