@@ -61,7 +61,8 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { SegmentedButton, ButtonSegment, registerSlotComponent } = await import(pathToFileURL(runtimePath));
+const { SegmentedButton, ButtonSegment, registerSlotComponent, segmentedButtonClasses, segmentedButtonTokens } =
+  await import(pathToFileURL(runtimePath));
 const named = { root: { 'aria-label': 'Calendar view' } };
 const children = () => [
   createElement(ButtonSegment, { key: 'day', value: 'day' }, 'Day'),
@@ -109,6 +110,18 @@ test('SB-G1/L1/S1 default root preserves direct segments, actual selection and f
   assert.match(root, /data-full-width="false"/);
   assert.match(root, /data-selection-mode="single"/);
   assert.match(root, /data-orientation="horizontal"/);
+  assert.ok(
+    root
+      .match(/class="([^"]+)"/)[1]
+      .split(/\s+/)
+      .includes(segmentedButtonClasses.root),
+  );
+  assert.ok(
+    !root
+      .match(/class="([^"]+)"/)[1]
+      .split(/\s+/)
+      .includes(segmentedButtonClasses.fullWidth),
+  );
   assert.match(html, /data-md3-segmented-button=""[^>]*><span hidden=""><\/span><button /);
   assert.match(buttonTag(html, 'day'), /aria-checked="false"/);
   assert.match(buttonTag(html, 'week'), /aria-checked="true"/);
@@ -167,6 +180,12 @@ test('SB-S1/V1/X1 root callback sees accepted initial values and protects group 
   assert.equal(seen[0].name, 'view');
   assert.match(root, /aria-label="Chosen views"/);
   assert.match(root, /class="[^"]*consumer-group[^"]*"/);
+  assert.ok(
+    root
+      .match(/class="([^"]+)"/)[1]
+      .split(/\s+/)
+      .includes(segmentedButtonClasses.fullWidth),
+  );
   assert.ok(root.match(/class="([^"]+)"/)[1].split(/\s+/).length > 1);
   assert.match(root, /style="padding:12px"/);
   assert.match(root, /dir="rtl"/);
@@ -204,14 +223,30 @@ test('SB-G1/I1/X1 native and registered own-only root replacements retain actual
       slots: { root },
       name: 'view',
       value: 'day',
+      fullWidth: true,
       slotProps: {
-        root: { 'aria-labelledby': 'calendar-heading', 'ref': nativeRef, 'data-native-decoration': 'kept' },
+        root: {
+          'aria-labelledby': 'calendar-heading',
+          'ref': nativeRef,
+          'className': 'consumer-replacement',
+          'style': { [segmentedButtonTokens.outlineWidth]: '2px' },
+          'data-native-decoration': 'kept',
+        },
       },
     });
 
     assert.match(html, /^<section /);
     assert.match(rootTag(html), /aria-labelledby="calendar-heading"/);
     assert.match(rootTag(html), /data-native-decoration="kept"/);
+    assert.deepEqual(
+      rootTag(html)
+        .match(/class="([^"]+)"/)[1]
+        .split(/\s+/)
+        .filter((name) => name === 'consumer-replacement' || Object.values(segmentedButtonClasses).includes(name))
+        .sort(),
+      ['consumer-replacement', ...Object.values(segmentedButtonClasses)].sort(),
+    );
+    assert.match(rootTag(html), /style="--md-comp-segmented-button-outline-width:2px"/);
     assert.match(html, /data-md3-segmented-button=""[^>]*><span hidden=""><\/span><button /);
     assert.match(buttonTag(html, 'day'), /aria-checked="true"/);
     assert.match(buttonTag(html, 'week'), /aria-checked="false"/);

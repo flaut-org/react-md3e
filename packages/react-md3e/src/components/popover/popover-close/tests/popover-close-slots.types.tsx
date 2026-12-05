@@ -2,6 +2,25 @@ import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { PopoverClose } from '../popover-close.component';
 import type { PopoverCloseProps, PopoverCloseSlots, PopoverCloseSlotProps } from '../popover-close.types';
+import { popoverCloseClasses } from '../popover-close.classes';
+import type { PopoverCloseClassKey } from '../popover-close.classes';
+import { popoverCloseTokens } from '../popover-close.tokens';
+import type { PopoverCloseTokenKey } from '../popover-close.tokens';
+import { buttonTokens } from '../../../button/button.tokens';
+
+export const rootClass: 'md3e-PopoverClose-root' = popoverCloseClasses.root;
+export const classKey: PopoverCloseClassKey = 'loadingIndicator';
+export const noIndependentSkin: Readonly<Record<PopoverCloseTokenKey, string>> = popoverCloseTokens;
+type AssertNever<Value extends never> = Value;
+export type NoPopoverCloseToken = AssertNever<PopoverCloseTokenKey>;
+export const buttonAppearance: PopoverCloseSlotProps = {
+  root: { style: { [buttonTokens.labelFontSize]: '1.125rem' }, className: popoverCloseClasses.root },
+};
+
+// @ts-expect-error Transparent close behavior does not invent independent design controls.
+export const unsupportedToken: PopoverCloseTokenKey = 'containerColor';
+// @ts-expect-error Finite appearance states are delegated to Button rather than duplicate close classes.
+export const unsupportedClass: PopoverCloseClassKey = 'filled';
 
 function NativeButton(props: ComponentPropsWithRef<'button'>) {
   return <button {...props} type="button" />;

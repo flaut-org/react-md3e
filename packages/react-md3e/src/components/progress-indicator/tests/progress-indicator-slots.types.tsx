@@ -1,5 +1,7 @@
 import { createRef } from 'react';
 import { ProgressIndicator } from '../progress-indicator.component';
+import { progressIndicatorClasses, progressIndicatorTokens } from '..';
+import type { ProgressIndicatorClassKey, ProgressIndicatorTokenKey } from '..';
 import type {
   ProgressIndicatorProps,
   ProgressIndicatorOwnerState,
@@ -43,6 +45,33 @@ export const configured = (
 );
 export const decorative = <ProgressIndicator slotProps={{ root: { 'aria-hidden': true } }} />;
 export const indirect: ProgressIndicatorProps = { value: 50, slotProps: named };
+export const classKey: ProgressIndicatorClassKey = 'bar2';
+export const tokenKey: ProgressIndicatorTokenKey = 'activeColor';
+export const cssContract = (
+  <ProgressIndicator
+    value={40}
+    slotProps={{
+      root: {
+        'aria-label': 'Upload',
+        'className': progressIndicatorClasses.root,
+        'style': {
+          [progressIndicatorTokens.activeColor]: 'rebeccapurple',
+          [progressIndicatorTokens.trackColor]: 'mistyrose',
+          [progressIndicatorTokens.size]: '72px',
+          [progressIndicatorTokens.stopIndicatorSize]: '6px',
+        },
+      },
+      bar1: { className: progressIndicatorClasses.bar1 },
+    }}
+  />
+);
+
+// @ts-expect-error The class map is readonly.
+progressIndicatorClasses.bar2 = 'other';
+// @ts-expect-error The token map is readonly.
+progressIndicatorTokens.size = '--other';
+// @ts-expect-error Private animation/geometry samples are not public token keys.
+export const privateToken: ProgressIndicatorTokenKey = 'wavelength';
 
 // @ts-expect-error Native className belongs in a slot.
 export const native = <ProgressIndicator className="upload" slotProps={named} />;

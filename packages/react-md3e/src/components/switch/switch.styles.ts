@@ -1,13 +1,18 @@
 import { css } from '@linaria/core';
 import { color, motion } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
+import { switchClasses } from './switch.classes';
+import { switchTokens } from './switch.tokens';
+
+const interactionThumb = `var(${switchTokens.interactionThumbColor}, var(${switchTokens.thumbColor}, ${color('onSurfaceVariant')}))`;
+const checkedInteractionThumb = `var(${switchTokens.checkedInteractionThumbColor}, var(${switchTokens.interactionThumbColor}, var(${switchTokens.checkedThumbColor}, var(${switchTokens.thumbColor}, ${color('primaryContainer')}))))`;
 
 const rootStyles = {
-  '--_switch-track': color('surfaceContainerHighest'),
-  '--_switch-outline': color('outline'),
-  '--_switch-handle': color('outline'),
-  '--_switch-icon': color('surfaceContainerHighest'),
-  '--_switch-state': color('onSurface'),
+  '--_switch-track': `var(${switchTokens.trackColor}, ${color('surfaceContainerHighest')})`,
+  '--_switch-outline': `var(${switchTokens.trackOutlineColor}, ${color('outline')})`,
+  '--_switch-handle': `var(${switchTokens.thumbColor}, ${color('outline')})`,
+  '--_switch-icon': `var(${switchTokens.iconColor}, ${color('surfaceContainerHighest')})`,
+  '--_switch-state': `var(${switchTokens.stateLayerColor}, ${color('onSurface')})`,
   '--_switch-offset': '0px',
   'position': 'relative',
   'display': 'inline-flex',
@@ -29,45 +34,51 @@ const rootStyles = {
   'userSelect': 'none',
   'WebkitTapHighlightColor': 'transparent',
   '&[data-checked]': {
-    '--_switch-track': color('primary'),
-    '--_switch-outline': 'transparent',
-    '--_switch-handle': color('onPrimary'),
-    '--_switch-icon': color('onPrimaryContainer'),
-    '--_switch-state': color('primary'),
+    '--_switch-track': `var(${switchTokens.checkedTrackColor}, var(${switchTokens.trackColor}, ${color('primary')}))`,
+    '--_switch-outline': `var(${switchTokens.checkedTrackOutlineColor}, var(${switchTokens.trackOutlineColor}, transparent))`,
+    '--_switch-handle': `var(${switchTokens.checkedThumbColor}, var(${switchTokens.thumbColor}, ${color('onPrimary')}))`,
+    '--_switch-icon': `var(${switchTokens.checkedIconColor}, var(${switchTokens.iconColor}, ${color('onPrimaryContainer')}))`,
+    '--_switch-state': `var(${switchTokens.checkedStateLayerColor}, var(${switchTokens.stateLayerColor}, ${color('primary')}))`,
     '--_switch-offset': '20px',
   },
   '&:focus-visible:not([data-disabled]), &:active:not([data-disabled], [data-readonly])': {
-    '--_switch-handle': color('onSurfaceVariant'),
-    '&[data-checked]': { '--_switch-handle': color('primaryContainer') },
+    '--_switch-handle': interactionThumb,
+    '&[data-checked]': { '--_switch-handle': checkedInteractionThumb },
   },
-  '&:focus-visible > [data-md3-switch-position]': { outline: `3px solid ${color('secondary')}`, outlineOffset: 2 },
-  '&:focus-visible > [data-md3-switch-position]::before, &:active:not(:has([data-md3-ripple-ink])):not([data-disabled], [data-readonly]) > [data-md3-switch-position]::before, &[data-dragging]:not(:has([data-md3-ripple-ink])) > [data-md3-switch-position]::before':
-    { opacity: 0.1 },
-  '&:active:not([data-disabled], [data-readonly]) [data-md3-switch-handle], &[data-dragging] [data-md3-switch-handle]':
+  [`&:focus-visible > .${switchClasses.switchBase}` as const]: {
+    outline: `var(${switchTokens.focusOutlineWidth}, 3px) solid var(${switchTokens.focusOutlineColor}, ${color('secondary')})`,
+    outlineOffset: `var(${switchTokens.focusOutlineOffset}, 2px)`,
+  },
+  // Ink presence belongs to the shared ripple controller; own structural parts use semantic classes.
+  [`&:focus-visible > .${switchClasses.switchBase}::before, &:active:not(:has([data-md3-ripple-ink])):not([data-disabled], [data-readonly]) > .${switchClasses.switchBase}::before, &[data-dragging]:not(:has([data-md3-ripple-ink])) > .${switchClasses.switchBase}::before` as const]:
+    { opacity: `var(${switchTokens.stateLayerOpacity}, 0.1)` },
+  [`&:active:not([data-disabled], [data-readonly]) .${switchClasses.thumb}, &[data-dragging] .${switchClasses.thumb}` as const]:
     { inlineSize: 28, blockSize: 28 },
   '@media (hover: hover) and (forced-colors: none)': {
     '&:hover:not([data-disabled], [data-readonly], :focus-visible, :active)': {
-      '--_switch-handle': color('onSurfaceVariant'),
-      '&[data-checked]': { '--_switch-handle': color('primaryContainer') },
-      '& > [data-md3-switch-position]::before': { opacity: 0.08 },
+      '--_switch-handle': interactionThumb,
+      '&[data-checked]': { '--_switch-handle': checkedInteractionThumb },
+      [`& > .${switchClasses.switchBase}::before` as const]: {
+        opacity: `var(${switchTokens.stateLayerOpacity}, 0.08)`,
+      },
     },
   },
   '&[data-dragging]': {
-    '--_switch-handle': color('onSurfaceVariant'),
-    '&[data-checked]': { '--_switch-handle': color('primaryContainer') },
-    '& > [data-md3-switch-position]': { transition: 'none' },
+    '--_switch-handle': interactionThumb,
+    '&[data-checked]': { '--_switch-handle': checkedInteractionThumb },
+    [`& > .${switchClasses.switchBase}` as const]: { transition: 'none' },
   },
   '&[data-disabled], &[data-readonly]': { cursor: 'default' },
   '&[data-disabled]': {
-    '--_switch-track': `color-mix(in srgb, ${color('surfaceContainerHighest')} 12%, transparent)`,
-    '--_switch-outline': `color-mix(in srgb, ${color('onSurface')} 12%, transparent)`,
-    '--_switch-handle': `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
-    '--_switch-icon': `color-mix(in srgb, ${color('surfaceContainerHighest')} 38%, transparent)`,
+    '--_switch-track': `var(${switchTokens.disabledTrackColor}, var(${switchTokens.trackColor}, color-mix(in srgb, ${color('surfaceContainerHighest')} 12%, transparent)))`,
+    '--_switch-outline': `var(${switchTokens.disabledTrackOutlineColor}, var(${switchTokens.trackOutlineColor}, color-mix(in srgb, ${color('onSurface')} 12%, transparent)))`,
+    '--_switch-handle': `var(${switchTokens.disabledThumbColor}, var(${switchTokens.thumbColor}, color-mix(in srgb, ${color('onSurface')} 38%, transparent)))`,
+    '--_switch-icon': `var(${switchTokens.disabledIconColor}, var(${switchTokens.iconColor}, color-mix(in srgb, ${color('surfaceContainerHighest')} 38%, transparent)))`,
     '&[data-checked]': {
-      '--_switch-track': `color-mix(in srgb, ${color('onSurface')} 12%, transparent)`,
-      '--_switch-outline': 'transparent',
-      '--_switch-handle': color('surface'),
-      '--_switch-icon': `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
+      '--_switch-track': `var(${switchTokens.disabledCheckedTrackColor}, var(${switchTokens.disabledTrackColor}, var(${switchTokens.trackColor}, color-mix(in srgb, ${color('onSurface')} 12%, transparent))))`,
+      '--_switch-outline': `var(${switchTokens.disabledCheckedTrackOutlineColor}, var(${switchTokens.disabledTrackOutlineColor}, var(${switchTokens.trackOutlineColor}, transparent)))`,
+      '--_switch-handle': `var(${switchTokens.disabledCheckedThumbColor}, var(${switchTokens.disabledThumbColor}, var(${switchTokens.thumbColor}, ${color('surface')})))`,
+      '--_switch-icon': `var(${switchTokens.disabledCheckedIconColor}, var(${switchTokens.disabledIconColor}, var(${switchTokens.iconColor}, color-mix(in srgb, ${color('onSurface')} 38%, transparent))))`,
     },
   },
   '@media (forced-colors: active)': {
@@ -76,7 +87,7 @@ const rootStyles = {
     '--_switch-handle': 'ButtonText',
     '--_switch-icon': 'Canvas',
     'forcedColorAdjust': 'none',
-    '&:focus-visible > [data-md3-switch-position]': { outlineColor: 'Highlight' },
+    [`&:focus-visible > .${switchClasses.switchBase}` as const]: { outlineColor: 'Highlight' },
     '&[data-checked]': {
       '--_switch-track': 'Highlight',
       '--_switch-outline': 'Highlight',
@@ -112,8 +123,8 @@ const trackStyles = {
   'insetBlockStart': 8,
   'blockSize': 32,
   'boxSizing': 'border-box',
-  'border': '2px solid var(--_switch-outline)',
-  'borderRadius': 'var(--md-sys-shape-corner-full, 9999px)',
+  'border': `var(${switchTokens.trackOutlineWidth}, 2px) solid var(--_switch-outline)`,
+  'borderRadius': `var(${switchTokens.trackBorderRadius}, var(--md-sys-shape-corner-full, 9999px))`,
   'backgroundColor': 'var(--_switch-track)',
   'pointerEvents': 'none',
   'transition': `background-color ${motion('effects')}, border-color ${motion('effects')}`,
@@ -160,7 +171,7 @@ const handleStyles = {
   'justifyContent': 'center',
   'inlineSize': 16,
   'blockSize': 16,
-  'borderRadius': 'var(--md-sys-shape-corner-full, 9999px)',
+  'borderRadius': `var(${switchTokens.thumbBorderRadius}, var(--md-sys-shape-corner-full, 9999px))`,
   'backgroundColor': 'var(--_switch-handle)',
   'color': 'var(--_switch-icon)',
   'transition': `inline-size ${motion('spatial')}, block-size ${motion('spatial')}, background-color ${motion('effects')}, color ${motion('effects')}`,
@@ -180,9 +191,9 @@ export const switchRipple = css`
 
 const iconStyles = {
   'display': 'inline-flex',
-  'inlineSize': 16,
-  'blockSize': 16,
-  'fontSize': 16,
+  'inlineSize': `var(${switchTokens.iconSize}, 16px)`,
+  'blockSize': `var(${switchTokens.iconSize}, 16px)`,
+  'fontSize': `var(${switchTokens.iconSize}, 16px)`,
   'lineHeight': 1,
   'fill': 'currentColor',
   '& > svg': { display: 'block', inlineSize: '100%', blockSize: '100%' },

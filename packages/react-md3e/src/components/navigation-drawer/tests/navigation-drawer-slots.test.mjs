@@ -68,6 +68,9 @@ after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
 const {
   NavigationDrawer,
+  navigationDrawerClasses,
+  navigationDrawerTokens,
+  navigationAnatomyClasses,
   NavigationRail,
   NavigationBar,
   NavigationItem,
@@ -103,6 +106,27 @@ test('ND-S02/03 standard retains named navigation and direct existing optional w
   assert.equal((html.match(/<div\b/g) ?? []).length, 3);
   assert.doesNotMatch(render(), /data-md3-navigation-header|data-md3-navigation-footer/);
   assert.doesNotMatch(html, /tabindex=|ownerState=|slotProps=|slots=|dialog|aria-modal/);
+
+  for (const part of ['root', 'header', 'items', 'footer', 'standard']) {
+    assert.match(html, new RegExp(`class="[^"]*${navigationDrawerClasses[part]}[^"]*"`));
+  }
+});
+
+test('NDC-03/07 native root retains authored tokens and variant classes without extra anatomy', () => {
+  const root = sharedLayout({
+    variant: 'standard',
+    slotProps: {
+      root: { ...namedRoot, style: { [navigationDrawerTokens.width]: '320px', '--consumer-drawer-space': 2 } },
+    },
+  }).props.children;
+
+  assert.equal(root.type, 'nav');
+  assert.equal(root.props.children.filter(Boolean).length, 1);
+  assert.equal(root.props.style[navigationDrawerTokens.width], '320px');
+  assert.equal(root.props.style['--consumer-drawer-space'], 2);
+  assert.ok(root.props.className.split(' ').includes(navigationDrawerClasses.root));
+  assert.ok(root.props.className.split(' ').includes(navigationDrawerClasses.standard));
+  assert.equal(root.props.className.split(' ').includes(navigationDrawerClasses.modal), false);
 });
 
 test('ND-S01/03/05 native parts merge attrs/classes/styles while identities remain component-owned', () => {
@@ -141,11 +165,27 @@ test('ND-S01/03/05 native parts merge attrs/classes/styles while identities rema
       .match(/^<aside class="([^"]+)"/)?.[1]
       .split(' ')
       .sort(),
-    ['consumer-root', 'source-navigationDrawer', 'source-navigationRoot'],
+    [
+      'consumer-root',
+      'source-navigationDrawer',
+      'source-navigationRoot',
+      navigationAnatomyClasses.root,
+      navigationDrawerClasses.root,
+      navigationDrawerClasses.standard,
+    ].sort(),
   );
   assert.match(html, /<header[^>]*class="[^"]*consumer-header[^>]*id="mail-title"/);
   assert.match(html, /<section[^>]*consumer-items[^>]*style="gap:8px"/);
   assert.match(html, /<footer[^>]*consumer-footer[^>]*title="Settings"/);
+
+  for (const [tag, part] of [
+    ['header', 'header'],
+    ['section', 'items'],
+    ['footer', 'footer'],
+  ]) {
+    assert.match(html, new RegExp(`<${tag}[^>]*class="[^"]*${navigationDrawerClasses[part]}[^"]*"`));
+  }
+
   assert.doesNotMatch(html, /wrong|presentation/);
   assert.doesNotMatch(
     render({ id: 'legacy-id', dir: 'rtl', className: 'legacy-class' }),
@@ -266,6 +306,7 @@ test('ND-S06/10 registered native roots preserve handlers and React 19 cleanup r
   assert.match(html, /data-own-root=""/);
   assert.match(html, /role="navigation"/);
   assert.match(html, /aria-label="Mail destinations"/);
+  assert.match(html, new RegExp(navigationDrawerClasses.root));
 });
 
 test('ND-S02/07/09 modal aliases/options reach actual panel without re-resolving native callbacks', () => {
@@ -327,7 +368,12 @@ test('ND-S02/07/09 modal aliases/options reach actual panel without re-resolving
   assert.equal(panel.props.disableEscapeKeyDown, true);
   assert.equal(panel.props.keepMounted, true);
   assert.equal(panel.props.slotProps.paper.id, 'paper');
+  assert.equal(panel.props.classNames, navigationDrawerClasses);
+  assert.ok(panel.props.slotProps.paper.className.includes('source-navigationDrawerPaper'));
+  assert.ok(panel.props.slotProps.portal.className.includes('source-navigationDrawerPortal'));
+  assert.ok(panel.props.slotProps.backdrop.className.includes('source-navigationDrawerBackdrop'));
   assert.equal(panel.props.children.props['data-variant'], 'modal');
+  assert.ok(panel.props.children.props.className.split(' ').includes(navigationDrawerClasses.modal));
   assert.equal(calls.length, 8);
 
   assert.equal(navigationPanelDirection(panel.props.dir, panel.props.slotProps, 'ltr'), 'rtl');
@@ -358,6 +404,7 @@ test('ND-S06 actual Base UI trigger composes strict Button native slot and disab
   assert.match(button, /data-own-button=""/);
   assert.match(button, /data-trigger="drawer"/);
   assert.match(button, /consumer-trigger/);
+  assert.match(button, new RegExp(navigationDrawerClasses.trigger));
   assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
 });
 

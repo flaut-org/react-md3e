@@ -17,6 +17,7 @@ import {
 } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { hasTooltipContent } from './tooltip.helpers';
+import { tooltipClasses } from './tooltip.classes';
 import {
   tooltipPortal,
   tooltipPositioner,
@@ -115,24 +116,54 @@ export function Tooltip(inProps: TooltipProps) {
   const align = edge ?? 'center';
   const resolvedDirection =
     tooltipSlotProps?.dir ?? popperSlotProps?.dir ?? rootSlotProps?.dir ?? triggerSlotProps?.dir ?? direction;
-  const rootProps = mergeSlotProps<'div'>({ className: tooltipPortal, dir: resolvedDirection }, rootSlotProps);
-  const popperProps = mergeSlotProps<'div'>({ className: tooltipPositioner }, popperSlotProps);
+  const variantClass = tooltipClasses[variant];
+  const stateClasses = [
+    variantClass,
+    isOpen && tooltipClasses.open,
+    isDisabled && tooltipClasses.disabled,
+    rich && persistent && tooltipClasses.persistent,
+    isNoninteractive && tooltipClasses.noninteractive,
+    arrow && tooltipClasses.withArrow,
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const rootProps = mergeSlotProps<'div'>(
+    { className: `${tooltipPortal} ${tooltipClasses.root} ${stateClasses}`, dir: resolvedDirection },
+    rootSlotProps,
+  );
+  const popperProps = mergeSlotProps<'div'>(
+    { className: `${tooltipPositioner} ${tooltipClasses.popper} ${variantClass}` },
+    popperSlotProps,
+  );
   const popupProps = mergeSlotProps<'div'>(
     {
-      className: tooltipPopup,
+      className: `${tooltipPopup} ${tooltipClasses.tooltip} ${stateClasses}`,
       dir: resolvedDirection,
       ...(rich ? { onPointerDown: () => clearTimers() } : {}),
     },
     tooltipSlotProps,
   );
   const triggerProps = mergeSlotProps<'button'>(
-    { ...controllerTriggerProps, ...(rich ? { onFocus: onTriggerFocus } : {}) },
+    {
+      ...controllerTriggerProps,
+      className: `${tooltipClasses.trigger} ${stateClasses}`,
+      ...(rich ? { onFocus: onTriggerFocus } : {}),
+    },
     triggerSlotProps,
   );
-  const arrowProps = mergeSlotProps<'div'>({ className: tooltipArrow }, arrowSlotProps);
-  const headlineProps = mergeSlotProps<'div'>({ className: tooltipHeadline }, headlineSlotProps);
-  const bodyProps = mergeSlotProps<'div'>({ className: tooltipBody }, bodySlotProps);
-  const actionsProps = mergeSlotProps<'div'>({ className: tooltipActions }, actionsSlotProps);
+  const arrowProps = mergeSlotProps<'div'>(
+    { className: `${tooltipArrow} ${tooltipClasses.arrow} ${variantClass}` },
+    arrowSlotProps,
+  );
+  const headlineProps = mergeSlotProps<'div'>(
+    { className: `${tooltipHeadline} ${tooltipClasses.headline}` },
+    headlineSlotProps,
+  );
+  const bodyProps = mergeSlotProps<'div'>({ className: `${tooltipBody} ${tooltipClasses.body}` }, bodySlotProps);
+  const actionsProps = mergeSlotProps<'div'>(
+    { className: `${tooltipActions} ${tooltipClasses.actions}` },
+    actionsSlotProps,
+  );
   const positionerProps = {
     ...popperProps,
     'side': side as 'top' | 'bottom' | 'left' | 'right',

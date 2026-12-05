@@ -1,18 +1,82 @@
 import { css } from '@linaria/core';
 import { motion, color, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
+import { searchClasses } from '../search/search.classes';
+import { appBarClasses } from './app-bar.classes';
+import { appBarTokens } from './app-bar.tokens';
 
-const compactTitle = typography('titleLarge');
-const compactSubtitle = typography('labelMedium');
+const titleTokens = {
+  fontFamily: appBarTokens.titleFontFamily,
+  fontSize: appBarTokens.titleFontSize,
+  lineHeight: appBarTokens.titleLineHeight,
+  fontWeight: appBarTokens.titleFontWeight,
+  letterSpacing: appBarTokens.titleLetterSpacing,
+} as const;
+const subtitleTokens = {
+  fontFamily: appBarTokens.subtitleFontFamily,
+  fontSize: appBarTokens.subtitleFontSize,
+  lineHeight: appBarTokens.subtitleLineHeight,
+  fontWeight: appBarTokens.subtitleFontWeight,
+  letterSpacing: appBarTokens.subtitleLetterSpacing,
+} as const;
+
+function appBarTypography(part: 'title' | 'subtitle', role: Parameters<typeof typography>[0]) {
+  const type = typography(role);
+  const tokens = part === 'title' ? titleTokens : subtitleTokens;
+
+  return {
+    fontFamily: `var(${tokens.fontFamily}, ${type.fontFamily})`,
+    fontSize: `var(${tokens.fontSize}, ${type.fontSize})`,
+    lineHeight: `var(${tokens.lineHeight}, ${type.lineHeight})`,
+    fontWeight: `var(${tokens.fontWeight}, ${type.fontWeight})`,
+    letterSpacing: `var(${tokens.letterSpacing}, ${type.letterSpacing})`,
+  } satisfies StyleObject;
+}
+
+const compactTitle = appBarTypography('title', 'titleLarge');
+const compactSubtitle = appBarTypography('subtitle', 'labelMedium');
 const collapse = 'var(--_app-bar-collapse, 0)';
-const labelSelector = '& > [data-md3-app-bar-content] > [data-md3-app-bar-label]';
+const labelSelector = `& > .${appBarClasses.content} > .${appBarClasses.label}` as const;
+const contentSelector = `& > .${appBarClasses.content}` as const;
+const rowSelector = `& > .${appBarClasses.content} > .${appBarClasses.row}` as const;
+const titleSelector = `& .${appBarClasses.title}` as const;
+const subtitleSelector = `& .${appBarClasses.subtitle}` as const;
+const typeSelector = `& .${appBarClasses.title}, & .${appBarClasses.subtitle}` as const;
 const labelTransition = `inset-inline-start ${motion('spatial', 'default')}, inset-inline-end ${motion('spatial', 'default')}, bottom ${motion('spatial', 'default')}, transform ${motion('spatial', 'default')}`;
 const typeTransition = `font-size ${motion('spatial', 'default')}, line-height ${motion('spatial', 'default')}, letter-spacing ${motion('spatial', 'default')}, font-weight ${motion('spatial', 'default')}`;
 const surfaceProgress = 'var(--md3e-app-bar-surface-progress)';
-const surfaceFill = `color-mix(in srgb, ${color('surface')}, ${color('surfaceContainer')} calc(${surfaceProgress} * 100%))`;
+const surfaceColor = `var(${appBarTokens.containerColor}, ${color('surface')})`;
+const scrolledSurfaceColor = `var(${appBarTokens.scrolledContainerColor}, var(${appBarTokens.containerColor}, ${color('surfaceContainer')}))`;
+const surfaceFill = `color-mix(in srgb, ${surfaceColor}, ${scrolledSurfaceColor} calc(${surfaceProgress} * 100%))`;
 const surfaceTransition = `--md3e-app-bar-surface-progress ${motion('effects')}, box-shadow ${motion('effects')}`;
+const navigationColor = `var(${appBarTokens.navigationIconColor}, ${color('onSurface')})`;
+const searchNavigationColor = `var(${appBarTokens.searchNavigationIconColor}, var(${appBarTokens.navigationIconColor}, ${color('onSurfaceVariant')}))`;
+const actionsColor = `var(${appBarTokens.actionsColor}, ${color('onSurfaceVariant')})`;
+const subtitleColor = `var(${appBarTokens.subtitleColor}, ${color('onSurfaceVariant')})`;
+const expandedLabelInset = `var(${appBarTokens.expandedLabelPaddingInline}, 16px)`;
+const positionedStyles = {
+  [`&.${appBarClasses.positionStatic}` as const]: { position: 'static' },
+  [`&.${appBarClasses.positionRelative}` as const]: { position: 'relative' },
+  [`&.${appBarClasses.positionSticky}` as const]: {
+    position: 'sticky',
+    insetBlockStart: 0,
+    zIndex: `var(${appBarTokens.zIndex}, 1100)`,
+  },
+  [`&.${appBarClasses.positionFixed}` as const]: {
+    position: 'fixed',
+    insetBlockStart: 0,
+    insetInline: 0,
+    zIndex: `var(${appBarTokens.zIndex}, 1100)`,
+  },
+  [`&.${appBarClasses.positionAbsolute}` as const]: {
+    position: 'absolute',
+    insetBlockStart: 0,
+    insetInline: 0,
+    zIndex: `var(${appBarTokens.zIndex}, 1100)`,
+  },
+} satisfies StyleObject;
 
-function collapsingType(compact: ReturnType<typeof typography>) {
+function collapsingType(compact: ReturnType<typeof appBarTypography>) {
   return {
     fontSize: `calc((1 - ${collapse}) * var(--_app-bar-type-size) + ${collapse} * ${compact.fontSize})`,
     lineHeight: `calc((1 - ${collapse}) * var(--_app-bar-type-height) + ${collapse} * ${compact.lineHeight})`,
@@ -21,8 +85,11 @@ function collapsingType(compact: ReturnType<typeof typography>) {
   } satisfies StyleObject;
 }
 
-function expandedType(role: 'headlineMedium' | 'displaySmall' | 'labelLarge' | 'titleMedium') {
-  const type = typography(role);
+function expandedType(
+  part: 'title' | 'subtitle',
+  role: 'headlineMedium' | 'displaySmall' | 'labelLarge' | 'titleMedium',
+) {
+  const type = appBarTypography(part, role);
 
   return {
     ...type,
@@ -35,62 +102,70 @@ function expandedType(role: 'headlineMedium' | 'displaySmall' | 'labelLarge' | '
 }
 
 const rootStyles = {
+  ...positionedStyles,
   '@property --md3e-app-bar-surface-progress': { syntax: '"<number>"', inherits: 'false', initialValue: 0 },
   '--md3e-app-bar-surface-progress': '0',
-  '--_app-bar-height': '64px',
+  '--_app-bar-height': `var(${appBarTokens.containerHeight}, 64px)`,
   'display': 'flex',
   'flexDirection': 'column',
   'boxSizing': 'border-box',
   'inlineSize': '100%',
   'minInlineSize': 0,
   'minBlockSize': 'var(--_app-bar-height)',
-  'borderRadius': 0,
+  'borderRadius': `var(${appBarTokens.containerShape}, 0)`,
   // Only the scroll blend animates; scheme-dependent colors update with the surrounding theme.
   'backgroundColor': surfaceFill,
-  'color': color('onSurface'),
+  'color': `var(${appBarTokens.contentColor}, ${color('onSurface')})`,
   'transition': surfaceTransition,
-  "&[data-position='static']": { position: 'static' },
-  "&[data-position='relative']": { position: 'relative' },
-  "&[data-position='sticky']": { position: 'sticky', insetBlockStart: 0, zIndex: 1100 },
-  "&[data-position='fixed']": { position: 'fixed', insetBlockStart: 0, insetInline: 0, zIndex: 1100 },
-  "&[data-position='absolute']": { position: 'absolute', insetBlockStart: 0, insetInline: 0, zIndex: 1100 },
   "&[data-scrolled='true']": {
     '--md3e-app-bar-surface-progress': '1',
-    'boxShadow': `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 2px 6px color-mix(in srgb, ${color('shadow')} 15%, transparent)`,
+    'boxShadow': `var(${appBarTokens.scrolledElevation}, 0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 2px 6px color-mix(in srgb, ${color('shadow')} 15%, transparent))`,
   },
-  "&[data-variant='mediumFlexible']": { '--_app-bar-height': '112px' },
-  "&[data-variant='largeFlexible']": { '--_app-bar-height': '120px' },
-  "&[data-variant='mediumFlexible'][data-has-subtitle='true']": { '--_app-bar-height': '136px' },
-  "&[data-variant='largeFlexible'][data-has-subtitle='true']": { '--_app-bar-height': '152px' },
-  "&[data-variant='search']": {
-    '& > [data-md3-app-bar-content] > [data-md3-app-bar-row]': { columnGap: 8 },
-    '& [data-md3-app-bar-navigation]': {
-      '--md-comp-icon-button-standard-color': color('onSurfaceVariant'),
+  [`&.${appBarClasses.mediumFlexible}` as const]: {
+    '--_app-bar-height': `var(${appBarTokens.mediumContainerHeight}, var(${appBarTokens.containerHeight}, 112px))`,
+  },
+  [`&.${appBarClasses.largeFlexible}` as const]: {
+    '--_app-bar-height': `var(${appBarTokens.largeContainerHeight}, var(${appBarTokens.containerHeight}, 120px))`,
+  },
+  [`&.${appBarClasses.mediumFlexible}.${appBarClasses.hasSubtitle}` as const]: {
+    '--_app-bar-height': `var(${appBarTokens.mediumWithSubtitleContainerHeight}, var(${appBarTokens.mediumContainerHeight}, var(${appBarTokens.containerHeight}, 136px)))`,
+  },
+  [`&.${appBarClasses.largeFlexible}.${appBarClasses.hasSubtitle}` as const]: {
+    '--_app-bar-height': `var(${appBarTokens.largeWithSubtitleContainerHeight}, var(${appBarTokens.largeContainerHeight}, var(${appBarTokens.containerHeight}, 152px)))`,
+  },
+  [`&.${appBarClasses.searchVariant}` as const]: {
+    [rowSelector]: { columnGap: 8 },
+    [`& .${appBarClasses.navigationIcon}` as const]: {
+      '--_md3e-context-icon-button-standard-color': searchNavigationColor,
       'minInlineSize': 0,
-      'color': color('onSurfaceVariant'),
+      'color': searchNavigationColor,
     },
   },
-  "&[data-variant='search'][data-scrolled='true']": {
-    'boxShadow': 'none',
-    '& [data-md3-app-bar-search]': { '--_search-bar-container-color': color('surfaceContainerHighest') },
+  [`&.${appBarClasses.searchVariant}[data-scrolled='true']` as const]: {
+    boxShadow: 'none',
+    [`& .${appBarClasses.search}` as const]: {
+      '--_search-bar-container-color': `var(${appBarTokens.scrolledSearchContainerColor}, var(${appBarTokens.searchContainerColor}, ${color('surfaceContainerHighest')}))`,
+    },
   },
-  "&:is([data-variant='mediumFlexible'], [data-variant='largeFlexible']) > [data-md3-app-bar-content] > [data-md3-app-bar-label]":
+  [`&:is(.${appBarClasses.mediumFlexible}, .${appBarClasses.largeFlexible}) > .${appBarClasses.content} > .${appBarClasses.label}` as const]:
     {
       flexGrow: 1,
       justifyContent: 'flex-end',
-      paddingInline: 16,
-      paddingBlockEnd: 12,
+      paddingInline: expandedLabelInset,
+      paddingBlockEnd: `var(${appBarTokens.expandedLabelPaddingBlockEnd}, 12px)`,
     },
-  "&[data-variant='mediumFlexible'][data-has-subtitle='true'] > [data-md3-app-bar-content] > [data-md3-app-bar-label]":
-    { paddingBlockEnd: 16 },
-  "&[data-variant='largeFlexible'][data-has-subtitle='true'] > [data-md3-app-bar-content] > [data-md3-app-bar-label]": {
-    paddingBlockEnd: 20,
-  },
-  "&[data-title-align='center'] [data-md3-app-bar-label]": { textAlign: 'center' },
-  "&[data-title-align='center'][data-variant='small'] > [data-md3-app-bar-content] > [data-md3-app-bar-row]": {
-    gridTemplateColumns: 'minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr)',
-  },
-  "&:not([data-scroll-behavior='none'])": {
+  [`&.${appBarClasses.mediumFlexible}.${appBarClasses.hasSubtitle} > .${appBarClasses.content} > .${appBarClasses.label}` as const]:
+    {
+      paddingBlockEnd: `var(${appBarTokens.mediumWithSubtitleLabelPaddingBlockEnd}, var(${appBarTokens.expandedLabelPaddingBlockEnd}, 16px))`,
+    },
+  [`&.${appBarClasses.largeFlexible}.${appBarClasses.hasSubtitle} > .${appBarClasses.content} > .${appBarClasses.label}` as const]:
+    {
+      paddingBlockEnd: `var(${appBarTokens.largeWithSubtitleLabelPaddingBlockEnd}, var(${appBarTokens.expandedLabelPaddingBlockEnd}, 20px))`,
+    },
+  [`&.${appBarClasses.titleAlignCenter} .${appBarClasses.label}` as const]: { textAlign: 'center' },
+  [`&.${appBarClasses.titleAlignCenter}.${appBarClasses.small} > .${appBarClasses.content} > .${appBarClasses.row}` as const]:
+    { gridTemplateColumns: 'minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr)' },
+  [`&:not(.${appBarClasses.scrollNone})` as const]: {
     position: 'relative',
     insetBlockStart: 'auto',
     insetInline: 'auto',
@@ -98,49 +173,48 @@ const rootStyles = {
     pointerEvents: 'auto',
   },
   "&[data-scroll-ready='true']:not([data-scroll-measuring='expanded'])": {
-    'blockSize': `calc(var(--_app-bar-expanded-height) - (var(--_app-bar-expanded-height) - var(--_app-bar-compact-height)) * ${collapse})`,
-    'minBlockSize': 'var(--_app-bar-compact-height)',
-    'transform': 'translateY(calc(-1 * var(--_app-bar-hidden-offset, 0px)))',
-    '& > [data-md3-app-bar-content]': { minBlockSize: 0, blockSize: '100%' },
-    '& > [data-md3-app-bar-content] > [data-md3-app-bar-row]': {
+    blockSize: `calc(var(--_app-bar-expanded-height) - (var(--_app-bar-expanded-height) - var(--_app-bar-compact-height)) * ${collapse})`,
+    minBlockSize: 'var(--_app-bar-compact-height)',
+    transform: 'translateY(calc(-1 * var(--_app-bar-hidden-offset, 0px)))',
+    [contentSelector]: { minBlockSize: 0, blockSize: '100%' },
+    [rowSelector]: {
       minBlockSize: `calc((1 - ${collapse}) * var(--_app-bar-row-height) + ${collapse} * (var(--_app-bar-compact-height) - var(--_app-bar-border-height)))`,
     },
-    "&:is([data-variant='mediumFlexible'], [data-variant='largeFlexible']):not([data-scroll-behavior='pinned'])": {
-      [labelSelector]: {
-        position: 'absolute',
-        insetInlineStart: `calc((1 - ${collapse}) * 16px + ${collapse} * var(--_app-bar-label-start))`,
-        insetInlineEnd: `calc((1 - ${collapse}) * 16px + ${collapse} * var(--_app-bar-label-end))`,
-        insetBlockEnd: `calc((1 - ${collapse}) * var(--_app-bar-label-padding) + ${collapse} * var(--_app-bar-compact-height) / 2)`,
-        transform: `translateY(calc(${collapse} * 50%))`,
-        padding: 0,
+    [`&:is(.${appBarClasses.mediumFlexible}, .${appBarClasses.largeFlexible}):not(.${appBarClasses.scrollPinned})` as const]:
+      {
+        [labelSelector]: {
+          position: 'absolute',
+          insetInlineStart: `calc((1 - ${collapse}) * ${expandedLabelInset} + ${collapse} * var(--_app-bar-label-start))`,
+          insetInlineEnd: `calc((1 - ${collapse}) * ${expandedLabelInset} + ${collapse} * var(--_app-bar-label-end))`,
+          insetBlockEnd: `calc((1 - ${collapse}) * var(--_app-bar-label-padding) + ${collapse} * var(--_app-bar-compact-height) / 2)`,
+          transform: `translateY(calc(${collapse} * 50%))`,
+          padding: 0,
+        },
+        [titleSelector]: collapsingType(compactTitle),
+        [subtitleSelector]: collapsingType(compactSubtitle),
       },
-      '& [data-md3-app-bar-title]': collapsingType(compactTitle),
-      '& [data-md3-app-bar-subtitle]': collapsingType(compactSubtitle),
-    },
   },
-  "&[data-collapsed='true'] [data-md3-app-bar-title]": { fontFamily: compactTitle.fontFamily },
-  "&[data-collapsed='true'] [data-md3-app-bar-subtitle]": { fontFamily: compactSubtitle.fontFamily },
+  [`&[data-collapsed='true'] .${appBarClasses.title}` as const]: { fontFamily: compactTitle.fontFamily },
+  [`&[data-collapsed='true'] .${appBarClasses.subtitle}` as const]: { fontFamily: compactSubtitle.fontFamily },
   "&[data-settling='true']": {
-    'transition': `block-size ${motion('spatial', 'default')}, transform ${motion('spatial', 'default')}, ${surfaceTransition}`,
+    transition: `block-size ${motion('spatial', 'default')}, transform ${motion('spatial', 'default')}, ${surfaceTransition}`,
     [labelSelector]: { transition: labelTransition },
-    '& > [data-md3-app-bar-content] > [data-md3-app-bar-row]': {
-      transition: `min-block-size ${motion('spatial', 'default')}`,
-    },
-    '& [data-md3-app-bar-title], & [data-md3-app-bar-subtitle]': { transition: typeTransition },
+    [rowSelector]: { transition: `min-block-size ${motion('spatial', 'default')}` },
+    [typeSelector]: { transition: typeTransition },
   },
   '&[data-scroll-measuring]': {
-    'transition': 'none',
+    transition: 'none',
     [labelSelector]: { transition: 'none' },
-    '& > [data-md3-app-bar-content] > [data-md3-app-bar-row]': { transition: 'none' },
-    '& [data-md3-app-bar-title], & [data-md3-app-bar-subtitle]': { transition: 'none' },
+    [rowSelector]: { transition: 'none' },
+    [typeSelector]: { transition: 'none' },
   },
   '@media (prefers-reduced-motion: reduce)': {
     'transition': 'none',
     "&[data-scroll-ready='true']": {
-      'transition': 'none',
+      transition: 'none',
       [labelSelector]: { transition: 'none' },
-      '& > [data-md3-app-bar-content] > [data-md3-app-bar-row]': { transition: 'none' },
-      '& [data-md3-app-bar-title], & [data-md3-app-bar-subtitle]': { transition: 'none' },
+      [rowSelector]: { transition: 'none' },
+      [typeSelector]: { transition: 'none' },
     },
   },
   '@media (forced-colors: active)': { borderBlockEnd: '1px solid CanvasText' },
@@ -163,17 +237,13 @@ export const appBarContent = css`
 `;
 
 const scrollFrameStyles = {
-  'inlineSize': '100%',
-  'minInlineSize': 0,
-  'blockSize': 'var(--_app-bar-expanded-height, auto)',
-  'pointerEvents': 'none',
-  'overflowAnchor': 'none',
-  "&[data-scroll-behavior='none']": { display: 'contents', pointerEvents: 'auto' },
-  "&[data-position='static']": { position: 'static' },
-  "&[data-position='relative']": { position: 'relative' },
-  "&[data-position='sticky']": { position: 'sticky', insetBlockStart: 0, zIndex: 1100 },
-  "&[data-position='fixed']": { position: 'fixed', insetBlockStart: 0, insetInline: 0, zIndex: 1100 },
-  "&[data-position='absolute']": { position: 'absolute', insetBlockStart: 0, insetInline: 0, zIndex: 1100 },
+  ...positionedStyles,
+  inlineSize: '100%',
+  minInlineSize: 0,
+  blockSize: 'var(--_app-bar-expanded-height, auto)',
+  pointerEvents: 'none',
+  overflowAnchor: 'none',
+  [`&.${appBarClasses.scrollNone}` as const]: { display: 'contents', pointerEvents: 'auto' },
 } satisfies StyleObject;
 
 export const appBarScrollFrame = css`
@@ -184,7 +254,7 @@ const rowStyles = {
   display: 'grid',
   gridTemplateColumns: 'auto minmax(0, 1fr) auto',
   alignItems: 'center',
-  minBlockSize: 64,
+  minBlockSize: `var(${appBarTokens.containerHeight}, 64px)`,
   flexShrink: 0,
   paddingInline: 4,
   boxSizing: 'border-box',
@@ -195,12 +265,12 @@ export const appBarRow = css`
 `;
 
 const navigationStyles = {
-  '--md-comp-icon-button-standard-color': color('onSurface'),
+  '--_md3e-context-icon-button-standard-color': navigationColor,
   'display': 'flex',
   'alignItems': 'center',
   'minInlineSize': 8,
   'justifySelf': 'start',
-  'color': color('onSurface'),
+  'color': navigationColor,
 } satisfies StyleObject;
 
 export const appBarNavigation = css`
@@ -208,11 +278,11 @@ export const appBarNavigation = css`
 `;
 
 const actionsStyles = {
-  '--md-comp-icon-button-standard-color': color('onSurfaceVariant'),
+  '--_md3e-context-icon-button-standard-color': actionsColor,
   'display': 'flex',
   'alignItems': 'center',
   'justifySelf': 'end',
-  'color': color('onSurfaceVariant'),
+  'color': actionsColor,
 } satisfies StyleObject;
 
 export const appBarActions = css`
@@ -237,34 +307,44 @@ export const appBarLabel = css`
 const searchStyles = {
   'display': 'flex',
   'minInlineSize': 0,
-  '--_search-bar-container-color': color('surfaceContainer'),
-  '--_search-bar-leading-color': color('onSurfaceVariant'),
-  '& > [data-md3-search]': { inlineSize: '100%', maxInlineSize: 'none' },
-  '& > [data-md3-search] > [data-md3-search-anchor]': { marginInline: 0 },
-  '& > [data-md3-search] > [data-md3-search-anchor] > [data-md3-search-bar]': { maxInlineSize: 'none' },
-  "&[data-title-align='center'] [data-md3-search-input]": { textAlign: 'center' },
+  '--_search-bar-container-color': `var(${appBarTokens.searchContainerColor}, ${color('surfaceContainer')})`,
+  '--_search-bar-leading-color': `var(${appBarTokens.searchLeadingIconColor}, ${color('onSurfaceVariant')})`,
+  [`& > .${searchClasses.root}` as const]: { inlineSize: '100%', maxInlineSize: 'none' },
+  [`& > .${searchClasses.root} > .${searchClasses.anchor}` as const]: { marginInline: 0 },
+  [`& > .${searchClasses.root} > .${searchClasses.anchor} > .${searchClasses.bar}` as const]: { maxInlineSize: 'none' },
+  [`&.${appBarClasses.titleAlignCenter} .${searchClasses.input}` as const]: { textAlign: 'center' },
 } satisfies StyleObject;
 
 export const appBarSearch = css`
   ${searchStyles}
 `;
 
-const smallTitleStyles = { ...typography('titleLarge'), margin: 0 } satisfies StyleObject;
-const mediumTitleStyles = expandedType('headlineMedium') satisfies StyleObject;
-const largeTitleStyles = expandedType('displaySmall') satisfies StyleObject;
+const smallTitleStyles = {
+  ...compactTitle,
+  color: `var(${appBarTokens.titleColor}, inherit)`,
+  margin: 0,
+} satisfies StyleObject;
+const mediumTitleStyles = {
+  ...expandedType('title', 'headlineMedium'),
+  color: `var(${appBarTokens.titleColor}, inherit)`,
+} satisfies StyleObject;
+const largeTitleStyles = {
+  ...expandedType('title', 'displaySmall'),
+  color: `var(${appBarTokens.titleColor}, inherit)`,
+} satisfies StyleObject;
 const smallSubtitleStyles = {
-  ...typography('labelMedium'),
-  color: color('onSurfaceVariant'),
+  ...compactSubtitle,
+  color: subtitleColor,
   margin: 0,
 } satisfies StyleObject;
 const mediumSubtitleStyles = {
-  ...expandedType('labelLarge'),
-  color: color('onSurfaceVariant'),
+  ...expandedType('subtitle', 'labelLarge'),
+  color: subtitleColor,
   margin: 0,
 } satisfies StyleObject;
 const largeSubtitleStyles = {
-  ...expandedType('titleMedium'),
-  color: color('onSurfaceVariant'),
+  ...expandedType('subtitle', 'titleMedium'),
+  color: subtitleColor,
   margin: 0,
 } satisfies StyleObject;
 

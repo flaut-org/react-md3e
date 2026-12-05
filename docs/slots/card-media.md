@@ -70,3 +70,57 @@ callback state, native decorations, custom-root forwarding and composed handlers
 Source style stubs do not verify CSS extraction. Browser image/load behavior, geometry, actual DOM
 ref lifecycle, automatic CSS, built RSC/hydration and independent QA remain the parent integration
 checks and are UNVERIFIED until executed there.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import `cardMediaClasses`, `CardMediaClassKey`,
+`cardMediaTokens` and `CardMediaTokenKey` from `/card` or the package root.
+
+| Key    | Stable class          | Target and purpose                                                                                                      |
+| ------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `root` | `md3e-CardMedia-root` | Actual native image, including forwarding and registered replacement roots; private and consumer classes remain merged. |
+
+`cardMediaClasses` is a readonly literal map. CardMedia has no owned loading, error, selection or
+disabled state classes. The compatibility `data-md3-card-media` marker remains protected, but is
+not a styling API. CardActionArea uses this stable root class to dim images inside a disabled
+primary action; its `disabledMediaOpacity` token owns that unavailable-state treatment. This does
+not disable the image, introduce a wrapper or change the image's alternative text.
+
+`cardMediaTokens` is a readonly literal map consumed on the same native root:
+
+| Key         | CSS custom property               | Target and fallback                  |
+| ----------- | --------------------------------- | ------------------------------------ |
+| `width`     | `--md-comp-card-media-width`      | Logical inline size; `100%`.         |
+| `maxWidth`  | `--md-comp-card-media-max-width`  | Logical maximum inline size; `100%`. |
+| `objectFit` | `--md-comp-card-media-object-fit` | Native image object fit; `cover`.    |
+
+The image remains `display: block`. The three tokens inherit through the physical DOM from any
+ancestor, or can be set directly through `slotProps.root.style`/`className`. CardMedia does not
+write token defaults inline or redeclare public variables on a child. Native dimensions and
+consumer inline styles retain their existing semantics and precedence. Sources (`src`, `srcSet`,
+`sizes`) remain native image attributes, never CSS background-image values. Replacements must
+forward classes and styles to the same semantically compatible image; there are no separate
+picture, audio, video, iframe, background-media or `component` branches in this image-only API.
+
+```tsx
+<CardMedia
+  alt="An alpine lake"
+  src="/lake.jpg"
+  slotProps={{
+    root: {
+      className: 'trip-image',
+      style: { [cardMediaTokens.objectFit]: 'contain', [cardMediaTokens.maxWidth]: '32rem' },
+    },
+  }}
+/>
+```
+
+An ordinary application class in `@layer app` or unlayered CSS can override native image
+properties without generated hashes or `!important`, independent of library stylesheet order.
+The dated customization invariants and scoped evidence live in
+`test-results/ui-review/css-customization/card-media/`. Fresh extracted-CSS/browser/RSC and
+independent visual QA stay UNVERIFIED until parent integration runs them.
+<!-- customization-contract:end -->

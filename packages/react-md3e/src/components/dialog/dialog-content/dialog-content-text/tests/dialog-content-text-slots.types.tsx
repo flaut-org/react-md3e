@@ -1,6 +1,11 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { DialogContentText } from '../dialog-content-text.component';
+import { dialogContentTextClasses } from '../dialog-content-text.classes';
+import type { DialogContentTextClassKey } from '../dialog-content-text.classes';
+import { dialogContentTextTokens } from '../dialog-content-text.tokens';
+import type { DialogContentTextTokenKey } from '../dialog-content-text.tokens';
+import type { ComponentStyle } from '../../../../../styles/component-style.types';
 import type {
   DialogContentTextOwnerState,
   DialogContentTextProps,
@@ -32,6 +37,33 @@ export const content = (
 );
 export const nativeRoot = <DialogContentText slots={{ root: 'div' }} slotProps={{ root: { id: 'details' } }} />;
 export const state: DialogContentTextOwnerState = { children: undefined };
+export const stableRoot: 'md3e-DialogContentText-root' = dialogContentTextClasses.root;
+export const classKey: DialogContentTextClassKey = 'root';
+export const sizeToken: '--md-comp-dialog-content-text-font-size' = dialogContentTextTokens.fontSize;
+export const tokenKey: DialogContentTextTokenKey = 'margin';
+export const descriptionStyle: ComponentStyle = {
+  [dialogContentTextTokens.fontSize]: '1rem',
+  [dialogContentTextTokens.fontWeight]: 500,
+  [dialogContentTextTokens.margin]: '0 0 12px',
+  color: 'rebeccapurple',
+};
+export const customized = (
+  <DialogContentText
+    slotProps={{ root: { className: dialogContentTextClasses.root, style: descriptionStyle, dir: 'rtl' } }}
+  >
+    Оберіть подорож.
+  </DialogContentText>
+);
+// @ts-expect-error The paragraph has no public focus/open state class.
+export const unknownClass: DialogContentTextClassKey = 'focused';
+// @ts-expect-error Tokens are finite documented text controls.
+export const unknownToken: DialogContentTextTokenKey = 'padding';
+// @ts-expect-error Public class names are readonly literal constants.
+dialogContentTextClasses.root = 'other';
+// @ts-expect-error Public token names are readonly literal constants.
+dialogContentTextTokens.margin = '--different-token';
+// @ts-expect-error Ordinary CSS properties remain checked alongside custom properties.
+export const misspelledStyle: ComponentStyle = { fontWieght: 500 };
 // @ts-expect-error Native className belongs to the root slot.
 export const nativeClass: DialogContentTextProps = { className: 'legacy' };
 // @ts-expect-error Native style belongs to the root slot.

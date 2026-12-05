@@ -3,8 +3,9 @@ import { shapePaths } from '../../tokens/shape-paths.generated';
 import { createShapePolygon } from '../../styles/shape-morph';
 import { color } from '../../styles/theme-tokens';
 import { createLoadingPolygons } from './loading-indicator-geometry';
-import { indicatorColors } from '../../styles/indicator-colors';
 import type { StyleObject } from '../../styles/style-object.types';
+import { loadingIndicatorClasses } from './loading-indicator.classes';
+import { loadingIndicatorTokens } from './loading-indicator.tokens';
 
 // Measured against the supplied recording and m3e 10b8db2; see docs/components/loading-indicator.md.
 // Timing/angle data only. This loop must never inherit a spring that reverses its winding.
@@ -19,35 +20,45 @@ const frames = Object.fromEntries(
   ]),
 ) as Record<`${number}%`, { clipPath: string; transform: string }>;
 const root = {
-  ...indicatorColors,
   'display': 'inline-grid',
   'placeItems': 'center',
-  'inlineSize': 'var(--md-loading-indicator-size, 48px)',
-  'blockSize': 'var(--md-loading-indicator-size, 48px)',
+  'inlineSize': `var(${loadingIndicatorTokens.size}, var(--md-loading-indicator-size, 48px))`,
+  'blockSize': `var(${loadingIndicatorTokens.size}, var(--md-loading-indicator-size, 48px))`,
   'aspectRatio': '1',
   'boxSizing': 'border-box',
   'flexShrink': 0,
   'verticalAlign': 'middle',
-  'borderRadius': 'var(--md-sys-shape-corner-full, 9999px)',
-  'color': `var(--md-loading-indicator-color, ${color('primary')})`,
-  "&[data-variant='contained']": {
-    backgroundColor: `var(--md-loading-indicator-container-color, ${color('primaryContainer')})`,
-    color: `var(--md-loading-indicator-color, ${color('onPrimaryContainer')})`,
+  'borderRadius': `var(${loadingIndicatorTokens.borderRadius}, var(--md-sys-shape-corner-full, 9999px))`,
+  'color': `var(${loadingIndicatorTokens.color}, var(--md-loading-indicator-color, ${color('primary')}))`,
+  [`&:where(.${loadingIndicatorClasses.colorSecondary})` as const]: {
+    color: `var(${loadingIndicatorTokens.color}, ${color('secondary')})`,
   },
-  "&[data-variant='contained'][data-color='secondary']": {
-    backgroundColor: color('secondaryContainer'),
-    color: color('onSecondaryContainer'),
+  [`&:where(.${loadingIndicatorClasses.colorTertiary})` as const]: {
+    color: `var(${loadingIndicatorTokens.color}, ${color('tertiary')})`,
   },
-  "&[data-variant='contained'][data-color='tertiary']": {
-    backgroundColor: color('tertiaryContainer'),
-    color: color('onTertiaryContainer'),
+  [`&:where(.${loadingIndicatorClasses.colorInherit})` as const]: {
+    color: `var(${loadingIndicatorTokens.color}, inherit)`,
   },
-  "&[data-variant='contained'][data-color='inherit']": { color: 'inherit' },
-  "&[data-indeterminate='false'] [data-md3-loading-rotor]": {
+  [`&.${loadingIndicatorClasses.contained}` as const]: {
+    backgroundColor: `var(${loadingIndicatorTokens.containerColor}, var(--md-loading-indicator-container-color, ${color('primaryContainer')}))`,
+    color: `var(${loadingIndicatorTokens.color}, var(--md-loading-indicator-color, ${color('onPrimaryContainer')}))`,
+  },
+  [`&.${loadingIndicatorClasses.contained}:where(.${loadingIndicatorClasses.colorSecondary})` as const]: {
+    backgroundColor: `var(${loadingIndicatorTokens.containerColor}, ${color('secondaryContainer')})`,
+    color: `var(${loadingIndicatorTokens.color}, ${color('onSecondaryContainer')})`,
+  },
+  [`&.${loadingIndicatorClasses.contained}:where(.${loadingIndicatorClasses.colorTertiary})` as const]: {
+    backgroundColor: `var(${loadingIndicatorTokens.containerColor}, ${color('tertiaryContainer')})`,
+    color: `var(${loadingIndicatorTokens.color}, ${color('onTertiaryContainer')})`,
+  },
+  [`&.${loadingIndicatorClasses.contained}:where(.${loadingIndicatorClasses.colorInherit})` as const]: {
+    color: `var(${loadingIndicatorTokens.color}, inherit)`,
+  },
+  [`&.${loadingIndicatorClasses.determinate} .${loadingIndicatorClasses.rotor}` as const]: {
     animation: 'none',
     transform: 'rotate(calc(-180deg * var(--_loading-progress)))',
   },
-  "&[data-indeterminate='false'] [data-md3-loading-shape]": {
+  [`&.${loadingIndicatorClasses.determinate} .${loadingIndicatorClasses.shape}` as const]: {
     animation: 'md3-loading-controlled 1s linear both paused',
     animationDelay: 'calc(-1s * var(--_loading-progress))',
     transform: 'none',
@@ -57,14 +68,19 @@ const root = {
     to: { clipPath: createShapePolygon(shapePaths.softBurst, true) },
   },
   '@media (prefers-reduced-motion: reduce)': {
-    "&[data-indeterminate='true'] [data-md3-loading-rotor], &[data-indeterminate='true'] [data-md3-loading-shape]": {
-      animation: 'none',
-    },
+    [`&.${loadingIndicatorClasses.indeterminate} .${loadingIndicatorClasses.rotor}, &.${loadingIndicatorClasses.indeterminate} .${loadingIndicatorClasses.shape}` as const]:
+      {
+        animation: 'none',
+      },
   },
   '@media (forced-colors: active)': {
-    'color': 'CanvasText',
-    "&[data-variant='contained']": { backgroundColor: 'Canvas', color: 'CanvasText', border: '1px solid CanvasText' },
-    '& [data-md3-loading-shape]': { backgroundColor: 'CanvasText' },
+    color: 'CanvasText',
+    [`&.${loadingIndicatorClasses.contained}` as const]: {
+      backgroundColor: 'Canvas',
+      color: 'CanvasText',
+      border: '1px solid CanvasText',
+    },
+    [`& .${loadingIndicatorClasses.shape}` as const]: { backgroundColor: 'CanvasText' },
   },
 } satisfies StyleObject;
 const rotor = {

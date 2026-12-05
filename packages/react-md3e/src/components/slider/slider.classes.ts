@@ -1,0 +1,33 @@
+/** Stable semantic classes. See docs/slots/slider.md. */
+export const sliderClasses = {
+  root: 'md3e-Slider-root',
+  rail: 'md3e-Slider-rail',
+  track: 'md3e-Slider-track',
+  thumb: 'md3e-Slider-thumb',
+  input: 'md3e-Slider-input',
+  mark: 'md3e-Slider-mark',
+  markLabel: 'md3e-Slider-markLabel',
+  valueLabel: 'md3e-Slider-valueLabel',
+  label: 'md3e-Slider-label',
+  control: 'md3e-Slider-control',
+  trackContainer: 'md3e-Slider-trackContainer',
+  stops: 'md3e-Slider-stops',
+  handle: 'md3e-Slider-handle',
+  insetIcon: 'md3e-Slider-insetIcon',
+  markLabelContent: 'md3e-Slider-markLabelContent',
+  standard: 'md3e-Slider-standard',
+  centered: 'md3e-Slider-centered',
+  range: 'md3e-Slider-range',
+  sizeExtraSmall: 'md3e-Slider-sizeExtraSmall',
+  sizeSmall: 'md3e-Slider-sizeSmall',
+  sizeMedium: 'md3e-Slider-sizeMedium',
+  sizeLarge: 'md3e-Slider-sizeLarge',
+  sizeExtraLarge: 'md3e-Slider-sizeExtraLarge',
+  horizontal: 'md3e-Slider-horizontal',
+  vertical: 'md3e-Slider-vertical',
+  disabled: 'md3e-Slider-disabled',
+  marked: 'md3e-Slider-marked',
+  rtl: 'md3e-Slider-rtl',
+} as const;
+
+export type SliderClassKey = keyof typeof sliderClasses;

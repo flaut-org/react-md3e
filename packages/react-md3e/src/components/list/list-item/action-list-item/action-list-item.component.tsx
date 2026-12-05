@@ -11,6 +11,7 @@ import { ListSelectionContext } from '../../contexts/list-selection.context';
 import { ListItemContent } from '../../../list-item-content/list-item-content.component';
 import { getListItemLines } from '../../../list-item-content/get-list-item-lines.helper';
 import { listItem } from '../list-item.styles';
+import { listItemClasses } from '../list-item.classes';
 import { listItemContentSlotProps } from '../list-item-slots';
 import { ActionListControl } from './action-list-control/action-list-control.component';
 import {
@@ -57,6 +58,17 @@ export function ActionListItem({
     selected: false,
     expanded: false,
   };
+  const rootClassName = [
+    listItem,
+    listItemClasses.root,
+    listItemClasses.actionable,
+    listItemClasses[`lines${initialState.lines}`],
+    expansion && listItemClasses.expandable,
+    divider && listItemClasses.divider,
+    disabled && listItemClasses.disabled,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   if (group) {
     throw new TypeError('Action and expandable ListItem rows require a List without selection.');
@@ -69,7 +81,7 @@ export function ActionListItem({
           slots?.expansionIndicator ?? 'span',
           {
             ...mergeSlotProps<'span'>(
-              { className: listExpandIcon },
+              { className: `${listExpandIcon} ${listItemClasses.expansionIndicator}` },
               resolveSlotProps(slotProps?.expansionIndicator, ownerState),
             ),
             'aria-hidden': true,
@@ -84,7 +96,10 @@ export function ActionListItem({
     return createSlotElement(
       slots?.actionRow ?? 'div',
       {
-        ...mergeSlotProps<'div'>({ className: listActionRow }, rowProps),
+        ...mergeSlotProps<'div'>(
+          { className: `${listActionRow} ${listItemClasses.actionRow} ${listItemClasses[`lines${ownerState.lines}`]}` },
+          rowProps,
+        ),
         'ref': mergeSlotRefs(navigationRef, rowProps?.ref),
         'data-md3-list-item-actions': '',
         'data-lines': ownerState.lines,
@@ -94,7 +109,7 @@ export function ActionListItem({
           slots?.leadingAction ?? 'span',
           {
             ...mergeSlotProps<'span'>(
-              { className: listActionSlot },
+              { className: `${listActionSlot} ${listItemClasses.leadingAction}` },
               resolveSlotProps(slotProps?.leadingAction, ownerState),
             ),
             'data-action-position': 'start',
@@ -124,7 +139,7 @@ export function ActionListItem({
           slots?.secondaryAction ?? 'span',
           {
             ...mergeSlotProps<'span'>(
-              { className: listActionSlot },
+              { className: `${listActionSlot} ${listItemClasses.secondaryAction}` },
               resolveSlotProps(slotProps?.secondaryAction, ownerState),
             ),
             'data-action-position': 'end',
@@ -161,13 +176,16 @@ export function ActionListItem({
         render={(attributes, state) => {
           const ownerState = { ...initialState, expanded: state.open };
           const rootProps = mergeSlotProps<'li'>(
-            { className: listItem },
+            { className: rootClassName },
             resolveSlotProps(slotProps?.root, ownerState),
           );
           const legacyPanelProps = expansion.panelProps ?? {};
           const panelSlotProps = resolveSlotProps(slotProps?.expansionPanel, ownerState);
           const panelProps = mergeSlotProps<'div'>(
-            mergeSlotProps<'div'>({ className: listExpandPanel }, legacyPanelProps),
+            mergeSlotProps<'div'>(
+              { className: `${listExpandPanel} ${listItemClasses.expansionPanel}` },
+              legacyPanelProps,
+            ),
             panelSlotProps,
           );
           const triggerId = `${rootProps.id ?? generatedId}-trigger`;
@@ -192,7 +210,7 @@ export function ActionListItem({
               {createSlotElement(
                 slots?.expansionContent ?? 'div',
                 mergeSlotProps<'div'>(
-                  { className: listExpandContent },
+                  { className: `${listExpandContent} ${listItemClasses.expansionContent}` },
                   resolveSlotProps(slotProps?.expansionContent, ownerState),
                 ),
                 expansion.content,
@@ -223,7 +241,7 @@ export function ActionListItem({
   return createSlotElement(
     slots?.root ?? 'li',
     {
-      ...mergeSlotProps<'li'>({ className: listItem }, resolveSlotProps(slotProps?.root, initialState)),
+      ...mergeSlotProps<'li'>({ className: rootClassName }, resolveSlotProps(slotProps?.root, initialState)),
       ...rootAttributes,
     },
     renderRow(initialState),

@@ -6,6 +6,7 @@ import { ThemeProvider } from '../../../theme/theme-provider/theme-provider.comp
 import { Menu } from '../menu.component';
 import { MenuGroup } from '../menu-group/menu-group.component';
 import { MenuItem } from '../menu-item/menu-item.component';
+import { menuTokens } from '../menu.tokens';
 
 interface MenuSlotEvidence {
   readonly events: string[];
@@ -136,6 +137,34 @@ function Fixture() {
     <ThemeProvider colorScheme="light" slotProps={{ root: { style: { minHeight: '100vh', padding: 16 } } }}>
       <h1>Menu slot fixture</h1>
       <SlotMenu />
+      {(['standard', 'grouped'] as const).map((layout) => (
+        <Menu
+          key={layout}
+          trigger={<button type="button">{layout} token commands</button>}
+          modal={false}
+          variant="vibrant"
+          layout={layout}
+          slotProps={{
+            trigger: { style: { [menuTokens.maxWidth]: '97px' } },
+            root: {
+              style: {
+                [menuTokens.zIndex]: 1501,
+                [menuTokens.padding]: '13px',
+                [menuTokens.gap]: '9px',
+                [menuTokens.containerShape]: '23px',
+                [menuTokens.containerColor]: 'rgb(20, 40, 60)',
+                [menuTokens.boxShadow]: 'none',
+                [menuTokens.groupedFilter]: 'none',
+              },
+            },
+            paper: { 'aria-label': `${layout} token commands`, 'className': 'menu-token-paper' },
+          }}
+        >
+          <MenuGroup>
+            <MenuItem>A command long enough to retain the normal menu width</MenuItem>
+          </MenuGroup>
+        </Menu>
+      ))}
       <Menu
         trigger={<Button>Kept surface commands</Button>}
         keepMounted

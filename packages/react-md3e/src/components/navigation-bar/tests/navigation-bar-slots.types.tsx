@@ -1,5 +1,7 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
+import { navigationBarClasses, navigationBarTokens } from '..';
+import type { NavigationBarClassKey, NavigationBarTokenKey } from '..';
 import { NavigationBar } from '../navigation-bar.component';
 import type {
   NavigationBarOwnerState,
@@ -20,6 +22,8 @@ export const namedRoot: NavigationBarRootSlotProps = {
   'dir': 'rtl',
   'ref': createRef<HTMLElement>(),
   'onPointerDown': (event) => event.currentTarget.focus(),
+  'className': navigationBarClasses.root,
+  'style': { [navigationBarTokens.minHeight]: '72px', '--authored-navigation-spacing': 2 },
 };
 export const slotProps: NavigationBarSlotProps = {
   root: (state: NavigationBarOwnerState) => ({
@@ -73,3 +77,18 @@ export const injectedHtml: NavigationBarSlotProps = { root: { ...namedRoot, dang
 type Assert<Condition extends true> = Condition;
 type NativeKeys = 'className' | 'style' | 'ref' | 'id' | 'dir' | 'onClick' | 'aria-label' | 'aria-labelledby';
 export type OwnPropsOnly = Assert<Extract<keyof NavigationBarProps, NativeKeys> extends never ? true : false>;
+
+export const classKey: NavigationBarClassKey = 'iconPositionAuto';
+export const tokenKey: NavigationBarTokenKey = 'indicatorHeight';
+export const literalClass: 'md3e-NavigationBar-items' = navigationBarClasses.items;
+export const literalToken: '--md-comp-navigation-bar-min-height' = navigationBarTokens.minHeight;
+// @ts-expect-error The semantic class map is readonly.
+navigationBarClasses.root = 'other';
+// @ts-expect-error The token map is readonly.
+navigationBarTokens.minHeight = '--other';
+// @ts-expect-error Browser focus is CSS-owned, not a mirrored render-state class.
+export const unsupportedClass: NavigationBarClassKey = 'focused';
+// @ts-expect-error Tokens expose controls, not arbitrary styling identifiers.
+export const unsupportedToken: NavigationBarTokenKey = 'arbitrary';
+// @ts-expect-error Slot styles keep ordinary React property validation with custom properties.
+export const misspelledStyle: NavigationBarSlotProps = { root: { ...namedRoot, style: { minHeigth: '72px' } } };

@@ -131,3 +131,70 @@ focus/ref/reset behavior, live portals/ARIA, pointer/touch/RTL input, intermedia
 motion, hydration, built RSC and independent QA remain UNVERIFIED for the parent integration.
 No baseline images were generated, changed or approved. No shared implementation changes were
 needed; existing DatePicker/DateEntry behavior is reused.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+Documented before CSS implementation, 2026-12-05. Import `dateRangePickerClasses`,
+`DateRangePickerClassKey`, `dateRangePickerTokens` and `DateRangePickerTokenKey` from the component
+entry or package root. Maps are readonly literals. The [customization contract](../customization.md)
+defines the md3e layer and ordinary single-class override guarantee, independent of CSS arrival order.
+
+Every class value is `md3e-DateRangePicker-<key>`:
+
+| Key                                               | Actual native target / condition                                                                        |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `root` / `field`                                  | Same outer DateEntry scope; both aliases are present.                                                   |
+| `textField`                                       | Every actual TextField root, including both modal input-mode fields.                                    |
+| `clearButton` / `clearIcon`                       | Existing range-clearing native button / decorative SVG when editable and clearable.                     |
+| `openPickerButton` / `openPickerIcon`             | Existing opener native button / decorative SVG.                                                         |
+| `popper` / `dialog`                               | Active docked positioner / modal portal-root div.                                                       |
+| `layout` / `desktopPaper` / `mobilePaper`         | Same active paper; layout plus the resolved desktop/mobile alias, never another wrapper.                |
+| `toolbar`                                         | Existing modal header.                                                                                  |
+| `toolbarLabel` / `headlineRow` / `headline`       | Existing modal title, endpoint-headline row and headline text; CSS-only parts, not replacement slots.   |
+| `switchModeButton` / `switchModeIcon`             | Existing modal mode-switch native button / decorative SVG.                                              |
+| `content` / `inputView`                           | Existing scroll/focus body / modal input wrapper; hidden/inert semantics remain.                        |
+| `actionBar` / `clearAction`                       | Existing action row / optional Clear Button root; clearAction is CSS-only.                              |
+| `monthNavigation`                                 | Existing modal month-window navigation row, only while calendar mode is active.                         |
+| `previousMonthsButton` / `nextMonthsButton`       | Existing previous/next three-month-window native buttons.                                               |
+| `previousMonthsIcon` / `nextMonthsIcon`           | Their existing decorative SVGs, mirrored in RTL.                                                        |
+| `calendarRoot` / `day`                            | Embedded RangeCalendar native root / every actual semantic day button, alongside their owner's classes. |
+| `fullWidth`                                       | Outer entry only when this picker's own fullWidth is true, not a nested TextField override.             |
+| `modal` / `docked`                                | Active paper's resolved presentation, not only its requested variant.                                   |
+| `calendarMode` / `inputMode`                      | Active paper's resolved mode.                                                                           |
+| `fullScreen` / `weekNumbers` / `reduceAnimations` | Paper when resolved fullscreen / week numbers / explicit reduceAnimations applies.                      |
+
+The field skin delegates to [TextField](text-field.md), field clear/opener/mode/window buttons to
+[IconButton](icon-button.md), and calendar/day skin to [RangeCalendar](range-calendar.md) and
+[Calendar](calendar.md). Button, Divider, Dialog, Popover and Typography keep their public controls.
+DateRangeField is not mounted by this picker: its fieldGap token does not alias this picker's gap.
+No duplicate field typography/day-state tokens are introduced.
+
+| Token key                           | CSS custom property                                                                            | Exact fallback / scope                                                                                                                                                                                         |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `containerColor`                    | `--md-comp-date-range-picker-container-color`                                                  | Paper: legacy --md-date-picker-container-color, then surfaceContainerHigh.                                                                                                                                     |
+| `color`                             | `--md-comp-date-range-picker-color`                                                            | Paper foreground: onSurface; also a general title/headline color fallback.                                                                                                                                     |
+| `containerShape`                    | `--md-comp-date-range-picker-container-shape`                                                  | Paper: legacy --md-date-picker-container-shape, then extra-large / 28px; fullscreen retains zero corners.                                                                                                      |
+| `containerWidth`                    | `--md-comp-date-range-picker-container-width`                                                  | Modal/input paper: legacy --md-date-picker-container-width, then 360px; calendar mode with week numbers 408px. Docked range: fit-content inline size / max-content width. Fullscreen remains viewport-filling. |
+| `toolbarMinHeight`                  | `--md-comp-date-range-picker-toolbar-min-height`                                               | Modal header: legacy --md-date-picker-header-height, then 120px.                                                                                                                                               |
+| `toolbarPadding`                    | `--md-comp-date-range-picker-toolbar-padding`                                                  | Modal header: 16px 24px 12px.                                                                                                                                                                                  |
+| `headlineColor`                     | `--md-comp-date-range-picker-headline-color`                                                   | Headline: general picker color, then legacy --md-date-picker-headline-color / onSurface.                                                                                                                       |
+| `labelColor`                        | `--md-comp-date-range-picker-label-color`                                                      | Title: general picker color, then onSurfaceVariant.                                                                                                                                                            |
+| `headlineGap` / `headlineMinHeight` | `--md-comp-date-range-picker-headline-gap` / `--md-comp-date-range-picker-headline-min-height` | Headline row: 8px / 48px.                                                                                                                                                                                      |
+| `inputPadding`                      | `--md-comp-date-range-picker-input-padding`                                                    | Modal input wrapper: 24px.                                                                                                                                                                                     |
+| `actionGap` / `actionPadding`       | `--md-comp-date-range-picker-action-gap` / `--md-comp-date-range-picker-action-padding`        | Existing action row: 8px / 8px 12px 12px.                                                                                                                                                                      |
+| `monthNavigationPaddingInline`      | `--md-comp-date-range-picker-month-navigation-padding-inline`                                  | Modal month-window row: 12px.                                                                                                                                                                                  |
+| `fieldGap`                          | `--md-comp-date-range-picker-field-gap`                                                        | Actual outer entry and private modal input entry: 16px; visible only with multiple fields.                                                                                                                     |
+
+Picker paper tokens precede Dialog/Popover public controls, then the old composition fallbacks.
+Typography's public typography/color controls precede picker title/headline composition defaults.
+Child-owner variables remain effective; no public defaults are declared on descendants or inline.
+
+Tokens follow physical DOM inheritance: entry-root values do not cross portals. Put popup controls
+on a physical theme/portal-container ancestor or active layout/desktopPaper/mobilePaper. fieldGap
+on the entry root affects only that entry; on a popup paper it affects the modal input entry; a
+shared physical ancestor can reach both. Replacements retain native public classes, both aliases,
+consumer classes, refs and callbacks. Compatibility markers and behavior queries remain, but
+library structural selectors use stable semantic constants or the shared private native entry class.
+<!-- customization-contract:end -->

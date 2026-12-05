@@ -108,3 +108,82 @@ it does not verify CSS extraction. Manual ref/handler calls verify transport, no
 Browser keyboard/focus, hydration/reset, responsive/RTL bounds, viewed images, intermediate normal and
 reduced motion, actual extracted CSS, production declarations/consumers/RSC and independent QA remain
 UNVERIFIED pending parent integration. No visual baseline was generated or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import readonly `buttonSegmentClasses` / `ButtonSegmentClassKey`
+and `buttonSegmentTokens` / `ButtonSegmentTokenKey` from `/segmented-button` or the package root.
+Classes attach to existing native hosts, including native/custom/registered replacements; no wrapper
+is added. Slot classes merge with extracted and consumer classes.
+
+| Key                      | Stable class                                | Target and purpose                                                                           |
+| ------------------------ | ------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `root`                   | `md3e-ButtonSegment-root`                   | Actual Base UI Toggle button, with radio/checkbox semantics.                                 |
+| `container`              | `md3e-ButtonSegment-container`              | Existing 40px visual surface inside the 48px interaction target.                             |
+| `ripple`                 | `md3e-ButtonSegment-ripple`                 | Existing decorative press-feedback surface, sibling of content.                              |
+| `content`                | `md3e-ButtonSegment-content`                | Existing layout wrapper for icon container and label/icon.                                   |
+| `iconContainer`          | `md3e-ButtonSegment-iconContainer`          | Existing decorative selection/leading-icon stack, when the indicator or leading icon exists. |
+| `selectedIcon`           | `md3e-ButtonSegment-selectedIcon`           | Existing group-selectedIcon/checkmark wrapper, unless hideSelectionIndicator.                |
+| `icon`                   | `md3e-ButtonSegment-icon`                   | Existing leading-icon wrapper, or icon-only identifying wrapper.                             |
+| `label`                  | `md3e-ButtonSegment-label`                  | Existing text-content wrapper, when children are supplied.                                   |
+| `input`                  | `md3e-ButtonSegment-input`                  | Existing hidden successful form value, only when group name is supplied.                     |
+| `selected`               | `md3e-ButtonSegment-selected`               | Actual native root when Base UI reports pressed/selected, including uncontrolled state.      |
+| `disabled`               | `md3e-ButtonSegment-disabled`               | Actual native root when Base UI reports disabled, including group disabled.                  |
+| `readOnly`               | `md3e-ButtonSegment-readOnly`               | Actual native root when the owning group is readOnly.                                        |
+| `iconOnly`               | `md3e-ButtonSegment-iconOnly`               | Actual native root when children are absent.                                                 |
+| `leadingIcon`            | `md3e-ButtonSegment-leadingIcon`            | Actual native root when a leading icon accompanies text.                                     |
+| `hideSelectionIndicator` | `md3e-ButtonSegment-hideSelectionIndicator` | Actual native root when its group hides the checkmark.                                       |
+
+Browser/primitive attributes remain internal state inputs, not consumer structural selectors.
+Selected/disabled classes read the existing Toggle render state; no mirrored React state is added.
+Structural CSS uses the exported slot constants; compatibility markers remain unchanged.
+
+### Component tokens
+
+Each key below is an inherited custom property named `--md-comp-button-segment-<kebab-case-key>`.
+Set these controls on the native root or a physical ancestor. No public defaults are redeclared on
+the leaf or its slots. Use root controls for coupled dimensions/typography; local slot-only CSS can
+intentionally override a part but cannot automatically synchronize its siblings.
+
+| Key                        | Consumed design control and fallback                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `minInlineSize`            | Leaf minimum inline size; group `segmentMinInlineSize`, then `48px`. The group grid still owns equal track widths. |
+| `minBlockSize`             | Native interaction-target minimum height; `48px` (retains existing `4px` block padding).                           |
+| `containerMinBlockSize`    | Visual surface minimum height; `40px`.                                                                             |
+| `containerPaddingBlock`    | Surface block padding; `9px`.                                                                                      |
+| `containerPaddingInline`   | Surface inline padding; `12px`.                                                                                    |
+| `contentGap`               | Icon/label content gap; `8px`; coupled with `iconSize` for resting label centering.                                |
+| `iconSize`                 | Selection stack, leading/identifying icon and checkmark width/height/font size; `18px`.                            |
+| `labelFontFamily`          | Native root inherited label font; system `labelLarge` family.                                                      |
+| `labelFontSize`            | Native root inherited label size; system `labelLarge` size.                                                        |
+| `labelLineHeight`          | Native root inherited label line height; system `labelLarge` line height.                                          |
+| `labelFontWeight`          | Native root inherited label weight; system `labelLarge` weight.                                                    |
+| `labelLetterSpacing`       | Native root inherited tracking; system `labelLarge` tracking.                                                      |
+| `outlineWidth`             | Effective shared-start/container outline and state-layer inset; group `outlineWidth`, then `1px`.                  |
+| `outlineColor`             | General outline and enabled-neighbor divider; group `outlineColor`, then system `outline`.                         |
+| `disabledOutlineColor`     | Disabled outline; group disabled token, then leaf general token, group general token, then 12% `onSurface`.        |
+| `containerColor`           | General surface fill; `transparent`.                                                                               |
+| `selectedContainerColor`   | Selected fill; general `containerColor`, then `secondaryContainer`. Disabled selected fill remains visible.        |
+| `contentColor`             | General inherited icon/label color; system `onSurface`.                                                            |
+| `selectedContentColor`     | Selected content; general `contentColor`, then `onSecondaryContainer`.                                             |
+| `disabledContentColor`     | Disabled content, even when selected; general `contentColor`, then 38% `onSurface`.                                |
+| `focusIndicatorColor`      | Focus-visible outline; system `secondary`.                                                                         |
+| `focusIndicatorWidth`      | Focus-visible outline width; `3px`.                                                                                |
+| `focusIndicatorOffset`     | Focus-visible outline offset; `3px`.                                                                               |
+| `hoverStateLayerOpacity`   | Enabled hover state-layer opacity; `0.08`.                                                                         |
+| `focusStateLayerOpacity`   | Enabled focus-visible state-layer opacity; `0.1`.                                                                  |
+| `pressedStateLayerOpacity` | Enabled active state-layer opacity without ripple, excluding readOnly; `0.1`.                                      |
+
+Leaf controls take precedence over corresponding shared group controls even when the leaf token is
+inherited from an ancestor and the group token is local. Disabled-outline precedence is leaf-disabled,
+group-disabled, leaf-general, group-general, then the original disabled fallback. An enabled neighbor
+beside a disabled segment retains the effective general outline color. Group `containerShape` controls
+only outside logical corners; this leaf does not round interior edges. No portal boundary exists.
+
+Forced colors preserve system color overrides, and reduced motion preserves the existing disabled
+transitions/ripple behavior. Ordinary consumer classes in an application layer or unlayered CSS
+override settled library declarations before or after the library stylesheet, without `!important`.
+<!-- customization-contract:end -->

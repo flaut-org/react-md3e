@@ -43,12 +43,14 @@ export function Sheet({
   dir,
   slots,
   slotProps,
+  classNames,
 }: SheetInternalProps) {
   const { anchorRef, host, direction } = usePortalContainer(container);
   const generatedId = useId();
   const [inlineHost, setInlineHost] = useState<HTMLDivElement | null>(null);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
   const modal = variant === 'modal';
+  const variantClassName = classNames?.[variant] ?? '';
   const initialOwnerState: SheetOwnerState = {
     open: open ?? uncontrolledOpen,
     variant,
@@ -72,6 +74,7 @@ export function Sheet({
     ownerState,
   } = resolveSheetLayout(resolved, initialOwnerState, { logicalAnchor, dir, inheritedDirection: direction });
   const { edge } = ownerState;
+  const edgeClassName = edge === 'bottom' ? '' : (classNames?.[edge] ?? '');
   const triggerId = resolved.trigger?.id ?? getSlotElementId(trigger) ?? generatedId;
   const panel = (
     <SheetPanel
@@ -81,23 +84,32 @@ export function Sheet({
       direction={resolvedDirection}
       initialFocus={initialFocus}
       finalFocus={finalFocus}
+      classNames={classNames}
     />
   );
   const content = modal ? (
     <BaseDrawer.Portal
-      {...mergeSlotProps<'div'>({ className: sheetPortal }, portalNativeProps)}
+      {...mergeSlotProps<'div'>(
+        {
+          className: `${sheetPortal} ${classNames?.root ?? ''} ${classNames?.portal ?? ''} ${variantClassName}`,
+        },
+        portalNativeProps,
+      )}
       container={host}
       keepMounted={keepMounted}
       dir={resolvedDirection}
       render={slotRender(Root ? createElement(Root) : undefined)}
     >
       <BaseDrawer.Backdrop
-        {...mergeSlotProps<'div'>({ className: sheetBackdrop }, resolved.backdrop)}
+        {...mergeSlotProps<'div'>({ className: `${sheetBackdrop} ${classNames?.backdrop ?? ''}` }, resolved.backdrop)}
         data-md3-sheet-backdrop=""
         render={slotRender(slots?.backdrop ? createElement(slots.backdrop) : undefined)}
       />
       <BaseDrawer.Viewport
-        {...mergeSlotProps<'div'>({ className: sheetViewport }, resolved.viewport)}
+        {...mergeSlotProps<'div'>(
+          { className: `${sheetViewport} ${classNames?.viewport ?? ''} ${variantClassName} ${edgeClassName}` },
+          resolved.viewport,
+        )}
         data-edge={edge}
         render={slotRender(slots?.viewport ? createElement(slots.viewport) : undefined)}
       >
@@ -108,18 +120,27 @@ export function Sheet({
     createSlotElement(
       Root ?? 'div',
       {
-        ...mergeSlotProps<'div'>({ className: sheetInline }, rootNativeProps),
+        ...mergeSlotProps<'div'>(
+          { className: `${sheetInline} ${classNames?.root ?? ''} ${classNames?.docked ?? ''} ${variantClassName}` },
+          rootNativeProps,
+        ),
         ref: mergeSlotRefs(setInlineHost, rootNativeProps.ref),
       },
       inlineHost && (
         <BaseDrawer.Portal
-          {...mergeSlotProps<'div'>({ className: sheetInline }, portalNativeProps)}
+          {...mergeSlotProps<'div'>(
+            { className: `${sheetInline} ${classNames?.portal ?? ''} ${variantClassName}` },
+            portalNativeProps,
+          )}
           container={inlineHost}
           keepMounted={keepMounted}
           render={slotRender(slots?.portal ? createElement(slots.portal) : undefined)}
         >
           <BaseDrawer.Viewport
-            {...mergeSlotProps<'div'>({ className: sheetInline }, resolved.viewport)}
+            {...mergeSlotProps<'div'>(
+              { className: `${sheetInline} ${classNames?.viewport ?? ''} ${variantClassName} ${edgeClassName}` },
+              resolved.viewport,
+            )}
             render={slotRender(slots?.viewport ? createElement(slots.viewport) : undefined)}
           >
             {panel}
@@ -166,7 +187,7 @@ export function Sheet({
         <span hidden ref={anchorRef} />
         {trigger && (
           <BaseDrawer.Trigger
-            {...resolved.trigger}
+            {...mergeSlotProps<'button'>({ className: classNames?.trigger }, resolved.trigger)}
             id={triggerId}
             disabled={resolved.trigger?.disabled ?? trigger.props.disabled}
             render={(primitiveProps) => renderSlotElement(trigger, primitiveProps)}

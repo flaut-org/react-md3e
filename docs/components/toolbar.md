@@ -348,3 +348,110 @@ Toolbar contributes 5 owner unit tests and 25 browser scenarios, including axe a
 captures. Actual Flight references confirm that `/toolbars/server` adds no library client modules.
 The existing Vite Button/Checkbox root and subpath consumers both contain 37,958 CSS bytes and
 244,169 JavaScript bytes; their CSS excludes Toolbar. These checks do not establish Figma parity.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
+
+### Toolbar
+
+Export: `toolbarClasses`. [Authoritative slot and class contract](../slots/toolbar.md).
+
+| Key                 | Stable class                     | Target, state or fallback                                                        |
+| ------------------- | -------------------------------- | -------------------------------------------------------------------------------- |
+| `root`              | `md3e-Toolbar-root`              | Existing outer placement/token scope; the usual native migration and ref target. |
+| `controls`          | `md3e-Toolbar-controls`          | Actual Base UI Toolbar root, or named group for passive keyboard behavior.       |
+| `surface`           | `md3e-Toolbar-surface`           | Existing main action surface.                                                    |
+| `leading`           | `md3e-Toolbar-leading`           | Leading content; also contains children when primaryAction is present.           |
+| `middle`            | `md3e-Toolbar-middle`            | Children region, only without primaryAction and when children are provided.      |
+| `primaryAction`     | `md3e-Toolbar-primaryAction`     | Persistent embedded action wrapper, only with primaryAction.                     |
+| `trailing`          | `md3e-Toolbar-trailing`          | Trailing content wrapper, only when provided.                                    |
+| `fab`               | `md3e-Toolbar-fab`               | Existing separate persistent FAB wrapper, only with a FAB.                       |
+| `docked`            | `md3e-Toolbar-docked`            | Normalized variant.                                                              |
+| `floating`          | `md3e-Toolbar-floating`          | Normalized variant.                                                              |
+| `standard`          | `md3e-Toolbar-standard`          | Color-role scheme.                                                               |
+| `vibrant`           | `md3e-Toolbar-vibrant`           | Color-role scheme.                                                               |
+| `horizontal`        | `md3e-Toolbar-horizontal`        | Normalized orientation; vertical remains floating-only.                          |
+| `vertical`          | `md3e-Toolbar-vertical`          | Normalized orientation; vertical remains floating-only.                          |
+| `static`            | `md3e-Toolbar-static`            | Native positioning mode.                                                         |
+| `sticky`            | `md3e-Toolbar-sticky`            | Native positioning mode.                                                         |
+| `fixed`             | `md3e-Toolbar-fixed`             | Native positioning mode.                                                         |
+| `absolute`          | `md3e-Toolbar-absolute`          | Native positioning mode.                                                         |
+| `placementTop`      | `md3e-Toolbar-placementTop`      | Logical panel placement.                                                         |
+| `placementBottom`   | `md3e-Toolbar-placementBottom`   | Logical panel placement.                                                         |
+| `placementStart`    | `md3e-Toolbar-placementStart`    | Logical panel placement.                                                         |
+| `placementEnd`      | `md3e-Toolbar-placementEnd`      | Logical panel placement.                                                         |
+| `alignStart`        | `md3e-Toolbar-alignStart`        | Normalized alignment.                                                            |
+| `alignCenter`       | `md3e-Toolbar-alignCenter`       | Normalized alignment.                                                            |
+| `alignEnd`          | `md3e-Toolbar-alignEnd`          | Normalized alignment.                                                            |
+| `alignSpaceBetween` | `md3e-Toolbar-alignSpaceBetween` | Normalized alignment.                                                            |
+| `alignResponsive`   | `md3e-Toolbar-alignResponsive`   | Normalized alignment.                                                            |
+| `fullWidth`         | `md3e-Toolbar-fullWidth`         | Full-width docked layout only.                                                   |
+| `square`            | `md3e-Toolbar-square`            | Docked shape and optional dense geometry.                                        |
+| `rounded`           | `md3e-Toolbar-rounded`           | Docked shape and optional dense geometry.                                        |
+| `dense`             | `md3e-Toolbar-dense`             | Docked shape and optional dense geometry.                                        |
+| `elevation0`        | `md3e-Toolbar-elevation0`        | Normalized floating elevation; docked is level 0.                                |
+| `elevation1`        | `md3e-Toolbar-elevation1`        | Normalized floating elevation; docked is level 0.                                |
+| `elevation2`        | `md3e-Toolbar-elevation2`        | Normalized floating elevation; docked is level 0.                                |
+| `elevation3`        | `md3e-Toolbar-elevation3`        | Normalized floating elevation; docked is level 0.                                |
+| `withPrimary`       | `md3e-Toolbar-withPrimary`       | A persistent embedded primary action or separate FAB is present.                 |
+| `withFab`           | `md3e-Toolbar-withFab`           | A persistent embedded primary action or separate FAB is present.                 |
+| `fabPositionStart`  | `md3e-Toolbar-fabPositionStart`  | Logical placement, emitted only with a separate FAB.                             |
+| `fabPositionEnd`    | `md3e-Toolbar-fabPositionEnd`    | Logical placement, emitted only with a separate FAB.                             |
+
+Export: `toolbarTokens`.
+
+| Key                        | CSS custom property                            | Target, state or fallback                                                                                               |
+| -------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `containerColor`           | `--md-comp-toolbar-container-color`            | `container-color` — Main surface: surfaceContainer standard, primaryContainer vibrant.                                  |
+| `contentColor`             | `--md-comp-toolbar-content-color`              | `content-color` — Inherited/control content: primary standard, onPrimaryContainer vibrant.                              |
+| `selectedContainerColor`   | `--md-comp-toolbar-selected-container-color`   | `selected-container-color` — Selected tonal control: secondaryContainer standard, surfaceContainer vibrant.             |
+| `selectedContentColor`     | `--md-comp-toolbar-selected-content-color`     | `selected-content-color` — Selected tonal content: onSecondaryContainer standard, onSurface vibrant.                    |
+| `fabContainerColor`        | `--md-comp-toolbar-fab-container-color`        | `fab-container-color` — Enabled adjacent FAB: secondaryContainer standard, tertiaryContainer vibrant.                   |
+| `fabContentColor`          | `--md-comp-toolbar-fab-content-color`          | `fab-content-color` — Enabled adjacent FAB: onSecondaryContainer standard, onTertiaryContainer vibrant.                 |
+| `containerSize`            | `--md-comp-toolbar-container-size`             | `container-size` — Surface cross-axis size: 64px normally, 48px dense; padding preserves existing 48px control targets. |
+| `dockedContainerPadding`   | `--md-comp-toolbar-docked-container-padding`   | `docked-container-padding` — Docked inline padding, 16px.                                                               |
+| `floatingContainerPadding` | `--md-comp-toolbar-floating-container-padding` | `floating-container-padding` — Floating inline padding; both axes vertically, 8px.                                      |
+| `itemSpacing`              | `--md-comp-toolbar-item-spacing`               | `item-spacing` — Surface/region spacing, 4px; general fallback for docked region/wrap spacing.                          |
+| `dockedItemSpacing`        | `--md-comp-toolbar-docked-item-spacing`        | `docked-item-spacing` — Docked region/wrap spacing: this token, then itemSpacing, then 8px.                             |
+| `externalMargin`           | `--md-comp-toolbar-external-margin`            | `external-margin` — Floating outer margin and available-size bounds, 16px horizontal or 24px vertical.                  |
+| `verticalExternalMargin`   | `--md-comp-toolbar-vertical-external-margin`   | `vertical-external-margin` — Vertical floating margin: this token, then externalMargin, then 24px.                      |
+| `floatingFabBetweenSpace`  | `--md-comp-toolbar-floating-fab-between-space` | `floating-fab-between-space` — Expanded controls/FAB gap, 8px; collapse removes the absent region's gap.                |
+| `dockedContainerShape`     | `--md-comp-toolbar-docked-container-shape`     | `docked-container-shape` — Docked surface corners: 0px square, large/16px rounded.                                      |
+| `floatingContainerShape`   | `--md-comp-toolbar-floating-container-shape`   | `floating-container-shape` — Floating surface corners, full/9999px.                                                     |
+| `containerShadow`          | `--md-comp-toolbar-container-shadow`           | `container-shadow` — Surface shadow at every elevation: none docked/level 0; shared level 1–3 shadows floating.         |
+
+### ToolbarOverflow
+
+Export: `toolbarOverflowClasses`. [Authoritative slot and class contract](../slots/toolbar-overflow.md).
+
+| Key                 | Stable class                             | Target, state or fallback                                                             |
+| ------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------- |
+| `root`              | `md3e-ToolbarOverflow-root`              | Existing available-space root; native/ref migration target.                           |
+| `action`            | `md3e-ToolbarOverflow-action`            | Each existing measured control wrapper, including retained hidden controls.           |
+| `triggerContainer`  | `md3e-ToolbarOverflow-triggerContainer`  | Existing reserved overflow-button wrapper, inert when no actions overflow.            |
+| `trigger`           | `md3e-ToolbarOverflow-trigger`           | Actual standard IconButton native button, still composed with Menu/Base UI.           |
+| `icon`              | `md3e-ToolbarOverflow-icon`              | Existing default decorative more-icon host; only when the own icon prop is undefined. |
+| `menuItemContainer` | `md3e-ToolbarOverflow-menuItemContainer` | Existing presentation wrapper around each authored overflow menuItem.                 |
+| `portal`            | `md3e-ToolbarOverflow-portal`            | Menu's actual root/portal host.                                                       |
+| `backdrop`          | `md3e-ToolbarOverflow-backdrop`          | Optional actual Menu backdrop when configured.                                        |
+| `positioner`        | `md3e-ToolbarOverflow-positioner`        | Existing Menu anchor/collision positioner.                                            |
+| `paper`             | `md3e-ToolbarOverflow-paper`             | Actual Menu popup/menu host, shared with list.                                        |
+| `list`              | `md3e-ToolbarOverflow-list`              | The same actual Menu popup/menu host, not a nested list.                              |
+| `horizontal`        | `md3e-ToolbarOverflow-horizontal`        | Root when inherited orientation normalizes to horizontal.                             |
+| `vertical`          | `md3e-ToolbarOverflow-vertical`          | Root when inherited orientation normalizes to vertical.                               |
+| `overflowed`        | `md3e-ToolbarOverflow-overflowed`        | Measured action wrapper when its representation is in the overflow menu.              |
+| `empty`             | `md3e-ToolbarOverflow-empty`             | Trigger container when no actions overflow; existing inert behavior is retained.      |
+
+Export: `toolbarOverflowTokens`.
+
+| Key                          | CSS custom property                                         | Target, state or fallback                                               |
+| ---------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `itemSpacing`                | `--md-comp-toolbar-overflow-item-spacing`                   | Root gap in both orientations; inherited private Toolbar gap, then 4px. |
+| `verticalActionMinBlockSize` | `--md-comp-toolbar-overflow-vertical-action-min-block-size` | Vertical measured action minimum block size, 48px.                      |
+
+<!-- customization-contract:end -->

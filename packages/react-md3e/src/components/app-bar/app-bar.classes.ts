@@ -1,0 +1,31 @@
+/** Stable semantic classes. See docs/slots/app-bar.md. */
+export const appBarClasses = {
+  root: 'md3e-AppBar-root',
+  navigationIcon: 'md3e-AppBar-navigationIcon',
+  actions: 'md3e-AppBar-actions',
+  title: 'md3e-AppBar-title',
+  subtitle: 'md3e-AppBar-subtitle',
+  scrollFrame: 'md3e-AppBar-scrollFrame',
+  content: 'md3e-AppBar-content',
+  row: 'md3e-AppBar-row',
+  label: 'md3e-AppBar-label',
+  search: 'md3e-AppBar-search',
+  small: 'md3e-AppBar-small',
+  searchVariant: 'md3e-AppBar-searchVariant',
+  mediumFlexible: 'md3e-AppBar-mediumFlexible',
+  largeFlexible: 'md3e-AppBar-largeFlexible',
+  positionFixed: 'md3e-AppBar-positionFixed',
+  positionAbsolute: 'md3e-AppBar-positionAbsolute',
+  positionSticky: 'md3e-AppBar-positionSticky',
+  positionStatic: 'md3e-AppBar-positionStatic',
+  positionRelative: 'md3e-AppBar-positionRelative',
+  titleAlignStart: 'md3e-AppBar-titleAlignStart',
+  titleAlignCenter: 'md3e-AppBar-titleAlignCenter',
+  hasSubtitle: 'md3e-AppBar-hasSubtitle',
+  scrollNone: 'md3e-AppBar-scrollNone',
+  scrollPinned: 'md3e-AppBar-scrollPinned',
+  scrollEnterAlways: 'md3e-AppBar-scrollEnterAlways',
+  scrollExitUntilCollapsed: 'md3e-AppBar-scrollExitUntilCollapsed',
+} as const;
+
+export type AppBarClassKey = keyof typeof appBarClasses;

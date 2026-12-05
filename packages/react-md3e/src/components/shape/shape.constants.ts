@@ -1,0 +1,67 @@
+import type { ShapeClassKey } from './shape.classes';
+import type { ShapeColor, ShapeSize, ShapeVariant } from './shape.types';
+
+/** Finite render-known class selection; no runtime geometry or style generation. */
+export const shapeVariantClassKeys = {
+  circle: 'variantCircle',
+  square: 'variantSquare',
+  slanted: 'variantSlanted',
+  arch: 'variantArch',
+  fan: 'variantFan',
+  arrow: 'variantArrow',
+  semiCircle: 'variantSemiCircle',
+  oval: 'variantOval',
+  pill: 'variantPill',
+  triangle: 'variantTriangle',
+  diamond: 'variantDiamond',
+  clamShell: 'variantClamShell',
+  pentagon: 'variantPentagon',
+  gem: 'variantGem',
+  sunny: 'variantSunny',
+  verySunny: 'variantVerySunny',
+  cookie4Sided: 'variantCookie4Sided',
+  cookie6Sided: 'variantCookie6Sided',
+  cookie7Sided: 'variantCookie7Sided',
+  cookie9Sided: 'variantCookie9Sided',
+  cookie12Sided: 'variantCookie12Sided',
+  ghostish: 'variantGhostish',
+  clover4Leaf: 'variantClover4Leaf',
+  clover8Leaf: 'variantClover8Leaf',
+  burst: 'variantBurst',
+  softBurst: 'variantSoftBurst',
+  boom: 'variantBoom',
+  softBoom: 'variantSoftBoom',
+  flower: 'variantFlower',
+  puffy: 'variantPuffy',
+  puffyDiamond: 'variantPuffyDiamond',
+  pixelCircle: 'variantPixelCircle',
+  pixelTriangle: 'variantPixelTriangle',
+  bun: 'variantBun',
+  heart: 'variantHeart',
+} as const satisfies Record<ShapeVariant, ShapeClassKey>;
+
+export const shapeSizeClassKeys = {
+  small: 'sizeSmall',
+  medium: 'sizeMedium',
+  large: 'sizeLarge',
+} as const satisfies Record<ShapeSize, ShapeClassKey>;
+
+export const shapeColorClassKeys = {
+  surface: 'colorSurface',
+  surfaceDim: 'colorSurfaceDim',
+  surfaceBright: 'colorSurfaceBright',
+  surfaceContainerLowest: 'colorSurfaceContainerLowest',
+  surfaceContainerLow: 'colorSurfaceContainerLow',
+  surfaceContainer: 'colorSurfaceContainer',
+  surfaceContainerHigh: 'colorSurfaceContainerHigh',
+  surfaceContainerHighest: 'colorSurfaceContainerHighest',
+  inverseSurface: 'colorInverseSurface',
+  primary: 'colorPrimary',
+  primaryContainer: 'colorPrimaryContainer',
+  secondary: 'colorSecondary',
+  secondaryContainer: 'colorSecondaryContainer',
+  tertiary: 'colorTertiary',
+  tertiaryContainer: 'colorTertiaryContainer',
+  error: 'colorError',
+  errorContainer: 'colorErrorContainer',
+} as const satisfies Record<ShapeColor, ShapeClassKey>;

@@ -70,6 +70,10 @@ interface SheetPropElements extends SheetElements {
   readonly trigger: 'button';
 }
 
+/** Private passive handoff: public owners supply semantic and extracted class strings. */
+export type SheetClassNames = Readonly<Record<keyof SheetPropElements | SheetVariant, string>> &
+  Readonly<Partial<Record<'left' | 'right', string>>>;
+
 type SheetName =
   | { readonly 'aria-label': string; readonly 'aria-labelledby'?: string }
   | { readonly 'aria-label'?: string; readonly 'aria-labelledby': string };
@@ -95,6 +99,7 @@ export type SheetResolvedSlotProps = {
 
 export type SheetInternalProps = SheetProps & {
   readonly edge: SheetEdge;
+  readonly classNames?: SheetClassNames | undefined;
   readonly logicalAnchor?: 'start' | 'end';
   readonly showDragHandle?: boolean;
   /** Private inherited direction handoff; resolved native direction has precedence. */

@@ -11,6 +11,7 @@ import { mergeSlotRefs } from '../../../../../internal/slots/merge-slot-refs';
 import { createSlotElement, slotRender } from '../../../../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../../../../internal/slots/resolve-slot-props';
 import { listAction } from '../action-list-item.styles';
+import { listItemClasses } from '../../list-item.classes';
 import type { ListItemActionProps, ListItemOwnerState, ListItemSlotProps, ListItemSlots } from '../../list-item.types';
 
 export function ActionListControl({
@@ -40,7 +41,7 @@ export function ActionListControl({
   const content = (
     <>
       {createSlotElement(slots?.ripple ?? 'span', {
-        ...mergeSlotProps<'span'>({ className: rippleSurface }, rippleProps),
+        ...mergeSlotProps<'span'>({ className: `${rippleSurface} ${listItemClasses.ripple}` }, rippleProps),
         'ref': mergeSlotRefs(rippleRef, rippleProps?.ref),
         'aria-hidden': true,
       })}
@@ -56,7 +57,7 @@ export function ActionListControl({
   } as const;
 
   if (action.href !== undefined) {
-    const legacy = mergeSlotProps<'a'>({ ...handlers, className: listAction }, action);
+    const legacy = mergeSlotProps<'a'>({ ...handlers, className: `${listAction} ${listItemClasses.action}` }, action);
     const props = mergeSlotProps<'a'>(legacy, actionSlotProps as ComponentPropsWithRef<'a'> | undefined);
     const ref = mergeSlotRefs(action.ref, (actionSlotProps as ComponentPropsWithRef<'a'> | undefined)?.ref);
 
@@ -106,7 +107,10 @@ export function ActionListControl({
     );
   }
 
-  const legacy = mergeSlotProps<'button'>({ ...handlers, className: listAction }, action);
+  const legacy = mergeSlotProps<'button'>(
+    { ...handlers, className: `${listAction} ${listItemClasses.action}` },
+    action,
+  );
   const props = mergeSlotProps<'button'>(legacy, actionSlotProps as ComponentPropsWithRef<'button'> | undefined);
   const ref = mergeSlotRefs(action.ref, (actionSlotProps as ComponentPropsWithRef<'button'> | undefined)?.ref);
   const render = slotRender(slots?.action ? createElement(slots.action) : undefined);

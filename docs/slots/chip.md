@@ -72,3 +72,63 @@ No style or default geometry changes were introduced. Passive input stays server
 interactive branches keep client primitives. Static CSS loading is unchanged. Inventory and scoped
 verification artifacts live under `test-results/ui-review/all-slots-2026-12-02/chip/`. Unexecuted
 production integration, full motion matrices, browsers and independent QA remain UNVERIFIED.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Classes attach to the existing native targets without adding wrappers.
+Import `chipClasses` / `ChipClassKey` and `chipTokens` / `ChipTokenKey` from `/chip` or the package root.
+
+| Key            | Stable class             | Target and purpose                                                                                                               |
+| -------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `root`         | `md3e-Chip-root`         | Chip container; root native attributes, events, classes, styles and ref.                                                         |
+| `action`       | `md3e-Chip-action`       | Primary content host: native button when interactive, existing span when passive/readOnly. Base UI owns interactive semantics.   |
+| `label`        | `md3e-Chip-label`        | Owned label content, including passive/readOnly chips.                                                                           |
+| `avatar`       | `md3e-Chip-avatar`       | Input avatar wrapper when avatar is present.                                                                                     |
+| `icon`         | `md3e-Chip-icon`         | Leading decorative glyph wrapper when avatar is absent. Filter keeps its original glyph wrapper while selection shows the check. |
+| `selectedIcon` | `md3e-Chip-selectedIcon` | Filter check wrapper; selectedIcon owns the content.                                                                             |
+| `trailingIcon` | `md3e-Chip-trailingIcon` | Decorative trailing glyph when supplied.                                                                                         |
+| `deleteButton` | `md3e-Chip-deleteButton` | Independent removal action; retains the existing custom primitive composition API.                                               |
+| `deleteIcon`   | `md3e-Chip-deleteIcon`   | Decorative remove glyph inside the existing circular remove surface.                                                             |
+
+Root modifier keys are `kindAssist`, `kindFilter`, `kindInput`, `kindSuggestion`, `outlined`, `elevated`,
+`shapeStandard`, `shapeExpressive`, `selected`, `disabled`, `dragged`, `readOnly`, `removable`,
+`hasAvatar`, `hasLeadingIcon` and `hasTrailingIcon`; each maps to `md3e-Chip-<key>` and represents its
+normalized prop/content condition. `selected` uses the current controlled/uncontrolled selection,
+not merely the initial prop. `disabled` reflects Chip's own disabled prop; enclosing ChipSet and
+primitive/native disabled semantics additionally disable interaction and styling without mirrored state.
+`passive` (`md3e-Chip-passive`) marks the existing passive action span, not the root. Browser focus,
+hover, active and primitive-owned disabled state remain CSS inputs, not manufactured state classes.
+
+### Component tokens
+
+All names below use `--md-comp-chip-` plus the shown kebab-case suffix. They inherit from the root
+or any physical ancestor; no public defaults are redeclared by Chip or its descendants. State-specific
+tokens precede their general token, then the exact existing system/literal default. There are no
+private contextual channels because no existing composition supplies Chip-specific defaults.
+
+| Exported keys                                                                                  | Suffixes / default fallback and scope                                                                                                                                                                                                                                     |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `height`, `minWidth`, `touchTargetSize`                                                        | `height` 32px, `min-width` 48px, `touch-target-size` 48px. Height and outline width couple content, hit expansion and selected expressive rounding.                                                                                                                       |
+| `containerShape`, `expressiveShape`, `selectedShape`, `pressedShape`                           | `container-shape` small/8px; `expressive-shape` medium/12px; `selected-shape` small normally, min(full, half height) when expressive; `pressed-shape` small/8px. Specific shapes fall back to containerShape.                                                             |
+| `paddingInline`, `paddingInlineStart`, `paddingInlineEnd`, `contentGap`                        | `padding-inline`, `padding-inline-start`, `padding-inline-end`, `content-gap` (8px). General padding is one length; logical edge tokens precede it. Defaults preserve kind/adornment-aware 16/12/8/4px edge padding. End padding also controls the trailing removal edge. |
+| `iconSize`, `avatarSize`, `deleteSurfaceSize`                                                  | `icon-size` 18px; `avatar-size` 24px; `delete-surface-size` 24px. Icon/gap/end-padding jointly size the independent remove button and primary highlight extension; the circle remains centered.                                                                           |
+| `labelFontFamily`, `labelFontSize`, `labelLineHeight`, `labelFontWeight`, `labelLetterSpacing` | `label-font-family`, `label-font-size`, `label-line-height`, `label-font-weight`, `label-letter-spacing`; existing labelLarge system values (14/20/500 defaults).                                                                                                         |
+| `containerColor`, `elevatedContainerColor`, `selectedContainerColor`, `disabledContainerColor` | `container-color` transparent; `elevated-container-color` surfaceContainerLow; `selected-container-color` secondaryContainer; `disabled-container-color` 12% onSurface for filled states. Each specific color falls back to containerColor.                               |
+| `labelColor`, `selectedLabelColor`, `disabledLabelColor`                                       | `label-color` onSurface for assist, onSurfaceVariant otherwise; `selected-label-color` onSecondaryContainer; `disabled-label-color` 38% onSurface. Disabled-specific/general colors win over selected colors.                                                             |
+| `iconColor`, `disabledIconColor`                                                               | `icon-color` preserves each existing kind/selected/focus/drag icon role; `disabled-icon-color` falls back to iconColor, then the disabled label color. Leading, selected and trailing/remove glyphs share this design control.                                            |
+| `outlineColor`, `disabledOutlineColor`, `outlineWidth`                                         | `outline-color` outlineVariant normally, transparent for filled states, focused label role when outlined; `disabled-outline-color` 12% onSurface for outlined/unselected; `outline-width` 1px. Filled disabled outlines remain transparent.                               |
+| `elevation`, `hoverElevation`, `draggedElevation`                                              | `elevation` none/level1 by variant; `hover-elevation` level2 elevated or level1 selected outlined filter; `dragged-elevation` level4. Hover/drag fall back to elevation. Disabled elevation stays none.                                                                   |
+| `avatarContainerColor`, `avatarColor`                                                          | `avatar-container-color` primaryContainer; `avatar-color` onPrimaryContainer on the avatar wrapper. Consumer avatar content must forward/inherit styling.                                                                                                                 |
+| `focusIndicatorColor`, `focusIndicatorWidth`, `focusIndicatorOffset`                           | `focus-indicator-color` secondary, `focus-indicator-width` 3px, `focus-indicator-offset` 2px on primary root. Circular removal ring shares color/width and retains zero offset.                                                                                           |
+
+Public shape, color and elevation tokens remain effective in relevant variants/states, while explicit
+disabled tokens take precedence over selected/variant colors. Forced-colors rules intentionally use
+system colors for perceivable selection/focus/unavailable states. Private leading-frame, circular
+surface and ripple classes remain internal; projected SVG/avatar-child sizing and live ripple-ink
+presence are the narrow non-public structural predicates retained for consumer content/controllers.
+Use root/ancestor tokens for coupled geometry; arbitrary local slot CSS does not synchronize siblings.
+ChipSet owns inter-chip spacing and must reserve equivalent room if touch targets grow.
+<!-- customization-contract:end -->

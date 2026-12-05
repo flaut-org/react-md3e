@@ -1,6 +1,30 @@
 import { css } from '@linaria/core';
+import { componentValue } from '../../styles/component-value';
 import { color, motion } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
+import { iconButtonClasses } from './icon-button.classes';
+import { iconButtonTokens } from './icon-button.tokens';
+
+// Only actual AppBar/Toolbar/Snackbar defaults need a private fallback channel.
+const contextualColors: ReadonlySet<string> = new Set([
+  iconButtonTokens.iconColor,
+  iconButtonTokens.standardColor,
+  iconButtonTokens.standardSelectedColor,
+  iconButtonTokens.tonalContainerColor,
+  iconButtonTokens.tonalColor,
+  iconButtonTokens.tonalSelectedContainerColor,
+  iconButtonTokens.tonalSelectedColor,
+  iconButtonTokens.filledUnselectedContainerColor,
+  iconButtonTokens.filledUnselectedColor,
+]);
+
+function iconButtonValue(names: readonly `--md-comp-${string}`[], fallback: string): string {
+  return componentValue(
+    names,
+    fallback,
+    names.filter((name) => contextualColors.has(name)),
+  );
+}
 
 const rootStyles = {
   '--_height': '40px',
@@ -8,15 +32,15 @@ const rootStyles = {
   '--_narrow-padding': '4px',
   '--_default-padding': '8px',
   '--_wide-padding': '14px',
-  '--_padding': 'var(--_default-padding)',
-  '--_width': 'calc(var(--_icon) + var(--_padding) * 2)',
+  '--_padding': `var(${iconButtonTokens.defaultPaddingInline}, var(${iconButtonTokens.paddingInline}, var(--_default-padding)))`,
+  '--_width': `var(${iconButtonTokens.width}, calc(var(${iconButtonTokens.iconSize}, var(--_icon)) + var(--_padding) * 2))`,
   '--_square': 'var(--md-sys-shape-corner-medium, 12px)',
   '--_pressed': 'var(--md-sys-shape-corner-small, 8px)',
-  '--_radius': 'min(var(--md-sys-shape-corner-full, 9999px), calc(min(var(--_height), var(--_width)) / 2))',
+  '--_radius': `var(${iconButtonTokens.borderRadius}, min(var(--md-sys-shape-corner-full, 9999px), calc(min(var(${iconButtonTokens.height}, var(--_height)), var(--_width)) / 2)))`,
   '--_outline-width': '1px',
-  '--_border': 'transparent',
-  '--_bg': color('primary'),
-  '--_fg': color('onPrimary'),
+  '--_border': iconButtonValue([iconButtonTokens.outlineColor], 'transparent'),
+  '--_bg': iconButtonValue([iconButtonTokens.containerColor], color('primary')),
+  '--_fg': iconButtonValue([iconButtonTokens.iconColor], color('onPrimary')),
   'position': 'relative',
   'display': 'inline-flex',
   'alignItems': 'center',
@@ -25,7 +49,7 @@ const rootStyles = {
   'flexShrink': 0,
   'verticalAlign': 'middle',
   'inlineSize': 'max(48px, var(--_width))',
-  'blockSize': 'max(48px, var(--_height))',
+  'blockSize': `max(48px, var(${iconButtonTokens.height}, var(--_height)))`,
   'padding': 0,
   'border': 0,
   'background': 'transparent',
@@ -34,71 +58,145 @@ const rootStyles = {
   'cursor': 'pointer',
   'touchAction': 'manipulation',
   'WebkitTapHighlightColor': 'transparent',
-  "&[data-width='narrow']": { '--_padding': 'var(--_narrow-padding)' },
-  "&[data-width='wide']": { '--_padding': 'var(--_wide-padding)' },
-  "&[data-shape='square'], &[data-shape='round'][aria-pressed='true']": { '--_radius': 'var(--_square)' },
-  "&[data-shape='square'][aria-pressed='true']": {
-    '--_radius': 'min(var(--md-sys-shape-corner-full, 9999px), calc(min(var(--_height), var(--_width)) / 2))',
+  [`&.${iconButtonClasses.widthNarrow}` as const]: {
+    '--_padding': `var(${iconButtonTokens.narrowPaddingInline}, var(${iconButtonTokens.paddingInline}, var(--_narrow-padding)))`,
   },
-  "&[data-variant='tonal']": {
-    '--_bg': `var(--md-comp-icon-button-tonal-container-color, ${color('secondaryContainer')})`,
-    '--_fg': `var(--md-comp-icon-button-tonal-color, ${color('onSecondaryContainer')})`,
+  [`&.${iconButtonClasses.widthWide}` as const]: {
+    '--_padding': `var(${iconButtonTokens.widePaddingInline}, var(${iconButtonTokens.paddingInline}, var(--_wide-padding)))`,
   },
-  "&[data-variant='outlined']": {
-    '--_bg': 'transparent',
-    '--_fg': color('onSurfaceVariant'),
-    '--_border': color('outlineVariant'),
+  [`&.${iconButtonClasses.square}, &.${iconButtonClasses.round}.${iconButtonClasses.selected}` as const]: {
+    '--_radius': `var(${iconButtonTokens.squareBorderRadius}, var(${iconButtonTokens.borderRadius}, var(--_square)))`,
   },
-  "&[data-variant='standard']": {
-    '--_bg': 'transparent',
-    '--_fg': `var(--md-comp-icon-button-standard-color, ${color('onSurfaceVariant')})`,
+  [`&.${iconButtonClasses.square}.${iconButtonClasses.selected}` as const]: {
+    '--_radius': `var(${iconButtonTokens.borderRadius}, min(var(--md-sys-shape-corner-full, 9999px), calc(min(var(${iconButtonTokens.height}, var(--_height)), var(--_width)) / 2)))`,
   },
-  "&[data-variant='filled'][aria-pressed='false']": {
-    '--_bg': `var(--md-comp-icon-button-filled-unselected-container-color, ${color('surfaceContainer')})`,
-    '--_fg': `var(--md-comp-icon-button-filled-unselected-color, ${color('onSurfaceVariant')})`,
+  [`&.${iconButtonClasses.tonal}` as const]: {
+    '--_bg': iconButtonValue(
+      [iconButtonTokens.tonalContainerColor, iconButtonTokens.containerColor],
+      color('secondaryContainer'),
+    ),
+    '--_fg': iconButtonValue([iconButtonTokens.tonalColor, iconButtonTokens.iconColor], color('onSecondaryContainer')),
   },
-  "&[data-variant='tonal'][aria-pressed='true']": {
-    '--_bg': `var(--md-comp-icon-button-tonal-selected-container-color, ${color('secondary')})`,
-    '--_fg': `var(--md-comp-icon-button-tonal-selected-color, ${color('onSecondary')})`,
+  [`&.${iconButtonClasses.outlined}` as const]: {
+    '--_bg': iconButtonValue([iconButtonTokens.containerColor], 'transparent'),
+    '--_fg': iconButtonValue([iconButtonTokens.iconColor], color('onSurfaceVariant')),
+    '--_border': iconButtonValue([iconButtonTokens.outlineColor], color('outlineVariant')),
   },
-  "&[data-variant='outlined'][aria-pressed='true']": {
-    '--_bg': color('inverseSurface'),
-    '--_fg': color('inverseOnSurface'),
-    '--_border': 'transparent',
+  [`&.${iconButtonClasses.standard}` as const]: {
+    '--_bg': iconButtonValue([iconButtonTokens.containerColor], 'transparent'),
+    '--_fg': iconButtonValue([iconButtonTokens.standardColor, iconButtonTokens.iconColor], color('onSurfaceVariant')),
   },
-  "&[data-variant='standard'][aria-pressed='true']": {
-    '--_fg': `var(--md-comp-icon-button-standard-selected-color, ${color('primary')})`,
+  // Keep toggle color predicates at the variant rule's weight so later disabled colors win.
+  [`&.${iconButtonClasses.filled}:where(.${iconButtonClasses.unselected})` as const]: {
+    '--_bg': iconButtonValue(
+      [iconButtonTokens.filledUnselectedContainerColor, iconButtonTokens.containerColor],
+      color('surfaceContainer'),
+    ),
+    '--_fg': iconButtonValue(
+      [iconButtonTokens.filledUnselectedColor, iconButtonTokens.iconColor],
+      color('onSurfaceVariant'),
+    ),
   },
-  '&:active:not(:disabled)': { '--_radius': 'var(--_pressed)' },
+  [`&.${iconButtonClasses.selected}` as const]: {
+    '--_border': iconButtonValue([iconButtonTokens.selectedOutlineColor, iconButtonTokens.outlineColor], 'transparent'),
+  },
+  [`&.${iconButtonClasses.filled}:where(.${iconButtonClasses.selected})` as const]: {
+    '--_bg': iconButtonValue(
+      [iconButtonTokens.selectedContainerColor, iconButtonTokens.containerColor],
+      color('primary'),
+    ),
+    '--_fg': iconButtonValue([iconButtonTokens.selectedIconColor, iconButtonTokens.iconColor], color('onPrimary')),
+  },
+  [`&.${iconButtonClasses.tonal}:where(.${iconButtonClasses.selected})` as const]: {
+    '--_bg': iconButtonValue(
+      [
+        iconButtonTokens.tonalSelectedContainerColor,
+        iconButtonTokens.selectedContainerColor,
+        iconButtonTokens.containerColor,
+      ],
+      color('secondary'),
+    ),
+    '--_fg': iconButtonValue(
+      [iconButtonTokens.tonalSelectedColor, iconButtonTokens.selectedIconColor, iconButtonTokens.iconColor],
+      color('onSecondary'),
+    ),
+  },
+  [`&.${iconButtonClasses.outlined}:where(.${iconButtonClasses.selected})` as const]: {
+    '--_bg': iconButtonValue(
+      [iconButtonTokens.selectedContainerColor, iconButtonTokens.containerColor],
+      color('inverseSurface'),
+    ),
+    '--_fg': iconButtonValue(
+      [iconButtonTokens.selectedIconColor, iconButtonTokens.iconColor],
+      color('inverseOnSurface'),
+    ),
+    '--_border': iconButtonValue([iconButtonTokens.selectedOutlineColor, iconButtonTokens.outlineColor], 'transparent'),
+  },
+  [`&.${iconButtonClasses.standard}:where(.${iconButtonClasses.selected})` as const]: {
+    '--_bg': iconButtonValue([iconButtonTokens.selectedContainerColor, iconButtonTokens.containerColor], 'transparent'),
+    '--_fg': iconButtonValue(
+      [iconButtonTokens.standardSelectedColor, iconButtonTokens.selectedIconColor, iconButtonTokens.iconColor],
+      color('primary'),
+    ),
+  },
+  [`&:active:not(.${iconButtonClasses.disabled})` as const]: {
+    '--_radius': `var(${iconButtonTokens.pressedBorderRadius}, var(${iconButtonTokens.borderRadius}, var(--_pressed)))`,
+  },
   '&:focus-visible': { outline: 'none' },
-  '&:focus-visible > span': { outline: `3px solid ${color('secondary')}`, outlineOffset: 3 },
-  '&:focus-visible > span::before, &:active:not(:has([data-md3-ripple-ink])):not(:disabled) > span::before': {
-    opacity: 0.1,
+  [`&:focus-visible > .${iconButtonClasses.container}` as const]: {
+    outline: `var(${iconButtonTokens.focusRingWidth}, 3px) solid var(${iconButtonTokens.focusRingColor}, ${color('secondary')})`,
+    outlineOffset: `var(${iconButtonTokens.focusRingOffset}, 3px)`,
   },
+  [`&:focus-visible > .${iconButtonClasses.container}::before, &:active:not(:has([data-md3-ripple-ink])):not(.${iconButtonClasses.disabled}) > .${iconButtonClasses.container}::before` as const]:
+    {
+      opacity: 0.1,
+    },
   '@media (hover: hover)': {
-    '&:hover:not(:disabled):not(:focus-visible) > span::before': { opacity: 0.08 },
-    '&:hover:active:not(:has([data-md3-ripple-ink])):not(:disabled) > span::before': { opacity: 0.1 },
+    [`&:hover:not(.${iconButtonClasses.disabled}):not(:focus-visible) > .${iconButtonClasses.container}::before` as const]:
+      { opacity: 0.08 },
+    [`&:hover:active:not(:has([data-md3-ripple-ink])):not(.${iconButtonClasses.disabled}) > .${iconButtonClasses.container}::before` as const]:
+      { opacity: 0.1 },
   },
-  '&:disabled': {
-    '--_bg': `color-mix(in srgb, ${color('onSurface')} 10%, transparent)`,
-    '--_fg': `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
-    '--_border': 'transparent',
+  [`&.${iconButtonClasses.disabled}` as const]: {
+    '--_bg': iconButtonValue(
+      [iconButtonTokens.disabledContainerColor, iconButtonTokens.containerColor],
+      `color-mix(in srgb, ${color('onSurface')} 10%, transparent)`,
+    ),
+    '--_fg': iconButtonValue(
+      [iconButtonTokens.disabledIconColor, iconButtonTokens.iconColor],
+      `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
+    ),
+    '--_border': iconButtonValue([iconButtonTokens.disabledOutlineColor, iconButtonTokens.outlineColor], 'transparent'),
     'cursor': 'default',
   },
-  "&:disabled[data-variant='standard'], &:disabled[data-variant='outlined']": { '--_bg': 'transparent' },
-  "&:disabled[data-variant='outlined']": { '--_border': color('outlineVariant') },
-  "&:disabled[data-variant='outlined'][aria-pressed='true']": {
-    '--_bg': `color-mix(in srgb, ${color('onSurface')} 10%, transparent)`,
-    '--_border': 'transparent',
+  [`&.${iconButtonClasses.disabled}.${iconButtonClasses.standard}, &.${iconButtonClasses.disabled}.${iconButtonClasses.outlined}` as const]:
+    {
+      '--_bg': iconButtonValue(
+        [iconButtonTokens.disabledContainerColor, iconButtonTokens.containerColor],
+        'transparent',
+      ),
+    },
+  [`&.${iconButtonClasses.disabled}.${iconButtonClasses.outlined}` as const]: {
+    '--_border': iconButtonValue(
+      [iconButtonTokens.disabledOutlineColor, iconButtonTokens.outlineColor],
+      color('outlineVariant'),
+    ),
   },
-  "&[data-size='extraSmall']": {
+  [`&.${iconButtonClasses.disabled}.${iconButtonClasses.outlined}.${iconButtonClasses.selected}` as const]: {
+    '--_bg': iconButtonValue(
+      [iconButtonTokens.disabledContainerColor, iconButtonTokens.containerColor],
+      `color-mix(in srgb, ${color('onSurface')} 10%, transparent)`,
+    ),
+    '--_border': iconButtonValue([iconButtonTokens.disabledOutlineColor, iconButtonTokens.outlineColor], 'transparent'),
+  },
+  [`&.${iconButtonClasses.sizeExtraSmall}` as const]: {
     '--_height': '32px',
     '--_icon': '20px',
     '--_narrow-padding': '4px',
     '--_default-padding': '6px',
     '--_wide-padding': '10px',
   },
-  "&[data-size='medium']": {
+  [`&.${iconButtonClasses.sizeMedium}` as const]: {
     '--_height': '56px',
     '--_narrow-padding': '12px',
     '--_default-padding': '16px',
@@ -106,7 +204,7 @@ const rootStyles = {
     '--_square': 'var(--md-sys-shape-corner-large, 16px)',
     '--_pressed': 'var(--md-sys-shape-corner-medium, 12px)',
   },
-  "&[data-size='large']": {
+  [`&.${iconButtonClasses.sizeLarge}` as const]: {
     '--_height': '96px',
     '--_icon': '32px',
     '--_narrow-padding': '16px',
@@ -116,7 +214,7 @@ const rootStyles = {
     '--_square': 'var(--md-sys-shape-corner-extra-large, 28px)',
     '--_pressed': 'var(--md-sys-shape-corner-large, 16px)',
   },
-  "&[data-size='extraLarge']": {
+  [`&.${iconButtonClasses.sizeExtraLarge}` as const]: {
     '--_height': '136px',
     '--_icon': '40px',
     '--_narrow-padding': '32px',
@@ -128,9 +226,12 @@ const rootStyles = {
   },
   '@media (forced-colors: active)': {
     '--_border': 'ButtonText',
-    '&:disabled': { '--_fg': 'GrayText', '--_border': 'GrayText' },
-    "&[aria-pressed='true']": { '--_bg': 'Highlight', '--_fg': 'HighlightText' },
-    '&:focus-visible > span': { outlineColor: 'Highlight' },
+    [`&.${iconButtonClasses.disabled}` as const]: { '--_fg': 'GrayText', '--_border': 'GrayText' },
+    [`&.${iconButtonClasses.selected}:not(.${iconButtonClasses.disabled})` as const]: {
+      '--_bg': 'Highlight',
+      '--_fg': 'HighlightText',
+    },
+    [`&:focus-visible > .${iconButtonClasses.container}` as const]: { outlineColor: 'Highlight' },
   },
 } satisfies StyleObject;
 
@@ -145,16 +246,16 @@ const containerStyles = {
   'justifyContent': 'center',
   'boxSizing': 'border-box',
   'inlineSize': 'var(--_width)',
-  'blockSize': 'var(--_height)',
+  'blockSize': `var(${iconButtonTokens.height}, var(--_height))`,
   'flexShrink': 0,
-  'border': 'var(--_outline-width) solid var(--_border)',
+  'border': `var(${iconButtonTokens.outlineWidth}, var(--_outline-width)) solid var(--_border)`,
   'borderRadius': 'var(--_radius)',
   'backgroundColor': 'var(--_bg)',
   'transition': `border-radius ${motion('spatial')}`,
   '&::before': {
     content: "''",
     position: 'absolute',
-    inset: 'calc(-1 * var(--_outline-width))',
+    inset: `calc(-1 * var(${iconButtonTokens.outlineWidth}, var(--_outline-width)))`,
     borderRadius: 'inherit',
     background: 'currentColor',
     opacity: 0,
@@ -173,9 +274,9 @@ const iconStyles = {
   'display': 'inline-flex',
   'alignItems': 'center',
   'justifyContent': 'center',
-  'inlineSize': 'var(--_icon)',
-  'blockSize': 'var(--_icon)',
-  'fontSize': 'var(--_icon)',
+  'inlineSize': `var(${iconButtonTokens.iconSize}, var(--_icon))`,
+  'blockSize': `var(${iconButtonTokens.iconSize}, var(--_icon))`,
+  'fontSize': `var(${iconButtonTokens.iconSize}, var(--_icon))`,
   'lineHeight': 1,
   'fill': 'currentColor',
   'pointerEvents': 'none',

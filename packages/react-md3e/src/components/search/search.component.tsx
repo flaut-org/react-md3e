@@ -14,6 +14,7 @@ import { SearchBar } from './search-bar/search-bar.component';
 import { SearchView } from './search-view/search-view.component';
 import { getSearchCloseReason } from './search.helpers';
 import { searchRoot, searchAnchor, searchPortal, searchBackdrop } from './search.styles';
+import { searchClasses } from './search.classes';
 import type { SearchOwnerState, SearchProps, SearchResolvedSlotProps } from './search.types';
 
 export function Search(inProps: SearchProps) {
@@ -111,7 +112,13 @@ export function Search(inProps: SearchProps) {
     empty: resolveSlotProps(slotProps?.empty, ownerState),
     status: resolveSlotProps(slotProps?.status, ownerState),
   };
-  const rootProps = mergeSlotProps<'div'>({ className: searchRoot, dir: direction }, resolvedSlotProps.root);
+  const rootProps = mergeSlotProps<'div'>(
+    {
+      className: [searchRoot, searchClasses.root, fullWidth && searchClasses.fullWidth].filter(Boolean).join(' '),
+      dir: direction,
+    },
+    resolvedSlotProps.root,
+  );
   const rootId = rootProps.id ?? generatedId;
   const popupId = resolvedSlotProps.paper?.id ?? viewProps?.id ?? `${rootId}-view`;
   const resolvedDirection = rootProps.dir;
@@ -279,7 +286,14 @@ export function Search(inProps: SearchProps) {
       {createSlotElement(
         slots?.anchor ?? 'div',
         {
-          ...mergeSlotProps<'div'>({ className: searchAnchor }, resolvedSlotProps.anchor),
+          ...mergeSlotProps<'div'>(
+            {
+              className: [searchAnchor, searchClasses.anchor, (expanded || viewPresent) && searchClasses.expanded]
+                .filter(Boolean)
+                .join(' '),
+            },
+            resolvedSlotProps.anchor,
+          ),
           'data-md3-search-anchor': '',
           'data-expanded': expanded || viewPresent,
         },
@@ -306,13 +320,13 @@ export function Search(inProps: SearchProps) {
           }}
           slotProps={{
             root: {
-              ...resolvedSlotProps.bar,
+              ...mergeSlotProps<'div'>({ className: searchClasses.bar }, resolvedSlotProps.bar),
               'ref': barRootRef,
               'data-retain-focus': retainedFocus,
               'onPointerDown': handleBarPointerDown,
             },
             input: {
-              ...persistentInputProps,
+              ...mergeSlotProps<'input'>({ className: searchClasses.input }, persistentInputProps),
               'onKeyDown': handleInputKeyDown,
               'onCompositionEnd': handleInputCompositionEnd,
               'onFocus': handleInputFocus,
@@ -322,20 +336,29 @@ export function Search(inProps: SearchProps) {
               'aria-controls': expanded ? popupId : undefined,
               'aria-expanded': undefined,
             },
-            ...(resolvedSlotProps.leading && { leading: resolvedSlotProps.leading }),
-            ...(resolvedSlotProps.trailing && { trailing: resolvedSlotProps.trailing }),
-            ...(resolvedSlotProps.clearButton && { clearButton: resolvedSlotProps.clearButton }),
+            leading: mergeSlotProps<'span'>({ className: searchClasses.leading }, resolvedSlotProps.leading),
+            trailing: mergeSlotProps<'span'>({ className: searchClasses.trailing }, resolvedSlotProps.trailing),
+            clearButton: mergeSlotProps<'button'>(
+              { className: searchClasses.clearButton },
+              resolvedSlotProps.clearButton,
+            ),
           }}
         />,
       )}
       <BaseDialog.Portal
-        {...mergeSlotProps<'div'>({ className: searchPortal, dir: resolvedDirection }, resolvedSlotProps.portal)}
+        {...mergeSlotProps<'div'>(
+          { className: `${searchPortal} ${searchClasses.portal}`, dir: resolvedDirection },
+          resolvedSlotProps.portal,
+        )}
         container={host}
         keepMounted={keepMounted}
         render={slotRender(slots?.portal ? createElement(slots.portal) : undefined)}
       >
         <BaseDialog.Backdrop
-          {...mergeSlotProps<'div'>({ className: searchBackdrop }, resolvedSlotProps.backdrop)}
+          {...mergeSlotProps<'div'>(
+            { className: `${searchBackdrop} ${searchClasses.backdrop}` },
+            resolvedSlotProps.backdrop,
+          )}
           data-md3-search-backdrop=""
           render={slotRender(slots?.backdrop ? createElement(slots.backdrop) : undefined)}
         />

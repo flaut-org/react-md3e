@@ -49,7 +49,7 @@ dialog; standard paper is a complementary region.
 | `viewport`      | Base UI Viewport div                            | Existing positioning and gesture container.                    |
 | `paper`         | Base UI Popup div                               | Named panel; MUI convention without a dependency on MUI Paper. |
 | `header`        | Header-row div                                  | Present when header content or a close button exists.          |
-| `headerContent` | Header-content div                              | Present when `header` exists.                                  |
+| `headerContent` | Header-content div                              | Present with the header row; empty in a close-only row.        |
 | `closeButton`   | IconButton's native button inside Base UI Close | Present when `showCloseButton` is true.                        |
 | `closeIcon`     | Decorative svg                                  | Existing glyph with protected hidden/focus semantics.          |
 | `content`       | Base UI Content div                             | Scrollable sheet body with component-owned children.           |
@@ -113,3 +113,101 @@ normal/reduced-motion geometry, image inspection and independent UI QA are coord
 migration; their unexecuted portions remain UNVERIFIED. Evidence and the dated initial invariant
 inventory are under `test-results/ui-review/all-slots-2026-12-02/side-sheet/`. No baselines were updated
 or approved, and Figma parity is not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import `sideSheetClasses` / `SideSheetClassKey` and
+`sideSheetTokens` / `SideSheetTokenKey` from `/side-sheet` or the package root. The maps are plain
+readonly constants; no styling runtime or generated-hash knowledge is required.
+
+| Key             | Stable class                   | Target and purpose                                             |
+| --------------- | ------------------------------ | -------------------------------------------------------------- |
+| `root`          | `md3e-SideSheet-root`          | MUI root convention adapted to the existing Base UI host.      |
+| `docked`        | `md3e-SideSheet-docked`        | Standard-only alias of root, using MUI's name.                 |
+| `portal`        | `md3e-SideSheet-portal`        | Modal root alias; separate inner portal host in standard.      |
+| `backdrop`      | `md3e-SideSheet-backdrop`      | Modal scrim; MUI name retained.                                |
+| `viewport`      | `md3e-SideSheet-viewport`      | Existing positioning and gesture container.                    |
+| `paper`         | `md3e-SideSheet-paper`         | Named panel; MUI convention without a dependency on MUI Paper. |
+| `header`        | `md3e-SideSheet-header`        | Present when header content or a close button exists.          |
+| `headerContent` | `md3e-SideSheet-headerContent` | Header-content host; may be empty in a close-only row.         |
+| `closeButton`   | `md3e-SideSheet-closeButton`   | Present when showCloseButton is true.                          |
+| `closeIcon`     | `md3e-SideSheet-closeIcon`     | Existing glyph with protected hidden/focus semantics.          |
+| `content`       | `md3e-SideSheet-content`       | Scrollable sheet body with component-owned children.           |
+| `actions`       | `md3e-SideSheet-actions`       | Present when actions exists.                                   |
+| `trigger`       | `md3e-SideSheet-trigger`       | Actual Base UI Trigger native button, including a replacement. |
+| `modal`         | `md3e-SideSheet-modal`         | Modal root/portal alias, viewport and paper.                   |
+| `standard`      | `md3e-SideSheet-standard`      | Standard root/docked alias, inner portal, viewport and paper.  |
+| `left`          | `md3e-SideSheet-left`          | Viewport and paper when the resolved physical edge is left.    |
+| `right`         | `md3e-SideSheet-right`         | Viewport and paper when the resolved physical edge is right.   |
+
+Classes merge with native slot classes for default hosts, intrinsic replacements and compatible
+forwarding components. `root`/`portal` in modal mode and `root`/`docked` in standard mode are aliases
+on one node, not extra wrappers. Optional/absent anatomy has no phantom class target. `left`/`right`
+reflect resolved native direction after callbacks, not merely the logical anchor prop. No `open`,
+focus or dragging class is synthesized: native hidden/ARIA, browser focus and Base UI lifecycle/
+gesture states remain CSS inputs. Existing diagnostic attributes remain compatible.
+
+### Tokens and fallbacks
+
+All values below are consumed through CSS `var()` fallbacks, never public inline or descendant
+defaults. General controls work in both variants; a specific standard shape falls back through the
+general shape. Dimensions need CSS units. `headerContent` has only minimum-width layout; the close
+control delegates its visual skin, target, state, ripple and glyph sizing to IconButton and its own
+tokens. SideSheet supplies its existing trailing close-control offset without changing those owners.
+
+| Key                    | Public custom property                        | Target and exact fallback                                                             |
+| ---------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `zIndex`               | `--md-comp-side-sheet-z-index`                | Modal portal stacking; `1400`. Standard layout does not create a stacking context.    |
+| `backdropColor`        | `--md-comp-side-sheet-backdrop-color`         | Modal scrim; system `scrim` mixed at `32%` with transparent.                          |
+| `width`                | `--md-comp-side-sheet-width`                  | Paper inline size; `360px`.                                                           |
+| `maxWidth`             | `--md-comp-side-sheet-max-width`              | Paper maximum inline size; modal `min(400px, calc(100vw - 16px))`, standard `100%`.   |
+| `height`               | `--md-comp-side-sheet-height`                 | Paper block size; modal `100dvh`, standard `auto`.                                    |
+| `maxHeight`            | `--md-comp-side-sheet-max-height`             | Paper maximum block size; modal `100dvh`, standard `none`.                            |
+| `borderRadius`         | `--md-comp-side-sheet-border-radius`          | Modal inward corners and general standard shape; system large corner (`16px`).        |
+| `standardBorderRadius` | `--md-comp-side-sheet-standard-border-radius` | Standard all-corner shape; general `borderRadius`, then system large corner (`16px`). |
+| `containerColor`       | `--md-comp-side-sheet-container-color`        | Paper fill; system `surfaceContainerLow`.                                             |
+| `color`                | `--md-comp-side-sheet-color`                  | Inherited paper foreground; system `onSurface`.                                       |
+| `fontFamily`           | `--md-comp-side-sheet-font-family`            | Paper typography; system `bodyLarge` family.                                          |
+| `fontSize`             | `--md-comp-side-sheet-font-size`              | Paper typography; system `bodyLarge` size.                                            |
+| `lineHeight`           | `--md-comp-side-sheet-line-height`            | Paper typography; system `bodyLarge` line height.                                     |
+| `fontWeight`           | `--md-comp-side-sheet-font-weight`            | Paper typography; system `bodyLarge` weight.                                          |
+| `letterSpacing`        | `--md-comp-side-sheet-letter-spacing`         | Paper typography; system `bodyLarge` tracking.                                        |
+| `headerGap`            | `--md-comp-side-sheet-header-gap`             | Header row gap; `12px`.                                                               |
+| `headerPadding`        | `--md-comp-side-sheet-header-padding`         | Header padding; `16px 24px 0`.                                                        |
+| `contentPadding`       | `--md-comp-side-sheet-content-padding`        | Scrollable body padding; `24px`.                                                      |
+| `actionsGap`           | `--md-comp-side-sheet-actions-gap`            | Action spacing; `8px`.                                                                |
+| `actionsPadding`       | `--md-comp-side-sheet-actions-padding`        | Action padding; `16px 24px 24px`.                                                     |
+
+### Scope and ordinary classes
+
+Tokens follow physical DOM inheritance. Modal `root` and `portal` name the same portal host: tokens
+there reach its backdrop, viewport, paper and descendants. Standard `root`/`docked` contains the
+separate inline portal, so tokens there reach its paper and parts; there is no standard backdrop.
+Paper-local tokens reach paper and its descendants, not the ancestor portal's stacking or sibling
+scrim. Inherited theme/container tokens work when that element actually contains the portal; a
+custom `container` changes that ancestry. Tokens on the unrelated trigger or an inline wrapper that
+does not contain a modal portal do not cross the portal boundary. No computed-style copying occurs.
+
+```tsx
+<SideSheet
+  trigger={<Button>Options</Button>}
+  slotProps={{
+    root: { style: { [sideSheetTokens.width]: '320px' } },
+    paper: { 'aria-label': 'Options', 'className': 'options-paper' },
+    content: { className: 'options-content' },
+  }}
+>
+  {controls}
+</SideSheet>
+```
+
+An ordinary app class on `paper` or a descendant stable class can override its presentation in
+`@layer app` (declare `@layer reset, md3e, app` first) or unlayered CSS, before or after library CSS.
+No repeated selectors or important declarations are needed. Motion, mounted-hidden behavior,
+viewport clipping, scrolling, focus, gesture dismissal, RTL and forced-color safeguards remain
+owned by the existing component and primitive; meaningful design tokens do not expose their
+private animation/measurement variables.
+<!-- customization-contract:end -->

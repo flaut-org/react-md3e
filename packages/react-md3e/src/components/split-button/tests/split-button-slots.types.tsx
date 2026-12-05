@@ -1,6 +1,8 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { SplitButton } from '../split-button.component';
+import { splitButtonClasses, splitButtonTokens } from '..';
+import type { SplitButtonClassKey, SplitButtonTokenKey } from '..';
 import type { SplitButtonProps, SplitButtonSlotProps, SplitButtonSlots } from '../split-button.types';
 
 function NativeButton(props: ComponentPropsWithRef<'button'>) {
@@ -46,6 +48,34 @@ export const example = (
     Publish
   </SplitButton>
 );
+export const stableClass: 'md3e-SplitButton-menuButton' = splitButtonClasses.menuButton;
+export const popupClassKey: SplitButtonClassKey = 'paper';
+export const stableToken: '--md-comp-split-button-inner-shape' = splitButtonTokens.innerShape;
+export const geometryTokenKey: SplitButtonTokenKey = 'primaryPaddingInlineStart';
+export const customized = (
+  <SplitButton
+    menuButtonLabel="More options"
+    menu="Choices"
+    slotProps={{
+      root: {
+        className: splitButtonClasses.root,
+        style: { [splitButtonTokens.gap]: '0.5rem', [splitButtonTokens.iconStrokeWidth]: 3, maxWidth: '30rem' },
+      },
+    }}
+  >
+    Publish
+  </SplitButton>
+);
+// @ts-expect-error Menu owns live popup state; there is no mirrored parent open class.
+export const unsupportedState: SplitButtonClassKey = 'open';
+// @ts-expect-error Menu owns popup presentation, not the connected-button geometry owner.
+export const unsupportedToken: SplitButtonTokenKey = 'popupColor';
+// @ts-expect-error Class identifiers are readonly literals.
+splitButtonClasses.root = 'other';
+// @ts-expect-error Token identifiers are readonly literals.
+splitButtonTokens.gap = '--other';
+// @ts-expect-error Accepting custom properties does not accept misspelled ordinary styles.
+export const invalidCss: SplitButtonSlotProps = { root: { style: { gaap: '1rem' } } };
 // @ts-expect-error Native group attributes belong in slotProps.root.
 export const topId: SplitButtonProps = { id: 'legacy', children: 'Publish', menu: 'Choices', menuButtonLabel: 'More' };
 export const topRef: SplitButtonProps = {

@@ -1,96 +1,125 @@
 import { css } from '@linaria/core';
 import { color, motion } from '../../styles/theme-tokens';
-import { indicatorColors } from '../../styles/indicator-colors';
 import type { StyleObject } from '../../styles/style-object.types';
+import { progressIndicatorClasses } from './progress-indicator.classes';
+import { progressIndicatorTokens } from './progress-indicator.tokens';
 
 const root = {
-  ...indicatorColors,
   '--_progress-thickness': '4px',
-  '--_progress-track-color': `var(--md-progress-track-color, ${color('secondaryContainer')})`,
+  '--_progress-track-color': `var(${progressIndicatorTokens.trackColor}, var(--md-progress-track-color, ${color('secondaryContainer')}))`,
   'display': 'inline-block',
   'position': 'relative',
   'boxSizing': 'border-box',
   'verticalAlign': 'middle',
   'flexShrink': 0,
-  'inlineSize': '100%',
+  'inlineSize': `var(${progressIndicatorTokens.size}, 100%)`,
   'blockSize': 4,
-  'color': `var(--md-progress-active-color, ${color('primary')})`,
-  "&[data-thickness='8']": { '--_progress-thickness': '8px', 'blockSize': 8 },
-  "&[data-type='linear'][data-appearance='wavy']": { blockSize: 'calc(6px + var(--_progress-thickness))' },
-  "&[data-type='circular']": {
-    inlineSize: 'var(--md-progress-size, 40px)',
-    blockSize: 'var(--md-progress-size, 40px)',
+  'color': `var(${progressIndicatorTokens.activeColor}, var(--md-progress-active-color, ${color('primary')}))`,
+  [`&:where(.${progressIndicatorClasses.colorSecondary})` as const]: {
+    color: `var(${progressIndicatorTokens.activeColor}, ${color('secondary')})`,
   },
-  "&[data-type='circular'][data-appearance='wavy']": {
-    inlineSize: 'var(--md-progress-size, 48px)',
-    blockSize: 'var(--md-progress-size, 48px)',
+  [`&:where(.${progressIndicatorClasses.colorTertiary})` as const]: {
+    color: `var(${progressIndicatorTokens.activeColor}, ${color('tertiary')})`,
   },
-  '& [data-md3-progress-track]': {
+  [`&:where(.${progressIndicatorClasses.colorInherit})` as const]: {
+    color: `var(${progressIndicatorTokens.activeColor}, inherit)`,
+  },
+  [`&.${progressIndicatorClasses.thickness8}` as const]: { '--_progress-thickness': '8px', 'blockSize': 8 },
+  [`&.${progressIndicatorClasses.linear}.${progressIndicatorClasses.wavy}` as const]: {
+    blockSize: 'calc(6px + var(--_progress-thickness))',
+  },
+  [`&.${progressIndicatorClasses.circular}` as const]: {
+    inlineSize: `var(${progressIndicatorTokens.size}, var(--md-progress-size, 40px))`,
+    blockSize: `var(${progressIndicatorTokens.size}, var(--md-progress-size, 40px))`,
+  },
+  [`&.${progressIndicatorClasses.circular}.${progressIndicatorClasses.wavy}` as const]: {
+    inlineSize: `var(${progressIndicatorTokens.size}, var(--md-progress-size, 48px))`,
+    blockSize: `var(${progressIndicatorTokens.size}, var(--md-progress-size, 48px))`,
+  },
+  [`& .${progressIndicatorClasses.track}` as const]: {
     stroke: 'var(--_progress-track-color)',
     strokeDasharray: 'max(0, calc(100 - var(--_progress) - var(--_progress-gap))) 100',
     strokeDashoffset: 'calc(-1 * (var(--_progress) + var(--_progress-gap)))',
     transition: `stroke-dasharray ${motion('effects')}, stroke-dashoffset ${motion('effects')}`,
   },
-  "&[data-type='circular'] [data-md3-progress-track]": {
+  [`&.${progressIndicatorClasses.circular} .${progressIndicatorClasses.track}` as const]: {
     strokeDasharray: 'max(0, calc(100 - var(--_progress) - 2 * var(--_progress-gap))) 100',
   },
-  '& [data-md3-progress-active]': {
-    stroke: 'currentColor',
-    strokeDasharray: 'var(--_progress) 100',
-    transition: `stroke-dasharray ${motion('effects')}`,
-  },
-  "&[data-empty='true'] [data-md3-progress-active]": { visibility: 'hidden' },
-  "&[data-track-visible='false'] [data-md3-progress-track]": { visibility: 'hidden' },
-  "&[data-empty='true'] [data-md3-progress-track]": {
+  [`& :is(.${progressIndicatorClasses.bar1}, .${progressIndicatorClasses.bar2}, .${progressIndicatorClasses.circle})` as const]:
+    {
+      stroke: 'currentColor',
+      strokeDasharray: 'var(--_progress) 100',
+      transition: `stroke-dasharray ${motion('effects')}`,
+    },
+  [`&.${progressIndicatorClasses.empty} :is(.${progressIndicatorClasses.bar1}, .${progressIndicatorClasses.circle})` as const]:
+    {
+      visibility: 'hidden',
+    },
+  [`&.${progressIndicatorClasses.trackHidden} .${progressIndicatorClasses.track}` as const]: { visibility: 'hidden' },
+  [`&.${progressIndicatorClasses.empty} .${progressIndicatorClasses.track}` as const]: {
     strokeDasharray: 'none',
     strokeDashoffset: 0,
   },
-  "&[data-type='linear'] [data-md3-progress-active]": {
-    stroke: 'none',
-    fill: 'currentColor',
-    transition: `width ${motion('effects')}, x ${motion('effects')}`,
-  },
-  "&[data-type='linear'] [data-md3-progress-track]": {
+  [`&.${progressIndicatorClasses.linear} :is(.${progressIndicatorClasses.bar1}, .${progressIndicatorClasses.bar2})` as const]:
+    {
+      stroke: 'none',
+      fill: 'currentColor',
+      transition: `width ${motion('effects')}, x ${motion('effects')}`,
+    },
+  [`&.${progressIndicatorClasses.linear} .${progressIndicatorClasses.track}` as const]: {
     stroke: 'none',
     fill: 'var(--_progress-track-color)',
     transition: `width ${motion('effects')}, x ${motion('effects')}`,
   },
-  "&[data-type='linear'][data-indeterminate='true'] [data-md3-progress-active], &[data-type='linear'][data-indeterminate='true'] [data-md3-progress-track]":
+  [`&.${progressIndicatorClasses.linear}.${progressIndicatorClasses.indeterminate} :is(.${progressIndicatorClasses.bar1}, .${progressIndicatorClasses.bar2}, .${progressIndicatorClasses.track})` as const]:
     {
       transition: 'none',
     },
-  "&[data-type='linear'][data-empty='true'] [data-md3-progress-track]": { x: '0', width: '100%' },
-  "&[data-type='linear']:dir(rtl) [data-md3-progress-svg], &[data-type='linear'][dir='rtl'] [data-md3-progress-svg]": {
-    transform: 'scaleX(-1)',
-  },
-  '& [data-md3-progress-stop]': {
+  [`&.${progressIndicatorClasses.linear}.${progressIndicatorClasses.empty} .${progressIndicatorClasses.track}` as const]:
+    {
+      x: '0',
+      width: '100%',
+    },
+  [`&.${progressIndicatorClasses.linear}:dir(rtl) .${progressIndicatorClasses.svg}, &.${progressIndicatorClasses.linear}[dir='rtl'] .${progressIndicatorClasses.svg}` as const]:
+    {
+      transform: 'scaleX(-1)',
+    },
+  [`& .${progressIndicatorClasses.stopIndicator}` as const]: {
     position: 'absolute',
     insetInlineEnd: 0,
     insetBlockStart: '50%',
     transform: 'translateY(-50%)',
-    inlineSize: 4,
-    blockSize: 4,
+    inlineSize: `var(${progressIndicatorTokens.stopIndicatorSize}, 4px)`,
+    blockSize: `var(${progressIndicatorTokens.stopIndicatorSize}, 4px)`,
     borderRadius: '50%',
     backgroundColor: 'currentColor',
   },
-  "&[data-complete='true'] [data-md3-progress-stop], &[data-indeterminate='true'] [data-md3-progress-stop]": {
-    display: 'none',
-  },
+  [`&:is(.${progressIndicatorClasses.complete}, .${progressIndicatorClasses.indeterminate}) .${progressIndicatorClasses.stopIndicator}` as const]:
+    {
+      display: 'none',
+    },
   '@media (prefers-reduced-motion: reduce)': {
-    '&[data-md3-progress-indicator][data-type][data-appearance][data-indeterminate][data-thickness] [data-md3-progress-svg], &[data-md3-progress-indicator][data-type][data-appearance][data-indeterminate][data-thickness] [data-md3-progress-orbit], &[data-md3-progress-indicator][data-type][data-appearance][data-indeterminate][data-thickness] [data-md3-progress-active], &[data-md3-progress-indicator][data-type][data-appearance][data-indeterminate][data-thickness] [data-md3-progress-track]':
+    [`&.${progressIndicatorClasses.root}:is(.${progressIndicatorClasses.linear}, .${progressIndicatorClasses.circular}):is(.${progressIndicatorClasses.flat}, .${progressIndicatorClasses.wavy}):is(.${progressIndicatorClasses.determinate}, .${progressIndicatorClasses.indeterminate}):is(.${progressIndicatorClasses.thickness4}, .${progressIndicatorClasses.thickness8}) :is(.${progressIndicatorClasses.svg}, .${progressIndicatorClasses.orbit}, .${progressIndicatorClasses.bar1}, .${progressIndicatorClasses.bar2}, .${progressIndicatorClasses.circle}, .${progressIndicatorClasses.track})` as const]:
       { animation: 'none', transition: 'none' },
   },
   '@media (forced-colors: active)': {
     '--_progress-track-color': 'GrayText',
     'color': 'Highlight',
-    '& [data-md3-progress-track]': { stroke: 'GrayText' },
-    '& [data-md3-progress-active]': { stroke: 'Highlight' },
-    "&[data-type='linear'] [data-md3-progress-active]": { stroke: 'none', fill: 'Highlight' },
-    "&[data-type='linear'] [data-md3-progress-track]": {
+    [`& .${progressIndicatorClasses.track}` as const]: { stroke: 'GrayText' },
+    [`& :is(.${progressIndicatorClasses.bar1}, .${progressIndicatorClasses.bar2}, .${progressIndicatorClasses.circle})` as const]:
+      {
+        stroke: 'Highlight',
+      },
+    [`&.${progressIndicatorClasses.linear} :is(.${progressIndicatorClasses.bar1}, .${progressIndicatorClasses.bar2})` as const]:
+      {
+        stroke: 'none',
+        fill: 'Highlight',
+      },
+    [`&.${progressIndicatorClasses.linear} .${progressIndicatorClasses.track}` as const]: {
       stroke: 'none',
       fill: 'GrayText',
     },
-    '& [data-md3-progress-stop]': { backgroundColor: 'Highlight' },
+    [`& .${progressIndicatorClasses.stopIndicator}` as const]: { backgroundColor: 'Highlight' },
   },
 } satisfies StyleObject;
 

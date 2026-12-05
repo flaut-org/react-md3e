@@ -1,31 +1,44 @@
 import { css } from '@linaria/core';
+import { componentValue } from '../../styles/component-value';
 import { motion } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
+import { extendedFabClasses } from './extended-fab.classes';
+import { extendedFabTokens } from './extended-fab.tokens';
 
 const styles = {
-  '&[data-md3-extended-fab]': {
-    'minInlineSize': 'var(--_height)',
+  [`&.${extendedFabClasses.root}` as const]: {
+    'minInlineSize': componentValue([extendedFabTokens.minWidth], 'var(--_height)'),
+    'paddingInline': componentValue([extendedFabTokens.paddingInline], 'var(--_padding)'),
+    'gap': componentValue([extendedFabTokens.contentGap], 'var(--_gap)'),
     'justifyContent': 'center',
-    '&:has(> [data-md3-icon="start"])': { justifyContent: 'flex-start' },
-    '& > [data-md3-icon="start"]': {
+    [`&:has(> .${extendedFabClasses.icon})` as const]: { justifyContent: 'flex-start' },
+    [`& > .${extendedFabClasses.icon}` as const]: {
       alignItems: 'center',
       justifyContent: 'center',
       fontSize: 'var(--_icon)',
       lineHeight: 1,
     },
-    '& [data-md3-extended-fab-label]': {
+    [`& .${extendedFabClasses.label}` as const]: {
       display: 'block',
+      fontFamily: componentValue([extendedFabTokens.labelFontFamily], 'inherit'),
+      fontSize: componentValue([extendedFabTokens.labelFontSize], 'inherit'),
+      lineHeight: componentValue([extendedFabTokens.labelLineHeight], 'inherit'),
+      fontWeight: componentValue([extendedFabTokens.labelFontWeight], 'inherit'),
+      letterSpacing: componentValue([extendedFabTokens.labelLetterSpacing], 'inherit'),
       opacity: 1,
       transition: `opacity ${motion('effects')}`,
     },
-    '&[data-extended="false"]': {
-      'inlineSize': 'var(--_height)',
-      'paddingInline': 'calc((var(--_height) - var(--_icon)) / 2)',
-      'gap': 0,
-      '& [data-md3-extended-fab-label]': { opacity: 0 },
+    [`&.${extendedFabClasses.collapsed}` as const]: {
+      inlineSize: 'var(--_height)',
+      paddingInline: componentValue(
+        [extendedFabTokens.collapsedPaddingInline, extendedFabTokens.paddingInline],
+        'calc((var(--_height) - var(--_icon)) / 2)',
+      ),
+      gap: componentValue([extendedFabTokens.collapsedContentGap, extendedFabTokens.contentGap], '0px'),
+      [`& .${extendedFabClasses.label}` as const]: { opacity: 0 },
     },
     '@media (prefers-reduced-motion: reduce)': {
-      '& [data-md3-extended-fab-label]': { transition: 'none' },
+      [`& .${extendedFabClasses.label}` as const]: { transition: 'none' },
     },
   },
 } satisfies StyleObject;

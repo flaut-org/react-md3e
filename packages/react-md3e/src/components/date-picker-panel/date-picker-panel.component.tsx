@@ -26,7 +26,7 @@ import type {
 } from '../date-entry/date-entry.types';
 import type { TextFieldProps } from '../text-field';
 import type { DatePickerPresentationProps } from '../date-picker/date-picker.types';
-import type { DatePickerPanelOwnerState } from './date-picker-panel-slots.types';
+import type { DatePickerPanelOwnerState, DatePickerPanelPresentation } from './date-picker-panel-slots.types';
 import {
   mergePickerNativeProps,
   pickerAccessibleName,
@@ -34,7 +34,6 @@ import {
   pickerSlotAlias,
 } from './date-picker-panel-slots';
 import { DatePickerPanelContent } from './date-picker-panel-content/date-picker-panel-content.component';
-import { datePickerPanel } from './date-picker-panel.styles';
 
 type Dates = readonly (Temporal.PlainDate | null)[];
 
@@ -60,6 +59,7 @@ export interface DatePickerPanelProps extends DatePickerPresentationProps {
   readonly endLabel?: ReactNode;
   readonly startName?: string | undefined;
   readonly endName?: string | undefined;
+  readonly presentation: DatePickerPanelPresentation;
 }
 
 export function DatePickerPanel({
@@ -94,6 +94,7 @@ export function DatePickerPanel({
   reduceAnimations,
   slots = {},
   slotProps = {},
+  presentation,
 }: DatePickerPanelProps) {
   const weekNumbers = Boolean(range ? rangeCalendarProps?.displayWeekNumber : calendarProps?.displayWeekNumber);
   const calendarWidth = weekNumbers ? 408 : 360;
@@ -254,6 +255,7 @@ export function DatePickerPanel({
       localeText={localeText}
       startLabel={startLabel}
       endLabel={endLabel}
+      {...(presentation ? { presentation } : {})}
     />
   );
   const trigger = (
@@ -264,7 +266,7 @@ export function DatePickerPanel({
       slotProps={{
         root: {
           ...pickerAccessibleName(
-            openButtonProps ?? {},
+            mergeSlotProps<'button'>({ className: presentation?.openPickerButton }, openButtonProps),
             openButtonProps?.['aria-label'] ??
               `${range ? text.chooseRange : text.chooseDate}${state.value.some(Boolean) ? `, ${state.value.map((day) => (day ? headlineFormat.format(day) : '')).join(' – ')}` : ''}`,
           ),
@@ -293,7 +295,7 @@ export function DatePickerPanel({
       <SlotElement
         elementType={slots.openPickerIcon ?? 'svg'}
         nativeProps={{
-          ...openIconProps,
+          ...mergeSlotProps<'svg'>({ className: presentation?.openPickerIcon }, openIconProps),
           ...(openIconProps?.tabIndex !== undefined ? { tabIndex: -1 } : {}),
           ...(openIconProps?.focusable !== undefined ? { focusable: false } : {}),
           'viewBox': openIconProps?.viewBox ?? '0 0 24 24',
@@ -308,7 +310,23 @@ export function DatePickerPanel({
     </IconButton>
   );
   const paperProps = {
-    ...mergeSlotProps<'div'>({ className: datePickerPanel }, paper.props),
+    ...mergeSlotProps<'div'>(
+      {
+        className: [
+          presentation.panel,
+          presentation.layout,
+          modal ? presentation.mobilePaper : presentation.desktopPaper,
+          modal ? presentation.modal : presentation.docked,
+          mode === 'calendar' ? presentation.calendarMode : presentation.inputMode,
+          fullscreen ? presentation.fullScreen : '',
+          weekNumbers ? presentation.weekNumbers : '',
+          reduceAnimations ? presentation.reduceAnimations : '',
+        ]
+          .filter(Boolean)
+          .join(' '),
+      },
+      paper.props,
+    ),
     'id': id,
     'dir': paper.props.dir ?? rootProps.dir,
     'data-picker-range': range,
@@ -335,7 +353,10 @@ export function DatePickerPanel({
         ...(paper.component ? { paper: paper.component } : {}),
       }}
       slotProps={{
-        positioner: { ...popperProps, dir: popperProps?.dir ?? rootProps.dir },
+        positioner: {
+          ...mergeSlotProps<'div'>({ className: presentation?.popper }, popperProps),
+          dir: popperProps?.dir ?? rootProps.dir,
+        },
         paper: {
           ...pickerAccessibleName(paperProps, range ? text.selectRange : text.selectDate),
         },
@@ -356,6 +377,17 @@ export function DatePickerPanel({
   return (
     <>
       <DateEntry
+        {...(presentation
+          ? {
+              presentation: {
+                root: `${presentation.root} ${presentation.field}`,
+                textField: presentation.textField,
+                clearButton: presentation.clearButton,
+                clearIcon: presentation.clearIcon,
+                fullWidth: presentation.fullWidth,
+              },
+            }
+          : {})}
         resetKey={state.epoch}
         values={state.current}
         rules={stableRules}
@@ -415,7 +447,7 @@ export function DatePickerPanel({
             ...(paper.component ? { paper: paper.component } : {}),
           }}
           slotProps={{
-            ...(dialogProps ? { root: dialogProps } : {}),
+            root: mergeSlotProps<'div'>({ className: presentation?.dialog }, dialogProps),
             paper: {
               ...paperProps,
               'aria-labelledby':

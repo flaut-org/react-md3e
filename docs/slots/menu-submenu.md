@@ -102,3 +102,76 @@ parity is introduced. Source types and focused browser checks are colocated unde
 Dated pre-test invariants, retained harness/oracle investigations and executed verification live in
 `test-results/ui-review/all-slots-2026-12-02/menu-submenu/`. Fresh CSS extraction, built-package/RSC
 hydration, intermediate motion, other engines and independent QA require parent integration evidence.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, physical DOM inheritance
+and ordinary-class override guarantee. Import `menuSubmenuClasses`, `MenuSubmenuClassKey`,
+`menuSubmenuTokens` and `MenuSubmenuTokenKey` from `/menu` or the package root.
+
+| Key                 | Stable class                         | Target and purpose                                                                               |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `root`              | `md3e-MenuSubmenu-root`              | Child Base UI portal div; not a wrapper around the trigger.                                      |
+| `backdrop`          | `md3e-MenuSubmenu-backdrop`          | Optional pointer-transparent backdrop.                                                           |
+| `positioner`        | `md3e-MenuSubmenu-positioner`        | Child anchor/collision positioner.                                                               |
+| `paper`             | `md3e-MenuSubmenu-paper`             | Combined child popup/menu surface.                                                               |
+| `list`              | `md3e-MenuSubmenu-list`              | The same native element as paper.                                                                |
+| `trigger`           | `md3e-MenuSubmenu-trigger`           | Actual Base UI submenu-trigger menuitem or native replacement.                                   |
+| `content`           | `md3e-MenuSubmenu-content`           | Existing compensated row-body span/replacement.                                                  |
+| `leadingIcon`       | `md3e-MenuSubmenu-leadingIcon`       | Existing decorative wrapper when leading content is supplied.                                    |
+| `label`             | `md3e-MenuSubmenu-label`             | Primary label span/replacement, retaining its accessible-name ID.                                |
+| `trailing`          | `md3e-MenuSubmenu-trailing`          | Existing decorative arrow wrapper/replacement.                                                   |
+| `arrow`             | `md3e-MenuSubmenu-arrow`             | Existing hidden, nonfocusable direction-chevron SVG/replacement.                                 |
+| `text`              | `md3e-MenuSubmenu-text`              | Existing text-layout wrapper; styling-only, not a replacement slot.                              |
+| `labelContainer`    | `md3e-MenuSubmenu-labelContainer`    | Existing primary-text wrapper; owns coupled label typography. Styling-only.                      |
+| `trailingContainer` | `md3e-MenuSubmenu-trailingContainer` | Existing end-content wrapper; styling-only.                                                      |
+| `disabled`          | `md3e-MenuSubmenu-disabled`          | Trigger when Base UI's live effective disabled state is true, including inherited Menu disabled. |
+
+Popup nodes also retain Menu's semantic presentation classes. `menuTokens` own popup size, surface,
+shape, spacing, backdrop and elevation; `menuGroupTokens` / `menuRadioGroupTokens` own grouped parts.
+MenuSubmenu tokens own the independent trigger/arrow skin, not a duplicate popup design system.
+
+| Key                        | CSS custom property                                  | Target, state or fallback                                                                                                                    |
+| -------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `minHeight`                | `--md-comp-menu-submenu-min-height`                  | Trigger minimum height; inherited Menu default 48px, fine-pointer densities -1/-2/-3 44/40/36px, coarse pointers 48px. Wrapping may grow it. |
+| `gap`                      | `--md-comp-menu-submenu-gap`                         | Coupled trigger/body spacing, 12px.                                                                                                          |
+| `paddingBlock`             | `--md-comp-menu-submenu-padding-block`               | Trigger block inset, 8px.                                                                                                                    |
+| `paddingInline`            | `--md-comp-menu-submenu-padding-inline`              | Trigger inline inset, 16px.                                                                                                                  |
+| `containerShape`           | `--md-comp-menu-submenu-container-shape`             | All trigger corners; default inner 4px, outer first/last corners follow Menu/group geometry.                                                 |
+| `containerColor`           | `--md-comp-menu-submenu-container-color`             | Trigger background, transparent.                                                                                                             |
+| `disabledContainerColor`   | `--md-comp-menu-submenu-disabled-container-color`    | Disabled background, then general background, then transparent.                                                                              |
+| `labelColor`               | `--md-comp-menu-submenu-label-color`                 | Primary label color, inherited Menu label color.                                                                                             |
+| `iconColor`                | `--md-comp-menu-submenu-icon-color`                  | Leading icon color, inherited Menu icon color.                                                                                               |
+| `trailingColor`            | `--md-comp-menu-submenu-trailing-color`              | Arrow wrapper color, inherited Menu supporting color.                                                                                        |
+| `disabledLabelColor`       | `--md-comp-menu-submenu-disabled-label-color`        | Disabled label, then general label color, then 38% Menu disabled color.                                                                      |
+| `disabledIconColor`        | `--md-comp-menu-submenu-disabled-icon-color`         | Disabled icon, then general icon color, then 38% Menu disabled color.                                                                        |
+| `disabledTrailingColor`    | `--md-comp-menu-submenu-disabled-trailing-color`     | Disabled arrow wrapper, then general trailing color, then 38% Menu disabled color.                                                           |
+| `fontFamily`               | `--md-comp-menu-submenu-font-family`                 | Coupled trigger/label/trailing typography; labelLarge family.                                                                                |
+| `fontSize`                 | `--md-comp-menu-submenu-font-size`                   | Coupled typography; labelLarge 14px.                                                                                                         |
+| `lineHeight`               | `--md-comp-menu-submenu-line-height`                 | Coupled typography; labelLarge 20px.                                                                                                         |
+| `fontWeight`               | `--md-comp-menu-submenu-font-weight`                 | Coupled typography; labelLarge weight 500.                                                                                                   |
+| `letterSpacing`            | `--md-comp-menu-submenu-letter-spacing`              | Coupled typography; labelLarge tracking.                                                                                                     |
+| `iconSize`                 | `--md-comp-menu-submenu-icon-size`                   | Leading wrapper size/font-size, 20px; also the general fallback for arrow size.                                                              |
+| `arrowSize`                | `--md-comp-menu-submenu-arrow-size`                  | Arrow inline/block size, then general iconSize, then 20px.                                                                                   |
+| `arrowColor`               | `--md-comp-menu-submenu-arrow-color`                 | SVG fill, then currentColor from the trailing wrapper, including disabled color.                                                             |
+| `openStateLayerColor`      | `--md-comp-menu-submenu-open-state-layer-color`      | Open trigger gradient color, inherited Menu state-layer color.                                                                               |
+| `openStateLayerOpacity`    | `--md-comp-menu-submenu-open-state-layer-opacity`    | Open gradient opacity, a percentage value; 8%.                                                                                               |
+| `hoverStateLayerOpacity`   | `--md-comp-menu-submenu-hover-state-layer-opacity`   | Highlight/hover pseudo-layer opacity, number 0.08. Disabled suppresses it.                                                                   |
+| `pressedStateLayerOpacity` | `--md-comp-menu-submenu-pressed-state-layer-opacity` | Pressed pseudo-layer opacity, number 0.1; existing ripple-ink suppression retained.                                                          |
+| `focusRingColor`           | `--md-comp-menu-submenu-focus-ring-color`            | Focus outline color, secondary; Highlight in forced colors.                                                                                  |
+| `focusRingWidth`           | `--md-comp-menu-submenu-focus-ring-width`            | Focus outline width, 3px.                                                                                                                    |
+| `focusRingOffset`          | `--md-comp-menu-submenu-focus-ring-offset`           | Focus outline inset, -3px.                                                                                                                   |
+
+Declare trigger tokens on `slotProps.trigger` or a physical ancestor. A trigger is not the physical
+ancestor of its portaled child: trigger-local Menu or MenuSubmenu tokens are not copied into the
+popup. Put shared tokens on a theme/container ancestor, or popup controls on root/paper/list slots.
+Library CSS only reads public properties; it declares no public override defaults. General controls
+remain effective in disabled/open states and specific disabled controls take priority. An explicit
+`arrowColor` controls the SVG fill in every state; omit it to follow enabled/disabled trailing colors.
+
+Browser focus/hover, Base UI open/highlight/disabled attributes and reduced motion remain CSS inputs;
+no styling state is mirrored. The existing controller-owned ripple-ink presence predicate only avoids
+a duplicate pressed layer, and projected consumer SVG/image sizing is not a public structural API.
+<!-- customization-contract:end -->

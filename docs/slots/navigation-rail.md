@@ -76,3 +76,83 @@ Focused source types, SSR and ref/handler/trigger/owner-state/direction checks e
 slot contract. Actual browser geometry/images, intermediate normal/reduced motion, keyboard/touch,
 selection/open/focus lifecycles, CSS extraction, production Next hydration/RSC distribution and
 independent QA are aggregate parent checks, not claims established by source SSR.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+Import readonly `navigationRailClasses` / `NavigationRailClassKey` and
+`navigationRailTokens` / `NavigationRailTokenKey` from `/navigation-rail` or the package root.
+The [customization contract](../customization.md) defines the `md3e` layer and ordinary-class
+override guarantee. Classes merge onto existing native elements, including replacements; no extra
+wrapper, style observer, or styling state is introduced.
+
+| Key                                                 | Stable class                            | Target and purpose                                                               |
+| --------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------- |
+| `root`                                              | `md3e-NavigationRail-root`              | Named landmark; own role and family/presentation data markers remain protected.  |
+| `header`                                            | `md3e-NavigationRail-header`            | Existing optional header wrapper; rendered only when header content is supplied. |
+| `items`                                             | `md3e-NavigationRail-items`             | Existing destination layout wrapper.                                             |
+| `footer`                                            | `md3e-NavigationRail-footer`            | Existing optional footer wrapper; rendered only when footer content is supplied. |
+| `portal`                                            | `md3e-NavigationRail-portal`            | Existing Base UI portal host in modal mode.                                      |
+| `backdrop`                                          | `md3e-NavigationRail-backdrop`          | Existing Base UI modal scrim, with the familiar MUI name.                        |
+| `viewport`                                          | `md3e-NavigationRail-viewport`          | Existing Base UI clipping/placement viewport in modal mode.                      |
+| `paper`                                             | `md3e-NavigationRail-paper`             | Existing Base UI Popup/dialog in modal mode, with the familiar MUI surface name. |
+| `content`                                           | `md3e-NavigationRail-content`           | Existing Base UI Content wrapper around the landmark in modal mode.              |
+| `trigger`                                           | `md3e-NavigationRail-trigger`           | Actual modal trigger button, including a registered library Button replacement.  |
+| `standard`, `modal`                                 | `md3e-NavigationRail-<key>`             | Corresponding `variant` on the native root.                                      |
+| `expressive`, `baseline`                            | `md3e-NavigationRail-<key>`             | Corresponding `appearance` on the native root.                                   |
+| `expanded`, `collapsed`                             | `md3e-NavigationRail-<key>`             | Resolved expansion on the root; modal is always expanded.                        |
+| `hideWhenCollapsed`                                 | `md3e-NavigationRail-hideWhenCollapsed` | Root when that own configuration is enabled, regardless of expansion.            |
+| `alignmentStart`, `alignmentCenter`, `alignmentEnd` | `md3e-NavigationRail-<key>`             | Corresponding destination alignment on the root.                                 |
+| `indicatorContent`, `indicatorFullWidth`            | `md3e-NavigationRail-<key>`             | Corresponding indicator layout on the root.                                      |
+
+### Component tokens
+
+Keys below are exported by `navigationRailTokens`. Their literal CSS names are
+`--md-comp-navigation-rail-` followed by the kebab-case key. Every control is a `var()` read with
+the existing default, never a public default declaration on a root or descendant.
+
+| Key                                                              | Consumer and exact default                                                                                                                              |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `containerColor`                                                 | Standard root surface; legacy `--md-navigation-rail-container-color`, then `surface`. Also the general fallback for modal surfaces.                     |
+| `color`                                                          | Root inherited foreground, `onSurfaceVariant`; modal paper uses it after `modalColor`. Destinations own their own skin.                                 |
+| `collapsedWidth`                                                 | Collapsed inline/minimum width, `96px` expressive or `80px` baseline.                                                                                   |
+| `expandedWidth`                                                  | Expanded intrinsic width; legacy `--md-navigation-rail-expanded-width`, then `max-content`.                                                             |
+| `expandedMinWidth`, `expandedMaxWidth`                           | Expanded bounds, `220px` / `360px`, clamped to the parent inline size or the modal viewport minus its gutter.                                           |
+| `paddingBlockStart`                                              | Root top padding, `44px` expressive or `4px` baseline.                                                                                                  |
+| `paddingBlockEnd`                                                | Root bottom padding, `8px` expressive, `4px` baseline, or `max(8px, env(safe-area-inset-bottom, 0px))` modal.                                           |
+| `itemsGap`                                                       | Destination layout gap, `4px` collapsed/baseline or `0px` expanded.                                                                                     |
+| `itemMinHeight`                                                  | Destination contextual minimum height, `64px` collapsed or `56px` expanded/baseline; the native 48px interaction floor remains.                         |
+| `itemPaddingBlockStart`, `itemPaddingBlockEnd`                   | Contextual row padding, `6px` / `6px` collapsed, `0px` / `0px` expanded, `0px` / `4px` baseline.                                                        |
+| `itemInset`                                                      | Coupled outer inset, `20px` expressive or `12px` baseline. Expressive expansion transfers it from target padding to margin, preserving the icon anchor. |
+| `indicatorMinWidth`, `indicatorHeight`, `indicatorPaddingInline` | Contextual pill size/padding, `56px`, `32px` (`56px` expanded), `16px`. Stacked-label width shares the minimum pill width.                              |
+| `stackedLabelGap`, `inlineLabelGap`                              | Visible label arrangement gap, `4px` stacked / `8px` expanded inline. Hidden arrangements retain zero gap.                                              |
+| `selectedLabelColor`                                             | Contextual selected text, `secondary` collapsed, `onSecondaryContainer` expanded, `onSurface` baseline.                                                 |
+| `selectedIconColor`, `stateLayerColor`                           | Contextual active icon/state-layer color, `onSecondaryContainer`.                                                                                       |
+| `baselineSelectedLabelFontWeight`                                | Selected baseline stacked-label weight, `700`. Item public typography controls take precedence.                                                         |
+| `headerGap`, `headerPaddingInline`, `headerMarginBlockEnd`       | Header spacing, `8px`, `20px` (`12px` baseline), `40px` (`8px` baseline).                                                                               |
+| `headerIconButtonInset`                                          | Direct header IconButton logical-start inset, `4px`.                                                                                                    |
+| `headerFabElevation`, `headerFabHoverElevation`                  | Contextual header FAB shadows, `none` / level-1 shadow. FAB public elevation controls win.                                                              |
+| `footerPaddingInline`, `footerMarginBlockStart`                  | Footer spacing, `20px` / `8px`.                                                                                                                         |
+| `badgeGap`                                                       | Expanded inline badge spacing, `8px`.                                                                                                                   |
+| `modalContainerColor`, `modalColor`                              | Modal paper surface/foreground, after general surface/color controls: `surfaceContainer` / `onSurface`. Modal root surface shares the surface fallback. |
+| `modalShape`, `modalElevation`                                   | Inward paper corners / box shadow, `--md-sys-shape-corner-large` (`16px`) / level-2 shadow.                                                             |
+| `modalViewportGap`                                               | Space retained beside modal paper, `56px`.                                                                                                              |
+| `modalZIndex`, `modalBackdropColor`                              | Modal portal stacking / scrim, `1200` / `scrim` mixed at 32% with transparent.                                                                          |
+
+Root/ancestor tokens affect the root and its actual descendants. Modal paper/portal/backdrop controls
+must be on their own slot or a **physical ancestor of that slot**, such as the portal/theme container;
+a token on the inner navigation root cannot inherit upward into its paper or scrim. Expanded width
+controls belong on the paper or its ancestor in modal mode. The legacy width/color names remain
+fallbacks, below the new public controls. No computed style is read or copied across the portal.
+
+NavigationItem's public controls precede Rail's private contextual defaults. Expanded inline labels
+use the labelLarge typography context; baseline selected weight uses its selected-label context.
+The library uses Item's stable root/label/bottomLabel/badge classes for the existing layout and
+keeps the owned inner clipping span private. Forced colors retains Canvas/CanvasText and removes
+decorative paper/FAB shadows. Reduced motion, logical RTL reveal, expansion phases, selection and
+modal focus/dismissal remain unchanged.
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+<!-- customization-contract:end -->

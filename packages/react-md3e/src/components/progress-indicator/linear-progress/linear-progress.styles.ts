@@ -5,13 +5,18 @@
 import { css } from '@linaria/core';
 import { linearWaveMask } from '../progress-geometry';
 import type { StyleObject } from '../../../styles/style-object.types';
+import { progressIndicatorClasses } from '../progress-indicator.classes';
+
+type LinearWaveSelector =
+  `&.${typeof progressIndicatorClasses.wavy}.${typeof progressIndicatorClasses.thickness4 | typeof progressIndicatorClasses.thickness8}.${typeof progressIndicatorClasses.determinate | typeof progressIndicatorClasses.indeterminate}.${typeof progressIndicatorClasses.waveActive} :is(.${typeof progressIndicatorClasses.bar1}, .${typeof progressIndicatorClasses.bar2})`;
 
 const waves = Object.fromEntries(
   ([4, 8] as const).flatMap((thickness) =>
     [false, true].flatMap((indeterminate) => {
       const wavelength = indeterminate ? 20 : 40;
       const name = `md3-linear-wave-${wavelength}`;
-      const selector = `&[data-appearance='wavy'][data-thickness='${thickness}'][data-indeterminate='${indeterminate}'][data-wave='true'] [data-md3-progress-active]`;
+      const selector =
+        `&.${progressIndicatorClasses.wavy}.${progressIndicatorClasses[thickness === 8 ? 'thickness8' : 'thickness4']}.${progressIndicatorClasses[indeterminate ? 'indeterminate' : 'determinate']}.${progressIndicatorClasses.waveActive} :is(.${progressIndicatorClasses.bar1}, .${progressIndicatorClasses.bar2})` as const;
 
       return [
         [
@@ -30,7 +35,7 @@ const waves = Object.fromEntries(
     }),
   ),
 ) as Record<
-  `&${string}`,
+  LinearWaveSelector,
   {
     maskImage: string;
     maskSize: string;
@@ -72,26 +77,34 @@ const root = {
   'blockSize': '100%',
   'overflow': 'visible',
   'transformOrigin': 'center',
-  '& rect': { y: 'calc(50% - var(--_progress-thickness) / 2)', height: 'var(--_progress-thickness)' },
-  '& [data-md3-progress-active]': { x: 0, width: 'calc(var(--_progress) * 1%)' },
-  '& [data-md3-progress-track]': {
+  [`& :is(.${progressIndicatorClasses.track}, .${progressIndicatorClasses.bar1}, .${progressIndicatorClasses.bar2})` as const]:
+    {
+      y: 'calc(50% - var(--_progress-thickness) / 2)',
+      height: 'var(--_progress-thickness)',
+    },
+  [`& :is(.${progressIndicatorClasses.bar1}, .${progressIndicatorClasses.bar2})` as const]: {
+    x: 0,
+    width: 'calc(var(--_progress) * 1%)',
+  },
+  [`& .${progressIndicatorClasses.track}` as const]: {
     x: 'calc(var(--_progress) * 1% + 4px)',
     width: 'max(0px, calc((100 - var(--_progress)) * 1% - 4px))',
   },
-  "&[data-indeterminate='true']": {
+  [`&.${progressIndicatorClasses.indeterminate}` as const]: {
     overflow: 'hidden',
     animation:
       'md3-linear-first 2100ms cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite, md3-linear-second 2100ms cubic-bezier(0.165, 0.84, 0.44, 1) -950ms infinite',
   },
-  "&[data-indeterminate='true'] [data-md3-progress-active]": {
-    x: `var(${firstTail})`,
-    width: `calc(var(${firstHead}) - var(${firstTail}))`,
-  },
-  "&[data-indeterminate='true'] [data-md3-progress-secondary]": {
+  [`&.${progressIndicatorClasses.indeterminate} :is(.${progressIndicatorClasses.bar1}, .${progressIndicatorClasses.bar2})` as const]:
+    {
+      x: `var(${firstTail})`,
+      width: `calc(var(${firstHead}) - var(${firstTail}))`,
+    },
+  [`&.${progressIndicatorClasses.indeterminate} .${progressIndicatorClasses.bar2}` as const]: {
     x: `var(${secondTail})`,
     width: `calc(var(${secondHead}) - var(${secondTail}))`,
   },
-  "&[data-indeterminate='true'] [data-md3-progress-track]": {
+  [`&.${progressIndicatorClasses.indeterminate} .${progressIndicatorClasses.track}` as const]: {
     x: 0,
     width: '100%',
     maskImage: `${cutout(firstTail, firstHead)}, ${cutout(secondTail, secondHead)}`,
@@ -110,7 +123,7 @@ const root = {
   '@keyframes md3-linear-wave-40': { to: { maskPosition: '40px 50%' } },
   '@keyframes md3-linear-wave-20': { to: { maskPosition: '20px 50%' } },
   '@media (prefers-reduced-motion: reduce)': {
-    "&[data-indeterminate='true']": { animation: 'none' },
+    [`&.${progressIndicatorClasses.indeterminate}` as const]: { animation: 'none' },
   },
 } satisfies StyleObject;
 

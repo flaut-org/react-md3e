@@ -4,6 +4,7 @@ import { ThemeProvider } from '../../../../theme/theme-provider/theme-provider.c
 import { Surface } from '../../../surface/surface.component';
 import { Menu } from '../../menu.component';
 import { MenuItem } from '../menu-item.component';
+import { menuItemTokens } from '../menu-item.tokens';
 import { MenuCheckboxItem } from '../../menu-checkbox-item/menu-checkbox-item.component';
 import { MenuRadioGroup } from '../../menu-radio-group/menu-radio-group.component';
 import { MenuRadioItem } from '../../menu-radio-item/menu-radio-item.component';
@@ -102,7 +103,12 @@ function Fixture() {
             },
             content: { 'ref': refs.content, 'className': 'custom-content', 'data-md3-menu-item-body': 'incorrect' },
             leadingIcon: { 'ref': refs.leadingIcon, 'data-testid': 'item-leading', 'aria-hidden': false },
-            label: { 'id': 'alpha-label', 'ref': refs.label, 'data-testid': 'item-label' },
+            label: {
+              'id': 'alpha-label',
+              'ref': refs.label,
+              'data-testid': 'item-label',
+              'className': 'custom-item-label',
+            },
             supportingText: {
               'id': 'alpha-description',
               'ref': refs.supportingText,
@@ -142,6 +148,76 @@ function Fixture() {
           Navigate command
         </MenuItem>
         <MenuItem slotProps={{ root: { 'data-testid': 'default-item' } }}>Default command</MenuItem>
+      </Menu>
+      <Menu
+        trigger={<button type="button">Token item commands</button>}
+        modal={false}
+        variant="vibrant"
+        slotProps={{
+          trigger: { style: { [menuItemTokens.iconSize]: '3px' } },
+          root: {
+            style: {
+              [menuItemTokens.minHeight]: '62px',
+              [menuItemTokens.gap]: '17px',
+              [menuItemTokens.paddingBlock]: '11px',
+              [menuItemTokens.paddingInline]: '19px',
+              [menuItemTokens.containerShape]: '22px',
+              [menuItemTokens.containerColor]: 'rgb(20, 40, 60)',
+              [menuItemTokens.labelColor]: 'rgb(60, 80, 100)',
+              [menuItemTokens.iconColor]: 'rgb(70, 90, 110)',
+              [menuItemTokens.supportingTextColor]: 'rgb(80, 100, 120)',
+              [menuItemTokens.trailingColor]: 'rgb(90, 110, 130)',
+              [menuItemTokens.fontSize]: '17px',
+              [menuItemTokens.lineHeight]: '23px',
+              [menuItemTokens.supportingTextFontSize]: '13px',
+              [menuItemTokens.supportingTextLineHeight]: '18px',
+            },
+          },
+          paper: { 'aria-label': 'Token item commands' },
+        }}
+      >
+        <MenuItem leading="☆" trailing="⌘G" supportingText="General description">
+          General command
+        </MenuItem>
+        <MenuItem selected leading="☆" trailing="⌘S" supportingText="Selected description">
+          General selected command
+        </MenuItem>
+        <MenuItem
+          selected
+          leading="☆"
+          trailing="⌘P"
+          supportingText="Specific description"
+          slotProps={{
+            root: {
+              style: {
+                [menuItemTokens.selectedContainerColor]: 'rgb(30, 50, 70)',
+                [menuItemTokens.selectedLabelColor]: 'rgb(100, 120, 140)',
+                [menuItemTokens.selectedContainerShape]: '26px',
+              },
+            },
+          }}
+        >
+          Specific selected command
+        </MenuItem>
+        <MenuItem
+          selected
+          disabled
+          leading="☆"
+          trailing="⌘D"
+          supportingText="Disabled description"
+          slotProps={{
+            root: {
+              style: {
+                [menuItemTokens.selectedContainerColor]: 'rgb(30, 50, 70)',
+                [menuItemTokens.selectedLabelColor]: 'rgb(100, 120, 140)',
+                [menuItemTokens.disabledContainerColor]: 'rgb(40, 60, 80)',
+                [menuItemTokens.disabledLabelColor]: 'rgb(110, 130, 150)',
+              },
+            },
+          }}
+        >
+          Disabled selected command
+        </MenuItem>
       </Menu>
       <Menu
         trigger={<button type="button">Selection adapter commands</button>}

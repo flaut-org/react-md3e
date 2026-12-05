@@ -6,6 +6,7 @@ import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { ChipControl } from '../chip-control/chip-control.component';
 import { ChipDelete, deleteChip } from '../chip-delete/chip-delete.component';
 import { ChipContent } from '../chip-content/chip-content.component';
+import { chipClasses } from '../chip.classes';
 import { chipAction } from '../chip.styles';
 import { chipOwnerState, renderChipRoot } from '../chip-root-props';
 import type { ChipProps } from '../chip.types';
@@ -43,7 +44,7 @@ export function ChipInteractive(props: ChipProps) {
       <ChipControl
         {...mergeSlotProps<'button'>(
           {
-            className: chipAction,
+            className: `${chipAction} ${chipClasses.action}`,
             onKeyDown(event) {
               if (
                 !event.defaultPrevented &&

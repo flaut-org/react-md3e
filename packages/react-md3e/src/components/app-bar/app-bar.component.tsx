@@ -1,6 +1,7 @@
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { appBarClasses } from './app-bar.classes';
 import {
   appBarRoot,
   appBarRow,
@@ -26,6 +27,26 @@ const subtitles = {
   mediumFlexible: appBarMediumSubtitle,
   largeFlexible: appBarLargeSubtitle,
 };
+const variantClasses = {
+  small: appBarClasses.small,
+  search: appBarClasses.searchVariant,
+  mediumFlexible: appBarClasses.mediumFlexible,
+  largeFlexible: appBarClasses.largeFlexible,
+} as const;
+const positionClasses = {
+  fixed: appBarClasses.positionFixed,
+  absolute: appBarClasses.positionAbsolute,
+  sticky: appBarClasses.positionSticky,
+  static: appBarClasses.positionStatic,
+  relative: appBarClasses.positionRelative,
+} as const;
+const titleAlignClasses = { start: appBarClasses.titleAlignStart, center: appBarClasses.titleAlignCenter } as const;
+const scrollClasses = {
+  none: appBarClasses.scrollNone,
+  pinned: appBarClasses.scrollPinned,
+  enterAlways: appBarClasses.scrollEnterAlways,
+  exitUntilCollapsed: appBarClasses.scrollExitUntilCollapsed,
+} as const;
 
 /** Server-compatible app-bar layout. Actions may contain independent client components. */
 export function AppBar({
@@ -62,9 +83,23 @@ export function AppBar({
     ...(scrollTarget !== undefined ? { scrollTarget } : {}),
     hasSubtitle,
   };
-  const rootProps = mergeSlotProps<'header'>({ className: appBarRoot }, resolveSlotProps(slotProps?.root, ownerState));
+  const positionClass = positionClasses[position];
+  const scrollClass = scrollClasses[behavior];
+  const alignClass = titleAlignClasses[titleAlign];
+  const rootClass = [
+    appBarRoot,
+    appBarClasses.root,
+    variantClasses[variant],
+    positionClass,
+    scrollClass,
+    alignClass,
+    hasSubtitle ? appBarClasses.hasSubtitle : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const rootProps = mergeSlotProps<'header'>({ className: rootClass }, resolveSlotProps(slotProps?.root, ownerState));
   const label = isSearch ? null : (
-    <div className={appBarLabel} data-md3-app-bar-label="">
+    <div className={`${appBarLabel} ${appBarClasses.label}`} data-md3-app-bar-label="">
       {children ?? (
         <>
           {title != null &&
@@ -72,7 +107,7 @@ export function AppBar({
               slots?.title ?? 'div',
               {
                 ...mergeSlotProps<'div'>(
-                  { className: titles[titleVariant] },
+                  { className: `${titles[titleVariant]} ${appBarClasses.title}` },
                   resolveSlotProps(slotProps?.title, ownerState),
                 ),
                 'data-md3-app-bar-title': '',
@@ -84,7 +119,7 @@ export function AppBar({
               slots?.subtitle ?? 'div',
               {
                 ...mergeSlotProps<'div'>(
-                  { className: subtitles[titleVariant] },
+                  { className: `${subtitles[titleVariant]} ${appBarClasses.subtitle}` },
                   resolveSlotProps(slotProps?.subtitle, ownerState),
                 ),
                 'data-md3-app-bar-subtitle': '',
@@ -108,13 +143,13 @@ export function AppBar({
       'data-scroll-behavior': behavior,
       'data-has-subtitle': hasSubtitle,
     },
-    <div className={appBarContent} data-md3-app-bar-content="">
-      <div className={appBarRow} data-md3-app-bar-row="">
+    <div className={`${appBarContent} ${appBarClasses.content}`} data-md3-app-bar-content="">
+      <div className={`${appBarRow} ${appBarClasses.row}`} data-md3-app-bar-row="">
         {createSlotElement(
           slots?.navigationIcon ?? 'div',
           {
             ...mergeSlotProps<'div'>(
-              { className: appBarNavigation },
+              { className: `${appBarNavigation} ${appBarClasses.navigationIcon}` },
               resolveSlotProps(slotProps?.navigationIcon, ownerState),
             ),
             'data-md3-app-bar-navigation': '',
@@ -122,7 +157,11 @@ export function AppBar({
           navigationIcon,
         )}
         {isSearch ? (
-          <div className={appBarSearch} data-md3-app-bar-search="" data-title-align={titleAlign}>
+          <div
+            className={`${appBarSearch} ${appBarClasses.search} ${alignClass}`}
+            data-md3-app-bar-search=""
+            data-title-align={titleAlign}
+          >
             {children}
           </div>
         ) : (
@@ -131,7 +170,10 @@ export function AppBar({
         {createSlotElement(
           slots?.actions ?? 'div',
           {
-            ...mergeSlotProps<'div'>({ className: appBarActions }, resolveSlotProps(slotProps?.actions, ownerState)),
+            ...mergeSlotProps<'div'>(
+              { className: `${appBarActions} ${appBarClasses.actions}` },
+              resolveSlotProps(slotProps?.actions, ownerState),
+            ),
             'data-md3-app-bar-actions': '',
           },
           actions,
@@ -144,7 +186,7 @@ export function AppBar({
 
   return (
     <div
-      className={appBarScrollFrame}
+      className={`${appBarScrollFrame} ${appBarClasses.scrollFrame} ${positionClass} ${scrollClass}`}
       data-md3-app-bar-scroll-frame=""
       data-position={position}
       data-scroll-behavior={behavior}

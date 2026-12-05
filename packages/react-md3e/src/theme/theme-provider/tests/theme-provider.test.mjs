@@ -2,13 +2,104 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ThemeProvider } from '@flaut-travel/react-md3e/theme-provider';
+import { ThemeProvider, themeProviderClasses, themeProviderTokens } from '@flaut-travel/react-md3e/theme-provider';
 import { createTheme } from '@flaut-travel/react-md3e/theme';
 
 const { createSlotElement, registerSlotComponent, renderSlotElement } = await import(
   new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
 );
 const render = (props) => renderToStaticMarkup(createElement(ThemeProvider, props, 'Scope content'));
+const classesOf = (html) => html.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
+
+test('TP-CSS-01 native and forwarding scopes merge exactly the selected semantic scheme without wrappers', () => {
+  const ForwardingRoot = (props) => createElement('article', { ...props, 'data-forwarded': '' });
+  const schemeClasses = [
+    themeProviderClasses.light,
+    themeProviderClasses.dark,
+    themeProviderClasses.system,
+    themeProviderClasses.inherit,
+  ];
+
+  for (const [scheme, selected] of [
+    [undefined, themeProviderClasses.system],
+    ['light', themeProviderClasses.light],
+    ['dark', themeProviderClasses.dark],
+    ['system', themeProviderClasses.system],
+    ['inherit', themeProviderClasses.inherit],
+  ]) {
+    for (const root of [undefined, 'section', ForwardingRoot]) {
+      const html = render({
+        colorScheme: scheme,
+        slots: { root },
+        slotProps: {
+          root: {
+            'className': 'consumer-scope',
+            'aria-label': 'Scoped content',
+            'data-md3-theme': 'incorrect',
+            'data-color-scheme': 'incorrect',
+          },
+        },
+      });
+      const classes = classesOf(html);
+
+      assert.ok(classes.includes(themeProviderClasses.root));
+      assert.deepEqual(
+        classes.filter((name) => schemeClasses.includes(name)),
+        [selected],
+      );
+      assert.ok(classes.includes('consumer-scope'));
+      assert.equal(
+        classes.length,
+        4,
+        'Retain the private extracted class alongside the three public/consumer classes.',
+      );
+      assert.equal((html.match(/<(?:div|section|article)\b/g) ?? []).length, 1);
+      assert.match(html, /aria-label="Scoped content"/);
+      assert.match(html, /data-md3-theme=""/);
+      assert.match(html, new RegExp(`data-color-scheme="${scheme ?? 'system'}"`));
+      assert.doesNotMatch(html, /incorrect|ownerState=|slots=|slotProps=/);
+    }
+  }
+});
+
+test('TP-CSS-02 scope tokens merge with generated variables and are never defaulted on nested roots', () => {
+  const theme = createTheme();
+  const html = render({
+    theme,
+    colorScheme: 'dark',
+    slots: { root: 'section' },
+    slotProps: {
+      root: {
+        style: {
+          [themeProviderTokens.color]: '#102030',
+          [themeProviderTokens.backgroundColor]: '#d0e0f0',
+          [themeProviderTokens.fontFamily]: 'Georgia, serif',
+          '--md-sys-color-surface': '#fafafa',
+          'padding': 8,
+        },
+      },
+    },
+  });
+
+  assert.match(html, /--md-comp-theme-provider-color:#102030/);
+  assert.match(html, /--md-comp-theme-provider-background-color:#d0e0f0/);
+  assert.match(html, /--md-comp-theme-provider-font-family:Georgia, serif/);
+  assert.match(html, /--md-sys-color-surface:#fafafa/);
+  assert.match(html, /--md-breakpoint-sm:600px/);
+  assert.match(html, /padding:8px/);
+  assert.doesNotMatch(render({}), /style=|--md-comp-theme-provider-/);
+
+  const nested = renderToStaticMarkup(
+    createElement(
+      'main',
+      { style: { [themeProviderTokens.color]: '#102030' } },
+      createElement(ThemeProvider, { colorScheme: 'light' }, createElement(ThemeProvider, { colorScheme: 'system' })),
+    ),
+  );
+
+  assert.equal((nested.match(/--md-comp-theme-provider-color:/g) ?? []).length, 1);
+  assert.equal((nested.match(/md3e-ThemeProvider-root/g) ?? []).length, 2);
+});
 
 test('TPI-003 inheriting scopes are explicit and leave existing system defaults unchanged', () => {
   assert.match(render({ colorScheme: 'inherit' }), /data-color-scheme="inherit"/);
@@ -55,9 +146,11 @@ test('native and custom root replacements preserve scope classes, token styles a
     ...props,
     slots: { root: (rootProps) => createElement('div', { ...rootProps, 'data-custom-root': '' }) },
   });
-  const defaultClass = render({}).match(/class="([^"]+)"/)[1];
+  const customClasses = classesOf(custom);
 
-  assert.ok(custom.includes(defaultClass));
+  assert.ok(customClasses.includes(themeProviderClasses.root));
+  assert.ok(customClasses.includes(themeProviderClasses.light));
+  assert.ok(!customClasses.includes(themeProviderClasses.system));
   assert.match(custom, /data-custom-root=""/);
   assert.match(custom, /--md-breakpoint-md:777px/);
   assert.match(custom, /Scope content/);
@@ -142,6 +235,8 @@ test('TP-SLOT-01/02/05 registered own-prop-only root replacements retain the sco
   assert.match(html, /aria-label="Theme scope"/);
   assert.match(html, /data-own-root=""/);
   assert.match(html, /class="[^"]*consumer-class[^"]*"/);
+  assert.ok(classesOf(html).includes(themeProviderClasses.root));
+  assert.ok(classesOf(html).includes(themeProviderClasses.light));
   assert.notEqual(html.match(/class="([^"]*)"/)?.[1], 'consumer-class');
   assert.match(html, /--md-breakpoint-sm:600px/);
   assert.match(html, /data-md3-theme=""/);
@@ -196,6 +291,8 @@ test('TP-SLOT-04/05 ThemeProvider composition preserves primitive relationships,
   assert.match(html, /role="region"/);
   assert.match(html, /aria-describedby="consumer-description primitive-description"/);
   assert.match(html, /class="[^"]*consumer-dark[^"]*primitive-class[^"]*"/);
+  assert.ok(classesOf(html).includes(themeProviderClasses.root));
+  assert.ok(classesOf(html).includes(themeProviderClasses.dark));
   assert.match(html, /data-md3-theme=""/);
   assert.match(html, /data-color-scheme="dark"/);
   assert.match(html, />Composed scope<\/div>$/);

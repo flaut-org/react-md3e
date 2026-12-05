@@ -2,6 +2,7 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { build } from 'vite';
+import { chipClasses } from '../chip.classes';
 
 const sourceDirectory = fileURLToPath(new URL('../../../', import.meta.url));
 const packageDirectory = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -70,16 +71,21 @@ test('Chip forwarding slots retain native refs, owned selection and independent 
   await expect(chip.locator('[data-md3-chip-label]')).toHaveAttribute('data-forwarded-label', '');
   await expect(action).toHaveClass(/custom-action-class/);
   await expect(action).toHaveAttribute('aria-pressed', 'false');
+  await expect(chip).not.toHaveClass(new RegExp(chipClasses.selected));
+  await expect(action).toHaveClass(new RegExp(chipClasses.action));
+  await expect(remove).toHaveClass(new RegExp(chipClasses.deleteButton));
   expect(await chip.locator('button button').count()).toBe(0);
   expect(
     await page.evaluate(() => Object.values(window.chipSlotEvidence.nodes).every((node) => node?.isConnected)),
   ).toBe(true);
   await action.click();
   await expect(action).toHaveAttribute('aria-pressed', 'true');
+  await expect(chip).toHaveClass(new RegExp(chipClasses.selected));
   await expect(chip).toHaveAttribute('data-owner-selected', 'true');
   expect(await page.evaluate(() => window.chipSlotEvidence.events)).toEqual(['primary', 'selection:true']);
   await action.press('Space');
   await expect(action).toHaveAttribute('aria-pressed', 'false');
+  await expect(chip).not.toHaveClass(new RegExp(chipClasses.selected));
   expect(await page.evaluate(() => window.chipSlotEvidence.events.slice(-2))).toEqual(['primary', 'selection:false']);
   await remove.click();
   await expect(chip).toHaveCount(0);

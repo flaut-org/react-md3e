@@ -37,3 +37,28 @@ export type {
   DialogActionsSlots,
   DialogActionsSlotProps,
 } from './dialog-actions/dialog-actions.types';
+
+export { dialogClasses } from './dialog.classes';
+export type { DialogClassKey } from './dialog.classes';
+export { dialogTokens } from './dialog.tokens';
+export type { DialogTokenKey } from './dialog.tokens';
+
+export { dialogTitleClasses } from './dialog-title/dialog-title.classes';
+export type { DialogTitleClassKey } from './dialog-title/dialog-title.classes';
+export { dialogTitleTokens } from './dialog-title/dialog-title.tokens';
+export type { DialogTitleTokenKey } from './dialog-title/dialog-title.tokens';
+
+export { dialogContentClasses } from './dialog-content/dialog-content.classes';
+export type { DialogContentClassKey } from './dialog-content/dialog-content.classes';
+export { dialogContentTokens } from './dialog-content/dialog-content.tokens';
+export type { DialogContentTokenKey } from './dialog-content/dialog-content.tokens';
+
+export { dialogContentTextClasses } from './dialog-content/dialog-content-text/dialog-content-text.classes';
+export type { DialogContentTextClassKey } from './dialog-content/dialog-content-text/dialog-content-text.classes';
+export { dialogContentTextTokens } from './dialog-content/dialog-content-text/dialog-content-text.tokens';
+export type { DialogContentTextTokenKey } from './dialog-content/dialog-content-text/dialog-content-text.tokens';
+
+export { dialogActionsClasses } from './dialog-actions/dialog-actions.classes';
+export type { DialogActionsClassKey } from './dialog-actions/dialog-actions.classes';
+export { dialogActionsTokens } from './dialog-actions/dialog-actions.tokens';
+export type { DialogActionsTokenKey } from './dialog-actions/dialog-actions.tokens';

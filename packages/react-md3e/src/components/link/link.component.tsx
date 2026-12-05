@@ -4,7 +4,14 @@ import { registerSlotComponent } from '../../internal/slots/render-slot-element'
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { Typography } from '../typography/typography.component';
 import { linkRoot } from './link.styles';
-import type { LinkOwnerState, LinkProps } from './link.types';
+import { linkClasses } from './link.classes';
+import type { LinkOwnerState, LinkProps, LinkUnderline } from './link.types';
+
+const underlineClasses = {
+  always: linkClasses.underlineAlways,
+  hover: linkClasses.underlineHover,
+  none: linkClasses.underlineNone,
+} as const satisfies Record<LinkUnderline, string>;
 
 /** Native navigation with compiled Material typography and no client boundary. */
 export function Link<C extends ElementType = 'a'>({
@@ -30,7 +37,10 @@ export function Link<C extends ElementType = 'a'>({
     noWrap,
   };
   const rootProps = mergeSlotProps<ElementType>(
-    { className: linkRoot, ...(root === 'button' ? { type: 'button' } : {}) },
+    {
+      className: [linkRoot, linkClasses.root, underlineClasses[underline]].join(' '),
+      ...(root === 'button' ? { type: 'button' } : {}),
+    },
     resolveSlotProps(slotProps?.root, ownerState),
   );
 

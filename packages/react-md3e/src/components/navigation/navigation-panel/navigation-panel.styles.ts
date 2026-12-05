@@ -1,13 +1,18 @@
 import { css } from '@linaria/core';
 import { color, motion, motionDuration, motionEasing } from '../../../styles/theme-tokens';
 import type { StyleObject } from '../../../styles/style-object.types';
+import { navigationAnatomyClasses } from '../navigation-anatomy.classes';
 
-const portal = { position: 'relative', isolation: 'isolate', zIndex: 1200 } satisfies StyleObject;
+const portal = {
+  position: 'relative',
+  isolation: 'isolate',
+  zIndex: 'var(--_navigation-panel-z-index, 1200)',
+} satisfies StyleObject;
 const backdrop = {
   'position': 'fixed',
   'inset': 0,
   'opacity': 1,
-  'backgroundColor': `color-mix(in srgb, ${color('scrim')} 32%, transparent)`,
+  'backgroundColor': `var(--_navigation-panel-backdrop-color, color-mix(in srgb, ${color('scrim')} 32%, transparent))`,
   'transition': `opacity ${motion('effects', 'default')}`,
   '&[data-starting-style], &[data-ending-style]': { opacity: 0 },
   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
@@ -33,31 +38,31 @@ const popup = {
   'pointerEvents': 'auto',
   'boxSizing': 'border-box',
   'outline': 'none',
-  'inlineSize': 'var(--md-navigation-drawer-width, 360px)',
-  'maxInlineSize': 'max(0px, calc(100vw - 56px))',
+  'inlineSize': 'var(--_navigation-panel-width, var(--md-navigation-drawer-width, 360px))',
+  'maxInlineSize': 'var(--_navigation-panel-max-width, max(0px, calc(100vw - 56px)))',
   'blockSize': '100dvh',
   'overflow': 'hidden',
-  'backgroundColor': color('surfaceContainerLow'),
-  'color': color('onSurface'),
+  'backgroundColor': `var(--_navigation-panel-container-color, ${color('surfaceContainerLow')})`,
+  'color': `var(--_navigation-panel-color, ${color('onSurface')})`,
   'transform': 'translateX(var(--drawer-swipe-movement-x, 0px))',
   'transition': `transform calc(${motionDuration('spatial', 'default')} * var(--drawer-swipe-strength, 1)) ${motionEasing('spatial', 'default')}`,
-  'boxShadow': `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 1px 3px color-mix(in srgb, ${color('shadow')} 15%, transparent)`,
-  '& > [data-md3-navigation-content]': { blockSize: '100%' },
-  '& > [data-md3-navigation-content] > [data-md3-navigation]': {
+  'boxShadow': `var(--_navigation-panel-elevation, 0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 1px 3px color-mix(in srgb, ${color('shadow')} 15%, transparent))`,
+  [`& > .${navigationAnatomyClasses.content}` as const]: { blockSize: '100%' },
+  [`& > .${navigationAnatomyClasses.content} > .${navigationAnatomyClasses.root}` as const]: {
     inlineSize: '100%',
     maxInlineSize: '100%',
     blockSize: '100%',
-    paddingBlockEnd: 'max(8px, env(safe-area-inset-bottom, 0px))',
+    paddingBlockEnd: 'var(--_navigation-panel-padding-block-end, max(8px, env(safe-area-inset-bottom, 0px)))',
   },
-  '&[data-md3-navigation-popup="rail"]': {
+  [`&.${navigationAnatomyClasses.railPaper}` as const]: {
     // Focusing the expanded item must not scroll the popup while its reveal width is still small.
     'overflow': 'clip',
-    'inlineSize': 'var(--md-navigation-rail-expanded-width, max-content)',
-    'minInlineSize': 'min(220px, max(0px, calc(100vw - 56px)))',
-    'maxInlineSize': 'min(360px, max(0px, calc(100vw - 56px)))',
+    'inlineSize': 'var(--_navigation-panel-width, var(--md-navigation-rail-expanded-width, max-content))',
+    'minInlineSize': 'var(--_navigation-panel-min-width, min(220px, max(0px, calc(100vw - 56px))))',
+    'maxInlineSize': 'var(--_navigation-panel-max-width, min(360px, max(0px, calc(100vw - 56px))))',
     'interpolateSize': 'allow-keywords',
-    'backgroundColor': color('surfaceContainer'),
-    'boxShadow': `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 2px 6px color-mix(in srgb, ${color('shadow')} 15%, transparent)`,
+    'backgroundColor': `var(--_navigation-panel-container-color, ${color('surfaceContainer')})`,
+    'boxShadow': `var(--_navigation-panel-elevation, 0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 2px 6px color-mix(in srgb, ${color('shadow')} 15%, transparent))`,
     // Width may spring past its target; the anchored swipe coordinate may not detach.
     'transition': `inline-size ${motion('spatial', 'default')}, min-inline-size ${motion('spatial', 'default')}, --md3e-navigation-panel-swipe ${motion('spatial', 'default')}`,
     '&[data-edge="left"], &[data-edge="left"]:is([data-starting-style], [data-ending-style])': {
@@ -66,8 +71,8 @@ const popup = {
     '&[data-edge="right"], &[data-edge="right"]:is([data-starting-style], [data-ending-style])': {
       transform: 'translateX(clamp(0px, var(--md3e-navigation-panel-swipe), 100%))',
     },
-    '& > [data-md3-navigation-content] > [data-md3-navigation]': {
-      minInlineSize: 'min(220px, max(0px, calc(100vw - 56px)))',
+    [`& > .${navigationAnatomyClasses.content} > .${navigationAnatomyClasses.root}` as const]: {
+      minInlineSize: 'var(--_navigation-panel-min-width, min(220px, max(0px, calc(100vw - 56px))))',
     },
     '&:is([data-starting-style], [data-ending-style])[data-edge]': {
       inlineSize: 0,
@@ -75,16 +80,16 @@ const popup = {
     },
   },
   '&[data-edge="left"]': {
-    'borderTopRightRadius': 'var(--md-sys-shape-corner-large, 16px)',
-    'borderBottomRightRadius': 'var(--md-sys-shape-corner-large, 16px)',
+    'borderTopRightRadius': 'var(--_navigation-panel-shape, var(--md-sys-shape-corner-large, 16px))',
+    'borderBottomRightRadius': 'var(--_navigation-panel-shape, var(--md-sys-shape-corner-large, 16px))',
     '&[data-starting-style], &[data-ending-style]': { transform: 'translateX(-100%)' },
   },
   '&[data-edge="right"]': {
-    'borderTopLeftRadius': 'var(--md-sys-shape-corner-large, 16px)',
-    'borderBottomLeftRadius': 'var(--md-sys-shape-corner-large, 16px)',
+    'borderTopLeftRadius': 'var(--_navigation-panel-shape, var(--md-sys-shape-corner-large, 16px))',
+    'borderBottomLeftRadius': 'var(--_navigation-panel-shape, var(--md-sys-shape-corner-large, 16px))',
     '&[data-starting-style], &[data-ending-style]': { transform: 'translateX(100%)' },
   },
-  '&[data-md3-navigation-popup="drawer"]': {
+  [`&.${navigationAnatomyClasses.drawerPaper}` as const]: {
     // Keep the spatial spring, but project its pose onto this edge-attached surface's legal travel.
     '--md3e-navigation-drawer-reveal': '1',
     'transition': `--md3e-navigation-drawer-reveal calc(${motionDuration('spatial', 'default')} * var(--drawer-swipe-strength, 1)) ${motionEasing('spatial', 'default')}, --md3e-navigation-panel-swipe calc(${motionDuration('spatial', 'default')} * var(--drawer-swipe-strength, 1)) ${motionEasing('spatial', 'default')}`,
@@ -104,7 +109,7 @@ const popup = {
   '&[data-swiping]': { transition: 'none', userSelect: 'none' },
   '&[hidden]': { display: 'none' },
   '@media (prefers-reduced-motion: reduce)': {
-    '&, &[data-md3-navigation-popup="rail"], &[data-md3-navigation-popup="drawer"], &[data-md3-navigation-popup="drawer"][data-ending-style]':
+    [`&, &.${navigationAnatomyClasses.railPaper}, &.${navigationAnatomyClasses.drawerPaper}, &.${navigationAnatomyClasses.drawerPaper}[data-ending-style]` as const]:
       {
         transition: 'none',
       },

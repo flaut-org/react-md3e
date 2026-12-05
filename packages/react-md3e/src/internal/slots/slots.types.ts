@@ -1,11 +1,19 @@
-import type { ComponentPropsWithRef, ElementType } from 'react';
+import type { ComponentPropsWithRef, CSSProperties, ElementType } from 'react';
+import type { ComponentStyle } from '../../styles/component-style.types';
 
-/** Native/custom props for a slot whose content is owned by the component. */
-export type SlotProps<Element extends ElementType> = Omit<
+type NativeSlotProps<Element extends ElementType> = Omit<
   ComponentPropsWithRef<Element>,
   'children' | 'dangerouslySetInnerHTML'
-> &
-  Readonly<Record<`data-${string}`, string | number | boolean | undefined>>;
+>;
+
+/** Native/custom props for a slot whose content is owned by the component. */
+export type SlotProps<Element extends ElementType> = {
+  [Key in keyof NativeSlotProps<Element>]: Key extends 'style'
+    ? NonNullable<NativeSlotProps<Element>[Key]> extends CSSProperties
+      ? NativeSlotProps<Element>[Key] | ComponentStyle
+      : NativeSlotProps<Element>[Key]
+    : NativeSlotProps<Element>[Key];
+} & Readonly<Record<`data-${string}`, string | number | boolean | undefined>>;
 
 /** MUI-style replacements; consumers must forward the default element's native props and ref. */
 export type Slots<Elements extends { [Name in keyof Elements]: ElementType }> = {

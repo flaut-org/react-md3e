@@ -1,0 +1,33 @@
+/** Inherited design controls. See docs/slots/switch.md for exact state fallbacks. */
+export const switchTokens = {
+  trackColor: '--md-comp-switch-track-color',
+  checkedTrackColor: '--md-comp-switch-checked-track-color',
+  disabledTrackColor: '--md-comp-switch-disabled-track-color',
+  disabledCheckedTrackColor: '--md-comp-switch-disabled-checked-track-color',
+  trackOutlineColor: '--md-comp-switch-track-outline-color',
+  checkedTrackOutlineColor: '--md-comp-switch-checked-track-outline-color',
+  disabledTrackOutlineColor: '--md-comp-switch-disabled-track-outline-color',
+  disabledCheckedTrackOutlineColor: '--md-comp-switch-disabled-checked-track-outline-color',
+  thumbColor: '--md-comp-switch-thumb-color',
+  checkedThumbColor: '--md-comp-switch-checked-thumb-color',
+  interactionThumbColor: '--md-comp-switch-interaction-thumb-color',
+  checkedInteractionThumbColor: '--md-comp-switch-checked-interaction-thumb-color',
+  disabledThumbColor: '--md-comp-switch-disabled-thumb-color',
+  disabledCheckedThumbColor: '--md-comp-switch-disabled-checked-thumb-color',
+  iconColor: '--md-comp-switch-icon-color',
+  checkedIconColor: '--md-comp-switch-checked-icon-color',
+  disabledIconColor: '--md-comp-switch-disabled-icon-color',
+  disabledCheckedIconColor: '--md-comp-switch-disabled-checked-icon-color',
+  stateLayerColor: '--md-comp-switch-state-layer-color',
+  checkedStateLayerColor: '--md-comp-switch-checked-state-layer-color',
+  stateLayerOpacity: '--md-comp-switch-state-layer-opacity',
+  trackOutlineWidth: '--md-comp-switch-track-outline-width',
+  trackBorderRadius: '--md-comp-switch-track-border-radius',
+  thumbBorderRadius: '--md-comp-switch-thumb-border-radius',
+  iconSize: '--md-comp-switch-icon-size',
+  focusOutlineColor: '--md-comp-switch-focus-outline-color',
+  focusOutlineWidth: '--md-comp-switch-focus-outline-width',
+  focusOutlineOffset: '--md-comp-switch-focus-outline-offset',
+} as const;
+
+export type SwitchTokenKey = keyof typeof switchTokens;

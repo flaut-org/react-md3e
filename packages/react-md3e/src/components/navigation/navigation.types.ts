@@ -35,6 +35,9 @@ interface NavigationPropElements extends NavigationElements {
   readonly trigger: 'button';
 }
 
+/** Plain native class bridge supplied by each passive family owner, never a public API. */
+export type NavigationClassNames = Readonly<Partial<Record<keyof NavigationPropElements, string>>>;
+
 /** The modal dialog inherits its required accessible name from the actual navigation landmark. */
 export type NavigationPaperSlotProps = Omit<SlotProps<'div'>, 'role' | 'aria-modal' | 'aria-label' | 'aria-labelledby'>;
 
@@ -78,6 +81,7 @@ export type NavigationInternalProps = NavigationSelectionProps &
     readonly children?: ReactNode;
     readonly kind: 'bar' | 'rail' | 'drawer';
     readonly modal?: boolean;
+    readonly classNames?: NavigationClassNames | undefined;
     readonly slots?: NavigationSlots | undefined;
     readonly slotProps: NavigationResolvedSlotProps;
   };

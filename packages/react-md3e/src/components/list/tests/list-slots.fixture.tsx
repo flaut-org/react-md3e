@@ -163,6 +163,28 @@ function Fixture() {
           />
           <ListItem primary="Another trip" />
         </List>
+        <section id="list-token-scope" aria-label="List customization controls">
+          <h2>CSS customization</h2>
+          <List slotProps={{ root: { 'id': 'css-segmented-list', 'aria-label': 'Segmented customization' } }}>
+            <ListItem primary="First segment" />
+            <ListItem primary="Middle segment" />
+            <ListItem primary="Last segment" />
+          </List>
+          <List
+            variant="standard"
+            disablePadding
+            slotProps={{ root: { 'id': 'css-standard-list', 'aria-label': 'Standard customization' } }}
+          >
+            <ListItem primary="First standard row" />
+            <ListItem primary="Last standard row" />
+          </List>
+          <List slotProps={{ root: { 'id': 'css-expansion-list', 'aria-label': 'Expandable customization' } }}>
+            <ListItem
+              primary="Expandable segment"
+              expansion={{ defaultOpen: true, content: <p>Expanded travel details</p> }}
+            />
+          </List>
+        </section>
         <button type="button" onClick={() => setMounted((current) => !current)}>
           Toggle custom list
         </button>

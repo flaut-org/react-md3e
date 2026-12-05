@@ -106,3 +106,59 @@ Initial invariants and scoped evidence are under
 slot/state tests do not establish CSS extraction, browser layout, motion, hydration or visual parity.
 Parent integration owns built-package browser checks, images, intermediate motion, aggregate builds
 and independent QA; unexecuted checks remain **UNVERIFIED**.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import readonly `rangeCalendarClasses` / `RangeCalendarClassKey`
+and `rangeCalendarTokens` / `RangeCalendarTokenKey` from the component's public entry or the package
+root. Every slot alias shares its actual native target with the corresponding Calendar class (and
+CalendarDay's root for the default day); it does not add a wrapper.
+
+| Key                       | Stable class                                 | Target and purpose                                                                              |
+| ------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `root`                    | `md3e-RangeCalendar-root`                    | The single outer range group; native id, dir, ref, classes, styles, events and accessible name. |
+| `monthContainer`          | `md3e-RangeCalendar-monthContainer`          | Each Calendar panel root, without adding a wrapper around its header/grid.                      |
+| `calendarHeader`          | `md3e-RangeCalendar-calendarHeader`          | Each panel's existing header wrapper and calendar-owned navigation/heading.                     |
+| `previousIconButton`      | `md3e-RangeCalendar-previousIconButton`      | Each panel's actual previous navigation button, including visually hidden inner controls.       |
+| `nextIconButton`          | `md3e-RangeCalendar-nextIconButton`          | Each panel's actual next navigation button, including visually hidden inner controls.           |
+| `leftArrowIcon`           | `md3e-RangeCalendar-leftArrowIcon`           | The previous button's actual decorative SVG.                                                    |
+| `rightArrowIcon`          | `md3e-RangeCalendar-rightArrowIcon`          | The next button's actual decorative SVG.                                                        |
+| `day`                     | `md3e-RangeCalendar-day`                     | Existing semantic day replacement/decorations, localized children and range/preview flags.      |
+| `grid`                    | `md3e-RangeCalendar-grid`                    | Each day grid, with its heading association and range-owned aria-multiselectable.               |
+| `viewTransitionContainer` | `md3e-RangeCalendar-viewTransitionContainer` | Each existing page viewport, preserving transition classes/data and presentation role.          |
+| `multipleCalendars`       | `md3e-RangeCalendar-multipleCalendars`       | Outer root only when `calendars` is 2 or 3; enables centered multi-panel headers.               |
+| `dragging`                | `md3e-RangeCalendar-dragging`                | Outer root only during the existing mouse/pen endpoint drag; disables text selection.           |
+
+### Own layout tokens and delegation
+
+RangeCalendar owns layout only; Calendar's `calendarTokens` and CalendarDay's `calendarDayTokens`
+remain the visual owners for typography, cell/indicator geometry, colors, range bands, preview and
+motion. Navigation appearance is owned by IconButton. Range aliases are additional stable targets,
+not independent replacement skins or duplicate child token namespaces.
+
+| Token key                  | CSS property                                           | Existing fallback / scope                                                                                                                                                                            |
+| -------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gap`                      | `--md-comp-range-calendar-gap`                         | General inter-panel gap, 0px; root or ancestor.                                                                                                                                                      |
+| `columnGap`                | `--md-comp-range-calendar-column-gap`                  | Inline panel gap, then `gap`, then 0px; root or ancestor.                                                                                                                                            |
+| `rowGap`                   | `--md-comp-range-calendar-row-gap`                     | Wrapped-panel block gap, then `gap`, then 0px; root or ancestor.                                                                                                                                     |
+| `maxInlineSize`            | `--md-comp-range-calendar-max-inline-size`             | Outer group maximum inline size, 100%; root or ancestor. Panels retain their own minimum size and may need a consumer scroller.                                                                      |
+| `headerControlSize`        | `--md-comp-range-calendar-header-control-size`         | Multi-panel header's equal outer grid-column widths, then CalendarDay `targetSize`, Calendar `cellSize`, inherited effective Calendar target size, then 48px. Does not resize the IconButton itself. |
+| `headerPaddingInlineStart` | `--md-comp-range-calendar-header-padding-inline-start` | Multi-panel header start padding, then Calendar `headerPaddingInlineStart`, then 0px. Single-panel headers remain Calendar-owned.                                                                    |
+
+Specific public controls precede general public controls and child public controls; inherited private
+effective geometry is only a fallback before the exact original defaults. No public token defaults
+are declared inline or on descendants. Put shared Calendar/Day size tokens on the range root or a
+common ancestor to keep every panel, cell and range/preview band aligned; an individual day/header
+slot override cannot resize its ancestors or siblings. A panel-local token scope affects that panel.
+Nested range groups consume their nearest inherited values. Existing `classes` and slot classes
+merge with all aliases in native, custom-component and registered-component replacement paths.
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Use root component tokens for coupled design changes and slot `className` for local overrides.
+The [initial independent CSS inventory](../../test-results/ui-review/css-customization/range-calendar/invariants-2026-12-05.md)
+defines source-supported expectations; parent integration owns actual browser, motion and independent
+QA evidence. Unexecuted checks remain **UNVERIFIED**.
+<!-- customization-contract:end -->

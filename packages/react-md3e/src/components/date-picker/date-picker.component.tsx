@@ -5,6 +5,8 @@ import type { CalendarValueFormat } from '../calendar/calendar.types';
 import { DatePickerPanel } from '../date-picker-panel/date-picker-panel.component';
 import { pickerCalendarSlots, pickerCalendarSlotProps } from '../date-picker-panel/date-picker-panel-slots';
 import { registerSlotComponent } from '../../internal/slots/render-slot-element';
+import { datePickerClasses } from './date-picker.classes';
+import { datePickerPanel } from './date-picker.styles';
 import type { DatePickerProps } from './date-picker.types';
 
 export function DatePicker<Format extends CalendarValueFormat = 'temporal'>({
@@ -79,7 +81,7 @@ export function DatePicker<Format extends CalendarValueFormat = 'temporal'>({
     ...(onMonthChange ? { onMonthChange } : {}),
     ...(onYearChange ? { onYearChange } : {}),
     slots: pickerCalendarSlots(slots),
-    slotProps: pickerCalendarSlotProps(slotProps),
+    slotProps: pickerCalendarSlotProps(slotProps, datePickerClasses.calendarRoot),
     ...(showDaysOutsideCurrentMonth !== undefined ? { showDaysOutsideCurrentMonth } : {}),
     ...(weekStartsOn ? { weekStartsOn } : {}),
     ...(disableHighlightToday !== undefined ? { disableHighlightToday } : {}),
@@ -94,6 +96,7 @@ export function DatePicker<Format extends CalendarValueFormat = 'temporal'>({
 
   return (
     <DatePickerPanel
+      presentation={{ ...datePickerClasses, panel: datePickerPanel }}
       value={value === undefined ? undefined : [normalize(value)]}
       defaultValue={[normalize(defaultValue)]}
       rules={rules}

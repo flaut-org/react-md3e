@@ -41,6 +41,23 @@ an inheriting ThemeProvider for the displayed application.
 
 ## Dependencies and ordering
 
+All extracted library rules belong to the named `md3e` cascade layer, including automatically
+imported private assets and compatibility/aggregate CSS entries. Declare
+`@layer reset, md3e, app;` in application CSS before styles can stream. Broad resets belong below
+the library in `reset`; intentional overrides belong in `app` or stay unlayered. This guarantees
+ordinary application-class precedence over library states without depending on chunk order or
+generated selector weight. See [CSS customization](customization.md) for inline styles, transition
+origins, important declarations and coupled token geometry.
+
+The build wraps the extracted PostCSS AST before Vite computes asset hashes and emits CSS. It does
+not rewrite already named assets in `generateBundle`, which could reuse an immutable URL for
+different content. Original rule locations remain available to CSS source maps.
+
+WyW's built-in legacy prefix generation is disabled. The native CSS feature baseline already needs
+modern engines; emitting old flex/grid/placeholder/transition copies would spend bytes without
+making the theme or motion usable in those engines. Deliberately authored WebKit-only tap/text-fill
+declarations remain. No CSS compiler/runtime is added, and existing payload budgets stay enforced.
+
 Vite 7 and Linaria/WyW continue to extract private per-module assets with `cssCodeSplit: true` and
 `preserveModules: true`. The existing `componentCss()` build plugin reads the final
 `viteMetadata.importedCss` after Vite removes pure CSS chunks. It generates ordinary static imports
@@ -54,6 +71,14 @@ Chip and Autocomplete reuse the same extracted Chip stylesheet; Chip is independ
 from the root or `/chip`, with `/chip/styles.css` for explicit CSS consumers.
 Shared assets keep the same URLs and are deduplicated by the consumer bundler.
 
+This deduplication guarantee applies to automatic JavaScript CSS imports. Explicit family CSS
+wrappers can repeat the same named-layer block when a bundler inlines a shared `@import` from more
+than one wrapper. [CSS import processing](https://www.w3.org/TR/css-cascade-5/#import-processing)
+treats those imports as independent stylesheet instances; one network URL does not imply one CSSOM
+instance. The Vite compatibility reference compares identical canonical layer blocks, reports its
+actual shipped bytes, and retains the same raw byte budget. Normal automatic imports still require
+exactly one copy and equal root/subpath payloads. No runtime deduplication or consumer plugin is used.
+
 Public composition parts passed through ReactNode can be absent from an owner's import graph.
 The build-time `compositionCssDependencies` table attaches Search's CSS closure to AppBar's
 implementation, and the complete Menu closure to SplitButton's implementation. This preserves the
@@ -66,11 +91,12 @@ inserted after the directive prologue; existing source-map columns and source de
 The emitted maps and their Node equivalents are checked against each other at original source
 locations. Repeated Vite consumer builds check deterministic assets and CSS order.
 
-Custom `themeToCss` output should follow the default scope in the cascade. Prefer a distinct custom
-class such as `.brand-theme` through `ThemeProvider slotProps.root.className` (or a more specific selector) instead of depending on
-framework chunk order for equal-specificity overrides. Application-authored component overrides
-likewise need deliberate specificity/layer ordering. No runtime rules, registry, style insertion,
-DOM styling engine or extra hydration is introduced.
+Custom `themeToCss` output should be placed in the application layer or left unlayered. A distinct
+custom class such as `.brand-theme` through `ThemeProvider slotProps.root.className` can override
+the default scope without a more specific selector. An explicit inline `theme` supplies inline
+system tokens, so change that theme through `createTheme` rather than expecting a class to beat
+inline declarations. Component tokens remain independently overridable. No runtime rules, registry,
+style insertion, DOM styling engine or extra hydration is introduced.
 
 ## Next.js Webpack root imports
 

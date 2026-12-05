@@ -3,6 +3,8 @@
 import type { SyntheticEvent } from 'react';
 import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
+import { createSlotElement } from '../../../internal/slots/render-slot-element';
+import { chipClasses } from '../chip.classes';
 import { ChipControl } from '../chip-control/chip-control.component';
 import { chipDelete, chipGlyph } from '../chip.styles';
 import type { ChipOwnerState, ChipProps } from '../chip.types';
@@ -53,7 +55,7 @@ export function ChipDelete({
     <ChipControl
       {...mergeSlotProps<'button'>(
         {
-          className: chipDelete,
+          className: `${chipDelete} ${chipClasses.deleteButton}`,
           onClick(event) {
             if (!event.defaultPrevented) {
               event.stopPropagation();
@@ -79,16 +81,21 @@ export function ChipDelete({
       aria-disabled={disabled || undefined}
       data-md3-chip-delete=""
     >
-      <DeleteIcon
-        {...mergeSlotProps<'span'>({ className: chipGlyph }, resolveSlotProps(slotProps?.deleteIcon, ownerState))}
-        aria-hidden="true"
-      >
-        {deleteIcon ?? (
+      {createSlotElement(
+        DeleteIcon,
+        {
+          ...mergeSlotProps<'span'>(
+            { className: `${chipGlyph} ${chipClasses.deleteIcon}` },
+            resolveSlotProps(slotProps?.deleteIcon, ownerState),
+          ),
+          'aria-hidden': true,
+        },
+        deleteIcon ?? (
           <svg viewBox="0 0 24 24" focusable="false">
             <path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
-        )}
-      </DeleteIcon>
+        ),
+      )}
     </ChipControl>
   );
 }

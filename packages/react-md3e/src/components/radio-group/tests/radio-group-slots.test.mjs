@@ -1,11 +1,73 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { after, test } from 'node:test';
 import { createElement, createRef } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { RadioGroup, Radio } from '@flaut-travel/react-md3e';
+import { build } from 'vite';
 
-const { registerSlotComponent } = await import(
-  new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
+// Render current source with real Base UI; style stubs cannot establish extracted CSS/browser correctness.
+const temporaryDirectory = mkdtempSync(resolve(tmpdir(), 'react-md3e-radio-group-slots-'));
+const runtimePath = resolve(temporaryDirectory, 'runtime.mjs');
+const previousNodeEnv = process.env.NODE_ENV;
+const runtime = await build({
+  configFile: false,
+  logLevel: 'error',
+  plugins: [
+    {
+      name: 'radio-group-slots-source-classnames',
+      enforce: 'pre',
+      resolveId(source, importer) {
+        if (importer && source.endsWith('.styles')) {
+          return `\0radio-group-slots-style:${resolve(dirname(importer), `${source}.ts`)}`;
+        }
+
+        return undefined;
+      },
+      load(id) {
+        if (id.startsWith('\0radio-group-slots-style:')) {
+          const content = readFileSync(id.slice('\0radio-group-slots-style:'.length), 'utf8');
+
+          return [...content.matchAll(/export const (\w+)\s*=/g)]
+            .map(([, name]) => `export const ${name} = ${JSON.stringify(`source-${name}`)};`)
+            .join('\n');
+        }
+
+        return undefined;
+      },
+    },
+  ],
+  build: {
+    ssr: fileURLToPath(new URL('./radio-group-slots.runtime.ts', import.meta.url)),
+    write: false,
+    minify: false,
+    rollupOptions: { external: [/^react(?:-dom)?(?:\/.*)?$/, /^@base-ui\/react(?:\/.*)?$/] },
+  },
+});
+
+if (previousNodeEnv === undefined) {
+  Reflect.deleteProperty(process.env, 'NODE_ENV');
+} else {
+  process.env.NODE_ENV = previousNodeEnv;
+}
+
+const output = (Array.isArray(runtime) ? runtime : [runtime]).flatMap((entry) => entry.output ?? []);
+const entry = output.find((item) => item.type === 'chunk' && item.isEntry);
+
+assert.ok(entry, 'The source RadioGroup runtime must be available.');
+writeFileSync(
+  runtimePath,
+  entry.code.replace(
+    /from (["'])(react(?:-dom)?(?:\/[^"']*)?|@base-ui\/react(?:\/[^"']*)?)\1/g,
+    (_, quote, specifier) => `from ${quote}${import.meta.resolve(specifier)}${quote}`,
+  ),
+);
+after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
+
+const { RadioGroup, Radio, registerSlotComponent, radioGroupClasses, radioGroupTokens } = await import(
+  pathToFileURL(runtimePath)
 );
 const choices = () => [
   createElement(Radio, { key: 'economy', value: 'economy', slotProps: { root: { 'aria-label': 'Economy' } } }),
@@ -15,6 +77,10 @@ const render = (props = {}) =>
   renderToStaticMarkup(createElement(RadioGroup, { defaultValue: 'economy', name: 'cabin', ...props }, choices()));
 const groupTag = (html) => html.match(/<(?:div|section)\b[^>]*data-md3-radio-group=""[^>]*>/)?.[0];
 const inputTags = (html) => html.match(/<input\b[^>]*>/g) ?? [];
+const rootClasses = (html) =>
+  groupTag(html)
+    ?.match(/class="([^"]*)"/)?.[1]
+    .split(/\s+/) ?? [];
 
 test('RGS-01/02/05 defaults retain one group root, exclusive selection, child order and native form fields', () => {
   const html = render({ form: 'booking-form' });
@@ -24,6 +90,9 @@ test('RGS-01/02/05 defaults retain one group root, exclusive selection, child or
   assert.equal((html.match(/data-md3-radio-group=""/g) ?? []).length, 1);
   assert.match(groupTag(html), /role="radiogroup"/);
   assert.match(groupTag(html), /data-row="false"/);
+  assert.ok(rootClasses(html).includes(radioGroupClasses.root));
+  assert.ok(!rootClasses(html).includes(radioGroupClasses.row));
+  assert.doesNotMatch(groupTag(html), /style=/);
   assert.equal(inputs.length, 2);
   assert.ok(inputs.every((input) => /name="cabin"/.test(input) && /form="booking-form"/.test(input)));
   assert.match(inputs[0], /value="economy"/);
@@ -75,6 +144,8 @@ test('RGS-04/05/06 callback configuration and nested native props preserve contr
   assert.equal(seen[0].row, true);
   assert.match(root, /id="cabin-group"/);
   assert.match(root, /class="[^"]*consumer-group[^"]*"/);
+  assert.ok(rootClasses(html).includes(radioGroupClasses.root));
+  assert.ok(rootClasses(html).includes(radioGroupClasses.row));
   assert.ok(root.match(/class="([^"]+)"/)[1].split(/\s+/).length >= 2);
   assert.match(root, /style="color:red"/);
   assert.match(root, /dir="rtl"/);
@@ -98,8 +169,9 @@ test('RGS-01/06/07 forwarding and registered strict roots retain group decoratio
 
   registerSlotComponent(OwnRoot);
 
-  for (const root of [ForwardingRoot, OwnRoot]) {
+  for (const root of ['section', ForwardingRoot, OwnRoot]) {
     const html = render({
+      row: true,
       slots: { root },
       slotProps: { root: { 'id': 'custom-group', 'aria-label': 'Custom cabin', 'data-root-decoration': 'kept' } },
     });
@@ -109,6 +181,8 @@ test('RGS-01/06/07 forwarding and registered strict roots retain group decoratio
     assert.match(groupTag(html), /aria-label="Custom cabin"/);
     assert.match(groupTag(html), /role="radiogroup"/);
     assert.match(groupTag(html), /data-root-decoration="kept"/);
+    assert.ok(rootClasses(html).includes(radioGroupClasses.root));
+    assert.ok(rootClasses(html).includes(radioGroupClasses.row));
     assert.equal(inputTags(html).length, 2);
     assert.equal((html.match(/role="radio"/g) ?? []).length, 2);
     assert.equal((html.match(/data-md3-radio-group=""/g) ?? []).length, 1);
@@ -148,4 +222,57 @@ test('RGS-02/05/06 native refs and direction reach Base UI while change cancella
 
   group.props.onValueChange(null, { event: new Event('change'), cancel: () => calls.push('unexpected-cancel') });
   assert.deepEqual(calls, ['native-keydown', 'business']);
+});
+
+test('RG-CSS-01/03 root token styles merge with stable classes and callback native decorations', () => {
+  const seen = [];
+  const html = render({
+    row: true,
+    slotProps: {
+      root: (state) => {
+        seen.push(state.row);
+
+        return {
+          'className': 'spaced-choices',
+          'style': { [radioGroupTokens.gap]: '1.25rem', maxWidth: '24rem' },
+          'aria-label': 'Spaced cabin',
+        };
+      },
+    },
+  });
+
+  assert.deepEqual(seen, [true]);
+  assert.ok(rootClasses(html).includes(radioGroupClasses.root));
+  assert.ok(rootClasses(html).includes(radioGroupClasses.row));
+  assert.ok(rootClasses(html).includes('spaced-choices'));
+  assert.ok(rootClasses(html).includes('source-radioGroup'));
+  assert.match(groupTag(html), /style="--md-comp-radio-group-gap:1.25rem;max-width:24rem"/);
+  assert.match(groupTag(html), /aria-label="Spaced cabin"/);
+  assert.equal(inputTags(html).length, 2);
+  assert.doesNotMatch(html, /ownerState=|slots=|slotProps=/);
+});
+
+test('RG-CSS-03/08 ancestor custom properties survive without shadowing group defaults', () => {
+  const html = renderToStaticMarkup(
+    createElement(
+      'section',
+      { style: { [radioGroupTokens.gap]: '19px' } },
+      createElement(RadioGroup, { name: 'inherited', defaultValue: 'economy' }, choices()),
+      createElement(
+        RadioGroup,
+        { name: 'local', slotProps: { root: { style: { [radioGroupTokens.gap]: '11px' } } } },
+        choices(),
+      ),
+    ),
+  );
+  const roots = html.match(/<div\b[^>]*data-md3-radio-group=""[^>]*>/g) ?? [];
+
+  assert.match(html, /^<section style="--md-comp-radio-group-gap:19px">/);
+  assert.equal(roots.length, 2);
+  assert.doesNotMatch(roots[0], /style=/);
+  assert.match(roots[1], /style="--md-comp-radio-group-gap:11px"/);
+  assert.equal((html.match(/--md-comp-radio-group-gap:/g) ?? []).length, 2);
+  assert.equal(inputTags(html).length, 4);
+  assert.ok(roots.every((root) => root.includes(radioGroupClasses.root)));
+  assert.doesNotMatch(html, /ownerState=|slots=|slotProps=/);
 });

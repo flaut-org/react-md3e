@@ -6,10 +6,14 @@ import { createSlotElement, registerSlotComponent } from '../../../internal/slot
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { menuDivider } from '../menu.styles';
 import type { MenuDividerOwnerState, MenuDividerProps } from '../menu.types';
+import { menuDividerClasses } from './menu-divider.classes';
 
 export function MenuDivider({ slots, slotProps }: MenuDividerProps) {
   const ownerState: MenuDividerOwnerState = { orientation: 'horizontal' };
-  const rootProps = mergeSlotProps<'div'>({ className: menuDivider }, resolveSlotProps(slotProps?.root, ownerState));
+  const rootProps = mergeSlotProps<'div'>(
+    { className: `${menuDivider} ${menuDividerClasses.root}` },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
 
   return (
     <BaseMenu.Separator

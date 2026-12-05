@@ -91,3 +91,76 @@ Read on 2026-11-15:
 
 Numeric measurements are adapted to CSS. No upstream component source or SVG icon was copied.
 Figma node parity is not claimed.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
+
+### IconButton
+
+Export: `iconButtonClasses`. [Authoritative slot and class contract](../slots/icon-button.md).
+
+| Key              | Stable class                     | Target, state or fallback                                                             |
+| ---------------- | -------------------------------- | ------------------------------------------------------------------------------------- |
+| `root`           | `md3e-IconButton-root`           | The interactive native root, preserving slotProps.root composition.                   |
+| `container`      | `md3e-IconButton-container`      | The existing decorative visual container; also anchors the focus outline.             |
+| `icon`           | `md3e-IconButton-icon`           | The existing icon-content wrapper; its dimensions and font size follow iconSize.      |
+| `filled`         | `md3e-IconButton-filled`         | Root when variant is filled.                                                          |
+| `tonal`          | `md3e-IconButton-tonal`          | Root when variant is tonal.                                                           |
+| `outlined`       | `md3e-IconButton-outlined`       | Root when variant is outlined.                                                        |
+| `standard`       | `md3e-IconButton-standard`       | Root when variant is standard.                                                        |
+| `sizeExtraSmall` | `md3e-IconButton-sizeExtraSmall` | Root for size extraSmall.                                                             |
+| `sizeSmall`      | `md3e-IconButton-sizeSmall`      | Root for size small.                                                                  |
+| `sizeMedium`     | `md3e-IconButton-sizeMedium`     | Root for size medium.                                                                 |
+| `sizeLarge`      | `md3e-IconButton-sizeLarge`      | Root for size large.                                                                  |
+| `sizeExtraLarge` | `md3e-IconButton-sizeExtraLarge` | Root for size extraLarge.                                                             |
+| `widthNarrow`    | `md3e-IconButton-widthNarrow`    | Root for width narrow.                                                                |
+| `widthDefault`   | `md3e-IconButton-widthDefault`   | Root for width default.                                                               |
+| `widthWide`      | `md3e-IconButton-widthWide`      | Root for width wide.                                                                  |
+| `round`          | `md3e-IconButton-round`          | Root for shape round.                                                                 |
+| `square`         | `md3e-IconButton-square`         | Root for shape square.                                                                |
+| `selected`       | `md3e-IconButton-selected`       | Root when selected is explicitly true.                                                |
+| `unselected`     | `md3e-IconButton-unselected`     | Root when selected is explicitly false; omitted ordinary actions do not receive this. |
+| `disabled`       | `md3e-IconButton-disabled`       | Root when disabled is true; native/ARIA semantics are unchanged.                      |
+
+Export: `iconButtonTokens`.
+
+| Key                              | CSS custom property                                       | Target, state or fallback                                                               |
+| -------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `height`                         | `--md-comp-icon-button-height`                            | Visual container height; size-specific default, independent of the >=48px hit target.   |
+| `width`                          | `--md-comp-icon-button-width`                             | Visual width; by default effective icon size plus effective padding.                    |
+| `iconSize`                       | `--md-comp-icon-button-icon-size`                         | Icon wrapper inline/block size and font size; existing size-specific default.           |
+| `paddingInline`                  | `--md-comp-icon-button-padding-inline`                    | General visual horizontal padding, used when no width-specific token is set.            |
+| `narrowPaddingInline`            | `--md-comp-icon-button-narrow-padding-inline`             | Narrow-width padding; overrides paddingInline.                                          |
+| `defaultPaddingInline`           | `--md-comp-icon-button-default-padding-inline`            | Default-width padding; overrides paddingInline.                                         |
+| `widePaddingInline`              | `--md-comp-icon-button-wide-padding-inline`               | Wide-width padding; overrides paddingInline.                                            |
+| `borderRadius`                   | `--md-comp-icon-button-border-radius`                     | General visual radius, including selection; default existing round/square geometry.     |
+| `squareBorderRadius`             | `--md-comp-icon-button-square-border-radius`              | Square resting geometry, also selected round geometry; falls back to borderRadius.      |
+| `pressedBorderRadius`            | `--md-comp-icon-button-pressed-border-radius`             | Active pressed geometry; falls back to borderRadius, then size-specific pressed corner. |
+| `outlineWidth`                   | `--md-comp-icon-button-outline-width`                     | Visual border width; existing per-size 1/2/3px default.                                 |
+| `containerColor`                 | `--md-comp-icon-button-container-color`                   | General background color across variants and states.                                    |
+| `iconColor`                      | `--md-comp-icon-button-icon-color`                        | General foreground color inherited by decorative icon content.                          |
+| `outlineColor`                   | `--md-comp-icon-button-outline-color`                     | General outline color across variants and states.                                       |
+| `selectedContainerColor`         | `--md-comp-icon-button-selected-container-color`          | Selected background, ahead of containerColor.                                           |
+| `selectedIconColor`              | `--md-comp-icon-button-selected-icon-color`               | Selected foreground, ahead of iconColor.                                                |
+| `selectedOutlineColor`           | `--md-comp-icon-button-selected-outline-color`            | Selected outline, ahead of outlineColor.                                                |
+| `disabledContainerColor`         | `--md-comp-icon-button-disabled-container-color`          | Disabled background, ahead of containerColor.                                           |
+| `disabledIconColor`              | `--md-comp-icon-button-disabled-icon-color`               | Disabled foreground, ahead of iconColor.                                                |
+| `disabledOutlineColor`           | `--md-comp-icon-button-disabled-outline-color`            | Disabled outline, ahead of outlineColor.                                                |
+| `focusRingColor`                 | `--md-comp-icon-button-focus-ring-color`                  | Keyboard-visible focus outline color; default theme secondary.                          |
+| `focusRingWidth`                 | `--md-comp-icon-button-focus-ring-width`                  | Keyboard-visible focus outline width; default 3px.                                      |
+| `focusRingOffset`                | `--md-comp-icon-button-focus-ring-offset`                 | Keyboard-visible focus outline offset; default 3px.                                     |
+| `tonalContainerColor`            | `--md-comp-icon-button-tonal-container-color`             | See the authoritative slot guide for its native target, state or fallback.              |
+| `tonalColor`                     | `--md-comp-icon-button-tonal-color`                       | See the authoritative slot guide for its native target, state or fallback.              |
+| `standardColor`                  | `--md-comp-icon-button-standard-color`                    | See the authoritative slot guide for its native target, state or fallback.              |
+| `filledUnselectedContainerColor` | `--md-comp-icon-button-filled-unselected-container-color` | Existing filled-toggle-unselected background; ahead of containerColor.                  |
+| `filledUnselectedColor`          | `--md-comp-icon-button-filled-unselected-color`           | Existing filled-toggle-unselected foreground; ahead of iconColor.                       |
+| `tonalSelectedContainerColor`    | `--md-comp-icon-button-tonal-selected-container-color`    | Existing tonal-selected background; ahead of selectedContainerColor.                    |
+| `tonalSelectedColor`             | `--md-comp-icon-button-tonal-selected-color`              | Existing tonal-selected foreground; ahead of selectedIconColor.                         |
+| `standardSelectedColor`          | `--md-comp-icon-button-standard-selected-color`           | Existing standard-selected foreground; ahead of selectedIconColor.                      |
+
+<!-- customization-contract:end -->

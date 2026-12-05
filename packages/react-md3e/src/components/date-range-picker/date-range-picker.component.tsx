@@ -8,6 +8,8 @@ import { registerSlotComponent } from '../../internal/slots/render-slot-element'
 import { normalizeDates } from '../date-entry/date-entry-validation';
 import type { DateRangePickerProps } from './date-range-picker.types';
 import type { RangeCalendarValue } from '../range-calendar/range-calendar.types';
+import { dateRangePickerClasses } from './date-range-picker.classes';
+import { dateRangePickerField, dateRangePickerPanel } from './date-range-picker.styles';
 
 const emptyRange = [null, null] as const;
 
@@ -87,7 +89,7 @@ export function DateRangePicker<Format extends CalendarValueFormat = 'temporal'>
     ...(onMonthChange ? { onMonthChange } : {}),
     ...(weekStartsOn ? { weekStartsOn } : {}),
     slots: pickerRangeCalendarSlots(slots),
-    slotProps: pickerRangeCalendarSlotProps(slotProps),
+    slotProps: pickerRangeCalendarSlotProps(slotProps, dateRangePickerClasses),
     ...(showDaysOutsideCurrentMonth !== undefined ? { showDaysOutsideCurrentMonth } : {}),
     ...(fixedWeekNumber ? { fixedWeekNumber } : {}),
     ...(displayWeekNumber !== undefined ? { displayWeekNumber } : {}),
@@ -107,6 +109,11 @@ export function DateRangePicker<Format extends CalendarValueFormat = 'temporal'>
   return (
     <DatePickerPanel
       range
+      presentation={{
+        ...dateRangePickerClasses,
+        root: `${dateRangePickerClasses.root} ${dateRangePickerField}`,
+        panel: dateRangePickerPanel,
+      }}
       value={value === undefined ? undefined : normalizeDates(value, timezone)}
       defaultValue={normalizeDates(defaultValue, timezone)}
       rules={rules}

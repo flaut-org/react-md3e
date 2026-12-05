@@ -3,6 +3,7 @@ import type { ComponentPropsWithRef } from 'react';
 import { Button } from '../../button/button.component';
 import { ThemeProvider } from '../../../theme/theme-provider/theme-provider.component';
 import { Popover } from '../popover.component';
+import { popoverTokens } from '../popover.tokens';
 
 interface PopoverSlotEvidence {
   readonly events: string[];
@@ -49,6 +50,8 @@ function Fixture() {
     <ThemeProvider slotProps={{ root: { style: { padding: 24, minHeight: '100vh' } } }}>
       <h1>Popover slots</h1>
       <Popover
+        matchAnchorWidth
+        disablePadding
         trigger={
           <Button
             slotProps={{
@@ -69,8 +72,24 @@ function Fixture() {
             id: 'popover-slot-trigger',
             onClick: () => window.popoverSlotEvidence.events.push('slot-trigger'),
           },
-          root: { 'ref': rootRef, 'className': 'slot-root-class', 'data-testid': 'popover-slot-root' },
-          backdrop: { 'ref': backdropRef, 'data-testid': 'popover-slot-backdrop', 'aria-hidden': false },
+          root: {
+            'ref': rootRef,
+            'className': 'slot-root-class',
+            'data-testid': 'popover-slot-root',
+            'style': {
+              [popoverTokens.width]: '340px',
+              [popoverTokens.padding]: '22px',
+              [popoverTokens.borderRadius]: '13px',
+              [popoverTokens.fontSize]: '19px',
+              [popoverTokens.backdropColor]: 'rgb(12 24 36 / 10%)',
+            },
+          },
+          backdrop: {
+            'ref': backdropRef,
+            'className': 'slot-backdrop-class',
+            'data-testid': 'popover-slot-backdrop',
+            'aria-hidden': false,
+          },
           positioner: {
             'ref': positionerRef,
             'className': 'slot-positioner-class',
@@ -107,8 +126,15 @@ function Fixture() {
         trigger={<Button>Modal slot options</Button>}
         slots={{ dismiss: ForwardingButton }}
         slotProps={{
-          paper: { 'aria-label': 'Modal slotted options' },
-          dismiss: { 'data-testid': 'popover-slot-dismiss', 'aria-label': 'Dismiss modal options' },
+          paper: {
+            'aria-label': 'Modal slotted options',
+            'style': { [popoverTokens.dismissMinHeight]: '52px', [popoverTokens.dismissPadding]: '14px 24px' },
+          },
+          dismiss: {
+            'data-testid': 'popover-slot-dismiss',
+            'aria-label': 'Dismiss modal options',
+            'className': 'slot-dismiss-class',
+          },
         }}
       >
         <input aria-label="Modal note" />

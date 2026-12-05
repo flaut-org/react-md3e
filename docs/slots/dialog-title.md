@@ -67,3 +67,52 @@ under `test-results/ui-review/all-slots-2026-12-02/dialog-title/`. Source smoke 
 so it proves neither emitted CSS nor visual layout. Live dialog naming/focus, native DOM ref lifecycle,
 hydration, normal/reduced intermediate motion, actual images, built package checks and independent QA
 remain UNVERIFIED until parent integration.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Stable classes attach to their actual native targets
+without adding wrappers.
+Import `dialogTitleClasses` from the component's public entry or the package root.
+
+| Key       | Stable class               | Target and purpose                                                                      |
+| --------- | -------------------------- | --------------------------------------------------------------------------------------- |
+| `root`    | `md3e-DialogTitle-root`    | Actual Base UI Title heading; names its surrounding Dialog                              |
+| `icon`    | `md3e-DialogTitle-icon`    | Existing optional decorative icon wrapper above the heading content; MD3 extension      |
+| `hasIcon` | `md3e-DialogTitle-hasIcon` | Heading root when a non-nullish decorative icon is supplied; centers the basic headline |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+The icon's child SVG fills its decorative wrapper. Adjacent DialogActions spacing uses its stable
+root class; neither that relationship nor fullscreen title styling requires diagnostic markers.
+
+Import `dialogTitleTokens` and `DialogTitleTokenKey` from `/dialog` or the package root. Tokens may
+be declared on `slotProps.root.style`, its class, or a physical ancestor of the heading. A portaled
+Dialog does not inherit from an unrelated trigger; put inherited tokens on its themed portal host
+or the popup/heading itself. No public defaults are written on the root or icon.
+
+| Token key       | CSS custom property                     | Exact default / scope                                            |
+| --------------- | --------------------------------------- | ---------------------------------------------------------------- |
+| `fontFamily`    | `--md-comp-dialog-title-font-family`    | `headlineSmall` family; `titleLarge` in fullscreen               |
+| `fontSize`      | `--md-comp-dialog-title-font-size`      | `headlineSmall` size; `titleLarge` in fullscreen                 |
+| `lineHeight`    | `--md-comp-dialog-title-line-height`    | `headlineSmall` line height; `titleLarge` in fullscreen          |
+| `fontWeight`    | `--md-comp-dialog-title-font-weight`    | `headlineSmall` weight; `titleLarge` in fullscreen               |
+| `letterSpacing` | `--md-comp-dialog-title-letter-spacing` | `headlineSmall` tracking; `titleLarge` in fullscreen             |
+| `color`         | `--md-comp-dialog-title-color`          | `onSurface`; applies to the heading text                         |
+| `minHeight`     | `--md-comp-dialog-title-min-height`     | `auto` in normal block layout; `56px` fullscreen title row       |
+| `gap`           | `--md-comp-dialog-title-gap`            | `normal` in normal block layout; `8px` in fullscreen flex layout |
+| `paddingBlock`  | `--md-comp-dialog-title-padding-block`  | `24px 16px`; `24px` when last child; `4px` fullscreen            |
+| `paddingInline` | `--md-comp-dialog-title-padding-inline` | `24px` in both layouts                                           |
+| `iconSize`      | `--md-comp-dialog-title-icon-size`      | `24px`, shared inline/block size of the decorative wrapper       |
+| `iconColor`     | `--md-comp-dialog-title-icon-color`     | `secondary`; decorative icon only                                |
+| `iconGap`       | `--md-comp-dialog-title-icon-gap`       | `16px`, icon wrapper's block-end margin                          |
+
+General typography, minimum-height, gap and block-padding tokens remain effective in fullscreen.
+Their precedence is the public token, the parent's private fullscreen context, then the exact
+normal fallback above. Build-time-only effective aliases are private implementation details, not
+public tokens. The icon gap is separate from the fullscreen inline flex gap; changing the latter
+does not add a new layout or alter the basic icon-above-title arrangement. Ordinary consumer
+classes override layered library declarations without specificity tricks; inline ordinary CSS
+still has normal inline precedence.
+<!-- customization-contract:end -->

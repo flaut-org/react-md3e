@@ -6,6 +6,7 @@ import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { createSlotElement } from '../../../internal/slots/render-slot-element';
 import type { SlotProps } from '../../../internal/slots/slots.types';
 import { calendarTransition } from '../calendar.styles';
+import { calendarClasses } from '../calendar.classes';
 
 interface CalendarTransitionProps {
   readonly transitionKey: string;
@@ -53,7 +54,21 @@ export function CalendarTransition({
   return createSlotElement(
     root ?? 'div',
     {
-      ...mergeSlotProps<'div'>({ className: [calendarTransition, className].filter(Boolean).join(' ') }, rootProps),
+      ...mergeSlotProps<'div'>(
+        {
+          className: [
+            calendarTransition,
+            calendarClasses.viewTransitionContainer,
+            frame.direction === 'forward' ? calendarClasses.transitionForward : calendarClasses.transitionBackward,
+            frame.active && calendarClasses.transitionActive,
+            reduceAnimations && calendarClasses.reduceAnimations,
+            className,
+          ]
+            .filter(Boolean)
+            .join(' '),
+        },
+        rootProps,
+      ),
       'data-direction': frame.direction,
       'data-reduce': reduceAnimations,
       'data-active': frame.active,
@@ -61,12 +76,19 @@ export function CalendarTransition({
       'role': 'presentation',
     },
     frame.previous && (
-      <div key={`previous-${frame.key}`} data-calendar-previous="" inert aria-hidden="true">
+      <div
+        key={`previous-${frame.key}`}
+        className={calendarClasses.previousView}
+        data-calendar-previous=""
+        inert
+        aria-hidden="true"
+      >
         {frame.previous}
       </div>
     ),
     <div
       key={transitionKey}
+      className={calendarClasses.currentView}
       data-calendar-current=""
       onAnimationEnd={(event) => {
         if (event.target === event.currentTarget && event.animationName.startsWith('md3-calendar-enter')) {

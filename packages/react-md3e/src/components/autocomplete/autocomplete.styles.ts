@@ -1,22 +1,42 @@
 import { css } from '@linaria/core';
 import { color, motion, typography } from '../../styles/theme-tokens';
+import { elevationShadow } from '../../styles/elevation';
 import type { StyleObject } from '../../styles/style-object.types';
+import { textFieldClasses } from '../text-field/text-field.classes';
+import { buttonClasses } from '../button/button.classes';
+import { iconButtonClasses } from '../icon-button/icon-button.classes';
+import { autocompleteClasses as classes } from './autocomplete.classes';
+import { autocompleteTokens as tokens } from './autocomplete.tokens';
 
 const rootStyles = {
-  'display': 'inline-flex',
-  'flexDirection': 'column',
-  'inlineSize': 280,
-  'maxInlineSize': '100%',
-  'minInlineSize': 0,
-  "&[data-full-width='true']": { inlineSize: '100%' },
-  '& [data-md3-text-field]': { inlineSize: '100%' },
-  "&[data-multiple='true'] [data-md3-field-container]": { display: 'flex', flexWrap: 'wrap', paddingBlock: 8, gap: 8 },
-  // This wrapping composition owns a floating label outside TextField's single-row grid tracks.
-  "&&&[data-multiple='true'] [data-md3-field-label]": { insetInlineStart: 16, maxInlineSize: 'calc(100% - 32px)' },
-  "&&&[data-multiple='true'] [data-variant='filled'] [data-md3-field-label]": { insetInlineStart: 52 },
-  "&[data-multiple='true'] [data-md3-field-leading]": { display: 'contents' },
-  "&[data-multiple='true'] [data-md3-field-input]": { flexBasis: 64, inlineSize: 64, paddingBlock: 8 },
-  "&[data-multiple='true'] [data-md3-field-trailing]": { marginInlineStart: 'auto' },
+  display: 'inline-flex',
+  flexDirection: 'column',
+  inlineSize: `var(${tokens.width}, 280px)`,
+  maxInlineSize: '100%',
+  minInlineSize: 0,
+  [`&.${classes.fullWidth}` as const]: { inlineSize: `var(${tokens.width}, 100%)` },
+  [`& .${textFieldClasses.root}` as const]: { inlineSize: '100%' },
+  [`&.${classes.multiple} .${textFieldClasses.input}` as const]: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    paddingBlock: `var(${tokens.multiplePaddingBlock}, 8px)`,
+    gap: `var(${tokens.multipleGap}, 8px)`,
+  },
+  // Preserve the existing internal priority over TextField's single-row floating geometry.
+  [`&&&.${classes.multiple} .${textFieldClasses.inputLabel}` as const]: {
+    insetInlineStart: `var(${tokens.multipleLabelInsetInlineStart}, 16px)`,
+    maxInlineSize: 'calc(100% - 32px)',
+  },
+  [`&&&.${classes.multiple} .${textFieldClasses.filled} .${textFieldClasses.inputLabel}` as const]: {
+    insetInlineStart: `var(${tokens.multipleFilledLabelInsetInlineStart}, 52px)`,
+  },
+  [`&.${classes.multiple} .${textFieldClasses.startAdornment}` as const]: { display: 'contents' },
+  [`&.${classes.multiple} .${textFieldClasses.htmlInput}` as const]: {
+    flexBasis: `var(${tokens.multipleInputMinWidth}, 64px)`,
+    inlineSize: `var(${tokens.multipleInputMinWidth}, 64px)`,
+    paddingBlock: `var(${tokens.multipleInputPaddingBlock}, 8px)`,
+  },
+  [`&.${classes.multiple} .${textFieldClasses.endAdornment}` as const]: { marginInlineStart: 'auto' },
 } satisfies StyleObject;
 
 export const autocompleteRoot = css`
@@ -24,10 +44,10 @@ export const autocompleteRoot = css`
 `;
 
 const positionerStyles = {
-  zIndex: 1400,
+  zIndex: `var(${tokens.popupZIndex}, 1400)`,
   outline: 'none',
-  inlineSize: 'var(--anchor-width)',
-  maxInlineSize: 'var(--available-width)',
+  inlineSize: `var(${tokens.popupWidth}, var(--anchor-width))`,
+  maxInlineSize: `var(${tokens.popupMaxWidth}, var(--available-width))`,
 } satisfies StyleObject;
 
 export const autocompletePositioner = css`
@@ -35,7 +55,37 @@ export const autocompletePositioner = css`
 `;
 
 const popupStyles = {
-  '&[data-md3-autocomplete-popup]': { inlineSize: '100%', minInlineSize: 0, maxInlineSize: '100%', gap: 0 },
+  [`&.${classes.paper}` as const]: {
+    '--_menu-radius': `var(${tokens.popupBorderRadius}, var(--md-sys-shape-corner-large, 16px))`,
+    '--_menu-container': `var(${tokens.popupContainerColor}, ${color('surfaceContainerLow')})`,
+    '--_menu-label': `var(${tokens.popupLabelColor}, ${color('onSurface')})`,
+    '--_menu-icon': `var(${tokens.popupIconColor}, ${color('onSurfaceVariant')})`,
+    '--_menu-supporting': `var(${tokens.popupSupportingTextColor}, ${color('onSurfaceVariant')})`,
+    '--_menu-selected': `var(${tokens.popupSelectedContainerColor}, ${color('tertiaryContainer')})`,
+    '--_menu-on-selected': `var(${tokens.popupSelectedLabelColor}, ${color('onTertiaryContainer')})`,
+    '--_menu-disabled': `var(${tokens.popupDisabledColor}, ${color('onSurface')})`,
+    '--_menu-height': `var(${tokens.optionMinHeight}, 48px)`,
+    'inlineSize': '100%',
+    'minInlineSize': 0,
+    'maxInlineSize': '100%',
+    'gap': 0,
+    'maxBlockSize': `var(${tokens.popupMaxHeight}, min(480px, var(--available-height)))`,
+    'padding': `var(${tokens.popupPadding}, 4px)`,
+    'boxShadow': `var(${tokens.popupBoxShadow}, ${elevationShadow(3)})`,
+  },
+  '@media (forced-colors: active)': {
+    [`&.${classes.paper}` as const]: {
+      '--_menu-label': 'CanvasText',
+      '--_menu-icon': 'CanvasText',
+      '--_menu-supporting': 'CanvasText',
+      '--_menu-selected': 'Highlight',
+      '--_menu-on-selected': 'HighlightText',
+      '--_menu-disabled': 'GrayText',
+      '--_menu-container': 'Canvas',
+      'backgroundColor': 'Canvas',
+      'boxShadow': 'none',
+    },
+  },
 } satisfies StyleObject;
 
 export const autocompletePopup = css`
@@ -45,7 +95,7 @@ export const autocompletePopup = css`
 const listStyles = {
   display: 'flex',
   flexDirection: 'column',
-  gap: 2,
+  gap: `var(${tokens.listboxGap}, 2px)`,
   outline: 'none',
 } satisfies StyleObject;
 
@@ -53,10 +103,46 @@ export const autocompleteList = css`
   ${listStyles}
 `;
 
+const optionStyles = {
+  'gap': `var(${tokens.optionGap}, 12px)`,
+  'minBlockSize': `var(${tokens.optionMinHeight}, var(--_menu-height))`,
+  'paddingBlock': `var(${tokens.optionPaddingBlock}, 8px)`,
+  'paddingInline': `var(${tokens.optionPaddingInline}, 16px)`,
+  'borderRadius': `var(${tokens.optionBorderRadius}, var(--md-sys-shape-corner-extra-small, 4px))`,
+  '&:first-child': {
+    borderStartStartRadius: `var(${tokens.optionBorderRadius}, var(--_menu-item-start-radius))`,
+    borderStartEndRadius: `var(${tokens.optionBorderRadius}, var(--_menu-item-start-radius))`,
+  },
+  [`&:nth-last-child(1 of :where(.${classes.option}:not([hidden])))` as const]: {
+    borderEndStartRadius: `var(${tokens.optionBorderRadius}, var(--_menu-item-end-radius))`,
+    borderEndEndRadius: `var(${tokens.optionBorderRadius}, var(--_menu-item-end-radius))`,
+  },
+  [`&.${classes.option}.${classes.optionSelected}` as const]: {
+    borderRadius: `var(${tokens.optionSelectedBorderRadius}, var(${tokens.optionBorderRadius}, var(--md-sys-shape-corner-medium, 12px)))`,
+  },
+} satisfies StyleObject;
+
+export const autocompleteOption = css`
+  ${optionStyles}
+`;
+
+const optionBodyStyles = { gap: `var(${tokens.optionGap}, 12px)` } satisfies StyleObject;
+
+export const autocompleteOptionBody = css`
+  ${optionBodyStyles}
+`;
+
+const statusDefaults = typography('bodyMedium');
 const statusStyles = {
-  ...typography('bodyMedium'),
-  padding: '16px',
-  color: 'var(--_menu-supporting)',
+  ...statusDefaults,
+  'fontFamily': `var(${tokens.statusFontFamily}, ${statusDefaults.fontFamily})`,
+  'fontSize': `var(${tokens.statusFontSize}, ${statusDefaults.fontSize})`,
+  'lineHeight': `var(${tokens.statusLineHeight}, ${statusDefaults.lineHeight})`,
+  'fontWeight': `var(${tokens.statusFontWeight}, ${statusDefaults.fontWeight})`,
+  'letterSpacing': `var(${tokens.statusLetterSpacing}, ${statusDefaults.letterSpacing})`,
+  'padding': `var(${tokens.statusPadding}, 16px)`,
+  'color': `var(${tokens.statusColor}, var(--_menu-supporting))`,
+  '@media (forced-colors: active)': { color: 'CanvasText' },
 } satisfies StyleObject;
 
 export const autocompleteStatus = css`
@@ -70,47 +156,51 @@ const actionStyles = {
   'justifyContent': 'center',
   'boxSizing': 'border-box',
   'flexShrink': 0,
-  'inlineSize': 48,
-  'blockSize': 48,
+  'inlineSize': `var(${tokens.indicatorSize}, 48px)`,
+  'blockSize': `var(${tokens.indicatorSize}, 48px)`,
   'margin': 0,
   'border': 0,
-  'borderRadius': '50%',
+  'borderRadius': `var(${tokens.indicatorBorderRadius}, 50%)`,
   'padding': 0,
   'background': 'transparent',
-  'color': color('onSurfaceVariant'),
+  'color': `var(${tokens.indicatorColor}, ${color('onSurfaceVariant')})`,
   'cursor': 'pointer',
   'touchAction': 'manipulation',
   'WebkitTapHighlightColor': 'transparent',
-  // TextField reserves 16px at the end; a 4px hit inset plus the inner 4px gives balanced 8px paint insets.
+  // The old trailing target paint inset stays unchanged; custom size is an intentional consumer layout choice.
   '&:last-child': { marginInlineEnd: -12 },
-  '& svg': {
+  [`& .${classes.actionIcon}` as const]: {
     position: 'relative',
-    inlineSize: 24,
-    blockSize: 24,
+    inlineSize: `var(${tokens.indicatorIconSize}, 24px)`,
+    blockSize: `var(${tokens.indicatorIconSize}, 24px)`,
     fill: 'none',
     stroke: 'currentColor',
     strokeWidth: 2,
   },
-  // Library replacements keep their own state-layer presentation; compatible native wrappers inherit this one.
-  '&:not([data-md3-button], [data-md3-icon-button])::before': {
+  // Registered library replacements keep their own state layer; native wrappers use this one.
+  [`&:not(.${buttonClasses.root}, .${iconButtonClasses.root})::before` as const]: {
     content: "''",
     position: 'absolute',
-    inset: 4,
+    inset: `var(${tokens.indicatorStateInset}, 4px)`,
     borderRadius: 'inherit',
     backgroundColor: 'currentColor',
     opacity: 0,
     pointerEvents: 'none',
     transition: `opacity ${motion('effects')}`,
   },
-  '&:focus-visible': { outline: `3px solid ${color('secondary')}`, outlineOffset: -3 },
-  '&:focus-visible::before, &:active:not(:disabled)::before': { opacity: 0.1 },
-  '&:disabled': { cursor: 'default', opacity: 0.38 },
+  '&:focus-visible': {
+    outline: `3px solid var(${tokens.indicatorFocusRingColor}, ${color('secondary')})`,
+    outlineOffset: -3,
+  },
+  '&:focus-visible::before': { opacity: `var(${tokens.indicatorFocusOpacity}, 0.1)` },
+  '&:active:not(:disabled)::before': { opacity: `var(${tokens.indicatorPressedOpacity}, 0.1)` },
+  '&:disabled': { cursor: 'default', opacity: `var(${tokens.indicatorDisabledOpacity}, 0.38)` },
   '@media (hover: hover)': {
-    '&:hover:not(:disabled):not(:focus-visible)::before': { opacity: 0.08 },
-    '&:hover:active:not(:disabled)::before': { opacity: 0.1 },
+    '&:hover:not(:disabled):not(:focus-visible)::before': { opacity: `var(${tokens.indicatorHoverOpacity}, 0.08)` },
+    '&:hover:active:not(:disabled)::before': { opacity: `var(${tokens.indicatorPressedOpacity}, 0.1)` },
   },
   '@media (prefers-reduced-motion: reduce)': {
-    '&:not([data-md3-button], [data-md3-icon-button])::before': { transition: 'none' },
+    [`&:not(.${buttonClasses.root}, .${iconButtonClasses.root})::before` as const]: { transition: 'none' },
   },
   '@media (forced-colors: active)': {
     'color': 'ButtonText',

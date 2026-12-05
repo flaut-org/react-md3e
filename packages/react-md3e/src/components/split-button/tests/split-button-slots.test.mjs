@@ -65,9 +65,14 @@ writeFileSync(
 );
 after(() => rmSync(temporaryDirectory, { recursive: true, force: true }));
 
-const { SplitButton, resolveSplitButtonSlots, splitButtonPrimaryClick, registerSlotComponent } = await import(
-  pathToFileURL(runtimePath)
-);
+const {
+  SplitButton,
+  resolveSplitButtonSlots,
+  splitButtonPrimaryClick,
+  registerSlotComponent,
+  splitButtonClasses,
+  splitButtonTokens,
+} = await import(pathToFileURL(runtimePath));
 const render = (props = {}) =>
   renderToStaticMarkup(
     createElement(SplitButton, {
@@ -212,6 +217,52 @@ test('SP-S02/04/06 real slot replacements retain content and resolve current con
   assert.match(iconTag, /tabindex="-1"/);
 });
 
+test('SP-C02/05/07 stable native classes and inherited token styles survive href/loading/replacement branches', () => {
+  const html = render({
+    variant: 'outlined',
+    size: 'extraLarge',
+    loading: true,
+    fullWidth: true,
+    startIcon: '+',
+    buttonProps: { href: '/publish', slotProps: { label: { className: 'legacy-label' } } },
+    slots: { root: 'section', startIcon: 'i', label: 'strong', loadingIndicator: 'em' },
+    slotProps: {
+      root: { className: 'consumer-root', style: { [splitButtonTokens.gap]: '7px' } },
+      button: { className: 'consumer-action' },
+      menuButton: { className: 'consumer-toggle' },
+      icon: { className: 'consumer-icon' },
+      startIcon: { className: 'consumer-start' },
+      label: { className: 'consumer-label' },
+      loadingIndicator: { className: 'consumer-loading' },
+    },
+  });
+  const nativePart = (tag, key, consumerClass) => {
+    const native = html.match(new RegExp(`<${tag}\\b[^>]*class="[^"]*\\b${splitButtonClasses[key]}\\b[^>]*>`))?.[0];
+
+    assert.ok(native, `${key} must decorate the actual ${tag} target.`);
+    assert.match(native, new RegExp(`\\b${consumerClass}\\b`));
+
+    return native;
+  };
+  const root = nativePart('section', 'root', 'consumer-root');
+  const primary = nativePart('a', 'button', 'consumer-action');
+
+  for (const key of ['outlined', 'sizeExtraLarge', 'disabled', 'loading', 'fullWidth']) {
+    assert.match(root, new RegExp(`\\b${splitButtonClasses[key]}\\b`));
+  }
+
+  assert.match(root, /style="--md-comp-split-button-gap:7px"/);
+  assert.match(primary, /aria-disabled="true"/);
+  assert.doesNotMatch(primary, /href=/);
+  nativePart('button', 'menuButton', 'consumer-toggle');
+  nativePart('svg', 'icon', 'consumer-icon');
+  nativePart('i', 'startIcon', 'consumer-start');
+  assert.match(nativePart('strong', 'label', 'consumer-label'), /legacy-label/);
+  nativePart('em', 'loadingIndicator', 'consumer-loading');
+  assert.equal((html.match(/data-md3-split-button=""/g) ?? []).length, 1);
+  assert.match(render({ buttonProps: { href: '/publish' } }), /<a[^>]*href="\/publish"[^>]*>/);
+});
+
 test('SP-S05/07 native primary handlers precede and can cancel only the semantic primary action', () => {
   const calls = [];
   const element = SplitButton({
@@ -334,7 +385,12 @@ test('SP-S04/06/07 popup adapters retain Menu state, alias precedence and trigge
   assert.equal('id' in resolved.menuOptions, false);
   assert.equal(popup.id, 'new-paper');
   assert.equal(combinedPopup.id, 'new-paper');
-  assert.deepEqual(popup.className.split(/\s+/).sort(), ['legacy-list', 'legacy-paper']);
+  assert.deepEqual(
+    popup.className.split(/\s+/).sort(),
+    ['legacy-list', 'legacy-paper', splitButtonClasses.list, splitButtonClasses.paper].sort(),
+  );
+  assert.equal(resolved.menuSlotProps.root.className, splitButtonClasses.portal);
+  assert.equal(resolved.menuSlotProps.positioner.className, splitButtonClasses.positioner);
   assert.equal(calls[0], true);
   assert.equal(calls[1], menuState);
   popup.onClick(new Event('click'));

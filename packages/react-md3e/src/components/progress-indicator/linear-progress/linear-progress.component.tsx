@@ -2,15 +2,44 @@ import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { createSlotElement } from '../../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { linearGraphic } from './linear-progress.styles';
+import { progressIndicatorClasses } from '../progress-indicator.classes';
 import type { ProgressGraphicProps } from '../progress-graphic.types';
 
 export function LinearProgress({ ownerState, slots, slotProps }: ProgressGraphicProps) {
   const { appearance, thickness, indeterminate, wave } = ownerState;
-  const svgProps = mergeSlotProps<'svg'>({ className: linearGraphic }, resolveSlotProps(slotProps?.svg, ownerState));
-  const trackProps = resolveSlotProps(slotProps?.track, ownerState);
-  const bar1Props = resolveSlotProps(slotProps?.bar1, ownerState);
-  const bar2Props = indeterminate ? resolveSlotProps(slotProps?.bar2, ownerState) : undefined;
-  const stopProps = resolveSlotProps(slotProps?.stopIndicator, ownerState);
+  const svgProps = mergeSlotProps<'svg'>(
+    {
+      className: [
+        linearGraphic,
+        progressIndicatorClasses.svg,
+        progressIndicatorClasses[ownerState.variant],
+        progressIndicatorClasses[appearance],
+        progressIndicatorClasses[thickness === 8 ? 'thickness8' : 'thickness4'],
+        appearance === 'wavy' && wave && progressIndicatorClasses.waveActive,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    },
+    resolveSlotProps(slotProps?.svg, ownerState),
+  );
+  const trackProps = mergeSlotProps<'rect' | 'path'>(
+    { className: progressIndicatorClasses.track },
+    resolveSlotProps(slotProps?.track, ownerState),
+  );
+  const bar1Props = mergeSlotProps<'rect'>(
+    { className: progressIndicatorClasses.bar1 },
+    resolveSlotProps(slotProps?.bar1, ownerState),
+  );
+  const bar2Props = indeterminate
+    ? mergeSlotProps<'rect'>(
+        { className: progressIndicatorClasses.bar2 },
+        resolveSlotProps(slotProps?.bar2, ownerState),
+      )
+    : undefined;
+  const stopProps = mergeSlotProps<'span'>(
+    { className: progressIndicatorClasses.stopIndicator },
+    resolveSlotProps(slotProps?.stopIndicator, ownerState),
+  );
 
   return (
     <>

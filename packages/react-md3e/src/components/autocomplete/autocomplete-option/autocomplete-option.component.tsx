@@ -8,6 +8,8 @@ import { rippleSurface } from '../../../internal/ripple/ripple.styles';
 import { MenuItemContent } from '../../menu-item-content/menu-item-content.component';
 import { menuItem, menuItemBody } from '../../menu-item-content/menu-item-content.styles';
 import type { AutocompleteProps } from '../autocomplete.types';
+import { autocompleteClasses } from '../autocomplete.classes';
+import { autocompleteOption, autocompleteOptionBody } from '../autocomplete.styles';
 
 export function AutocompleteOption<T>({
   option,
@@ -34,10 +36,21 @@ export function AutocompleteOption<T>({
       value={option}
       index={index}
       disabled={disabled}
-      className={menuItem}
+      className={`${menuItem} ${autocompleteOption} ${autocompleteClasses.option}`}
       data-md3-menu-item=""
       render={(props, state) => {
-        const attributes = { ...props, 'data-focus-visible': state.highlighted && focusVisible ? '' : undefined };
+        const attributes = {
+          ...props,
+          'data-focus-visible': state.highlighted && focusVisible ? '' : undefined,
+          'className': [
+            props.className,
+            state.selected && autocompleteClasses.optionSelected,
+            disabled && autocompleteClasses.optionDisabled,
+            state.highlighted && focusVisible && autocompleteClasses.optionFocusVisible,
+          ]
+            .filter(Boolean)
+            .join(' '),
+        };
         const element = (
           renderOption ? (
             renderOption(attributes, option, { selected: state.selected, inputValue, index })
@@ -53,7 +66,10 @@ export function AutocompleteOption<T>({
           undefined,
           <>
             <span ref={rippleRef} className={rippleSurface} aria-hidden="true" />
-            <span className={menuItemBody} data-md3-menu-item-body="">
+            <span
+              className={`${menuItemBody} ${autocompleteOptionBody} ${autocompleteClasses.optionBody}`}
+              data-md3-menu-item-body=""
+            >
               {element.props.children}
             </span>
           </>,

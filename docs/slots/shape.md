@@ -38,8 +38,9 @@ Shape's `children` prop.
 A root slot can be a static object or a callback, resolved once per render. `ShapeOwnerState`
 contains resolved `variant`, `morph`, `size` and `color`, defaulting to `cookie9Sided`, `true`,
 `medium` and `primaryContainer`. Owner state and slot configuration do not reach native DOM.
-Consumer classes merge with the extracted class; styles, events and refs reach the selected
-root. Required shape, variant, morph, size and color data selectors remain component-owned.
+Consumer classes merge with the extracted and semantic classes; styles, events and refs reach the
+selected root. Required shape, variant, morph, size and color data markers remain component-owned
+for compatibility; they are not the styling API.
 
 Shape preserves automatic semantics. A nonblank `aria-label` or `aria-labelledby` on the root
 makes the wrapper `role="img"`; unnamed shapes have no role and are hidden by default. An explicit
@@ -79,8 +80,78 @@ slot; consumer visual children do not create additional owned image/icon slots.
 Pre-test discovery is saved at
 `test-results/ui-review/all-slots-2026-12-02/shape/invariants-initial-2026-12-03.md`.
 Colocated source type checks cover own props, root native props/ref, callbacks and excluded content.
-`shape-slots.test.mjs` covers SSR anatomy/selectors/content, names/decorative defaults, callbacks,
-root replacement, event/ref forwarding and registered composition. No styles or geometry generator
-was changed. Source checks do not establish browser visual/input, actual DOM ref attachment,
+`shape-slots.test.mjs` covers source-rendered SSR anatomy/classes/content, names/decorative defaults,
+callbacks, root replacement, event/ref forwarding, registered composition and every finite styling
+choice. CSS customization adds inherited property controls without changing geometry generators or
+path data. Source checks do not establish browser visual/input, actual DOM ref attachment,
 hydration/RSC distribution, motion/reduced-motion, forced-colors, RTL or independent QA claims;
 these remain UNVERIFIED pending aggregate validation. No visual baselines were updated or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, inherited component
+tokens and semantic classes. Import `shapeClasses`, `ShapeClassKey`, `shapeTokens` and
+`ShapeTokenKey` from `@flaut-travel/react-md3e/shape`.
+Every class below targets the same actual root, including native/custom replacements. Shape adds
+no interior slots, class-only wrappers or styling state.
+
+| Keys                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Stable class / condition                               | Target and purpose                                                          |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------- |
+| `root`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | `md3e-Shape-root`                                      | The sole native illustration/decorative root.                               |
+| `variantCircle`, `variantSquare`, `variantSlanted`, `variantArch`, `variantFan`, `variantArrow`, `variantSemiCircle`, `variantOval`, `variantPill`, `variantTriangle`, `variantDiamond`, `variantClamShell`, `variantPentagon`, `variantGem`, `variantSunny`, `variantVerySunny`, `variantCookie4Sided`, `variantCookie6Sided`, `variantCookie7Sided`, `variantCookie9Sided`, `variantCookie12Sided`, `variantGhostish`, `variantClover4Leaf`, `variantClover8Leaf`, `variantBurst`, `variantSoftBurst`, `variantBoom`, `variantSoftBoom`, `variantFlower`, `variantPuffy`, `variantPuffyDiamond`, `variantPixelCircle`, `variantPixelTriangle`, `variantBun`, `variantHeart` | `md3e-Shape-<key>`; exactly one, selected by `variant` | Existing compiled silhouette; `variantCookie9Sided` by default.             |
+| `sizeSmall`, `sizeMedium`, `sizeLarge`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | `md3e-Shape-<key>`; exactly one, selected by `size`    | Existing 40/80/120px root size; medium by default.                          |
+| `colorSurface`, `colorSurfaceDim`, `colorSurfaceBright`, `colorSurfaceContainerLowest`, `colorSurfaceContainerLow`, `colorSurfaceContainer`, `colorSurfaceContainerHigh`, `colorSurfaceContainerHighest`, `colorInverseSurface`, `colorPrimary`, `colorPrimaryContainer`, `colorSecondary`, `colorSecondaryContainer`, `colorTertiary`, `colorTertiaryContainer`, `colorError`, `colorErrorContainer`                                                                                                                                                                                                                                                                         | `md3e-Shape-<key>`; exactly one, selected by `color`   | Existing Surface container/content color pair; primaryContainer by default. |
+| `morphEnabled`, `morphDisabled`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | `md3e-Shape-<key>`; exactly one, selected by `morph`   | Compatible polygon morph or exact static SVG mask. Enabled by default.      |
+
+Finite prop selectors use these constants; compatibility `data-*` markers remain in markup.
+Reduced motion, feature support and forced colors remain native CSS conditions. Direct `img` and
+`svg` rules intentionally describe caller-owned content types, not hidden library structural slots;
+their existing fill/center behavior is preserved without cloning or decorating children.
+
+### Tokens and inheritance
+
+All public names below are consumed with `var()` fallbacks on actual CSS properties. Shape never
+assigns public defaults inline or on descendants. Set tokens on `slotProps.root.style`, a root class,
+or a physical DOM ancestor; nested scopes and normal CSS inheritance work without a provider.
+Dimensions need CSS units. Normal application classes can override library rules in `app` or
+unlayered CSS without hash selectors or `!important`.
+
+| Token key        | CSS custom property                | Default / scope                                                                                                                                                    |
+| ---------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `size`           | `--md-comp-shape-size`             | Root inline size: 40px, 80px or 120px according to `size`; applies to all three sizes. The aspect ratio remains 1:1 unless native consumer CSS changes dimensions. |
+| `containerColor` | `--md-comp-shape-container-color`  | Root background: selected Surface role, primaryContainer by default.                                                                                               |
+| `color`          | `--md-comp-shape-color`            | Root foreground: selected paired role, onPrimaryContainer by default; direct SVG fill follows currentColor.                                                        |
+| `imageObjectFit` | `--md-comp-shape-image-object-fit` | Direct caller-owned `img` object-fit: cover; image box remains 100% in both axes.                                                                                  |
+| `iconSize`       | `--md-comp-shape-icon-size`        | Direct caller-owned `svg` inline/block size: 40% of the Shape box.                                                                                                 |
+| `morphDuration`  | `--md-comp-shape-morph-duration`   | Enabled supported morph duration: legacy `--md3e-shape-morph-duration`, then the theme default-spatial duration.                                                   |
+| `morphEasing`    | `--md-comp-shape-morph-easing`     | Enabled supported morph easing: legacy `--md3e-shape-morph-easing`, then the theme default-spatial spring easing.                                                  |
+
+The two existing documented `--md3e-shape-morph-*` names remain supported, including inherited
+values; canonical component tokens win when both are supplied. Reduced motion disables transitions
+even when duration/easing tokens are set. Static mode always retains exact SVG masks. Forced colors
+intentionally uses CanvasText/Canvas and forced-color-adjust none instead of custom fill/foreground.
+Contour data is not a token: choose `variant` and `morph`, or apply deliberate consumer CSS yourself.
+
+```tsx
+<section className="illustration-scope">
+  <Shape
+    variant="flower"
+    slotProps={{ root: { className: 'illustration', style: { [shapeTokens.color]: 'white' } } }}
+  />
+</section>
+```
+
+```css
+.illustration-scope {
+  --md-comp-shape-size: 96px;
+  --md-comp-shape-container-color: rebeccapurple;
+}
+```
+
+Initial CSS pre-test discovery is retained at
+`test-results/ui-review/css-customization/shape/invariants-initial-2026-12-05.md`.
+Fresh-build browser, extraction/layer, RSC and independent visual QA evidence remains separate from
+the source SSR/type checks; no browser presentation claim follows from source checks alone.
+<!-- customization-contract:end -->

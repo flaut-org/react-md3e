@@ -96,3 +96,40 @@ existing built package; it cannot verify CSS extraction or visual output. Manual
 proves transport/cleanup preservation, not actual browser attachment. Full package declarations,
 consumer builds, browser keyboard/focus/ref, responsive/RTL geometry, normal/reduced intermediate
 motion, viewed images, RSC/hydration and independent QA remain UNVERIFIED pending parent integration.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import `buttonGroupButtonClasses`, `buttonGroupButtonTokens`,
+`ButtonGroupButtonClassKey` and `ButtonGroupButtonTokenKey` from `/button-group` or the package root.
+Each class merges with the consumer's class and the corresponding Button class on the actual
+native slot, including replacements and all three selection modes; no wrapper is added.
+
+| Key                | Stable class                              | Target and purpose                                                                  |
+| ------------------ | ----------------------------------------- | ----------------------------------------------------------------------------------- |
+| `root`             | `md3e-ButtonGroupButton-root`             | Actual Button root composed with Base UI Toggle in single/multiple selection modes. |
+| `startIcon`        | `md3e-ButtonGroupButton-startIcon`        | Existing decorative start-icon wrapper, present when startIcon is supplied.         |
+| `endIcon`          | `md3e-ButtonGroupButton-endIcon`          | Existing decorative end-icon wrapper, present when endIcon is supplied.             |
+| `label`            | `md3e-ButtonGroupButton-label`            | Existing MD3 text/content wrapper.                                                  |
+| `loadingIndicator` | `md3e-ButtonGroupButton-loadingIndicator` | Existing decorative centered loading wrapper, present while loading.                |
+
+`buttonGroupButtonTokens` is an empty readonly map and `ButtonGroupButtonTokenKey` is `never`.
+This component has no independent skin: [Button](button.md) owns colors, typography, size, shape,
+focus, loading, ripple and its existing state classes; [ButtonGroup](button-group.md) owns connected
+corners, gaps and child growth. Use `buttonTokens` on the native child root or a physical DOM ancestor
+for the Button skin and `buttonGroupTokens` on the group or an ancestor for coupled group geometry.
+The library introduces no duplicate child-token defaults or JavaScript token bridge. Explicit Button
+size/corner tokens retain their documented precedence over group contextual geometry.
+
+Use this component's slot `className` for local part overrides. Button's selected/unselected,
+disabled/loading, variant, size and shape classes remain on the same native root; there is no second
+state owner. Browser/primitive state attributes remain live internal inputs, not consumer structural
+selectors, and uncontrolled selection still comes directly from Base UI's render state.
+
+The CSS rollout inventory is
+`test-results/ui-review/css-customization/button-group-button/invariants-2026-12-05.md`.
+Fresh package exports, CSS extraction/layers, browser interaction/geometry, image review and
+independent QA are centralized integration gates and remain UNVERIFIED by source-only checks.
+<!-- customization-contract:end -->

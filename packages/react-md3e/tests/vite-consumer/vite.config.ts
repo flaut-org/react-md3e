@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import wyw from '@wyw-in-js/vite';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { fileURLToPath } from 'node:url';
@@ -33,11 +34,21 @@ export default defineConfig({
   // Reference the previous CSS-free consumption model to measure automatic-import overhead.
   resolve: example === 'legacy' ? { conditions: ['node', 'production'] } : {},
   plugins: [
+    ...(example === 'linaria-customization' ? [wyw({ prefixer: false })] : []),
     {
       name: 'css-consumer',
       // Each case is built independently so another entry cannot mask a missing dependency.
       transform(code, id) {
         if (id.endsWith('/main.tsx')) {
+          if (example === 'customization-maps') {
+            return {
+              code: `import { buttonClasses } from '@flaut-travel/react-md3e';
+import { textFieldTokens } from '@flaut-travel/react-md3e/text-field';
+document.getElementById('root').textContent = buttonClasses.root + ' ' + textFieldTokens.labelFontSize;`,
+              map: null,
+            };
+          }
+
           if (example === 'legacy') {
             const styles = ['theme', 'button', 'checkbox']
               .map((name) => `import '@flaut-travel/react-md3e/${name}/styles.css';`)

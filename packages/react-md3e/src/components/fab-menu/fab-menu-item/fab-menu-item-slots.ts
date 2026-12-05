@@ -16,6 +16,7 @@ import type {
   FabMenuItemSlots,
 } from '../fab-menu.types';
 import { fabMenuItem } from '../fab-menu.styles';
+import { fabMenuItemClasses } from './fab-menu-item.classes';
 
 type OwnProps = Omit<FabMenuItemProps, 'slots' | 'slotProps'>;
 type RootProps = FunctionComponent<MenuItemRootSlotProps>;
@@ -31,7 +32,13 @@ export function fabMenuItemSlots({ fab, ...slots }: FabMenuItemSlots): MenuItemS
 }
 
 function mergeRootProps(fab: MenuItemRootSlotProps | undefined, root: MenuItemRootSlotProps | undefined) {
-  const merged = mergeSlotProps<RootProps>(mergeSlotProps<RootProps>({ className: fabMenuItem }, fab), root);
+  const merged = mergeSlotProps<RootProps>(
+    mergeSlotProps<RootProps>(
+      { className: [fabMenuItem, fabMenuItemClasses.root, fabMenuItemClasses.fab].join(' ') },
+      fab,
+    ),
+    root,
+  );
   const ref = mergeSlotRefs(fab?.ref, root?.ref);
 
   return {
@@ -61,8 +68,14 @@ export function fabMenuItemSlotProps(own: OwnProps, slotProps: FabMenuItemSlotPr
 
     return current;
   };
-  const adaptSpan = (value: FabMenuItemSlotProps['content']): MenuItemSlotProps['content'] =>
-    typeof value === 'function' ? (state) => value(stateFor(state)) : value;
+  const adaptSpan = (key: 'content' | 'leadingIcon' | 'label'): NonNullable<MenuItemSlotProps['content']> => {
+    const value = slotProps[key];
+    const defaults = { className: fabMenuItemClasses[key] };
+
+    return typeof value === 'function'
+      ? (state) => mergeSlotProps<'span'>(defaults, value(stateFor(state)))
+      : mergeSlotProps<'span'>(defaults, value);
+  };
   let root: SlotPropsValue<MenuItemRootSlotProps, MenuItemOwnerState>;
 
   if (typeof slotProps.root === 'function' || typeof slotProps.fab === 'function') {
@@ -75,14 +88,10 @@ export function fabMenuItemSlotProps(own: OwnProps, slotProps: FabMenuItemSlotPr
     root = mergeRootProps(slotProps.fab, slotProps.root);
   }
 
-  const content = adaptSpan(slotProps.content);
-  const leadingIcon = adaptSpan(slotProps.leadingIcon);
-  const label = adaptSpan(slotProps.label);
-
   return {
     root,
-    ...(content !== undefined ? { content } : {}),
-    ...(leadingIcon !== undefined ? { leadingIcon } : {}),
-    ...(label !== undefined ? { label } : {}),
+    content: adaptSpan('content'),
+    leadingIcon: adaptSpan('leadingIcon'),
+    label: adaptSpan('label'),
   };
 }

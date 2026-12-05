@@ -4,6 +4,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { build } from 'vite';
+import { switchClasses } from '../switch.classes';
+import { switchTokens } from '../switch.tokens';
 
 const sourceDirectory = fileURLToPath(new URL('../../../', import.meta.url));
 const packageDirectory = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -113,20 +115,26 @@ test('SW-SLOT-01 four replacements retain default anatomy, geometry and exact na
   await expect(root).not.toHaveAttribute('aria-readonly');
   await expect(root).not.toHaveAttribute('aria-required');
   await expect(root).toHaveClass(/custom-root/);
+  await expect(root).toHaveClass(new RegExp(`\\b${switchClasses.root}\\b`));
   await expect(root).toHaveCSS('outline-offset', '7px');
   await expect(track).toHaveClass(/custom-track/);
+  await expect(track).toHaveClass(new RegExp(`\\b${switchClasses.track}\\b`));
   await expect(track).toHaveAttribute('data-replacement-track', '');
   await expect(track).toHaveAttribute('aria-hidden', 'true');
   await expect(track).toHaveAttribute('title', 'Track');
   await expect(base).toHaveClass(/custom-base/);
+  await expect(base).toHaveClass(new RegExp(`\\b${switchClasses.switchBase}\\b`));
   await expect(base).toHaveAttribute('data-replacement-base', '');
   await expect(base).toHaveAttribute('aria-hidden', 'true');
   await expect(thumb).toHaveClass(/custom-thumb/);
+  await expect(thumb).toHaveClass(new RegExp(`\\b${switchClasses.thumb}\\b`));
   await expect(thumb).toHaveAttribute('data-replacement-thumb', '');
   await expect(thumb).not.toHaveAttribute('data-checked');
   await expect(thumb).toHaveAttribute('data-has-icon', 'false');
   await expect(root.locator(':scope > span')).toHaveCount(2);
   await expect(base.locator(':scope > span')).toHaveCount(2);
+  await expect(base.locator(`:scope > .${switchClasses.ripple}`)).toHaveCount(1);
+  await expect(base.locator(`.${switchClasses.icon}`)).toHaveCount(0);
   await expect(root.locator('input')).toHaveCount(0);
   await expect(page.locator('input[type="checkbox"]')).toHaveCount(7);
   expect(await root.evaluate((node) => node.nextElementSibling?.id)).toBe('slotted-input');
@@ -154,6 +162,7 @@ test('SW-SLOT-05 owner state, native handlers, keyboard, controlled state and ve
   await expect(page.locator('#slotted-input')).toBeChecked();
   await expect(root.locator('[data-md3-switch-handle]')).toHaveAttribute('data-has-icon', 'true');
   await expect(root.locator('[data-md3-switch-handle] svg')).toHaveCount(1);
+  await expect(root.locator(`.${switchClasses.thumb} > .${switchClasses.icon} > svg`)).toHaveCount(1);
   expect(await page.evaluate(() => window.switchSlotEvidence.events)).toEqual(['root-click:false', 'change:true:true']);
   await root.focus();
   await page.keyboard.press('Space');
@@ -302,4 +311,106 @@ test('SW-SLOT-09 explicit root names override synthesized native labels with ari
   await expect(explicitLabel).toBeChecked();
   await page.getByText('Second native label', { exact: true }).click();
   await expect(explicitLabelledBy).toBeChecked();
+});
+
+test('SW-CSS-04/07 inherited general controls survive state changes, disabled precedence and ordinary classes', async ({
+  page,
+}) => {
+  const root = page.getByRole('switch', { name: 'Slotted setting' });
+  const track = root.locator(`.${switchClasses.track}`);
+  const thumb = root.locator(`.${switchClasses.thumb}`);
+  const base = root.locator(`.${switchClasses.switchBase}`);
+  const disabled = page.getByRole('switch', { name: 'Disabled native route' });
+  const general = {
+    [switchTokens.trackColor]: 'rgb(11, 22, 33)',
+    [switchTokens.trackOutlineColor]: 'rgb(100, 111, 122)',
+    [switchTokens.thumbColor]: 'rgb(44, 55, 66)',
+    [switchTokens.iconColor]: 'rgb(77, 88, 99)',
+    [switchTokens.stateLayerColor]: 'rgb(123, 134, 145)',
+    [switchTokens.stateLayerOpacity]: '0.23',
+    [switchTokens.trackOutlineWidth]: '3px',
+    [switchTokens.trackBorderRadius]: '9px',
+    [switchTokens.thumbBorderRadius]: '7px',
+    [switchTokens.iconSize]: '12px',
+    [switchTokens.focusOutlineColor]: 'rgb(146, 157, 168)',
+    [switchTokens.focusOutlineWidth]: '4px',
+    [switchTokens.focusOutlineOffset]: '3px',
+  };
+
+  await root.evaluate((node, controls) => {
+    for (const [name, value] of Object.entries(controls)) {
+      node.parentElement!.style.setProperty(name, value);
+    }
+  }, general);
+
+  const expectGeneral = async () => {
+    await settle(root);
+    await expect(track).toHaveCSS('background-color', general[switchTokens.trackColor]);
+    await expect(track).toHaveCSS('border-color', general[switchTokens.trackOutlineColor]);
+    await expect(thumb).toHaveCSS('background-color', general[switchTokens.thumbColor]);
+    await expect(thumb).toHaveCSS('color', general[switchTokens.iconColor]);
+    await expect(root).toHaveCSS('color', general[switchTokens.stateLayerColor]);
+  };
+
+  await page.mouse.move(0, 0);
+  await expectGeneral();
+  await root.hover();
+  await expectGeneral();
+  await root.focus();
+  await page.keyboard.press('ArrowRight');
+  await expectGeneral();
+  await expect(base).toHaveCSS('outline-color', general[switchTokens.focusOutlineColor]);
+  await expect(base).toHaveCSS('outline-width', '4px');
+  await expect(base).toHaveCSS('outline-offset', '3px');
+  expect(await base.evaluate((node) => getComputedStyle(node, '::before').opacity)).toBe('0.23');
+  await page.mouse.down();
+  await expectGeneral();
+  await expect(thumb).toHaveCSS('width', '28px');
+  await page.mouse.up();
+  await expect(root).toBeChecked();
+  await expectGeneral();
+  await expect(root.locator(`.${switchClasses.icon}`)).toHaveCSS('width', '12px');
+  await expect(track).toHaveCSS('border-width', '3px');
+  await expect(track).toHaveCSS('border-radius', '9px');
+  await expect(thumb).toHaveCSS('border-radius', '7px');
+  await expect(disabled.locator(`.${switchClasses.track}`)).toHaveCSS(
+    'background-color',
+    general[switchTokens.trackColor],
+  );
+  await expect(disabled.locator(`.${switchClasses.thumb}`)).toHaveCSS(
+    'background-color',
+    general[switchTokens.thumbColor],
+  );
+
+  await disabled.evaluate(
+    (node, controls) => {
+      for (const [name, value] of Object.entries(controls)) {
+        node.style.setProperty(name, value);
+      }
+    },
+    {
+      [switchTokens.checkedTrackColor]: 'rgb(200, 10, 10)',
+      [switchTokens.checkedThumbColor]: 'rgb(210, 20, 20)',
+      [switchTokens.disabledTrackColor]: 'rgb(10, 30, 200)',
+      [switchTokens.disabledThumbColor]: 'rgb(20, 40, 210)',
+    },
+  );
+  await settle(disabled);
+  await expect(disabled.locator(`.${switchClasses.track}`)).toHaveCSS('background-color', 'rgb(10, 30, 200)');
+  await expect(disabled.locator(`.${switchClasses.thumb}`)).toHaveCSS('background-color', 'rgb(20, 40, 210)');
+
+  for (const beforeLibrary of [true, false]) {
+    const override = await page.addStyleTag({
+      content: '.custom-track { background-color: rgb(1, 2, 3); } .custom-thumb { background-color: rgb(4, 5, 6); }',
+    });
+
+    if (beforeLibrary) {
+      await override.evaluate((node) => document.head.prepend(node));
+    }
+
+    await settle(root);
+    await expect(track).toHaveCSS('background-color', 'rgb(1, 2, 3)');
+    await expect(thumb).toHaveCSS('background-color', 'rgb(4, 5, 6)');
+    await override.evaluate((node) => node.parentNode?.removeChild(node));
+  }
 });

@@ -254,3 +254,163 @@ streaming, light/dark, localization and accessibility. Storybook has separate gr
 components and keeps standalone Calendar/RangeCalendar examples. Screenshot artifacts check local
 layout only. Figma access/parity, other browser engines, physical touch keyboards and exhaustive
 assistive-technology combinations remain unverified.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+See [the accepted contract](../customization.md) for the md3e layer, native slot styling,
+physical DOM inheritance and token precedence. This generated reference lists the versioned
+semantic API; edit authoritative slot guides and source maps, then run npm run docs:customization.
+
+### DateField
+
+Export: `dateFieldClasses`. [Authoritative slot and class contract](../slots/date-field.md).
+
+| Key           | Stable class                 | Target, state or fallback                                                                   |
+| ------------- | ---------------------------- | ------------------------------------------------------------------------------------------- |
+| `root`        | `md3e-DateField-root`        | Existing outer DateEntry scope, including its text field and hidden canonical form value    |
+| `textField`   | `md3e-DateField-textField`   | Actual field component with owned value, mask, validation and refs                          |
+| `clearButton` | `md3e-DateField-clearButton` | Existing native clear button, when clearable and neither disabled nor readOnly              |
+| `clearIcon`   | `md3e-DateField-clearIcon`   | Existing clear glyph; hidden from assistive technology                                      |
+| `fullWidth`   | `md3e-DateField-fullWidth`   | Outer root when DateField's own `fullWidth` is true; does not track a nested field override |
+
+### DateRangeField
+
+Export: `dateRangeFieldClasses`. [Authoritative slot and class contract](../slots/date-range-field.md).
+
+| Key           | Stable class                      | Target, state or fallback                                                               |
+| ------------- | --------------------------------- | --------------------------------------------------------------------------------------- |
+| `root`        | `md3e-DateRangeField-root`        | Existing shared DateEntry scope around the text field(s) and canonical hidden values    |
+| `textField`   | `md3e-DateRangeField-textField`   | One logical field in single-input mode, two in multi-input mode                         |
+| `clearButton` | `md3e-DateRangeField-clearButton` | Existing button that clears the entire range, when clearable and editable               |
+| `clearIcon`   | `md3e-DateRangeField-clearIcon`   | Existing decorative clear glyph                                                         |
+| `fullWidth`   | `md3e-DateRangeField-fullWidth`   | Outer root when the own `fullWidth` prop is true, independent of nested field overrides |
+
+Export: `dateRangeFieldTokens`.
+
+| Key        | CSS custom property                    | Target, state or fallback                                                                            |
+| ---------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `fieldGap` | `--md-comp-date-range-field-field-gap` | Outer native root's flex gap; `16px` fallback, visibly separating the two fields in multi-input mode |
+
+### DatePicker
+
+Export: `datePickerClasses`. [Authoritative slot and class contract](../slots/date-picker.md).
+
+| Key                | Stable class                       | Target, state or fallback                                                                              |
+| ------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `root`             | `md3e-DatePicker-root`             | Same existing outer DateEntry scope; both aliases are present.                                         |
+| `field`            | `md3e-DatePicker-field`            | Same existing outer DateEntry scope; both aliases are present.                                         |
+| `textField`        | `md3e-DatePicker-textField`        | Every actual TextField root, including the modal input view.                                           |
+| `clearButton`      | `md3e-DatePicker-clearButton`      | Existing field clear button / decorative SVG, when available.                                          |
+| `clearIcon`        | `md3e-DatePicker-clearIcon`        | Existing field clear button / decorative SVG, when available.                                          |
+| `openPickerButton` | `md3e-DatePicker-openPickerButton` | Existing opener native button / decorative SVG.                                                        |
+| `openPickerIcon`   | `md3e-DatePicker-openPickerIcon`   | Existing opener native button / decorative SVG.                                                        |
+| `popper`           | `md3e-DatePicker-popper`           | Active docked positioner / modal portal-root div.                                                      |
+| `dialog`           | `md3e-DatePicker-dialog`           | Active docked positioner / modal portal-root div.                                                      |
+| `layout`           | `md3e-DatePicker-layout`           | Actual active popup paper, not an extra wrapper.                                                       |
+| `desktopPaper`     | `md3e-DatePicker-desktopPaper`     | Same active paper as layout, according to resolved presentation.                                       |
+| `mobilePaper`      | `md3e-DatePicker-mobilePaper`      | Same active paper as layout, according to resolved presentation.                                       |
+| `toolbar`          | `md3e-DatePicker-toolbar`          | Modal header.                                                                                          |
+| `toolbarLabel`     | `md3e-DatePicker-toolbarLabel`     | Existing modal title, headline row and headline text; CSS-only parts, not replacement slots.           |
+| `headlineRow`      | `md3e-DatePicker-headlineRow`      | Existing modal title, headline row and headline text; CSS-only parts, not replacement slots.           |
+| `headline`         | `md3e-DatePicker-headline`         | Existing modal title, headline row and headline text; CSS-only parts, not replacement slots.           |
+| `switchModeButton` | `md3e-DatePicker-switchModeButton` | Modal mode-switch native button / decorative SVG.                                                      |
+| `switchModeIcon`   | `md3e-DatePicker-switchModeIcon`   | Modal mode-switch native button / decorative SVG.                                                      |
+| `content`          | `md3e-DatePicker-content`          | Scroll/focus body / modal input-view wrapper, retaining native hidden/inert semantics.                 |
+| `inputView`        | `md3e-DatePicker-inputView`        | Scroll/focus body / modal input-view wrapper, retaining native hidden/inert semantics.                 |
+| `actionBar`        | `md3e-DatePicker-actionBar`        | Existing action row / its optional Clear Button root; clearAction is CSS-only.                         |
+| `clearAction`      | `md3e-DatePicker-clearAction`      | Existing action row / its optional Clear Button root; clearAction is CSS-only.                         |
+| `calendarRoot`     | `md3e-DatePicker-calendarRoot`     | Embedded Calendar native root, alongside Calendar's own classes.                                       |
+| `fullWidth`        | `md3e-DatePicker-fullWidth`        | Outer entry only when DatePicker's own fullWidth is true; nested TextField overrides do not select it. |
+| `modal`            | `md3e-DatePicker-modal`            | Active paper's resolved presentation, not merely the requested variant.                                |
+| `docked`           | `md3e-DatePicker-docked`           | Active paper's resolved presentation, not merely the requested variant.                                |
+| `calendarMode`     | `md3e-DatePicker-calendarMode`     | Active paper's resolved mode.                                                                          |
+| `inputMode`        | `md3e-DatePicker-inputMode`        | Active paper's resolved mode.                                                                          |
+| `fullScreen`       | `md3e-DatePicker-fullScreen`       | Paper when resolved fullscreen / calendar week numbers / explicit reduceAnimations applies.            |
+| `weekNumbers`      | `md3e-DatePicker-weekNumbers`      | Paper when resolved fullscreen / calendar week numbers / explicit reduceAnimations applies.            |
+| `reduceAnimations` | `md3e-DatePicker-reduceAnimations` | Paper when resolved fullscreen / calendar week numbers / explicit reduceAnimations applies.            |
+
+Export: `datePickerTokens`.
+
+| Key                 | CSS custom property                         | Target, state or fallback                                                                                                                            |
+| ------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `containerColor`    | `--md-comp-date-picker-container-color`     | Active paper; legacy --md-date-picker-container-color, then surfaceContainerHigh.                                                                    |
+| `color`             | `--md-comp-date-picker-color`               | Paper foreground; onSurface.                                                                                                                         |
+| `containerShape`    | `--md-comp-date-picker-container-shape`     | Paper corners; legacy --md-date-picker-container-shape, then system extra-large / 28px; fullscreen retains its zero-corner layout.                   |
+| `containerWidth`    | `--md-comp-date-picker-container-width`     | Paper width; legacy --md-date-picker-container-width, then 360px, or 408px for calendar mode with week numbers. Fullscreen remains viewport-filling. |
+| `toolbarMinHeight`  | `--md-comp-date-picker-toolbar-min-height`  | Modal header; legacy --md-date-picker-header-height, then 120px.                                                                                     |
+| `toolbarPadding`    | `--md-comp-date-picker-toolbar-padding`     | Modal header; 16px 24px 12px.                                                                                                                        |
+| `headlineColor`     | `--md-comp-date-picker-headline-color`      | Modal headline; general picker color, then legacy --md-date-picker-headline-color / onSurface.                                                       |
+| `labelColor`        | `--md-comp-date-picker-label-color`         | Modal title; general picker color, then onSurfaceVariant.                                                                                            |
+| `headlineGap`       | `--md-comp-date-picker-headline-gap`        | Existing headline row; 8px / 48px.                                                                                                                   |
+| `headlineMinHeight` | `--md-comp-date-picker-headline-min-height` | Existing headline row; 8px / 48px.                                                                                                                   |
+| `inputPadding`      | `--md-comp-date-picker-input-padding`       | Modal input-view wrapper; 24px.                                                                                                                      |
+| `actionGap`         | `--md-comp-date-picker-action-gap`          | Existing action row; 8px / 8px 12px 12px.                                                                                                            |
+| `actionPadding`     | `--md-comp-date-picker-action-padding`      | Existing action row; 8px / 8px 12px 12px.                                                                                                            |
+
+### DateRangePicker
+
+Export: `dateRangePickerClasses`. [Authoritative slot and class contract](../slots/date-range-picker.md).
+
+| Key                    | Stable class                                | Target, state or fallback                                                                               |
+| ---------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `root`                 | `md3e-DateRangePicker-root`                 | Same outer DateEntry scope; both aliases are present.                                                   |
+| `field`                | `md3e-DateRangePicker-field`                | Same outer DateEntry scope; both aliases are present.                                                   |
+| `textField`            | `md3e-DateRangePicker-textField`            | Every actual TextField root, including both modal input-mode fields.                                    |
+| `clearButton`          | `md3e-DateRangePicker-clearButton`          | Existing range-clearing native button / decorative SVG when editable and clearable.                     |
+| `clearIcon`            | `md3e-DateRangePicker-clearIcon`            | Existing range-clearing native button / decorative SVG when editable and clearable.                     |
+| `openPickerButton`     | `md3e-DateRangePicker-openPickerButton`     | Existing opener native button / decorative SVG.                                                         |
+| `openPickerIcon`       | `md3e-DateRangePicker-openPickerIcon`       | Existing opener native button / decorative SVG.                                                         |
+| `popper`               | `md3e-DateRangePicker-popper`               | Active docked positioner / modal portal-root div.                                                       |
+| `dialog`               | `md3e-DateRangePicker-dialog`               | Active docked positioner / modal portal-root div.                                                       |
+| `layout`               | `md3e-DateRangePicker-layout`               | Same active paper; layout plus the resolved desktop/mobile alias, never another wrapper.                |
+| `desktopPaper`         | `md3e-DateRangePicker-desktopPaper`         | Same active paper; layout plus the resolved desktop/mobile alias, never another wrapper.                |
+| `mobilePaper`          | `md3e-DateRangePicker-mobilePaper`          | Same active paper; layout plus the resolved desktop/mobile alias, never another wrapper.                |
+| `toolbar`              | `md3e-DateRangePicker-toolbar`              | Existing modal header.                                                                                  |
+| `toolbarLabel`         | `md3e-DateRangePicker-toolbarLabel`         | Existing modal title, endpoint-headline row and headline text; CSS-only parts, not replacement slots.   |
+| `headlineRow`          | `md3e-DateRangePicker-headlineRow`          | Existing modal title, endpoint-headline row and headline text; CSS-only parts, not replacement slots.   |
+| `headline`             | `md3e-DateRangePicker-headline`             | Existing modal title, endpoint-headline row and headline text; CSS-only parts, not replacement slots.   |
+| `switchModeButton`     | `md3e-DateRangePicker-switchModeButton`     | Existing modal mode-switch native button / decorative SVG.                                              |
+| `switchModeIcon`       | `md3e-DateRangePicker-switchModeIcon`       | Existing modal mode-switch native button / decorative SVG.                                              |
+| `content`              | `md3e-DateRangePicker-content`              | Existing scroll/focus body / modal input wrapper; hidden/inert semantics remain.                        |
+| `inputView`            | `md3e-DateRangePicker-inputView`            | Existing scroll/focus body / modal input wrapper; hidden/inert semantics remain.                        |
+| `actionBar`            | `md3e-DateRangePicker-actionBar`            | Existing action row / optional Clear Button root; clearAction is CSS-only.                              |
+| `clearAction`          | `md3e-DateRangePicker-clearAction`          | Existing action row / optional Clear Button root; clearAction is CSS-only.                              |
+| `monthNavigation`      | `md3e-DateRangePicker-monthNavigation`      | Existing modal month-window navigation row, only while calendar mode is active.                         |
+| `previousMonthsButton` | `md3e-DateRangePicker-previousMonthsButton` | Existing previous/next three-month-window native buttons.                                               |
+| `nextMonthsButton`     | `md3e-DateRangePicker-nextMonthsButton`     | Existing previous/next three-month-window native buttons.                                               |
+| `previousMonthsIcon`   | `md3e-DateRangePicker-previousMonthsIcon`   | Their existing decorative SVGs, mirrored in RTL.                                                        |
+| `nextMonthsIcon`       | `md3e-DateRangePicker-nextMonthsIcon`       | Their existing decorative SVGs, mirrored in RTL.                                                        |
+| `calendarRoot`         | `md3e-DateRangePicker-calendarRoot`         | Embedded RangeCalendar native root / every actual semantic day button, alongside their owner's classes. |
+| `day`                  | `md3e-DateRangePicker-day`                  | Embedded RangeCalendar native root / every actual semantic day button, alongside their owner's classes. |
+| `fullWidth`            | `md3e-DateRangePicker-fullWidth`            | Outer entry only when this picker's own fullWidth is true, not a nested TextField override.             |
+| `modal`                | `md3e-DateRangePicker-modal`                | Active paper's resolved presentation, not only its requested variant.                                   |
+| `docked`               | `md3e-DateRangePicker-docked`               | Active paper's resolved presentation, not only its requested variant.                                   |
+| `calendarMode`         | `md3e-DateRangePicker-calendarMode`         | Active paper's resolved mode.                                                                           |
+| `inputMode`            | `md3e-DateRangePicker-inputMode`            | Active paper's resolved mode.                                                                           |
+| `fullScreen`           | `md3e-DateRangePicker-fullScreen`           | Paper when resolved fullscreen / week numbers / explicit reduceAnimations applies.                      |
+| `weekNumbers`          | `md3e-DateRangePicker-weekNumbers`          | Paper when resolved fullscreen / week numbers / explicit reduceAnimations applies.                      |
+| `reduceAnimations`     | `md3e-DateRangePicker-reduceAnimations`     | Paper when resolved fullscreen / week numbers / explicit reduceAnimations applies.                      |
+
+Export: `dateRangePickerTokens`.
+
+| Key                            | CSS custom property                                           | Target, state or fallback                                                                                                                                                                                      |
+| ------------------------------ | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `containerColor`               | `--md-comp-date-range-picker-container-color`                 | Paper: legacy --md-date-picker-container-color, then surfaceContainerHigh.                                                                                                                                     |
+| `color`                        | `--md-comp-date-range-picker-color`                           | Paper foreground: onSurface; also a general title/headline color fallback.                                                                                                                                     |
+| `containerShape`               | `--md-comp-date-range-picker-container-shape`                 | Paper: legacy --md-date-picker-container-shape, then extra-large / 28px; fullscreen retains zero corners.                                                                                                      |
+| `containerWidth`               | `--md-comp-date-range-picker-container-width`                 | Modal/input paper: legacy --md-date-picker-container-width, then 360px; calendar mode with week numbers 408px. Docked range: fit-content inline size / max-content width. Fullscreen remains viewport-filling. |
+| `toolbarMinHeight`             | `--md-comp-date-range-picker-toolbar-min-height`              | Modal header: legacy --md-date-picker-header-height, then 120px.                                                                                                                                               |
+| `toolbarPadding`               | `--md-comp-date-range-picker-toolbar-padding`                 | Modal header: 16px 24px 12px.                                                                                                                                                                                  |
+| `headlineColor`                | `--md-comp-date-range-picker-headline-color`                  | Headline: general picker color, then legacy --md-date-picker-headline-color / onSurface.                                                                                                                       |
+| `labelColor`                   | `--md-comp-date-range-picker-label-color`                     | Title: general picker color, then onSurfaceVariant.                                                                                                                                                            |
+| `headlineGap`                  | `--md-comp-date-range-picker-headline-gap`                    | Headline row: 8px / 48px.                                                                                                                                                                                      |
+| `headlineMinHeight`            | `--md-comp-date-range-picker-headline-min-height`             | Headline row: 8px / 48px.                                                                                                                                                                                      |
+| `inputPadding`                 | `--md-comp-date-range-picker-input-padding`                   | Modal input wrapper: 24px.                                                                                                                                                                                     |
+| `actionGap`                    | `--md-comp-date-range-picker-action-gap`                      | Existing action row: 8px / 8px 12px 12px.                                                                                                                                                                      |
+| `actionPadding`                | `--md-comp-date-range-picker-action-padding`                  | Existing action row: 8px / 8px 12px 12px.                                                                                                                                                                      |
+| `monthNavigationPaddingInline` | `--md-comp-date-range-picker-month-navigation-padding-inline` | Modal month-window row: 12px.                                                                                                                                                                                  |
+| `fieldGap`                     | `--md-comp-date-range-picker-field-gap`                       | Actual outer entry and private modal input entry: 16px; visible only with multiple fields.                                                                                                                     |
+
+<!-- customization-contract:end -->

@@ -1,6 +1,7 @@
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { badgeClasses } from './badge.classes';
 import { badgeRoot, badgeIndicator } from './badge.styles';
 import type { BadgeOwnerState, BadgeProps } from './badge.types';
 
@@ -38,9 +39,16 @@ export function Badge({
     invisible || (variant === 'large' && (!label || (typeof badgeContent === 'number' && label === '0' && !showZero)));
   const anchored = children != null && typeof children !== 'boolean';
   const ownerState: BadgeOwnerState = { badgeContent, variant, max, showZero, invisible, label, hidden, anchored };
-  const rootProps = mergeSlotProps<'span'>({ className: badgeRoot }, resolveSlotProps(slotProps?.root, ownerState));
+  const rootProps = mergeSlotProps<'span'>(
+    { className: [badgeRoot, badgeClasses.root, anchored && badgeClasses.anchored].filter(Boolean).join(' ') },
+    resolveSlotProps(slotProps?.root, ownerState),
+  );
   const badgeProps = mergeSlotProps<'span'>(
-    { className: badgeIndicator },
+    {
+      className: [badgeIndicator, badgeClasses.badge, badgeClasses[variant], hidden && badgeClasses.invisible]
+        .filter(Boolean)
+        .join(' '),
+    },
     resolveSlotProps(slotProps?.badge, ownerState),
   );
 

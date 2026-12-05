@@ -1,23 +1,32 @@
 import { css } from '@linaria/core';
+import { componentValue } from '../../styles/component-value';
 import { color, motion, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
+import { tabsClasses } from './tabs.classes';
+import { tabsTokens } from './tabs.tokens';
+import { tabClasses } from './tab/tab.classes';
+import { tabTokens } from './tab/tab.tokens';
+import { tabListClasses } from './tab-list/tab-list.classes';
+import { tabListTokens } from './tab-list/tab-list.tokens';
+import { tabPanelTokens } from './tab-panel/tab-panel.tokens';
 
 const rootStyles = {
-  '--_md3-tab-active-color': color('primary'),
+  '--_md3-tab-active-color': `var(${tabsTokens.activeColor}, ${color('primary')})`,
   '--_md3-tab-direction': 'column',
   '--_md3-tab-stack-height': '64px',
-  '--_md3-tab-indicator-height': '3px',
-  '--_md3-tab-indicator-radius': '3px 3px 0 0',
+  '--_md3-tab-indicator-color': `var(${tabsTokens.indicatorColor}, ${color('primary')})`,
+  '--_md3-tab-indicator-height': `var(${tabsTokens.indicatorHeight}, 3px)`,
+  '--_md3-tab-indicator-radius': `var(${tabsTokens.indicatorShape}, 3px 3px 0 0)`,
   '--_md3-tab-indicator-full': '0',
   '--_md3-tab-fallback-width': '24px',
   '--_md3-tab-badge-start': 'calc(50% + 6px)',
   'minInlineSize': 0,
-  "&[data-variant='secondary']": {
-    '--_md3-tab-active-color': color('onSurface'),
+  [`&.${tabsClasses.secondary}` as const]: {
+    '--_md3-tab-active-color': `var(${tabsTokens.activeColor}, ${color('onSurface')})`,
     '--_md3-tab-direction': 'row',
     '--_md3-tab-stack-height': '48px',
-    '--_md3-tab-indicator-height': '2px',
-    '--_md3-tab-indicator-radius': '0px',
+    '--_md3-tab-indicator-height': `var(${tabsTokens.indicatorHeight}, 2px)`,
+    '--_md3-tab-indicator-radius': `var(${tabsTokens.indicatorShape}, 0px)`,
     '--_md3-tab-indicator-full': '1',
     '--_md3-tab-fallback-width': '100%',
     '--_md3-tab-badge-start': 'calc(100% + 4px)',
@@ -36,23 +45,27 @@ const listStyles = {
   'isolation': 'isolate',
   'minBlockSize': 48,
   'maxInlineSize': '100%',
-  'backgroundColor': color('surface'),
-  'boxShadow': `inset 0 -1px ${color('outlineVariant')}`,
-  '& > [data-md3-tab]': { flex: '1 1 0' },
-  '&:has(> [data-with-icon="true"][data-with-label="true"]:not([data-icon-position="start"]))': {
-    minBlockSize: 'var(--_md3-tab-stack-height)',
-  },
-  '&:has(> [data-with-icon="true"][data-with-label="true"][data-icon-position="top"])': { minBlockSize: 64 },
-  "&[data-scrollable='true']": {
+  'backgroundColor': componentValue([tabListTokens.containerColor, tabsTokens.containerColor], color('surface'), []),
+  'boxShadow': `inset 0 -1px ${componentValue([tabListTokens.dividerColor, tabsTokens.dividerColor], color('outlineVariant'), [])}`,
+  [`& > .${tabClasses.root}` as const]: { flex: '1 1 0' },
+  [`&:has(> .${tabClasses.root}.${tabClasses.withIcon}.${tabClasses.withLabel}:not(.${tabClasses.iconPositionStart}))` as const]:
+    {
+      minBlockSize: 'var(--_md3-tab-stack-height)',
+    },
+  [`&:has(> .${tabClasses.root}.${tabClasses.withIcon}.${tabClasses.withLabel}.${tabClasses.iconPositionTop})` as const]:
+    {
+      minBlockSize: 64,
+    },
+  [`&.${tabListClasses.scrollable}` as const]: {
     'overflowX': 'auto',
     'overscrollBehaviorX': 'contain',
     'scrollbarWidth': 'none',
     'paddingInlineStart': 52,
     '&::-webkit-scrollbar': { display: 'none' },
-    '& > [data-md3-tab]': { flex: '0 0 auto', minInlineSize: 90 },
+    [`& > .${tabClasses.root}` as const]: { flex: '0 0 auto', minInlineSize: 90 },
   },
   // A static selected underline is present in SSR; the shared moving indicator replaces it after measurement.
-  '&:has(> [data-md3-tab-indicator]:not([hidden])) > [data-md3-tab]::after': { display: 'none' },
+  [`&:has(> .${tabListClasses.indicator}:not([hidden])) > .${tabClasses.root}::after` as const]: { display: 'none' },
   '@media (forced-colors: active)': { boxShadow: 'inset 0 -1px CanvasText' },
 } satisfies StyleObject;
 
@@ -60,8 +73,13 @@ export const tabList = css`
   ${listStyles}
 `;
 
+const tabTypography = typography('titleSmall');
 const tabStyles = {
-  ...typography('titleSmall'),
+  'fontFamily': `var(${tabTokens.labelFontFamily}, ${tabTypography.fontFamily})`,
+  'fontSize': `var(${tabTokens.labelFontSize}, ${tabTypography.fontSize})`,
+  'lineHeight': `var(${tabTokens.labelLineHeight}, ${tabTypography.lineHeight})`,
+  'fontWeight': `var(${tabTokens.labelFontWeight}, ${tabTypography.fontWeight})`,
+  'letterSpacing': `var(${tabTokens.labelLetterSpacing}, ${tabTypography.letterSpacing})`,
   'position': 'relative',
   'display': 'inline-flex',
   'alignItems': 'center',
@@ -69,11 +87,12 @@ const tabStyles = {
   'boxSizing': 'border-box',
   'minInlineSize': 48,
   'minBlockSize': 48,
-  'padding': '9px 16px',
+  'paddingBlock': `var(${tabTokens.paddingBlock}, 9px)`,
+  'paddingInline': `var(${tabTokens.paddingInline}, 16px)`,
   'border': 0,
   'borderRadius': 0,
   'background': 'transparent',
-  'color': color('onSurfaceVariant'),
+  'color': `var(${tabTokens.color}, ${color('onSurfaceVariant')})`,
   'appearance': 'none',
   'cursor': 'pointer',
   'userSelect': 'none',
@@ -88,7 +107,13 @@ const tabStyles = {
     pointerEvents: 'none',
     transition: `opacity ${motion('effects')}`,
   },
-  "&[aria-selected='true']": { color: 'var(--_md3-tab-active-color)' },
+  "&[aria-selected='true']": {
+    color: componentValue(
+      [tabTokens.selectedColor, tabTokens.color, tabsTokens.activeColor],
+      'var(--_md3-tab-active-color)',
+      [],
+    ),
+  },
   "&[aria-selected='true']::after": {
     content: "''",
     position: 'absolute',
@@ -98,27 +123,42 @@ const tabStyles = {
     inlineSize: 'var(--_md3-tab-fallback-width)',
     blockSize: 'var(--_md3-tab-indicator-height)',
     borderRadius: 'var(--_md3-tab-indicator-radius)',
-    backgroundColor: color('primary'),
+    backgroundColor: 'var(--_md3-tab-indicator-color)',
   },
   '&:focus-visible': { outline: 'none' },
-  '&:focus-visible > [data-md3-tab-focus-ring]': { display: 'block' },
-  '&[aria-selected="true"] > [data-md3-tab-focus-ring]': {
+  [`&:focus-visible > .${tabClasses.focusRing}` as const]: { display: 'block' },
+  [`&[aria-selected="true"] > .${tabClasses.focusRing}` as const]: {
     insetBlockEnd: 'calc(var(--_md3-tab-indicator-height) + 1px)',
   },
   '&:focus-visible:not([aria-disabled="true"])::before, &:active:not(:has([data-md3-ripple-ink])):not([aria-disabled="true"])::before':
     { opacity: 0.1 },
   '&:not([aria-selected="true"]):is(:focus-visible, :active):not([aria-disabled="true"])': {
-    color: color('onSurface'),
+    color: `var(${tabTokens.color}, ${color('onSurface')})`,
   },
   '@media (hover: hover)': {
     '&:hover:not([aria-disabled="true"])::before': { opacity: 0.08 },
     '&:hover:active:not(:has([data-md3-ripple-ink])):not([aria-disabled="true"])::before': { opacity: 0.1 },
-    '&:hover:not([aria-selected="true"]):not([aria-disabled="true"])': { color: color('onSurface') },
+    '&:hover:not([aria-selected="true"]):not([aria-disabled="true"])': {
+      color: `var(${tabTokens.color}, ${color('onSurface')})`,
+    },
   },
-  "&[aria-disabled='true']": { color: `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`, cursor: 'default' },
-  "&[data-icon-position='start']": { '--_md3-tab-direction': 'row', '--_md3-tab-badge-start': 'calc(100% + 4px)' },
-  "&[data-icon-position='top']": { '--_md3-tab-direction': 'column', '--_md3-tab-badge-start': 'calc(50% + 6px)' },
-  "&[data-with-icon='false']": { '--_md3-tab-badge-start': 'calc(100% + 4px)' },
+  "&[aria-disabled='true']": {
+    color: componentValue(
+      [tabTokens.disabledColor, tabTokens.color],
+      `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
+      [],
+    ),
+    cursor: 'default',
+  },
+  [`&.${tabClasses.iconPositionStart}` as const]: {
+    '--_md3-tab-direction': 'row',
+    '--_md3-tab-badge-start': 'calc(100% + 4px)',
+  },
+  [`&.${tabClasses.iconPositionTop}` as const]: {
+    '--_md3-tab-direction': 'column',
+    '--_md3-tab-badge-start': 'calc(50% + 6px)',
+  },
+  [`&:not(.${tabClasses.withIcon})` as const]: { '--_md3-tab-badge-start': 'calc(100% + 4px)' },
   '@media (prefers-reduced-motion: reduce)': { '&, &::before': { transition: 'none' } },
   '@media (forced-colors: active)': {
     'color': 'ButtonText',
@@ -146,8 +186,8 @@ const focusRingStyles = {
   'zIndex': 1,
   'boxSizing': 'border-box',
   'pointerEvents': 'none',
-  'border': `3px solid ${color('secondary')}`,
-  'borderRadius': 'var(--md-sys-shape-corner-large, 16px)',
+  'border': `3px solid var(${tabTokens.focusRingColor}, ${color('secondary')})`,
+  'borderRadius': `var(${tabTokens.focusRingShape}, var(--md-sys-shape-corner-large, 16px))`,
   'animation': 'md3e-tab-focus-pulse 500ms ease',
   '@keyframes md3e-tab-focus-pulse': {
     'from': { borderWidth: 3 },
@@ -168,7 +208,8 @@ const contentStyles = {
   flexFlow: 'var(--_md3-tab-direction) nowrap',
   alignItems: 'center',
   justifyContent: 'center',
-  gap: '2px 8px',
+  rowGap: `var(${tabTokens.stackedGap}, 2px)`,
+  columnGap: `var(${tabTokens.inlineGap}, 8px)`,
   maxInlineSize: '100%',
   minInlineSize: 0,
 } satisfies StyleObject;
@@ -191,9 +232,9 @@ export const tabLabel = css`
 const iconStyles = {
   'display': 'inline-flex',
   'flexShrink': 0,
-  'inlineSize': 24,
-  'blockSize': 24,
-  'fontSize': 24,
+  'inlineSize': `var(${tabTokens.iconSize}, 24px)`,
+  'blockSize': `var(${tabTokens.iconSize}, 24px)`,
+  'fontSize': `var(${tabTokens.iconSize}, 24px)`,
   '& > svg': { inlineSize: '100%', blockSize: '100%' },
 } satisfies StyleObject;
 
@@ -223,7 +264,7 @@ const indicatorStyles = {
   'transform':
     'translateX(calc(var(--active-tab-left) + (var(--active-tab-width) - var(--_md3-tab-indicator-width)) / 2))',
   'borderRadius': 'var(--_md3-tab-indicator-radius)',
-  'backgroundColor': color('primary'),
+  'backgroundColor': 'var(--_md3-tab-indicator-color)',
   'transition': `transform ${motion('spatial')}, inline-size ${motion('spatial')}`,
   '&[hidden]': { display: 'none' },
   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
@@ -237,7 +278,10 @@ export const tabIndicator = css`
 const panelStyles = {
   'minInlineSize': 0,
   '&[hidden], &[inert]': { display: 'none' },
-  '&:focus-visible': { outline: `3px solid ${color('secondary')}`, outlineOffset: -3 },
+  '&:focus-visible': {
+    outline: `var(${tabPanelTokens.focusOutlineWidth}, 3px) solid var(${tabPanelTokens.focusOutlineColor}, ${color('secondary')})`,
+    outlineOffset: `var(${tabPanelTokens.focusOutlineOffset}, -3px)`,
+  },
   '@media (forced-colors: active)': { '&:focus-visible': { outlineColor: 'Highlight' } },
 } satisfies StyleObject;
 

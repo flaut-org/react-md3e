@@ -1,6 +1,8 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { ExtendedFab } from '../extended-fab.component';
+import { extendedFabClasses, extendedFabTokens } from '..';
+import type { ExtendedFabClassKey, ExtendedFabTokenKey } from '..';
 import type {
   ExtendedFabProps,
   ExtendedFabLinkProps,
@@ -71,3 +73,35 @@ export const pressed: ExtendedFabSlotProps = { root: { 'aria-pressed': true } };
 export const labelChildren: ExtendedFabSlotProps = { label: { children: 'Other' } };
 // @ts-expect-error No absent loading slot exists.
 export const absentSlot: ExtendedFabSlots = { loadingIndicator: 'span' };
+
+export const classKey: ExtendedFabClassKey = 'collapsed';
+export const tokenKey: ExtendedFabTokenKey = 'collapsedContentGap';
+export const rootClass: 'md3e-ExtendedFab-root' = extendedFabClasses.root;
+export const paddingToken: '--md-comp-extended-fab-padding-inline' = extendedFabTokens.paddingInline;
+export const customized = (
+  <ExtendedFab
+    startIcon="+"
+    slotProps={{
+      root: {
+        className: 'compose-action',
+        style: {
+          [extendedFabTokens.minWidth]: '72px',
+          [extendedFabTokens.paddingInline]: '20px',
+          [extendedFabTokens.contentGap]: '10px',
+          [extendedFabTokens.collapsedContentGap]: '0px',
+        },
+      },
+      label: { style: { [extendedFabTokens.labelFontSize]: '1.25rem', [extendedFabTokens.labelFontWeight]: 600 } },
+    }}
+  >
+    Compose
+  </ExtendedFab>
+);
+// @ts-expect-error Class maps retain literal readonly values.
+extendedFabClasses.root = 'other-root';
+// @ts-expect-error Token maps retain literal readonly values.
+extendedFabTokens.paddingInline = '--other-padding';
+// @ts-expect-error Browser focus is CSS-owned, not a mirrored render-state class.
+export const focusClass: ExtendedFabClassKey = 'focused';
+// @ts-expect-error Root appearance is delegated to the shared FAB skin.
+export const duplicateSkinToken: ExtendedFabTokenKey = 'containerColor';

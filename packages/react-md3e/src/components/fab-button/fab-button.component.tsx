@@ -4,8 +4,27 @@ import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
 import { createSlotElement } from '../../internal/slots/render-slot-element';
 import type { SlotProps } from '../../internal/slots/slots.types';
 import { Button } from '../button/button.component';
+import type { FabColor, FabSize } from '../fab/fab.types';
+import { fabButtonClasses } from './fab-button.classes';
 import { fabButton } from './fab-button.styles';
 import type { FabButtonProps } from './fab-button.types';
+
+const sizeClasses = {
+  small: fabButtonClasses.sizeSmall,
+  regular: fabButtonClasses.sizeRegular,
+  medium: fabButtonClasses.sizeMedium,
+  large: fabButtonClasses.sizeLarge,
+} satisfies Record<FabSize, string>;
+
+const colorClasses = {
+  primaryContainer: fabButtonClasses.colorPrimaryContainer,
+  secondaryContainer: fabButtonClasses.colorSecondaryContainer,
+  tertiaryContainer: fabButtonClasses.colorTertiaryContainer,
+  primary: fabButtonClasses.colorPrimary,
+  secondary: fabButtonClasses.colorSecondary,
+  tertiary: fabButtonClasses.colorTertiary,
+  surface: fabButtonClasses.colorSurface,
+} satisfies Record<FabColor, string>;
 
 /** Shared presentation; Button retains the native interaction/ripple client boundary. */
 export function FabButton({
@@ -29,7 +48,17 @@ export function FabButton({
   const merged = mergeSlotProps<'button'>(nativeProps, selectedRootProps);
   const appearance = {
     ...merged,
-    'className': [fabButton, merged.className].filter(Boolean).join(' '),
+    'className': [
+      fabButton,
+      fabButtonClasses.root,
+      sizeClasses[size],
+      colorClasses[color],
+      lowered && fabButtonClasses.lowered,
+      iconOnly && fabButtonClasses.iconOnly,
+      merged.className,
+    ]
+      .filter(Boolean)
+      .join(' '),
     'ref': mergeSlotRefs(nativeProps.ref, selectedRootProps?.ref),
     'aria-disabled': disabled || undefined,
     'aria-pressed': undefined,
@@ -45,6 +74,7 @@ export function FabButton({
         iconComponent,
         {
           ...iconProps,
+          'className': [fabButtonClasses.icon, iconProps?.className].filter(Boolean).join(' '),
           'data-md3-fab-icon': '',
           'aria-hidden': true,
           ...(iconProps?.tabIndex === undefined && iconComponent === 'span' ? {} : { tabIndex: -1 }),

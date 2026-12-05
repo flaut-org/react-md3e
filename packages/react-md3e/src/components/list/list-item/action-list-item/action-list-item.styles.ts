@@ -1,16 +1,21 @@
 import { css } from '@linaria/core';
 import { color, motion } from '../../../../styles/theme-tokens';
 import type { StyleObject } from '../../../../styles/style-object.types';
+import { componentValue } from '../../../../styles/component-value';
+import { iconButtonClasses } from '../../../icon-button/icon-button.classes';
+import { listClasses } from '../../list.classes';
+import { listItemClasses } from '../list-item.classes';
+import { listItemTokens } from '../list-item.tokens';
 
 const rowStyles = {
-  'display': 'flex',
-  'alignItems': 'center',
-  'minInlineSize': 0,
-  'minBlockSize': 'inherit',
-  'borderRadius': 'inherit',
-  "&[data-lines='3']": {
-    'alignItems': 'flex-start',
-    '& > [data-md3-list-action]': { alignItems: 'flex-start' },
+  display: 'flex',
+  alignItems: 'center',
+  minInlineSize: 0,
+  minBlockSize: 'inherit',
+  borderRadius: 'inherit',
+  [`&.${listItemClasses.lines3}` as const]: {
+    alignItems: 'flex-start',
+    [`& > .${listItemClasses.action}` as const]: { alignItems: 'flex-start' },
   },
 } satisfies StyleObject;
 const actionStyles = {
@@ -19,11 +24,12 @@ const actionStyles = {
   'alignItems': 'center',
   'alignSelf': 'stretch',
   'flex': '1 1 0%',
-  'gap': 12,
+  'gap': `var(${listItemTokens.gap}, 12px)`,
   'minInlineSize': 0,
   'minBlockSize': 'inherit',
   'boxSizing': 'border-box',
-  'padding': '10px 16px',
+  'paddingBlock': `var(${listItemTokens.paddingBlock}, 10px)`,
+  'paddingInline': `var(${listItemTokens.paddingInline}, 16px)`,
   'margin': 0,
   'border': 0,
   'borderRadius': 'inherit',
@@ -41,30 +47,55 @@ const actionStyles = {
     position: 'absolute',
     inset: 0,
     borderRadius: 'inherit',
-    backgroundColor: color('onSurface'),
+    backgroundColor: `var(${listItemTokens.stateLayerColor}, ${color('onSurface')})`,
     opacity: 0,
     pointerEvents: 'none',
     transition: `opacity ${motion('effects')}`,
   },
-  '&:focus-visible': { outline: `3px solid ${color('secondary')}`, outlineOffset: -3 },
-  '&:focus-visible::before, &:active:not(:has([data-md3-ripple-ink]))::before': { opacity: 0.1 },
+  '&:focus-visible': {
+    outline: `var(${listItemTokens.focusIndicatorWidth}, 3px) solid var(${listItemTokens.focusIndicatorColor}, ${color('secondary')})`,
+    outlineOffset: `calc(-1 * var(${listItemTokens.focusIndicatorWidth}, 3px))`,
+  },
+  '&:focus-visible::before': { opacity: `var(${listItemTokens.focusStateLayerOpacity}, 0.1)` },
+  '&:active:not(:has([data-md3-ripple-ink]))::before': {
+    opacity: `var(${listItemTokens.pressedStateLayerOpacity}, 0.1)`,
+  },
   '&:disabled, &[aria-disabled="true"]': { cursor: 'default' },
   '&:disabled::before, &[aria-disabled="true"]::before': { opacity: 0 },
-  '&:has(~ [data-action-position="end"])': { borderStartEndRadius: 0, borderEndEndRadius: 0 },
-  '&:not(:first-child)': { paddingInlineStart: 12, borderStartStartRadius: 0, borderEndStartRadius: 0 },
-  '&:has(+ [data-action-position="end"])': { paddingInlineEnd: 12 },
-  '&[aria-expanded="true"] [data-md3-list-expand-icon]': {
-    'backgroundColor': `var(--md-comp-list-expand-expanded-list-item-trailing-icon-container-color, ${color('surfaceContainer')})`,
-    'color': 'var(--md-comp-list-expand-expanded-list-item-trailing-icon-icon-color, var(--_list-label))',
+  [`&:has(~ .${listItemClasses.secondaryAction})` as const]: { borderStartEndRadius: 0, borderEndEndRadius: 0 },
+  '&:not(:first-child)': {
+    paddingInlineStart: `var(${listItemTokens.gap}, 12px)`,
+    borderStartStartRadius: 0,
+    borderEndStartRadius: 0,
+  },
+  [`&:has(+ .${listItemClasses.secondaryAction})` as const]: {
+    paddingInlineEnd: `var(${listItemTokens.gap}, 12px)`,
+  },
+  [`&[aria-expanded="true"] .${listItemClasses.expansionIndicator}` as const]: {
+    'backgroundColor': componentValue(
+      [listItemTokens.expandedExpansionIndicatorContainerColor, listItemTokens.expansionIndicatorContainerColor],
+      color('surfaceContainer'),
+      [],
+    ),
+    'color': componentValue(
+      [listItemTokens.expandedExpansionIndicatorColor, listItemTokens.expansionIndicatorColor],
+      'var(--_list-label)',
+      [],
+    ),
     '& > svg': { transform: 'rotate(180deg)' },
   },
-  '&:disabled [data-md3-list-expand-icon]': { backgroundColor: 'transparent', color: 'var(--_list-label)' },
+  [`&:disabled .${listItemClasses.expansionIndicator}` as const]: {
+    backgroundColor: 'transparent',
+    color: 'var(--_list-label)',
+  },
   '@media (hover: hover)': {
-    '&:hover:not(:disabled):not([aria-disabled="true"])::before': { opacity: 0.08 },
-    '&:hover:active:not(:has([data-md3-ripple-ink])):not(:disabled):not([aria-disabled="true"])::before, &:hover:focus-visible::before':
-      {
-        opacity: 0.1,
-      },
+    '&:hover:not(:disabled):not([aria-disabled="true"])::before': {
+      opacity: `var(${listItemTokens.hoverStateLayerOpacity}, 0.08)`,
+    },
+    '&:hover:focus-visible::before': { opacity: `var(${listItemTokens.focusStateLayerOpacity}, 0.1)` },
+    '&:hover:active:not(:has([data-md3-ripple-ink])):not(:disabled):not([aria-disabled="true"])::before': {
+      opacity: `var(${listItemTokens.pressedStateLayerOpacity}, 0.1)`,
+    },
   },
   '@media (prefers-reduced-motion: reduce)': { '&::before': { transition: 'none' } },
   '@media (forced-colors: active)': {
@@ -72,30 +103,34 @@ const actionStyles = {
   },
 } satisfies StyleObject;
 const slotStyles = {
-  'display': 'inline-flex',
-  'alignItems': 'center',
-  'alignSelf': 'stretch',
-  'flexShrink': 0,
-  'minInlineSize': 48,
-  'minBlockSize': 48,
-  'gap': 12,
-  'paddingInline': 8,
-  'color': 'var(--_list-icon)',
-  'boxSizing': 'border-box',
-  '& > [data-md3-icon-button]': { alignSelf: 'stretch', blockSize: 'auto' },
+  display: 'inline-flex',
+  alignItems: 'center',
+  alignSelf: 'stretch',
+  flexShrink: 0,
+  minInlineSize: `var(${listItemTokens.supplementaryActionMinSize}, 48px)`,
+  minBlockSize: `var(${listItemTokens.supplementaryActionMinSize}, 48px)`,
+  gap: `var(${listItemTokens.gap}, 12px)`,
+  paddingInline: `var(${listItemTokens.supplementaryActionPaddingInline}, 8px)`,
+  color: 'var(--_list-icon)',
+  boxSizing: 'border-box',
+  [`& > .${iconButtonClasses.root}` as const]: { alignSelf: 'stretch', blockSize: 'auto' },
 } satisfies StyleObject;
 const iconStyles = {
   'display': 'inline-flex',
   'alignItems': 'center',
   'justifyContent': 'center',
-  'inlineSize': 40,
-  'blockSize': 40,
-  'borderRadius': 'var(--md-comp-list-expand-trailing-icon-shape, var(--md-sys-shape-corner-full, 9999px))',
-  'backgroundColor': `var(--md-comp-list-expand-collapsed-list-item-trailing-icon-container-color, ${color('surface')})`,
-  'color': 'var(--md-comp-list-expand-collapsed-list-item-trailing-icon-icon-color, var(--_list-label))',
+  'inlineSize': `var(${listItemTokens.expansionIndicatorSize}, 40px)`,
+  'blockSize': `var(${listItemTokens.expansionIndicatorSize}, 40px)`,
+  'borderRadius': `var(${listItemTokens.expansionIndicatorShape}, var(--md-sys-shape-corner-full, 9999px))`,
+  'backgroundColor': `var(${listItemTokens.expansionIndicatorContainerColor}, ${color('surface')})`,
+  'color': `var(${listItemTokens.expansionIndicatorColor}, var(--_list-label))`,
   'fill': 'currentColor',
   'transition': `background-color ${motion('effects')}`,
-  '& > svg': { inlineSize: 20, blockSize: 20, transition: `transform ${motion('spatial')}` },
+  '& > svg': {
+    inlineSize: `var(${listItemTokens.expansionIndicatorIconSize}, 20px)`,
+    blockSize: `var(${listItemTokens.expansionIndicatorIconSize}, 20px)`,
+    transition: `transform ${motion('spatial')}`,
+  },
   '@media (prefers-reduced-motion: reduce)': { 'transition': 'none', '& > svg': { transition: 'none' } },
 } satisfies StyleObject;
 const panelStyles = {
@@ -107,10 +142,12 @@ const panelStyles = {
   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
 } satisfies StyleObject;
 const contentStyles = {
-  'display': 'flow-root',
-  'padding': '0 16px 10px',
-  'color': color('onSurface'),
-  '& > [data-md3-list]': { paddingBlock: 0 },
+  display: 'flow-root',
+  paddingBlockStart: 0,
+  paddingBlockEnd: `var(${listItemTokens.expansionContentPaddingBlockEnd}, 10px)`,
+  paddingInline: `var(${listItemTokens.expansionContentPaddingInline}, 16px)`,
+  color: `var(${listItemTokens.expansionContentColor}, ${color('onSurface')})`,
+  [`& > .${listClasses.root}` as const]: { paddingBlock: 0 },
 } satisfies StyleObject;
 
 export const listActionRow = css`

@@ -6,6 +6,7 @@ import type { ComponentPropsWithRef, ReactNode } from 'react';
 import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { slotRender } from '../../../internal/slots/render-slot-element';
 import type { SlotProps } from '../../../internal/slots/slots.types';
+import { avatarClasses } from '../avatar.classes';
 import type { AvatarFallbackSlotProps, AvatarImgSlotProps, AvatarSlots } from '../avatar.types';
 import { avatarImage, avatarFallback } from './avatar-image.styles';
 
@@ -21,8 +22,11 @@ interface AvatarImageProps {
 
 export function AvatarImage({ src, srcSet, imgProps, fallbackProps, rootProps, slots, children }: AvatarImageProps) {
   const imageProps: ComponentPropsWithRef<'img'> & Record<`data-${string}`, string | number | boolean | undefined> =
-    mergeSlotProps<'img'>({ className: avatarImage }, imgProps);
-  const mergedFallbackProps = mergeSlotProps<'span'>({ className: avatarFallback }, fallbackProps);
+    mergeSlotProps<'img'>({ className: `${avatarImage} ${avatarClasses.img}` }, imgProps);
+  const mergedFallbackProps = mergeSlotProps<'span'>(
+    { className: `${avatarFallback} ${avatarClasses.fallback}` },
+    fallbackProps,
+  );
 
   delete imageProps.children;
   delete imageProps.dangerouslySetInnerHTML;

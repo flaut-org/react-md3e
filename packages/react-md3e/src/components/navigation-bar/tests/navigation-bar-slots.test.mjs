@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { NavigationBar } from '@flaut-travel/react-md3e/navigation-bar';
+import { NavigationBar, navigationBarClasses } from '@flaut-travel/react-md3e/navigation-bar';
 
 const { registerSlotComponent, renderSlotElement } = await import(
   new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
@@ -28,6 +28,11 @@ test('NB-S01/02/07 default bar retains the native landmark and one direct items 
   assert.match(html, /data-variant="flexible"/);
   assert.match(html, /data-icon-position="auto"/);
   assert.match(html, /data-position="static"/);
+
+  for (const key of ['root', 'flexible', 'iconPositionAuto', 'positionStatic', 'items']) {
+    assert.ok(html.includes(navigationBarClasses[key]), `Missing native class ${key}`);
+  }
+
   assert.match(html, /<div class="[^"]+" data-md3-navigation-items="">Destinations<\/div><\/nav>$/);
   assert.equal((html.match(/<nav\b/g) ?? []).length, 1);
   assert.equal((html.match(/<div\b/g) ?? []).length, 1);
@@ -74,14 +79,20 @@ test('NB-S02/04/06 actual slots receive native attrs while required selectors an
   const itemsClasses = html.match(/<div class="([^"]+)"/)?.[1].split(' ');
 
   assert.ok(rootClasses.includes('consumer-root'));
-  assert.equal(rootClasses.length, 3);
+
+  for (const key of ['root', 'baseline', 'iconPositionTop', 'positionSticky']) {
+    assert.ok(rootClasses.includes(navigationBarClasses[key]), `Missing native root class ${key}`);
+  }
+
+  assert.equal(rootClasses.length, new Set(rootClasses).size);
   assert.match(html, /style="padding-inline:16px"/);
   assert.match(html, /data-variant="baseline"/);
   assert.match(html, /data-icon-position="top"/);
   assert.match(html, /data-position="sticky"/);
   assert.match(html, /role="navigation"/);
   assert.ok(itemsClasses.includes('consumer-items'));
-  assert.equal(itemsClasses.length, 2);
+  assert.ok(itemsClasses.includes(navigationBarClasses.items));
+  assert.equal(itemsClasses.length, new Set(itemsClasses).size);
   assert.match(html, /<div[^>]*id="items"[^>]*data-custom="items"/);
   assert.match(html, /style="gap:8px"/);
   assert.match(html, /data-md3-navigation-items=""/);
@@ -129,6 +140,8 @@ test('NB-S02/05/07 callbacks receive the same resolved configuration once per re
     position: 'fixed',
   });
   assert.match(html, /^<section /);
+  assert.match(html, new RegExp(`<section[^>]*class="[^"]*${navigationBarClasses.root}`));
+  assert.match(html, new RegExp(`<article[^>]*class="[^"]*${navigationBarClasses.items}`));
   assert.match(html, /role="navigation"/);
   assert.match(html, /aria-labelledby="destinations"/);
   assert.match(html, /data-configured-value="home"/);
@@ -229,6 +242,7 @@ test('NB-S06/07 registered native composition preserves own callbacks and own-on
 
   assert.match(html, /^<aside /);
   assert.match(html, /data-own-root=""/);
+  assert.match(html, new RegExp(`<aside[^>]*class="[^"]*${navigationBarClasses.root}`));
   assert.match(html, /aria-label="Primary destinations"/);
   assert.match(html, /role="navigation"/);
   assert.match(html, /data-md3-navigation="bar"/);

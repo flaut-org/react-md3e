@@ -62,3 +62,60 @@ Focused verification is recorded in
 callbacks, forwarding, SSR and composition. Browser visual, hydration, automatic CSS extraction,
 independent QA and aggregate build checks require parent integration evidence and remain
 UNVERIFIED in this component task.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. Import `themeProviderClasses`, `ThemeProviderClassKey`,
+`themeProviderTokens` and `ThemeProviderTokenKey` from the component's public entry or the package root.
+
+| Key       | Stable class                 | Native target and condition                                                     |
+| --------- | ---------------------------- | ------------------------------------------------------------------------------- |
+| `root`    | `md3e-ThemeProvider-root`    | The one CSS scope element, including native and forwarding replacements         |
+| `light`   | `md3e-ThemeProvider-light`   | Root when `colorScheme="light"`; selects the light scheme                       |
+| `dark`    | `md3e-ThemeProvider-dark`    | Root when `colorScheme="dark"`; selects the dark scheme                         |
+| `system`  | `md3e-ThemeProvider-system`  | Root when `colorScheme="system"` or omitted; follows the OS preference          |
+| `inherit` | `md3e-ThemeProvider-inherit` | Root when `colorScheme="inherit"`; follows the nearest ancestor/document scheme |
+
+Exactly one scheme class accompanies `root`; consumer classes merge with both semantic classes and
+the private extracted class. Only the explicit `system` rule sets `color-scheme: light dark`.
+A nested light/dark scope fixes that subtree's scheme; a nested system scope follows the OS even
+inside an explicitly light/dark ancestor. Scope styling uses these classes, while the protected
+`data-md3-theme` and `data-color-scheme` markers remain for existing integrations and diagnostics.
+
+| Token key         | CSS custom property                         | Consumed property  | Exact default                             |
+| ----------------- | ------------------------------------------- | ------------------ | ----------------------------------------- |
+| `color`           | `--md-comp-theme-provider-color`            | `color`            | `var(--md-sys-color-on-surface)`          |
+| `backgroundColor` | `--md-comp-theme-provider-background-color` | `background-color` | `var(--md-sys-color-surface)`             |
+| `fontFamily`      | `--md-comp-theme-provider-font-family`      | `font-family`      | `var(--md-sys-typescale-body-large-font)` |
+
+These controls customize the scope's own foreground, background and default text family, not every
+descendant component's independent design role. They are consumed through `var()` fallbacks, never
+declared as library defaults, so values on an ancestor remain effective in nested scopes. A root
+override affects that subtree only; unrelated siblings retain their own defaults. Generated theme
+variables still supply the same system-role defaults and merge before consumer slot styles.
+`slotProps.root.style` accepts these computed token keys or other `--*` properties without a cast
+(the shared `ComponentStyle` contract), while checking ordinary CSS properties and native refs/events.
+
+```tsx
+<ThemeProvider
+  colorScheme="dark"
+  slotProps={{
+    root: {
+      className: 'booking-theme',
+      style: { [themeProviderTokens.fontFamily]: 'Georgia, serif' },
+    },
+  }}
+>
+  {children}
+</ThemeProvider>
+```
+
+An ordinary application class can override scope declarations, including `color-scheme`, before or
+after library CSS because the library lives in `md3e`. Use `@layer reset, md3e, app` and put intentional
+overrides in `app` or leave them unlayered; no repeated selector or `!important` is needed. Tokens follow
+physical DOM inheritance: a portal outside this native scope needs its own scope/ancestor styles.
+No hooks, context, client boundary, wrappers or runtime CSS are introduced by this customization API.
+<!-- customization-contract:end -->

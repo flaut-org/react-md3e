@@ -64,15 +64,22 @@ export const listOverline = css`
 
 const trailingStyles = {
   ...typography('labelSmall'),
-  'position': 'relative',
-  'display': 'inline-flex',
-  'alignItems': 'center',
-  'flexShrink': 0,
-  'gap': 12,
-  'color': 'var(--_list-supporting)',
-  "&[data-trailing-kind='icon'] > span > svg": { inlineSize: 20, blockSize: 20, fill: 'currentColor' },
+  position: 'relative',
+  display: 'inline-flex',
+  alignItems: 'center',
+  flexShrink: 0,
+  gap: 12,
+  color: 'var(--_list-supporting)',
 } satisfies StyleObject;
 
 export const listTrailing = css`
   ${trailingStyles}
+`;
+
+const trailingIconStyles = {
+  '& > svg': { inlineSize: 20, blockSize: 20, fill: 'currentColor' },
+} satisfies StyleObject;
+
+export const listTrailingIcon = css`
+  ${trailingIconStyles}
 `;

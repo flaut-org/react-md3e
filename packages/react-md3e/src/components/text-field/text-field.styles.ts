@@ -1,66 +1,96 @@
 import { css } from '@linaria/core';
 import { motion, color, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
+import { textFieldClasses as classes } from './text-field.classes';
+import { textFieldTokens as tokens } from './text-field.tokens';
+import type { TextFieldTokenKey } from './text-field.tokens';
 
+// These references are evaluated by Linaria; no token resolver enters the UI JavaScript.
+const token = (name: TextFieldTokenKey, fallback: string) => `var(${tokens[name]}, ${fallback})`;
+const stateToken = (name: TextFieldTokenKey, general: TextFieldTokenKey, fallback: string) =>
+  token(name, token(general, fallback));
+const restingType = typography('bodyLarge');
+const floatingType = typography('bodySmall');
+const labelTypography = {
+  fontFamily: token('labelFontFamily', restingType.fontFamily),
+  fontSize: token('labelFontSize', restingType.fontSize),
+  lineHeight: token('labelLineHeight', restingType.lineHeight),
+  fontWeight: token('labelFontWeight', restingType.fontWeight),
+  letterSpacing: token('labelLetterSpacing', restingType.letterSpacing),
+  textTransform: token('labelTextTransform', 'inherit'),
+} satisfies StyleObject;
+const floatingLabelTypography = {
+  fontFamily: stateToken('floatingLabelFontFamily', 'labelFontFamily', floatingType.fontFamily),
+  fontSize: stateToken('floatingLabelFontSize', 'labelFontSize', floatingType.fontSize),
+  lineHeight: stateToken('floatingLabelLineHeight', 'labelLineHeight', floatingType.lineHeight),
+  fontWeight: stateToken('floatingLabelFontWeight', 'labelFontWeight', floatingType.fontWeight),
+  letterSpacing: stateToken('floatingLabelLetterSpacing', 'labelLetterSpacing', floatingType.letterSpacing),
+  textTransform: stateToken('floatingLabelTextTransform', 'labelTextTransform', 'inherit'),
+} satisfies StyleObject;
+// The native input identity adds no state weight: later error colors must beat ordinary focus.
+const inputFocus = `:has(:where(.${classes.htmlInput}):focus)` as const;
 const floating =
-  "&:not([data-shrink='false']):is(:has([data-md3-field-input]:focus), :has([data-md3-field-input]:not(:placeholder-shown)), :has([data-md3-field-input]:autofill), [data-shrink='true'])";
+  `&:not(.${classes.notShrink}):is(${inputFocus}, :has(.${classes.htmlInput}:not(:placeholder-shown)), :has(.${classes.htmlInput}:autofill), .${classes.shrink})` as const;
+const multilineFloating =
+  `&.${classes.multiline}:not(.${classes.notShrink}):is(${inputFocus}, :has(.${classes.htmlInput}:not(:placeholder-shown)), .${classes.shrink})` as const;
+const disabledForeground = `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`;
 const rootStyles = {
-  '--_field-outline': color('outline'),
-  '--_field-label': color('onSurfaceVariant'),
-  '--_field-text': color('onSurface'),
-  '--_field-support': color('onSurfaceVariant'),
-  '--_field-caret': color('primary'),
-  '--_field-width': '1px',
-  '--_field-placeholder-opacity': 0,
-  '--_field-placeholder-color': color('onSurfaceVariant'),
+  '--_field-outline': token('outlineColor', color('outline')),
+  '--_field-label': token('labelColor', color('onSurfaceVariant')),
+  '--_field-text': token('inputColor', color('onSurface')),
+  '--_field-support': token('helperTextColor', color('onSurfaceVariant')),
+  '--_field-caret': token('caretColor', color('primary')),
+  '--_field-width': token('outlineWidth', '1px'),
+  '--_field-placeholder-opacity': '0',
+  '--_field-placeholder-color': token('placeholderColor', color('onSurfaceVariant')),
   '--_field-column': '1',
   '--_field-leading': '0px',
   'display': 'inline-flex',
   'flexDirection': 'column',
   'verticalAlign': 'top',
-  'inlineSize': 280,
+  'inlineSize': token('width', '280px'),
   'maxInlineSize': '100%',
   'minInlineSize': 0,
-  "&[data-full-width='true']": { inlineSize: '100%' },
-  '&:has([data-md3-field-input]:focus)': {
-    '--_field-outline': color('primary'),
-    '--_field-label': color('primary'),
-    '--_field-width': '2px',
+  [`&.${classes.fullWidth}` as const]: { inlineSize: '100%' },
+  [`&${inputFocus}` as const]: {
+    '--_field-outline': stateToken('focusedOutlineColor', 'outlineColor', color('primary')),
+    '--_field-label': stateToken('focusedLabelColor', 'labelColor', color('primary')),
+    '--_field-width': stateToken('focusedOutlineWidth', 'outlineWidth', '2px'),
   },
-  "&[data-error='true']": {
-    '--_field-outline': color('error'),
-    '--_field-label': color('error'),
-    '--_field-support': color('error'),
-    '--_field-caret': color('error'),
+  [`&.${classes.error}` as const]: {
+    '--_field-outline': stateToken('errorOutlineColor', 'outlineColor', color('error')),
+    '--_field-label': stateToken('errorLabelColor', 'labelColor', color('error')),
+    '--_field-support': stateToken('errorHelperTextColor', 'helperTextColor', color('error')),
+    '--_field-caret': stateToken('errorCaretColor', 'caretColor', color('error')),
   },
-  '& [data-md3-field-label]': { color: 'var(--_field-label)' },
+  [`& .${classes.inputLabel}` as const]: { color: 'var(--_field-label)' },
   [floating]: {
-    '--_field-placeholder-opacity': 1,
-    '& [data-md3-field-label]': {
-      insetBlockStart: 0,
+    '--_field-placeholder-opacity': '1',
+    [`& .${classes.inputLabel}` as const]: {
+      insetBlockStart: token('floatingLabelInsetBlockStart', '0px'),
       insetInlineStart: 0,
       maxInlineSize: '100%',
-      ...typography('bodySmall'),
+      ...floatingLabelTypography,
     },
-    '& legend': { maxInlineSize: '100%', paddingInline: 4 },
+    [`& .${classes.notch}` as const]: { maxInlineSize: '100%', paddingInline: 4 },
   },
-  "&[data-has-start='true']": {
+  [`&.${classes.hasStartAdornment}` as const]: {
     '--_field-column': '2',
     '--_field-leading': '36px',
-    '& [data-md3-field-container]': { gridTemplateColumns: 'auto minmax(0, 1fr)' },
+    [`& .${classes.input}` as const]: { gridTemplateColumns: 'auto minmax(0, 1fr)' },
   },
-  "&[data-has-end='true'] [data-md3-field-container]": { gridTemplateColumns: 'minmax(0, 1fr) auto' },
-  "&[data-has-start='true'][data-has-end='true'] [data-md3-field-container]": {
+  [`&.${classes.hasEndAdornment} .${classes.input}` as const]: { gridTemplateColumns: 'minmax(0, 1fr) auto' },
+  [`&.${classes.hasStartAdornment}.${classes.hasEndAdornment} .${classes.input}` as const]: {
     gridTemplateColumns: 'auto minmax(0, 1fr) auto',
   },
-  "&[data-variant='filled']": {
-    '--_field-outline': color('onSurfaceVariant'),
-    '& [data-md3-field-container]': {
-      backgroundColor: color('surfaceContainerHighest'),
+  [`&.${classes.filled}` as const]: {
+    '--_field-outline': token('outlineColor', color('onSurfaceVariant')),
+    [`& .${classes.input}` as const]: {
+      backgroundColor: token('containerColor', color('surfaceContainerHighest')),
       borderEndStartRadius: 0,
       borderEndEndRadius: 0,
     },
-    '& [data-md3-field-container]::after': {
+    [`& .${classes.input}::after` as const]: {
       content: "''",
       position: 'absolute',
       insetInline: 0,
@@ -68,51 +98,70 @@ const rootStyles = {
       borderBlockEnd: 'var(--_field-width) solid var(--_field-outline)',
       pointerEvents: 'none',
     },
-    "&[data-has-label='true'] [data-md3-field-input]": { paddingBlock: '24px 8px' },
+    [`&.${classes.hasLabel} .${classes.htmlInput}` as const]: { paddingBlock: '24px 8px' },
     [floating]: {
-      '& [data-md3-field-label]': {
-        insetBlockStart: 8,
+      [`& .${classes.inputLabel}` as const]: {
+        insetBlockStart: token('floatingLabelInsetBlockStart', '8px'),
         insetInlineStart: 'var(--_field-leading)',
         maxInlineSize: 'calc(100% - var(--_field-leading))',
         transform: 'none',
       },
     },
-    '&:has([data-md3-field-input]:focus)': { '--_field-outline': color('primary') },
-    "&[data-error='true']": { '--_field-outline': color('error') },
+    [`&${inputFocus}` as const]: {
+      '--_field-outline': stateToken('focusedOutlineColor', 'outlineColor', color('primary')),
+    },
+    [`&.${classes.error}` as const]: {
+      '--_field-outline': stateToken('errorOutlineColor', 'outlineColor', color('error')),
+    },
   },
-  "&[data-has-label='false'] fieldset": { insetBlockStart: 0 },
-  "&[data-has-label='false'] legend": { display: 'none' },
-  "&[data-has-label='false']": { '--_field-placeholder-opacity': 1 },
-  "&[data-multiline='true'] [data-md3-field-container]": { alignItems: 'flex-start' },
-  "&[data-multiline='true'] [data-md3-field-label]": { insetBlockStart: 28 },
-  "&[data-multiline='true']:not([data-shrink='false']):is(:has([data-md3-field-input]:focus), :has([data-md3-field-input]:not(:placeholder-shown)), [data-shrink='true']) [data-md3-field-label]":
-    { insetBlockStart: 0 },
-  "&[data-multiline='true'][data-variant='filled']:not([data-shrink='false']):is(:has([data-md3-field-input]:focus), :has([data-md3-field-input]:not(:placeholder-shown)), [data-shrink='true']) [data-md3-field-label]":
-    { insetBlockStart: 8 },
+  [`&:not(.${classes.hasLabel}) .${classes.notchedOutline}` as const]: { insetBlockStart: 0 },
+  [`&:not(.${classes.hasLabel}) .${classes.notch}` as const]: { display: 'none' },
+  [`&:not(.${classes.hasLabel})` as const]: { '--_field-placeholder-opacity': '1' },
+  [`&.${classes.multiline} .${classes.input}` as const]: { alignItems: 'flex-start' },
+  [`&.${classes.multiline} .${classes.inputLabel}` as const]: { insetBlockStart: 28 },
+  [`${multilineFloating} .${classes.inputLabel}` as const]: {
+    insetBlockStart: token('floatingLabelInsetBlockStart', '0px'),
+  },
+  [`${multilineFloating}.${classes.filled} .${classes.inputLabel}` as const]: {
+    insetBlockStart: token('floatingLabelInsetBlockStart', '8px'),
+  },
   '@media (hover: hover)': {
-    "&:hover:not([data-disabled='true']):not(:has([data-md3-field-input]:focus))": {
-      '--_field-outline': color('onSurface'),
+    [`&:hover:not(.${classes.disabled}):not(${inputFocus})` as const]: {
+      '--_field-outline': stateToken('hoveredOutlineColor', 'outlineColor', color('onSurface')),
     },
-    "&[data-error='true']:hover:not([data-disabled='true']):not(:has([data-md3-field-input]:focus))": {
-      '--_field-outline': color('onErrorContainer'),
-      '--_field-label': color('onErrorContainer'),
+    [`&.${classes.error}:hover:not(.${classes.disabled}):not(${inputFocus})` as const]: {
+      '--_field-outline': token(
+        'hoveredErrorOutlineColor',
+        stateToken('errorOutlineColor', 'outlineColor', color('onErrorContainer')),
+      ),
+      '--_field-label': stateToken('errorLabelColor', 'labelColor', color('onErrorContainer')),
     },
   },
-  "&[data-disabled='true']": {
-    '--_field-outline': `color-mix(in srgb, ${color('onSurface')} 12%, transparent)`,
-    '--_field-label': `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
-    '--_field-text': `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
-    '--_field-placeholder-color': `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
-    '--_field-support': `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
-    '--_field-width': '1px',
-    '& [data-md3-field-container]': { cursor: 'default' },
-    '& [data-md3-field-leading], & [data-md3-field-trailing]': { color: 'var(--_field-text)' },
+  [`&.${classes.disabled}` as const]: {
+    '--_field-outline': stateToken(
+      'disabledOutlineColor',
+      'outlineColor',
+      `color-mix(in srgb, ${color('onSurface')} 12%, transparent)`,
+    ),
+    '--_field-label': stateToken('disabledLabelColor', 'labelColor', disabledForeground),
+    '--_field-text': stateToken('disabledInputColor', 'inputColor', disabledForeground),
+    '--_field-placeholder-color': stateToken('disabledPlaceholderColor', 'placeholderColor', disabledForeground),
+    '--_field-support': stateToken('disabledHelperTextColor', 'helperTextColor', disabledForeground),
+    '--_field-width': token('outlineWidth', '1px'),
+    [`& .${classes.input}` as const]: { cursor: 'default' },
+    [`& .${classes.startAdornment}, & .${classes.endAdornment}` as const]: { color: 'var(--_field-text)' },
   },
-  "&[data-disabled='true'][data-variant='filled']": {
-    '--_field-outline': `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
-    '& [data-md3-field-container]': { backgroundColor: `color-mix(in srgb, ${color('onSurface')} 4%, transparent)` },
+  [`&.${classes.disabled}.${classes.filled}` as const]: {
+    '--_field-outline': stateToken('disabledOutlineColor', 'outlineColor', disabledForeground),
+    [`& .${classes.input}` as const]: {
+      backgroundColor: stateToken(
+        'disabledContainerColor',
+        'containerColor',
+        `color-mix(in srgb, ${color('onSurface')} 4%, transparent)`,
+      ),
+    },
   },
-  '@media (prefers-reduced-motion: reduce)': { '& [data-md3-field-label]': { transition: 'none' } },
+  '@media (prefers-reduced-motion: reduce)': { [`& .${classes.inputLabel}` as const]: { transition: 'none' } },
   '@media (forced-colors: active)': {
     '--_field-outline': 'CanvasText',
     '--_field-label': 'CanvasText',
@@ -120,20 +169,20 @@ const rootStyles = {
     '--_field-support': 'CanvasText',
     '--_field-caret': 'CanvasText',
     '--_field-placeholder-color': 'CanvasText',
-    '&:has([data-md3-field-input]:focus)': { '--_field-outline': 'Highlight', '--_field-label': 'Highlight' },
-    "&[data-error='true']": {
+    [`&${inputFocus}` as const]: { '--_field-outline': 'Highlight', '--_field-label': 'Highlight' },
+    [`&.${classes.error}` as const]: {
       '--_field-outline': 'CanvasText',
       '--_field-label': 'CanvasText',
       '--_field-support': 'CanvasText',
     },
-    "&[data-disabled='true']": {
+    [`&.${classes.disabled}` as const]: {
       '--_field-outline': 'GrayText',
       '--_field-label': 'GrayText',
       '--_field-text': 'GrayText',
       '--_field-placeholder-color': 'GrayText',
       '--_field-support': 'GrayText',
     },
-    '& [data-md3-field-container]': { backgroundColor: 'Canvas' },
+    [`& .${classes.input}` as const]: { backgroundColor: 'Canvas' },
   },
 } satisfies StyleObject;
 
@@ -146,11 +195,11 @@ const containerStyles = {
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr)',
   alignItems: 'center',
-  gap: 12,
-  minBlockSize: 56,
+  gap: token('gap', '12px'),
+  minBlockSize: token('minHeight', '56px'),
   boxSizing: 'border-box',
-  paddingInline: 16,
-  borderRadius: 'var(--md-sys-shape-corner-extra-small, 4px)',
+  paddingInline: token('paddingInline', '16px'),
+  borderRadius: token('borderRadius', 'var(--md-sys-shape-corner-extra-small, 4px)'),
   color: 'var(--_field-text)',
   cursor: 'text',
   minInlineSize: 0,
@@ -194,7 +243,7 @@ export const textFieldInput = css`
 const labelSpatialMotion = 'var(--_field-label-spatial-motion)';
 const labelMotionStyles = { '--_field-label-spatial-motion': motion('spatial') } satisfies StyleObject;
 const labelStyles = {
-  ...typography('bodyLarge'),
+  ...labelTypography,
   ...labelMotionStyles,
   position: 'absolute',
   gridColumn: '1 / span var(--_field-column)',
@@ -215,25 +264,25 @@ export const textFieldLabel = css`
 `;
 
 const outlineStyles = {
-  'position': 'absolute',
-  'inset': 0,
-  'insetBlockStart': 'calc(var(--md-sys-typescale-body-small-line-height, 1rem) / -2)',
-  'margin': 0,
-  'padding': '0 12px',
-  'border': 'var(--_field-width) solid var(--_field-outline)',
-  'borderRadius': 'inherit',
-  'pointerEvents': 'none',
-  'minInlineSize': 0,
-  '& legend': {
-    ...typography('bodySmall'),
-    height: 'var(--md-sys-typescale-body-small-line-height, 1rem)',
+  position: 'absolute',
+  inset: 0,
+  insetBlockStart: `calc(${token('floatingLabelInsetBlockStart', '0px')} - ${floatingLabelTypography.lineHeight} / 2)`,
+  margin: 0,
+  padding: '0 12px',
+  border: 'var(--_field-width) solid var(--_field-outline)',
+  borderRadius: 'inherit',
+  pointerEvents: 'none',
+  minInlineSize: 0,
+  [`& .${classes.notch}` as const]: {
+    ...floatingLabelTypography,
+    height: floatingLabelTypography.lineHeight,
     maxInlineSize: 0,
     padding: 0,
     visibility: 'hidden',
     whiteSpace: 'nowrap',
     overflow: 'hidden',
   },
-  '& legend > span': { padding: 0 },
+  [`& .${classes.notchText}` as const]: { padding: 0 },
 } satisfies StyleObject;
 
 export const textFieldOutline = css`
@@ -247,8 +296,8 @@ const adornmentStyles = {
   'gap': 4,
   'flexShrink': 0,
   'gridRow': 1,
-  '&[data-md3-field-leading]': { gridColumn: 1 },
-  '&[data-md3-field-trailing]': { gridColumn: '-2 / -1' },
+  [`&.${classes.startAdornment}` as const]: { gridColumn: 1 },
+  [`&.${classes.endAdornment}` as const]: { gridColumn: '-2 / -1' },
   'color': color('onSurfaceVariant'),
   '& > svg': { inlineSize: 24, blockSize: 24, fill: 'currentColor' },
 } satisfies StyleObject;

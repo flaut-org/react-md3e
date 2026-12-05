@@ -1,7 +1,16 @@
 import { css } from '@linaria/core';
+import { componentValue } from '../../styles/component-value';
 import { color, motion, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { elevationShadow, shadowColors } from '../../styles/elevation';
+import { menuClasses } from '../menu/menu.classes';
+import { menuTokens } from '../menu/menu.tokens';
+
+// No composition declares md3e-context Menu defaults; keep legacy private fallbacks without
+// duplicating hypothetical context chains in the shared Autocomplete surface asset.
+function menuValue(names: readonly `--md-comp-${string}`[], fallback: string): string {
+  return componentValue(names, fallback, []);
+}
 
 const popupStyles = {
   ...typography('labelLarge'),
@@ -85,6 +94,38 @@ const popupStyles = {
       'backgroundColor': 'Canvas',
     },
     "&[data-layout='grouped']": { backgroundColor: 'transparent', border: 0 },
+  },
+  // Menu-specific reads are scoped to its actual popup. Passive Autocomplete/private surfaces
+  // retain the shared defaults above; :where preserves the base surface's selector weight.
+  [`&:where(.${menuClasses.paper})` as const]: {
+    '--_menu-effective-radius': menuValue([menuTokens.containerShape], 'var(--_menu-radius)'),
+    '--_menu-item-start-radius': 'max(4px, calc(var(--_menu-effective-radius) - 4px))',
+    '--_menu-item-end-radius': 'max(4px, calc(var(--_menu-effective-radius) - 4px))',
+    'minInlineSize': menuValue([menuTokens.minWidth], 'min(112px, var(--available-width))'),
+    'maxInlineSize': menuValue([menuTokens.maxWidth], 'min(280px, var(--available-width))'),
+    'maxBlockSize': menuValue([menuTokens.maxHeight], 'min(480px, var(--available-height))'),
+    'gap': menuValue([menuTokens.gap], '2px'),
+    'padding': menuValue([menuTokens.padding], '4px'),
+    'borderRadius': 'var(--_menu-effective-radius)',
+    'backgroundColor': menuValue([menuTokens.containerColor], 'var(--_menu-container)'),
+    'boxShadow': menuValue([menuTokens.boxShadow], elevationShadow(3)),
+    [`&.${menuClasses.layoutGrouped}` as const]: {
+      gap: menuValue([menuTokens.groupedGap, menuTokens.gap], '2px'),
+      padding: menuValue([menuTokens.groupedPadding, menuTokens.padding], '0px'),
+      borderRadius: menuValue([menuTokens.groupedContainerShape, menuTokens.containerShape], '0px'),
+      backgroundColor: menuValue([menuTokens.groupedContainerColor, menuTokens.containerColor], 'transparent'),
+      boxShadow: menuValue([menuTokens.groupedBoxShadow, menuTokens.boxShadow], 'none'),
+    },
+    '@media (forced-colors: active)': {
+      backgroundColor: menuValue([menuTokens.containerColor], 'Canvas'),
+      boxShadow: menuValue([menuTokens.boxShadow], 'none'),
+      [`&.${menuClasses.variantVibrant}` as const]: {
+        backgroundColor: menuValue([menuTokens.containerColor], 'Canvas'),
+      },
+      [`&.${menuClasses.layoutGrouped}` as const]: {
+        backgroundColor: menuValue([menuTokens.groupedContainerColor, menuTokens.containerColor], 'transparent'),
+      },
+    },
   },
 } satisfies StyleObject;
 

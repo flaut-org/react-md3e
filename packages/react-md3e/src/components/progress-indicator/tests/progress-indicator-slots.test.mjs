@@ -70,6 +70,8 @@ const {
   ProgressIndicator,
   LinearProgress,
   CircularProgress,
+  progressIndicatorClasses,
+  progressIndicatorTokens,
   createSlotElement,
   registerSlotComponent,
   renderSlotElement,
@@ -108,7 +110,10 @@ test('PRI-02/03/05 default anatomy and known/unknown progress retain both MD3 ge
             assert.equal((html.match(/<rect\b/g) ?? []).length, value === undefined ? 3 : 2);
             assert.equal((html.match(/<span\b/g) ?? []).length, 2);
             assert.match(html, new RegExp(`rx="${thickness / 2}"`));
-            assert.match(html, /<\/svg><span data-md3-progress-stop="" aria-hidden="true"><\/span><\/span>$/);
+            assert.match(
+              html,
+              /<\/svg><span class="md3e-ProgressIndicator-stopIndicator" data-md3-progress-stop="" aria-hidden="true"><\/span><\/span>$/,
+            );
             assert.doesNotMatch(html, /<g\b|<path\b/);
           } else {
             assert.equal((html.match(/<path\b/g) ?? []).length, 2);
@@ -167,10 +172,13 @@ test('PRI-02 normalized range/value and mode semantics remain protected from nes
     assert.match(root, /aria-valuemax="10"/);
     assert.match(root, /data-type="circular"/);
     assert.match(root, /dir="rtl"/);
-    assert.deepEqual(
-      new Set(root.match(/class="([^"]+)"/)[1].split(' ')),
-      new Set(['stub-progressRoot', 'consumer-root']),
-    );
+
+    const rootClasses = new Set(root.match(/class="([^"]+)"/)[1].split(' '));
+
+    for (const className of ['stub-progressRoot', progressIndicatorClasses.root, 'consumer-root']) {
+      assert.ok(rootClasses.has(className));
+    }
+
     assert.match(root, new RegExp(`--_progress:${percentage};`));
     assert.match(root, /inline-size:96px;block-size:80px;margin-inline:8px/);
     assert.doesNotMatch(html, /Injected|wrong|ignored-top/);
@@ -294,7 +302,15 @@ test('PRI-03 geometry markers and SVG geometry remain owned while SVG native sty
         .match(/class="([^"]+)"/)[1]
         .split(' '),
     ),
-    new Set(['stub-circularGraphic', 'custom-svg']),
+    new Set([
+      'stub-circularGraphic',
+      progressIndicatorClasses.svg,
+      progressIndicatorClasses.determinate,
+      progressIndicatorClasses.wavy,
+      progressIndicatorClasses.thickness8,
+      progressIndicatorClasses.waveActive,
+      'custom-svg',
+    ]),
   );
   assert.match(tagById(html, 'svg'), /style="opacity:0.9"/);
   assert.match(tagById(html, 'svg'), /aria-hidden="true"/);
@@ -385,6 +401,98 @@ test('PRI-04 native refs/events and strict own-prop component composition surviv
   assert.match(composed, /aria-describedby="operation"/);
   assert.match(created, /aria-label="Created progress"/);
   assert.match(created, /id="created"/);
+});
+
+test('PI-CSS-01/02/05 native slot classes, normalized states and inherited token inputs survive all render branches', () => {
+  const classes = (tag) => new Set(tag.match(/class="([^"]+)"/)[1].split(' '));
+
+  for (const type of ['linear', 'circular']) {
+    for (const appearance of ['flat', 'wavy']) {
+      for (const thickness of [4, 8]) {
+        for (const color of ['primary', 'secondary', 'tertiary', 'inherit']) {
+          for (const value of [undefined, -10, 0, 10, 50, 95, 99, 100, 110]) {
+            const parts =
+              type === 'linear'
+                ? ['root', 'svg', 'track', 'bar1', ...(value === undefined ? ['bar2'] : []), 'stopIndicator']
+                : ['root', 'svg', 'orbit', 'track', 'circle'];
+            const props = Object.fromEntries(
+              parts.map((part) => [
+                part,
+                {
+                  ...(part === 'root'
+                    ? {
+                        'aria-label': 'Upload',
+                        'style': {
+                          [progressIndicatorTokens.activeColor]: 'rebeccapurple',
+                          [progressIndicatorTokens.trackColor]: 'mistyrose',
+                          [progressIndicatorTokens.size]: '72px',
+                          [progressIndicatorTokens.stopIndicatorSize]: '6px',
+                        },
+                      }
+                    : {}),
+                  id: part,
+                  className: `consumer-${part}`,
+                },
+              ]),
+            );
+            const html = render({ type, appearance, thickness, color, value, slotProps: props });
+            const root = tagById(html, 'root');
+            const rootClasses = classes(root);
+
+            for (const part of parts) {
+              const partClasses = classes(tagById(html, part));
+
+              assert.ok(partClasses.has(progressIndicatorClasses[part]), `${type}/${part} native slot`);
+              assert.ok(partClasses.has(`consumer-${part}`), `${type}/${part} keeps consumer class`);
+            }
+
+            assert.ok(rootClasses.has(progressIndicatorClasses[type]));
+            assert.ok(rootClasses.has(progressIndicatorClasses[appearance]));
+            assert.ok(rootClasses.has(progressIndicatorClasses[`thickness${thickness}`]));
+            assert.ok(rootClasses.has(progressIndicatorClasses[`color${color[0].toUpperCase()}${color.slice(1)}`]));
+            assert.equal(rootClasses.has(progressIndicatorClasses.indeterminate), value === undefined);
+            assert.equal(rootClasses.has(progressIndicatorClasses.determinate), value !== undefined);
+            assert.equal(rootClasses.has(progressIndicatorClasses.empty), value !== undefined && value <= 0);
+            assert.equal(rootClasses.has(progressIndicatorClasses.complete), value !== undefined && value >= 100);
+            assert.equal(
+              rootClasses.has(progressIndicatorClasses.waveActive),
+              appearance === 'wavy' && (value === undefined || (value > 10 && value < 95)),
+            );
+            assert.equal(
+              rootClasses.has(progressIndicatorClasses.trackHidden),
+              root.includes('data-track-visible="false"'),
+            );
+
+            for (const state of [
+              'determinate',
+              'indeterminate',
+              'flat',
+              'wavy',
+              'thickness4',
+              'thickness8',
+              'waveActive',
+            ]) {
+              assert.equal(
+                classes(tagById(html, 'svg')).has(progressIndicatorClasses[state]),
+                rootClasses.has(progressIndicatorClasses[state]),
+              );
+            }
+
+            assert.match(root, /--md-comp-progress-indicator-active-color:rebeccapurple/);
+            assert.match(root, /--md-comp-progress-indicator-track-color:mistyrose/);
+            assert.match(root, /--md-comp-progress-indicator-size:72px/);
+            assert.match(root, /--md-comp-progress-indicator-stop-indicator-size:6px/);
+            assert.equal((html.match(/\sstyle="[^"]*--md-comp-/g) ?? []).length, 1);
+          }
+        }
+      }
+    }
+  }
+
+  const nearComplete = render({ type: 'circular', value: 95 });
+
+  assert.match(nearComplete, /md3e-ProgressIndicator-trackHidden/);
+  assert.doesNotMatch(nearComplete, /md3e-ProgressIndicator-complete/);
 });
 
 test('PRI-02 invalid numeric configuration rejects before slot callbacks', () => {

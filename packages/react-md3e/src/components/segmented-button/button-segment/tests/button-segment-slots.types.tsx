@@ -2,6 +2,9 @@ import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { ButtonSegment } from '../button-segment.component';
 import { SegmentedButton } from '../../segmented-button.component';
+import { buttonSegmentClasses, buttonSegmentTokens } from '../..';
+import type { ButtonSegmentClassKey, ButtonSegmentTokenKey } from '../..';
+import type { ComponentStyle } from '../../../../styles/component-style.types';
 import type {
   ButtonSegmentOwnerState,
   ButtonSegmentProps,
@@ -34,7 +37,7 @@ export const slotProps: ButtonSegmentSlotProps = {
     'data-selected': selected,
     'data-unavailable': disabled,
     'className': 'view-option',
-    'style': { minWidth: 80 },
+    'style': { 'minWidth': 80, [buttonSegmentTokens.outlineWidth]: '2px', '--consumer-state': 1 },
     'ref': createRef<HTMLButtonElement>(),
     'onClick': (event) => event.preventDefault(),
   }),
@@ -49,12 +52,34 @@ export const slotProps: ButtonSegmentSlotProps = {
 };
 export const props: ButtonSegmentProps = { value: 'week', icon: '◇', slots, slotProps, children: 'Week' };
 export const selected: ButtonSegmentOwnerState['selected'] = true;
+export const classKey: ButtonSegmentClassKey = 'selected';
+export const tokenKey: ButtonSegmentTokenKey = 'outlineWidth';
+export const selectedClass: 'md3e-ButtonSegment-selected' = buttonSegmentClasses.selected;
+export const outlineWidthToken: '--md-comp-button-segment-outline-width' = buttonSegmentTokens.outlineWidth;
+export const inheritedDesign: ComponentStyle = {
+  [buttonSegmentTokens.iconSize]: '24px',
+  [buttonSegmentTokens.contentGap]: '10px',
+  [buttonSegmentTokens.labelFontWeight]: 600,
+};
 export const namedIconOnly = (
   <SegmentedButton name="view" slotProps={{ root: { 'aria-label': 'View' } }}>
     <ButtonSegment {...props} />
     <ButtonSegment value="day" icon="→" slotProps={{ root: { 'aria-label': 'Day' } }} />
   </SegmentedButton>
 );
+
+// @ts-expect-error Stable class maps are readonly.
+buttonSegmentClasses.root = 'md3e-ButtonSegment-root';
+// @ts-expect-error Supported design-control maps are readonly.
+buttonSegmentTokens.outlineWidth = '--md-comp-button-segment-outline-width';
+// @ts-expect-error Browser-derived focus does not add a mirrored styling class.
+export const invalidClassKey: ButtonSegmentClassKey = 'focused';
+// @ts-expect-error Private motion samples are not design controls.
+export const invalidTokenKey: ButtonSegmentTokenKey = 'animationSample';
+// @ts-expect-error Native styles still reject misspelled ordinary CSS properties.
+export const invalidStyle: ComponentStyle = { minWidht: 80 };
+// @ts-expect-error Custom properties accept strings/numbers, not booleans.
+export const invalidTokenValue: ComponentStyle = { [buttonSegmentTokens.iconSize]: false };
 
 // @ts-expect-error The group owns selected state.
 export const ownSelected: ButtonSegmentProps = { value: 'day', selected: true };

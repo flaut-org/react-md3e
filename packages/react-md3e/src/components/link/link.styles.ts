@@ -1,18 +1,43 @@
 import { css } from '@linaria/core';
 import { color } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
+import { colorRoles } from '../../tokens/material-tokens';
+import { typographyClasses, typographyColorState } from '../typography/typography.classes';
+import { typographyTokens } from '../typography/typography.tokens';
+import type { TypographyColor } from '../typography/typography.types';
+import { linkClasses } from './link.classes';
+import { linkTokens } from './link.tokens';
+
+type ColorSelector = `&.${typeof linkClasses.root}.${(typeof typographyColorState)[TypographyColor]}`;
+
+// Link and Typography share one native root. Preserve Typography's selected-role/token fallback
+// while letting Link's general color token work for every role, including inherited color.
+const colors = Object.fromEntries(
+  (['inherit', ...colorRoles] as const).map((role) => [
+    `&.${linkClasses.root}.${typographyColorState[role]}` as const,
+    {
+      color: `var(${linkTokens.color}, var(${typographyTokens.color}, ${role === 'inherit' ? 'inherit' : color(role)}))`,
+    } satisfies StyleObject,
+  ]),
+) as Record<ColorSelector, { readonly color: string }>;
 
 const rootStyles = {
   'textDecorationLine': 'underline',
-  'textDecorationColor': 'currentColor',
-  'textDecorationThickness': 'from-font',
-  'textUnderlineOffset': '0.15em',
+  'textDecorationColor': `var(${linkTokens.underlineColor}, currentColor)`,
+  'textDecorationThickness': `var(${linkTokens.underlineThickness}, from-font)`,
+  'textUnderlineOffset': `var(${linkTokens.underlineOffset}, 0.15em)`,
   'textDecorationSkipInk': 'auto',
-  "&[data-underline='none'], &[data-underline='hover']": { textDecorationLine: 'none' },
-  "&[data-underline='hover']:hover:not(:disabled), &[data-underline='hover']:focus-visible": {
+  ...colors,
+  [`&.${linkClasses.underlineNone}, &.${linkClasses.underlineHover}` as const]: {
+    textDecorationLine: 'none',
+  },
+  [`&.${linkClasses.underlineHover}:hover:not(:disabled), &.${linkClasses.underlineHover}:focus-visible` as const]: {
     textDecorationLine: 'underline',
   },
-  '&:focus-visible': { outline: `3px solid ${color('secondary')}`, outlineOffset: 3 },
+  '&:focus-visible': {
+    outline: `var(${linkTokens.focusOutlineWidth}, 3px) solid var(${linkTokens.focusOutlineColor}, ${color('secondary')})`,
+    outlineOffset: `var(${linkTokens.focusOutlineOffset}, 3px)`,
+  },
   '&:where(button)': {
     appearance: 'none',
     border: 0,
@@ -22,12 +47,16 @@ const rootStyles = {
     verticalAlign: 'baseline',
     cursor: 'pointer',
   },
-  '&[data-md3-link]:disabled': { cursor: 'default', color: color('onSurface'), opacity: 0.38 },
+  [`&.${linkClasses.root}:disabled` as const]: {
+    cursor: 'default',
+    color: `var(${linkTokens.disabledColor}, var(${linkTokens.color}, ${color('onSurface')}))`,
+    opacity: `var(${linkTokens.disabledOpacity}, 0.38)`,
+  },
   '@media (forced-colors: active)': {
-    '&[data-md3-link]:any-link': { color: 'LinkText' },
-    '&[data-md3-link][data-underline]:where(button)': { color: 'ButtonText' },
+    [`&.${linkClasses.root}:any-link` as const]: { color: 'LinkText' },
+    [`&.${linkClasses.root}.${typographyClasses.root}:where(button)` as const]: { color: 'ButtonText' },
     '&:focus-visible': { outlineColor: 'Highlight' },
-    '&[data-md3-link]:disabled': { color: 'GrayText', opacity: 1 },
+    [`&.${linkClasses.root}:disabled` as const]: { color: 'GrayText', opacity: 1 },
   },
 } satisfies StyleObject;
 

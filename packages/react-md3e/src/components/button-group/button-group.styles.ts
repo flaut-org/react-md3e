@@ -1,45 +1,99 @@
 import { css } from '@linaria/core';
+import { componentValue } from '../../styles/component-value';
 import { motion } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
+import { buttonClasses } from '../button/button.classes';
+import { buttonTokens } from '../button/button.tokens';
+import { buttonGroupClasses } from './button-group.classes';
+import { buttonGroupTokens } from './button-group.tokens';
 
 const styles = {
   'display': 'inline-flex',
-  'maxInlineSize': '100%',
-  'gap': 2,
+  'maxInlineSize': componentValue([buttonGroupTokens.maxInlineSize], '100%'),
+  'gap': componentValue([buttonGroupTokens.connectedGap, buttonGroupTokens.gap], '2px'),
   'alignItems': 'stretch',
   'isolation': 'isolate',
-  "&[data-full-width='true']": { display: 'flex', inlineSize: '100%' },
-  '& > [data-md3-button]': {
-    flex: '1 1 0',
-    minInlineSize: 48,
+  [`&.${buttonGroupClasses.fullWidth}` as const]: { display: 'flex', inlineSize: '100%' },
+  [`& > .${buttonClasses.root}` as const]: {
+    flex: `${componentValue([buttonGroupTokens.buttonFlexGrow], '1')} 1 0`,
+    minInlineSize: componentValue([buttonTokens.minWidth, buttonGroupTokens.buttonMinInlineSize], '48px'),
     transition: `border-radius ${motion('spatial')}, flex-grow ${motion('spatial')}`,
   },
-  "&[data-group-variant='connected'] > [data-md3-button]": { borderRadius: 'var(--md-sys-shape-corner-small, 8px)' },
-  "&[data-group-variant='connected'][data-orientation='horizontal'] > [data-md3-button]:first-child": {
-    borderStartStartRadius: '9999px',
-    borderEndStartRadius: '9999px',
+  [`&.${buttonGroupClasses.connected} > .${buttonClasses.root}` as const]: {
+    '--_button-group-inner-corner': componentValue(
+      [buttonTokens.containerShape, buttonGroupTokens.connectedCornerSize],
+      'var(--md-sys-shape-corner-small, 8px)',
+    ),
+    '--_button-group-outer-corner': componentValue(
+      [buttonTokens.containerShape, buttonGroupTokens.connectedOuterCornerSize, buttonGroupTokens.connectedCornerSize],
+      '9999px',
+    ),
+    '--_button-group-selected-corner': componentValue(
+      [
+        buttonTokens.containerShape,
+        buttonGroupTokens.connectedSelectedCornerSize,
+        buttonGroupTokens.connectedCornerSize,
+      ],
+      '9999px',
+    ),
+    'borderRadius': 'var(--_button-group-inner-corner)',
   },
-  "&[data-group-variant='connected'][data-orientation='horizontal'] > [data-md3-button]:last-child": {
-    borderStartEndRadius: '9999px',
-    borderEndEndRadius: '9999px',
+  [`&.${buttonGroupClasses.connected} > .${buttonClasses.root}:active:not(:disabled)` as const]: {
+    '--_button-group-inner-corner': componentValue(
+      [buttonTokens.pressedShape, buttonTokens.containerShape, buttonGroupTokens.connectedCornerSize],
+      'var(--md-sys-shape-corner-small, 8px)',
+    ),
+    '--_button-group-outer-corner': componentValue(
+      [
+        buttonTokens.pressedShape,
+        buttonTokens.containerShape,
+        buttonGroupTokens.connectedOuterCornerSize,
+        buttonGroupTokens.connectedCornerSize,
+      ],
+      '9999px',
+    ),
+    '--_button-group-selected-corner': componentValue(
+      [
+        buttonTokens.pressedShape,
+        buttonTokens.containerShape,
+        buttonGroupTokens.connectedSelectedCornerSize,
+        buttonGroupTokens.connectedCornerSize,
+      ],
+      '9999px',
+    ),
   },
-  "&[data-group-variant='connected'] > [data-md3-button][aria-pressed='true']": { borderRadius: '9999px' },
-  "&[data-orientation='vertical']": { flexDirection: 'column' },
-  "&[data-group-variant='connected'][data-orientation='vertical'] > [data-md3-button]:first-child": {
-    borderStartStartRadius: '9999px',
-    borderStartEndRadius: '9999px',
+  [`&.${buttonGroupClasses.connected}:where(.${buttonGroupClasses.horizontal}) > .${buttonClasses.root}:first-child` as const]:
+    {
+      borderStartStartRadius: 'var(--_button-group-outer-corner)',
+      borderEndStartRadius: 'var(--_button-group-outer-corner)',
+    },
+  [`&.${buttonGroupClasses.connected}:where(.${buttonGroupClasses.horizontal}) > .${buttonClasses.root}:last-child` as const]:
+    {
+      borderStartEndRadius: 'var(--_button-group-outer-corner)',
+      borderEndEndRadius: 'var(--_button-group-outer-corner)',
+    },
+  [`&.${buttonGroupClasses.vertical}` as const]: { flexDirection: 'column' },
+  [`&.${buttonGroupClasses.connected}:where(.${buttonGroupClasses.vertical}) > .${buttonClasses.root}:first-child` as const]:
+    {
+      borderStartStartRadius: 'var(--_button-group-outer-corner)',
+      borderStartEndRadius: 'var(--_button-group-outer-corner)',
+    },
+  [`&.${buttonGroupClasses.connected}:where(.${buttonGroupClasses.vertical}) > .${buttonClasses.root}:last-child` as const]:
+    {
+      borderEndStartRadius: 'var(--_button-group-outer-corner)',
+      borderEndEndRadius: 'var(--_button-group-outer-corner)',
+    },
+  [`&.${buttonGroupClasses.connected} > .${buttonClasses.root}[aria-pressed='true']` as const]: {
+    borderRadius: 'var(--_button-group-selected-corner)',
   },
-  "&[data-group-variant='connected'][data-orientation='vertical'] > [data-md3-button]:last-child": {
-    borderEndStartRadius: '9999px',
-    borderEndEndRadius: '9999px',
+  [`&.${buttonGroupClasses.standard}` as const]: {
+    gap: componentValue([buttonGroupTokens.standardGap, buttonGroupTokens.gap], '12px'),
   },
-  "&[data-group-variant='standard']": { gap: 12 },
-  "&[data-group-variant='standard']:has(> button:active:not(:disabled)) > button:active:not(:disabled)": {
-    flexGrow: 1.3,
-  },
-  "&[data-group-variant='standard'] > button:has(+ button:active:not(:disabled)), &[data-group-variant='standard'] > button:active:not(:disabled) + button":
-    { flexGrow: 0.7 },
-  '@media (prefers-reduced-motion: reduce)': { '& > [data-md3-button]': { transition: 'none' } },
+  [`&.${buttonGroupClasses.standard}:has(> .${buttonClasses.root}:active:not(:disabled)) > .${buttonClasses.root}:active:not(:disabled)` as const]:
+    { flexGrow: componentValue([buttonGroupTokens.activeButtonFlexGrow, buttonGroupTokens.buttonFlexGrow], '1.3') },
+  [`&.${buttonGroupClasses.standard} > .${buttonClasses.root}:has(+ .${buttonClasses.root}:active:not(:disabled)), &.${buttonGroupClasses.standard} > .${buttonClasses.root}:active:not(:disabled) + .${buttonClasses.root}` as const]:
+    { flexGrow: componentValue([buttonGroupTokens.adjacentButtonFlexGrow, buttonGroupTokens.buttonFlexGrow], '0.7') },
+  '@media (prefers-reduced-motion: reduce)': { [`& > .${buttonClasses.root}` as const]: { transition: 'none' } },
 } satisfies StyleObject;
 
 export const buttonGroupRoot = css`

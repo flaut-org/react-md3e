@@ -105,3 +105,60 @@ callback labels being lost; the same assertion passes after the shared precedenc
 Source smoke CSS classes are stubbed, so browser layout, images, actual mask keyboard/focus/reset,
 responsive/RTL interaction, hydration, extracted CSS, built RSC and independent QA remain
 UNVERIFIED until the parent integration checks run. No visual baselines were changed or approved.
+
+<!-- customization-contract:start -->
+
+## CSS customization
+
+The [customization contract](../customization.md) defines the `md3e` layer, public component
+tokens and stable semantic classes. This table describes the actual native targets; aliases
+share existing elements and add no wrappers.
+Import `dateRangeFieldClasses` and `dateRangeFieldTokens` from the component's public entry or the package root.
+
+| Key           | Stable class                      | Target and purpose                                                                      |
+| ------------- | --------------------------------- | --------------------------------------------------------------------------------------- |
+| `root`        | `md3e-DateRangeField-root`        | Existing shared DateEntry scope around the text field(s) and canonical hidden values    |
+| `textField`   | `md3e-DateRangeField-textField`   | One logical field in single-input mode, two in multi-input mode                         |
+| `clearButton` | `md3e-DateRangeField-clearButton` | Existing button that clears the entire range, when clearable and editable               |
+| `clearIcon`   | `md3e-DateRangeField-clearIcon`   | Existing decorative clear glyph                                                         |
+| `fullWidth`   | `md3e-DateRangeField-fullWidth`   | Outer root when the own `fullWidth` prop is true, independent of nested field overrides |
+
+Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
+Root, clear-button and clear-icon classes reach the actual native slots, including native,
+forwarding and registered-component replacements. `textField` reaches each composed TextField's
+native root through its logical `slotProps.root`; a replacement must forward that API. A nested
+root callback still resolves once per actual field, retaining consumer classes, styles and refs.
+The `fullWidth` class reflects the own range-field prop, not a nested TextField override. Focus,
+raw value and label floating remain browser/TextField inputs rather than mirrored range state.
+
+### Tokens and visual ownership
+
+| Key        | CSS custom property                    | Consumption and fallback                                                                             |
+| ---------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `fieldGap` | `--md-comp-date-range-field-field-gap` | Outer native root's flex gap; `16px` fallback, visibly separating the two fields in multi-input mode |
+
+`dateRangeFieldTokens` and `DateRangeFieldTokenKey` describe this layout control. Set the gap token
+on the range root or a physical ancestor; it is read only on DateRangeField roots, not on unrelated
+DateField or picker entries. Single-input mode has no second visible field for the gap to separate.
+Canonical hidden inputs remain non-layout form controls.
+
+The visible textbox, label/notch, helper and adornment skin belongs to
+[TextField's tokens and classes](text-field.md). For example, `textFieldTokens.labelFontSize`,
+`labelLineHeight`, `labelFontFamily`, `labelFontWeight` and `labelLetterSpacing` couple label and
+outlined-notch typography; `containerColor`, `outlineColor` and their focused/error/disabled
+variants control the field skin. The default standard clear action uses
+[IconButton's tokens and classes](icon-button.md), including `iconSize`, `iconColor` and
+`borderRadius`. Those controls are not duplicated in the range-field namespace.
+
+TextField and IconButton tokens on the range root or a physical ancestor inherit into both native
+fields and the default clear action. Tokens on one nested TextField root affect only that endpoint;
+the clear button lives in the final rendered field. Slot classes/styles can target the outer scope,
+each native TextField root or the native clear parts directly. Replacements own their replacement
+skin. DateRangeField creates no portal: picker overlay tokens belong on their documented physical
+popup scope or a shared ancestor. No public defaults are redeclared inline/on descendants and no
+runtime token copying, styling state or CSS engine is introduced.
+
+Customization coverage and current execution limits are recorded under
+`test-results/ui-review/css-customization/date-range-field/`; parent integration owns emitted CSS,
+browser engines, native keyboard/form behavior, RSC and independent visual QA.
+<!-- customization-contract:end -->

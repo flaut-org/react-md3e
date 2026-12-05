@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator } from '@playwright/test';
+import { rangeCalendarClasses } from '../range-calendar.classes';
 
 function day(calendar: Locator, value: string) {
   return calendar.locator(`[data-calendar-current] button[data-date="${value}"][data-outside="false"]`);
@@ -177,9 +178,13 @@ test('endpoint drag editing commits a range, cancels safely and keeps date valid
   await page.mouse.down();
   await page.mouse.move(destination.x + destination.width / 2, destination.y + destination.height / 2, { steps: 5 });
   await expect(calendar).toHaveAttribute('data-dragging', 'true');
+  await expect(calendar).toHaveClass(new RegExp(`\\b${rangeCalendarClasses.dragging}\\b`));
+  await expect(calendar).toHaveCSS('user-select', 'none');
+  await expect(calendar).toHaveCSS('cursor', 'grabbing');
   await page.mouse.up();
   await expect(page.getByTestId('range-selection')).toHaveText('2024-02-25/2024-03-04/finish');
   await expect(calendar).toHaveAttribute('data-dragging', 'false');
+  await expect(calendar).not.toHaveClass(new RegExp(`\\b${rangeCalendarClasses.dragging}\\b`));
 
   const moved = (await day(calendar, '2024-02-25').boundingBox())!;
 
@@ -192,6 +197,7 @@ test('endpoint drag editing commits a range, cancels safely and keeps date valid
   await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointercancel')));
   await page.mouse.up();
   await expect(calendar).toHaveAttribute('data-dragging', 'false');
+  await expect(calendar).not.toHaveClass(new RegExp(`\\b${rangeCalendarClasses.dragging}\\b`));
   await expect(page.getByTestId('range-selection')).toHaveText('2024-02-25/2024-03-04/finish');
   await page.getByRole('button', { name: 'Edit end date' }).click();
   await expect(day(calendar, '2024-03-13')).toBeDisabled();

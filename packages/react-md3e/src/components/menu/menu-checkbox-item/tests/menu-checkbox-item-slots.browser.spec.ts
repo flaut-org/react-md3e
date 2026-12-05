@@ -2,6 +2,8 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { build } from 'vite';
+import { readCss } from '../../../../../tests/browser/css-assets';
+import { menuCheckboxItemClasses as classes } from '../menu-checkbox-item.classes';
 
 const sourceDirectory = fileURLToPath(new URL('../../../../', import.meta.url));
 const packageDirectory = fileURLToPath(new URL('../../../../../', import.meta.url));
@@ -44,11 +46,13 @@ test.beforeAll(async () => {
     if (output.type === 'chunk' && output.isEntry) {
       script = output.code;
     }
-
-    if (output.type === 'asset' && output.fileName.endsWith('.css')) {
-      css += String(output.source);
-    }
   }
+
+  const visited = new Set<string>();
+
+  css = ['menu', 'surface', 'theme-provider']
+    .map((name) => readCss(new URL(`../../../../../dist/${name}.css`, import.meta.url), visited))
+    .join('\n');
 
   expect(script).not.toBe('');
   expect(css).not.toBe('');
@@ -86,6 +90,22 @@ test('MCI-SLOT-02/04/06 custom parts retain primitive state, accessible relation
   await expect(item).toHaveAttribute('data-md3-menu-item', '');
   await expect(item).toHaveAttribute('data-forwarded-checkbox', '');
   await expect(item).toHaveClass(/custom-checkbox-root/);
+  await expect(item).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(item).not.toHaveClass(new RegExp(`\\b${classes.disabled}\\b`));
+
+  for (const name of ['root', 'content', 'leadingIcon', 'label', 'supportingText', 'trailing'] as const) {
+    await expect(item.locator(name === 'root' ? ':scope' : `[data-part="${name}"]`)).toHaveClass(
+      new RegExp(`\\b${classes[name]}\\b`),
+    );
+  }
+
+  for (const name of ['text', 'labelContainer', 'supportingTextContainer', 'trailingContainer'] as const) {
+    await expect(item.locator(`.${classes[name]}`)).toHaveCount(1);
+  }
+
+  await expect(item.locator(`.${classes.labelContainer}`)).toHaveCSS('font-size', '14px');
+  await expect(item.locator(`.${classes.supportingTextContainer}`)).toHaveCSS('font-size', '12px');
+  await expect(item.locator(`.${classes.leadingIcon}`)).toHaveCSS('width', '20px');
   await expect(item).toHaveCSS('outline-offset', '-5px');
   await expect(item.locator(':scope > [data-md3-menu-item-body]')).toHaveAttribute('data-md3-menu-item-body', '');
   await expect(item.locator('[data-part="leadingIcon"]')).toHaveAttribute('aria-hidden', 'true');
@@ -137,6 +157,7 @@ test('MCI-SLOT-02/04/06 custom parts retain primitive state, accessible relation
   await menu.screenshot({ path: test.info().outputPath('custom-checked-checkbox.png') });
   await page.keyboard.press(' ');
   await expect(item).toHaveAttribute('aria-checked', 'false');
+  await expect(item).not.toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
   await expect(menu).toBeVisible();
 
   for (const name of ['root', 'content', 'leadingIcon', 'label', 'supportingText', 'trailing']) {
@@ -179,10 +200,12 @@ test('MCI-SLOT-04/05/06 controlled state, disabled focus, vetoes and registered 
   await page.keyboard.press('Enter');
   await expect(controlled).toHaveAttribute('aria-checked', 'false');
   await expect(controlled).toHaveAttribute('data-owner-checked', 'false');
+  await expect(controlled).not.toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
   expect(await page.evaluate(() => window.menuCheckboxSlotEvidence.events)).toContain('controlled:true');
   await page.keyboard.press('ArrowDown');
   await expect(disabled).toBeFocused();
   await expect(disabled).toHaveAttribute('aria-disabled', 'true');
+  await expect(disabled).toHaveClass(new RegExp(`\\b${classes.disabled}\\b`));
   await page.keyboard.press('Enter');
   await expect(disabled).toHaveAttribute('aria-checked', 'false');
   expect(await page.evaluate(() => window.menuCheckboxSlotEvidence.events)).not.toContain('disabled-change');
@@ -203,6 +226,8 @@ test('MCI-SLOT-04/05/06 controlled state, disabled focus, vetoes and registered 
   await expect(surface).toHaveAttribute('role', 'menuitemcheckbox');
   await expect(surface).toHaveAttribute('aria-checked', 'true');
   await expect(surface).toHaveAttribute('data-owner-checked', 'true');
+  await expect(surface).toHaveClass(new RegExp(`\\b${classes.root}\\b`));
+  await expect(surface).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
   await page.keyboard.press('d');
   await expect(menu.getByRole('menuitemcheckbox', { name: 'Details', exact: true })).toBeFocused();
   await menu.getByRole('menuitemcheckbox', { name: 'Closing setting', exact: true }).click();
@@ -215,11 +240,104 @@ test('MCI-SLOT-04 checkbox owner state follows effective parent disabled state a
   const item = page.getByRole('menuitemcheckbox', { name: 'Lock menu', exact: true });
 
   await expect(item).toHaveAttribute('data-owner-disabled', 'false');
+  await expect(item).not.toHaveClass(new RegExp(`\\b${classes.disabled}\\b`));
   await item.click();
   await expect(item).toHaveAttribute('aria-checked', 'true');
   await expect(item).toHaveAttribute('data-owner-checked', 'true');
   await expect(item).toHaveAttribute('aria-disabled', 'true');
   await expect(item).toHaveAttribute('data-owner-disabled', 'true');
+  await expect(item).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(item).toHaveClass(new RegExp(`\\b${classes.disabled}\\b`));
+});
+
+test('MCI-CSS-2/3 inherited tokens retain general fallback, controlled state and disabled precedence', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('button', { name: 'Token checkbox settings', exact: true }).press('ArrowDown');
+
+  const menu = page.getByRole('menu', { name: 'Token checkbox settings', exact: true });
+  const general = menu.getByRole('menuitemcheckbox', { name: 'General setting', exact: true });
+  const checked = menu.getByRole('menuitemcheckbox', { name: 'General checked setting', exact: true });
+  const controlled = menu.getByRole('menuitemcheckbox', { name: 'Controlled accepted setting', exact: true });
+  const disabled = menu.getByRole('menuitemcheckbox', { name: 'Disabled checked setting', exact: true });
+
+  for (const item of [general, checked, controlled, disabled]) {
+    await expect(item).toHaveCSS('min-height', '62px');
+    await expect(item).toHaveCSS('padding-block-start', '11px');
+    await expect(item).toHaveCSS('padding-inline-start', '19px');
+    await expect(item.locator(`.${classes.content}`)).toHaveCSS('gap', '17px');
+    await expect(item.locator(`.${classes.labelContainer}`)).toHaveCSS('font-size', '17px');
+    await expect(item.locator(`.${classes.labelContainer}`)).toHaveCSS('line-height', '23px');
+    await expect(item.locator(`.${classes.supportingTextContainer}`)).toHaveCSS('font-size', '13px');
+    await expect(item.locator(`.${classes.supportingTextContainer}`)).toHaveCSS('line-height', '18px');
+    await expect(item.locator(`.${classes.leadingIcon}`)).toHaveCSS('width', '20px');
+    await expect(item.locator(`.${classes.trailing}`)).toHaveCSS('font-size', '17px');
+    await expect(item.locator(`.${classes.trailing}`)).toHaveCSS('color', 'rgb(90, 110, 130)');
+  }
+
+  for (const item of [general, checked, controlled]) {
+    await expect(item).toHaveCSS('background-color', 'rgb(20, 40, 60)');
+    await expect(item).toHaveCSS('border-radius', '22px');
+    await expect(item.locator(`.${classes.label}`)).toHaveCSS('color', 'rgb(60, 80, 100)');
+  }
+
+  await expect(checked).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(controlled).not.toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await controlled.click();
+  await expect(controlled).toHaveAttribute('aria-checked', 'true');
+  await expect(controlled).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(controlled).toHaveCSS('background-color', 'rgb(30, 50, 70)');
+  await expect(controlled).toHaveCSS('border-radius', '26px');
+  await expect(controlled.locator(`.${classes.label}`)).toHaveCSS('color', 'rgb(100, 120, 140)');
+  await controlled.press(' ');
+  await expect(controlled).toHaveAttribute('aria-checked', 'false');
+  await expect(controlled).not.toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(controlled).toHaveCSS('background-color', 'rgb(20, 40, 60)');
+  await expect(disabled).toHaveAttribute('aria-disabled', 'true');
+  await expect(disabled).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+  await expect(disabled).toHaveClass(new RegExp(`\\b${classes.disabled}\\b`));
+  await expect(disabled).toHaveCSS('background-color', 'rgb(40, 60, 80)');
+  await expect(disabled.locator(`.${classes.label}`)).toHaveCSS('color', 'rgb(110, 130, 150)');
+  await expect(general).toHaveCSS('transition-duration', '0s');
+  await menu.screenshot({ path: test.info().outputPath('tokenized-checkbox-rows.png') });
+});
+
+test('MCI-CSS-5 ordinary classes override checked and disabled skin in either stylesheet order', async ({ page }) => {
+  const overrides = `
+    .custom-checkbox-root, .custom-disabled-checkbox {
+      background-color: rgb(120, 140, 160); border-radius: 9px; padding-inline: 21px;
+    }
+    .custom-checkbox-content { gap: 7px; }
+    .custom-checkbox-label { font-size: 19px; color: rgb(140, 160, 180); }
+  `;
+
+  for (const order of ['before', 'after']) {
+    await page.setContent('<!doctype html><html><body style="margin:0"><div id="root"></div></body></html>');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addStyleTag({ content: order === 'before' ? overrides : css });
+    await page.addStyleTag({ content: order === 'before' ? css : overrides });
+    await page.addScriptTag({ content: script });
+    await page.getByRole('button', { name: 'Checkbox settings', exact: true }).press('ArrowDown');
+
+    const item = page.getByRole('menuitemcheckbox', { name: 'Details', exact: true });
+
+    await expect(item).toHaveClass(new RegExp(`\\b${classes.checked}\\b`));
+    await expect(item).toHaveCSS('background-color', 'rgb(120, 140, 160)');
+    await expect(item).toHaveCSS('border-radius', '9px');
+    await expect(item).toHaveCSS('padding-inline-start', '21px');
+    await expect(item.locator(`.${classes.content}`)).toHaveCSS('gap', '7px');
+    await expect(item.locator(`.${classes.label}`)).toHaveCSS('font-size', '19px');
+    await expect(item.locator(`.${classes.label}`)).toHaveCSS('color', 'rgb(140, 160, 180)');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Token checkbox settings', exact: true }).press('ArrowDown');
+
+    const disabled = page.getByRole('menuitemcheckbox', { name: 'Disabled checked setting', exact: true });
+
+    await expect(disabled).toHaveCSS('background-color', 'rgb(120, 140, 160)');
+    await expect(disabled).toHaveCSS('border-radius', '9px');
+    await expect(disabled).toHaveCSS('padding-inline-start', '21px');
+  }
 });
 
 test('MCI-SLOT-03/06/07/08 narrow RTL/reduced-motion checkbox rows retain logical geometry and generated IDs', async ({

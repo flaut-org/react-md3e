@@ -1,0 +1,31 @@
+/** Inherited design controls; defaults are CSS consumption fallbacks, never public declarations. */
+export const popoverTokens = {
+  zIndex: '--md-comp-popover-z-index',
+  width: '--md-comp-popover-width',
+  maxWidth: '--md-comp-popover-max-width',
+  maxHeight: '--md-comp-popover-max-height',
+  padding: '--md-comp-popover-padding',
+  borderRadius: '--md-comp-popover-border-radius',
+  containerColor: '--md-comp-popover-container-color',
+  color: '--md-comp-popover-color',
+  boxShadow: '--md-comp-popover-box-shadow',
+  fontFamily: '--md-comp-popover-font-family',
+  fontSize: '--md-comp-popover-font-size',
+  lineHeight: '--md-comp-popover-line-height',
+  fontWeight: '--md-comp-popover-font-weight',
+  letterSpacing: '--md-comp-popover-letter-spacing',
+  backdropColor: '--md-comp-popover-backdrop-color',
+  dismissContainerColor: '--md-comp-popover-dismiss-container-color',
+  dismissColor: '--md-comp-popover-dismiss-color',
+  dismissBorderRadius: '--md-comp-popover-dismiss-border-radius',
+  dismissFontFamily: '--md-comp-popover-dismiss-font-family',
+  dismissFontSize: '--md-comp-popover-dismiss-font-size',
+  dismissLineHeight: '--md-comp-popover-dismiss-line-height',
+  dismissFontWeight: '--md-comp-popover-dismiss-font-weight',
+  dismissLetterSpacing: '--md-comp-popover-dismiss-letter-spacing',
+  dismissMinHeight: '--md-comp-popover-dismiss-min-height',
+  dismissPadding: '--md-comp-popover-dismiss-padding',
+  dismissFocusRingColor: '--md-comp-popover-dismiss-focus-ring-color',
+} as const;
+
+export type PopoverTokenKey = keyof typeof popoverTokens;

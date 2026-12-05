@@ -11,6 +11,7 @@ import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
 import { registerSlotComponent, renderSlotElement, slotRender } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { switchClasses } from './switch.classes';
 import { switchRoot, switchTrack, switchHandlePosition, switchHandle, switchRipple, switchIcon } from './switch.styles';
 import type { SwitchOwnerState, SwitchProps } from './switch.types';
 
@@ -56,7 +57,7 @@ export function Switch({
       form={form ?? input?.form}
       id={input?.id}
       inputRef={mergedInputRef}
-      className={switchRoot}
+      className={[switchRoot, switchClasses.root].join(' ')}
       data-md3-switch=""
       onCheckedChange={(nextChecked, details) => {
         onChange?.(details.event, nextChecked);
@@ -88,15 +89,18 @@ export function Switch({
         const contentElement = (
           <Root>
             {renderSlotElement(<Track />, {
-              ...mergeSlotProps<'span'>({ className: switchTrack }, trackSlotProps),
+              ...mergeSlotProps<'span'>({ className: [switchTrack, switchClasses.track].join(' ') }, trackSlotProps),
               'aria-hidden': true,
               'data-md3-switch-track': '',
             })}
             {renderSlotElement(
               <SwitchBase>
-                <span ref={rippleRef} className={[rippleSurface, switchRipple].join(' ')} />
+                <span ref={rippleRef} className={[rippleSurface, switchRipple, switchClasses.ripple].join(' ')} />
                 <BaseSwitch.Thumb
-                  {...mergeSlotProps<'span'>({ className: switchHandle }, thumbSlotProps)}
+                  {...mergeSlotProps<'span'>(
+                    { className: [switchHandle, switchClasses.thumb].join(' ') },
+                    thumbSlotProps,
+                  )}
                   data-checked={state.checked ? '' : undefined}
                   data-unchecked={state.checked ? undefined : ''}
                   data-disabled={state.disabled ? '' : undefined}
@@ -106,11 +110,14 @@ export function Switch({
                   data-md3-switch-handle=""
                   render={slotRender(Thumb ? <Thumb /> : undefined)}
                 >
-                  {hasIcon && <span className={switchIcon}>{content}</span>}
+                  {hasIcon && <span className={[switchIcon, switchClasses.icon].join(' ')}>{content}</span>}
                 </BaseSwitch.Thumb>
               </SwitchBase>,
               {
-                ...mergeSlotProps<'span'>({ className: switchHandlePosition }, baseSlotProps),
+                ...mergeSlotProps<'span'>(
+                  { className: [switchHandlePosition, switchClasses.switchBase].join(' ') },
+                  baseSlotProps,
+                ),
                 'aria-hidden': true,
                 'data-md3-switch-position': '',
               },

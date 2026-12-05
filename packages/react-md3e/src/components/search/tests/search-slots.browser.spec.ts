@@ -2,6 +2,8 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { build } from 'vite';
+import { searchClasses } from '../search.classes';
+import { searchTokens } from '../search.tokens';
 
 const sourceDirectory = fileURLToPath(new URL('../../../', import.meta.url));
 const packageDirectory = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -74,6 +76,19 @@ test('Search slots retain native fields, paper associations, shared form value a
   await expect(input).toHaveClass(/legacy-input-class/);
   await expect(input).toHaveClass(/slot-input-class/);
   await expect(input).not.toHaveAttribute('aria-expanded');
+
+  for (const [key, id] of [
+    ['root', 'root'],
+    ['anchor', 'anchor'],
+    ['bar', 'bar'],
+    ['input', 'input'],
+    ['leading', 'leading'],
+    ['trailing', 'trailing'],
+    ['clearButton', 'clear'],
+  ] as const) {
+    await expect(page.getByTestId(`search-slot-${id}`)).toContainClass(searchClasses[key]);
+  }
+
   expect((await bar.boundingBox())?.height).toBe(56);
   await input.focus();
 
@@ -97,6 +112,29 @@ test('Search slots retain native fields, paper associations, shared form value a
   await expect(page.getByTestId('search-slot-content')).toHaveAttribute('role', 'region');
   await expect(page.getByTestId('search-slot-back')).toHaveAttribute('data-md3-button', '');
   await expect(page.getByTestId('search-slot-back')).toHaveAttribute('data-md3-search-back', '');
+
+  for (const [key, id] of [
+    ['portal', 'portal'],
+    ['backdrop', 'backdrop'],
+    ['paper', 'paper'],
+    ['header', 'header'],
+    ['viewBar', 'view-bar'],
+    ['viewInput', 'view-input'],
+    ['viewLeading', 'view-leading'],
+    ['viewTrailing', 'view-trailing'],
+    ['viewClearButton', 'view-clear'],
+    ['backButton', 'back'],
+    ['viewActions', 'view-actions'],
+    ['results', 'results'],
+    ['resultsContent', 'content'],
+    ['status', 'status'],
+  ] as const) {
+    await expect(page.getByTestId(`search-slot-${id}`)).toContainClass(searchClasses[key]);
+  }
+
+  await expect(paper).toContainClass(searchClasses.layoutDocked);
+  await expect(page.getByTestId('search-slot-anchor')).toContainClass(searchClasses.expanded);
+  await expect(paper.locator(`.${searchClasses.backIcon}`)).toHaveCount(1);
 
   expect(
     await page.evaluate(() => {
@@ -204,8 +242,44 @@ test('Search loading, empty and status slots preserve live semantics in compact 
   await expect(page.getByTestId('search-slot-loading-status')).toHaveAttribute('role', 'status');
   await expect(page.getByTestId('search-slot-loading-status')).toHaveAttribute('aria-live', 'polite');
   await expect(page.getByTestId('search-slot-empty')).toHaveText('Finding places…');
+  await expect(paper).toContainClass(searchClasses.layoutAuto);
+  await expect(page.getByTestId('search-slot-loading')).toContainClass(searchClasses.loadingIndicator);
+  await expect(page.getByTestId('search-slot-empty')).toContainClass(searchClasses.empty);
+  await expect(page.getByTestId('search-slot-loading-status')).toContainClass(searchClasses.status);
   await paper.screenshot({ path: test.info().outputPath('search-compact-rtl-loading.png') });
   await page.keyboard.press('Escape');
   await expect(paper).toBeHidden();
   await expect(page.getByTestId('loading-search-input')).toBeFocused();
+});
+
+test('Search component tokens respect physical portal inheritance and ordinary slot classes override library CSS', async ({
+  page,
+}) => {
+  const root = page.getByTestId('search-slot-root');
+  const input = page.getByTestId('search-slot-input');
+
+  await root.evaluate((node, tokens) => {
+    node.style.setProperty(tokens.containerWidth, '500px');
+    node.style.setProperty(tokens.anchorMargin, '16px');
+    node.style.setProperty(tokens.resultsPadding, '23px');
+  }, searchTokens);
+  await expect(root).toHaveCSS('width', '500px');
+  await expect(page.getByTestId('search-slot-bar')).toHaveCSS('width', '468px');
+  await input.focus();
+
+  const results = page.getByTestId('search-slot-results');
+
+  await expect(results).toHaveCSS('padding', '4px');
+  await page.getByTestId('search-slot-portal').evaluate((node, tokens) => {
+    node.style.setProperty(tokens.resultsPadding, '9px');
+    node.style.setProperty(tokens.resultsShape, '18px');
+    node.style.setProperty(tokens.zIndex, '1600');
+  }, searchTokens);
+  await expect(results).toHaveCSS('padding', '9px');
+  await expect(results).toHaveCSS('border-radius', '18px');
+  await expect(page.getByTestId('search-slot-portal')).toHaveCSS('z-index', '1600');
+  await page.addStyleTag({ content: '.search-results-override { border-radius: 7px; padding: 11px; }' });
+  await results.evaluate((node) => node.classList.add('search-results-override'));
+  await expect(results).toHaveCSS('border-radius', '7px');
+  await expect(results).toHaveCSS('padding', '11px');
 });

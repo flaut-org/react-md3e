@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { DatePicker } from '@flaut-travel/react-md3e/date-picker';
+import { DatePicker, datePickerClasses } from '@flaut-travel/react-md3e/date-picker';
 import { Calendar } from '@flaut-travel/react-md3e/calendar';
 
 const { pickerCalendarSlots, pickerCalendarSlotProps, pickerPaperSlots, pickerAccessibleName } = await import(
@@ -17,6 +17,10 @@ const { DatePickerPanelContent } = await import(
 const { dateEntryLocale } = await import(
   new URL('../../../../dist/node/components/date-entry/date-entry-locale.js', import.meta.url)
 );
+const { datePickerPanel } = await import(
+  new URL('../../../../dist/node/components/date-picker/date-picker.styles.js', import.meta.url)
+);
+const presentation = { ...datePickerClasses, panel: datePickerPanel };
 const render = (props = {}) => renderToStaticMarkup(createElement(DatePicker, { today: '2024-02-29', ...props }));
 const date = Temporal.PlainDate.from('2024-02-29');
 const owner = {
@@ -50,6 +54,10 @@ test('DPS-S01 default Picker retains masked input, canonical form value and name
   assert.match(inputs[2], /form="journey"/);
   assert.match(html, /<button[^>]*aria-label="Choose date, /);
   assert.doesNotMatch(html, /role="dialog"|ownerState=|slots=|slotProps=/);
+  assert.match(html, new RegExp(`class="[^"]*${datePickerClasses.root}[^"]*${datePickerClasses.field}`));
+  assert.match(html, new RegExp(`<div[^>]*class="[^"]*${datePickerClasses.textField}`));
+  assert.match(html, new RegExp(`<button[^>]*class="[^"]*${datePickerClasses.openPickerButton}`));
+  assert.match(html, new RegExp(`<svg[^>]*class="[^"]*${datePickerClasses.openPickerIcon}`));
 });
 
 test('DPS-S02 root field and native input callbacks reach distinct parts with coherent IDs', () => {
@@ -85,6 +93,8 @@ test('DPS-S02 root field and native input callbacks reach distinct parts with co
 
   assert.ok(classes.includes('root-class'));
   assert.ok(classes.includes('field-class'));
+  assert.ok(classes.includes(datePickerClasses.root));
+  assert.ok(classes.includes(datePickerClasses.field));
   assert.match(html, /dir="rtl"/);
   assert.match(html, /<input[^>]*id="departure-input"/);
   assert.match(html, /for="departure-input"/);
@@ -120,23 +130,28 @@ test('DPS-S03 nested input adornments preserve clear, consumer content and picke
   assert.ok(consumer > clear, html);
   assert.ok(opener > consumer, html);
   assert.equal((html.match(/aria-label="Choose date, /g) ?? []).length, 1);
+  assert.match(html, new RegExp(`<button[^>]*class="[^"]*${datePickerClasses.clearButton}`));
+  assert.match(html, new RegExp(`<svg[^>]*class="[^"]*${datePickerClasses.clearIcon}`));
 });
 
 test('DPS-S04 calendarRoot and legacy calendar parts retain their own callback domain', () => {
   const calls = [];
   const Root = (props) => createElement('article', props);
   const slots = pickerCalendarSlots({ root: 'section', calendarRoot: Root, calendarHeader: 'header' });
-  const slotProps = pickerCalendarSlotProps({
-    root: () => {
-      throw new Error('Picker root must not be resolved as a calendar root');
-    },
-    calendarRoot: (state) => {
-      calls.push(state.view);
+  const slotProps = pickerCalendarSlotProps(
+    {
+      root: () => {
+        throw new Error('Picker root must not be resolved as a calendar root');
+      },
+      calendarRoot: (state) => {
+        calls.push(state.view);
 
-      return { 'data-calendar-native': state.currentMonth.toString() };
+        return { 'data-calendar-native': state.currentMonth.toString() };
+      },
+      day: (state) => ({ 'data-calendar-day-value': state.day.toString() }),
     },
-    day: (state) => ({ 'data-calendar-day-value': state.day.toString() }),
-  });
+    datePickerClasses.calendarRoot,
+  );
   const html = renderToStaticMarkup(createElement(Calendar, { today: '2024-02-29', value: date, slots, slotProps }));
 
   assert.match(html, /^<article/);
@@ -146,6 +161,7 @@ test('DPS-S04 calendarRoot and legacy calendar parts retain their own callback d
   assert.deepEqual(calls, ['day']);
   assert.equal('field' in slots, false);
   assert.equal('textField' in slotProps, false);
+  assert.match(html, new RegExp(`<article[^>]*class="[^"]*${datePickerClasses.calendarRoot}`));
 });
 
 test('DPS-S05 active paper layout aliases merge once, preserve both refs and reject conflicting replacements', () => {
@@ -211,9 +227,17 @@ test('DPS-S06 actual modal toolbar content and action bar retain owned order and
   const html = renderToStaticMarkup(
     createElement(DatePickerPanelContent, {
       state,
+      presentation,
       ownerState: { ...owner, open: true, modal: true, pickerVariant: 'mobile', mode: 'input', closeOnSelect: false },
       slots: { toolbar: 'header', actionBar: 'footer', content: 'section' },
-      slotProps: { inputView: { hidden: true, inert: true }, switchModeIcon: { 'aria-hidden': false, 'tabIndex': 0 } },
+      slotProps: {
+        toolbar: { className: 'consumer-toolbar' },
+        actionBar: { className: 'consumer-actions' },
+        content: { className: 'consumer-content' },
+        inputView: { className: 'consumer-input-view', hidden: true, inert: true },
+        switchModeButton: { className: 'consumer-mode-button' },
+        switchModeIcon: { 'className': 'consumer-mode-icon', 'aria-hidden': false, 'tabIndex': 0 },
+      },
       rules: { today: '2024-02-29' },
       fieldProps: {},
       calendarFits: true,
@@ -247,6 +271,39 @@ test('DPS-S06 actual modal toolbar content and action bar retain owned order and
   assert.ok(footer > html.indexOf('data-picker-content=""'));
   assert.ok(html.indexOf(text.clear, footer) < html.indexOf(text.cancel, footer));
   assert.ok(html.indexOf(text.cancel, footer) < html.indexOf(text.accept, footer));
+
+  for (const [key, tag, consumer] of [
+    ['toolbar', 'header', 'consumer-toolbar'],
+    ['content', 'section', 'consumer-content'],
+    ['inputView', 'div', 'consumer-input-view'],
+    ['actionBar', 'footer', 'consumer-actions'],
+    ['switchModeButton', 'button', 'consumer-mode-button'],
+    ['switchModeIcon', 'svg', 'consumer-mode-icon'],
+  ]) {
+    const part = html.match(new RegExp(`<${tag}[^>]*class="[^"]*${datePickerClasses[key]}[^"]*"[^>]*>`))?.[0];
+
+    assert.ok(part, key);
+    assert.ok(part.includes(consumer), key);
+  }
+
+  for (const key of ['toolbarLabel', 'headlineRow', 'headline', 'clearAction', 'textField']) {
+    assert.ok(html.includes(datePickerClasses[key]), key);
+  }
+});
+
+test('DP-CSS-01/07 Picker entry fullWidth is own state and unavailable controls have no phantom classes', () => {
+  const own = render({ fullWidth: true, disabled: true, clearable: true, defaultValue: '2024-02-29' });
+  const nested = render({ slotProps: { textField: { fullWidth: true } } });
+
+  assert.ok(own.includes(datePickerClasses.fullWidth));
+  assert.ok(!nested.includes(datePickerClasses.fullWidth));
+  assert.ok(!own.includes(datePickerClasses.clearButton));
+  assert.ok(!own.includes(datePickerClasses.clearIcon));
+
+  const opener = own.match(new RegExp(`<button[^>]*class="[^"]*${datePickerClasses.openPickerButton}[^>]*>`))?.[0];
+
+  assert.ok(opener);
+  assert.match(opener, /\sdisabled=/);
 });
 
 test('DPS-S07 native naming normalization preserves explicit precedence without undefined required-name keys', () => {

@@ -4,6 +4,8 @@ import { createRoot } from 'react-dom/client';
 import { Menu } from '../../menu.component';
 import { MenuItem } from '../../menu-item/menu-item.component';
 import { MenuSubmenu } from '../menu-submenu.component';
+import { menuSubmenuTokens as tokens } from '../menu-submenu.tokens';
+import { menuTokens } from '../../menu.tokens';
 import type { MenuSubmenuSlotProps } from '../../menu.types';
 import type { SlotProps } from '../../../../internal/slots/slots.types';
 import { registerSlotComponent } from '../../../../internal/slots/render-slot-element';
@@ -19,6 +21,40 @@ function OwnRoot({
 }
 
 registerSlotComponent(OwnRoot);
+
+function OwnTrigger({
+  children,
+  slotProps,
+}: {
+  readonly children?: ReactNode;
+  readonly slotProps: { readonly root: SlotProps<'section'> };
+}) {
+  return createElement('section', slotProps.root, children);
+}
+
+registerSlotComponent(OwnTrigger);
+
+function DisabledNativeRoots() {
+  return (
+    <Menu trigger={<button type="button">Disabled parent</button>} disabled open modal={false}>
+      <MenuSubmenu
+        label="Default export"
+        leading="☆"
+        slotProps={{ trigger: { id: 'native-submenu-default', className: 'consumer-trigger' } }}
+      >
+        <MenuItem>Default child</MenuItem>
+      </MenuSubmenu>
+      <MenuSubmenu
+        label="Registered export"
+        leading="☆"
+        slots={{ trigger: OwnTrigger }}
+        slotProps={{ trigger: { id: 'native-submenu-registered', className: 'consumer-trigger' } }}
+      >
+        <MenuItem>Registered child</MenuItem>
+      </MenuSubmenu>
+    </Menu>
+  );
+}
 
 function Fixture() {
   const [veto, setVeto] = useState(false);
@@ -87,9 +123,75 @@ function Fixture() {
           <MenuItem>Text document</MenuItem>
         </MenuSubmenu>
         <MenuItem>Other command</MenuItem>
+        <MenuSubmenu label="Unavailable export" disabled leading="◇">
+          <MenuItem>Unavailable child</MenuItem>
+        </MenuSubmenu>
+      </Menu>
+      <Menu
+        trigger={<button type="button">Token submenu commands</button>}
+        modal={false}
+        slotProps={{
+          trigger: { style: { [tokens.iconSize]: '3px' } },
+          root: {
+            style: {
+              [menuTokens.containerColor]: 'rgb(200, 210, 220)',
+              [tokens.minHeight]: '62px',
+              [tokens.gap]: '17px',
+              [tokens.paddingBlock]: '11px',
+              [tokens.paddingInline]: '19px',
+              [tokens.containerShape]: '22px',
+              [tokens.containerColor]: 'rgb(20, 40, 60)',
+              [tokens.labelColor]: 'rgb(60, 80, 100)',
+              [tokens.iconColor]: 'rgb(70, 90, 110)',
+              [tokens.trailingColor]: 'rgb(90, 110, 130)',
+              [tokens.fontSize]: '17px',
+              [tokens.lineHeight]: '23px',
+            },
+          },
+        }}
+      >
+        <MenuSubmenu
+          label="General export"
+          leading="☆"
+          slotProps={{
+            trigger: { style: { [menuTokens.containerColor]: 'rgb(1, 2, 3)' } },
+            paper: { 'data-testid': 'token-submenu-popup' },
+          }}
+        >
+          <MenuItem>Token child</MenuItem>
+        </MenuSubmenu>
+        <MenuSubmenu
+          label="Specific arrow export"
+          leading="☆"
+          slotProps={{
+            trigger: { style: { [tokens.iconSize]: '26px', [tokens.arrowSize]: '30px' } },
+          }}
+        >
+          <MenuItem>Specific arrow child</MenuItem>
+        </MenuSubmenu>
+        <MenuSubmenu
+          label="Disabled export"
+          disabled
+          leading="◇"
+          slotProps={{
+            trigger: {
+              className: 'consumer-disabled-trigger',
+              style: {
+                [tokens.disabledContainerColor]: 'rgb(40, 60, 80)',
+                [tokens.disabledLabelColor]: 'rgb(110, 130, 150)',
+                [tokens.disabledIconColor]: 'rgb(120, 140, 160)',
+                [tokens.disabledTrailingColor]: 'rgb(130, 150, 170)',
+              },
+            },
+          }}
+        >
+          <MenuItem>Disabled child</MenuItem>
+        </MenuSubmenu>
       </Menu>
     </main>
   );
 }
 
-createRoot(document.getElementById('root')!).render(<Fixture />);
+createRoot(document.getElementById('root')!).render(
+  document.body.dataset.submenuCase === 'native-disabled' ? <DisabledNativeRoots /> : <Fixture />,
+);

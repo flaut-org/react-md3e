@@ -10,6 +10,7 @@ import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { mergeSlotRefs } from '../../../internal/slots/merge-slot-refs';
 import { createSlotElement, registerSlotComponent, slotRender } from '../../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
+import { cardActionAreaClasses } from './card-action-area.classes';
 import { cardActionArea } from './card-action-area.styles';
 import type { CardActionAreaOwnerState, CardActionAreaProps } from './card-action-area.types';
 
@@ -19,7 +20,7 @@ export function CardActionArea(props: CardActionAreaProps) {
   const { ref: rippleRef, handlers } = useRipple(disabled || disableRipple);
   const rippleProps = resolveSlotProps(slotProps?.ripple, ownerState);
   const content = createSlotElement(slots?.ripple ?? 'span', {
-    ...mergeSlotProps<'span'>({ className: rippleSurface }, rippleProps),
+    ...mergeSlotProps<'span'>({ className: `${rippleSurface} ${cardActionAreaClasses.ripple}` }, rippleProps),
     'ref': mergeSlotRefs(rippleRef, rippleProps?.ref),
     'aria-hidden': true,
     'tabIndex': slots?.ripple === undefined && rippleProps?.tabIndex === undefined ? undefined : -1,
@@ -29,7 +30,7 @@ export function CardActionArea(props: CardActionAreaProps) {
     const rootProps = resolveSlotProps(slotProps?.root, ownerState);
     const linkProps: ComponentPropsWithRef<'a'> = mergeProps<'a'>(
       handlers,
-      mergeSlotProps<'a'>({ className: cardActionArea }, rootProps),
+      mergeSlotProps<'a'>({ className: `${cardActionArea} ${cardActionAreaClasses.root}` }, rootProps),
     );
 
     return createSlotElement(
@@ -67,7 +68,10 @@ export function CardActionArea(props: CardActionAreaProps) {
 
   return (
     <BaseButton
-      {...mergeProps<'button'>(handlers, mergeSlotProps<'button'>({ className: cardActionArea }, rootProps))}
+      {...mergeProps<'button'>(
+        handlers,
+        mergeSlotProps<'button'>({ className: `${cardActionArea} ${cardActionAreaClasses.root}` }, rootProps),
+      )}
       type={rootProps?.type ?? 'button'}
       disabled={disabled}
       data-md3-card-action-area=""

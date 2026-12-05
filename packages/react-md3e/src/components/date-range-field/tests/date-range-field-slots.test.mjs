@@ -2,13 +2,33 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { DateRangeField } from '@flaut-travel/react-md3e/date-range-field';
+import { DateRangeField, dateRangeFieldClasses } from '@flaut-travel/react-md3e/date-range-field';
 import { TextField } from '@flaut-travel/react-md3e/text-field';
+import { Button } from '@flaut-travel/react-md3e/button';
+import { Surface } from '@flaut-travel/react-md3e/surface';
 
 const { registerSlotComponent } = await import(
   new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
 );
 const render = (props = {}) => renderToStaticMarkup(createElement(DateRangeField, { today: '2024-02-29', ...props }));
+const classesOf = (tag) => tag?.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
+
+function assertPartClasses(html, fieldCount, clearable = false) {
+  assert.ok(classesOf(html.match(/^<[^>]+>/)?.[0]).includes(dateRangeFieldClasses.root));
+
+  const fields = html.match(/<[^>]*data-md3-text-field=""[^>]*>/g) ?? [];
+
+  assert.equal(fields.length, fieldCount);
+
+  for (const field of fields) {
+    assert.ok(classesOf(field).includes(dateRangeFieldClasses.textField));
+  }
+
+  if (clearable) {
+    assert.ok(classesOf(html.match(/<button\b[^>]*>/)?.[0]).includes(dateRangeFieldClasses.clearButton));
+    assert.ok(classesOf(html.match(/<svg\b[^>]*>/)?.[0]).includes(dateRangeFieldClasses.clearIcon));
+  }
+}
 
 function labeledInput(html, label) {
   const association = new RegExp(`<label[^>]*for="([^"]+)"[^>]*>${label}<`).exec(html);
@@ -19,8 +39,13 @@ function labeledInput(html, label) {
 }
 
 test('DRF-S01/S05 single and multi fields retain masked text and two canonical form values', () => {
-  const single = render({ name: 'trip', defaultValue: ['2024-02-29', '2024-03-02'] });
-  const multi = render({ name: 'trip', fieldType: 'multi-input', defaultValue: ['2024-02-29', '2024-03-02'] });
+  const single = render({ name: 'trip', defaultValue: ['2024-02-29', '2024-03-02'], clearable: true });
+  const multi = render({
+    name: 'trip',
+    fieldType: 'multi-input',
+    defaultValue: ['2024-02-29', '2024-03-02'],
+    clearable: true,
+  });
 
   assert.equal((single.match(/data-md3-field-input=""/g) ?? []).length, 1);
   assert.equal((multi.match(/data-md3-field-input=""/g) ?? []).length, 2);
@@ -29,6 +54,8 @@ test('DRF-S01/S05 single and multi fields retain masked text and two canonical f
   assert.match(single, /type="hidden"[^>]*name="trip.end"[^>]*value="2024-03-02"/);
   assert.doesNotMatch(single + multi, /name="trip"/);
   assert.equal((multi.match(/data-md3-date-entry=""/g) ?? []).length, 1);
+  assertPartClasses(single, 1, true);
+  assertPartClasses(multi, 2, true);
 });
 
 test('DRF-S06 position-specific textField callback labels name both native range inputs', () => {
@@ -82,7 +109,7 @@ test('DRF-S02/S07 registered roots and logical TextField replacements retain eac
 
   registerSlotComponent(OwnRoot);
 
-  const count = { root: 0, clearButton: 0, clearIcon: 0 };
+  const count = { root: 0, fieldRoot: 0, clearButton: 0, clearIcon: 0 };
   const html = render({
     fieldType: 'multi-input',
     clearable: true,
@@ -100,7 +127,15 @@ test('DRF-S02/S07 registered roots and logical TextField replacements retain eac
 
         return { id: 'range-scope', className: 'consumer-scope', dir: 'rtl' };
       },
-      textField: (state) => ({ slotProps: { root: { 'data-field-position': state.position } } }),
+      textField: (state) => ({
+        slotProps: {
+          root: () => {
+            count.fieldRoot += 1;
+
+            return { 'data-field-position': state.position, 'className': `consumer-${state.position}` };
+          },
+        },
+      }),
       clearButton: (state) => {
         count.clearButton += 1;
         assert.equal(state.position, 'end');
@@ -116,7 +151,7 @@ test('DRF-S02/S07 registered roots and logical TextField replacements retain eac
     },
   });
 
-  assert.deepEqual(count, { root: 1, clearButton: 1, clearIcon: 1 });
+  assert.deepEqual(count, { root: 1, fieldRoot: 2, clearButton: 1, clearIcon: 1 });
   assert.match(html, /^<section[^>]*id="range-scope"/);
   assert.match(html, /class="[^"]*consumer-scope[^"]*"/);
   assert.match(html, /data-own-range-root=""/);
@@ -125,6 +160,58 @@ test('DRF-S02/S07 registered roots and logical TextField replacements retain eac
   assert.equal((html.match(/data-own-clear=""/g) ?? []).length, 1);
   assert.equal((html.match(/data-own-clear-icon=""/g) ?? []).length, 1);
   assert.match(html, /data-own-clear-icon=""[^>]*aria-hidden="true"|aria-hidden="true"[^>]*data-own-clear-icon=""/);
+  assert.match(html, /class="[^"]*consumer-start[^"]*"/);
+  assert.match(html, /class="[^"]*consumer-end[^"]*"/);
+  assertPartClasses(html, 2, true);
+});
+
+test('DRF-CSS-01 registered component replacements retain native semantic and consumer classes', () => {
+  const html = render({
+    fieldType: 'multi-input',
+    clearable: true,
+    slots: { root: Surface, clearButton: Button },
+    slotProps: {
+      root: { className: 'consumer-scope' },
+      textField: ({ position }) => ({
+        slots: { root: Surface },
+        slotProps: { root: { className: `consumer-${position}` } },
+      }),
+      clearButton: { className: 'consumer-clear' },
+      clearIcon: { className: 'consumer-icon' },
+    },
+  });
+
+  assertPartClasses(html, 2, true);
+  assert.ok(classesOf(html.match(/^<[^>]+>/)?.[0]).includes('consumer-scope'));
+  assert.ok(classesOf(html.match(/<button\b[^>]*>/)?.[0]).includes('consumer-clear'));
+  assert.ok(classesOf(html.match(/<svg\b[^>]*>/)?.[0]).includes('consumer-icon'));
+
+  for (const field of html.match(/<[^>]*data-md3-text-field=""[^>]*>/g) ?? []) {
+    assert.ok(classesOf(field).some((name) => name === 'consumer-start' || name === 'consumer-end'));
+  }
+
+  assert.doesNotMatch(html, /presentation=|ownerState=|slotProps=|slots=/);
+});
+
+test('DRF-CSS-04 own fullWidth state remains independent of nested field presentation', () => {
+  for (const fieldType of ['single-input', 'multi-input']) {
+    for (const [fullWidth, nestedFullWidth] of [
+      [true, false],
+      [false, true],
+    ]) {
+      const html = render({ fieldType, fullWidth, slotProps: { textField: { fullWidth: nestedFullWidth } } });
+
+      assertPartClasses(html, fieldType === 'single-input' ? 1 : 2);
+      assert.equal(classesOf(html.match(/^<[^>]+>/)?.[0]).includes(dateRangeFieldClasses.fullWidth), fullWidth);
+    }
+
+    for (const flags of [{ disabled: true }, { readOnly: true }, { clearable: false }]) {
+      const html = render({ fieldType, clearable: true, ...flags });
+
+      assert.doesNotMatch(html, /<button\b/);
+      assertPartClasses(html, fieldType === 'single-input' ? 1 : 2);
+    }
+  }
 });
 
 test('DRF-S05 controlled partial values and owned restrictions protect canonical submission and clear visibility', () => {

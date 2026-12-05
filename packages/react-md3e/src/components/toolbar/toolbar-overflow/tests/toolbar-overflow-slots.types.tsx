@@ -1,6 +1,8 @@
 import { createRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { ToolbarOverflow } from '../toolbar-overflow.component';
+import { toolbarOverflowClasses, toolbarOverflowTokens } from '../..';
+import type { ToolbarOverflowClassKey, ToolbarOverflowTokenKey } from '../..';
 import type {
   ToolbarOverflowProps,
   ToolbarOverflowSlotProps,
@@ -42,6 +44,34 @@ export const decorated = (
   <ToolbarOverflow actions={actions} label="More commands" slots={slots} slotProps={slotProps} />
 );
 export const minimal: ToolbarOverflowProps = { actions, label: 'More' };
+export const classKeys: ToolbarOverflowClassKey[] = ['root', 'paper', 'list', 'vertical', 'overflowed', 'empty'];
+export const tokenKeys: ToolbarOverflowTokenKey[] = ['itemSpacing', 'verticalActionMinBlockSize'];
+export const customized = (
+  <ToolbarOverflow
+    actions={actions}
+    label="More commands"
+    slotProps={{
+      root: {
+        className: toolbarOverflowClasses.root,
+        style: {
+          [toolbarOverflowTokens.itemSpacing]: '9px',
+          [toolbarOverflowTokens.verticalActionMinBlockSize]: '58px',
+        },
+      },
+      trigger: { className: toolbarOverflowClasses.trigger },
+      paper: { className: toolbarOverflowClasses.paper },
+      list: { className: toolbarOverflowClasses.list },
+    }}
+  />
+);
+// @ts-expect-error Class keys do not describe phantom wrappers.
+export const invalidClass: ToolbarOverflowClassKey = 'menuWrapper';
+// @ts-expect-error Visual skin remains owned by Menu and IconButton.
+export const invalidToken: ToolbarOverflowTokenKey = 'containerColor';
+// @ts-expect-error Public semantic identifiers are readonly.
+toolbarOverflowClasses.root = 'other';
+// @ts-expect-error Public design-control identifiers are readonly.
+toolbarOverflowTokens.itemSpacing = '--other';
 // @ts-expect-error Native root id belongs in slotProps.root.
 export const nativeId = <ToolbarOverflow actions={actions} label="More" id="commands" />;
 // @ts-expect-error Native ref belongs in slotProps.root.

@@ -49,3 +49,47 @@ export type DatePickerPanelSlots = Slots<DatePickerPanelElements> &
   Pick<DateEntrySlots, 'textField' | 'clearButton' | 'clearIcon'>;
 export type DatePickerPanelSlotProps = SlotPropsMap<DatePickerPanelElements, DatePickerPanelOwnerState> &
   Pick<DateEntrySlotProps, 'textField' | 'clearButton' | 'clearIcon'>;
+
+/** Private native-class bridge; the public owner supplies literals, not runtime styles. */
+export type DatePickerPanelPresentation = Readonly<
+  Record<
+    | 'root'
+    | 'field'
+    | 'textField'
+    | 'clearButton'
+    | 'clearIcon'
+    | 'openPickerButton'
+    | 'openPickerIcon'
+    | 'popper'
+    | 'dialog'
+    | 'layout'
+    | 'desktopPaper'
+    | 'mobilePaper'
+    | 'toolbar'
+    | 'toolbarLabel'
+    | 'headlineRow'
+    | 'headline'
+    | 'switchModeButton'
+    | 'switchModeIcon'
+    | 'content'
+    | 'inputView'
+    | 'actionBar'
+    | 'clearAction'
+    | 'fullWidth'
+    | 'modal'
+    | 'docked'
+    | 'calendarMode'
+    | 'inputMode'
+    | 'fullScreen'
+    | 'weekNumbers'
+    | 'reduceAnimations'
+    | 'panel',
+    string
+  > &
+    Partial<
+      Record<
+        'monthNavigation' | 'previousMonthsButton' | 'nextMonthsButton' | 'previousMonthsIcon' | 'nextMonthsIcon',
+        string
+      >
+    >
+>;

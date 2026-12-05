@@ -3,8 +3,24 @@ import { resolveNavigationSlotProps } from '../navigation/navigation.helpers';
 import type { NavigationModalOptions } from '../navigation/navigation.types';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { registerSlotComponent } from '../../internal/slots/render-slot-element';
-import { navigationRail } from './navigation-rail.styles';
+import {
+  navigationRail,
+  navigationRailPortal,
+  navigationRailBackdrop,
+  navigationRailPaper,
+} from './navigation-rail.styles';
+import { navigationRailClasses } from './navigation-rail.classes';
 import type { NavigationRailOwnerState, NavigationRailProps } from './navigation-rail.types';
+
+const alignmentClasses = {
+  start: navigationRailClasses.alignmentStart,
+  center: navigationRailClasses.alignmentCenter,
+  end: navigationRailClasses.alignmentEnd,
+} as const;
+const indicatorClasses = {
+  content: navigationRailClasses.indicatorContent,
+  fullWidth: navigationRailClasses.indicatorFullWidth,
+} as const;
 
 export function NavigationRail({
   variant = 'standard',
@@ -61,7 +77,14 @@ export function NavigationRail({
     footer: footer != null,
     trigger: Boolean(modalProps.trigger),
   });
-  const rootProps = mergeSlotProps<'nav'>({ className: navigationRail }, resolved.root);
+  const rootProps = mergeSlotProps<'nav'>(
+    {
+      className: `${navigationRail} ${navigationRailClasses[variant]} ${navigationRailClasses[appearance]} ${
+        expanded || modal ? navigationRailClasses.expanded : navigationRailClasses.collapsed
+      }${hideWhenCollapsed ? ` ${navigationRailClasses.hideWhenCollapsed}` : ''} ${alignmentClasses[alignment]} ${indicatorClasses[indicator]}`,
+    },
+    resolved.root,
+  );
 
   return (
     <Navigation
@@ -84,9 +107,13 @@ export function NavigationRail({
       container={modalProps.container}
       initialFocus={modalProps.initialFocus}
       finalFocus={modalProps.finalFocus}
+      classNames={navigationRailClasses}
       slots={slots}
       slotProps={{
         ...resolved,
+        portal: mergeSlotProps<'div'>({ className: navigationRailPortal }, resolved.portal),
+        backdrop: mergeSlotProps<'div'>({ className: navigationRailBackdrop }, resolved.backdrop),
+        paper: mergeSlotProps<'div'>({ className: navigationRailPaper }, resolved.paper),
         root: {
           ...rootProps,
           'data-variant': variant,

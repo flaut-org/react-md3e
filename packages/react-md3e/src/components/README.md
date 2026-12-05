@@ -1,5 +1,11 @@
 # Components
 
+Each public component documents and exports stable `<component>Classes` and `<component>Tokens`
+maps alongside its existing slot API. Semantic parts carry `md3e-<Component>-<key>` classes; generated
+Linaria hashes and diagnostic data markers are not a public styling contract. All component CSS
+uses the library's `md3e` cascade layer. See [CSS customization](../../../../docs/customization.md)
+and [implementation ownership](../../../../docs/customization-implementation.md) before CSS changes.
+
 Tabs owns TabList, Tab/TabContent and TabPanel with shared family styles and colocated tests.
 Base UI supplies selection/focus/panels; geometry updates only label width and local row scrolling.
 See docs/components/tabs.md.

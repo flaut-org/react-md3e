@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { renderSlotElement } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { chipClasses } from './chip.classes';
 import { chipRoot } from './chip.styles';
 import type { ChipOwnerState, ChipProps } from './chip.types';
 
@@ -27,7 +28,31 @@ export function chipOwnerState(
 export function chipRootProps(props: ChipProps, state = chipOwnerState(props)) {
   const { kind, label, icon, trailingIcon, avatar } = props;
   const { variant, shape, selected, disabled, dragged, readOnly, removable } = state;
-  const rootProps = mergeSlotProps<'div'>({ className: chipRoot }, resolveSlotProps(props.slotProps?.root, state));
+  const rootProps = mergeSlotProps<'div'>(
+    {
+      className: [
+        chipRoot,
+        chipClasses.root,
+        kind === 'assist' && chipClasses.kindAssist,
+        kind === 'filter' && chipClasses.kindFilter,
+        kind === 'input' && chipClasses.kindInput,
+        kind === 'suggestion' && chipClasses.kindSuggestion,
+        chipClasses[variant],
+        shape === 'expressive' ? chipClasses.shapeExpressive : chipClasses.shapeStandard,
+        selected && chipClasses.selected,
+        disabled && chipClasses.disabled,
+        dragged && chipClasses.dragged,
+        readOnly && chipClasses.readOnly,
+        removable && chipClasses.removable,
+        avatar != null && chipClasses.hasAvatar,
+        (icon != null || avatar != null) && chipClasses.hasLeadingIcon,
+        trailingIcon != null && chipClasses.hasTrailingIcon,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    },
+    resolveSlotProps(props.slotProps?.root, state),
+  );
   const group = kind === 'input' || removable;
 
   return {

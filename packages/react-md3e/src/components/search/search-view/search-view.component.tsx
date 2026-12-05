@@ -7,6 +7,7 @@ import { IconButton } from '../../icon-button/icon-button.component';
 import { SearchBar } from '../search-bar/search-bar.component';
 import { SearchSlot } from './search-slot/search-slot.component';
 import { SearchIcon } from '../search-icons/search-icons.component';
+import { searchClasses } from '../search.classes';
 import { useMergedRefs } from '../../../internal/hooks/use-merged-refs.hook';
 import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { createSlotElement, slotRender } from '../../../internal/slots/render-slot-element';
@@ -25,6 +26,13 @@ import {
   searchViewTrailing,
 } from './search-view.styles';
 import type { SearchViewInternalProps } from './search-view.types';
+import type { SearchLayout } from '../search.types';
+
+const layoutClasses = {
+  auto: searchClasses.layoutAuto,
+  docked: searchClasses.layoutDocked,
+  fullScreen: searchClasses.layoutFullScreen,
+} as const satisfies Readonly<Record<SearchLayout, string>>;
 
 export function SearchView({
   query,
@@ -70,7 +78,7 @@ export function SearchView({
   const popupDirection = popupProps.dir ?? dir;
   const fieldProps = mergeSlotProps<'input'>(inputProps, slotProps.viewInput);
   const backProps = mergeSlotProps<'button'>(
-    { 'className': searchBack, 'dir': popupDirection, 'aria-label': backText },
+    { 'className': `${searchBack} ${searchClasses.backButton}`, 'dir': popupDirection, 'aria-label': backText },
     slotProps.backButton,
   );
   const { 'aria-labelledby': backLabelledBy, ...backRootProps } = backProps;
@@ -131,7 +139,14 @@ export function SearchView({
     <BaseDialog.Popup
       {...mergeSlotProps<'div'>(
         {
-          className: searchPopup,
+          className: [
+            searchPopup,
+            searchClasses.paper,
+            layoutClasses[layout],
+            keyboardReturn && searchClasses.keyboardReturn,
+          ]
+            .filter(Boolean)
+            .join(' '),
           dir: popupDirection,
           onKeyDownCapture: (event) => {
             if (!event.defaultPrevented) {
@@ -173,7 +188,7 @@ export function SearchView({
       {createSlotElement(
         slots?.header ?? 'div',
         {
-          ...mergeSlotProps<'div'>({ className: searchHeader }, slotProps.header),
+          ...mergeSlotProps<'div'>({ className: `${searchHeader} ${searchClasses.header}` }, slotProps.header),
           'data-md3-search-header': '',
         },
         <>
@@ -196,16 +211,22 @@ export function SearchView({
               ...(slots?.viewClearButton && { clearButton: slots.viewClearButton }),
             }}
             slotProps={{
-              root: { ...slotProps.viewBar, ref: viewBarRef },
+              root: {
+                ...mergeSlotProps<'div'>({ className: searchClasses.viewBar }, slotProps.viewBar),
+                ref: viewBarRef,
+              },
               input: {
-                ...fieldProps,
+                ...mergeSlotProps<'input'>({ className: searchClasses.viewInput }, fieldProps),
                 onCompositionEnd: handleInputCompositionEnd,
                 onKeyDown: handleInputKeyDown,
                 id: `${popupId}-query`,
               },
-              ...(slotProps.viewLeading && { leading: slotProps.viewLeading }),
-              ...(slotProps.viewTrailing && { trailing: slotProps.viewTrailing }),
-              ...(slotProps.viewClearButton && { clearButton: slotProps.viewClearButton }),
+              leading: mergeSlotProps<'span'>({ className: searchClasses.viewLeading }, slotProps.viewLeading),
+              trailing: mergeSlotProps<'span'>({ className: searchClasses.viewTrailing }, slotProps.viewTrailing),
+              clearButton: mergeSlotProps<'button'>(
+                { className: searchClasses.viewClearButton },
+                slotProps.viewClearButton,
+              ),
             }}
             leading={
               <BaseDialog.Close
@@ -231,7 +252,10 @@ export function SearchView({
             trailing={createSlotElement(
               slots?.viewActions ?? 'span',
               {
-                ...mergeSlotProps<'span'>({ className: searchViewTrailing }, slotProps.viewActions),
+                ...mergeSlotProps<'span'>(
+                  { className: `${searchViewTrailing} ${searchClasses.viewActions}` },
+                  slotProps.viewActions,
+                ),
                 'data-md3-search-view-trailing': '',
               },
               viewTrailing,
@@ -243,14 +267,17 @@ export function SearchView({
       {createSlotElement(
         slots?.results ?? 'div',
         {
-          ...mergeSlotProps<'div'>({ className: searchResults }, slotProps.results),
+          ...mergeSlotProps<'div'>({ className: `${searchResults} ${searchClasses.results}` }, slotProps.results),
           'data-md3-search-results': '',
           'aria-busy': loading,
         },
         <>
           {loading &&
             createSlotElement(slots?.loadingIndicator ?? 'div', {
-              ...mergeSlotProps<'div'>({ className: searchLoading }, slotProps.loadingIndicator),
+              ...mergeSlotProps<'div'>(
+                { className: `${searchLoading} ${searchClasses.loadingIndicator}` },
+                slotProps.loadingIndicator,
+              ),
               'role': 'progressbar',
               'aria-label': loadingText,
             })}
@@ -258,7 +285,10 @@ export function SearchView({
           <SearchSlot
             component={slots?.resultsContent ?? 'div'}
             nativeProps={{
-              ...mergeSlotProps<'div'>({ className: searchScroll }, slotProps.resultsContent),
+              ...mergeSlotProps<'div'>(
+                { className: `${searchScroll} ${searchClasses.resultsContent}` },
+                slotProps.resultsContent,
+              ),
               'ref': contentRef,
               'role': 'region',
               'aria-label': resultsLabel,
@@ -270,7 +300,7 @@ export function SearchView({
               (fallback != null &&
                 createSlotElement(
                   slots?.empty ?? 'div',
-                  mergeSlotProps<'div'>({ className: searchEmpty }, slotProps.empty),
+                  mergeSlotProps<'div'>({ className: `${searchEmpty} ${searchClasses.empty}` }, slotProps.empty),
                   fallback,
                 ))}
           </SearchSlot>
@@ -279,7 +309,7 @@ export function SearchView({
       {createSlotElement(
         slots?.status ?? 'p',
         {
-          ...mergeSlotProps<'p'>({ className: searchStatus }, slotProps.status),
+          ...mergeSlotProps<'p'>({ className: `${searchStatus} ${searchClasses.status}` }, slotProps.status),
           'role': 'status',
           'aria-live': 'polite',
           'aria-atomic': true,

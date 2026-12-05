@@ -12,6 +12,7 @@ import { MenuContext } from '../contexts/menu.context';
 import { clickMenuItem, menuTextValue } from '../menu.helpers';
 import { menuItem } from '../../menu-item-content/menu-item-content.styles';
 import { menuItemPresentation } from './menu-item-presentation';
+import type { MenuItemPresentationClassNames } from './menu-item-presentation';
 import type {
   MenuItemProps,
   MenuItemOwnerState,
@@ -22,10 +23,18 @@ import type {
   MenuRadioItemOwnerState,
 } from '../menu.types';
 
-type ControlProps =
+type ControlProps = (
   | (MenuItemProps & { readonly kind: 'action' })
   | (MenuCheckboxItemProps & { readonly kind: 'checkbox' })
-  | (MenuRadioItemProps & { readonly kind: 'radio' });
+  | (MenuRadioItemProps & { readonly kind: 'radio' })
+) & {
+  readonly classNames?: MenuItemPresentationClassNames & {
+    readonly root?: string;
+    readonly selected?: string;
+    readonly checked?: string;
+    readonly disabled?: string;
+  };
+};
 
 function nativeMenuItemProps(props: MenuItemRootSlotProps | undefined) {
   const attributes = { ...props };
@@ -72,7 +81,7 @@ function renderCheckableMenuItem(
   );
 }
 
-export function MenuItemControl({ kind, ...publicProps }: ControlProps) {
+export function MenuItemControl({ kind, classNames, ...publicProps }: ControlProps) {
   const { slots, slotProps, ...ownProps } = publicProps as MenuItemProps;
   const {
     disabled = false,
@@ -93,7 +102,7 @@ export function MenuItemControl({ kind, ...publicProps }: ControlProps) {
   const { ref: rippleRef, handlers } = useRipple(isDisabled || disableRipple);
   const primitiveProps = {
     ...mergeProps<'div'>(handlers, { onClick: (event) => clickMenuItem(event, onClick) }),
-    'className': menuItem,
+    'className': classNames?.root ?? menuItem,
     'data-md3-menu-item': '',
     'disabled': isDisabled,
     'label': menuTextValue(children, textValue),
@@ -110,6 +119,9 @@ export function MenuItemControl({ kind, ...publicProps }: ControlProps) {
     return (
       <BaseMenu.CheckboxItem
         {...primitiveProps}
+        className={(state) =>
+          `${primitiveProps.className}${state.checked && classNames?.checked ? ` ${classNames.checked}` : ''}${state.disabled && classNames?.disabled ? ` ${classNames.disabled}` : ''}`
+        }
         checked={checked}
         defaultChecked={defaultChecked}
         closeOnClick={closeOnClick ?? false}
@@ -137,6 +149,7 @@ export function MenuItemControl({ kind, ...publicProps }: ControlProps) {
             generatedLabelId,
             generatedDescriptionId,
             rippleRef,
+            classNames,
           });
 
           return renderCheckableMenuItem(attributes, presentation, checkboxSlots?.root, state.checked);
@@ -151,6 +164,9 @@ export function MenuItemControl({ kind, ...publicProps }: ControlProps) {
     return (
       <BaseMenu.RadioItem
         {...primitiveProps}
+        className={(state) =>
+          `${primitiveProps.className}${state.checked && classNames?.checked ? ` ${classNames.checked}` : ''}${state.disabled && classNames?.disabled ? ` ${classNames.disabled}` : ''}`
+        }
         value={radioOwnProps.value}
         closeOnClick={closeOnClick ?? true}
         nativeButton={radioSlots?.root === 'button'}
@@ -170,6 +186,7 @@ export function MenuItemControl({ kind, ...publicProps }: ControlProps) {
             generatedLabelId,
             generatedDescriptionId,
             rippleRef,
+            classNames,
           });
 
           return renderCheckableMenuItem(attributes, presentation, radioSlots?.root, state.checked);
@@ -193,9 +210,16 @@ export function MenuItemControl({ kind, ...publicProps }: ControlProps) {
     generatedLabelId,
     generatedDescriptionId,
     rippleRef,
+    classNames,
   });
   const common = {
-    ...mergeSlotProps<'div'>(primitiveProps, nativeMenuItemProps(rootSlotProps) as SlotProps<'div'>),
+    ...mergeSlotProps<'div'>(
+      {
+        ...primitiveProps,
+        className: `${primitiveProps.className}${isDisabled && classNames?.disabled ? ` ${classNames.disabled}` : ''}${ownerState.selected && classNames?.selected ? ` ${classNames.selected}` : ''}`,
+      },
+      nativeMenuItemProps(rootSlotProps) as SlotProps<'div'>,
+    ),
     ...ariaProps,
     'data-md3-menu-item': '',
   };
