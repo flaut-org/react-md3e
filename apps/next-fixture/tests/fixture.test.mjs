@@ -200,8 +200,8 @@ test('route CSS includes Button dependencies without loading unused Shape styles
 
   assert.match(buttons, /ripple-enter/);
   assert.match(buttons, /--md-sys-color-primary/);
-  assert.doesNotMatch(buttons, /data-morph/);
-  assert.match(shapes, /data-morph/);
+  assert.doesNotMatch(buttons, /data-morph|md3e-Shape-/);
+  assert.match(shapes, /data-morph|md3e-Shape-/);
 });
 
 test('root and subpath imports load only Button/Checkbox dependencies without manual CSS', async () => {
@@ -212,7 +212,10 @@ test('root and subpath imports load only Button/Checkbox dependencies without ma
     assert.match(styles, /ripple-enter/);
     assert.match(styles, /data-indicator/);
     assert.match(styles, /md3-button-loading/);
-    assert.doesNotMatch(styles, /data-morph|md3-calendar-enter|--md3e-menu-scale|md3-slider-active|data-md3-app-bar/);
+    assert.doesNotMatch(
+      styles,
+      /data-morph|md3e-Shape-|md3-calendar-enter|--md3e-menu-scale|md3-slider-active|data-md3-app-bar|md3e-AppBar-/,
+    );
     assert.equal(
       [...styles.matchAll(/@keyframes ripple-enter[\w-]*\s*\{/g)].length,
       1,
@@ -279,7 +282,10 @@ test('Chip loads automatic shared CSS in the server shell without unrelated comp
     assert.match(html, /data-md3-chip=""/);
     assert.match(css, /--_chip-radius/);
     assert.equal([...css.matchAll(/--_chip-start:12px/g)].length, 1, 'Shared Chip CSS must load once.');
-    assert.doesNotMatch(css, /md3-button-loading|data-morph|md3-calendar-enter|--md3e-menu-scale|data-md3-field/);
+    assert.doesNotMatch(
+      css,
+      /md3-button-loading|data-morph|md3e-Shape-|md3-calendar-enter|--md3e-menu-scale|data-md3-field|md3e-TextField-/,
+    );
     assert.ok(Buffer.byteLength(css) < 45_000, 'Chip must keep its component CSS closure.');
   }
 });
@@ -298,8 +304,8 @@ test('SegmentedButton is server-rendered with its own CSS closure and Material s
   assert.match(html, /aria-checked="true"/);
   assert.match(html, /name="cabin"/);
   assert.match(styles, /ripple-enter/);
-  assert.match(styles, /md3-segment-container/);
-  assert.doesNotMatch(styles, /data-morph|md3-calendar-enter/);
+  assert.match(styles, /md3-segment-container|md3e-ButtonSegment-container/);
+  assert.doesNotMatch(styles, /data-morph|md3e-Shape-|md3-calendar-enter/);
 });
 
 test('Slider ships native named ranges and extracted family CSS before hydration', async () => {
@@ -316,7 +322,7 @@ test('Slider ships native named ranges and extracted family CSS before hydration
   assert.match(html, /aria-valuenow="25"/);
   assert.match(styles, /md3-slider-active/);
   assert.match(styles, /--_stop-offset/);
-  assert.doesNotMatch(styles, /data-morph|ripple-enter|md3-calendar-enter/);
+  assert.doesNotMatch(styles, /data-morph|md3e-Shape-|ripple-enter|md3-calendar-enter/);
 });
 
 test('Menu server composition loads its extracted dependency closure without other popup families', async () => {
@@ -331,7 +337,10 @@ test('Menu server composition loads its extracted dependency closure without oth
   assert.match(html, /Server menu/);
   assert.match(styles, /@property --md3e-menu-scale/);
   assert.match(styles, /ripple-enter/);
-  assert.doesNotMatch(styles, /data-morph|md3-calendar-enter|data-md3-slider|md3-slider-active/);
+  assert.doesNotMatch(
+    styles,
+    /data-morph|md3e-Shape-|md3-calendar-enter|data-md3-slider|md3e-Slider-|md3-slider-active/,
+  );
 });
 
 test('SplitButton server composition loads Button and Menu styling without unrelated component families', async () => {
@@ -348,7 +357,7 @@ test('SplitButton server composition loads Button and Menu styling without unrel
   assert.match(styles, /@property --md3e-menu-scale/);
   assert.match(styles, /--_split-expanded-angle/);
   assert.match(styles, /ripple-enter/);
-  assert.doesNotMatch(styles, /data-morph|md3-calendar-enter|md3-slider-active/);
+  assert.doesNotMatch(styles, /data-morph|md3e-Shape-|md3-calendar-enter|md3-slider-active/);
 });
 
 test('floating actions render server markup with their Button/Menu CSS dependencies', async () => {
@@ -363,10 +372,10 @@ test('floating actions render server markup with their Button/Menu CSS dependenc
   assert.match(html, /data-md3-extended-fab=""/);
   assert.match(html, /Server create actions/);
   assert.match(html, /aria-haspopup="menu"/);
-  assert.match(styles, /data-md3-fab-button/);
+  assert.match(styles, /data-md3-fab-button|md3e-internal-FabButton-root/);
   assert.match(styles, /--_fab-menu-open-delay/);
   assert.match(styles, /ripple-enter/);
-  assert.doesNotMatch(styles, /data-morph|md3-calendar-enter|md3-slider-active/);
+  assert.doesNotMatch(styles, /data-morph|md3e-Shape-|md3-calendar-enter|md3-slider-active/);
 });
 
 test('Toolbar sends named server composition, scoped tokens and inert-free passive RSC markup', async () => {

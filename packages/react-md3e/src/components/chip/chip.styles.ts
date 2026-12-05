@@ -2,15 +2,17 @@ import { css } from '@linaria/core';
 import { rippleSurface } from '../../internal/ripple/ripple.styles';
 import { componentValue } from '../../styles/component-value';
 import { color, motion, typography } from '../../styles/theme-tokens';
+import { shadowColors } from '../../styles/elevation';
 import type { StyleObject } from '../../styles/style-object.types';
 import { chipClasses } from './chip.classes';
 import { chipTokens } from './chip.tokens';
 import { chipSetClasses } from './chip-set/chip-set.classes';
 import { chipSetTokens } from './chip-set/chip-set.tokens';
 
-const elevation1 = `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 1px 3px color-mix(in srgb, ${color('shadow')} 15%, transparent)`;
-const elevation2 = `0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 2px 6px color-mix(in srgb, ${color('shadow')} 15%, transparent)`;
-const elevation4 = `0 4px 4px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 6px 10px 4px color-mix(in srgb, ${color('shadow')} 15%, transparent)`;
+// Preserve Chip's exact web shadow geometry; share only the repeated system-color mixtures.
+const elevation1 = '0 1px 2px var(--_shadow-key), 0 1px 3px var(--_shadow-ambient)';
+const elevation2 = '0 1px 2px var(--_shadow-key), 0 2px 6px var(--_shadow-ambient)';
+const elevation4 = '0 4px 4px var(--_shadow-key), 0 6px 10px 4px var(--_shadow-ambient)';
 const labelTypography = typography('labelLarge');
 const controls = `:where(.${chipClasses.action}:not(.${chipClasses.passive}), .${chipClasses.deleteButton})` as const;
 
@@ -59,12 +61,12 @@ const controlStyles = {
     insetBlock: 'calc(min(0px, var(--_chip-height) - var(--_chip-touch-target)) / 2 - var(--_outline-width))',
   },
   '&:focus-visible': { outline: 'none' },
-  "&:active:not(:disabled):not([aria-disabled='true']):not(:has([data-md3-ripple-ink]))::before": { opacity: 0.1 },
   "&:disabled, &[aria-disabled='true']": { cursor: 'default' },
   '@media (hover: hover)': {
     "&:hover:not(:disabled):not([aria-disabled='true']):not(:focus-visible)::before": { opacity: 0.08 },
-    "&:active:not(:disabled):not([aria-disabled='true']):not(:has([data-md3-ripple-ink]))::before": { opacity: 0.1 },
   },
+  // Equal-specificity pressed state follows hover, so one rule covers both pointer capabilities.
+  "&:active:not(:disabled):not([aria-disabled='true']):not(:has([data-md3-ripple-ink]))::before": { opacity: 0.1 },
   '@media (prefers-reduced-motion: reduce)': { '&::before': { transition: 'none' } },
   '@media (forced-colors: active)': { '&:focus-visible': { outlineColor: 'Highlight' } },
 } satisfies StyleObject;
@@ -140,10 +142,6 @@ const deleteStyles = {
       {
         opacity: 0.08,
       },
-    ),
-    ...privatePart(
-      `&:active:not(:disabled):not([aria-disabled='true']):not(:has([data-md3-ripple-ink])) > .${chipDeleteSurface}::before`,
-      { opacity: 0.1 },
     ),
   },
   ...privatePart(
@@ -240,6 +238,7 @@ export const chipTrailing = css`
 `;
 
 const rootStyles = {
+  ...shadowColors,
   'fontFamily': `var(${chipTokens.labelFontFamily}, ${labelTypography.fontFamily})`,
   'fontSize': `var(${chipTokens.labelFontSize}, ${labelTypography.fontSize})`,
   'lineHeight': `var(${chipTokens.labelLineHeight}, ${labelTypography.lineHeight})`,
@@ -436,11 +435,7 @@ const rootStyles = {
         [],
       ),
       '--_chip-icon': componentValue([chipTokens.disabledIconColor, chipTokens.iconColor], 'var(--_chip-fg)', []),
-      '--_chip-leading-icon': componentValue(
-        [chipTokens.disabledIconColor, chipTokens.iconColor],
-        'var(--_chip-fg)',
-        [],
-      ),
+      '--_chip-leading-icon': 'var(--_chip-icon)',
       '--_chip-border': componentValue(
         [chipTokens.disabledOutlineColor, chipTokens.outlineColor],
         `color-mix(in srgb, ${color('onSurface')} 12%, transparent)`,
