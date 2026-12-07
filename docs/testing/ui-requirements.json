@@ -1744,5 +1744,182 @@
         "title": "body keeps defaults and inherited controls in every structural case"
       }
     ]
+  },
+  {
+    "id": "BC-001",
+    "component": "Breadcrumbs",
+    "description": "A labelled navigation landmark contains an ordered hierarchy with only real destinations as list items and decorative separators excluded from the accessibility tree.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "accessibility",
+    "method": "Native DOM, ARIA snapshot, fragment/empty cases and axe.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-002",
+    "component": "Breadcrumbs",
+    "description": "Consumer-owned current-page links and non-link labels retain their native semantics and ARIA without automatic link disabling or invented state.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "functional",
+    "method": "Native current label/link semantics and preserved destinations.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-003",
+    "component": "Breadcrumbs",
+    "description": "Native links retain ordered keyboard traversal and exactly one activation by pointer, Enter or emulated touch without submitting surrounding forms.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "behavioral",
+    "method": "Real keyboard, pointer and emulated touch input with URL and event counts.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-004",
+    "component": "Breadcrumbs",
+    "description": "Breadcrumb Button controls retain 40px default visual height with expanded 48px touch targets and contained keyboard focus.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "layout",
+    "method": "Actual rectangles, hit testing, focus clearance and viewed state images.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-005",
+    "component": "Breadcrumbs",
+    "description": "Wrapped long and unbroken destination names remain inside a 320px viewport at enlarged text size and each separator stays grouped with its following destination.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "responsive",
+    "method": "Long-label bounding rectangles, document overflow checks and enlarged narrow screenshot.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-006",
+    "component": "Breadcrumbs",
+    "description": "Single-row mode retains complete destinations in a local horizontal scroll container and keyboard focus reveals the final link with visible outline room.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "keyboard",
+    "method": "Real Tab traversal, scroll geometry and focused screenshot.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-007",
+    "component": "Breadcrumbs",
+    "description": "Root/static labels and actual Button controls preserve their nearest Material theme roles, independent typography and forced-color focus.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "theme",
+    "method": "Light/dark theme-role comparisons, explicit child metrics and forced-colors image.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-008",
+    "component": "Breadcrumbs",
+    "description": "Button hover/focus effects preserve native control and sibling geometry in normal/reduced motion; existing Button effects are permitted.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "motion",
+    "method": "Real native intermediate rectangle recordings with shared spatial constraints and viewed state frames.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-009",
+    "component": "Breadcrumbs",
+    "description": "RTL reverses hierarchy and default chevrons while custom separators retain their orientation and Card composition keeps native links.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "rtl",
+    "method": "Native RTL geometry, default chevron direction, custom separator content and viewed RTL image.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-010",
+    "component": "Breadcrumbs",
+    "description": "Breadcrumbs renders styled production RSC and streamed content and resolves deferred server children through hydration without inserting runtime styles.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "rsc",
+    "method": "Production server HTML, hydration console, automatic CSS and native interaction.",
+    "status": "UNVERIFIED",
+    "tests": [],
+    "externalChecks": [
+      {
+        "file": "apps/next-fixture/tests/fixture.test.mjs",
+        "title": "BC-010 breadcrumbs and streamed navigation are styled in production RSC HTML",
+        "command": "npm run test:http"
+      }
+    ]
+  },
+  {
+    "id": "BC-011",
+    "component": "Breadcrumbs",
+    "description": "Documented native classes, inherited design tokens and ordinary consumer class overrides compose without generated hashes or selector repetition.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "integration",
+    "method": "Built DOM classes, ancestor token consumption, ordinary CSS and hover state.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-012",
+    "component": "Breadcrumbs",
+    "description": "Actual composed Button focus tokens retain their own override and default contract.",
+    "source": "docs/slots/breadcrumbs.md",
+    "category": "integration",
+    "method": "Real keyboard focus with explicit Link token overrides and a plain native-anchor control.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-013",
+    "component": "Breadcrumbs",
+    "description": "Undefined optional native label props preserve the default accessible navigation name; nonempty labelledby still suppresses the default.",
+    "source": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/",
+    "category": "accessibility",
+    "method": "Built-package SSR object/callback controls and actual production navigation accessible name.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-014",
+    "component": "Breadcrumbs",
+    "description": "Actual breadcrumb Button controls have no underlines at rest, hover, keyboard focus or press while retaining native Button state layers and ripple.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "visual",
+    "method": "Explicit latest user request, actual Button classes/native styles and real hover/focus/press input with viewed state images.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-015",
+    "component": "Breadcrumbs",
+    "description": "No-href breadcrumb Buttons are native type=button and activate once by pointer, keyboard and emulated touch without submitting forms.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "behavioral",
+    "method": "Actual native roles, real pointer/keyboard/touch input and event/form counters or native popup URL.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-016",
+    "component": "Breadcrumbs",
+    "description": "Disabled action and href breadcrumb Buttons cannot activate or navigate and do not take ordinary keyboard focus.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "accessibility",
+    "method": "Actual native roles, real pointer/keyboard/touch input and event/form counters or native popup URL.",
+    "status": "UNVERIFIED",
+    "tests": []
+  },
+  {
+    "id": "BC-017",
+    "component": "Breadcrumbs",
+    "description": "Button href navigation retains native anchor behavior including middle-click opening a new tab.",
+    "source": "docs/components/breadcrumbs.md",
+    "category": "behavioral",
+    "method": "Actual native roles, real pointer/keyboard/touch input and event/form counters or native popup URL.",
+    "status": "UNVERIFIED",
+    "tests": []
   }
 ]

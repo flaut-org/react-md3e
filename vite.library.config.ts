@@ -8,6 +8,7 @@ import path from 'node:path';
 const source = fileURLToPath(new URL('./packages/react-md3e/src/', import.meta.url));
 // Public composition parts passed through ReactNode are absent from the owner's JS import graph.
 const compositionCssDependencies: Readonly<Record<string, readonly string[]>> = {
+  'components/breadcrumbs/breadcrumbs.component.js': ['button.js'],
   'components/app-bar/app-bar.component.js': ['search.js'],
   'components/split-button/split-button.component.js': ['menu.js'],
   'components/toolbar/toolbar.component.js': ['fab.js', 'divider.js'],
@@ -248,6 +249,7 @@ export default defineConfig({
         'skeleton': `${source}components/skeleton/index.ts`,
         'typography': `${source}components/typography/index.ts`,
         'link': `${source}components/link/index.ts`,
+        'breadcrumbs': `${source}components/breadcrumbs/index.ts`,
         'button': `${source}components/button/index.ts`,
         'icon-button': `${source}components/icon-button/index.ts`,
         'app-bar': `${source}components/app-bar/index.ts`,

@@ -154,6 +154,7 @@ The [machine-readable inventory](components.json) also drives the built declarat
 | [DateRangeField](date-range-field.md)       | `root`              |
 | [DatePicker](date-picker.md)                | `root`              |
 | [DateRangePicker](date-range-picker.md)     | `root`              |
+| [Breadcrumbs](breadcrumbs.md)               | `root`              |
 
 ## Verification boundaries
 

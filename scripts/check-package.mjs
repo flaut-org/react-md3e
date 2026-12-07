@@ -141,6 +141,14 @@ const badgeUrl = new URL('../packages/react-md3e/dist/node/badge.js', import.met
 const dividerUrl = new URL('../packages/react-md3e/dist/node/divider.js', import.meta.url).href;
 const typographyUrl = new URL('../packages/react-md3e/dist/node/typography.js', import.meta.url).href;
 const linkUrl = new URL('../packages/react-md3e/dist/node/link.js', import.meta.url).href;
+const breadcrumbsUrl = new URL('../packages/react-md3e/dist/node/breadcrumbs.js', import.meta.url).href;
+
+execFileSync(
+  process.execPath,
+  ['--conditions=react-server', '--input-type=module', '--eval', `await import(${JSON.stringify(breadcrumbsUrl)});`],
+  { cwd: workspaceRoot, stdio: 'pipe' },
+);
+
 const surfaceUrl = new URL('../packages/react-md3e/dist/node/surface.js', import.meta.url).href;
 const shapeUrl = new URL('../packages/react-md3e/dist/node/shape.js', import.meta.url).href;
 const loadingIndicatorUrl = new URL('../packages/react-md3e/dist/node/loading-indicator.js', import.meta.url).href;
@@ -251,6 +259,7 @@ for (const name of [
   'card',
   'typography',
   'link',
+  'breadcrumbs',
   'skeleton',
   'divider',
   'loading-indicator',

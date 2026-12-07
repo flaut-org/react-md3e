@@ -110,7 +110,9 @@ export default defineConfig(
     name: 'react-md3e/link-native-slots',
     files: [
       'apps/next-fixture/app/links/**/*.tsx',
+      'apps/next-fixture/app/breadcrumbs/**/*.tsx',
       'stories/link.stories.tsx',
+      'stories/breadcrumbs.stories.tsx',
       'packages/react-md3e/src/components/link/tests/*.types.tsx',
     ],
     rules: {

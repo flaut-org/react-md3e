@@ -17,6 +17,10 @@ Link has its own top-level `link/` owner with component, styles, types, public i
 tests. It reuses the shared public Typography owner for typography without duplicating its styles
 or adding a private copy. Link's consumer route owns its client demo and streamed server example.
 
+Breadcrumbs owns its native nav/list/item/separator composition, extracted styles and pure
+breadcrumbs-children.ts traversal helper under components/breadcrumbs; its tests remain colocated.
+Generic consumer links/current labels retain ownership of routing and ARIA current state.
+
 ```text
 src/components/
   surface/

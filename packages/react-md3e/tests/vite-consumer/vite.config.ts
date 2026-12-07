@@ -12,6 +12,8 @@ import { App as Theme } from './theme';
 import { App as Chip } from './chip';
 import { App as ChipSubpath } from './chip-subpath';
 import { App as ChipAutocomplete } from './chip-autocomplete';
+import { App as Breadcrumbs } from './breadcrumbs';
+import { App as BreadcrumbsSubpath } from './breadcrumbs-subpath';
 
 const example = process.env.MD3E_CSS_CASE ?? 'root';
 const cases = {
@@ -25,6 +27,8 @@ const cases = {
   'chip': Chip,
   'chip-subpath': ChipSubpath,
   'chip-autocomplete': ChipAutocomplete,
+  'breadcrumbs': Breadcrumbs,
+  'breadcrumbs-subpath': BreadcrumbsSubpath,
 };
 
 export default defineConfig({

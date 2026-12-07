@@ -209,6 +209,14 @@
       "import": "./dist/link.js",
       "default": "./dist/link.js"
     },
+    "./breadcrumbs": {
+      "types": "./dist/components/breadcrumbs/index.d.ts",
+      "module": "./dist/breadcrumbs.js",
+      "browser": "./dist/breadcrumbs.js",
+      "node": "./dist/node/breadcrumbs.js",
+      "import": "./dist/breadcrumbs.js",
+      "default": "./dist/breadcrumbs.js"
+    },
     "./skeleton": {
       "types": "./dist/components/skeleton/index.d.ts",
       "module": "./dist/skeleton.js",
@@ -335,6 +343,7 @@
     "./search/styles.css": "./dist/search.css",
     "./typography/styles.css": "./dist/typography.css",
     "./link/styles.css": "./dist/link.css",
+    "./breadcrumbs/styles.css": "./dist/breadcrumbs.css",
     "./skeleton/styles.css": "./dist/skeleton.css",
     "./divider/styles.css": "./dist/divider.css",
     "./tooltip/styles.css": "./dist/tooltip.css",

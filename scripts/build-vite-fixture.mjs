@@ -10,6 +10,7 @@ let rootOutput;
 let rootSize;
 let rootJsSize;
 let chipSize;
+let breadcrumbsSize;
 
 for (const example of [
   'root',
@@ -23,6 +24,8 @@ for (const example of [
   'chip',
   'chip-subpath',
   'chip-autocomplete',
+  'breadcrumbs',
+  'breadcrumbs-subpath',
   'root',
 ]) {
   execFileSync(
@@ -83,6 +86,22 @@ for (const example of [
     example === 'theme' ? 0 : 1,
     'Shared ripple must be emitted once.',
   );
+
+  if (example.startsWith('breadcrumbs')) {
+    assert.match(css, /md3e-Breadcrumbs-list/);
+    assert.match(css, /md3e-Button-text/);
+    assert.match(css, /ripple-enter/);
+    assert.doesNotMatch(css, /data-indicator|--md-comp-link-underline-color/);
+
+    if (example === 'breadcrumbs') {
+      breadcrumbsSize = bytes;
+    } else {
+      assert.equal(bytes, breadcrumbsSize, 'Breadcrumbs root and subpath imports must have identical CSS payloads.');
+    }
+  } else {
+    assert.doesNotMatch(css, /md3e-Breadcrumbs-/, 'Unused Breadcrumbs CSS must tree-shake from other entries.');
+  }
+
   assert.equal(
     [...css.matchAll(/--md-sys-color-primary:light-dark\(/g)].length,
     ['button', 'checkbox'].includes(example) ? 0 : 1,

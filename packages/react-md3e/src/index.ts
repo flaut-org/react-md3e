@@ -991,3 +991,13 @@ export { datePickerTokens } from './components/date-picker/date-picker.tokens';
 export type { DatePickerTokenKey } from './components/date-picker/date-picker.tokens';
 export { dateRangePickerTokens } from './components/date-range-picker/date-range-picker.tokens';
 export type { DateRangePickerTokenKey } from './components/date-range-picker/date-range-picker.tokens';
+export { Breadcrumbs, breadcrumbsClasses, breadcrumbsTokens } from './components/breadcrumbs';
+export type {
+  BreadcrumbsProps,
+  BreadcrumbsSlots,
+  BreadcrumbsSlotProps,
+  BreadcrumbsOwnerState,
+  BreadcrumbsItemOwnerState,
+  BreadcrumbsClassKey,
+  BreadcrumbsTokenKey,
+} from './components/breadcrumbs';

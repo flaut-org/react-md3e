@@ -3,7 +3,12 @@ import { InitColorSchemeScript } from '@flaut-travel/react-md3e/init-color-schem
 import type { InitColorSchemeScriptProps } from '@flaut-travel/react-md3e/init-color-scheme-script';
 import type { ColorSchemePreference, ColorSchemeScope } from '@flaut-travel/react-md3e/theme-provider';
 import { Link } from '@flaut-travel/react-md3e/link';
+import { Breadcrumbs, breadcrumbsClasses, breadcrumbsTokens } from '@flaut-travel/react-md3e/breadcrumbs';
 import type {
+  BreadcrumbsProps,
+  BreadcrumbsItemOwnerState,
+  BreadcrumbsClassKey,
+  BreadcrumbsTokenKey,
   LinkProps,
   LinkOwnerState,
   LinkSlotProps,
@@ -414,6 +419,18 @@ export const datePickerProps: DatePickerProps = { variant: 'modal', defaultMode:
 export const dateRangePickerProps: DateRangePickerProps = { calendars: 3, variant: 'docked' };
 export const datePickerParts = [DateField, DateRangeField, DatePicker, DateRangePicker];
 export const linkComponent = Link;
+export const breadcrumbsComponent = Breadcrumbs;
+export const breadcrumbsProps: BreadcrumbsProps = {
+  wrap: true,
+  separator: '/',
+  slotProps: {
+    root: { 'aria-label': 'Hierarchy', 'style': { [breadcrumbsTokens.gap]: '12px' } },
+    item: (state: BreadcrumbsItemOwnerState) => ({ 'data-index': state.index, 'data-last': state.last }),
+  },
+};
+export const breadcrumbsClassKey: BreadcrumbsClassKey = 'lastItem';
+export const breadcrumbsTokenKey: BreadcrumbsTokenKey = 'currentColor';
+export const breadcrumbsClass = breadcrumbsClasses[breadcrumbsClassKey];
 export const linkUnderline: LinkUnderline = 'hover';
 export const linkSlots: LinkSlots = { root: 'a' };
 export const linkSlotProps: LinkSlotProps = {

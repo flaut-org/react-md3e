@@ -102,6 +102,20 @@ test('the production fixture consumes the built package from a server page', asy
   assert.match(html, /The built package is imported from a React Server Component/);
 });
 
+test('BC-010 breadcrumbs and streamed navigation are styled in production RSC HTML', async () => {
+  const response = await fetch(`${baseUrl}/breadcrumbs`, { signal: AbortSignal.timeout(10_000) });
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.match(html, /data-testid="basic-breadcrumbs"/);
+  assert.match(html, /data-testid="streamed-breadcrumbs"/);
+  assert.match(html, /Streamed ancestor/);
+  assert.match(html, /Deferred router ancestor/);
+  assert.match(html, /md3e-Breadcrumbs-root/);
+  assert.match(html, /aria-current="page"/);
+  assert.match(html, /<link[^>]*rel="stylesheet"/);
+});
+
 test('TPI-005 the RSC bootstrap precedes the inheriting shell and streamed content in production HTML', async () => {
   const response = await fetch(`${baseUrl}/theme-initialization`, { signal: AbortSignal.timeout(10_000) });
   const html = await response.text();
