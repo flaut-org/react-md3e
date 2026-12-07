@@ -4,6 +4,36 @@ Generated from the explicit public class/token maps and authoritative slot guide
 `npm run docs:customization`. Do not edit this generated view directly. See
 [CSS customization](customization.md) for layers, inheritance and compatibility.
 
+## Breadcrumbs
+
+Export: `breadcrumbsClasses`. [Authoritative slot and class contract](slots/breadcrumbs.md).
+
+| Key                | Stable class                        | Target, state or fallback                                             |
+| ------------------ | ----------------------------------- | --------------------------------------------------------------------- |
+| `root`             | `md3e-Breadcrumbs-root`             | Native navigation root                                                |
+| `list`             | `md3e-Breadcrumbs-list`             | Ordered list and local horizontal scroll container                    |
+| `item`             | `md3e-Breadcrumbs-item`             | Destination li and its preceding separator; reserves48px touch height |
+| `lastItem`         | `md3e-Breadcrumbs-lastItem`         | Final li's static/inheriting text color; no generated ARIA state      |
+| `separator`        | `md3e-Breadcrumbs-separator`        | Decorative span preceding every level after the first                 |
+| `defaultSeparator` | `md3e-Breadcrumbs-defaultSeparator` | Span with built-in bidi-mirrored chevron                              |
+| `noWrap`           | `md3e-Breadcrumbs-noWrap`           | Root when wrap=false                                                  |
+
+Export: `breadcrumbsTokens`.
+
+| Key              | CSS custom property                     | Target, state or fallback                                            |
+| ---------------- | --------------------------------------- | -------------------------------------------------------------------- |
+| `color`          | `--md-comp-breadcrumbs-color`           | Static/inheriting root text: onSurfaceVariant; Button owns its color |
+| `currentColor`   | `--md-comp-breadcrumbs-current-color`   | Last static/inheriting label: general color, then onSurface          |
+| `fontFamily`     | `--md-comp-breadcrumbs-font-family`     | Root static/inheriting text: labelLarge font; Button owns its font   |
+| `fontSize`       | `--md-comp-breadcrumbs-font-size`       | Root static/inheriting text: labelLarge size                         |
+| `lineHeight`     | `--md-comp-breadcrumbs-line-height`     | Root static/inheriting text: labelLarge line height                  |
+| `fontWeight`     | `--md-comp-breadcrumbs-font-weight`     | Root static/inheriting text: labelLarge weight                       |
+| `letterSpacing`  | `--md-comp-breadcrumbs-letter-spacing`  | Root static/inheriting text: labelLarge tracking                     |
+| `gap`            | `--md-comp-breadcrumbs-gap`             | 8px between item groups and separator/following control              |
+| `rowGap`         | `--md-comp-breadcrumbs-row-gap`         | 4px between wrapped rows                                             |
+| `separatorColor` | `--md-comp-breadcrumbs-separator-color` | General color, then onSurfaceVariant                                 |
+| `separatorSize`  | `--md-comp-breadcrumbs-separator-size`  | 18px default chevron box/glyph; custom content intrinsic size        |
+
 ## Button
 
 Export: `buttonClasses`. [Authoritative slot and class contract](slots/button.md).

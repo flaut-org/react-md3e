@@ -17,7 +17,8 @@ TypeScript presets, with its React/accessibility plugins and presets for TSX. Re
 also cover standalone `*.hook.ts` hooks. ESLint 9.39.5 satisfies the preset's declared `^9.0.0` peer range;
 ESLint 10 is outside that range. Versions and the npm lockfile are pinned without peer overrides.
 
-Link's dedicated story, fixture and polymorphic type tests scope `anchor-is-valid` to native anchors.
+Link's dedicated story, fixture and polymorphic type tests, plus the Breadcrumbs story/fixture
+that compose it, scope `anchor-is-valid` to native anchors.
 Airbnb's custom `Link` mapping assumes a top-level href, whereas this package's native href belongs
 in `slotProps.root` and its polymorphic root can also be a button. The scoped configuration retains
 all native-anchor aspects; focused public types, SSR and real-browser tests check Link's nested

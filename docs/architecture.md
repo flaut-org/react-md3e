@@ -344,6 +344,13 @@ navigation, keyboard activation and history; CSS owns theme colors, underline mo
 presentation. It adds no hooks or client boundary. Root and `/link` exports bring both components'
 compiled CSS through their ordinary import graph. See [Link](components/link.md).
 
+Breadcrumbs is a passive native nav/ol/li composition with Button navigation/actions and consumer-owned current-page semantics.
+React's public child traversal handles arrays, fragments and deferred JSX; no child control is cloned.
+Compiled CSS supplies Material typography, composed Button controls, decorative RTL separators,
+wrapping and opt-in local horizontal scrolling. Root and `/breadcrumbs` exports preserve the CSS-free
+native Node graph. The root adds no interaction client boundary; its actual Button children own Base UI and ripple.
+The CSS-only composition dependency includes Button styles. See [Breadcrumbs](components/breadcrumbs.md).
+
 The homepage primitives add no runtime dependency. Skeleton and Divider are pure server presentation.
 Tooltip, Collapsible, ButtonGroup and Snackbar wrap Base UI interaction primitives. BottomSheet and
 SideSheet share the private top-level Sheet implementation because both use it. It owns sheet-panel/

@@ -118,8 +118,10 @@ and platform-specific adaptations are documented in the linked component notes.
 | [Toolbars](https://m3.material.io/components/toolbars/overview)                              |   ✅    | Supported                                                                     |
 | [Tooltips](https://m3.material.io/components/tooltips/overview)                              |   ✅    | Supported                                                                     |
 
-Web primitives also include [Typography](docs/components/typography.md) and
-[Link](docs/components/link.md). Link supplies native anchor navigation with Material 3 colors,
+Web primitives also include [Typography](docs/components/typography.md),
+[Link](docs/components/link.md) and [Breadcrumbs](docs/components/breadcrumbs.md).
+Breadcrumbs supplies native hierarchical navigation with Button controls, RTL-aware separators and
+responsive wrapping. Link supplies native anchor navigation with Material 3 colors,
 inherited typography, underline modes and keyboard focus; it is a documented web adaptation.
 
 ## Motivation

@@ -181,6 +181,14 @@ server-compatible and supports polymorphic roots. Native href, target, rel, even
 in slotProps.root. MD3 typography roles replace MUI's MD2 aliases; no Emotion sx or theme context is
 required. See the repository's Link documentation for the intentional compatibility differences.
 
+Breadcrumbs is exported from the root and `/breadcrumbs`. It composes actual Button ancestors/actions and
+a current-page label into a labelled navigation landmark and ordered list. Material You colors,
+Button navigation/actions and decorative RTL-aware chevrons use precompiled CSS. Paths wrap by
+default; wrap=false preserves every destination in a locally scrollable row. Set a localized label
+through slotProps.root and current-page aria-current on the child control/label. Button href navigates;
+without href it is a native action button. The root stays server-compatible; Button owns its existing
+interaction client boundary. Native slots and public class/token maps need no mandatory provider.
+
 Skeleton and Divider remain server-compatible; Tooltip, Collapsible, ButtonGroup/ButtonGroupButton,
 BottomSheet, SideSheet and Snackbar compose Base UI behavior. Each is available from the root and
 its kebab-case subpath. Button supports loading and native/custom link components. Autocomplete

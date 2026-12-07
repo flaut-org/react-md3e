@@ -6,6 +6,10 @@ Linaria hashes and diagnostic data markers are not a public styling contract. Al
 uses the library's `md3e` cascade layer. See [CSS customization](../../../../docs/customization.md)
 and [implementation ownership](../../../../docs/customization-implementation.md) before CSS changes.
 
+Breadcrumbs owns passive native navigation/list presentation and child traversal in its directory.
+It composes actual Button ancestors/actions without adding root client state or a duplicate interaction primitive.
+Its behavior, type and browser checks live in breadcrumbs/tests.
+
 Tabs owns TabList, Tab/TabContent and TabPanel with shared family styles and colocated tests.
 Base UI supplies selection/focus/panels; geometry updates only label width and local row scrolling.
 See docs/components/tabs.md.
