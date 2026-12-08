@@ -209,6 +209,14 @@
       "import": "./dist/link.js",
       "default": "./dist/link.js"
     },
+    "./timeline": {
+      "types": "./dist/components/timeline/index.d.ts",
+      "module": "./dist/timeline.js",
+      "browser": "./dist/timeline.js",
+      "node": "./dist/node/timeline.js",
+      "import": "./dist/timeline.js",
+      "default": "./dist/timeline.js"
+    },
     "./breadcrumbs": {
       "types": "./dist/components/breadcrumbs/index.d.ts",
       "module": "./dist/breadcrumbs.js",
@@ -343,6 +351,7 @@
     "./search/styles.css": "./dist/search.css",
     "./typography/styles.css": "./dist/typography.css",
     "./link/styles.css": "./dist/link.css",
+    "./timeline/styles.css": "./dist/timeline.css",
     "./breadcrumbs/styles.css": "./dist/breadcrumbs.css",
     "./skeleton/styles.css": "./dist/skeleton.css",
     "./divider/styles.css": "./dist/divider.css",

@@ -7,6 +7,11 @@ are recorded in `components/button.md`, `components/icon-button.md`, `components
 
 ## Primary references
 
+Timeline is a web adaptation requested with MUI's composition API. Its live MUI 9.5–9.6 API
+references, access date, Material 3 role/type adaptation and limits are recorded in
+[Timeline](components/timeline.md). MUI explicitly has no Material component specification for it;
+no Figma parity, inaccessible versioned source or copied MUI implementation is claimed.
+
 Calendar and RangeCalendar use pinned AndroidX DatePickerModalTokens v0_210 and the requested
 MUI/m3e full-width page-slide choreography. [Calendar documentation](components/calendar.md) records the exact revision,
 MUI API references, native Temporal/Intl adaptation and the unverified Figma access.

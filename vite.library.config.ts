@@ -250,6 +250,7 @@ export default defineConfig({
         'typography': `${source}components/typography/index.ts`,
         'link': `${source}components/link/index.ts`,
         'breadcrumbs': `${source}components/breadcrumbs/index.ts`,
+        'timeline': `${source}components/timeline/index.ts`,
         'button': `${source}components/button/index.ts`,
         'icon-button': `${source}components/icon-button/index.ts`,
         'app-bar': `${source}components/app-bar/index.ts`,

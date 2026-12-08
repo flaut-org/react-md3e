@@ -3309,3 +3309,145 @@ Export: `dateRangePickerTokens`.
 | `actionPadding`                | `--md-comp-date-range-picker-action-padding`                  | Existing action row: 8px / 8px 12px 12px.                                                                                                                                                                      |
 | `monthNavigationPaddingInline` | `--md-comp-date-range-picker-month-navigation-padding-inline` | Modal month-window row: 12px.                                                                                                                                                                                  |
 | `fieldGap`                     | `--md-comp-date-range-picker-field-gap`                       | Actual outer entry and private modal input entry: 16px; visible only with multiple fields.                                                                                                                     |
+
+## Timeline
+
+Export: `timelineClasses`. [Authoritative slot and class contract](slots/timeline.md).
+
+| Key                        | Stable class                             | Target, state or fallback                                                 |
+| -------------------------- | ---------------------------------------- | ------------------------------------------------------------------------- |
+| `root`                     | `md3e-Timeline-root`                     | Actual ul root                                                            |
+| `positionRight`            | `md3e-Timeline-positionRight`            | Root for explicit position prop; inherited item layout remains CSS-driven |
+| `positionLeft`             | `md3e-Timeline-positionLeft`             | Root for explicit position prop; inherited item layout remains CSS-driven |
+| `positionAlternate`        | `md3e-Timeline-positionAlternate`        | Root for explicit position prop; inherited item layout remains CSS-driven |
+| `positionAlternateReverse` | `md3e-Timeline-positionAlternateReverse` | Root for explicit position prop; inherited item layout remains CSS-driven |
+
+Export: `timelineTokens`.
+
+| Key       | CSS custom property          | Target, state or fallback |
+| --------- | ---------------------------- | ------------------------- |
+| `padding` | `--md-comp-timeline-padding` | 6px 16px root padding     |
+
+## TimelineItem
+
+Export: `timelineItemClasses`. [Authoritative slot and class contract](slots/timeline-item.md).
+
+| Key                        | Stable class                                 | Target, state or fallback                                                 |
+| -------------------------- | -------------------------------------------- | ------------------------------------------------------------------------- |
+| `root`                     | `md3e-TimelineItem-root`                     | Actual li root                                                            |
+| `positionRight`            | `md3e-TimelineItem-positionRight`            | Root for explicit position prop; inherited item layout remains CSS-driven |
+| `positionLeft`             | `md3e-TimelineItem-positionLeft`             | Root for explicit position prop; inherited item layout remains CSS-driven |
+| `positionAlternate`        | `md3e-TimelineItem-positionAlternate`        | Root for explicit position prop; inherited item layout remains CSS-driven |
+| `positionAlternateReverse` | `md3e-TimelineItem-positionAlternateReverse` | Root for explicit position prop; inherited item layout remains CSS-driven |
+
+Export: `timelineItemTokens`.
+
+| Key         | CSS custom property                  | Target, state or fallback |
+| ----------- | ------------------------------------ | ------------------------- |
+| `minHeight` | `--md-comp-timeline-item-min-height` | 70px minimum item height  |
+
+## TimelineSeparator
+
+Export: `timelineSeparatorClasses`. [Authoritative slot and class contract](slots/timeline-separator.md).
+
+| Key    | Stable class                  | Target, state or fallback |
+| ------ | ----------------------------- | ------------------------- |
+| `root` | `md3e-TimelineSeparator-root` | Actual div root           |
+
+Export: `timelineSeparatorTokens`.
+
+| Key   | CSS custom property                | Target, state or fallback |
+| ----- | ---------------------------------- | ------------------------- |
+| `gap` | `--md-comp-timeline-separator-gap` | 0px between axis pieces   |
+
+## TimelineConnector
+
+Export: `timelineConnectorClasses`. [Authoritative slot and class contract](slots/timeline-connector.md).
+
+| Key    | Stable class                  | Target, state or fallback |
+| ------ | ----------------------------- | ------------------------- |
+| `root` | `md3e-TimelineConnector-root` | Actual span root          |
+
+Export: `timelineConnectorTokens`.
+
+| Key         | CSS custom property                      | Target, state or fallback |
+| ----------- | ---------------------------------------- | ------------------------- |
+| `color`     | `--md-comp-timeline-connector-color`     | outlineVariant axis color |
+| `thickness` | `--md-comp-timeline-connector-thickness` | 2px axis width            |
+
+## TimelineDot
+
+Export: `timelineDotClasses`. [Authoritative slot and class contract](slots/timeline-dot.md).
+
+| Key                 | Stable class                         | Target, state or fallback                    |
+| ------------------- | ------------------------------------ | -------------------------------------------- |
+| `root`              | `md3e-TimelineDot-root`              | Actual span root                             |
+| `filled`            | `md3e-TimelineDot-filled`            | Dot root for the corresponding variant/color |
+| `outlined`          | `md3e-TimelineDot-outlined`          | Dot root for the corresponding variant/color |
+| `filledGrey`        | `md3e-TimelineDot-filledGrey`        | Dot root for the corresponding variant/color |
+| `filledPrimary`     | `md3e-TimelineDot-filledPrimary`     | Dot root for the corresponding variant/color |
+| `filledSecondary`   | `md3e-TimelineDot-filledSecondary`   | Dot root for the corresponding variant/color |
+| `outlinedGrey`      | `md3e-TimelineDot-outlinedGrey`      | Dot root for the corresponding variant/color |
+| `outlinedPrimary`   | `md3e-TimelineDot-outlinedPrimary`   | Dot root for the corresponding variant/color |
+| `outlinedSecondary` | `md3e-TimelineDot-outlinedSecondary` | Dot root for the corresponding variant/color |
+| `colorGrey`         | `md3e-TimelineDot-colorGrey`         | Dot root for the corresponding color         |
+| `colorInherit`      | `md3e-TimelineDot-colorInherit`      | Dot root for the corresponding color         |
+| `colorPrimary`      | `md3e-TimelineDot-colorPrimary`      | Dot root for the corresponding color         |
+| `colorSecondary`    | `md3e-TimelineDot-colorSecondary`    | Dot root for the corresponding color         |
+| `colorError`        | `md3e-TimelineDot-colorError`        | Dot root for the corresponding color         |
+| `colorInfo`         | `md3e-TimelineDot-colorInfo`         | Dot root for the corresponding color         |
+| `colorSuccess`      | `md3e-TimelineDot-colorSuccess`      | Dot root for the corresponding color         |
+| `colorWarning`      | `md3e-TimelineDot-colorWarning`      | Dot root for the corresponding color         |
+
+Export: `timelineDotTokens`.
+
+| Key               | CSS custom property                       | Target, state or fallback                                                 |
+| ----------------- | ----------------------------------------- | ------------------------------------------------------------------------- |
+| `size`            | `--md-comp-timeline-dot-size`             | 12px minimum diameter including the border                                |
+| `padding`         | `--md-comp-timeline-dot-padding`          | 4px interior padding; the larger content axis increases circular diameter |
+| `borderWidth`     | `--md-comp-timeline-dot-border-width`     | 2px dot border                                                            |
+| `blockMargin`     | `--md-comp-timeline-dot-block-margin`     | 11px space above and below dot                                            |
+| `backgroundColor` | `--md-comp-timeline-dot-background-color` | Filled background; color-specific theme role; transparent when outlined   |
+| `color`           | `--md-comp-timeline-dot-color`            | Paired on-color when filled; color-specific role when outlined            |
+| `borderColor`     | `--md-comp-timeline-dot-border-color`     | Transparent when filled; color-specific role when outlined                |
+| `shadow`          | `--md-comp-timeline-dot-shadow`           | none; optional marker elevation                                           |
+
+## TimelineContent
+
+Export: `timelineContentClasses`. [Authoritative slot and class contract](slots/timeline-content.md).
+
+| Key            | Stable class                        | Target, state or fallback   |
+| -------------- | ----------------------------------- | --------------------------- |
+| `root`         | `md3e-TimelineContent-root`         | Actual div root             |
+| `gutterBottom` | `md3e-TimelineContent-gutterBottom` | Root when gutterBottom=true |
+| `paragraph`    | `md3e-TimelineContent-paragraph`    | Root when paragraph=true    |
+
+Export: `timelineContentTokens`.
+
+| Key                | CSS custom property                            | Target, state or fallback                                          |
+| ------------------ | ---------------------------------------------- | ------------------------------------------------------------------ |
+| `padding`          | `--md-comp-timeline-content-padding`           | 6px 16px content padding, also reserved on an absent opposite side |
+| `color`            | `--md-comp-timeline-content-color`             | onSurface text; explicit Typography color wins                     |
+| `textAlign`        | `--md-comp-timeline-content-text-align`        | inherited positional alignment; explicit align wins                |
+| `gutterBottom`     | `--md-comp-timeline-content-gutter-bottom`     | 0.35em when gutterBottom=true                                      |
+| `paragraphSpacing` | `--md-comp-timeline-content-paragraph-spacing` | 16px when paragraph=true                                           |
+
+## TimelineOppositeContent
+
+Export: `timelineOppositeContentClasses`. [Authoritative slot and class contract](slots/timeline-opposite-content.md).
+
+| Key            | Stable class                                | Target, state or fallback   |
+| -------------- | ------------------------------------------- | --------------------------- |
+| `root`         | `md3e-TimelineOppositeContent-root`         | Actual div root             |
+| `gutterBottom` | `md3e-TimelineOppositeContent-gutterBottom` | Root when gutterBottom=true |
+| `paragraph`    | `md3e-TimelineOppositeContent-paragraph`    | Root when paragraph=true    |
+
+Export: `timelineOppositeContentTokens`.
+
+| Key                | CSS custom property                                     | Target, state or fallback                                      |
+| ------------------ | ------------------------------------------------------- | -------------------------------------------------------------- |
+| `padding`          | `--md-comp-timeline-opposite-content-padding`           | TimelineContent padding, then 6px 16px; shared column geometry |
+| `color`            | `--md-comp-timeline-opposite-content-color`             | onSurfaceVariant text; explicit Typography color wins          |
+| `textAlign`        | `--md-comp-timeline-opposite-content-text-align`        | opposite positional alignment; explicit align wins             |
+| `gutterBottom`     | `--md-comp-timeline-opposite-content-gutter-bottom`     | 0.35em when gutterBottom=true                                  |
+| `paragraphSpacing` | `--md-comp-timeline-opposite-content-paragraph-spacing` | 16px when paragraph=true                                       |

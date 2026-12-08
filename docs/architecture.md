@@ -4,6 +4,12 @@ Status: Button, Fab, ExtendedFab, FabMenu/FabMenuItem, IconButton, AppBar, Toolb
 
 ## Ownership and boundaries
 
+Timeline owns its public item/separator/dot/connector/content/opposite-content parts. Native ul/li
+and CSS flex layout preserve source chronology; CSS handles inherited positions, alternation and
+missing opposite columns in the rendered DOM. All seven parts remain RSC-compatible. Content
+composes Typography; no context or interaction runtime is added. The family intentionally accepts
+native root props alongside slots for MUI API compatibility. See [Timeline](components/timeline.md).
+
 Component styling has a versioned semantic API: readonly class maps identify native parts and
 prop-derived states; readonly component-token maps expose supported design controls. Private Linaria
 classes remain implementation details. Extracted CSS consistently uses the `md3e` cascade layer,
