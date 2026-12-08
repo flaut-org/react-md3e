@@ -1,0 +1,39 @@
+.timeline-fixture {
+  padding: 24px;
+  max-inline-size: 1000px;
+  margin-inline: auto;
+}
+
+.timeline-fixture h1,
+.timeline-fixture h2 {
+  margin-block: 16px;
+}
+
+.timeline-fixture section {
+  margin-block-end: 24px;
+  min-inline-size: 0;
+}
+
+.timeline-narrow {
+  inline-size: 240px;
+  max-inline-size: 100%;
+}
+
+.timeline-custom {
+  --md-comp-timeline-item-min-height: 90px;
+  --md-comp-timeline-dot-size: 24px;
+  --md-comp-timeline-dot-background-color: rgb(12 100 72);
+  --md-comp-timeline-connector-thickness: 4px;
+  --md-comp-timeline-content-padding: 8px;
+}
+
+.timeline-fixture .timeline-local-content {
+  color: rgb(128 0 64);
+}
+
+.timeline-icons {
+  --md-comp-timeline-item-min-height: 128px;
+
+  font-size: 16px;
+  line-height: 19.5px;
+}

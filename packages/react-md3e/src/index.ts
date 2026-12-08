@@ -1001,3 +1001,72 @@ export type {
   BreadcrumbsClassKey,
   BreadcrumbsTokenKey,
 } from './components/breadcrumbs';
+
+export { Timeline, timelineClasses, timelineTokens } from './components/timeline';
+export type {
+  TimelineProps,
+  TimelineOwnerState,
+  TimelineSlots,
+  TimelineSlotProps,
+  TimelineClassKey,
+  TimelineTokenKey,
+} from './components/timeline';
+export { TimelineItem, timelineItemClasses, timelineItemTokens } from './components/timeline';
+export type {
+  TimelineItemProps,
+  TimelineItemOwnerState,
+  TimelineItemSlots,
+  TimelineItemSlotProps,
+  TimelineItemClassKey,
+  TimelineItemTokenKey,
+} from './components/timeline';
+export { TimelineSeparator, timelineSeparatorClasses, timelineSeparatorTokens } from './components/timeline';
+export type {
+  TimelineSeparatorProps,
+  TimelineSeparatorOwnerState,
+  TimelineSeparatorSlots,
+  TimelineSeparatorSlotProps,
+  TimelineSeparatorClassKey,
+  TimelineSeparatorTokenKey,
+} from './components/timeline';
+export { TimelineConnector, timelineConnectorClasses, timelineConnectorTokens } from './components/timeline';
+export type {
+  TimelineConnectorProps,
+  TimelineConnectorOwnerState,
+  TimelineConnectorSlots,
+  TimelineConnectorSlotProps,
+  TimelineConnectorClassKey,
+  TimelineConnectorTokenKey,
+} from './components/timeline';
+export { TimelineDot, timelineDotClasses, timelineDotTokens } from './components/timeline';
+export type {
+  TimelineDotProps,
+  TimelineDotOwnerState,
+  TimelineDotSlots,
+  TimelineDotSlotProps,
+  TimelineDotClassKey,
+  TimelineDotTokenKey,
+} from './components/timeline';
+export { TimelineContent, timelineContentClasses, timelineContentTokens } from './components/timeline';
+export type {
+  TimelineContentProps,
+  TimelineContentOwnerState,
+  TimelineContentSlots,
+  TimelineContentSlotProps,
+  TimelineContentClassKey,
+  TimelineContentTokenKey,
+} from './components/timeline';
+export {
+  TimelineOppositeContent,
+  timelineOppositeContentClasses,
+  timelineOppositeContentTokens,
+} from './components/timeline';
+export type {
+  TimelineOppositeContentProps,
+  TimelineOppositeContentOwnerState,
+  TimelineOppositeContentSlots,
+  TimelineOppositeContentSlotProps,
+  TimelineOppositeContentClassKey,
+  TimelineOppositeContentTokenKey,
+} from './components/timeline';
+export type { TimelinePosition, TimelineDotColor, TimelineDotVariant } from './components/timeline';

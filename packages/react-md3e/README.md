@@ -24,6 +24,12 @@ className, style and ref belong to the appropriate native slot, usually `slotPro
 callbacks. See the [slot guide and component inventory](https://github.com/flaut-org/react-md3e/blob/main/docs/slots/README.md)
 for Material UI naming, input/popup targets and compatibility differences.
 
+Timeline additionally accepts native root props at the top level for MUI composition compatibility.
+Its seven parts support four positions, opposite content and colored filled/outlined markers,
+with automatic CSS loading from the root or `/timeline`. All parts remain server-compatible.
+Typography uses native Material 3 names; MUI System sx/theme overrides are absent.
+See [Timeline](https://github.com/flaut-org/react-md3e/blob/main/docs/components/timeline.md).
+
 Chip and ChipSet provide assist, filter, input and suggestion chips, optional Expressive selection
 shapes, outlined/elevated variants, keyboard navigation and independent remove actions. Autocomplete
 uses the same input Chip. Import from the root or `/chip`; CSS loads automatically. Passive input

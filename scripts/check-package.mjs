@@ -142,6 +142,13 @@ const dividerUrl = new URL('../packages/react-md3e/dist/node/divider.js', import
 const typographyUrl = new URL('../packages/react-md3e/dist/node/typography.js', import.meta.url).href;
 const linkUrl = new URL('../packages/react-md3e/dist/node/link.js', import.meta.url).href;
 const breadcrumbsUrl = new URL('../packages/react-md3e/dist/node/breadcrumbs.js', import.meta.url).href;
+const timelineUrl = new URL('../packages/react-md3e/dist/node/timeline.js', import.meta.url).href;
+
+execFileSync(
+  process.execPath,
+  ['--conditions=react-server', '--input-type=module', '--eval', `await import(${JSON.stringify(timelineUrl)});`],
+  { cwd: workspaceRoot, stdio: 'pipe' },
+);
 
 execFileSync(
   process.execPath,
@@ -260,6 +267,7 @@ for (const name of [
   'typography',
   'link',
   'breadcrumbs',
+  'timeline',
   'skeleton',
   'divider',
   'loading-indicator',

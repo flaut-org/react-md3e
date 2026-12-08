@@ -13,6 +13,11 @@ upward does not expose it from the package.
 
 The current library includes:
 
+Timeline owns timeline-item/, timeline-separator/, timeline-dot/, timeline-connector/,
+timeline-content/ and timeline-opposite-content/. Shared native root compatibility types/rendering
+stay with Timeline; content parts reuse the public Typography owner. Family integration/type
+tests live in timeline/tests; child-specific tests belong under the respective child.
+
 Link has its own top-level `link/` owner with component, styles, types, public index and colocated
 tests. It reuses the shared public Typography owner for typography without duplicating its styles
 or adding a private copy. Link's consumer route owns its client demo and streamed server example.

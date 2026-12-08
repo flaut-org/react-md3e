@@ -4,6 +4,9 @@ Every public UI component exposes explicit own props and semantic `slots`/`slotP
 Native attributes, generic DOM events, `className`, `style` and `ref` belong to the relevant
 slot. Component state, content, selection, form and navigation APIs remain explicit own props.
 
+Timeline additionally accepts native root props at the top level for its explicitly requested
+MUI-compatible API; `slotProps.root` still works and takes precedence. See [Timeline](timeline.md).
+
 `slots` chooses an element/component for an existing part; `slotProps` decorates that part.
 A slot accepts an object or, where documented, a callback receiving current owner state.
 Classes and styles merge, consumer handlers compose with internal handlers, and both refs survive.

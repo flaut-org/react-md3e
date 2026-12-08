@@ -1921,5 +1921,170 @@
     "method": "Actual native roles, real pointer/keyboard/touch input and event/form counters or native popup URL.",
     "status": "UNVERIFIED",
     "tests": []
+  },
+  {
+    "id": "TL-001",
+    "component": "Timeline",
+    "description": "Four positions item overrides RTL and nested timelines preserve event sides.",
+    "source": "docs/components/timeline.md",
+    "category": "layout",
+    "method": "Built-package production Next browser checks; real input, actual bounding rectangles, computed styles and inspected image artifacts.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/timeline/tests/timeline.browser.spec.ts",
+        "title": "[TL-001] four positions item overrides RTL and nested timelines preserve event sides"
+      }
+    ]
+  },
+  {
+    "id": "TL-002",
+    "component": "Timeline",
+    "description": "Mixed opposite columns keep aligned dots and centered growing connectors.",
+    "source": "docs/components/timeline.md",
+    "category": "layout",
+    "method": "Built-package production Next browser checks; real input, actual bounding rectangles, computed styles and inspected image artifacts.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/timeline/tests/timeline.browser.spec.ts",
+        "title": "[TL-002] mixed opposite columns keep aligned dots and centered growing connectors"
+      }
+    ]
+  },
+  {
+    "id": "TL-003",
+    "component": "Timeline",
+    "description": "Fragments deferred server children and streamed opposite content retain native lists.",
+    "source": "docs/components/timeline.md",
+    "category": "rsc",
+    "method": "Built-package production Next browser checks; real input, actual bounding rectangles, computed styles and inspected image artifacts.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/timeline/tests/timeline.browser.spec.ts",
+        "title": "[TL-003] fragments deferred server children and streamed opposite content retain native lists"
+      }
+    ]
+  },
+  {
+    "id": "TL-004",
+    "component": "Timeline",
+    "description": "Marker variants retain distinct filled/outlined presentation across themes and forced colors without extra focus stops.",
+    "source": "docs/components/timeline.md",
+    "category": "accessibility",
+    "method": "Built-package production Next browser checks; real input, actual bounding rectangles, computed styles and inspected image artifacts.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/timeline/tests/timeline.browser.spec.ts",
+        "title": "[TL-004] marker variants themes and forced colors stay perceivable without extra focus stops"
+      }
+    ]
+  },
+  {
+    "id": "TL-005",
+    "component": "Timeline",
+    "description": "Narrow long text and enlarged typography wrap within their own columns.",
+    "source": "docs/components/timeline.md",
+    "category": "responsive",
+    "method": "Built-package production Next browser checks; real input, actual bounding rectangles, computed styles and inspected image artifacts.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/timeline/tests/timeline.browser.spec.ts",
+        "title": "[TL-005] narrow long text and enlarged typography wrap within their own columns"
+      }
+    ]
+  },
+  {
+    "id": "TL-006",
+    "component": "Timeline",
+    "description": "Real keyboard pointer refs and native slot handlers reach the actual controls once.",
+    "source": "docs/components/timeline.md",
+    "category": "keyboard",
+    "method": "Built-package production Next browser checks; real input, actual bounding rectangles, computed styles and inspected image artifacts.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/timeline/tests/timeline.browser.spec.ts",
+        "title": "[TL-006] real keyboard pointer refs and native slot handlers reach the actual controls once"
+      }
+    ]
+  },
+  {
+    "id": "TL-007",
+    "component": "Timeline",
+    "description": "Ancestor tokens ordinary classes and automatic CSS survive server-only rendering.",
+    "source": "docs/components/timeline.md",
+    "category": "integration",
+    "method": "Built-package production Next browser checks; real input, actual bounding rectangles, computed styles and inspected image artifacts.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/timeline/tests/timeline.browser.spec.ts",
+        "title": "[TL-007] ancestor tokens ordinary classes and automatic CSS survive server-only rendering"
+      }
+    ]
+  },
+  {
+    "id": "TL-008",
+    "component": "Timeline",
+    "description": "Normal and reduced motion keep passive timeline geometry stable.",
+    "source": "docs/components/timeline.md",
+    "category": "motion",
+    "method": "Built-package production Next browser checks; real input, actual bounding rectangles, computed styles and inspected image artifacts.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/timeline/tests/timeline.browser.spec.ts",
+        "title": "[TL-008] normal and reduced motion keep passive timeline geometry stable"
+      }
+    ]
+  },
+  {
+    "id": "TL-009",
+    "component": "TimelineDot",
+    "description": "Filled dot text icons retain actual readable glyph ink in the user's forced-color palette; distinct equal-width glyphs must not collapse into an identical UA backplate.",
+    "source": "docs/components/timeline.md#layout-and-accessibility",
+    "category": "accessibility",
+    "method": "Actual native same-size a/o glyph images in light and dark forced-color palettes, unchanged bounding rectangles, real consumer state update, image inspection and comparison without approved baselines.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/timeline/tests/timeline.browser.spec.ts",
+        "title": "[TL-009] filled marker glyphs retain distinct visible ink in both forced-color palettes"
+      }
+    ]
+  },
+  {
+    "id": "TL-010",
+    "component": "TimelineDot",
+    "description": "Markers stay circular around intrinsic text and asymmetric icons without shrinking, stretching or clipping children; geometry tokens and connector centering remain effective.",
+    "source": "docs/slots/timeline-dot.md",
+    "category": "layout",
+    "method": "Actual root/child bounding rectangles for empty, text, square/wide/tall SVG, sibling icons and ancestor size/padding/border controls across filled/outlined, RTL and normal/reduced media; viewed rich-content and geometry images.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/timeline/tests/timeline.browser.spec.ts",
+        "title": "[TL-010] circular markers preserve icon dimensions centering and inherited geometry tokens"
+      }
+    ]
+  },
+  {
+    "id": "TL-011",
+    "component": "TimelineSeparator",
+    "description": "Axis columns reserve the full resolved circle width so main/opposite content never overlap markers; before/after connectors share remaining space with correct token gaps.",
+    "source": "docs/slots/timeline-separator.md",
+    "category": "layout",
+    "method": "Actual column/dot/content rectangles in LTR/RTL for text and asymmetric icons, actual prefix/suffix connector bounds and public gap token relationships.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/timeline/tests/timeline.browser.spec.ts",
+        "title": "[TL-011] axis columns reserve the complete marker and stretch connectors around it"
+      }
+    ]
   }
 ]

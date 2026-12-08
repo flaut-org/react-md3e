@@ -124,6 +124,10 @@ Breadcrumbs supplies native hierarchical navigation with Button controls, RTL-aw
 responsive wrapping. Link supplies native anchor navigation with Material 3 colors,
 inherited typography, underline modes and keyboard focus; it is a documented web adaptation.
 
+[Timeline](docs/components/timeline.md) adds chronological event composition with seven MUI-compatible
+parts, four positions, opposite content, and filled/outlined markers. It is a server-compatible web
+adaptation using Material 3 colors/type; MUI System styling is replaced by static CSS/classes/tokens.
+
 ## Motivation
 
 The primary motivation behind react-md3e is to provide a modern alternative to [@mui/material](https://github.com/mui/material-ui), addressing several long-standing limitations in both its design system and underlying architecture.
