@@ -114,6 +114,10 @@ forwards attributes and a class string. Color generation, token resolution and n
 out of the component import graph. Font files remain application-owned; the package does not fetch
 Roboto, synthesize custom font assets, or configure variable-font axes.
 
+See [font integration](../fonts.md) for Next.js and React/Vite loading recipes, real static/variable
+weights, language coverage, fallback metrics, CSS-variable scope, nested themes, and portal inheritance.
+The existing family/role options work with these loaders; no font-specific client provider is required.
+
 ## Sources and verification
 
 Reviewed on 2026-11-15:
