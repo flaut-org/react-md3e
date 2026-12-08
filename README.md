@@ -124,6 +124,9 @@ Breadcrumbs supplies native hierarchical navigation with Button controls, RTL-aw
 responsive wrapping. Link supplies native anchor navigation with Material 3 colors,
 inherited typography, underline modes and keyboard focus; it is a documented web adaptation.
 
+[Accordion](docs/components/accordion.md) adds styled expansion panels with MUI-style Summary, Details
+and Actions composition, controlled expansion and accessible disclosure behavior.
+
 [Timeline](docs/components/timeline.md) adds chronological event composition with seven MUI-compatible
 parts, four positions, opposite content, and filled/outlined markers. It is a server-compatible web
 adaptation using Material 3 colors/type; MUI System styling is replaced by static CSS/classes/tokens.

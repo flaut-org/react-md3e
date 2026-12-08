@@ -2086,5 +2086,275 @@
         "title": "[TL-011] axis columns reserve the complete marker and stretch connectors around it"
       }
     ]
+  },
+  {
+    "id": "ACC-001",
+    "component": "Accordion",
+    "description": "Controlled and default expansion preserve MUI event-first semantics.",
+    "source": "docs/components/accordion.md",
+    "category": "functional",
+    "method": "Production Next fixture real-browser input, semantic/state checks, paired native motion geometry and retained diagnostic images; see docs/testing/accordion-invariants.md.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion.browser.spec.ts",
+        "title": "[ACC-001] MUI controlled expansion receives one event-first synthetic callback and can reject updates"
+      }
+    ]
+  },
+  {
+    "id": "ACC-002",
+    "component": "Accordion",
+    "description": "Enter/Space toggle the focused summary; disabled and prevented activations do not.",
+    "source": "docs/components/accordion.md",
+    "category": "behavioral",
+    "method": "Production Next fixture real-browser input, semantic/state checks, paired native motion geometry and retained diagnostic images; see docs/testing/accordion-invariants.md.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion.browser.spec.ts",
+        "title": "[ACC-002] keyboard activation keeps focus and disabled or prevented summaries do not toggle"
+      }
+    ]
+  },
+  {
+    "id": "ACC-003",
+    "component": "Accordion",
+    "description": "Default kept content retains state without hidden focus targets; unmountOnExit and mountOnEnter control lifecycle.",
+    "source": "docs/components/accordion.md",
+    "category": "functional",
+    "method": "Production Next fixture real-browser input, semantic/state checks, paired native motion geometry and retained diagnostic images; see docs/testing/accordion-invariants.md.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion.browser.spec.ts",
+        "title": "[ACC-003] kept content retains values without closed focus targets and opt-in unmount resets state"
+      }
+    ]
+  },
+  {
+    "id": "ACC-004",
+    "component": "Accordion",
+    "description": "Server and deferred summary IDs name their content regions before and after hydration; sibling panels remain independent.",
+    "source": "docs/components/accordion.md",
+    "category": "behavioral",
+    "method": "Production Next fixture real-browser input, semantic/state checks, paired native motion geometry and retained diagnostic images; see docs/testing/accordion-invariants.md.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion.browser.spec.ts",
+        "title": "[ACC-004] server and streamed summary identities survive hydration with semantic headings and regions"
+      }
+    ]
+  },
+  {
+    "id": "ACC-010",
+    "component": "Accordion",
+    "description": "Native props and slots compose refs, state callbacks and token/class customization.",
+    "source": "docs/components/accordion.md",
+    "category": "functional",
+    "method": "Production Next fixture real-browser input, semantic/state checks, paired native motion geometry and retained diagnostic images; see docs/testing/accordion-invariants.md.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion.browser.spec.ts",
+        "title": "[ACC-010] native slots compose refs and component tokens inherit with ordinary class overrides"
+      }
+    ]
+  },
+  {
+    "id": "ACC-007",
+    "component": "Accordion",
+    "description": "Intermediate expansion/collapse preserve heading attachment, inline alignment and non-overlapping following siblings.",
+    "source": "docs/components/accordion.md",
+    "category": "motion",
+    "method": "Production Next fixture real-browser input, semantic/state checks, paired native motion geometry and retained diagnostic images; see docs/testing/accordion-invariants.md.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion.browser.spec.ts",
+        "title": "[ACC-007] normal expansion and collapse preserve paired panel and sibling spatial relationships"
+      }
+    ]
+  },
+  {
+    "id": "ACC-011",
+    "component": "Accordion",
+    "description": "Reduced motion removes finite transitions without breaking keyboard or pointer disclosure.",
+    "source": "docs/components/accordion.md",
+    "category": "motion",
+    "method": "Production Next fixture real-browser input, semantic/state checks, paired native motion geometry and retained diagnostic images; see docs/testing/accordion-invariants.md.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion.browser.spec.ts",
+        "title": "[ACC-011] reduced-motion expansion removes finite transitions while preserving disclosure input"
+      }
+    ]
+  },
+  {
+    "id": "ACC-009",
+    "component": "Accordion",
+    "description": "Compact/RTL/large-text panels wrap, maintain logical indicator alignment and integrate nested disclosure/dialog/popover controls.",
+    "source": "docs/components/accordion.md",
+    "category": "behavioral",
+    "method": "Production Next fixture real-browser input, semantic/state checks, paired native motion geometry and retained diagnostic images; see docs/testing/accordion-invariants.md.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion.browser.spec.ts",
+        "title": "[ACC-009] compact RTL and large text wrap without horizontal overflow and nested controls remain usable"
+      }
+    ]
+  },
+  {
+    "id": "ACC-008",
+    "component": "Accordion",
+    "description": "Light/dark presentation preserves default 48/64px header minima, named accessible regions and valid hydration.",
+    "source": "docs/components/accordion.md",
+    "category": "behavioral",
+    "method": "Production Next fixture real-browser input, semantic/state checks, paired native motion geometry and retained diagnostic images; see docs/testing/accordion-invariants.md.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion.browser.spec.ts",
+        "title": "[ACC-008] default light and dark panels provide accessible names without hydration or axe errors"
+      }
+    ]
+  },
+  {
+    "id": "ACC-012",
+    "component": "Accordion",
+    "description": "RSC streaming sends shell/fallback before deferred Accordion with its automatic CSS family and without unrelated styles.",
+    "source": "docs/components/accordion.md",
+    "category": "behavioral",
+    "method": "Real production streaming/CSS or 160px native action-row label/hitbox geometry; 0.5px tolerance.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion.browser.spec.ts",
+        "title": "[ACC-012] streaming sends the shell before deferred panels with automatic family CSS"
+      }
+    ]
+  },
+  {
+    "id": "ACC-013",
+    "component": "Accordion",
+    "description": "Narrow action rows retain intrinsic control hitbox/label geometry and locally scroll oversized controls.",
+    "source": "docs/components/accordion.md",
+    "category": "behavioral",
+    "method": "Real production streaming/CSS or 160px native action-row label/hitbox geometry; 0.5px tolerance.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion.browser.spec.ts",
+        "title": "[ACC-013] narrow action rows preserve each control label inside its hitbox"
+      }
+    ]
+  },
+  {
+    "id": "ACC-014",
+    "component": "Accordion",
+    "description": "Sibling runs share outside corners; expanded panels are independently rounded; standalone, square, RTL and shape overrides preserve their contract.",
+    "source": "docs/components/accordion.md#connected-surface-correction",
+    "category": "behavioral",
+    "method": "User source images/video, computed native geometry and timing, sampled seam pixels, real pointer/keyboard, paired spatial recordings and viewed native frames.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion-appearance.browser.spec.ts",
+        "title": "[ACC-014] sibling corners belong to group outside edges and independently expanded panels"
+      }
+    ]
+  },
+  {
+    "id": "ACC-015",
+    "component": "Accordion",
+    "description": "Closed seams have no generated separator or overlapping elevation/outline bands across native surfaces.",
+    "source": "docs/components/accordion.md#connected-surface-correction",
+    "category": "behavioral",
+    "method": "User source images/video, computed native geometry and timing, sampled seam pixels, real pointer/keyboard, paired spatial recordings and viewed native frames.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion-appearance.browser.spec.ts",
+        "title": "[ACC-015] closed sibling seams have no separator or overlapping elevation and outline bands"
+      }
+    ]
+  },
+  {
+    "id": "ACC-016",
+    "component": "Accordion",
+    "description": "Expanded Summary pointer hover leaves the background untinted without losing collapsed hover or keyboard focus.",
+    "source": "docs/components/accordion.md#connected-surface-correction",
+    "category": "behavioral",
+    "method": "User source images/video, computed native geometry and timing, sampled seam pixels, real pointer/keyboard, paired spatial recordings and viewed native frames.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion-appearance.browser.spec.ts",
+        "title": "[ACC-016] expanded header hover stays untinted while closed header and keyboard focus still respond"
+      }
+    ]
+  },
+  {
+    "id": "ACC-017",
+    "component": "Accordion",
+    "description": "Coupled panel/header/gutter/icon motion inherits standard/expressive, ancestor system/component overrides and reduced motion while preserving attachment, containment and sibling non-overlap.",
+    "source": "docs/components/accordion.md#connected-surface-correction",
+    "category": "motion",
+    "method": "User source images/video, computed native geometry and timing, sampled seam pixels, real pointer/keyboard, paired spatial recordings and viewed native frames.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion-appearance.browser.spec.ts",
+        "title": "[ACC-017] accordion motion inherits both library schemes and ancestor overrides without spatial separation"
+      }
+    ]
+  },
+  {
+    "id": "ACC-018",
+    "component": "Accordion",
+    "description": "Summary supplies full-header geometry to the shared ripple controller, uses its carrier timing without a second solid pressed layer, and retains reduced-motion static feedback.",
+    "source": "docs/motion.md",
+    "category": "behavioral",
+    "method": "Real pointer hold, native ink/surface geometry and animation timing, pressed layer opacity and reduced-motion input.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion-ripple.browser.spec.ts",
+        "title": "[ACC-018] summary inherits shared ripple geometry without stacking a solid pressed tint"
+      }
+    ]
+  },
+  {
+    "id": "ACC-019",
+    "component": "Accordion",
+    "description": "Controlled switching starts shared-edge fade at accepted close and clears contact before the late geometry/hidden endpoint.",
+    "source": "docs/testing/accordion-switch-invariants.md",
+    "category": "motion",
+    "method": "Real controlled pointer switch, native contact pixels, intermediate geometry/timing, unmount and reduced-motion checks with retained images.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion-switch.browser.spec.ts",
+        "title": "[ACC-019] controlled2-to3 switch clears the shared edge before late panel hiding without a paint pop"
+      }
+    ]
+  },
+  {
+    "id": "ACC-020",
+    "component": "Accordion",
+    "description": "Shared-edge effects are independent of native content hiding/unmount; longer inherited effects remain continuous and reduced motion is immediate.",
+    "source": "docs/testing/accordion-switch-invariants.md",
+    "category": "motion",
+    "method": "Real controlled pointer switch, native contact pixels, intermediate geometry/timing, unmount and reduced-motion checks with retained images.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion-switch.browser.spec.ts",
+        "title": "[ACC-020] shared-edge effects continue across shorter content unmount and reduced motion is immediate"
+      }
+    ]
   }
 ]

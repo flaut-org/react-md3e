@@ -6,6 +6,7 @@ slot. Component state, content, selection, form and navigation APIs remain expli
 
 Timeline additionally accepts native root props at the top level for its explicitly requested
 MUI-compatible API; `slotProps.root` still works and takes precedence. See [Timeline](timeline.md).
+The [Accordion family](accordion.md) also accepts native root props for MUI composition compatibility.
 
 `slots` chooses an element/component for an existing part; `slotProps` decorates that part.
 A slot accepts an object or, where documented, a callback receiving current owner state.
@@ -124,6 +125,10 @@ The [machine-readable inventory](components.json) also drives the built declarat
 | [Divider](divider.md)                       | `root`              |
 | [Tooltip](tooltip.md)                       | `tooltip`           |
 | [Collapsible](collapsible.md)               | `root`              |
+| [Accordion](accordion.md)                   | `root`              |
+| [AccordionSummary](accordion-summary.md)    | `root`              |
+| [AccordionDetails](accordion-details.md)    | `root`              |
+| [AccordionActions](accordion-actions.md)    | `root`              |
 | [ButtonGroup](button-group.md)              | `root`              |
 | [ButtonGroupButton](button-group-button.md) | `root`              |
 | [SegmentedButton](segmented-button.md)      | `root`              |

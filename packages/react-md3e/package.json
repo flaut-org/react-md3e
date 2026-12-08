@@ -518,7 +518,43 @@
       "import": "./dist/date-range-picker.js",
       "default": "./dist/date-range-picker.js"
     },
-    "./date-range-picker/styles.css": "./dist/date-range-picker.css"
+    "./date-range-picker/styles.css": "./dist/date-range-picker.css",
+    "./accordion": {
+      "types": "./dist/components/accordion/index.d.ts",
+      "module": "./dist/accordion.js",
+      "browser": "./dist/accordion.js",
+      "node": "./dist/node/accordion.js",
+      "import": "./dist/accordion.js",
+      "default": "./dist/accordion.js"
+    },
+    "./accordion/styles.css": "./dist/accordion.css",
+    "./accordion-summary": {
+      "types": "./dist/components/accordion/accordion-summary/index.d.ts",
+      "module": "./dist/accordion-summary.js",
+      "browser": "./dist/accordion-summary.js",
+      "node": "./dist/node/accordion-summary.js",
+      "import": "./dist/accordion-summary.js",
+      "default": "./dist/accordion-summary.js"
+    },
+    "./accordion-summary/styles.css": "./dist/accordion-summary.css",
+    "./accordion-details": {
+      "types": "./dist/components/accordion/accordion-details/index.d.ts",
+      "module": "./dist/accordion-details.js",
+      "browser": "./dist/accordion-details.js",
+      "node": "./dist/node/accordion-details.js",
+      "import": "./dist/accordion-details.js",
+      "default": "./dist/accordion-details.js"
+    },
+    "./accordion-details/styles.css": "./dist/accordion-details.css",
+    "./accordion-actions": {
+      "types": "./dist/components/accordion/accordion-actions/index.d.ts",
+      "module": "./dist/accordion-actions.js",
+      "browser": "./dist/accordion-actions.js",
+      "node": "./dist/node/accordion-actions.js",
+      "import": "./dist/accordion-actions.js",
+      "default": "./dist/accordion-actions.js"
+    },
+    "./accordion-actions/styles.css": "./dist/accordion-actions.css"
   },
   "scripts": {
     "clean": "node ../../scripts/clean-package.mjs",

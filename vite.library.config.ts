@@ -8,6 +8,11 @@ import path from 'node:path';
 const source = fileURLToPath(new URL('./packages/react-md3e/src/', import.meta.url));
 // Public composition parts passed through ReactNode are absent from the owner's JS import graph.
 const compositionCssDependencies: Readonly<Record<string, readonly string[]>> = {
+  'components/accordion/accordion.component.js': [
+    'accordion-summary.js',
+    'accordion-details.js',
+    'accordion-actions.js',
+  ],
   'components/breadcrumbs/breadcrumbs.component.js': ['button.js'],
   'components/app-bar/app-bar.component.js': ['search.js'],
   'components/split-button/split-button.component.js': ['menu.js'],
@@ -244,6 +249,10 @@ export default defineConfig({
         'navigation-rail': `${source}components/navigation-rail/index.ts`,
         'navigation-drawer': `${source}components/navigation-drawer/index.ts`,
         'collapsible': `${source}components/collapsible/index.ts`,
+        'accordion': `${source}components/accordion/index.ts`,
+        'accordion-summary': `${source}components/accordion/accordion-summary/index.ts`,
+        'accordion-details': `${source}components/accordion/accordion-details/index.ts`,
+        'accordion-actions': `${source}components/accordion/accordion-actions/index.ts`,
         'tooltip': `${source}components/tooltip/index.ts`,
         'divider': `${source}components/divider/index.ts`,
         'skeleton': `${source}components/skeleton/index.ts`,

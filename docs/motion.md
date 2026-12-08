@@ -73,6 +73,16 @@ selects already-computed CSS values without generating rules or solving springs 
 
 ## Component mapping
 
+- Accordion height, Summary minimum height, expansion gutters and indicator rotation use the inherited
+  default spatial spring, with `--md-comp-accordion-height-transition` as an optional transition-tail
+  override. Collapsed hover opacity uses fast effects; expanded headers have no hover tint. Connected
+  corner ownership and settled shared-edge shadow clipping are CSS state rules, not a separate local
+  animation scheme. Both standard/expressive and ancestor overrides must reach every coupled part;
+  reduced motion disables finite transitions even when a component tail is overridden.
+  Joining shadow/border alpha uses two private CSS-registered numeric channels and fast effects,
+  starting on accepted state changes rather than hidden/unmount. Their duration is independent of
+  the spatial tail and they preserve the constant outside side-shadow contour.
+
 - AppBar directly follows native scroll position through measured height/offset variables. Partial
   positions settle with default spatial springs for container height, label insets and typography;
   surface/elevation changes use fast effects. Reduced motion disables settling. A new scroll reads

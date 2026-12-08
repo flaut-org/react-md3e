@@ -1,0 +1,36 @@
+@layer app {
+  .accordion-fixture {
+    min-height: 100vh;
+    padding: 24px;
+  }
+  .accordion-fixture main {
+    padding: 0;
+    max-width: 680px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .accordion-fixture input {
+    display: block;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .accordion-constrained {
+    max-height: 400px;
+    overflow: auto;
+  }
+  .accordion-local-details {
+    color: rgb(35, 90, 55);
+  }
+}
+
+/* The shared fixture's unlayered main rule is application CSS; reset at the same priority. */
+.accordion-fixture main {
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.accordion-fixture h1 {
+  overflow-wrap: anywhere;
+}

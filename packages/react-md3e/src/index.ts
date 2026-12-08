@@ -1070,3 +1070,5 @@ export type {
   TimelineOppositeContentTokenKey,
 } from './components/timeline';
 export type { TimelinePosition, TimelineDotColor, TimelineDotVariant } from './components/timeline';
+
+export * from './components/accordion';
