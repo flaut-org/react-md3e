@@ -4,6 +4,13 @@ Status: Button, Fab, ExtendedFab, FabMenu/FabMenuItem, IconButton, AppBar, Toolb
 
 ## Ownership and boundaries
 
+Accordion owns AccordionSummary, AccordionDetails, AccordionActions and their disclosure context.
+Base UI Collapsible owns interaction/measurement; the family adds MUI-style composition and an
+event-first synthetic onChange callback, semantic heading/region, persistent-by-default content
+and compiled expansion-panel presentation. Details/Actions remain passive RSC parts; only
+Accordion/Summary and the private measured panel need client boundaries. Root and individual
+subpath exports preserve automatic CSS and CSS-free native Node graphs. See [Accordion](components/accordion.md).
+
 Timeline owns its public item/separator/dot/connector/content/opposite-content parts. Native ul/li
 and CSS flex layout preserve source chronology; CSS handles inherited positions, alternation and
 missing opposite columns in the rendered DOM. All seven parts remain RSC-compatible. Content

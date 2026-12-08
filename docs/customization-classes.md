@@ -3451,3 +3451,83 @@ Export: `timelineOppositeContentTokens`.
 | `textAlign`        | `--md-comp-timeline-opposite-content-text-align`        | opposite positional alignment; explicit align wins             |
 | `gutterBottom`     | `--md-comp-timeline-opposite-content-gutter-bottom`     | 0.35em when gutterBottom=true                                  |
 | `paragraphSpacing` | `--md-comp-timeline-opposite-content-paragraph-spacing` | 16px when paragraph=true                                       |
+
+## Accordion
+
+Export: `accordionClasses`. [Authoritative slot and class contract](slots/accordion.md).
+
+| Key          | Stable class                | Target, state or fallback           |
+| ------------ | --------------------------- | ----------------------------------- |
+| `root`       | `md3e-Accordion-root`       | Grouping root                       |
+| `heading`    | `md3e-Accordion-heading`    | Heading containing Summary          |
+| `transition` | `md3e-Accordion-transition` | Measured transitioning panel        |
+| `region`     | `md3e-Accordion-region`     | Named content region                |
+| `expanded`   | `md3e-Accordion-expanded`   | Expanded root                       |
+| `disabled`   | `md3e-Accordion-disabled`   | Disabled root                       |
+| `gutters`    | `md3e-Accordion-gutters`    | Root with expansion spacing enabled |
+| `rounded`    | `md3e-Accordion-rounded`    | Root without square corners         |
+
+Export: `accordionTokens`.
+
+| Key                | CSS custom property                     | Target, state or fallback                                           |
+| ------------------ | --------------------------------------- | ------------------------------------------------------------------- |
+| `containerColor`   | `--md-comp-accordion-container-color`   | Root background; surface-container-low                              |
+| `contentColor`     | `--md-comp-accordion-content-color`     | Root foreground; on-surface                                         |
+| `shape`            | `--md-comp-accordion-shape`             | Outside group/expanded radius; medium system corner                 |
+| `expandedSpacing`  | `--md-comp-accordion-expanded-spacing`  | Expanded block margin; 16px, disabled by disableGutters             |
+| `dividerColor`     | `--md-comp-accordion-divider-color`     | Outlined perimeter and Actions divider; outline-variant             |
+| `heightTransition` | `--md-comp-accordion-height-transition` | Measured panel/header/gutters timing; default spatial spring        |
+| `boxShadow`        | `--md-comp-accordion-box-shadow`        | Elevation surface shadow; selected MD3 elevation, none for outlined |
+
+## AccordionSummary
+
+Export: `accordionSummaryClasses`. [Authoritative slot and class contract](slots/accordion-summary.md).
+
+| Key                 | Stable class                              | Target, state or fallback            |
+| ------------------- | ----------------------------------------- | ------------------------------------ |
+| `root`              | `md3e-AccordionSummary-root`              | Disclosure button                    |
+| `content`           | `md3e-AccordionSummary-content`           | Summary label                        |
+| `expandIconWrapper` | `md3e-AccordionSummary-expandIconWrapper` | Decorative icon wrapper              |
+| `expanded`          | `md3e-AccordionSummary-expanded`          | Expanded summary and icon wrapper    |
+| `disabled`          | `md3e-AccordionSummary-disabled`          | Disabled button                      |
+| `gutters`           | `md3e-AccordionSummary-gutters`           | Summary with expanded height enabled |
+
+Export: `accordionSummaryTokens`.
+
+| Key                 | CSS custom property                               | Target, state or fallback                             |
+| ------------------- | ------------------------------------------------- | ----------------------------------------------------- |
+| `minHeight`         | `--md-comp-accordion-summary-min-height`          | Collapsed/header minimum; 48px                        |
+| `expandedMinHeight` | `--md-comp-accordion-summary-expanded-min-height` | Expanded minimum; 64px, minHeight when disableGutters |
+| `paddingInline`     | `--md-comp-accordion-summary-padding-inline`      | Button inline padding; 24px                           |
+| `gap`               | `--md-comp-accordion-summary-gap`                 | Label/icon gap; 8px                                   |
+| `iconSize`          | `--md-comp-accordion-summary-icon-size`           | Indicator size; 24px                                  |
+
+## AccordionDetails
+
+Export: `accordionDetailsClasses`. [Authoritative slot and class contract](slots/accordion-details.md).
+
+| Key    | Stable class                 | Target, state or fallback |
+| ------ | ---------------------------- | ------------------------- |
+| `root` | `md3e-AccordionDetails-root` | Body container            |
+
+Export: `accordionDetailsTokens`.
+
+| Key       | CSS custom property                   | Target, state or fallback |
+| --------- | ------------------------------------- | ------------------------- |
+| `padding` | `--md-comp-accordion-details-padding` | Body padding; 0 24px 16px |
+
+## AccordionActions
+
+Export: `accordionActionsClasses`. [Authoritative slot and class contract](slots/accordion-actions.md).
+
+| Key       | Stable class                    | Target, state or fallback       |
+| --------- | ------------------------------- | ------------------------------- |
+| `root`    | `md3e-AccordionActions-root`    | Trailing flex action row        |
+| `spacing` | `md3e-AccordionActions-spacing` | Action row with spacing enabled |
+
+Export: `accordionActionsTokens`.
+
+| Key       | CSS custom property                   | Target, state or fallback                 |
+| --------- | ------------------------------------- | ----------------------------------------- |
+| `padding` | `--md-comp-accordion-actions-padding` | Action padding; 16px 24px                 |
+| `spacing` | `--md-comp-accordion-actions-spacing` | Action gap; 8px, zero when disableSpacing |
