@@ -1,5 +1,40 @@
 # @flaut-travel/react-md3e
 
+## 1.0.0-alpha.7
+
+### Minor Changes
+
+- b204a6b: Add the server-compatible Timeline family with seven composable parts, four positions, item position
+  overrides, opposite content, filled/outlined colored markers, native root props and polymorphic roots.
+  Export the family and its class/token/slot contracts from the root and /timeline, with automatic
+  build-time CSS loading. Use Material 3 typography/colors; MUI System sx/theme overrides and MD2
+  typography aliases are intentionally outside compatibility.
+- 7ca95f6: Add Accordion, AccordionSummary, AccordionDetails and AccordionActions with MUI-style composition,
+  controlled/default expansion and event-first change callbacks, accessible Base UI disclosure,
+  mounted/unmounted panel lifecycle, extracted Material-themed motion, native slots, stable classes
+  and inheritable design tokens. Export the family and individual parts with automatic component CSS.
+
+  Keep adjacent collapsed panels connected without internal shadow/divider bands, preserve outside
+  group corners and independently rounded expanded panels, and limit header hover tint to collapsed
+  panels. Verify inherited standard/expressive motion and system/component overrides.
+
+  Expose the Accordion boxShadow token for ordinary and connected-surface elevation paint.
+  Connect Summary to the shared full-header ripple surface and avoid a duplicate solid pressed layer.
+  Fade shared-edge shadow/outline on accepted state changes using inherited effects timing, without
+  waiting for content hiding or interrupting the outside elevation contour.
+
+- 47cd8c5: Add server-compatible Breadcrumbs with Material You typography, colors and composed Button
+  navigation/actions, decorative RTL-aware separators, wrapping or local horizontal scrolling, semantic slots
+  and stable class/token customization. Export the component from the root and /breadcrumbs with
+  automatic precompiled CSS loading.
+
+### Patch Changes
+
+- b204a6b: Keep TimelineDot circular around text and asymmetric icons while preserving their intrinsic
+  dimensions, centering and padding. Preserve empty-dot size and existing customization tokens.
+  Reserve the complete marker width in TimelineSeparator and preserve connector growth before and
+  after the dot so large icons cannot overlap adjacent event content.
+
 ## 1.0.0-alpha.6
 
 ### Major Changes
