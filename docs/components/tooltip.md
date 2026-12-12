@@ -68,6 +68,42 @@ Native div attributes and ref apply to the popup. `TooltipProps`, `TooltipPlacem
 structurally empty names. A JSX headline is rendered and referenced by ID, never converted to text.
 Use an explicit ARIA name when `title` contains a custom heading instead of the headline slot.
 
+### Hover timing and application defaults
+
+The 500ms opening and 100ms closing hover delays are deliberate **library web defaults**, not
+mandatory Material You timings. Keyboard focus does not wait for the hover opening timer.
+The [Material behavior guidance](https://m3.material.io/components/tooltips/guidelines#behavior)
+describes a **1.5-second departure delay**, not a 1.5-second opening delay. The pinned AndroidX
+`internal/BasicTooltip.kt` handles mouse enter/exit immediately; Android's nonpersistent display
+timeout is a separate behavior. Our shorter browser departure delay is an existing documented
+adaptation, not exact timing parity with the guideline.
+
+Set `enterDelay` and `leaveDelay` on either plain or transient rich tooltips; both values are in
+milliseconds. `enterTouchDelay` and `leaveTouchDelay` separately control plain long-press behavior
+(rich content remains available after release). These delays are not transition durations and do
+not control Dialog. For example:
+
+```tsx
+<Tooltip title="Save changes" enterDelay={0} leaveDelay={300}>
+  <Button>Save</Button>
+</Tooltip>
+```
+
+There is no global Tooltip timing provider, ThemeProvider default-props registry or CSS timing
+token. For application-wide defaults, use one application wrapper; individual instances can still
+override its defaults:
+
+```tsx
+import { Tooltip, type TooltipProps } from '@flaut-travel/react-md3e/tooltip';
+
+export function AppTooltip(props: TooltipProps) {
+  return <Tooltip enterDelay={150} leaveDelay={1500} {...props} />;
+}
+```
+
+The `CustomTiming` Storybook example demonstrates per-instance hover timing without changing the
+library defaults.
+
 ## Interaction and accessibility
 
 Plain uses Base UI Tooltip, `role="tooltip"` and `aria-describedby`, preserving the trigger's
@@ -118,6 +154,15 @@ browser line boxes; custom child typography changes those baselines. Actions wra
 narrow viewports or zoom. Use slots for the prescribed layout; arbitrary JSX retains its own styles.
 Body overflow scrolls when viewport space is exhausted.
 
+Plain text intentionally uses the theme's **inverseOnSurface**, not white. The theme generator uses
+Google Material Color Utilities' **2025** color specification: its inverse foreground targets a 7:1
+contrast curve rather than retaining the older fixed light tone. With the default source color,
+light-mode plain tooltips use `#a09ba1` text on `#0f0d12` (about 7.1:1); dark mode reverses the surface
+with `#575459` text on `#fdf7fe` (about 7.1:1). The gray text is therefore intentional, not an inherited
+dark document color. Tooltip and Snackbar share these inverse color roles. Consumer overrides can
+change either role through theme generation or the documented `color`/`containerColor` component
+tokens; choose both as a readable pair. Explicit colors inside consumer JSX retain their own styles.
+
 Both variants use fixed Base UI positioning, flip/shift collisions, an 8px viewport margin, logical
 start/end alignment and tracked anchor/content geometry. Scroll containers do not clip the default
 portal. Caller-supplied containers or theme scopes can still introduce clipping or transformed
@@ -167,6 +212,22 @@ Figma access, frame/pixel parity, manual screen-reader and other-browser verific
 Tests attach screenshots and assert computed styles; there is no existing whole-tooltip screenshot
 baseline suite. Colocated tests and `/tooltips` / Storybook demonstrate reproducible cases. README
 retains a partial verification status.
+
+### Follow-up source verification (2026-12-12)
+
+The official Material [specs](https://m3.material.io/components/tooltips/specs),
+[guidelines](https://m3.material.io/components/tooltips/guidelines) and
+[accessibility](https://m3.material.io/components/tooltips/accessibility) were read in real Chromium
+(the earlier text-reader limitation above does not apply to this browser run). They confirm the
+plain inverse color pair, rich surfaceContainer/onSurfaceVariant pair, 24dp plain minimum height,
+hover/focus activation and the 1.5-second departure guidance.
+
+The same pinned AndroidX revision's
+[BasicTooltip.kt](https://github.com/androidx/androidx/blob/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/internal/BasicTooltip.kt)
+was read directly for mouse/touch timing. Material Color Utilities 0.4.0's
+[`ColorSpecDelegateImpl2025`](https://github.com/material-foundation/material-color-utilities/blob/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/typescript/dynamiccolor/color_spec_2025.ts)
+`inverseSurface`/`inverseOnSurface` definitions explain the generated gray foreground; the installed
+version, rather than mutable upstream HEAD, is the implementation provenance for the values above.
 
 <!-- customization-contract:start -->
 

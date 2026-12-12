@@ -19,6 +19,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
+export const CustomTiming: Story = {
+  args: {
+    title: 'Opens immediately; closes 300ms after leaving the target region.',
+    enterDelay: 0,
+    leaveDelay: 300,
+  },
+};
 export const Bottom: Story = { args: { placement: 'bottom' } };
 export const FormattedText: Story = {
   args: {
