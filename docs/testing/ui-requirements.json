@@ -2356,5 +2356,20 @@
         "title": "[ACC-020] shared-edge effects continue across shorter content unmount and reduced motion is immediate"
       }
     ]
+  },
+  {
+    "id": "SB-101",
+    "component": "Snackbar",
+    "description": "Supporting text inherits the active BodyMedium and component typography tokens without native heading size, weight or margins; a short default notice retains its 48px surface.",
+    "source": "docs/components/snackbar.md",
+    "category": "visual",
+    "method": "Real browser computed message typography and actual surface geometry, followed by component-token overrides on the live message.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/snackbar/tests/snackbar.browser.spec.ts",
+        "title": "[SB-101] Snackbar supporting text uses BodyMedium without native heading enlargement"
+      }
+    ]
   }
 ]
