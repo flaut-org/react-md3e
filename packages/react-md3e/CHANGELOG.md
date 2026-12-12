@@ -1,5 +1,11 @@
 # @flaut-travel/react-md3e
 
+## 1.0.0-beta.1
+
+### Patch Changes
+
+- 56bbb5d: Promote the upcoming release to beta for consumer testing.
+
 ## 1.0.0-alpha.7
 
 ### Minor Changes
