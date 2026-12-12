@@ -56,11 +56,23 @@ export function Dialog(inProps: DialogProps) {
     resolveSlotProps(slotProps?.root, ownerState),
   );
   const backdropProps = mergeSlotProps<'div'>(
-    { className: `${dialogBackdrop} ${dialogClasses.backdrop}` },
+    {
+      className: `${dialogBackdrop} ${dialogClasses.backdrop}`,
+      // Outside dismissal is requested on click. Do not blur the active field before the
+      // controlled consumer decides whether to accept that request.
+      onMouseDown: (event) => event.preventDefault(),
+    },
     resolveSlotProps(slotProps?.backdrop, ownerState),
   );
   const containerProps = mergeSlotProps<'div'>(
-    { className: [dialogViewport, dialogClasses.container, ...layoutClasses].filter(Boolean).join(' ') },
+    {
+      className: [dialogViewport, dialogClasses.container, ...layoutClasses].filter(Boolean).join(' '),
+      onMouseDown: (event) => {
+        if (event.target === event.currentTarget) {
+          event.preventDefault();
+        }
+      },
+    },
     resolveSlotProps(slotProps?.container, ownerState),
   );
   const paperSlotProps = resolveSlotProps(slotProps?.paper, ownerState);
@@ -107,6 +119,7 @@ export function Dialog(inProps: DialogProps) {
       >
         <BaseDialog.Backdrop
           {...backdropProps}
+          forceRender
           data-md3-dialog-backdrop=""
           render={slotRender(slots?.backdrop ? createElement(slots.backdrop) : undefined)}
         />

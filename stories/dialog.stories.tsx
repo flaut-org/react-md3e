@@ -18,6 +18,8 @@ interface ExampleOptions {
   readonly longContent?: boolean;
   readonly form?: boolean;
   readonly stacked?: boolean;
+  readonly nested?: boolean;
+  readonly vetoDismissal?: boolean;
 }
 type ExampleProps = DialogProps &
   ExampleOptions & {
@@ -30,6 +32,8 @@ function DialogExample({
   longContent = false,
   form = false,
   stacked = false,
+  nested = false,
+  vetoDismissal = false,
   onOpen,
   onDismiss,
   ...args
@@ -50,7 +54,15 @@ function DialogExample({
       >
         Open dialog
       </Button>
-      <Dialog {...args} onClose={close} initialFocus={form ? field : undefined}>
+      <Dialog
+        {...args}
+        onClose={() => {
+          if (!vetoDismissal) {
+            close();
+          }
+        }}
+        initialFocus={form ? field : undefined}
+      >
         <DialogTitle icon={withIcon ? starIcon : undefined}>
           {args.fullScreen && (
             <IconButton
@@ -81,7 +93,7 @@ function DialogExample({
                 Journey {index + 1}: dialog content can scroll while the title and actions remain available.
               </p>
             ))}
-          {args.fullScreen && (
+          {(args.fullScreen || nested) && (
             <>
               <Button
                 variant="text"
@@ -214,6 +226,29 @@ export const OutsideScroll: Story = {
 };
 export const Form: Story = { args: { role: 'dialog' }, parameters: { dialogExample: { form: true } } };
 export const StackedActions: Story = { parameters: { dialogExample: { stacked: true } } };
+export const NestedDialogs: Story = {
+  parameters: {
+    dialogExample: { nested: true },
+    docs: {
+      description: {
+        story:
+          'Open the collection dialog, then its discard confirmation. Each modal has its own scrim. Closing the confirmation restores focus inside the still-open parent; closing the parent restores its opener.',
+      },
+    },
+  },
+};
+export const VetoedDismissal: Story = {
+  args: { role: 'dialog' },
+  parameters: {
+    dialogExample: { form: true, vetoDismissal: true },
+    docs: {
+      description: {
+        story:
+          'Escape and outside presses leave this controlled dialog open. Editing focus is retained after an outside press; Cancel and Save collection still close it explicitly.',
+      },
+    },
+  },
+};
 export const KeepMounted: Story = { args: { keepMounted: true }, parameters: { dialogExample: { form: true } } };
 export const RightToLeft: Story = {
   args: {
