@@ -1,5 +1,5 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
-import { Button, Tooltip, Typography } from '@flaut-travel/react-md3e';
+import { Button, ThemeProvider, Tooltip, Typography } from '@flaut-travel/react-md3e';
 import { DynamicTooltip } from './tooltip/dynamic-tooltip/dynamic-tooltip.component';
 
 const frame: Decorator = (Story) => (
@@ -19,6 +19,32 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
+export const MaterialBaseline: Story = {
+  args: { title: 'Supporting text' },
+  render: (args) => (
+    <ThemeProvider
+      colorScheme="inherit"
+      slotProps={{
+        root: {
+          style: {
+            '--md-sys-color-inverse-surface': 'light-dark(#322f35, #e6e0e9)',
+            '--md-sys-color-inverse-on-surface': 'light-dark(#f5eff7, #322f35)',
+          },
+        },
+      }}
+    >
+      <Tooltip {...args} />
+    </ThemeProvider>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Google kit/AndroidX baseline inverse colors, applied through system-role overrides in an inheriting theme scope. Compare Playground for the unchanged dynamic 2025 palette.',
+      },
+    },
+  },
+};
 export const CustomTiming: Story = {
   args: {
     title: 'Opens immediately; closes 300ms after leaving the target region.',
