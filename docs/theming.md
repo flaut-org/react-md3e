@@ -281,6 +281,11 @@ are px in the object and emitted as rem tokens; emphasized CSS names use
 are outside this implementation. See [Typography](components/typography.md) for examples, validation
 and source provenance.
 
+See [font integration](fonts.md) for local WOFF2, Next.js, Fontsource, and system-font recipes.
+Font loading stays application-owned. Each ThemeProvider establishes a complete token scope rather
+than merging with its parent; `colorScheme="inherit"` does not inherit typography. Declare font aliases
+on the scope or an ancestor, and preserve the intended theme at custom portal destinations.
+
 Example CSS references:
 
 ```css

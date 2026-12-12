@@ -59,6 +59,13 @@ is required. See [the complete customization contract](docs/customization.md) an
 Maintainers update the owning slot guide and literal class/token maps, then run
 `npm run docs:customization`; CI checks generated-reference drift with `npm run check:customization`.
 
+## Fonts
+
+Font files and loading are application-owned; Roboto is a replaceable default, not a required download.
+Use brand/plain stacks and per-role theme options with local WOFF2, `next/font`, optional Fontsource,
+system fonts, or a font service. See [font integration](docs/fonts.md) for Next.js/React/Vite recipes,
+CSS-variable and portal scope rules, loading tradeoffs, and verification guidance.
+
 ## Saved color-scheme preference
 
 Saved theme preferences can be restored before hydration with the optional server-compatible
