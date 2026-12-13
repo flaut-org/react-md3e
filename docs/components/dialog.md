@@ -134,6 +134,17 @@ inside the popup does not count as a backdrop click. The caller can veto either 
 confirmation dialogs work through Base UI; MD3 recommends them above full-screen task dialogs.
 Closing the child restores focus to its opener while the parent remains modal.
 
+Focus restoration is not a Material You departure from MUI: both return focus to the invoker by
+default, following the web modal-dialog accessibility pattern. `finalFocus={false}` opts out and
+a `finalFocus` ref chooses a different workflow destination. If the invoker has been removed, the
+application should provide an appropriate destination. A rejected outside-close request must also
+retain editing focus inside the still-open modal; it is not an intentional focus-restoration change.
+
+Every nested Dialog renders its own scrim, covering the parent but not the child surface. Base UI
+normally omits nested backdrops for its own stack presentation; this library deliberately requests
+them to preserve Material modal separation. See Storybook's **Nested dialogs** and **Full screen**
+examples, and **Vetoed dismissal** for controlled focus retention.
+
 Basic layout has 280–560px width bounds, clamped to the available viewport, 28px themed extraLarge
 corners, surfaceContainerHigh, headlineSmall/onSurface, bodyMedium/onSurfaceVariant, and level-3
 shadow. The scrim uses the scrim role at 32%. Inner insets are 24px, headline/body and icon/headline
@@ -162,6 +173,15 @@ Read on 2026-11-15:
   dialog token family retains its basic MD3 appearance; no new Expressive-only variant is invented.
 - [Base UI Dialog](https://base-ui.com/react/components/dialog) and installed version 1.9.0 source:
   modal behavior, focus, portals, transition lifecycle, and nested dialog handling.
+
+Focus/nesting references additionally read on 2026-12-12:
+
+- [ARIA modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/): return to the
+  invoker, with removed-invoker and logical-workflow exceptions; contained modal keyboard focus.
+- [MUI Modal API](https://mui.com/material-ui/api/modal/): `disableRestoreFocus` defaults to false.
+- [Base UI nested Dialog guidance](https://base-ui.com/react/components/dialog#nested-dialogs) and
+  [DialogBackdrop.tsx, v1.9.0](https://github.com/mui/base-ui/blob/v1.9.0/packages/react/src/dialog/backdrop/DialogBackdrop.tsx):
+  nested backdrops are omitted by default; `forceRender` is the primitive-supported adaptation.
 
 Measurements and web motion are independently adapted. No MUI or AndroidX implementation source was
 copied. Figma parity and testing outside Chromium are not claimed. Automated checks cover keyboard,

@@ -1746,6 +1746,36 @@
     ]
   },
   {
+    "id": "DLG-101",
+    "component": "Dialog",
+    "description": "Every nested modal renders its own scrim above the parent surface; Escape closes only the top modal and restores the invoking control at each level.",
+    "source": "docs/components/dialog.md",
+    "category": "behavioral",
+    "method": "Real pointer, Escape and typing through nested/vetoed Storybook consumers, native focus assertions and scrim/surface hit testing.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/dialog/tests/dialog-stacking.browser.spec.ts",
+        "title": "[DLG-101] nested Dialog scrims cover the parent and ordered Escape restores each invoker"
+      }
+    ]
+  },
+  {
+    "id": "DLG-102",
+    "component": "Dialog",
+    "description": "A controlled dialog that rejects an outside close request retains editing focus and text input, without suppressing an accepted outside dismissal.",
+    "source": "docs/components/dialog.md",
+    "category": "behavioral",
+    "method": "Real pointer, Escape and typing through nested/vetoed Storybook consumers, native focus assertions and scrim/surface hit testing.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/dialog/tests/dialog-stacking.browser.spec.ts",
+        "title": "[DLG-102] a vetoed outside dismissal retains editing focus without suppressing accepted dismissal"
+      }
+    ]
+  },
+  {
     "id": "BC-001",
     "component": "Breadcrumbs",
     "description": "A labelled navigation landmark contains an ordered hierarchy with only real destinations as list items and decorative separators excluded from the accessibility tree.",

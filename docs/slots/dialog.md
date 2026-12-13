@@ -93,6 +93,11 @@ or registered-library slot replacements. There is no Dialog-owned trigger: the c
 attributes, focus and dismissal remain native CSS/behavior inputs, not synchronized public state.
 Compatibility data markers remain but are not library structural selectors.
 
+Each nested Dialog renders its own `backdrop` slot with the same public class and token contract,
+above the parent surface and below the child surface. This intentionally adapts Base UI's default
+suppression of nested backdrops to preserve Material modal scrim separation. Outside mouse presses
+do not blur the current field before the consumer accepts or vetoes the controlled close request.
+
 ### Component tokens
 
 Each value is a plain CSS custom-property name. The table gives the exact existing fallback role or
