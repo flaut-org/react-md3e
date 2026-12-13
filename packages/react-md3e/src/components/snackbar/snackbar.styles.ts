@@ -64,6 +64,9 @@ const root = {
   },
 } satisfies StyleObject;
 const message = {
+  margin: 0,
+  font: 'inherit',
+  color: 'inherit',
   paddingBlock: `var(${snackbarTokens.messagePaddingBlock}, 14px)`,
   minInlineSize: 0,
   overflowWrap: 'anywhere',

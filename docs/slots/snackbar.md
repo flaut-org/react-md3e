@@ -121,6 +121,13 @@ fallbacks, so explicit Button text/general/disabled tokens on either the action 
 disabled-specific color remains ahead of ordinary text color. No public child-token default is
 redeclared. Forced colors retain the original Canvas/CanvasText, LinkText and inherited-icon adaptation.
 
+The `message` class resets native heading margins and inherits the content's font and color. Its default
+`h2` is a Toast registration detail, not a heading-size visual style: the active `bodyMedium` typography
+and Snackbar font tokens apply to the actual supporting text, including replacement message slots.
+At the default 14px/20px regular typography, a short single-line message has a 48px surface and a
+two-line message has a 68px surface. Larger/custom text can grow the surface; no fixed-height clipping
+is introduced. Consumer message classes/styles remain ordinary customization overrides.
+
 Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
 Use root component tokens for coupled design changes and slot `className` for local overrides.
 Toast transition attributes remain primitive-owned CSS inputs; no styling-only state or hooks are added.

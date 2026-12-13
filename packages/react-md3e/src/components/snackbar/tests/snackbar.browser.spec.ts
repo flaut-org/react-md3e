@@ -4,6 +4,51 @@ import { snackbarTokens } from '../snackbar.tokens';
 import { buttonTokens } from '../../button/button.tokens';
 import { iconButtonTokens } from '../../icon-button/icon-button.tokens';
 
+test('[SB-101] Snackbar supporting text uses BodyMedium without native heading enlargement', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/essentials');
+  await page.getByRole('button', { name: 'Show notification', exact: true }).click();
+
+  const notice = page.locator(`.${snackbarClasses.content}`).filter({ hasText: 'Travel preferences saved' });
+  const message = notice.locator(`.${snackbarClasses.message}`);
+  const viewport = page.locator(`.${snackbarClasses.root}`).filter({ has: notice });
+
+  await expect(message).toHaveCSS('font-size', '14px');
+  await expect(message).toHaveCSS('line-height', '20px');
+  await expect(message).toHaveCSS('font-weight', '400');
+  await expect(message).toHaveCSS('margin-block-start', '0px');
+  await expect(message).toHaveCSS('margin-block-end', '0px');
+  await expect(notice).toHaveCSS('height', '48px');
+
+  const contentColor = await notice.evaluate((element) => getComputedStyle(element).color);
+
+  await expect(message).toHaveCSS('color', contentColor);
+  await expect(message).toHaveCSS(
+    'font-family',
+    await notice.evaluate((element) => getComputedStyle(element).fontFamily),
+  );
+
+  await viewport.evaluate((element, tokens) => {
+    element.style.setProperty(tokens.fontSize, '28px');
+    element.style.setProperty(tokens.lineHeight, '40px');
+    element.style.setProperty(tokens.fontWeight, '500');
+    element.style.setProperty(tokens.letterSpacing, '0.5px');
+  }, snackbarTokens);
+  await expect(message).toHaveCSS('font-size', '28px');
+  await expect(message).toHaveCSS('line-height', '40px');
+  await expect(message).toHaveCSS('font-weight', '500');
+  await expect(message).toHaveCSS('letter-spacing', '0.5px');
+  await expect(message).toHaveCSS('margin-block-start', '0px');
+  await expect(message).toHaveCSS('margin-block-end', '0px');
+
+  const enlarged = await message.boundingBox();
+
+  expect(enlarged).not.toBeNull();
+  expect(enlarged?.height).toBeGreaterThanOrEqual(68);
+  await notice.getByRole('button', { name: 'Close notification', exact: true }).click();
+  await expect(notice).not.toBeVisible();
+});
+
 test('Snackbar announces without taking focus, supports actions and close reasons', async ({ page }) => {
   await page.goto('/essentials');
 
@@ -84,6 +129,8 @@ test('Snackbar inherits root/ancestor tokens and yields to ordinary classes on e
   await expect(notice).toHaveCSS('padding-inline-start', '12px');
   await expect(notice).toHaveCSS('font-size', '18px');
   await expect(notice).toHaveCSS('line-height', '28px');
+  await expect(message).toHaveCSS('font-size', '18px');
+  await expect(message).toHaveCSS('line-height', '28px');
   await expect(notice).toHaveCSS('color', 'rgb(230, 240, 250)');
   await expect(notice).toHaveCSS('background-color', 'rgb(30, 40, 50)');
   await expect(message).toHaveCSS('padding-block-start', '10px');
