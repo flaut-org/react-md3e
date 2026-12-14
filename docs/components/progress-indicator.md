@@ -137,14 +137,29 @@ for these moving edges, and generic spatial spring overrides cannot reverse the 
 This requires browser support for CSS registered custom properties and mask compositing; browser
 regressions cover Chromium. The declarations belong only to the ProgressIndicator CSS entry.
 
-Circular indeterminate progress combines
-a 1568ms continuous outer turn, a 5332ms inner winding with eight 135-degree fast spatial spring
-steps, and a synchronized 1333ms spring-driven arc expansion/contraction. Both flat and wavy
-circular appearances inherit the motion scheme. Linear indeterminate choreography is fixed in both
-schemes. The 1s wave phase remains a continuous texture movement;
-it is separate from the spring-driven winding and sweep.
-These finite frame sequences and dash timings are web adaptations, not an exact port of AndroidX's
-native draw/physics implementation or a claim of pixel-perfect Figma equivalence.
+Circular indeterminate progress follows the supplied m3e reference with two distinct choreographies:
+
+- **Flat:** no remaining track is painted (the track slot stays mounted). A 1568.235ms linear carrier
+  turn combines with eight 135-degree winding steps over 5332ms. The arc grows from 10 to 280 degrees
+  and contracts over 1333ms. Winding and both endpoints share `cubic-bezier(0.4, 0, 0.2, 1)`.
+  During growth the relative tail retreats 135 degrees while winding advances 135 degrees; during
+  contraction the opposite endpoint catches up. The carrier keeps both endpoints moving clockwise,
+  including every half-cycle and full-cycle boundary. A single normalized dashed SVG path replaces
+  the reference's two clipped halves, preserving the public circle/orbit slots and avoiding extra DOM.
+- **Wavy:** the orbit turns every 1575ms (90 degrees in its first 10%, then another 270 degrees).
+  Sweep holds minimum, grows, holds maximum and shrinks in four equal stages (6300ms total).
+  Growth/shrink use smoothstep, represented by `cubic-bezier(1/3, 0, 2/3, 1)`.
+  Minimum/maximum sweep are 18 degrees plus / 280 degrees minus twice the stroke's angular size;
+  our existing nominal centerline radius converts these to normalized dash coordinates. The remainder
+  track follows that same sweep with the existing scaled 4px gaps. The independent 1s wave phase
+  remains a continuous texture movement.
+
+These continuous reference choreographies deliberately use fixed monotonic curves in both motion
+schemes, not generic overshooting theme springs. Finite determinate value changes still use theme
+springs. Geometry, wave interpolation and single-path flat drawing are web adaptations, not an exact
+port of native AndroidX drawing/physics or a claim of pixel-perfect Figma equivalence. AndroidX at the
+pinned revision instead uses a shared 6000ms sequence; MUI uses a 1400ms carrier/dash sequence. Neither
+replaces the explicit m3e recording chosen for this correction.
 
 Reduced motion freezes indeterminate activity in a visible partial state and stops wave phases and
 value transitions. It preserves progress semantics and the current determinate value. Forced colors
@@ -152,13 +167,22 @@ use Highlight/GrayText. Standard motionScheme is not a substitute for reduced-mo
 
 ## Sources and checks
 
+Circular motion was rechecked on 2026-12-13 against both supplied 120fps screen recordings and
+the pinned sources below. The flat recording is track-free; the wavy recording has a separate slow
+sweep and remainder track. The original spring-driven shared timeline reversed the flat endpoint
+and reset its dash offset; it is not the reference choreography.
+
+- [MUI CircularProgress source, v7.3.6](https://github.com/mui/material-ui/blob/aa8cf28cb4b32fafd7c398f52dd8fde2a632f8e2/packages/mui-material/src/CircularProgress/CircularProgress.js)
+  and [circular indeterminate documentation](https://mui.com/material-ui/react-progress/#circular-indeterminate):
+  independent CSS rotation and dash motion, 1400ms cycle, no track by default. Used as a comparison,
+  not copied into this implementation.
 - [MUI LinearProgress source](https://github.com/mui/material-ui/blob/5eb2eeeb399f5b4edfee73a77deabdbe8ebef275/packages/mui-material/src/LinearProgress/LinearProgress.js):
   two staggered segments, cycle timing, easing and edge coordinates. Adapted under MIT;
   attribution and the original license ship in the package. No MUI/Emotion runtime is used.
 - [m3e progress indicator reference](https://matraic.github.io/m3e/#/components/progress-indicator.html),
   inspected at [revision 10b8db2](https://github.com/matraic/m3e/blob/10b8db2fcd0686e2b9c6753616194275fa50bdc8/packages/web/src/progress-indicator/CircularProgressIndicatorElement.ts):
   layered outer rotation, staged inner winding and arc choreography. This implementation uses the
-  library's own theme spring curves and CSS/SVG geometry, not m3e's runtime drawing loop.
+  reference's fixed curves and our CSS/SVG geometry, not m3e's runtime drawing loop.
 - [Google Progress indicators](https://m3.material.io/components/progress-indicators/overview) and
   [official Android guidance](https://github.com/material-components/material-components-android/blob/master/docs/components/ProgressIndicator.md).
 - [AndroidX ProgressIndicator.kt](https://github.com/androidx/androidx/blob/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ProgressIndicator.kt)
@@ -171,7 +195,7 @@ use Highlight/GrayText. Standard motionScheme is not a substitute for reduced-mo
 
 Next `/indicators` and `/streaming` and Storybook Components/ProgressIndicator cover all modes,
 controlled state, themes and RTL. Tests cover server HTML with JS disabled, boundaries/custom
-ranges, waveform motion, circular spring winding, reduced motion, forced colors, accessibility,
+ranges, waveform motion, circular endpoint continuity and separate wavy timing, reduced motion, forced colors, accessibility,
 declarations and distribution. Linear regression checks compare both segment edges against 43
 native browser samples from MUI, trace three cycles for backward movement/visible stops and
 resets, and rasterize the actual track masks at multiple widths and overlapping phases.

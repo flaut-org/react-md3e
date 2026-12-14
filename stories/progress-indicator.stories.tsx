@@ -40,6 +40,18 @@ export const Playground: Story = {};
 export const Circular: Story = { args: { type: 'circular' } };
 export const WavyLinear: Story = { args: { appearance: 'wavy' } };
 export const WavyCircular: Story = { args: { type: 'circular', appearance: 'wavy' } };
+export const CircularIndeterminate: Story = {
+  args: { type: 'circular', variant: 'indeterminate', value: null },
+};
+export const WavyCircularIndeterminate: Story = {
+  args: { type: 'circular', appearance: 'wavy', variant: 'indeterminate', value: null },
+};
+export const ThickCircularIndeterminate: Story = {
+  args: { type: 'circular', thickness: 8, variant: 'indeterminate', value: null },
+};
+export const ThickWavyCircularIndeterminate: Story = {
+  args: { type: 'circular', appearance: 'wavy', thickness: 8, variant: 'indeterminate', value: null },
+};
 export const Indeterminate: Story = { args: { variant: 'indeterminate', value: null } };
 export const WavyLinearIndeterminate: Story = {
   args: { type: 'linear', appearance: 'wavy', variant: 'indeterminate', value: null },

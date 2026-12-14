@@ -151,7 +151,12 @@ The library only reads public names and never declares defaults that shadow ance
 The explicit `size` prop supplies its existing inline width/diameter; root slot style remains the
 final inline override. Flat linear heights remain 4/8px and wavy heights 10/14px. Thickness,
 gap/cap geometry, precompiled wave masks and paths, dash normalization, linear pass timing and
-circular winding remain coupled to the existing props/build-time geometry, not generic CSS tokens.
+circular choreography remain coupled to the existing props/build-time geometry, not generic CSS tokens.
+Flat circular unknown progress hides the mounted track slot (including under reduced motion); wavy
+unknown progress retains it. The flat SVG carries continuous rotation, its orbit carries staged
+winding, and its circle carries the synchronized sweep. Wavy uses only orbit rotation and a separate
+slower sweep. Circular unknown motion deliberately ignores theme spring overrides: the selected
+reference uses fixed monotonic easing. Native slot overrides still target those same hosts.
 Reduced motion keeps a visible static partial unknown indicator and current determinate values.
 Forced colors intentionally use Highlight/GrayText instead of the cosmetic color controls.
 Ordinary consumer classes in `app` or unlayered CSS override layered library rules; no hash,

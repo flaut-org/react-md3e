@@ -1,5 +1,13 @@
 # Third-party notices
 
+Circular ProgressIndicator's fixed indeterminate choreography adapts matraic/m3e,
+Copyright (c) 2025–2026 matraic, MIT License (licenses/m3e.txt).
+Source revision: 10b8db2fcd0686e2b9c6753616194275fa50bdc8.
+https://github.com/matraic/m3e/blob/10b8db2fcd0686e2b9c6753616194275fa50bdc8/packages/web/src/progress-indicator/CircularProgressIndicatorElement.ts
+Timing, fixed easing and angular stages are adapted into build-time CSS. Flat uses one normalized
+dashed SVG path instead of clipped half-arcs; wavy uses native CSS interpolation instead of its
+JavaScript animation loop. No Lit or m3e runtime is included.
+
 Toolbar's measurements and color-role mappings reference Google's Material 3 specifications,
 Android Material Components token sets v34.0.0 (revision ca5b9e4ca22b23adc8f50e178f267793ac741ca4)
 and AndroidX FloatingToolbar defaults (revision 1b7fa70578d3045e52d699228a6c9e4d6490cb87),
