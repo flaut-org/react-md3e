@@ -24,6 +24,11 @@ do not invoke callbacks. The linear stop remains mounted even when its CSS state
 Owner state contains normalized type/variant/appearance/color/thickness, supplied size, clamped
 value, actual min/max, fraction, indeterminate, wave and trackVisible. Unknown mode has
 value=undefined and fraction=0; no CSS animation playhead or estimated progress is invented.
+`trackVisible` describes default visibility from the normalized props: false for flat circular
+indeterminate progress, true for other indeterminate configurations, and dependent on the remaining
+range/gap for determinate progress. The root's `trackHidden` class and `data-track-visible` marker
+report that same state. A hidden track stays mounted and its slot callback still runs. Consumer
+CSS/native slot overrides may intentionally change presentation; they are not measured at runtime.
 
 ```tsx
 <ProgressIndicator
@@ -128,7 +133,8 @@ on the existing native hosts; no wrappers or browser-derived React state are add
 The root carries `linear` / `circular`, `determinate` / `indeterminate`, `flat` / `wavy`,
 `thickness4` / `thickness8`, and `colorPrimary` / `colorSecondary` / `colorTertiary` / `colorInherit`.
 It also carries `empty` at a normalized zero value, `complete` at a normalized full value,
-`trackHidden` when the remaining circular track cannot fit its gaps or progress is complete, and
+`trackHidden` for flat circular indeterminate progress, when the remaining circular track cannot
+fit its gaps, or when progress is complete, and
 `waveActive` when a wavy appearance has an enabled wave phase. Unknown progress is neither empty
 nor complete. The svg also carries its mode, appearance, thickness and `waveActive` classes for its
 native drawing rules. Every value is `md3e-ProgressIndicator-<key>`. These are render-known states,

@@ -151,6 +151,44 @@ test('[PI-002] flat unknown hides its track and reduced motion keeps both circul
   }
 });
 
+test('[PI-004] circular track visibility metadata and stable classes match the mounted track in normal and reduced motion', async ({
+  page,
+}) => {
+  const indicator = page.getByRole('progressbar', { name: 'Operation progress' });
+  const track = indicator.locator('.md3e-ProgressIndicator-track');
+  const expectTrack = async (visible: boolean) => {
+    await expect(track).toHaveCount(1);
+    await expect(track).toHaveCSS('visibility', visible ? 'visible' : 'hidden');
+    await expect(indicator).toHaveAttribute('data-track-visible', String(visible));
+    expect(await indicator.evaluate((node) => node.classList.contains('md3e-ProgressIndicator-trackHidden'))).toBe(
+      !visible,
+    );
+  };
+
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion });
+
+    for (const appearance of ['flat', 'wavy'] as const) {
+      for (const thickness of [4, 8]) {
+        await page.goto(story(appearance, 'expressive', thickness));
+        await expect(indicator).toHaveAttribute('data-type', 'circular');
+        await expect(indicator).toHaveAttribute('data-appearance', appearance);
+        await expect(indicator).toHaveAttribute('data-thickness', String(thickness));
+        await expect(indicator).toHaveAttribute('data-indeterminate', 'true');
+        await expectTrack(appearance === 'wavy');
+      }
+
+      for (const value of [0, 45, 99, 100]) {
+        await page.goto(story(appearance, 'expressive', 4, value));
+        await expect(indicator).toHaveAttribute('data-type', 'circular');
+        await expect(indicator).toHaveAttribute('data-appearance', appearance);
+        await expect(indicator).toHaveAttribute('aria-valuenow', String(value));
+        await expectTrack(value === 0 || value === 45);
+      }
+    }
+  }
+});
+
 test('[PI-003] wavy circular progress keeps its independent four-stage sweep and coupled remaining-track gaps', async ({
   page,
 }, testInfo) => {

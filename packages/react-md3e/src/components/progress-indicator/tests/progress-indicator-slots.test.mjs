@@ -245,7 +245,7 @@ test('PRI-03/04 geometry-specific native slots replace and decorate only their a
       fraction: 0,
       indeterminate: true,
       wave: true,
-      trackVisible: true,
+      trackVisible: type === 'linear',
     });
     assert.match(html, /^<section /);
     assert.match(html, /data-custom-svg=""/);
@@ -271,6 +271,84 @@ test('PRI-03/04 geometry-specific native slots replace and decorate only their a
     },
   });
   assert.equal(calls, 0, 'The second linear pass does not exist in determinate mode.');
+});
+
+test('[PI-004] every mounted slot reports the intended remaining-track visibility in known and unknown modes', () => {
+  const allParts = ['root', 'svg', 'track', 'bar1', 'bar2', 'circle', 'orbit', 'stopIndicator'];
+  const scenarios = [
+    { name: 'inferred unknown', props: {}, visible: { linear: true, flat: false, wavy: true } },
+    {
+      name: 'explicit unknown ignores stale value',
+      props: { variant: 'indeterminate', value: 45 },
+      visible: { linear: true, flat: false, wavy: true },
+    },
+    { name: 'known empty', props: { value: 0 }, visible: { linear: true, flat: true, wavy: true } },
+    { name: 'known partial', props: { value: 45 }, visible: { linear: true, flat: true, wavy: true } },
+    { name: 'known tiny remainder', props: { value: 99 }, visible: { linear: true, flat: false, wavy: false } },
+    { name: 'known complete', props: { value: 100 }, visible: { linear: false, flat: false, wavy: false } },
+  ];
+  const failures = [];
+
+  for (const type of ['linear', 'circular']) {
+    for (const appearance of ['flat', 'wavy']) {
+      for (const thickness of [4, 8]) {
+        for (const scenario of scenarios) {
+          const calls = [];
+          const unknown = scenario.props.value === undefined || scenario.props.variant === 'indeterminate';
+          const parts =
+            type === 'linear'
+              ? ['root', 'svg', 'track', 'bar1', ...(unknown ? ['bar2'] : []), 'stopIndicator']
+              : ['root', 'svg', 'orbit', 'track', 'circle'];
+          const expected = scenario.visible[type === 'linear' ? 'linear' : appearance];
+          const slotProps = Object.fromEntries(
+            allParts.map((part) => [
+              part,
+              (state) => {
+                calls.push({ part, visible: state.trackVisible });
+
+                return { ...(part === 'root' ? { 'aria-label': 'Track visibility' } : {}), id: part };
+              },
+            ]),
+          );
+          const html = render({ type, appearance, thickness, ...scenario.props, slotProps });
+          const root = tagById(html, 'root');
+          const rootClasses = root.match(/class="([^"]+)"/)[1].split(' ');
+          const label = `${type}/${appearance}/${thickness}/${scenario.name}`;
+
+          assert.deepEqual(
+            calls.map(({ part }) => part),
+            parts,
+            `${label} resolves each mounted slot once`,
+          );
+          assert.equal((html.match(/data-md3-progress-track=""/g) ?? []).length, 1, `${label} retains its track host`);
+
+          for (const { part, visible } of calls) {
+            if (visible !== expected) {
+              failures.push({ scenario: label, target: `${part} callback`, expected, actual: visible });
+            }
+          }
+
+          const diagnostic = root.includes('data-track-visible="true"');
+          const classVisible = !rootClasses.includes(progressIndicatorClasses.trackHidden);
+
+          for (const [target, actual] of [
+            ['root diagnostic', diagnostic],
+            ['root class', classVisible],
+          ]) {
+            if (actual !== expected) {
+              failures.push({ scenario: label, target, expected, actual });
+            }
+          }
+        }
+      }
+    }
+  }
+
+  assert.deepEqual(
+    failures,
+    [],
+    'Mounted callbacks, diagnostic and stable class must agree with the visible-track contract.',
+  );
 });
 
 test('PRI-03 geometry markers and SVG geometry remain owned while SVG native styling survives', () => {

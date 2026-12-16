@@ -2446,5 +2446,24 @@
         "title": "[PI-003] wavy circular progress keeps its independent four-stage sweep and coupled remaining-track gaps"
       }
     ]
+  },
+  {
+    "id": "PI-004",
+    "component": "ProgressIndicator",
+    "description": "The default remaining-track visibility is consistently reported by every mounted slot callback, the root diagnostic and trackHidden class. Flat circular unknown progress hides its mounted track; wavy/linear unknown and known boundary states retain their intended visibility.",
+    "source": "docs/slots/progress-indicator.md",
+    "category": "integration",
+    "method": "Source SSR callback matrix for inferred/explicit unknown, both geometries/appearances/thicknesses and known 0/45/99/100; built browser mounted-track CSS, diagnostic and stable-class checks in normal/reduced motion.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/progress-indicator/tests/progress-indicator-slots.test.mjs",
+        "title": "[PI-004] every mounted slot reports the intended remaining-track visibility in known and unknown modes"
+      },
+      {
+        "file": "packages/react-md3e/src/components/progress-indicator/tests/circular-motion.browser.spec.ts",
+        "title": "[PI-004] circular track visibility metadata and stable classes match the mounted track in normal and reduced motion"
+      }
+    ]
   }
 ]
