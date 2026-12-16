@@ -93,6 +93,12 @@ or registered-library slot replacements. There is no Dialog-owned trigger: the c
 attributes, focus and dismissal remain native CSS/behavior inputs, not synchronized public state.
 Compatibility data markers remain but are not library structural selectors.
 
+The backdrop stops intercepting pointer input when controlled `open` becomes false, including
+while its fade and the paper's longer exit are still mounted and when `keepMounted` retains it.
+Base UI's closed-state attribute drives this CSS behavior; opening/starting styles do not disable
+the scrim, and a vetoed close request with `open=true` keeps it interactive. Each nested backdrop
+follows its own dialog state, so closing a child does not release the still-open parent's scrim.
+
 Each nested Dialog renders its own `backdrop` slot with the same public class and token contract,
 above the parent surface and below the child surface. This intentionally adapts Base UI's default
 suppression of nested backdrops to preserve Material modal scrim separation. Outside mouse presses
