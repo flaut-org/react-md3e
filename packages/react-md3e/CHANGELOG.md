@@ -1,5 +1,18 @@
 # @flaut-travel/react-md3e
 
+## 1.0.0-beta.1
+
+### Patch Changes
+
+- 92f1134: Fix circular indeterminate progress animation: synchronize flat arc endpoints with monotonic winding, hide its remaining track, and restore the separate slower wavy choreography. Preserve CSS-only animation, native slots, and static reduced-motion indicators.
+
+  Synchronize track visibility in slot owner state, the root data marker, and the trackHidden class while retaining the mounted track slot.
+
+- 5c2f254: Reset native Snackbar message heading typography and margins so supporting text uses the active BodyMedium scale and short messages retain their intended compact surface.
+- b07bbc7: Stop closed Dialog backdrops intercepting pointer input during the paper's exit animation, preserving native motion and immediate reopening.
+- bb90f32: Render a scrim for each nested Dialog and retain editing focus when an outside close request is vetoed.
+- 56bbb5d: Promote the upcoming release to beta for consumer testing.
+
 ## 1.0.0-alpha.7
 
 ### Minor Changes
