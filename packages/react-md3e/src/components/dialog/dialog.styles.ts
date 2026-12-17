@@ -24,6 +24,7 @@ const backdropStyles = {
   'opacity': 1,
   'transition': `opacity ${motion('effects')}`,
   '&[data-starting-style], &[data-ending-style]': { opacity: 0 },
+  '&[data-closed]': { pointerEvents: 'none' },
   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
 } satisfies StyleObject;
 

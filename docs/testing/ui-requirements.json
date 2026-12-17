@@ -2403,6 +2403,66 @@
     ]
   },
   {
+    "id": "DLG-103",
+    "component": "Dialog",
+    "description": "Accepted Dialog closure releases backdrop hit testing while native paper exit remains active; a raw pointer click immediately reopens the same mounted paper.",
+    "source": "docs/slots/dialog.md#css-customization",
+    "category": "behavioral",
+    "method": "Real Chromium pointer/keyboard input, computed state and hit testing; native animation and connected DOM checks before raw-click reopening where applicable.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/dialog/tests/dialog-backdrop.browser.spec.ts",
+        "title": "[DLG-103] the exiting backdrop permits a raw-click reopen"
+      }
+    ]
+  },
+  {
+    "id": "DLG-104",
+    "component": "Dialog",
+    "description": "Initially and settled closed keepMounted Dialog backdrops release pointer input while reopening preserves field identity and value in normal and reduced motion.",
+    "source": "docs/slots/dialog.md#css-customization",
+    "category": "behavioral",
+    "method": "Real Chromium pointer/keyboard input, computed state and hit testing; native animation and connected DOM checks before raw-click reopening where applicable.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/dialog/tests/dialog-backdrop.browser.spec.ts",
+        "title": "[DLG-104] closed keepMounted backdrop releases input and retains the field"
+      }
+    ]
+  },
+  {
+    "id": "DLG-105",
+    "component": "Dialog",
+    "description": "Closing a nested Dialog releases its parent opener during child exit without exposing application content behind the still-open parent.",
+    "source": "docs/slots/dialog.md#css-customization",
+    "category": "integration",
+    "method": "Real Chromium pointer/keyboard input, computed state and hit testing; native animation and connected DOM checks before raw-click reopening where applicable.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/dialog/tests/dialog-backdrop.browser.spec.ts",
+        "title": "[DLG-105] closing a nested child releases its parent opener but not the application"
+      }
+    ]
+  },
+  {
+    "id": "DLG-106",
+    "component": "Dialog",
+    "description": "Vetoed Dialog dismissal keeps the controlled open backdrop interactive and retains editing focus.",
+    "source": "docs/slots/dialog.md#css-customization",
+    "category": "behavioral",
+    "method": "Real Chromium pointer/keyboard input, computed state and hit testing; native animation and connected DOM checks before raw-click reopening where applicable.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/dialog/tests/dialog-backdrop.browser.spec.ts",
+        "title": "[DLG-106] vetoed Escape and outside requests retain the open scrim and editing focus"
+      }
+    ]
+  },
+  {
     "id": "PI-001",
     "component": "ProgressIndicator",
     "description": "Flat circular unknown progress follows continuous clockwise m3e head/tail trajectories through every sweep, winding and carrier boundary without theme-spring reversal or a dash reset jump.",
