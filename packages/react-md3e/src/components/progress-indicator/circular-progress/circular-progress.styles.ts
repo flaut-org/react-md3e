@@ -1,8 +1,25 @@
 import { css } from '@linaria/core';
-import { motionEasing } from '../../../styles/theme-tokens';
 import { circularWave, waveFrames } from '../progress-geometry';
 import type { StyleObject } from '../../../styles/style-object.types';
 import { progressIndicatorClasses } from '../progress-indicator.classes';
+
+// Fixed reference choreography, not an overshooting finite-transition spring. See the design guide
+// and THIRD_PARTY_NOTICES.md for the pinned m3e source and single-path SVG adaptation.
+const arcEasing = 'cubic-bezier(0.4, 0, 0.2, 1)';
+const sweepEasing = 'cubic-bezier(0.3333333333, 0, 0.6666666667, 1)';
+const flatSweep = `md3-circular-sweep 1333ms ${arcEasing} infinite`;
+const wavySweep = `md3-circular-wavy-sweep 6300ms ${sweepEasing} infinite`;
+const wavyTrack = `md3-circular-wavy-track 6300ms ${sweepEasing} infinite`;
+
+function wavySweepBounds(thickness: 4 | 8) {
+  const radius = 20.4 - (thickness - 4) / 2;
+  const padding = (200 * thickness) / (2 * Math.PI * radius);
+
+  return {
+    '--_progress-circular-min': String(5 + padding),
+    '--_progress-circular-max': String(700 / 9 - padding),
+  } satisfies StyleObject;
+}
 
 type CircularWaveSelector =
   `&.${typeof progressIndicatorClasses.wavy}.${typeof progressIndicatorClasses.thickness4 | typeof progressIndicatorClasses.thickness8}.${typeof progressIndicatorClasses.waveActive}${'' | `.${typeof progressIndicatorClasses.indeterminate}`} .${typeof progressIndicatorClasses.circle}`;
@@ -10,20 +27,15 @@ type CircularWaveStyles = Record<CircularWaveSelector, { d: string; animation: s
 
 const waves = Object.fromEntries<CircularWaveStyles[keyof CircularWaveStyles]>(
   ([4, 8] as const).flatMap((thickness) => {
-    const name = `md3-circular-wave-${thickness}`;
-    const path = (phase: number) => circularWave(thickness, phase);
+    const selector = `&.${progressIndicatorClasses.wavy}.${progressIndicatorClasses[thickness === 8 ? 'thickness8' : 'thickness4']}.${progressIndicatorClasses.waveActive}`;
+    const d = `path("${circularWave(thickness, 0)}")`;
+    const animation = `md3-circular-wave-${thickness} 1s linear infinite`;
 
     return [
+      [`${selector} .${progressIndicatorClasses.circle}`, { d, animation } satisfies StyleObject],
       [
-        `&.${progressIndicatorClasses.wavy}.${progressIndicatorClasses[thickness === 8 ? 'thickness8' : 'thickness4']}.${progressIndicatorClasses.waveActive} .${progressIndicatorClasses.circle}`,
-        { d: `path("${path(0)}")`, animation: `${name} 1s linear infinite` } satisfies StyleObject,
-      ],
-      [
-        `&.${progressIndicatorClasses.wavy}.${progressIndicatorClasses[thickness === 8 ? 'thickness8' : 'thickness4']}.${progressIndicatorClasses.waveActive}.${progressIndicatorClasses.indeterminate} .${progressIndicatorClasses.circle}`,
-        {
-          d: `path("${path(0)}")`,
-          animation: `${name} 1s linear infinite, md3-circular-sweep 1333ms ${motionEasing('spatial', 'default')} infinite`,
-        } satisfies StyleObject,
+        `${selector}.${progressIndicatorClasses.indeterminate} .${progressIndicatorClasses.circle}`,
+        { d, animation: `${animation}, ${wavySweep}` } satisfies StyleObject,
       ],
     ];
   }),
@@ -39,6 +51,7 @@ const orbitFrames = Object.fromEntries(
 ) as Record<`${number}%`, { transform: string }>;
 const root = {
   ...waveKeyframes,
+  ...wavySweepBounds(4),
   'display': 'block',
   'inlineSize': '100%',
   'blockSize': '100%',
@@ -47,41 +60,77 @@ const root = {
   'fill': 'none',
   'strokeWidth': 'var(--_progress-thickness)',
   'strokeLinecap': 'round',
-  [`&.${progressIndicatorClasses.indeterminate}` as const]: { animation: 'md3-circular-turn 1568ms linear infinite' },
-  [`&.${progressIndicatorClasses.indeterminate} .${progressIndicatorClasses.circle}` as const]: {
-    strokeDasharray: '25 75',
-    strokeDashoffset: '0',
-    animation: `md3-circular-sweep 1333ms ${motionEasing('spatial', 'default')} infinite`,
+  [`&.${progressIndicatorClasses.thickness8}` as const]: {
+    ...wavySweepBounds(8),
   },
-  [`&.${progressIndicatorClasses.indeterminate} .${progressIndicatorClasses.track}` as const]: {
-    strokeDasharray: 'max(0, calc(75 - 2 * var(--_progress-gap))) 100',
-    strokeDashoffset: 'calc(-25 - var(--_progress-gap))',
-    animation: `md3-circular-track 1333ms ${motionEasing('spatial', 'default')} infinite`,
+  [`&.${progressIndicatorClasses.indeterminate} :is(.${progressIndicatorClasses.circle}, .${progressIndicatorClasses.track})` as const]:
+    { transition: 'none' },
+  [`&.${progressIndicatorClasses.flat}.${progressIndicatorClasses.indeterminate}` as const]: {
+    animation: `md3-circular-turn ${(1333 * 360) / 306}ms linear infinite`,
+    [`& .${progressIndicatorClasses.circle}` as const]: {
+      strokeDasharray: `${100 / 36} ${100 - 100 / 36}`,
+      strokeDashoffset: String(100 / 72),
+      animation: flatSweep,
+    },
+    [`& .${progressIndicatorClasses.track}` as const]: { visibility: 'hidden' },
+    [`& .${progressIndicatorClasses.orbit}` as const]: {
+      animation: `md3-circular-orbit 5332ms ${arcEasing} infinite`,
+    },
   },
   [`& .${progressIndicatorClasses.orbit}` as const]: { transformOrigin: 'center', transformBox: 'view-box' },
-  [`&.${progressIndicatorClasses.indeterminate} .${progressIndicatorClasses.orbit}` as const]: {
-    animation: `md3-circular-orbit 5332ms ${motionEasing('spatial')} infinite`,
+  [`&.${progressIndicatorClasses.wavy}.${progressIndicatorClasses.indeterminate}` as const]: {
+    [`& .${progressIndicatorClasses.circle}` as const]: {
+      strokeDasharray: 'var(--_progress-circular-min) 100',
+      strokeDashoffset: 0,
+      animation: wavySweep,
+    },
+    [`& .${progressIndicatorClasses.track}` as const]: {
+      strokeDasharray: 'max(0, calc(100 - var(--_progress-circular-min) - 2 * var(--_progress-gap))) 100',
+      strokeDashoffset: 'calc(-1 * (var(--_progress-circular-min) + var(--_progress-gap)))',
+      animation: wavyTrack,
+    },
+    [`& .${progressIndicatorClasses.orbit}` as const]: { animation: 'md3-circular-wavy-turn 1575ms linear infinite' },
   },
   '@keyframes md3-circular-orbit': orbitFrames,
-  '@keyframes md3-circular-track': {
-    '0%': {
-      strokeDasharray: 'max(0, calc(95 - 2 * var(--_progress-gap))) 100',
-      strokeDashoffset: 'calc(-5 - var(--_progress-gap))',
-    },
-    '50%': {
-      strokeDasharray: 'max(0, calc(25 - 2 * var(--_progress-gap))) 100',
-      strokeDashoffset: 'calc(-95 - var(--_progress-gap))',
-    },
-    '100%': {
-      strokeDasharray: 'max(0, calc(95 - 2 * var(--_progress-gap))) 100',
-      strokeDashoffset: 'calc(-5 - var(--_progress-gap))',
-    },
-  },
   '@keyframes md3-circular-turn': { to: { transform: 'rotate(360deg)' } },
   '@keyframes md3-circular-sweep': {
-    '0%': { strokeDasharray: '5 95', strokeDashoffset: '0' },
-    '100%': { strokeDasharray: '5 95', strokeDashoffset: '0' },
-    '50%': { strokeDasharray: '75 25', strokeDashoffset: '-20' },
+    '0%': { strokeDasharray: `${100 / 36} ${100 - 100 / 36}`, strokeDashoffset: String(100 / 72) },
+    '100%': { strokeDasharray: `${100 / 36} ${100 - 100 / 36}`, strokeDashoffset: String(100 / 72) },
+    '50%': { strokeDasharray: `${700 / 9} ${200 / 9}`, strokeDashoffset: String(350 / 9) },
+  },
+  '@keyframes md3-circular-wavy-turn': {
+    '0%': { transform: 'rotate(0deg)' },
+    '10%': { transform: 'rotate(90deg)' },
+    '100%': { transform: 'rotate(360deg)' },
+  },
+  '@keyframes md3-circular-wavy-sweep': {
+    '0%': { strokeDasharray: 'var(--_progress-circular-min) 100' },
+    '25%': { strokeDasharray: 'var(--_progress-circular-min) 100' },
+    '50%': { strokeDasharray: 'var(--_progress-circular-max) 100' },
+    '75%': { strokeDasharray: 'var(--_progress-circular-max) 100' },
+    '100%': { strokeDasharray: 'var(--_progress-circular-min) 100' },
+  },
+  '@keyframes md3-circular-wavy-track': {
+    '0%': {
+      strokeDasharray: 'max(0, calc(100 - var(--_progress-circular-min) - 2 * var(--_progress-gap))) 100',
+      strokeDashoffset: 'calc(-1 * (var(--_progress-circular-min) + var(--_progress-gap)))',
+    },
+    '25%': {
+      strokeDasharray: 'max(0, calc(100 - var(--_progress-circular-min) - 2 * var(--_progress-gap))) 100',
+      strokeDashoffset: 'calc(-1 * (var(--_progress-circular-min) + var(--_progress-gap)))',
+    },
+    '100%': {
+      strokeDasharray: 'max(0, calc(100 - var(--_progress-circular-min) - 2 * var(--_progress-gap))) 100',
+      strokeDashoffset: 'calc(-1 * (var(--_progress-circular-min) + var(--_progress-gap)))',
+    },
+    '50%': {
+      strokeDasharray: 'max(0, calc(100 - var(--_progress-circular-max) - 2 * var(--_progress-gap))) 100',
+      strokeDashoffset: 'calc(-1 * (var(--_progress-circular-max) + var(--_progress-gap)))',
+    },
+    '75%': {
+      strokeDasharray: 'max(0, calc(100 - var(--_progress-circular-max) - 2 * var(--_progress-gap))) 100',
+      strokeDashoffset: 'calc(-1 * (var(--_progress-circular-max) + var(--_progress-gap)))',
+    },
   },
   '@supports (d: path("M0 0L1 1"))': waves,
 } satisfies StyleObject;

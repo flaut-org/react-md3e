@@ -151,8 +151,10 @@ selects already-computed CSS values without generating rules or solving springs 
 LoadingIndicator uses its own video-calibrated monotonic winding/morph curve and fixed stage
 intervals. Both motion schemes keep this continuous choreography forward-only; generic overshooting
 spring tokens must not reverse the angle. See [LoadingIndicator](components/loading-indicator.md).
-Circular indeterminate ProgressIndicator uses fast spatial for its inner winding and default spatial
-for arc sweeps. Linear indeterminate progress instead uses two monotonic passes with a 2100ms cycle
+Circular indeterminate ProgressIndicator uses the selected m3e reference's fixed monotonic
+choreography, not theme springs: synchronized flat winding/sweeps and a separate slower wavy sweep.
+See [ProgressIndicator](components/progress-indicator.md).
+Linear indeterminate progress instead uses two monotonic passes with a 2100ms cycle
 and 1150ms stagger, following MUI's choreography. Segment edges reset offscreen; generic theme
 springs and determinate value transitions must not move them backward. CSS registered percentage
 variables animate their edges and keep the remaining track's transparent gaps in sync, including

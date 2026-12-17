@@ -103,8 +103,10 @@ changing the package. Treat the user's current instructions as the source of tas
   use colorScheme="inherit", while system intentionally resets to OS choice. Keep the bootstrap
   free of runtime styling and never introduce a mandatory client theme context. See docs/theming.md.
 - Finite transitions use the shared --md-sys-motion-spring-* tokens. Generate standard/expressive
-  curves in create-motion.ts at build/server time, never in UI code. Honor prefers-reduced-motion;
-  circular progress indicator windup and sweeps also use these curves. Linear indeterminate
+  curves in create-motion.ts at build/server time, never in UI code. Honor prefers-reduced-motion.
+  Circular indeterminate ProgressIndicator owns the selected m3e reference's fixed monotonic
+  winding/sweep choreography in both motion schemes; do not apply overshooting theme springs.
+  Determinate progress value transitions retain the shared spring tokens. Linear indeterminate
   progress owns two monotonic staggered passes; do not apply overshooting springs to their edges.
   LoadingIndicator owns a fixed,
   video-calibrated monotonic choreography; do not apply overshooting theme springs to its rotation.

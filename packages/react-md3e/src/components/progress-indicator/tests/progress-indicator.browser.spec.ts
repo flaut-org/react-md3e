@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { createTheme } from '@flaut-travel/react-md3e/theme';
 import linearReference from './linear-motion.reference.json' with { type: 'json' };
 
 test('flat/wavy linear and circular indicators expose real values and their MD3 dimensions in server HTML', async ({
@@ -164,50 +163,6 @@ test('linear fill stays proportional at different widths and keeps the physical 
     expect(active.width / frame.width).toBeCloseTo(0.35, 2);
     expect(track.x - active.x - active.width).toBeCloseTo(4, 1);
   }
-});
-
-test('indeterminate circular indicators wind up and rebound independently of continuous rotation', async ({ page }) => {
-  await page.goto('/indicators');
-
-  for (const appearance of ['flat', 'wavy']) {
-    const orbit = page.getByTestId(`${appearance}-circular-indeterminate`).locator('[data-md3-progress-orbit]');
-    const sample = async (easing: string) =>
-      orbit.evaluate((node, nextEasing) => {
-        node
-          .closest<HTMLElement>('[data-testid="indicator-theme"]')!
-          .style.setProperty('--md-sys-motion-spring-fast-spatial-easing', nextEasing);
-
-        const animation = node.getAnimations()[0]!;
-        const step = Number(animation.effect!.getTiming().duration) / 8;
-
-        animation.pause();
-
-        return [0.4, 0.9, 1].map((fraction) => {
-          animation.currentTime = step * fraction;
-
-          const matrix = new DOMMatrix(getComputedStyle(node).transform);
-
-          return (Math.atan2(matrix.b, matrix.a) * 180) / Math.PI;
-        });
-      }, easing);
-    const expressive = await sample(createTheme({ motionScheme: 'expressive' }).motion.fast.spatial.easing);
-    const standard = await sample(createTheme({ motionScheme: 'standard' }).motion.fast.spatial.easing);
-
-    expect(expressive[2]).toBeCloseTo(135, 1);
-    expect(expressive[0]).toBeGreaterThan(140);
-    expect(Math.abs(expressive[1]! - 135)).toBeLessThan(1);
-    expect(standard[0]).toBeLessThan(135);
-  }
-
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-
-  expect(
-    await page
-      .getByTestId('wavy-circular-indeterminate')
-      .evaluate(
-        (node) => node.getAnimations({ subtree: true }).filter((animation) => animation.playState === 'running').length,
-      ),
-  ).toBe(0);
 });
 
 test('flat and wavy indeterminate segment edges follow the native MUI reference timeline', async ({ page }) => {

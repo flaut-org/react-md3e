@@ -24,6 +24,11 @@ do not invoke callbacks. The linear stop remains mounted even when its CSS state
 Owner state contains normalized type/variant/appearance/color/thickness, supplied size, clamped
 value, actual min/max, fraction, indeterminate, wave and trackVisible. Unknown mode has
 value=undefined and fraction=0; no CSS animation playhead or estimated progress is invented.
+`trackVisible` describes default visibility from the normalized props: false for flat circular
+indeterminate progress, true for other indeterminate configurations, and dependent on the remaining
+range/gap for determinate progress. The root's `trackHidden` class and `data-track-visible` marker
+report that same state. A hidden track stays mounted and its slot callback still runs. Consumer
+CSS/native slot overrides may intentionally change presentation; they are not measured at runtime.
 
 ```tsx
 <ProgressIndicator
@@ -128,7 +133,8 @@ on the existing native hosts; no wrappers or browser-derived React state are add
 The root carries `linear` / `circular`, `determinate` / `indeterminate`, `flat` / `wavy`,
 `thickness4` / `thickness8`, and `colorPrimary` / `colorSecondary` / `colorTertiary` / `colorInherit`.
 It also carries `empty` at a normalized zero value, `complete` at a normalized full value,
-`trackHidden` when the remaining circular track cannot fit its gaps or progress is complete, and
+`trackHidden` for flat circular indeterminate progress, when the remaining circular track cannot
+fit its gaps, or when progress is complete, and
 `waveActive` when a wavy appearance has an enabled wave phase. Unknown progress is neither empty
 nor complete. The svg also carries its mode, appearance, thickness and `waveActive` classes for its
 native drawing rules. Every value is `md3e-ProgressIndicator-<key>`. These are render-known states,
@@ -151,7 +157,12 @@ The library only reads public names and never declares defaults that shadow ance
 The explicit `size` prop supplies its existing inline width/diameter; root slot style remains the
 final inline override. Flat linear heights remain 4/8px and wavy heights 10/14px. Thickness,
 gap/cap geometry, precompiled wave masks and paths, dash normalization, linear pass timing and
-circular winding remain coupled to the existing props/build-time geometry, not generic CSS tokens.
+circular choreography remain coupled to the existing props/build-time geometry, not generic CSS tokens.
+Flat circular unknown progress hides the mounted track slot (including under reduced motion); wavy
+unknown progress retains it. The flat SVG carries continuous rotation, its orbit carries staged
+winding, and its circle carries the synchronized sweep. Wavy uses only orbit rotation and a separate
+slower sweep. Circular unknown motion deliberately ignores theme spring overrides: the selected
+reference uses fixed monotonic easing. Native slot overrides still target those same hosts.
 Reduced motion keeps a visible static partial unknown indicator and current determinate values.
 Forced colors intentionally use Highlight/GrayText instead of the cosmetic color controls.
 Ordinary consumer classes in `app` or unlayered CSS override layered library rules; no hash,

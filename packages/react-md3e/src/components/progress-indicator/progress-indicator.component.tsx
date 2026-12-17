@@ -41,10 +41,9 @@ export function ProgressIndicator({
   const state = indicatorState(variant === 'indeterminate' ? null : value, min, max);
   const radius = appearance === 'wavy' ? 20.4 - (thickness - 4) / 2 : 20 - thickness / 2;
   const gap = type === 'circular' ? ((4 + thickness) / (radius * Math.PI * 2)) * 100 : 0;
-  const trackVisible =
-    state.indeterminate ||
-    state.fraction === 0 ||
-    (type === 'linear' ? state.fraction < 1 : state.fraction * 100 + gap * 2 < 100);
+  const trackVisible = state.indeterminate
+    ? type === 'linear' || appearance === 'wavy'
+    : state.fraction === 0 || (type === 'linear' ? state.fraction < 1 : state.fraction * 100 + gap * 2 < 100);
   const variables = { '--_progress': state.fraction * 100, '--_progress-gap': gap } as CSSProperties;
   const ownerState: ProgressIndicatorOwnerState = {
     type,

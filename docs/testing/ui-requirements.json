@@ -2461,5 +2461,69 @@
         "title": "[DLG-106] vetoed Escape and outside requests retain the open scrim and editing focus"
       }
     ]
+  },
+  {
+    "id": "PI-001",
+    "component": "ProgressIndicator",
+    "description": "Flat circular unknown progress follows continuous clockwise m3e head/tail trajectories through every sweep, winding and carrier boundary without theme-spring reversal or a dash reset jump.",
+    "source": "https://github.com/matraic/m3e/blob/10b8db2fcd0686e2b9c6753616194275fa50bdc8/packages/web/src/progress-indicator/CircularProgressIndicatorElement.ts",
+    "category": "motion",
+    "method": "Dense native CSS/SVG endpoint samples over two5332ms winding cycles, independent fixed-bezier endpoint oracle, both motion schemes and hostile spring overrides.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/progress-indicator/tests/circular-motion.browser.spec.ts",
+        "title": "[PI-001] flat circular endpoints follow the continuous m3e reference without spring reversal or wrap jumps"
+      }
+    ]
+  },
+  {
+    "id": "PI-002",
+    "component": "ProgressIndicator",
+    "description": "Flat unknown circular progress has no visible remaining track; determinate progress retains its track, and both appearances remain visible, partial and static under reduced motion without announcing a false percentage.",
+    "source": "docs/components/progress-indicator.md",
+    "category": "accessibility",
+    "method": "Built Storybook native track visibility, actual progress semantics, thin/thick geometry, active-dash range and reduced-motion animation enumeration.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/progress-indicator/tests/circular-motion.browser.spec.ts",
+        "title": "[PI-002] flat unknown hides its track and reduced motion keeps both circular appearances readable"
+      }
+    ]
+  },
+  {
+    "id": "PI-003",
+    "component": "ProgressIndicator",
+    "description": "Wavy circular unknown progress uses its independent6300ms hold-grow-hold-shrink sweep and1575ms clockwise rotation; remaining-track dash ranges stay coupled with two physical gaps at thin and thick strokes.",
+    "source": "https://github.com/matraic/m3e/blob/10b8db2fcd0686e2b9c6753616194275fa50bdc8/packages/web/src/progress-indicator/CircularProgressIndicatorElement.ts",
+    "category": "motion",
+    "method": "Built Storybook native SVG dash/offset and transform samples over two cycles against independent smoothstep/rotation equations, both motion schemes and hostile spring overrides.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/progress-indicator/tests/circular-motion.browser.spec.ts",
+        "title": "[PI-003] wavy circular progress keeps its independent four-stage sweep and coupled remaining-track gaps"
+      }
+    ]
+  },
+  {
+    "id": "PI-004",
+    "component": "ProgressIndicator",
+    "description": "The default remaining-track visibility is consistently reported by every mounted slot callback, the root diagnostic and trackHidden class. Flat circular unknown progress hides its mounted track; wavy/linear unknown and known boundary states retain their intended visibility.",
+    "source": "docs/slots/progress-indicator.md",
+    "category": "integration",
+    "method": "Source SSR callback matrix for inferred/explicit unknown, both geometries/appearances/thicknesses and known 0/45/99/100; built browser mounted-track CSS, diagnostic and stable-class checks in normal/reduced motion.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/progress-indicator/tests/progress-indicator-slots.test.mjs",
+        "title": "[PI-004] every mounted slot reports the intended remaining-track visibility in known and unknown modes"
+      },
+      {
+        "file": "packages/react-md3e/src/components/progress-indicator/tests/circular-motion.browser.spec.ts",
+        "title": "[PI-004] circular track visibility metadata and stable classes match the mounted track in normal and reduced motion"
+      }
+    ]
   }
 ]
