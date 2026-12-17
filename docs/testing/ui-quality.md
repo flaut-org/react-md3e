@@ -351,6 +351,12 @@ Call `stop(testInfo)` to attach JSON; assert that recording was not truncated. S
 elements mounted during recording. `captureFrames` attaches animation-enabled screenshot sequences;
 these are diagnostic samples, not a claim to capture every video frame. Headed review retains video.
 
+For input-driven transitions, `recordMotion(page, selectors, 360, 'pointerdown' | 'keydown')`
+arms a one-shot window capture listener. It samples immediately before that input reaches component
+handlers, then on every rAF through stop. This excludes idle setup from the motion interval without
+trimming recorded frames or relaxing cadence checks. Arm before real input; stopping before the
+event yields empty, inadequate evidence. Post-input stalls still fail the same sampling contract.
+
 Assertions belong to each component's contract. A popup entering or a slider moving is expected;
 an inline calendar doubling its height during a view switch is not. Check intermediate trajectories,
 not a universal rule of zero movement or a generic CLS threshold. Transformed ancestors, rounded

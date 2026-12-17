@@ -2,9 +2,14 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import type { Page, TestInfo } from '@playwright/test';
 
 /** Arm before the action: records real intermediate frames without pausing or finishing animations. */
-export async function recordMotion(page: Page, targets: Record<string, string>, maxFrames = 360) {
+export async function recordMotion(
+  page: Page,
+  targets: Record<string, string>,
+  maxFrames = 360,
+  startOn?: 'pointerdown' | 'keydown',
+) {
   const recorder = await page.evaluateHandle(
-    ({ selectors, limit }) => {
+    ({ selectors, limit, startEvent }) => {
       const identify = (node: EventTarget | null) => {
         if (!(node instanceof Element)) {
           return '';
@@ -109,6 +114,7 @@ export async function recordMotion(page: Page, targets: Record<string, string>, 
       document.addEventListener('focusout', onFocus);
 
       let running = true;
+      let started = false;
       let frameId = 0;
 
       const sample = () => {
@@ -139,13 +145,32 @@ export async function recordMotion(page: Page, targets: Record<string, string>, 
         }
       };
 
-      sample();
+      const start = () => {
+        started = true;
+        sample();
+      };
+
+      if (startEvent) {
+        // Capture pre-change geometry before the input reaches component handlers.
+        // Idle setup is not motion evidence; all samples after input remain mandatory.
+        window.addEventListener(startEvent, start, { capture: true, once: true });
+      } else {
+        start();
+      }
 
       return {
         stop() {
           running = false;
           cancelAnimationFrame(frameId);
-          sample();
+
+          if (startEvent) {
+            window.removeEventListener(startEvent, start, true);
+          }
+
+          if (started) {
+            sample();
+          }
+
           resizeObserver.disconnect();
           shiftObserver.disconnect();
           document.removeEventListener('focusin', onFocus);
@@ -155,7 +180,7 @@ export async function recordMotion(page: Page, targets: Record<string, string>, 
         },
       };
     },
-    { selectors: targets, limit: maxFrames },
+    { selectors: targets, limit: maxFrames, startEvent: startOn },
   );
 
   return {

@@ -68,10 +68,15 @@ for (const scheme of ['expressive', 'standard']) {
 
         await settled(paper);
 
-        const recorder = await recordMotion(page, {
-          paper: `.${dialogClasses.paper}`,
-          backdrop: `.${dialogClasses.backdrop}`,
-        });
+        const recorder = await recordMotion(
+          page,
+          {
+            paper: `.${dialogClasses.paper}`,
+            backdrop: `.${dialogClasses.backdrop}`,
+          },
+          360,
+          dismissal === 'Escape' ? 'keydown' : 'pointerdown',
+        );
 
         if (dismissal === 'Escape') {
           await page.keyboard.press('Escape');
