@@ -64,6 +64,9 @@ export const WavyLinearIndeterminate: Story = {
     },
   },
 };
+export const ThickWavyLinearIndeterminate: Story = {
+  args: { type: 'linear', appearance: 'wavy', thickness: 8, variant: 'indeterminate', value: null },
+};
 export const Thick: Story = { args: { appearance: 'wavy', thickness: 8 } };
 export const RightToLeft: Story = {
   args: {

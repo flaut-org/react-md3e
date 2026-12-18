@@ -154,6 +154,13 @@ The library only reads public names and never declares defaults that shadow ance
 | `size`              | `--md-comp-progress-indicator-size`                | Linear width: 100%. Circular diameter: legacy `--md-progress-size`, then 40px flat / 48px wavy.                                                                  |
 | `stopIndicatorSize` | `--md-comp-progress-indicator-stop-indicator-size` | 4px in both dimensions of the existing linear stop marker, including thick tracks.                                                                               |
 
+Linear wave masks apply to the outer `svg` slot, not to individual SVG rectangles: WebKit can
+compute a CSS image mask on a rectangle without painting it. The `track` slot clips out both
+indeterminate passes and their gaps. The `bar1` and `bar2` slots continue to own their fill and
+geometry. Switching between known and unknown progress replaces the linear graphic and stop
+marker (not the progressbar root), so a moving pass does not interpolate into a measured value.
+No public classes, tokens, host element types or slot props change.
+
 The explicit `size` prop supplies its existing inline width/diameter; root slot style remains the
 final inline override. Flat linear heights remain 4/8px and wavy heights 10/14px. Thickness,
 gap/cap geometry, precompiled wave masks and paths, dash normalization, linear pass timing and
