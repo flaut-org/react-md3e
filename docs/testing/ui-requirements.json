@@ -1261,6 +1261,21 @@
     ]
   },
   {
+    "id": "SHS-004",
+    "component": "BottomSheet/SideSheet",
+    "description": "Accepted swipes animate outward from the released position before a modal sheet disappears, without snapping back or skipping the remaining travel.",
+    "source": "https://base-ui.com/react/components/drawer",
+    "category": "motion",
+    "method": "Drag and hold beyond half the panel, then record actual post-drag positions through dismissal on the bottom and both side edges. Require multiple interior bins, edge attachment, full exit and focus restoration.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/sheet/tests/sheet-contracts.browser.spec.ts",
+        "title": "[SHS-004] accepted swipes slide from the release position to the screen edge"
+      }
+    ]
+  },
+  {
     "id": "LINK-001",
     "component": "Link",
     "description": "Native anchors preserve pointer and keyboard navigation with exactly one activation.",

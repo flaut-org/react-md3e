@@ -42,7 +42,9 @@ const popup = {
   'maxBlockSize': '100dvh',
   'transition': `--md3e-sheet-offset calc(${motionDuration('spatial', 'default')} * var(--drawer-swipe-strength, 1)) ${motionEasing('spatial', 'default')}`,
   '&[hidden]': { display: 'none' },
-  '&[data-swiping]': { transition: 'none', userSelect: 'none' },
+  // Base UI starts dismissal and measures the popup before clearing data-swiping.
+  // Keep the exit transition enabled during that overlap, not just after the next render.
+  '&[data-swiping]:not([data-ending-style])': { transition: 'none', userSelect: 'none' },
   [`&.${bottomSheetClasses.standard}` as const]: {
     'maxInlineSize': '100%',
     'blockSize': 'auto',
