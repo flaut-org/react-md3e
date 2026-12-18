@@ -102,7 +102,8 @@ export function ProgressIndicator({
       'data-track-visible': trackVisible,
     },
     type === 'linear' ? (
-      <LinearProgress ownerState={ownerState} slots={slots} slotProps={slotProps} />
+      // A moving pass has no meaningful starting position for a measured value.
+      <LinearProgress key={ownerState.variant} ownerState={ownerState} slots={slots} slotProps={slotProps} />
     ) : (
       <CircularProgress ownerState={ownerState} slots={slots} slotProps={slotProps} />
     ),

@@ -818,7 +818,11 @@ assert.ok(
     progressCss.includes('md3-linear-second') &&
     progressCss.includes('md3-circular-wave'),
 );
-assert.ok(progressCss.includes('@property --md3e-progress-linear-first-tail') && progressCss.includes('intersect'));
+assert.ok(
+  progressCss.includes('@property --md3e-progress-linear-first-tail') &&
+    progressCss.includes('clip-path:polygon(') &&
+    progressCss.includes('--_linear-track-mask'),
+);
 
 const calendarStyles = new Set();
 const calendarCss = await readCssTree(manifest.exports['./range-calendar/styles.css'], calendarStyles);

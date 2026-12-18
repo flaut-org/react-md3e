@@ -63,6 +63,61 @@ test('controlled values update visible dash ranges and completion without genera
   expect(await page.locator('style').count()).toBe(count);
 });
 
+test('[PI-006] linear waves follow known value transitions but never animate from an unknown position', async ({
+  page,
+}) => {
+  await page.goto('/indicators');
+
+  const indicator = page.getByTestId('controlled-linear');
+  const slider = page.getByLabel('Operation progress', { exact: true });
+  const unknown = page.getByLabel('Unknown duration');
+
+  await indicator.evaluate((node) => {
+    node.style.setProperty('--md-sys-motion-spring-fast-effects-duration', '1s');
+    node.style.setProperty('--md-sys-motion-spring-fast-effects-easing', 'linear');
+  });
+
+  for (const initial of [0, 100]) {
+    await slider.fill(String(initial));
+    await indicator.evaluate((node) => {
+      for (const animation of node.getAnimations({ subtree: true })) {
+        if (animation instanceof CSSTransition) {
+          animation.finish();
+        }
+      }
+    });
+    await slider.fill('40');
+
+    const frame = await indicator.evaluate((node) => {
+      const svg = node.querySelector('svg')!;
+
+      for (const animation of node.getAnimations({ subtree: true })) {
+        animation.pause();
+        animation.currentTime = 500;
+      }
+
+      const active = svg.querySelector('[data-md3-progress-active]')!.getBoundingClientRect();
+
+      return { fraction: active.width / svg.getBoundingClientRect().width, sizes: getComputedStyle(svg).maskSize };
+    });
+
+    const halfway = (initial + 40) / 2;
+
+    expect(frame.fraction).toBeCloseTo(halfway / 100, 3);
+    expect(frame.sizes).toContain(`${100 - halfway}%`);
+  }
+
+  await unknown.check();
+  await expect(indicator).not.toHaveAttribute('aria-valuenow');
+  await unknown.uncheck();
+  await expect(indicator).toHaveAttribute('aria-valuenow', '40');
+  expect(
+    await indicator.evaluate((node) =>
+      node.getAnimations({ subtree: true }).some((animation) => animation instanceof CSSTransition),
+    ),
+  ).toBe(false);
+});
+
 test('wavy paths change phase, circular unknown progress rotates, and RTL reverses linear progress', async ({
   page,
 }) => {
@@ -141,8 +196,8 @@ test('progress is styled after streaming and in the Storybook wavy circular and 
   await expect(wavy).not.toHaveAttribute('aria-valuenow');
   await expect(wavy).toHaveCSS('height', '10px');
   await expect(active).toHaveCount(2);
-  await expect(active.first()).toHaveCSS('mask-image', /data:image\/svg\+xml/);
-  await expect(active.first()).toHaveCSS('animation-play-state', 'running');
+  await expect(wavy.locator('svg')).toHaveCSS('mask-image', /data:image\/svg\+xml/);
+  await expect(wavy.locator('svg')).toHaveCSS('animation-play-state', 'running, running, running');
 });
 
 test('linear fill stays proportional at different widths and keeps the physical track gap', async ({ page }) => {
@@ -308,8 +363,7 @@ test('the remaining track masks both moving segments with physical gaps, includi
           rectangle.setAttribute('width', String(width));
           rectangle.setAttribute('height', '8');
           rectangle.setAttribute('fill', 'white');
-          rectangle.style.maskImage = getComputedStyle(track).maskImage;
-          rectangle.style.maskComposite = getComputedStyle(track).maskComposite;
+          rectangle.style.clipPath = getComputedStyle(track).clipPath;
           clone.appendChild(rectangle);
           canvas.width = width;
           canvas.height = 8;

@@ -2525,5 +2525,35 @@
         "title": "[PI-004] circular track visibility metadata and stable classes match the mounted track in normal and reduced motion"
       }
     ]
+  },
+  {
+    "id": "PI-005",
+    "component": "ProgressIndicator",
+    "description": "Wavy linear active segments paint as waves, not filled rectangles, and leave transparent gaps before the flat track, including in WebKit.",
+    "source": "docs/components/progress-indicator.md#theme-and-motion",
+    "category": "visual",
+    "method": "Sample rendered pixels in Storybook for both thicknesses, known and unknown progress, with normal and reduced motion in the extended browser matrix.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/progress-indicator/tests/linear-wave.quality.spec.ts",
+        "title": "[PI-005] linear progress paints separate wave crests and a clear track gap"
+      }
+    ]
+  },
+  {
+    "id": "PI-006",
+    "component": "ProgressIndicator",
+    "description": "The linear wave tracks measured progress when leaving a suppressed endpoint; switching from unknown to measured never interpolates from a moving pass.",
+    "source": "docs/slots/progress-indicator.md",
+    "category": "motion",
+    "method": "Drive the controlled fixture from 0 and 100 to 40, compare fill and mask extents at halfway and check the mode switch for stale transitions.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/progress-indicator/tests/progress-indicator.browser.spec.ts",
+        "title": "[PI-006] linear waves follow known value transitions but never animate from an unknown position"
+      }
+    ]
   }
 ]

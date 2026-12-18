@@ -129,13 +129,14 @@ The SVG container animates four typed CSS percentage variables declared with sta
 rules. Their `<length-percentage>` syntax and zero-length initial value keep registration valid
 when Webpack/cssnano reduces `0px` to `0`; all animated edge values still use percentages. A
 percentage-only registration with a minified unitless zero is invalid and would animate discretely.
-Both active rectangles inherit their edge positions. Two intersected gradient masks remove
-these intervals plus 4px from the remaining track, preserving transparent gaps even when the
-passes overlap. This uses native browser CSS interpolation and masking; there is no JavaScript
-property registration, frame loop or rule insertion. Determinate x/width transitions are disabled
-for these moving edges, and generic spatial spring overrides cannot reverse the passes.
-This requires browser support for CSS registered custom properties and mask compositing; browser
-regressions cover Chromium. The declarations belong only to the ProgressIndicator CSS entry.
+Both active rectangles inherit their edge positions. The remaining track uses a polygon clip
+excluding the union of the visible intervals plus 4px at each end, even when passes overlap.
+The wave tile and a stationary gradient preserving that track mask the outer SVG together.
+This avoids CSS image masks on SVG rectangles, which WebKit can compute but fail to paint.
+Determinate wave masks follow the same fast effects curve as their fill. These styles use
+native registered CSS properties, not JavaScript registration, a frame loop or rule insertion.
+Determinate x/width transitions are disabled for unknown progress, and generic spatial spring
+overrides cannot reverse the passes. The declarations belong only to the ProgressIndicator CSS entry.
 
 Circular indeterminate progress follows the supplied m3e reference with two distinct choreographies:
 
