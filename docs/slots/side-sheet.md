@@ -150,6 +150,10 @@ reflect resolved native direction after callbacks, not merely the logical anchor
 focus or dragging class is synthesized: native hidden/ARIA, browser focus and Base UI lifecycle/
 gesture states remain CSS inputs. Existing diagnostic attributes remain compatible.
 
+During a modal swipe, the `paper` slot follows the pointer directly. On accepted release it
+transitions from that position to the dismissal edge, even when Base UI briefly reports both
+swiping and ending states. Reduced motion still skips the transition.
+
 ### Tokens and fallbacks
 
 All values below are consumed through CSS `var()` fallbacks, never public inline or descendant

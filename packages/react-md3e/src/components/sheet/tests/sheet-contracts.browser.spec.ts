@@ -150,6 +150,8 @@ async function capture(
       viewport: `[data-testid="viewport-${id}"]`,
     },
     240,
+    // Record entry from the actual press. Immediate reduced-motion exits also need resting samples.
+    opening ? 'pointerdown' : undefined,
   );
 
   await nextFrames(page, 3);
@@ -264,7 +266,7 @@ test('[SHS-001] interrupted modal sheet entry preserves attachment while Escape 
   for (const family of families) {
     const id = `${family}-forwarding`;
     const paper = page.getByTestId(`paper-${id}`);
-    const recorder = await recordMotion(page, { paper: `[data-testid="paper-${id}"]` }, 180);
+    const recorder = await recordMotion(page, { paper: `[data-testid="paper-${id}"]` }, 180, 'pointerdown');
 
     await page.getByRole('button', { name: `Open ${id}`, exact: true }).click();
     await paper.waitFor({ state: 'attached' });
@@ -307,6 +309,7 @@ test('[SHS-003] autofocus preserves genuine interior sheet entry poses without s
         viewport: `[data-testid="viewport-${id}"]`,
       },
       180,
+      'pointerdown',
     );
 
     await nextFrames(page, 3);
@@ -364,5 +367,58 @@ test('[SHS-003] autofocus preserves genuine interior sheet entry poses without s
     await expect(paper).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(paper).not.toBeVisible();
+  }
+});
+
+test('[SHS-004] accepted swipes slide from the release position to the screen edge', async ({ page }, testInfo) => {
+  for (const family of families) {
+    const id = `${family}-default`;
+    const trigger = page.getByRole('button', { name: `Open ${id}`, exact: true });
+    const paper = page.getByTestId(`paper-${id}`);
+
+    await trigger.click();
+    await expect(paper).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+    await expect.poll(() => paper.evaluate((node) => node.getAnimations().length)).toBe(0);
+
+    const box = (await paper.boundingBox())!;
+    const bottom = family === 'bottom';
+    const sign = family === 'left' ? -1 : 1;
+    const extent = bottom ? box.height : box.width;
+    const x = bottom ? box.x + box.width / 2 : box.x + (family === 'left' ? box.width - 24 : 24);
+    const y = box.y + 24;
+
+    // Drag from the handle or side header, leaving substantial visible travel.
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + (bottom ? 0 : sign * extent * 0.65), y + (bottom ? extent * 0.65 : 0), { steps: 16 });
+    await nextFrames(page, 12);
+
+    const held = (await paper.boundingBox())!;
+    const release = bottom ? held.y - box.y : sign * (held.x - box.x);
+
+    expect(release / extent).toBeGreaterThan(0.5);
+    expect(release / extent).toBeLessThan(0.7);
+
+    // Arm only after dragging: pointer movement must not count as exit animation.
+    const recorder = await recordMotion(page, { paper: `[data-testid="paper-${id}"]` });
+
+    await nextFrames(page, 3);
+    await page.mouse.up();
+    await expect(paper).not.toBeVisible();
+
+    const recording = await recorder.stop(testInfo, `${family}-swipe-exit`);
+    const offsets = recording.frames.flatMap(({ elements: { paper: panel } }) => {
+      if (!panel?.rendered || panel.visibility === 'hidden') {
+        return [];
+      }
+
+      return [bottom ? panel.y - box.y : sign * (panel.x - box.x)];
+    });
+
+    expectSpatialConstraints(recording, envelope(family), { tolerancePx: 0.5, maxFrameGapMs: 50, minSamples: 3 });
+    expect(Math.min(...offsets)).toBeGreaterThanOrEqual(release - 0.5);
+    expectInteriorTravel(recording, family);
+    expect(Math.max(...offsets)).toBeGreaterThanOrEqual(extent - 0.5);
+    await expect(trigger).toBeFocused();
   }
 });

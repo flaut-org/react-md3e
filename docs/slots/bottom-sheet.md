@@ -137,6 +137,10 @@ mirrored open class or new state observer. Compatibility data markers remain ava
 not the structural customization API. Close button sizing, hit target, ripple and focus presentation
 remain owned by IconButton; the close icon is the existing decorative SVG.
 
+During a modal swipe, the `paper` slot follows the pointer directly. On accepted release it
+transitions from that position to the dismissal edge, even when Base UI briefly reports both
+swiping and ending states. Reduced motion still skips the transition.
+
 ### Component tokens and scope
 
 Every token is consumed with `var()` at its target; no public default is written inline or on
