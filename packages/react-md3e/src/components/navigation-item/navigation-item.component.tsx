@@ -10,7 +10,7 @@ import { createSlotElement, registerSlotComponent } from '../../internal/slots/r
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { NavigationSelectionContext } from '../navigation/contexts/navigation.context';
 import { NavigationItemContent } from './navigation-item-content/navigation-item-content.component';
-import { moveNavigationFocus } from './navigation-item-focus';
+import { moveNavigationFocus, revealBarDestination } from './navigation-item-focus';
 import { navigationItemClasses } from './navigation-item.classes';
 import { navigationItem } from './navigation-item.styles';
 import type { NavigationItemLinkProps, NavigationItemOwnerState, NavigationItemProps } from './navigation-item.types';
@@ -35,7 +35,8 @@ export function NavigationItem<C extends ElementType = 'button'>({
 }: NavigationItemProps<C> | NavigationItemLinkProps) {
   const selection = useContext(NavigationSelectionContext);
   const active = Boolean(selected ?? (value !== undefined && selection?.value === value));
-  const { ref: rippleRef, handlers } = useRipple(disabled || disableRipple);
+  const { ref: rippleRef, handlers: rippleHandlers } = useRipple(disabled || disableRipple);
+  const handlers = { ...rippleHandlers, onFocus: revealBarDestination };
   const text = label ?? children;
   const link = typeof href === 'string' || component === 'a';
   const ownerState: NavigationItemOwnerState = {

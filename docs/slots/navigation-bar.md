@@ -72,6 +72,9 @@ tokens and stable semantic classes. Import `navigationBarClasses`, `NavigationBa
 `navigationBarTokens` and `NavigationBarTokenKey` from the component's public entry or package root.
 All classes attach to the existing native slots, including replacement components; no wrapper is added.
 
+The `items` slot centers inline destinations when they fit. When they overflow, alignment starts at
+the logical leading edge so both ends remain reachable by scrolling the `root`, including in RTL.
+
 | Key     | Stable class               | Target and purpose                                                                                                  |
 | ------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `root`  | `md3e-NavigationBar-root`  | Actual navigation landmark. Uses the familiar MUI root name; keeps navigation semantics even when replaced.         |

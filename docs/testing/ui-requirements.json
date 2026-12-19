@@ -578,6 +578,40 @@
     ]
   },
   {
+    "id": "NB-001",
+    "component": "NavigationBar",
+    "description": "Inline overflow remains reachable through native scrolling, keyboard focus and pointer input from both logical edges, including at 200% text size.",
+    "source": "https://www.w3.org/TR/css-align-3/#overflow-values",
+    "category": "behavioral",
+    "method": "Measure the bar, targets and labels at native scroll extrema and after real Tab navigation; activate the first and last destinations in both directions in constrained and ordinary containers.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/navigation-bar/tests/navigation-bar-overflow.browser.spec.ts",
+        "title": "[NB-001] overflowing inline destinations remain scrollable, focusable and clickable at both ends"
+      },
+      {
+        "file": "packages/react-md3e/src/components/navigation-bar/tests/navigation-bar-overflow.browser.spec.ts",
+        "title": "[NB-001] reverse Tab reveals the label even when a sliver of its button is visible"
+      }
+    ]
+  },
+  {
+    "id": "NB-002",
+    "component": "NavigationBar",
+    "description": "Fitting inline destinations remain centered and compact stacked destinations divide the available width evenly.",
+    "source": "docs/components/navigation.md#navigationbar",
+    "category": "layout",
+    "method": "Compare target widths and logical edge gaps for three short labels in LTR and RTL on either side of the automatic breakpoint.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/navigation-bar/tests/navigation-bar-overflow.browser.spec.ts",
+        "title": "[NB-002] fitting destinations stay centered inline and divide compact bars equally"
+      }
+    ]
+  },
+  {
     "id": "RIP-001",
     "component": "Button",
     "description": "Pointer ripple grows from its insertion-time geometry at the press origin, remains held, fades after release and inserts no runtime stylesheet.",
