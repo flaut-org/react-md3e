@@ -110,6 +110,12 @@ inline gap is 8px. Compound remove buttons retain distinct targets inside the ch
 spacing when laying out individual Chip instances yourself. Long labels ellipsize inside an explicit
 max-width while preserving their complete accessible text.
 
+Filter chips reserve the leading check's space even without an icon. With fixed content, spacing and
+available width, selecting or clearing a filter never changes the chip's width or rewraps its neighbors.
+The idle label is centered on a plain filter; selection moves the label inside the chip and fades in
+the check. A supplied leading icon cross-fades in place. This web adaptation uses the selected footprint
+for both states, so fewer unselected filters may fit on a row than without the reservation.
+
 The trailing remove control is a compact icon button: its state layer, ripple clip and focus-ring
 surface are **24×24px circles**, centered around the **18×18px** icon. The invisible button/touch
 target keeps its 48px vertical reach; it does not paint a rectangular hover segment. The 8px
@@ -193,7 +199,9 @@ Next fixtures exercise root/subpath imports and passive RSC output before JavaSc
 production bundlers. Package checks validate boundaries, source maps and CSS closures. Vite cases
 compare root/subpath payloads, shared Autocomplete CSS, exclusion of unrelated styles and existing
 bundle budgets. Storybook includes all types, elevation, Expressive shapes, removal and controlled
-exclusive filtering. These checks cover Chromium; other browser engines remain unverified.
+exclusive filtering. These checks cover Chromium. The focused FCW-001 Storybook regression also
+checks centered labels, icon spacing and stable wrapping through selection and deselection in
+Firefox and WebKit, including RTL, custom spacing and reduced motion.
 
 An isolated Vite 7.3.8 production comparison against `efc26351687a` used the same ThemeProvider and
 multiple Autocomplete (Paris/Rome, Paris initially selected), with automatic root imports:

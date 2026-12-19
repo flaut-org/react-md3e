@@ -68,7 +68,7 @@ slot is decorative; interaction belongs to `deleteButton`. This is functional sl
 not a promise of identical MUI DOM. Google's [versioned Material Web chips reference](https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/chip.md)
 and [Chip design document](../components/chip.md) retain the MD3 sources and web adaptations.
 
-No style or default geometry changes were introduced. Passive input stays server-compatible;
+The original slot migration preserved default geometry. Passive input stays server-compatible;
 interactive branches keep client primitives. Static CSS loading is unchanged. Inventory and scoped
 verification artifacts live under `test-results/ui-review/all-slots-2026-12-02/chip/`. Unexecuted
 production integration, full motion matrices, browsers and independent QA remain UNVERIFIED.
@@ -78,7 +78,8 @@ production integration, full motion matrices, browsers and independent QA remain
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. Classes attach to the existing native targets without adding wrappers.
+tokens and stable semantic classes. Classes attach to native slots; internal motion frames are
+not public slots. Target the label by its class rather than assuming it is a direct child of the action.
 Import `chipClasses` / `ChipClassKey` and `chipTokens` / `ChipTokenKey` from `/chip` or the package root.
 
 | Key            | Stable class             | Target and purpose                                                                                                               |
@@ -130,5 +131,10 @@ system colors for perceivable selection/focus/unavailable states. Private leadin
 surface and ripple classes remain internal; projected SVG/avatar-child sizing and live ripple-ink
 presence are the narrow non-public structural predicates retained for consumer content/controllers.
 Use root/ancestor tokens for coupled geometry; arbitrary local slot CSS does not synchronize siblings.
+Filter chips always use the leading-icon start padding (8px by default). Without a supplied icon,
+the check still reserves `iconSize` and `contentGap`. The label and fading check move together, preserving
+their gap and the filter's layout width. The unselected plain label is centered using the resolved
+logical padding and the action's direction, independently of the label text direction. The leading
+frame masks the check during its entrance and exit; the full selected glyph remains visible at rest.
 ChipSet owns inter-chip spacing and must reserve equivalent room if touch targets grow.
 <!-- customization-contract:end -->
