@@ -102,7 +102,7 @@ export function useSwitchDrag(inputRef: RefObject<HTMLInputElement | null>, disa
           !disabled &&
           !event.defaultPrevented &&
           input &&
-          !input.disabled &&
+          !input.matches(':disabled') &&
           !current.target.hasAttribute('data-readonly');
 
         if (current.dragging) {

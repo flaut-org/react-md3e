@@ -30,6 +30,15 @@ events, and dismissal reasons must be specified before implementing a family. Au
 slider migration must preserve the consumer's required behavior even when an old prop name is
 intentionally changed.
 
+## Disabled fieldsets
+
+Checkbox, Switch, Radio, RadioGroup, Slider and Search follow the
+[HTML disabled fieldset rule](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#enabling-and-disabling-form-controls:-the-disabled-attribute).
+After hydration their visible controls, slot state, keyboard and pointer behavior follow changes to
+ancestor fieldsets. The first legend of each fieldset is exempt from that fieldset only; an explicit
+`disabled` still wins. Native validation and submission remain browser-owned. Search also disables
+the portaled editor when its source is disabled, without taking ownership of controlled values.
+
 ## Styling and structure
 
 Component implementation files use `component-name.component.tsx` in an ownership tree. Private

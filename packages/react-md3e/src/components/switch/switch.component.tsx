@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
 import { mergeProps } from '@base-ui/react/merge-props';
+import { useFieldsetDisabled } from '../../internal/hooks/use-fieldset-disabled.hook';
 import { useMergedRefs } from '../../internal/hooks/use-merged-refs.hook';
 import { useRipple } from '../../internal/hooks/use-ripple.hook';
 import { useSwitchDrag } from '../../internal/hooks/use-switch-drag.hook';
@@ -33,7 +34,7 @@ export function Switch({
   slotProps = {},
 }: SwitchProps) {
   const { input } = slotProps;
-  const disabled = disabledProp ?? input?.disabled ?? false;
+  const { disabled, fieldsetRef } = useFieldsetDisabled(disabledProp ?? input?.disabled);
   const readOnly = readOnlyProp ?? input?.readOnly ?? false;
   const required = requiredProp ?? input?.required ?? false;
   const nativeInput = useRef<HTMLInputElement>(null);
@@ -52,6 +53,7 @@ export function Switch({
       disabled={disabled}
       readOnly={readOnly}
       required={required}
+      ref={fieldsetRef}
       name={name ?? input?.name}
       value={value ?? input?.value}
       form={form ?? input?.form}

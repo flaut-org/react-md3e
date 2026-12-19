@@ -2,6 +2,7 @@
 
 import { Radio as BaseRadio } from '@base-ui/react/radio';
 import { mergeProps } from '@base-ui/react/merge-props';
+import { useFieldsetDisabled } from '../../internal/hooks/use-fieldset-disabled.hook';
 import { useRipple } from '../../internal/hooks/use-ripple.hook';
 import { rippleSurface } from '../../internal/ripple/ripple.styles';
 import { selectionControl, selectionRipple } from '../../internal/selection-control/selection-control.styles';
@@ -26,7 +27,7 @@ export function Radio({
   slotProps = {},
 }: RadioProps) {
   const { input } = slotProps;
-  const disabled = disabledProp ?? input?.disabled ?? false;
+  const { disabled, fieldsetRef } = useFieldsetDisabled(disabledProp ?? input?.disabled);
   const readOnly = readOnlyProp ?? input?.readOnly ?? false;
   const required = requiredProp ?? input?.required ?? false;
   const { ref: rippleRef, handlers } = useRipple(disabled || readOnly || disableRipple);
@@ -37,6 +38,7 @@ export function Radio({
       disabled={disabled}
       readOnly={readOnly}
       required={required}
+      ref={fieldsetRef}
       id={input?.id}
       inputRef={mergeSlotRefs(inputRef, input?.ref)}
       className={(state) =>

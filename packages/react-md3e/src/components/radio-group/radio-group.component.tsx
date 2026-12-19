@@ -2,6 +2,8 @@
 
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
+import { useFieldsetDisabled } from '../../internal/hooks/use-fieldset-disabled.hook';
+import { useMergedRefs } from '../../internal/hooks/use-merged-refs.hook';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
@@ -16,13 +18,14 @@ export function RadioGroup({
   onChange,
   name,
   form,
-  disabled = false,
+  disabled: disabledProp,
   readOnly = false,
   required = false,
   row = false,
   slots,
   slotProps,
 }: RadioGroupProps) {
+  const { disabled, fieldsetRef } = useFieldsetDisabled(disabledProp);
   const ownerState: RadioGroupOwnerState = {
     children,
     value,
@@ -41,6 +44,7 @@ export function RadioGroup({
     },
     resolveSlotProps(slotProps?.root, ownerState),
   );
+  const rootRef = useMergedRefs(rootProps.ref, fieldsetRef);
   const { dir } = rootProps;
   const group = (
     <BaseRadioGroup
@@ -52,6 +56,7 @@ export function RadioGroup({
       disabled={disabled}
       readOnly={readOnly}
       required={required}
+      ref={rootRef}
       role="radiogroup"
       data-md3-radio-group=""
       data-row={row}

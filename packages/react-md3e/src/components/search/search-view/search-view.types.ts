@@ -5,6 +5,7 @@ import type { SearchProps, SearchResolvedSlotProps } from '../search.types';
 export interface SearchViewInternalProps extends Pick<
   SearchProps,
   | 'label'
+  | 'disabled'
   | 'placeholder'
   | 'layout'
   | 'viewTrailing'

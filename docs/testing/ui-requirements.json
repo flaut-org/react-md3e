@@ -593,6 +593,51 @@
     ]
   },
   {
+    "id": "FDS-001",
+    "component": "Checkbox, Switch, Radio, RadioGroup, Slider",
+    "description": "Disabled fieldsets block pointer and keyboard changes on visible proxies without disabling first-legend controls and unrelated links.",
+    "source": "docs/component-api.md#disabled-fieldsets",
+    "category": "integration",
+    "method": "Real Tab/Space and coordinate mouse/touch input, native submission, callback logs, ARIA and disabled presentation.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/disabled-fieldsets/tests/disabled-fieldsets.browser.spec.ts",
+        "title": "FDS-001 disabled proxies block pointer, touch and keyboard without disabling links or the first legend"
+      }
+    ]
+  },
+  {
+    "id": "FDS-002",
+    "component": "Selection controls and Slider",
+    "description": "Nested and dynamic fieldsets preserve explicit disabled state, native validation, selection and submitted values.",
+    "source": "docs/component-api.md#disabled-fieldsets",
+    "category": "integration",
+    "method": "Change fieldset state around real user edits and compare callbacks, FormData, validity and native values.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/disabled-fieldsets/tests/disabled-fieldsets.browser.spec.ts",
+        "title": "FDS-002 re-enabling restores normal submission, validation and interaction without losing values"
+      }
+    ]
+  },
+  {
+    "id": "FDS-003",
+    "component": "Search",
+    "description": "The disabled source fieldset prevents opening an editable query or continuing to edit through a portal; controlled values still update.",
+    "source": "docs/component-api.md#disabled-fieldsets",
+    "category": "integration",
+    "method": "Physical activation, typing and dynamic disablement while the expanded input is focused.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/disabled-fieldsets/tests/disabled-fieldsets.browser.spec.ts",
+        "title": "FDS-003 Search inherits source disablement before opening and while the editor is portaled"
+      }
+    ]
+  },
+  {
     "id": "SLA-001",
     "component": "Public component catalog",
     "description": "Every inventoried public UI component publishes explicit own props, slots and slotProps without broad native HTML inheritance.",

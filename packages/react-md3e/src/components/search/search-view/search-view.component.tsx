@@ -36,6 +36,7 @@ const layoutClasses = {
 
 export function SearchView({
   query,
+  disabled,
   label,
   placeholder,
   layout = 'auto',
@@ -193,6 +194,7 @@ export function SearchView({
         },
         <>
           <SearchBar
+            disabled={disabled}
             label={label}
             placeholder={placeholder}
             value={query}
