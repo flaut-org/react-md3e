@@ -25,7 +25,7 @@ const inline = {
   '--_nav-item-bottom': `var(${navigationBarTokens.itemPaddingBlockEnd}, 12px)`,
   '--_nav-item-inset': `var(${navigationBarTokens.itemPaddingInline}, 8px)`,
   '--_nav-active-label': `var(${navigationBarTokens.selectedLabelColor}, ${color('onSecondaryContainer')})`,
-  [`& > .${navigationBarClasses.items}` as const]: { justifyContent: 'center' },
+  [`& > .${navigationBarClasses.items}` as const]: { justifyContent: 'safe center' },
   [`& > .${navigationBarClasses.items} > .${navigationItemClasses.root}` as const]: { flex: '0 1 auto' },
 } satisfies StyleObject;
 const responsive: Readonly<Partial<Record<`@media ${string}`, StyleObject>>> = {

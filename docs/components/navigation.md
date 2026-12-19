@@ -80,9 +80,10 @@ in the relevant native slot; use `slotProps.root` for an item's actual button/li
 The flexible container is 64px high before the safe-area inset. Vertical items use a 56×32px pill,
 24px icons, 4px indicator-to-label gap, labelMedium and 6px top/bottom space. Horizontal items use
 40px pills, 20px inline padding, 4px icon-label gap and 12px top/bottom space. Vertical targets divide
-the available width; horizontal items hug their content and are centered with 8px outer item insets.
-Bar labels stay on one line; native horizontal overflow preserves long authored labels rather than
-silently inserting ellipses. Use short labels and the recommended 3–5 destinations.
+the available width; horizontal items hug their content with 8px outer item insets. They center
+when they fit and align to the logical start when they overflow, so native scrolling and keyboard
+focus can reveal both ends in LTR and RTL. Bar labels stay on one line without ellipses.
+Use short labels and the recommended 3–5 destinations.
 
 The baseline bar is 80px high, with 64×32px pills, 12px top/16px bottom spacing and an onSurface,
 bold selected label. It always uses vertical items. Flexible selected labels use secondary when
