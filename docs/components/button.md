@@ -156,6 +156,10 @@ web loading state, not an implementation of the separate Expressive LoadingIndic
 `href` renders a native anchor with link semantics. `component="a"` is supported, as are custom
 routing links such as `component={Link}` with href. Custom components must forward DOM attributes,
 events and refs. Native button/link props and refs in `slotProps.root` follow the selected component's TypeScript type.
+For non-link actions, an intrinsic `div` or `span` receives button semantics. Custom roots supplied through
+`component` or `slots.root` resolve their actual DOM tag when the forwarded ref attaches during hydration.
+A forwarded `button` keeps native form behavior; other non-link hosts use the same Enter, Space and
+disabled behavior as an intrinsic non-button root. Prefer a native button for pre-hydration interaction.
 Disabled/loading links remove href, expose aria-disabled and leave the tab order. Import
 ButtonLinkProps for the native href shorthand, or ButtonProps<typeof Link> for a routing component.
 

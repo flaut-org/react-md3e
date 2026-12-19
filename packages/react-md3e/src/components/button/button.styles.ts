@@ -58,6 +58,7 @@ const buttonRootStyles = {
   '--_elevation': buttonValue([buttonTokens.elevation], 'none'),
   'position': 'relative',
   'display': 'inline-flex',
+  '&[hidden]:not([hidden="until-found"])': { display: 'none' },
   'alignItems': 'center',
   'justifyContent': 'center',
   'boxSizing': 'border-box',

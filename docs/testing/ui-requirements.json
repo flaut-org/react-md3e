@@ -338,6 +338,21 @@
     ]
   },
   {
+    "id": "BTN-002",
+    "component": "Button/NavigationItem",
+    "description": "Forwarded non-native roots expose button semantics and activate once per Enter or Space. Disabled and loading hosts are unavailable; native form buttons and router links retain native behavior.",
+    "source": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+    "category": "keyboard",
+    "method": "Tab through a production Next.js form and navigation bar, compare forwarded and intrinsic controls, count keyboard activation and submission, exercise disabled and hidden targets and change the host tag without replacing the forwarding component.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/button-hosts/tests/button-hosts.browser.spec.ts",
+        "title": "BTN-002 forwarded and intrinsic hosts preserve button activation, disabled state and native submission"
+      }
+    ]
+  },
+  {
     "id": "DP-016",
     "component": "DatePicker",
     "description": "Rapid open/close/reopen input interrupts a docked popup entry without stale state, focus or value loss. Instant dismissal is permitted by Base UI.",

@@ -1,11 +1,12 @@
 'use client';
 
-import { createElement, useContext } from 'react';
+import { useContext } from 'react';
 import type { ComponentPropsWithRef, ElementType, KeyboardEvent, MouseEvent, ReactElement } from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
+import { useButtonRender } from '../../internal/hooks/use-button-render.hook';
 import { useRipple } from '../../internal/hooks/use-ripple.hook';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
-import { createSlotElement, registerSlotComponent, slotRender } from '../../internal/slots/render-slot-element';
+import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { NavigationSelectionContext } from '../navigation/contexts/navigation.context';
 import { NavigationItemContent } from './navigation-item-content/navigation-item-content.component';
@@ -53,6 +54,7 @@ export function NavigationItem<C extends ElementType = 'button'>({
   };
   const rootProps = resolveSlotProps(slotProps?.root, ownerState);
   const Root = slots?.root ?? component;
+  const buttonRender = useButtonRender(Root, rootProps?.ref);
   const names: readonly unknown[] = [rootProps?.['aria-label'], rootProps?.['aria-labelledby']];
   const named = names.some((name) => typeof name === 'string' && name.trim());
 
@@ -156,11 +158,11 @@ export function NavigationItem<C extends ElementType = 'button'>({
       {...mergedProps}
       {...attributes}
       className={mergedProps.className}
-      role={undefined}
+      role={buttonRender.nativeButton ? undefined : 'button'}
+      aria-disabled={(!buttonRender.nativeButton && disabled) || undefined}
       type="button"
       disabled={disabled}
-      nativeButton={!Root || Root === 'button' || typeof Root !== 'string'}
-      render={slotRender(Root ? createElement(Root) : undefined)}
+      {...buttonRender}
       onClick={(event) => {
         nativeProps.onClick?.(event);
         select(event);

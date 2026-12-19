@@ -52,6 +52,9 @@ Links keep native context menus, Enter activation, downloads and new-tab behavio
 download links and non-self targets do not change current-destination state in the original page.
 Canceled root selection also prevents link navigation. Disabled links have no href and leave the
 Tab order. Disabled buttons use Base UI Button semantics.
+For a non-link destination, a custom `component` or `slots.root` must forward its attributes, events and ref
+to the same DOM node. On hydration, the actual host determines button behavior: a `button` stays native,
+while a forwarded `div` gets the same button role, Enter/Space activation and disabled state as `component="div"`.
 
 Navigation is a named navigation landmark; the current item has `aria-current="page"`. These are
 destinations, without tab/panel, listbox or toggle semantics. Tab visits each enabled item. Rail and
