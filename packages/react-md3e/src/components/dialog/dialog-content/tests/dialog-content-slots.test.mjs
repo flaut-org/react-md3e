@@ -45,6 +45,7 @@ test('DCO-02/04/05 callbacks retain nested content, native decorations and compo
 
           return {
             'id': 'dialog-body',
+            'tabIndex': -1,
             'dir': 'rtl',
             'className': 'consumer-body',
             'style': { maxBlockSize: 300, paddingInline: 20 },
@@ -62,6 +63,7 @@ test('DCO-02/04/05 callbacks retain nested content, native decorations and compo
   assert.equal(states[0].dividers, true);
   assert.match(html, /^<section /);
   assert.match(html, /id="dialog-body"/);
+  assert.match(html, /tabindex="-1"/);
   assert.match(html, /dir="rtl"/);
   assert.match(html, /class="[^"]*consumer-body[^"]*"/);
   assert.notEqual(html.match(/class="([^"]*)"/)?.[1], 'consumer-body');

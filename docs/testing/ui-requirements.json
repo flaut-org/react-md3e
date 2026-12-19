@@ -2658,6 +2658,33 @@
     ]
   },
   {
+    "id": "DLG-107",
+    "component": "DialogContent",
+    "description": "Keyboard users can reach the last paragraph of an overflowing dialog and both actions without moving the title or actions. Short bodies and explicit tabIndex overrides retain their native focus policy.",
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+    "category": "keyboard",
+    "method": "Keyboard-only entry, sequential navigation and native scroll keys, measured scroll and final paragraph bounds, pinned controls, focus restoration and axe checks on the built package.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/dialog/dialog-content/tests/dialog-content-keyboard.browser.spec.ts",
+        "title": "[DLG-107] overflowing dialog text is keyboard scrollable with pinned actions and contained focus"
+      },
+      {
+        "file": "packages/react-md3e/src/components/dialog/dialog-content/tests/dialog-content-keyboard.browser.spec.ts",
+        "title": "[DLG-107] only overflowing paper bodies get a default Tab stop and explicit tabindex wins"
+      },
+      {
+        "file": "packages/react-md3e/src/components/dialog/dialog-content/tests/dialog-content-keyboard.browser.spec.ts",
+        "title": "[DLG-107] full-screen keyboard scrolling keeps the close button and actions visible"
+      },
+      {
+        "file": "packages/react-md3e/src/components/dialog/dialog-content/tests/dialog-content-keyboard.browser.spec.ts",
+        "title": "[DLG-107] a fixed-size body tracks delayed images and changes in child layout"
+      }
+    ]
+  },
+  {
     "id": "PI-001",
     "component": "ProgressIndicator",
     "description": "Flat circular unknown progress follows continuous clockwise m3e head/tail trajectories through every sweep, winding and carrier boundary without theme-spring reversal or a dash reset jump.",

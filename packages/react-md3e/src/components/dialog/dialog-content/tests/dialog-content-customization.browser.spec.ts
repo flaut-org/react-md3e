@@ -50,7 +50,15 @@ for (const fullScreen of [false, true]) {
       }
 
       await expect(content).not.toHaveAttribute('role');
-      await expect(content).not.toHaveAttribute('tabindex');
+
+      if (dividers) {
+        // The divided story supplies long text; only the overflowing body joins the Tab sequence.
+        expect(await content.evaluate((node) => node.scrollHeight > node.clientHeight)).toBe(true);
+        await expect(content).toHaveAttribute('tabindex', '0');
+      } else {
+        await expect(content).not.toHaveAttribute('tabindex');
+      }
+
       await expect(content).toHaveCSS('font-size', '14px');
       await expect(content).toHaveCSS('line-height', '20px');
       await expect(content).toHaveCSS('font-weight', '400');

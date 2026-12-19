@@ -129,6 +129,11 @@ the popup for touch activation where appropriate. initialFocus/finalFocus can ta
 For lengthy outside-scrolling content, explicitly focus a title with tabIndex={-1} or the popup ref
 to keep its beginning visible. Always provide a labeled dismissive action or close icon.
 
+In paper and full-screen dialogs, an overflowing DialogContent joins the Tab sequence after
+initial focus is chosen. Tab to the body and use the browser's scroll keys to read the remaining
+content. Short bodies get no extra Tab stop. An explicit `slotProps.root.tabIndex` on DialogContent
+overrides this behavior; if you opt out, provide another keyboard route through the content.
+
 Escape requests closure unless disabled. Outside presses request closure; a pointer drag beginning
 inside the popup does not count as a backdrop click. The caller can veto either request. Nested
 confirmation dialogs work through Base UI; MD3 recommends them above full-screen task dialogs.

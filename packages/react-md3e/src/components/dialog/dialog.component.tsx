@@ -5,7 +5,9 @@ import { createElement } from 'react';
 import { slotRender } from '../../internal/slots/render-slot-element';
 import { usePortalContainer } from '../../internal/hooks/use-portal-container.hook';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
+import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { observeDialogContent } from './observe-dialog-content';
 import { dialogPortal, dialogBackdrop, dialogViewport, dialogPopup } from './dialog.styles';
 import { dialogClasses } from './dialog.classes';
 import type { DialogOwnerState, DialogProps } from './dialog.types';
@@ -132,6 +134,10 @@ export function Dialog(inProps: DialogProps) {
         >
           <BaseDialog.Popup
             {...paperProps}
+            ref={mergeSlotRefs<HTMLDivElement>(
+              paperProps.ref,
+              scrollMode === 'paper' ? observeDialogContent : undefined,
+            )}
             role={role}
             aria-modal="true"
             initialFocus={initialFocus}

@@ -45,8 +45,11 @@ and React 19 ref cleanup. DialogContent owns its children, `data-md3-dialog-cont
 not remove those selectors. No extra host wrapper is introduced.
 
 The component remains passive and server-compatible: no hooks, context, client directive, theme
-provider or runtime CSS insertion is added. It does not add roles, tab stops, focus management or
-transitions. The owning Dialog controls modal focus, dismissal and surrounding motion; its existing
+provider or runtime CSS insertion is added. It does not add roles or manage focus itself.
+In paper and full-screen mode the owning Dialog adds a Tab stop to the overflowing body after
+initial focus selection. It removes that stop when the body fits, preserving existing keyboard
+focus until the user moves on. An explicit `slotProps.root.tabIndex`
+always takes precedence. In body-scroll mode the viewport scrolls instead. The existing
 body/scroll and divider CSS remains unchanged. Native event callbacks and refs must follow React's
 server/client rules, and function-valued configuration cannot cross an RSC-to-client serialization
 boundary as ordinary data.
