@@ -227,6 +227,101 @@ test('all four arrows traverse multi-action controls in DOM order and Tab leaves
   await expect(page.getByTestId('primary-actions')).toHaveText('0');
 });
 
+test('LIS-002 supplementary inputs stay reachable and retain native editing keys', async ({ page, browserName }) => {
+  const list = page.getByRole('list', { name: 'Editable actions' });
+  const before = page.getByRole('button', { name: 'Toggle note' });
+  const after = page.getByRole('textbox', { name: 'Outside note' });
+  const first = list.getByRole('button', { name: 'Journey' });
+  const note = list.getByRole('textbox', { name: 'Trip note' });
+  const reference = list.getByRole('textbox', { name: 'Reference' });
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
+  const back = `Shift+${tab}`;
+  const edit = async () => {
+    // Tab may select the whole value, whereas arrow navigation focuses without selecting it.
+    await page.keyboard.press('ControlOrMeta+A');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('Home');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.type('x');
+    await page.keyboard.press('End');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.type('y');
+  };
+
+  await page.goto('/lists');
+  await expect(note).toHaveJSProperty('tabIndex', -1);
+  await before.focus();
+  await page.keyboard.press(tab);
+  await expect(first).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(note).toBeFocused();
+  await edit();
+  await expect(note).toBeFocused();
+  await expect(list.locator('[tabindex="0"]')).toHaveCount(1);
+  await page.keyboard.press(tab);
+  await expect(after).toBeFocused();
+  await edit();
+  await expect(note).toHaveValue(await after.inputValue());
+  await page.keyboard.press(back);
+  await expect(first).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(list.getByRole('button', { name: 'Booking' })).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(reference).toBeFocused();
+  await page.keyboard.press(back);
+  await expect(before).toBeFocused();
+  await expect(page.getByTestId('primary-actions')).toHaveText('0');
+
+  await page.reload();
+  await expect(note).toHaveJSProperty('tabIndex', -1);
+  await note.click();
+  await page.keyboard.type('!');
+  await expect(note).toHaveValue(/!/);
+  await page.keyboard.press(back);
+  await expect(before).toBeFocused();
+  await page.keyboard.press(tab);
+  await page.keyboard.press('ArrowDown');
+  await expect(note).toBeFocused();
+  await expect(page.getByTestId('primary-actions')).toHaveText('0');
+
+  await note.evaluate((input) => input.setAttribute('disabled', ''));
+  await first.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(list.getByRole('checkbox')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(list.getByRole('button', { name: 'Options' })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(reference).toBeFocused();
+  await note.evaluate((input) => input.removeAttribute('disabled'));
+  await first.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(note).toBeFocused();
+
+  const skip = page.getByRole('button', { name: 'Skip note' });
+
+  await skip.click();
+  await expect(skip).toHaveAttribute('aria-pressed', 'true');
+  await first.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(list.getByRole('checkbox')).toBeFocused();
+  await skip.click();
+  await expect(skip).toHaveAttribute('aria-pressed', 'false');
+  await first.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(note).toBeFocused();
+  await expect(note).toHaveValue(/!/);
+  await before.click();
+  await expect(note).toHaveCount(0);
+  await first.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(list.getByRole('checkbox')).toBeFocused();
+  await before.click();
+  await expect(note).toHaveJSProperty('tabIndex', -1);
+  await first.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(note).toBeFocused();
+});
+
 test('radio controls retain RadioGroup behavior and never become selectable list options', async ({ page }) => {
   await page.goto('/lists');
 

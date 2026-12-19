@@ -13,14 +13,23 @@ function observeActions(list: HTMLUListElement) {
     return [...list.querySelectorAll<HTMLElement>(`[data-md3-list-item-actions] :is(${selector})`)].filter(
       (element) =>
         element.closest('[data-md3-list]') === list &&
-        !element.matches(':disabled, [aria-disabled="true"], input[tabindex="-1"]') &&
+        !element.matches(':disabled, [aria-disabled="true"]') &&
         !element.closest('[hidden], [inert], [aria-hidden="true"]') &&
+        // Only require a nonnegative tabIndex on entry: we assign -1 to inactive controls ourselves.
         (originals.has(element) || element.tabIndex >= 0) &&
         element.getClientRects().length > 0,
     );
   }
 
-  function synchronize() {
+  function applyTabStops(changes: MutationRecord[], source: MutationObserver) {
+    // Re-evaluate an input when its owner supplies a new tabIndex, even if it
+    // matches the -1 previously assigned by this list.
+    for (const { attributeName, target } of changes) {
+      if (attributeName === 'tabindex' && target instanceof HTMLInputElement) {
+        originals.delete(target);
+      }
+    }
+
     const elements = actions();
     const active = list.ownerDocument.activeElement;
     const entry = elements.find((element) => element === active) ?? elements[0];
@@ -36,6 +45,16 @@ function observeActions(list: HTMLUListElement) {
         element.tabIndex = tabIndex;
       }
     }
+
+    // Discard our synchronous roving writes, not subsequent consumer changes.
+    source.takeRecords();
+  }
+
+  const observer = new MutationObserver(applyTabStops);
+
+  function synchronize() {
+    // Focus can change before the observer has delivered pending updates.
+    applyTabStops(observer.takeRecords(), observer);
   }
 
   function onKeyDown(event: KeyboardEvent) {
@@ -82,8 +101,6 @@ function observeActions(list: HTMLUListElement) {
   function onBlur() {
     queueMicrotask(synchronize);
   }
-
-  const observer = new MutationObserver(synchronize);
 
   observer.observe(list, {
     subtree: true,
