@@ -24,7 +24,7 @@ export interface CollapsibleProps {
   readonly open?: boolean;
   readonly defaultOpen?: boolean;
   readonly onOpenChange?: (open: boolean, event: Event) => void | boolean;
-  /** A native button or a component forwarding native button props and ref. */
+  /** A button, non-native element, or component forwarding DOM props and its root ref. */
   readonly trigger?: ReactElement;
   readonly disabled?: boolean;
   readonly keepMounted?: boolean;

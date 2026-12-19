@@ -20,7 +20,10 @@ three customize existing nodes without introducing additional default DOM wrappe
 
 `slotProps.trigger` decorates the actual optional disclosure button. The existing `trigger`
 ReactElement is its replacement mechanism; there is no competing `slots.trigger`. Supply a native
-button or a component forwarding native button props, children and ref, such as Button. The Base UI
+button, a non-native element such as a span, or a component forwarding props, children and ref to
+its DOM root, such as Button. Non-native triggers receive a button role and Enter/Space activation;
+disabled non-native triggers leave the Tab order and expose `aria-disabled`. Native buttons retain
+their form behavior. Custom roots are identified when the ref attaches. The Base UI
 Trigger remains the interaction primitive; a strict own-prop-only Button receives generated native
 props through its root slot. The supplied element retains its props; class/style/handlers and refs
 compose with trigger decorations, and its ordinary conflicting native props retain their existing
