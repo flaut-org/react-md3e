@@ -981,6 +981,21 @@
     ]
   },
   {
+    "id": "BSK-001",
+    "component": "BottomSheet",
+    "description": "Tapping a still-focused field after native keyboard dismissal requests the keyboard again without losing the current value or dismissing the sheet.",
+    "source": "https://github.com/mui/base-ui/issues/6019",
+    "category": "touch",
+    "method": "Production Next fixture with iPhone touch emulation. Observe a synchronous preventScroll refocus on the active field and continue typing. Actual software keyboard visibility requires a physical device.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/bottom-sheet/tests/bottom-sheet.browser.spec.ts",
+        "title": "[BSK-001] tapping a focused BottomSheet input requests the iOS keyboard again after native dismissal"
+      }
+    ]
+  },
+  {
     "id": "SHS-001",
     "component": "BottomSheet/SideSheet",
     "description": "Modal sheets can travel outward past their viewport edge during spring entry/exit, but cannot detach inward and expose a strip at the anchoring edge, including interrupted entry.",
