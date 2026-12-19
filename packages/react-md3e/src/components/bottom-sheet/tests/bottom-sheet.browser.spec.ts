@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { devices, expect, test } from '@playwright/test';
 import { readCss } from '../../../../tests/browser/css-assets';
 import { bottomSheetClasses } from '../bottom-sheet.classes';
 import { bottomSheetTokens } from '../bottom-sheet.tokens';
@@ -28,6 +28,63 @@ test('BottomSheet traps focus, restores its trigger and retains form state after
   await sheet.getByRole('button', { name: 'Close sheet', exact: true }).click();
   await expect(sheet).not.toBeVisible();
   await expect(page.getByTestId('sheet-reason')).toHaveText('closeButtonClick');
+});
+
+test.describe('BottomSheet virtual keyboard', () => {
+  test.use({
+    hasTouch: true,
+    isMobile: true,
+    userAgent: devices['iPhone 15 Pro Max'].userAgent,
+    viewport: { width: 390, height: 844 },
+  });
+
+  test('[BSK-001] tapping a focused BottomSheet input requests the iOS keyboard again after native dismissal', async ({
+    page,
+  }) => {
+    await page.goto('/essentials');
+    await page.getByRole('button', { name: 'Open passengers', exact: true }).tap();
+
+    const sheet = page.getByRole('dialog', { name: 'Passengers', exact: true });
+    const note = sheet.getByRole('textbox', { name: 'Passenger note' });
+
+    await note.tap();
+    await note.fill('Window');
+    await expect(note).toBeFocused();
+
+    // Playwright has no OS keyboard. A full viewport with the input still focused
+    // models native dismissal. On iOS 27 a blur/focus pair alone cannot reopen it.
+    const activation = await note.evaluateHandle((input) => {
+      const focus = input.focus.bind(input);
+      const result = { refocused: false };
+
+      input.addEventListener(
+        'touchend',
+        (event) => {
+          Object.assign(input, {
+            focus(options?: FocusOptions) {
+              if (event.eventPhase !== Event.NONE && document.activeElement === input && options?.preventScroll) {
+                result.refocused = true;
+              }
+
+              focus(options);
+            },
+          });
+        },
+        { once: true },
+      );
+
+      return result;
+    });
+
+    await note.tap();
+    expect(await activation.evaluate(({ refocused }) => refocused)).toBe(true);
+    await activation.dispose();
+    await expect(note).toBeFocused();
+    await expect(note).toHaveValue('Window');
+    await page.keyboard.press('End');
+    await page.keyboard.insertText(' seat');
+    await expect(note).toHaveValue('Window seat');
+  });
 });
 
 test('BottomSheet composes nested panels and returns focus to the parent without dismissing it', async ({ page }) => {
