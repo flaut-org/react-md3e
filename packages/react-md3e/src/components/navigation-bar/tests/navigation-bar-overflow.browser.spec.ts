@@ -88,20 +88,54 @@ test('[NB-001] overflowing inline destinations remain scrollable, focusable and 
         for (let i = 1; i <= last; i += 1) {
           await page.keyboard.press(tab);
           await expect(buttons.nth(i)).toBeFocused();
+          expectVisible(await measure(bar), i);
         }
 
-        expectVisible(await measure(bar), last);
         await buttons.last().click();
         await expect(buttons.last()).toHaveAttribute('aria-current', 'page');
 
-        // Tab can leave partially visible buttons in place. Check native scroll recovery
-        // independently, without interfering with focus reveal at either end.
+        // Check native scrolling separately from keyboard focus reveal.
         for (let i = 1; i < last; i += 1) {
           await buttons.nth(i).evaluate((item) => item.scrollIntoView({ block: 'nearest', inline: 'center' }));
           expectVisible(await measure(bar), i);
         }
       }
     }
+  }
+});
+
+test('[NB-001] reverse Tab reveals the label even when a sliver of its button is visible', async ({
+  page,
+  browserName,
+}) => {
+  await page.setViewportSize({ width: 600, height: 900 });
+  await page.goto('/navigation/overflow');
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '32px';
+  });
+
+  for (const dir of ['ltr', 'rtl']) {
+    const bar = page.getByRole('navigation', { name: `Five ${dir}` });
+    const buttons = bar.getByRole('button');
+    const second = buttons.nth(1);
+
+    await second.press('Enter');
+    await expect(second).toHaveAttribute('aria-current', 'page');
+
+    // Expose just 4px of the first target, independent of platform font metrics.
+    const firstWidth = (await measure(bar)).items[0]!.target.width;
+
+    await bar.evaluate((nav, left) => nav.scrollTo({ left }), (dir === 'rtl' ? -1 : 1) * (firstWidth - 4));
+
+    const { bar: bounds, items } = await measure(bar);
+    const { target, label } = items[0]!;
+
+    expect(Math.min(target.right, bounds.right) - Math.max(target.left, bounds.left)).toBeGreaterThan(0);
+    expect(label.right <= bounds.left || label.left >= bounds.right).toBe(true);
+    await page.keyboard.press(browserName === 'webkit' ? 'Shift+Alt+Tab' : 'Shift+Tab');
+    await expect(buttons.first()).toBeFocused();
+    expectVisible(await measure(bar), 0);
+    await expect(second).toHaveAttribute('aria-current', 'page');
   }
 });
 

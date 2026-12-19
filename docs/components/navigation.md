@@ -82,7 +82,9 @@ The flexible container is 64px high before the safe-area inset. Vertical items u
 40px pills, 20px inline padding, 4px icon-label gap and 12px top/bottom space. Vertical targets divide
 the available width; horizontal items hug their content with 8px outer item insets. They center
 when they fit and align to the logical start when they overflow, so native scrolling and keyboard
-focus can reveal both ends in LTR and RTL. Bar labels stay on one line without ellipses.
+focus can reveal both ends in LTR and RTL. When a browser leaves a keyboard-focused destination
+partially clipped, NavigationItem scrolls only the bar to reveal it. This does not change selection
+or reposition a target during a pointer press. Bar labels stay on one line without ellipses.
 Use short labels and the recommended 3–5 destinations.
 
 The baseline bar is 80px high, with 64×32px pills, 12px top/16px bottom spacing and an onSurface,

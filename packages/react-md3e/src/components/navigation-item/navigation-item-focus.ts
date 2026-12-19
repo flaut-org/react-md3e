@@ -1,4 +1,27 @@
-import type { KeyboardEvent } from 'react';
+import type { FocusEvent, KeyboardEvent } from 'react';
+
+/** Native Tab can leave an entire label offscreen if even a fraction of the button is visible. */
+export function revealBarDestination(event: FocusEvent<HTMLElement>) {
+  const item = event.currentTarget;
+
+  if (event.target !== item || !item.matches(':focus-visible')) {
+    return;
+  }
+
+  const bar = item.closest<HTMLElement>('[data-md3-navigation]');
+
+  if (bar?.getAttribute('data-md3-navigation') !== 'bar' || bar.scrollWidth <= bar.clientWidth) {
+    return;
+  }
+
+  const bounds = bar.getBoundingClientRect();
+  const target = item.getBoundingClientRect();
+
+  if (target.left < bounds.left || target.right > bounds.right) {
+    // Center a clipped destination, including one wider than the bar. Native limits clamp both ends.
+    bar.scrollBy({ left: (target.left + target.right - bounds.left - bounds.right) / 2, behavior: 'instant' });
+  }
+}
 
 /** Navigation links remain ordinary Tab stops; rail/drawer also support optional arrow movement. */
 export function moveNavigationFocus(event: KeyboardEvent<HTMLElement>) {
