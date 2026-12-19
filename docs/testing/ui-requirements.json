@@ -2403,6 +2403,21 @@
     ]
   },
   {
+    "id": "ACC-021",
+    "component": "Accordion",
+    "description": "Middle panels interpolate both surrounding gutters instead of snapping at the start of expansion or collapse in WebKit.",
+    "source": "docs/slots/accordion.md",
+    "category": "motion",
+    "method": "Measure real adjacent bounds on a controlled three-panel stack in Chromium, Firefox and WebKit; require intermediate gaps and immediate reduced-motion endpoints.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/accordion/tests/accordion-gutters.quality.spec.ts",
+        "title": "[ACC-021] both gutters of a middle accordion interpolate on expansion and collapse"
+      }
+    ]
+  },
+  {
     "id": "SB-101",
     "component": "Snackbar",
     "description": "Supporting text inherits the active BodyMedium and component typography tokens without native heading size, weight or margins; a short default notice retains its 48px surface.",

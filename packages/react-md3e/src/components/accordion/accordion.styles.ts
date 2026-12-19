@@ -5,6 +5,7 @@ import type { StyleObject } from '../../styles/style-object.types';
 import { accordionClasses } from './accordion.classes';
 import { accordionTokens } from './accordion.tokens';
 
+const gutter = '--_md3e-accordion-gutter';
 const shadowStart = '--_md3e-accordion-shadow-start';
 const shadowEnd = '--_md3e-accordion-shadow-end';
 const closedSelf = `&:not(.${accordionClasses.expanded})` as const;
@@ -15,6 +16,10 @@ const shadowMask = `linear-gradient(to right, #000 100vmax, transparent 100vmax,
 const root = {
   ...typography('bodyMedium'),
   ...shadowColors,
+  // WebKit jumps logical margins to their target while the shadow properties transition.
+  // Drive both sides with one typed value so the geometry follows the spatial spring.
+  [`@property ${gutter}` as const]: { syntax: '"<length-percentage>"', inherits: 'false', initialValue: '0px' },
+  [gutter]: '0px',
   [`@property ${shadowStart}` as const]: { syntax: '"<number>"', inherits: 'true', initialValue: '1' },
   [`@property ${shadowEnd}` as const]: { syntax: '"<number>"', inherits: 'true', initialValue: '1' },
   [shadowStart]: '1',
@@ -46,7 +51,8 @@ const root = {
     maskPosition: 'center',
     maskComposite: 'add',
   },
-  'transition': `margin-block var(${accordionTokens.heightTransition}, ${motion('spatial', 'default')}), ${shadowStart} ${motion('effects')}, ${shadowEnd} ${motion('effects')}`,
+  'marginBlock': `var(${gutter})`,
+  'transition': `${gutter} var(${accordionTokens.heightTransition}, ${motion('spatial', 'default')}), ${shadowStart} ${motion('effects')}, ${shadowEnd} ${motion('effects')}`,
   [`&.${accordionClasses.rounded}` as const]: {
     borderRadius: `var(${accordionTokens.shape}, var(--md-sys-shape-corner-medium, 12px))`,
   },
@@ -62,10 +68,10 @@ const root = {
     borderRadius: `var(${accordionTokens.shape}, var(--md-sys-shape-corner-medium, 12px))`,
   },
   [`&.${accordionClasses.expanded}.${accordionClasses.gutters}` as const]: {
-    marginBlock: `var(${accordionTokens.expandedSpacing}, 16px)`,
+    [gutter]: `var(${accordionTokens.expandedSpacing}, 16px)`,
   },
-  [`&.${accordionClasses.expanded}:first-child` as const]: { marginBlockStart: 0 },
-  [`&.${accordionClasses.expanded}:last-child` as const]: { marginBlockEnd: 0 },
+  '&:first-child': { marginBlockStart: 0 },
+  '&:last-child': { marginBlockEnd: 0 },
   [`${closedSelf}:has(+ ${closed})` as const]: { [shadowEnd]: '0' },
   [`${closedSelf} + ${closed}` as const]: { [shadowStart]: '0' },
   '&[data-elevation="1"]': { '--_accordion-elevation': elevationShadow(1) },
