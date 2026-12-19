@@ -1291,6 +1291,21 @@
     ]
   },
   {
+    "id": "SHS-005",
+    "component": "BottomSheet/SideSheet",
+    "description": "Default modal focus enters the sheet without moving its positioning viewport. Only the content scrolls to reveal a distant control, and Escape restores the trigger.",
+    "source": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+    "category": "keyboard",
+    "method": "Record keyboard entry and focus, panel/header/content/scrim geometry and scroll offsets on the bottom and both logical sides; compare initialFocus=false and reduced motion. Tab through overflowing content, then dismiss.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/sheet/tests/sheet-contracts.browser.spec.ts",
+        "title": "[SHS-005] keyboard focus scrolls only the content of bottom, start and end sheets"
+      }
+    ]
+  },
+  {
     "id": "LINK-001",
     "component": "Link",
     "description": "Native anchors preserve pointer and keyboard navigation with exactly one activation.",
