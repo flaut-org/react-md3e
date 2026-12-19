@@ -60,8 +60,11 @@ export function Cabin() {
 
 Always render Radio inside RadioGroup. The group owns checked state and its callback; Radio has no
 independent checked/defaultChecked or onChange. This focused API does not implement standalone MUI
-radio state. Changes report a native DOM Event, not a fabricated React.ChangeEvent. Form reset of
-controlled application state belongs to the consumer's onReset.
+radio state. Changes report a native DOM Event, not a fabricated React.ChangeEvent. An uncanceled
+[native form reset](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form)
+restores the initial uncontrolled `defaultValue` (no selection if omitted), including native checkedness,
+validation and the group's Tab entry, without firing `onChange`. Controlled selection stays with the
+consumer; update `value` in the form's `onReset` to change it.
 
 Label each Radio with a wrapping label, htmlFor with slotProps.input.id, or root-slot naming attributes, and label the group
 separately. Each group is one Tab stop; arrows move focus and select while skipping disabled items,

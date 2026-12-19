@@ -15,8 +15,8 @@ No MUI implementation code was copied.
 Own props are `children`, `value`, `defaultValue`, `onChange`, `name`, `form`, `disabled`, `readOnly`,
 `required`, `row`, `slots` and `slotProps`. Generic HTML props, native `id`, `dir`, ARIA/data attributes,
 `className`, `style`, `ref` and generic DOM events belong in `slotProps.root`. Unlike MUI, native props
-are not inherited or forwarded from the component top level. The selected string/null state and
-native form submission remain owned by Base UI and the existing Radio composition.
+are not inherited or forwarded from the component top level. RadioGroup synchronizes uncontrolled
+selection on native form reset; Base UI and Radio supply the native inputs and keyboard behavior.
 
 ```tsx
 <RadioGroup
@@ -35,9 +35,8 @@ native form submission remain owned by Base UI and the existing Radio compositio
 **supplied configuration**: `children`, `value`, `defaultValue`, `onChange`, `name`, `form`, and normalized
 boolean `row`, `disabled`, `readOnly`, `required`. `value` is the supplied controlled prop (including
 null), and omitted value remains undefined; `defaultValue` is the supplied initial configuration.
-These fields do not claim the current uncontrolled checked value. Base UI's public render state does
-not expose that value, so this component does not mirror selection or reset state just for slot
-callbacks. Use controlled `value` when callback decoration needs the currently selected value.
+These fields do not claim the current uncontrolled checked value. Use controlled `value` when
+callback decoration needs the currently selected value.
 Callbacks resolve once per RadioGroup render before Base UI, allowing callback `dir` to configure the
 DirectionProvider around the actual composite keyboard primitive. No callback/state object leaks to DOM.
 

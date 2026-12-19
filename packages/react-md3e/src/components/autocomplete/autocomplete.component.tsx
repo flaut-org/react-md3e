@@ -4,6 +4,7 @@ import { createElement, useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Combobox } from '@base-ui/react/combobox';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
+import { useFormReset } from '../../internal/hooks/use-form-reset.hook';
 import { useMergedRefs } from '../../internal/hooks/use-merged-refs.hook';
 import { useControlledInputGuard } from '../../internal/hooks/use-controlled-input-guard.hook';
 import { useSelectOnFocus } from '../../internal/hooks/use-select-on-focus.hook';
@@ -95,22 +96,40 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
   const containerRef = useMergedRefs(anchor, undefined);
   const nativeInputRef = useMergedRefs(inputRef, undefined);
   const { anchorRef, host, direction } = usePortalContainer(container);
-  const [internalValue, setInternalValue] = useState<AutocompleteValue<T, Multiple>>(
+  const formInput = useRef<HTMLInputElement>(null);
+  const [initialValue] = useState<AutocompleteValue<T, Multiple>>(
     () => defaultValue ?? ((multiple ? [] : null) as AutocompleteValue<T, Multiple>),
   );
+  const [internalValue, setInternalValue] = useState(initialValue);
   const selected = value === undefined ? internalValue : value;
   const singleSelection = selected == null ? [] : [selected as T];
   const selectedOptions: T[] = multiple ? (selected as T[]) : singleSelection;
   const selectedLabel = !multiple && selectedOptions[0] != null ? getOptionLabel(selectedOptions[0]) : '';
-  const [query, setQuery] = useState(defaultInputValue ?? selectedLabel);
+  const [initialQuery] = useState(defaultInputValue);
+  const [query, setQuery] = useState(initialQuery ?? selectedLabel);
   const [previousLabel, setPreviousLabel] = useState(selectedLabel);
 
-  // Escape clearing owns the query during the popup's closing transition. Keep programmatic
-  // selection changes in sync while preserving independently controlled/default input text.
+  useFormReset(
+    () => formInput.current,
+    () => {
+      if (value === undefined) {
+        setInternalValue(initialValue);
+      }
+
+      if (inputValue === undefined) {
+        const next = value === undefined ? initialValue : value;
+
+        setQuery(initialQuery ?? (!multiple && next != null ? getOptionLabel(next as T) : ''));
+      }
+    },
+  );
+
+  // The adapter owns the editable query so reset also works without a selection change.
+  // Keep programmatic selection changes in sync unless the query has an independent owner.
   if (previousLabel !== selectedLabel) {
     setPreviousLabel(selectedLabel);
 
-    if (clearOnEscape && inputValue === undefined && defaultInputValue === undefined) {
+    if (inputValue === undefined && initialQuery === undefined) {
       setQuery(selectedLabel);
     }
   }
@@ -168,7 +187,8 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
     delete indicatorProps['aria-haspopup'];
   }
 
-  const inputGuard = useControlledInputGuard(inputValue, currentOpen);
+  // A pending popup exit must not overwrite a newer query restored by the native form.
+  const inputGuard = useControlledInputGuard(currentQuery, currentOpen);
   const availableOptions = filterSelectedOptions
     ? options.filter((option) => !selectedOptions.some((entry) => isOptionEqualToValue(option, entry)))
     : options;
@@ -402,8 +422,8 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
         multiple={multiple}
         value={selected as Combobox.Root.Props<T, Multiple>['value']}
         onValueChange={(next, details) => handleSelection(next, details)}
-        inputValue={clearOnEscape ? currentQuery : inputValue}
-        defaultInputValue={defaultInputValue}
+        inputRef={formInput}
+        inputValue={currentQuery}
         onInputValueChange={handleInput}
         itemToStringLabel={getOptionLabel}
         itemToStringValue={getOptionValue ?? ((option) => defaultOptionValue(option, getOptionLabel))}
