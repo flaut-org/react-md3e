@@ -3,9 +3,9 @@
 import { Button as BaseButton } from '@base-ui/react/button';
 import { mergeProps } from '@base-ui/react/merge-props';
 
-import { createElement } from 'react';
 import type { ComponentPropsWithRef, ElementType, MouseEvent, ReactElement } from 'react';
-import { registerSlotComponent, slotRender, createSlotElement } from '../../internal/slots/render-slot-element';
+import { useButtonRender } from '../../internal/hooks/use-button-render.hook';
+import { registerSlotComponent, createSlotElement } from '../../internal/slots/render-slot-element';
 import { ButtonLoadingIndicator } from './button-loading-indicator/button-loading-indicator.component';
 import type { ButtonProps, ButtonLinkProps, ButtonOwnerState, ButtonSize } from './button.types';
 import { buttonClasses } from './button.classes';
@@ -49,6 +49,7 @@ export function Button<C extends ElementType = 'button'>({
   const ownerState: ButtonOwnerState = { variant, size, shape, selected, disabled, loading, fullWidth, disableRipple };
   const rootSlotProps = resolveSlotProps(slotProps?.root, ownerState);
   const rootComponent = slots?.root ?? component;
+  const buttonRender = useButtonRender(rootComponent, rootSlotProps?.ref);
   const { ref: rippleRef, handlers } = useRipple(disabled || loading || disableRipple);
 
   if (variant === 'text' && selected !== undefined) {
@@ -169,10 +170,9 @@ export function Button<C extends ElementType = 'button'>({
     <BaseButton
       {...mergeProps<'button'>(handlers, rootProps)}
       {...attributes}
-      nativeButton={!rootComponent || rootComponent === 'button' || typeof rootComponent !== 'string'}
+      {...buttonRender}
       type={rootProps.type ?? 'button'}
       disabled={unavailable}
-      render={slotRender(rootComponent ? createElement(rootComponent) : undefined)}
     >
       {content}
     </BaseButton>

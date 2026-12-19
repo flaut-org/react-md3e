@@ -75,6 +75,9 @@ Import `buttonClasses` from the component's public entry or the package root.
 `buttonClasses.loadingSpinner` (`md3e-Button-loadingSpinner`) identifies the built-in decorative
 spinner, present only when loading without a custom indicator. It is a styling part, not a new slot.
 
+The root respects the native boolean `hidden` attribute, including forwarded non-button hosts.
+The browser retains control of `hidden="until-found"`; no additional state class or token is needed.
+
 The native root also carries these render-known state classes:
 
 | Keys                                                                       | Condition                                                                  |
