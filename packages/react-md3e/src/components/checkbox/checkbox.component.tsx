@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef, useState } from 'react';
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRipple } from '../../internal/hooks/use-ripple.hook';
@@ -9,6 +10,8 @@ import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { useFormReset } from '../../internal/hooks/use-form-reset.hook';
+import { useMergedRefs } from '../../internal/hooks/use-merged-refs.hook';
 import { SelectionIndicator } from '../selection-indicator/selection-indicator.component';
 import { checkboxClasses } from './checkbox.classes';
 import { checkboxRoot } from './checkbox.styles';
@@ -37,10 +40,25 @@ export function Checkbox({
   const required = requiredProp ?? input?.required ?? false;
   const { ref: rippleRef, handlers } = useRipple(disabled || readOnly || disableRipple);
 
+  const nativeInput = useRef<HTMLInputElement>(null);
+  const mergedInputRef = useMergedRefs(nativeInput, mergeSlotRefs(inputRef, input?.ref));
+  const [initialChecked] = useState(defaultChecked ?? false);
+  const [internalChecked, setInternalChecked] = useState(initialChecked);
+
+  useFormReset(
+    () => nativeInput.current,
+    () => {
+      if (checked === undefined) {
+        setInternalChecked(initialChecked);
+      } else if (nativeInput.current) {
+        nativeInput.current.checked = checked;
+      }
+    },
+  );
+
   return (
     <BaseCheckbox.Root
-      checked={checked}
-      defaultChecked={defaultChecked}
+      checked={checked ?? internalChecked}
       indeterminate={indeterminate}
       disabled={disabled}
       readOnly={readOnly}
@@ -49,7 +67,7 @@ export function Checkbox({
       value={value ?? input?.value}
       form={form ?? input?.form}
       id={input?.id}
-      inputRef={mergeSlotRefs(inputRef, input?.ref)}
+      inputRef={mergedInputRef}
       className={(state) =>
         [
           selectionControl,
@@ -69,6 +87,8 @@ export function Checkbox({
 
         if (details.event.defaultPrevented) {
           details.cancel();
+        } else if (checked === undefined) {
+          setInternalChecked(nextChecked);
         }
       }}
       render={(rootProps, state) => {

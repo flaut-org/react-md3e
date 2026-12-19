@@ -368,6 +368,51 @@
     ]
   },
   {
+    "id": "FR-001",
+    "component": "Checkbox/RadioGroup/Autocomplete",
+    "description": "Uncanceled native reset restores initial uncontrolled defaults, checkedness, indicators, radio keyboard entry, validation and form values without recreating controls or emitting selection changes.",
+    "source": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form",
+    "category": "functional",
+    "method": "Exercise real selection and reset button plus form.reset(); compare native controls, ARIA, Tab entry, chips, callback counts, FormData and actual submission.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/selection-reset/tests/selection-reset.browser.spec.ts",
+        "title": "[FR-001] button and scripted resets restore native and visible selection without changes"
+      }
+    ]
+  },
+  {
+    "id": "FR-002",
+    "component": "Checkbox/RadioGroup/Autocomplete",
+    "description": "Canceled resets preserve edits; successful reset restores disabled and externally associated fields without overriding consumer-controlled values.",
+    "source": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form",
+    "category": "integration",
+    "method": "Prevent reset after the controls subscribe, repeat with disabled controls and inspect checkedness, visible text, chips, successful values and Tab reentry.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/selection-reset/tests/selection-reset.browser.spec.ts",
+        "title": "[FR-002] cancellation, disabled controls and independent controlled owners survive reset"
+      }
+    ]
+  },
+  {
+    "id": "FR-003",
+    "component": "Autocomplete",
+    "description": "Uncontrolled explicit query defaults and initially empty multiple selections return on native reset.",
+    "source": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form",
+    "category": "functional",
+    "method": "Edit through actual options and compare visible text, chip removal and serialized entries before and after reset.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/selection-reset/tests/selection-reset.browser.spec.ts",
+        "title": "[FR-003] reset restores explicit queries and empty multiple selections"
+      }
+    ]
+  },
+  {
     "id": "ACP-001",
     "component": "Autocomplete",
     "description": "Pointer hover on an enabled option shows a state layer without a keyboard focus outline, retains input focus and does not move option bounds or commit a value.",

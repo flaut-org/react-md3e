@@ -44,8 +44,10 @@ export function TravelUpdates() {
 
 Use a wrapping label, htmlFor with slotProps.input.id, or root slot aria-label/aria-labelledby. Labels are consumer composition;
 there is no implicit label text prop. Unchecked and disabled fields are omitted from FormData.
-Indeterminate is a visual/ARIA state independent of checked, which determines submission. Keep
-application reset policy explicit with controlled state and the form's onReset when needed.
+Indeterminate is a visual/ARIA state independent of checked, which determines submission. An
+uncanceled [native form reset](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form)
+restores the initial uncontrolled `defaultChecked` (false if omitted) without firing `onChange`.
+Controlled `checked` and `indeterminate` remain consumer-owned; update them in `onReset` if needed.
 
 The callback uses a native Event from Base UI rather than fabricating a React.ChangeEvent. This is
 an intentional API difference from MUI. Base UI types/event-detail objects are not public props.

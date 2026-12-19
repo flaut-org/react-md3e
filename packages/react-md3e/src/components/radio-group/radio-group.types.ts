@@ -5,7 +5,7 @@ interface RadioGroupElements {
   readonly root: 'div';
 }
 
-/** Supplied configuration; Base UI exclusively owns accepted uncontrolled selection and reset. */
+/** Supplied configuration, not the current uncontrolled selection. */
 export interface RadioGroupOwnerState {
   readonly children: ReactNode;
   readonly value: string | null | undefined;

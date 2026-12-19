@@ -86,6 +86,12 @@ Base UI InputGroup or Chips and a private Combobox input adapter. The adapter le
 validation on the selected-value input: merely typing a matching label is not a valid required
 selection. Multiple values submit repeated native field entries; use FormData.getAll(name).
 
+An uncanceled [native form reset](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form)
+restores the initial uncontrolled `defaultValue` (empty if omitted), visible chips and submitted values.
+An uncontrolled query returns to `defaultInputValue`, otherwise the single selected label or empty text.
+Reset does not synthesize selection or editing callbacks. Controlled `value` and `inputValue` stay
+independently consumer-owned; update them in the form's `onReset` if needed.
+
 When customizing renderInput, spread params and merge InputProps to keep its ref/end adornments:
 
 ```tsx

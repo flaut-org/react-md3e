@@ -1,13 +1,27 @@
 'use client';
 
+import { useLayoutEffect, useRef, useState } from 'react';
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
+import { useFormReset } from '../../internal/hooks/use-form-reset.hook';
+import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
 import { radioGroupClasses } from './radio-group.classes';
 import { radioGroup } from './radio-group.styles';
 import type { RadioGroupOwnerState, RadioGroupProps } from './radio-group.types';
+
+function syncTabStop(group: HTMLDivElement) {
+  const radios = [...group.querySelectorAll<HTMLElement>('[role="radio"]:not([aria-disabled="true"])')].filter(
+    (radio) => radio.closest('[role="radiogroup"]') === group,
+  );
+  const entry = radios.find((radio) => radio.getAttribute('aria-checked') === 'true') ?? radios[0];
+
+  for (const radio of radios) {
+    radio.tabIndex = radio === entry ? 0 : -1;
+  }
+}
 
 export function RadioGroup({
   children,
@@ -42,11 +56,46 @@ export function RadioGroup({
     resolveSlotProps(slotProps?.root, ownerState),
   );
   const { dir } = rootProps;
+  const groupRef = useRef<HTMLDivElement>(null);
+  const [initialValue] = useState(defaultValue ?? null);
+  const [internalValue, setInternalValue] = useState(initialValue);
+  const selected = value === undefined ? internalValue : value;
+  const restoreEntry = useRef(false);
+
+  // The primitive's representative input can be absent when all radios are disabled.
+  const radioSelector = 'input[type="radio"]';
+
+  useFormReset(
+    () => groupRef.current?.querySelector<HTMLInputElement>(radioSelector),
+    () => {
+      if (value === undefined) {
+        restoreEntry.current ||= internalValue !== initialValue;
+        setInternalValue(initialValue);
+      } else {
+        // Native reset restores mount-time checkedness even for React-controlled inputs.
+        for (const input of groupRef.current?.querySelectorAll<HTMLInputElement>(radioSelector) ?? []) {
+          if (input.name === (name ?? '') && input.closest('[role="radiogroup"]') === groupRef.current) {
+            input.checked = input.value === value;
+          }
+        }
+      }
+    },
+  );
+
+  // Base UI retains the last focused index independently of value. Repair the next Tab entry
+  // after reset without remounting the group or stealing focus from the reset button.
+  useLayoutEffect(() => {
+    if (restoreEntry.current && groupRef.current && !disabled) {
+      syncTabStop(groupRef.current);
+      restoreEntry.current = false;
+    }
+  }, [disabled, selected]);
+
   const group = (
     <BaseRadioGroup
       {...rootProps}
-      value={value}
-      defaultValue={defaultValue}
+      value={selected}
+      defaultValue={undefined}
       name={name}
       form={form}
       disabled={disabled}
@@ -62,11 +111,14 @@ export function RadioGroup({
 
         if (details.event.defaultPrevented) {
           details.cancel();
+        } else if (value === undefined) {
+          setInternalValue(next);
         }
       }}
       render={(primitiveProps, state) =>
         createSlotElement(slots?.root ?? 'div', {
           ...primitiveProps,
+          'ref': mergeSlotRefs(groupRef, primitiveProps.ref),
           'role': 'radiogroup',
           'aria-disabled': state.disabled || undefined,
           'aria-readonly': state.readOnly || undefined,
