@@ -1,5 +1,14 @@
 # @flaut-travel/react-md3e
 
+## 1.0.0-beta.2
+
+### Patch Changes
+
+- f2bb046: Fix linear ProgressIndicator painting in WebKit. Wavy fills retain their moving crests and both
+  indeterminate passes leave transparent gaps in the track, without a client-side rendering workaround.
+- d009b42: Fix BottomSheet and SideSheet disappearing immediately after a dismissal swipe. Modal sheets now
+  slide from the release position to the screen edge unless reduced motion is enabled.
+
 ## 1.0.0-beta.1
 
 ### Patch Changes
