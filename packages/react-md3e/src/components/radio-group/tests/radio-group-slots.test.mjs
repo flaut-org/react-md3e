@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { after, test } from 'node:test';
-import { createElement, createRef } from 'react';
+import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { build } from 'vite';
 
@@ -192,23 +192,44 @@ test('RGS-01/06/07 forwarding and registered strict roots retain group decoratio
 
 test('RGS-02/05/06 native refs and direction reach Base UI while change cancellation remains component-owned', () => {
   const calls = [];
-  const rootRef = createRef();
+  const rootRef = (node) => {
+    calls.push(node);
+
+    return () => calls.push('detached');
+  };
   const keyDown = () => calls.push('native-keydown');
-  const component = RadioGroup({
+  const props = {
     defaultValue: 'economy',
     onChange: (event, value) => {
       calls.push(value);
       event.preventDefault();
     },
     slotProps: { root: { 'ref': rootRef, 'onKeyDown': keyDown, 'dir': 'rtl', 'aria-label': 'Cabin' } },
-  });
+  };
+  let component;
+
+  // Inspect props at the primitive boundary, with React providing the hook dispatcher.
+  function Capture() {
+    component = RadioGroup(props);
+
+    return null;
+  }
+
+  renderToStaticMarkup(createElement(Capture));
+
   const group = component.props.children;
   const event = new Event('change', { cancelable: true });
   let cancelled = 0;
 
   assert.equal(component.props.direction, 'rtl');
   assert.equal(group.props.dir, 'rtl');
-  assert.equal(group.props.ref, rootRef);
+
+  const root = { parentElement: null };
+  const detach = group.props.ref(root);
+
+  assert.equal(calls.shift(), root);
+  detach();
+  assert.equal(calls.shift(), 'detached');
   group.props.onKeyDown();
   group.props.onValueChange('business', {
     event,

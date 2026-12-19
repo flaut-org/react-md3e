@@ -3,6 +3,7 @@
 import { createElement, useId, useRef, useState } from 'react';
 import type { CompositionEventHandler, FocusEventHandler, KeyboardEventHandler, PointerEventHandler } from 'react';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
+import { useFieldsetDisabled } from '../../internal/hooks/use-fieldset-disabled.hook';
 import { usePortalContainer } from '../../internal/hooks/use-portal-container.hook';
 import { useMergedRefs } from '../../internal/hooks/use-merged-refs.hook';
 import { useSearchAnchor } from '../../internal/hooks/use-search-anchor.hook';
@@ -35,7 +36,7 @@ export function Search(inProps: SearchProps) {
     layout = 'auto',
     keepMounted = false,
     disableEscapeKeyDown = false,
-    disabled = false,
+    disabled: disabledProp,
     readOnly = false,
     fullWidth = false,
     leading,
@@ -56,6 +57,7 @@ export function Search(inProps: SearchProps) {
     container,
     children,
   } = ownProps;
+  const { disabled, fieldsetRef } = useFieldsetDisabled(disabledProp);
   const generatedId = useId();
   const [localOpen, setLocalOpen] = useState(defaultOpen);
   const isOpen = (open ?? localOpen) && !disabled && !readOnly;
@@ -67,6 +69,7 @@ export function Search(inProps: SearchProps) {
   const resultsRef = useRef<HTMLDivElement>(null);
   const suppressFocusOpen = useRef(false);
   const forwardedInput = useMergedRefs(barInputRef, inputRef);
+  const sourceRef = useMergedRefs(valueRef, fieldsetRef);
   const { query, changeValue } = useSearchValue(value, defaultValue, valueRef, onChange);
   const ownerState: SearchOwnerState = {
     ...ownProps,
@@ -282,7 +285,7 @@ export function Search(inProps: SearchProps) {
       }}
     >
       <span hidden ref={portalAnchor} />
-      <input ref={valueRef} type="hidden" name={name} form={form} value={query} disabled={disabled} />
+      <input ref={sourceRef} type="hidden" name={name} form={form} value={query} disabled={disabled} />
       {createSlotElement(
         slots?.anchor ?? 'div',
         {
@@ -364,6 +367,7 @@ export function Search(inProps: SearchProps) {
         />
         {anchorStyle && (
           <SearchView
+            disabled={disabled}
             query={query}
             label={label}
             placeholder={placeholder}

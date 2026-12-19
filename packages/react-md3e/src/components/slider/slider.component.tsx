@@ -3,6 +3,7 @@
 import { useId, useMemo } from 'react';
 import { Slider as BaseSlider } from '@base-ui/react/slider';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
+import { useFieldsetDisabled } from '../../internal/hooks/use-fieldset-disabled.hook';
 import { useInheritedDirection } from '../../internal/hooks/use-inherited-direction.hook';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
@@ -29,7 +30,7 @@ export function Slider({
   max = 100,
   step = 1,
   shiftStep = 10,
-  disabled = false,
+  disabled: disabledProp,
   size = 'extraSmall',
   orientation = 'horizontal',
   marks = false,
@@ -46,6 +47,7 @@ export function Slider({
   ...props
 }: SliderProps) {
   const { variant = 'standard', value, defaultValue, onChange, onChangeCommitted, name, form } = props;
+  const { disabled, fieldsetRef } = useFieldsetDisabled(disabledProp);
   const labelId = useId();
   const { anchorRef, direction } = useInheritedDirection();
   const formatter = useMemo(() => new Intl.NumberFormat(locale, format), [format, locale]);
@@ -60,6 +62,7 @@ export function Slider({
 
   return (
     <BaseSlider.Root
+      ref={fieldsetRef}
       value={value}
       defaultValue={initial}
       min={min}
