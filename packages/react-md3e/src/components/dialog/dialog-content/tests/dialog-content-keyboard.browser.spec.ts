@@ -107,3 +107,63 @@ test('[DLG-107] full-screen keyboard scrolling keeps the close button and action
   await expect(close).toBeInViewport({ ratio: 1 });
   await expect(actions).toBeInViewport({ ratio: 1 });
 });
+
+test('[DLG-107] a fixed-size body tracks delayed images and changes in child layout', async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${storybook}/iframe.html?id=components-dialog--playground&viewMode=story&args=fullScreen:true`);
+  await page.getByRole('button', { name: 'Open dialog' }).press('Enter');
+
+  const dialog = page.getByRole('dialog');
+  const body = dialog.locator(`.${dialogContentClasses.root}`);
+  const close = dialog.getByRole('button', { name: 'Close dialog' });
+
+  await expect(close).toBeFocused();
+
+  const height = await body.evaluate(async (node) => {
+    const image = document.createElement('img');
+
+    image.alt = 'Itinerary';
+    node.append(image);
+    // Let the insertion settle before loading the image into its existing element.
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    });
+
+    return node.clientHeight;
+  });
+
+  await expect(body).not.toHaveAttribute('tabindex');
+  await body.locator('img').evaluate(async (image: HTMLImageElement) => {
+    image.setAttribute('src', 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="1200"/>');
+    await image.decode();
+  });
+  await expect(body).toHaveJSProperty('clientHeight', height);
+  await expect(body).toHaveAttribute('tabindex', '0');
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await expect(body).toBeFocused();
+  await page.keyboard.press('End');
+  await expect.poll(() => body.evaluate((node) => node.scrollTop + node.clientHeight)).toBeGreaterThanOrEqual(1200);
+
+  await body.locator('img').evaluate((image) => image.style.setProperty('height', '20px'));
+  await expect(body).toHaveAttribute('tabindex', '-1');
+  await expect(body).toBeFocused();
+  await body
+    .locator('p')
+    .first()
+    .evaluate((text) => text.style.setProperty('min-height', '1250px'));
+  await expect(body).toHaveJSProperty('clientHeight', height);
+  await expect(body).toHaveAttribute('tabindex', '0');
+  await expect(body).toBeFocused();
+  await body
+    .locator('p')
+    .first()
+    .evaluate((text) => text.style.removeProperty('min-height'));
+  await expect(body).toHaveAttribute('tabindex', '-1');
+  await expect(body).toBeFocused();
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await expect(body.getByRole('button', { name: 'Review discard confirmation' })).toBeFocused();
+  await expect(body).not.toHaveAttribute('tabindex');
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
+});

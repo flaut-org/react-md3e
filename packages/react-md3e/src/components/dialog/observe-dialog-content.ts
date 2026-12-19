@@ -18,14 +18,27 @@ export function observeDialogContent(paper: HTMLElement | null) {
 
   let changes: MutationObserver;
   const sizes = new ResizeObserver((entries) => {
-    for (const { target } of entries) {
-      const body = target as HTMLElement;
+    const bodies = new Set<HTMLElement>();
 
-      if (body.scrollHeight <= body.clientHeight) {
-        release(body);
-      } else if (!body.hasAttribute('tabindex')) {
-        body.tabIndex = 0;
-        managed.add(body);
+    for (const { target } of entries) {
+      const body = target.closest<HTMLElement>(selector);
+
+      if (body?.parentElement === paper) {
+        bodies.add(body);
+      }
+    }
+
+    for (const body of bodies) {
+      if (managed.has(body) || !body.hasAttribute('tabindex')) {
+        const overflowing = body.scrollHeight > body.clientHeight;
+
+        // Removing tabindex from the focused body would drop focus out of the modal.
+        if (overflowing || body.matches(':focus')) {
+          body.tabIndex = overflowing ? 0 : -1;
+          managed.add(body);
+        } else {
+          release(body);
+        }
       }
     }
 
@@ -33,20 +46,40 @@ export function observeDialogContent(paper: HTMLElement | null) {
     changes.takeRecords();
   });
 
+  function releaseAfterBlur({ target }: FocusEvent) {
+    if (target instanceof HTMLElement && target.tabIndex === -1) {
+      release(target);
+    }
+  }
+
+  // In a fixed-size scrollport only the contents may resize, e.g. when an image loads.
+  function observeBody(body: Element) {
+    sizes.observe(body);
+
+    for (const child of body.children) {
+      sizes.observe(child);
+    }
+  }
+
   // Streamed text can change scrollHeight without resizing the scrollport.
   changes = new MutationObserver((records) => {
     for (const { target, type, addedNodes, removedNodes } of records) {
       if (type === 'childList' && target === paper) {
         for (const child of removedNodes) {
-          if (child instanceof HTMLElement) {
+          if (child instanceof HTMLElement && child.matches(selector)) {
             sizes.unobserve(child);
+
+            for (const part of child.children) {
+              sizes.unobserve(part);
+            }
+
             release(child);
           }
         }
 
         for (const child of addedNodes) {
           if (child instanceof HTMLElement && child.matches(selector)) {
-            sizes.observe(child);
+            observeBody(child);
           }
         }
       } else {
@@ -58,6 +91,20 @@ export function observeDialogContent(paper: HTMLElement | null) {
             managed.delete(body);
           }
 
+          if (target === body && type === 'childList') {
+            for (const child of removedNodes) {
+              if (child instanceof Element) {
+                sizes.unobserve(child);
+              }
+            }
+
+            for (const child of addedNodes) {
+              if (child instanceof Element) {
+                sizes.observe(child);
+              }
+            }
+          }
+
           sizes.unobserve(body);
           sizes.observe(body);
         }
@@ -66,12 +113,14 @@ export function observeDialogContent(paper: HTMLElement | null) {
   });
 
   for (const body of paper.querySelectorAll(`:scope > ${selector}`)) {
-    sizes.observe(body);
+    observeBody(body);
   }
 
   changes.observe(paper, { childList: true, subtree: true, characterData: true, attributeFilter: ['tabindex'] });
+  paper.addEventListener('focusout', releaseAfterBlur);
 
   return () => {
+    paper.removeEventListener('focusout', releaseAfterBlur);
     changes.disconnect();
     sizes.disconnect();
     managed.forEach(release);
