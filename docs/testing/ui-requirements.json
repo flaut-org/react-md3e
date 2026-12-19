@@ -836,6 +836,21 @@
     ]
   },
   {
+    "id": "CLS-003",
+    "component": "Collapsible",
+    "description": "Intrinsic and forwarded disclosure triggers retain button semantics and toggle once per Enter or Space. Disabled triggers cannot activate and native buttons preserve form submission.",
+    "source": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+    "category": "keyboard",
+    "method": "Use actual Tab, Enter, Space and mouse input on a server-provided span, forwarding div and forwarding button; verify focus, named region, callback and form counts, disabled state and axe.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/collapsible/tests/collapsible.browser.spec.ts",
+        "title": "CLS-003 intrinsic and forwarded disclosure triggers support keyboard activation and native forms"
+      }
+    ]
+  },
+  {
     "id": "DPS-001",
     "component": "DatePicker",
     "description": "Nested textField input adornments preserve the owner clear button, consumer adornment and picker opener in clear/user/open order.",

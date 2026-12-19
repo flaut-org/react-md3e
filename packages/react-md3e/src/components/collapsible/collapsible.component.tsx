@@ -1,7 +1,9 @@
 'use client';
 
 import { useId } from 'react';
+import type { MouseEvent } from 'react';
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible';
+import { useNativeButton } from '../../internal/hooks/use-native-button.hook';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { mergeSlotRefs } from '../../internal/slots/merge-slot-refs';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
@@ -10,10 +12,17 @@ import {
   getSlotElementId,
   registerSlotComponent,
   renderSlotElement,
+  resolveSlotElement,
 } from '../../internal/slots/render-slot-element';
 import { collapsiblePanel, collapsibleContent } from './collapsible.styles';
 import { collapsibleClasses } from './collapsible.classes';
 import type { CollapsibleOwnerState, CollapsibleProps } from './collapsible.types';
+
+// Non-native hosts still dispatch clicks, including to handlers on the supplied element.
+function blockDisabledClick(event: MouseEvent<HTMLElement>) {
+  event.preventDefault();
+  event.stopPropagation();
+}
 
 function disclosureAttributes(state: {
   readonly open: boolean;
@@ -33,7 +42,7 @@ export function Collapsible({
   open,
   defaultOpen,
   onOpenChange,
-  trigger,
+  trigger: triggerProp,
   disabled = false,
   keepMounted = false,
   panelProps = {},
@@ -42,6 +51,8 @@ export function Collapsible({
   slotProps = {},
 }: CollapsibleProps) {
   const generatedId = useId();
+  const trigger = triggerProp && resolveSlotElement(triggerProp);
+  const { nativeButton, buttonRef } = useNativeButton(trigger?.type);
 
   return (
     <BaseCollapsible.Root
@@ -59,6 +70,7 @@ export function Collapsible({
         const ownerState: CollapsibleOwnerState = { open: state.open, disabled: state.disabled, keepMounted };
         const rootProps = resolveSlotProps(slotProps.root, ownerState);
         const triggerProps = trigger ? resolveSlotProps(slotProps.trigger, ownerState) : undefined;
+        const triggerDisabled = state.disabled || triggerProps?.disabled;
         const wrapperSlotProps = resolveSlotProps(slotProps.wrapper, ownerState);
         const wrapperProps = mergeSlotProps<'div'>(panelProps, wrapperSlotProps);
         const wrapperRef = mergeSlotRefs(panelProps.ref, wrapperSlotProps?.ref);
@@ -85,7 +97,8 @@ export function Collapsible({
             {trigger && (
               <BaseCollapsible.Trigger
                 id={triggerId}
-                disabled={state.disabled || triggerProps?.disabled}
+                nativeButton={nativeButton}
+                disabled={triggerDisabled}
                 render={(attributes) =>
                   renderSlotElement(trigger, {
                     ...mergeSlotProps<'button'>(
@@ -95,13 +108,17 @@ export function Collapsible({
                       },
                       triggerProps,
                     ),
-                    'ref': mergeSlotRefs(attributes.ref, triggerProps?.ref),
+                    'ref': mergeSlotRefs(buttonRef(attributes.ref), triggerProps?.ref),
                     'id': triggerId,
-                    'disabled': state.disabled || triggerProps?.disabled,
+                    // Composed controls such as Button still need their own disabled prop.
+                    'disabled': nativeButton || typeof trigger.type !== 'string' ? triggerDisabled : undefined,
+                    ...(!nativeButton && triggerDisabled
+                      ? { 'aria-disabled': true, 'tabIndex': -1, 'onClickCapture': blockDisabledClick }
+                      : {}),
                     'aria-expanded': state.open,
                     'aria-controls': state.open ? wrapperProps.id || attributes['aria-controls'] : undefined,
                     'data-panel-open': state.open ? '' : undefined,
-                    'data-disabled': state.disabled || triggerProps?.disabled ? '' : undefined,
+                    'data-disabled': triggerDisabled ? '' : undefined,
                     'data-starting-style': state.transitionStatus === 'starting' ? '' : undefined,
                     'data-ending-style': state.transitionStatus === 'ending' ? '' : undefined,
                   })

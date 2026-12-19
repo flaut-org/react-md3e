@@ -21,6 +21,11 @@ panel's native div attributes/ref as a retained compatibility alias; `slotProps.
 precedence and composes refs/events. Root native attributes/events/class/style/ref use `slotProps.root`.
 Use `slotProps.trigger` to decorate the supplied trigger element.
 
+Prefer a native button or Button. A non-native trigger such as `<span>More details</span>` receives
+button semantics and keyboard activation with Enter and Space. Custom components must forward
+the supplied props and ref to the same DOM element. Its tag is determined when the ref attaches
+during hydration; intrinsic elements are known during server rendering.
+
 The trigger receives expanded/controls semantics and names the panel region by default. Base UI
 measures height; precompiled CSS animates it and opacity. It never generates style rules. Reduced
 motion removes transitions. Client behavior hydrates; initial root/trigger markup renders on the server.

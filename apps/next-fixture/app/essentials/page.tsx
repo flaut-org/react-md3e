@@ -1,6 +1,7 @@
 import { Skeleton, Divider, Typography, ThemeProvider } from '@flaut-travel/react-md3e';
 import { createTheme } from '@flaut-travel/react-md3e/theme';
 import { EssentialsDemo } from './essentials-demo/essentials-demo.component';
+import { DisclosureControls } from './disclosure-controls/disclosure-controls.component';
 
 const forest = createTheme({ sourceColor: '#386a20', typography: { plainFontFamily: 'Arial, sans-serif' } });
 
@@ -48,6 +49,7 @@ export default function EssentialsPage() {
           <span>Currency</span>
         </div>
         <EssentialsDemo />
+        <DisclosureControls trigger={<span>Server span</span>} />
       </main>
     </ThemeProvider>
   );
