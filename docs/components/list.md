@@ -228,7 +228,10 @@ streamed/removed/disabled controls and disconnects when the last action row unmo
 
 Control-specific keyboard handlers take precedence. RadioGroup keeps its WAI-ARIA arrow/selection
 contract; Checkbox/Switch keep their native activation keys rather than receiving synthetic Enter
-toggles. Inputs, text editing, modified keys and consumer-prevented events are left to their owners.
+toggles. A focusable text input in either action slot is reachable with the list's arrows. Once
+focused, it owns Arrow, Home and End for editing; Tab or Shift+Tab leaves the group. Hidden form
+inputs and controls supplied with a negative tab index are not action stops. Modified keys and
+consumer-prevented events are left to their owners.
 This is an explicit web adaptation of Material's general action-key table, not a second selection model.
 
 ## Expand and collapse

@@ -779,6 +779,21 @@
     ]
   },
   {
+    "id": "LIS-002",
+    "component": "ListItem",
+    "description": "Leading and trailing text inputs stay reachable through action-list navigation, retain native editing and share one external Tab stop. Authored negative tab stops and hidden checkbox inputs remain excluded.",
+    "source": "docs/components/list.md#multi-action-lists",
+    "category": "keyboard",
+    "method": "Real Tab, Shift+Tab, arrows, pointer focus and text editing against a native comparator in the production Next fixture, including disabling and replacing a field.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/list/list-item/tests/list-actions.browser.spec.ts",
+        "title": "LIS-002 supplementary inputs stay reachable and retain native editing keys"
+      }
+    ]
+  },
+  {
     "id": "MCS-001",
     "component": "MenuCheckboxItem",
     "description": "A live root-slot callback can choose the checkbox menu item native ID without losing primitive focus registration, checked semantics or generated name/description associations.",

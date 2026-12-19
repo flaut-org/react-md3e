@@ -12,6 +12,8 @@ export function ActionDemo() {
   const [preventExpansion, setPreventExpansion] = useState(false);
   const [showFirst, setShowFirst] = useState(true);
   const [disabled, setDisabled] = useState(false);
+  const [showNote, setShowNote] = useState(true);
+  const [skipNote, setSkipNote] = useState(false);
   const rowRef = useRef<HTMLLIElement>(null);
   const actionRef = useRef<HTMLButtonElement>(null);
 
@@ -276,6 +278,44 @@ export function ActionDemo() {
             />
           </List>
         </RadioGroup>
+      </section>
+      <section>
+        <h2>Editable actions</h2>
+        <button type="button" onClick={() => setShowNote((visible) => !visible)}>
+          Toggle note
+        </button>
+        <List slotProps={{ root: { 'aria-label': 'Editable actions' } }}>
+          <ListItem
+            primary="Journey"
+            action={{ onClick: () => setActions((value) => value + 1) }}
+            trailingAction={
+              showNote ? (
+                <input
+                  aria-label="Trip note"
+                  defaultValue="Rome"
+                  tabIndex={skipNote ? -1 : undefined}
+                  size={8}
+                  style={{ minHeight: 48 }}
+                />
+              ) : null
+            }
+          />
+          <ListItem
+            primary="Options"
+            action={{}}
+            leadingAction={<Checkbox slotProps={{ root: { 'aria-label': 'Save trip' } }} />}
+            trailingAction={<input aria-label="Read only" readOnly tabIndex={-1} value="Fixed" size={6} />}
+          />
+          <ListItem
+            primary="Booking"
+            action={{}}
+            leadingAction={<input aria-label="Reference" size={8} style={{ minHeight: 48 }} />}
+          />
+        </List>
+        <input aria-label="Outside note" defaultValue="Rome" size={8} />
+        <button type="button" aria-pressed={skipNote} onClick={() => setSkipNote(!skipNote)}>
+          Skip note
+        </button>
       </section>
       <section>
         <h2>Expandable list</h2>
