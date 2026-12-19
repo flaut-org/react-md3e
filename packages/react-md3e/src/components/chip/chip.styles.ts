@@ -158,28 +158,28 @@ export const chipDelete = css`
 `;
 
 const leadingStyles = {
-  'display': 'grid',
-  'gridTemplateColumns': '1fr',
-  'flexShrink': 0,
-  'color': 'var(--_chip-leading-icon)',
-  'transition': `grid-template-columns var(--_chip-spatial-motion), margin-inline-end var(--_chip-spatial-motion), opacity var(--_chip-effects-motion)`,
-  '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+  display: 'flex',
+  flexShrink: 0,
+  overflow: 'hidden',
+  color: 'var(--_chip-leading-icon)',
 } satisfies StyleObject;
 
 export const chipLeading = css`
   ${leadingStyles}
 `;
 
-const iconFrameStyles = {
-  position: 'relative',
-  display: 'flex',
-  alignItems: 'center',
-  minInlineSize: 0,
-  overflow: 'hidden',
+// The check and label share one logical offset but keep their own clipping and text direction.
+const contentFrameStyles = {
+  'position': 'relative',
+  'display': 'flex',
+  'alignItems': 'center',
+  'minInlineSize': 0,
+  'insetInlineStart': 'var(--_chip-offset, 0px)',
+  '@media (prefers-reduced-motion: no-preference)': { transition: 'inset-inline-start var(--_chip-spatial-motion)' },
 } satisfies StyleObject;
 
-export const chipIconFrame = css`
-  ${iconFrameStyles}
+export const chipContentFrame = css`
+  ${contentFrameStyles}
 `;
 
 const glyphStyles = {
@@ -316,12 +316,15 @@ const rootStyles = {
     '--_chip-border': `var(${chipTokens.outlineColor}, transparent)`,
     '--_chip-elevation': `var(${chipTokens.elevation}, ${elevation1})`,
   },
-  [`&:where(.${chipClasses.hasLeadingIcon}), &:where(.${chipClasses.kindFilter}.${chipClasses.selected})` as const]: {
+  [`&:where(.${chipClasses.hasLeadingIcon}, .${chipClasses.kindFilter})` as const]: {
     '--_chip-start': '8px',
   },
   [`&:where(.${chipClasses.hasAvatar})` as const]: { '--_chip-start': '4px' },
-  [`&:where(.${chipClasses.hasTrailingIcon})` as const]: { '--_chip-end': '8px' },
-  [`&:where(.${chipClasses.removable})` as const]: { '--_chip-end': '0px' },
+  [`&:where(.${chipClasses.hasTrailingIcon})` as const]: {
+    '--_chip-end': '8px',
+    '--_chip-label-end': 'var(--_chip-gap)',
+  },
+  [`&:where(.${chipClasses.removable})` as const]: { '--_chip-end': '0px', '--_chip-label-end': 'var(--_chip-gap)' },
   [`&:where(.${chipClasses.selected})` as const]: {
     '--_chip-bg': componentValue(
       [chipTokens.selectedContainerColor, chipTokens.containerColor],
@@ -457,14 +460,12 @@ const rootStyles = {
   [`& .${chipClasses.selectedIcon}` as const]: { position: 'absolute', inset: 0, opacity: 0 },
   [`&:where(.${chipClasses.kindFilter}.${chipClasses.selected}) .${chipClasses.icon}` as const]: { opacity: 0 },
   [`&:where(.${chipClasses.kindFilter}.${chipClasses.selected}) .${chipClasses.selectedIcon}` as const]: { opacity: 1 },
-  ...privatePart(
-    `&:where(.${chipClasses.kindFilter}:not(.${chipClasses.hasLeadingIcon}):not(.${chipClasses.selected})) .${chipLeading}`,
-    {
-      gridTemplateColumns: '0fr',
-      marginInlineEnd: 'calc(-1 * var(--_chip-gap))',
-      opacity: 0,
-    },
-  ),
+  // Keep the selected footprint. Center the idle label between the start edge and the
+  // trailing glyph (or end edge) without letting the spring change the wrapping width.
+  [`&:where(.${chipClasses.kindFilter}:not(.${chipClasses.hasLeadingIcon}):not(.${chipClasses.selected}))` as const]: {
+    '--_chip-offset':
+      'calc((var(--_chip-label-end, var(--_chip-padding-end)) - var(--_chip-padding-start) - var(--_chip-icon-size) - var(--_chip-gap)) / 2)',
+  },
   '@media (prefers-reduced-motion: reduce)': { '&, &::before': { transition: 'none' } },
   '@media (forced-colors: active)': {
     '--_chip-bg': 'Canvas',

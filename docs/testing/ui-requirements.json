@@ -1,5 +1,20 @@
 [
   {
+    "id": "FCW-001",
+    "component": "Chip",
+    "description": "With fixed content and available space, toggling an iconless filter must not resize the chip or move adjacent chips between rows. Its idle label remains centered.",
+    "source": "docs/components/chip.md#grouping-removal-and-accessibility",
+    "category": "motion",
+    "method": "Keyboard toggles on either side of a wrapping boundary in built Storybook. Measure real intermediate rectangles, icon spacing and label motion in LTR and RTL with normal and reduced motion.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/chip/tests/filter-chip-width.quality.spec.ts",
+        "title": "[FCW-001] filter selection keeps chip width and neighboring rows stable throughout the spring"
+      }
+    ]
+  },
+  {
     "id": "ABT-002",
     "component": "AppBar",
     "description": "Scroll-state surface changes retain visible interpolation in both motion schemes without changing header geometry, and native root background overrides remain visible.",

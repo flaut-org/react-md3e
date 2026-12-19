@@ -2,7 +2,7 @@ import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { createSlotElement } from '../../../internal/slots/render-slot-element';
 import { chipClasses } from '../chip.classes';
-import { chipLeading, chipIconFrame, chipGlyph, chipLabel, chipAvatar, chipTrailing } from '../chip.styles';
+import { chipLeading, chipContentFrame, chipGlyph, chipLabel, chipAvatar, chipTrailing } from '../chip.styles';
 import type { ChipOwnerState, ChipProps } from '../chip.types';
 
 type ChipContentProps = ChipProps & { readonly ownerState: ChipOwnerState };
@@ -25,11 +25,23 @@ export function ChipContent({
   const TrailingIcon = slots?.trailingIcon ?? 'span';
   const leadingSlotProps = avatar != null ? slotProps?.avatar : slotProps?.icon;
 
+  const text = createSlotElement(
+    Label,
+    {
+      ...mergeSlotProps<'span'>(
+        { className: `${chipLabel} ${chipClasses.label}` },
+        resolveSlotProps(slotProps?.label, ownerState),
+      ),
+      'data-md3-chip-label': '',
+    },
+    label,
+  );
+
   return (
     <>
       {(icon != null || avatar != null || kind === 'filter') && (
         <span className={chipLeading} data-md3-chip-leading="" aria-hidden="true">
-          <span className={chipIconFrame}>
+          <span className={chipContentFrame}>
             {createSlotElement(
               LeadingIcon,
               {
@@ -64,17 +76,7 @@ export function ChipContent({
           </span>
         </span>
       )}
-      {createSlotElement(
-        Label,
-        {
-          ...mergeSlotProps<'span'>(
-            { className: `${chipLabel} ${chipClasses.label}` },
-            resolveSlotProps(slotProps?.label, ownerState),
-          ),
-          'data-md3-chip-label': '',
-        },
-        label,
-      )}
+      {kind === 'filter' && icon == null ? <span className={chipContentFrame}>{text}</span> : text}
       {trailingIcon != null &&
         createSlotElement(
           TrailingIcon,
