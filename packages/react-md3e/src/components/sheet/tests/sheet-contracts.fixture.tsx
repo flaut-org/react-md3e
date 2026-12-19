@@ -125,6 +125,43 @@ function Example({
   );
 }
 
+function FocusExamples() {
+  const [skipFocus, setSkipFocus] = useState(false);
+
+  return (
+    <section aria-label="Modal focus">
+      <label>
+        <input type="checkbox" checked={skipFocus} onChange={(event) => setSkipFocus(event.currentTarget.checked)} />
+        Disable initial focus
+      </label>
+      {(['bottom', 'start', 'end'] as const).map((edge) => {
+        const Panel = edge === 'bottom' ? BottomSheet : SideSheet;
+
+        return (
+          <Panel
+            key={edge}
+            {...(edge === 'bottom' ? {} : { anchor: edge })}
+            trigger={<Button>Focus {edge}</Button>}
+            initialFocus={skipFocus ? false : undefined}
+            header="Trip details"
+            slotProps={{
+              paper: { 'aria-label': 'Trip details', 'data-testid': 'paper' },
+              viewport: { 'data-testid': 'viewport' },
+              backdrop: { 'data-testid': 'scrim' },
+              header: { 'data-testid': 'header' },
+              content: { 'data-testid': 'content' },
+              closeButton: { 'data-testid': 'close' },
+            }}
+          >
+            <p style={{ blockSize: 1000 }}>Scrollable itinerary</p>
+            <input aria-label="Last stop" />
+          </Panel>
+        );
+      })}
+    </section>
+  );
+}
+
 function Fixture() {
   return (
     <ThemeProvider colorScheme="light">
@@ -138,6 +175,7 @@ function Fixture() {
         {(['default', 'forwarding'] as const).map((replacement) => (
           <Example key={`bottom-auto-${replacement}`} family="bottom" replacement={replacement} autoHeight />
         ))}
+        <FocusExamples />
       </main>
     </ThemeProvider>
   );

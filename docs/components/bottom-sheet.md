@@ -37,7 +37,9 @@ to the panel. Custom trigger components must forward props/ref.
 
 `showDragHandle` defaults true. The decorative handle is 32×4px in a 48px region. The panel uses
 28px top corners, full compact width, a 72px top clearance, and 56px margins above 640px.
-Its content scrolls independently. Base UI keyboard handling is scoped inside the Drawer root.
+Its content scrolls independently. The modal `viewport` clips without scrolling so initial focus
+cannot move the entering panel away from the bottom edge. Keep scrolling on `content`, not on
+`viewport`, when customizing slots. Base UI keyboard handling is scoped inside the Drawer root.
 
 Surfaces use theme roles surfaceContainerLow/onSurface. Portals inherit the nearest CSS theme scope.
 Triggers render on the server; both modal and standard panel bodies mount through Base UI Portal

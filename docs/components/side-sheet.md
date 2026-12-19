@@ -37,7 +37,9 @@ callback. `initialFocus`/`finalFocus` accept booleans or HTMLElement refs. Nativ
 
 `anchor` is logical `end` (default) or `start`. Explicit or inherited RTL chooses the physical edge.
 Modal panels have 16px inward corners, 360px default width, a 400px maximum and a viewport-safe
-width on narrow screens. Standard panels occupy normal document layout.
+width on narrow screens. The modal `viewport` clips without scrolling so initial focus cannot move
+the entering panel away from its logical edge. Keep scrolling on `content`, not on `viewport`,
+when customizing slots. Standard panels occupy normal document layout.
 
 Surfaces use theme roles surfaceContainerLow/onSurface. Portals inherit the nearest CSS theme scope.
 Triggers render on the server; both modal and standard panel bodies mount through Base UI Portal

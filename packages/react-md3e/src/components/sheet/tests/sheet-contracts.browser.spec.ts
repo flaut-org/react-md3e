@@ -94,20 +94,22 @@ async function transitionDuration(paper: Locator) {
   );
 }
 
-function envelope(family: (typeof families)[number]): SpatialConstraint[] {
-  const edge = family === 'bottom' ? 'bottom' : family;
-
+function envelope(
+  edge: (typeof families)[number],
+  { width, height } = { width: 900, height: 720 },
+  bottomHeight = 256,
+): SpatialConstraint[] {
   return [
     { id: 'SHS-001-attached', kind: 'attachment', target: 'paper', boundary: 'viewport', edge, allowOutside: true },
-    family === 'bottom'
-      ? { id: 'SHS-001-outward', kind: 'range', target: 'paper', metric: 'y', min: 720 - 256, max: 720 }
+    edge === 'bottom'
+      ? { id: 'SHS-001-outward', kind: 'range', target: 'paper', metric: 'y', min: height - bottomHeight, max: height }
       : {
           id: 'SHS-001-outward',
           kind: 'range',
           target: 'paper',
           metric: 'x',
-          min: family === 'left' ? -360 : 900 - 360,
-          max: family === 'left' ? 0 : 900,
+          min: edge === 'left' ? -360 : width - 360,
+          max: edge === 'left' ? 0 : width,
         },
   ];
 }
@@ -367,6 +369,126 @@ test('[SHS-003] autofocus preserves genuine interior sheet entry poses without s
     await expect(paper).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(paper).not.toBeVisible();
+  }
+});
+
+function focusEnvelope(
+  family: (typeof families)[number],
+  size: { width: number; height: number },
+): SpatialConstraint[] {
+  // Compact bottom sheets reserve 72px above the panel and 48px for the drag handle.
+  const headerOffset = family === 'bottom' ? 48 : 0;
+
+  return [
+    ...envelope(family, size, size.height - 72),
+    {
+      id: 'header',
+      kind: 'relative',
+      target: 'header',
+      other: 'paper',
+      metric: 'y',
+      min: headerOffset,
+      max: headerOffset,
+    },
+    { id: 'content', kind: 'gap', target: 'header', other: 'content', axis: 'y', min: 0, max: 0 },
+    { id: 'horizontal', kind: 'relative', target: 'content', other: 'paper', metric: 'x', min: 0, max: 0 },
+    ...(['left', 'top', 'right', 'bottom'] as const).map((side) => ({
+      id: `scrim-${side}`,
+      kind: 'attachment' as const,
+      target: 'scrim',
+      boundary: 'viewport',
+      edge: side,
+    })),
+  ];
+}
+
+async function tabThroughContent(page: Page) {
+  const content = page.getByTestId('content');
+  const viewport = page.getByTestId('viewport');
+  const lastStop = page.getByRole('textbox', { name: 'Last stop' });
+
+  await expect(page.getByTestId('close')).toBeFocused();
+  await page.keyboard.press('Tab');
+
+  // Firefox puts the overflowing content itself in the native Tab sequence.
+  if (await content.evaluate((node) => node === document.activeElement)) {
+    await page.keyboard.press('Tab');
+  }
+
+  await expect(lastStop).toBeFocused();
+  await expect(lastStop).toBeInViewport();
+  expect(await content.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+  await expect(viewport).toHaveJSProperty('scrollTop', 0);
+  await expect(viewport).toHaveJSProperty('scrollLeft', 0);
+}
+
+test('[SHS-005] keyboard focus scrolls only the content of bottom, start and end sheets', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(60000);
+
+  const paper = page.getByRole('dialog', { name: 'Trip details' });
+  const targets = {
+    viewport: '[data-testid="viewport"]',
+    paper: '[data-testid="paper"]',
+    scrim: '[data-testid="scrim"]',
+    header: '[data-testid="header"]',
+    content: '[data-testid="content"]',
+  };
+
+  for (const [edge, family] of [
+    ['bottom', 'bottom'],
+    ['start', 'left'],
+    ['end', 'right'],
+  ] as const) {
+    const size = edge === 'bottom' ? { width: 390, height: 700 } : { width: 1280, height: 800 };
+    const trigger = page.getByRole('button', { name: `Focus ${edge}` });
+
+    await page.setViewportSize(size);
+
+    for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+      await page.emulateMedia({ reducedMotion });
+
+      for (const skipFocus of [false, true]) {
+        await page.getByLabel('Disable initial focus').setChecked(skipFocus);
+        await trigger.focus();
+
+        const recorder = await recordMotion(page, targets, 180, 'keydown');
+
+        await page.keyboard.press('Enter');
+        await expect(paper).toBeVisible();
+        await page.waitForTimeout((await transitionDuration(paper)) + 100);
+
+        const name = `${edge}-${skipFocus ? 'opt-out' : 'default'}-${reducedMotion}`;
+        const recording = await recorder.stop(testInfo, name);
+        const frames = recording.frames.filter(({ elements }) => elements.paper?.rendered);
+
+        expectSpatialConstraints(recording, focusEnvelope(family, size), {
+          tolerancePx: 0.5,
+          maxFrameGapMs: 50,
+          minSamples: 3,
+        });
+        expect(
+          frames.every(({ elements }) => elements.viewport?.scrollLeft === 0 && elements.viewport.scrollTop === 0),
+        ).toBe(true);
+        expect(frames.some(({ activeElement }) => activeElement === 'close')).toBe(!skipFocus);
+
+        if (reducedMotion === 'no-preference') {
+          expect(frames.some(({ elements }) => elements.paper!.animations > 0)).toBe(true);
+          expectInteriorTravel(recording, family);
+        } else {
+          expect(await transitionDuration(paper)).toBe(0);
+        }
+
+        if (!skipFocus) {
+          await tabThroughContent(page);
+        }
+
+        await page.keyboard.press('Escape');
+        await expect(paper).not.toBeVisible();
+        await expect(trigger).toBeFocused();
+      }
+    }
   }
 });
 
