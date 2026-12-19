@@ -21,7 +21,7 @@ export default function DisabledFieldsetsPage() {
     <ThemeProvider>
       <main>
         <form aria-label="Preferences">
-          <fieldset id="outer" disabled>
+          <fieldset id="outer" disabled style={{ minInlineSize: 0 }}>
             <legend>
               <label>
                 <Checkbox name="legend" /> Edit preferences
@@ -73,7 +73,7 @@ export default function DisabledFieldsetsPage() {
                 setQuery(value);
               }}
             />
-            <fieldset id="inner" disabled>
+            <fieldset id="inner" disabled style={{ minInlineSize: 0 }}>
               <legend>
                 <label>
                   <Switch name="nested" /> Nested legend
