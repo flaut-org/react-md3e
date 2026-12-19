@@ -101,7 +101,9 @@ never the opaque native surface/content.
 Eligibility uses separate native `:has()` predicates (nested `:has()` is invalid CSS).
 
 Panel height, Summary minimum height, gutters and indicator consume the nearest default-spatial
-spring duration/easing. The component transition-tail override takes precedence at the consuming
+spring duration/easing. Both block margins follow a single private registered length-percentage
+so WebKit interpolates the gutters while the shared-edge shadow channels animate on the same root.
+The component transition-tail override takes precedence at the consuming
 slot; it never shadows inherited system variables with a public default. Reduced motion still wins.
 
 ### AccordionSummary
