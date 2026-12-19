@@ -1,5 +1,27 @@
 # @flaut-travel/react-md3e
 
+## 1.0.0-beta.2
+
+### Patch Changes
+
+- f2bb046: Fix linear ProgressIndicator painting in WebKit. Wavy fills retain their moving crests and both
+  indeterminate passes leave transparent gaps in the track, without a client-side rendering workaround.
+- d06eb52: Restore button roles, Enter and Space activation, and disabled behavior for Button and NavigationItem when a custom component forwards its props and ref to a non-button element. Button now also respects the native hidden attribute. Native buttons and links retain their browser behavior.
+- c8cadf3: Restore button semantics and Enter/Space activation for non-native Collapsible triggers, including components that forward props and refs. Keep disabled triggers out of the Tab order and preserve native button form behavior.
+- f4e4fa4: Make overflowing DialogContent keyboard scrollable in paper and full-screen dialogs without adding a Tab stop to short content or overriding an explicit tabIndex.
+- 4704090: Keep supplementary text inputs in ListItem keyboard navigation while preserving native editing keys and the action list's single Tab stop.
+- c00d8e9: Update Base UI to 1.10.0 so tapping a focused input in a BottomSheet reopens the software
+  keyboard after it was dismissed using the iOS 27 keyboard controls.
+- a1ba2be: Restore uncontrolled Checkbox, RadioGroup and Autocomplete defaults on native form reset. Keep visible selections, keyboard entry and submitted values in sync without overriding controlled values or firing change callbacks.
+- 2cc75c5: Make Checkbox, Switch, Radio, RadioGroup, Slider and Search respect disabled fieldsets, including dynamic changes, nested fieldsets and the first-legend exception. A disabled Search source no longer exposes an editable query in its portal.
+- 98ff08e: Keep both ends of an overflowing NavigationBar reachable by scrolling and keyboard focus in LTR and RTL. Inline destinations stay centered when they fit.
+- 239dfc0: Animate both Accordion gutters in WebKit so expanding or collapsing a panel in a group no longer
+  makes the header jump. The existing spacing, motion tokens and reduced-motion behavior are unchanged.
+- d009b42: Fix BottomSheet and SideSheet disappearing immediately after a dismissal swipe. Modal sheets now
+  slide from the release position to the screen edge unless reduced motion is enabled.
+- db0bc21: Keep filter chips at their selected width so toggling a checkmark no longer shifts neighboring chips
+  between rows. An iconless filter now centers its unselected label in the reserved space.
+
 ## 1.0.0-beta.1
 
 ### Patch Changes
