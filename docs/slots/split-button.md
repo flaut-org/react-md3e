@@ -1,18 +1,5 @@
 # SplitButton slots
 
-Reviewed 2026-12-03 against the official [MUI split-button composition example](https://mui.com/material-ui/react-button-group/#split-button),
-[ButtonGroup API](https://mui.com/material-ui/api/button-group/),
-[Menu API](https://mui.com/material-ui/api/menu/),
-[component structure guide](https://mui.com/material-ui/customization/overriding-component-structure/),
-and API-linked [ButtonGroup source at v9.6.0](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/ButtonGroup/ButtonGroup.js)
-and [Menu source at v9.6.0](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Menu/Menu.js).
-Those versioned source files were accessible and inspected. No MUI source was copied.
-
-MUI documents SplitButton as a composition of ButtonGroup, Button and popup primitives rather than a
-standalone component with a slot API. This component uses that anatomy, the familiar Button/Menu part
-names, and the existing MD3 SplitButton behavior. It does not add MUI theme/classes/sx, MD2 variant
-aliases or a transition adapter.
-
 | Slot             | Default / actual target                                                   |
 | ---------------- | ------------------------------------------------------------------------- |
 | root             | Existing outer group div                                                  |
@@ -76,7 +63,7 @@ native registration and actions even when SplitButton itself renders in an RSC m
 For the primary button, ordinary native precedence is legacy buttonProps, its nested root slot,
 then slotProps.button. For the trailing button, slotProps.menuButton follows menuButtonProps. Classes
 and styles merge; event handlers run consumer-first, preserving every handler. Refs compose and
-preserve React19 cleanup functions. Native primary click handlers run before the semantic onClick;
+preserve React 19 cleanup functions. Native primary click handlers run before the semantic onClick;
 preventDefault cancels that semantic action. Group clicks and trailing/menu-item clicks do not invoke
 the semantic primary action.
 
@@ -104,12 +91,20 @@ Button and Menu retain their existing client boundaries. Styling adds no provide
 insertion. See the [MD3 SplitButton design contract](../components/split-button.md) for retained
 geometry, motion and source adaptations.
 
-Focused source type and SSR/native-adapter checks are recorded in
-`test-results/ui-review/all-slots-2026-12-02/split-button/`, with a dated inventory written before
-verification. The SSR bundle uses existing compiled class constants and does not prove fresh CSS
-extraction. Popup presence, real input/focus/ref lifecycles, forms/touch, intermediate normal/reduced
-motion geometry, viewed browser images, production RSC/hydration, independent QA, Figma parity and
-unexecuted engines remain UNVERIFIED in this component task; the parent coordinates final integration.
+## Sources and adaptations
+
+The 2026-12-03 review covered the official [MUI split-button composition example](https://mui.com/material-ui/react-button-group/#split-button),
+[ButtonGroup API](https://mui.com/material-ui/api/button-group/),
+[Menu API](https://mui.com/material-ui/api/menu/),
+[component structure guide](https://mui.com/material-ui/customization/overriding-component-structure/),
+and API-linked [ButtonGroup source at v9.6.0](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/ButtonGroup/ButtonGroup.js)
+and [Menu source at v9.6.0](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Menu/Menu.js).
+Those versioned source files were accessible and inspected. No MUI source was copied.
+
+MUI documents SplitButton as a composition of ButtonGroup, Button and popup primitives rather than a
+standalone component with a slot API. This component uses that anatomy, the familiar Button/Menu part
+names, and the existing MD3 SplitButton behavior. It does not add MUI theme/classes/sx, MD2 variant
+aliases or a transition adapter.
 
 <!-- customization-contract:start -->
 
@@ -133,11 +128,17 @@ tokens and stable semantic classes. Import `splitButtonClasses`, `SplitButtonCla
 | `positioner`       | `md3e-SplitButton-positioner`                      | Native Menu collision positioner or replacement, when mounted.              |
 | `paper` / `list`   | `md3e-SplitButton-paper` / `md3e-SplitButton-list` | Both classes on the same native Menu popup, including aliases/replacements. |
 
-Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`,
-`sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair
-is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are
-`md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state
-and Button classes; the group does not infer that both actions are unavailable from one action.
+Each root state class uses `md3e-SplitButton-<key>`.
+
+| Key                                                                        | Root condition                                                   |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `filled`, `tonal`, `outlined`, `elevated`                                  | Resolved `variant`. The default is `filled`.                     |
+| `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` | Resolved `size`. The default is `small`.                         |
+| `disabled`                                                                 | The pair is unavailable because `disabled` or `loading` is true. |
+| `loading`                                                                  | The primary action shows a loading indicator.                    |
+| `fullWidth`                                                                | The pair fills the available width.                              |
+
+Disabling one action sets that Button's native state and classes, not the group's `disabled` class.
 
 ### Connected geometry tokens
 
@@ -172,7 +173,7 @@ styling contract and popup slots. No duplicate SplitButton popup-skin tokens are
 parts do not physically inherit group tokens: apply Menu controls on a shared theme/container or
 the actual popup slots. Stable classes survive slot replacement and merge with consumer classes.
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
+Use root tokens for shared values and `slotProps` classes for local overrides.
+State attributes are not public styling selectors.
 The inherited token contract does not copy computed styles or add providers, wrappers or client state.
 <!-- customization-contract:end -->

@@ -2,7 +2,7 @@
 
 ProgressIndicator declares only `type`, `variant`, `value`, `appearance`, `color`, `thickness`,
 `size`, `min`, `max`, `slots` and `slotProps`. Native attributes, generic DOM events, id, dir,
-className, style, ARIA/data and React19 ref belong to the relevant slot. `slotProps` is required:
+className, style, ARIA/data and React 19 ref belong to the relevant slot. `slotProps` is required:
 its root must provide aria-label, aria-labelledby or explicit decorative aria-hidden=true.
 Explicit determinate mode still requires a numeric value.
 
@@ -51,7 +51,7 @@ CSS/native slot overrides may intentionally change presentation; they are not me
 ```
 
 Default classes and root size styles compose with consumer classes/styles; native handlers and
-refs reach the actual selected host. Ref callbacks retain their React19 cleanup return. There are
+refs reach the actual selected host. Ref callbacks retain their React 19 cleanup return. There are
 no internal refs or handlers requiring a second state store or hook. Registered own-prop-only
 library roots use the shared native-slot bridge; ordinary custom components must forward native
 props, children and ref. Replacements must preserve compatible HTML/SVG semantics and namespace.
@@ -66,13 +66,10 @@ SVG remains aria-hidden and focusable=false; only the root exposes progress sema
 attributes and styles are consumer-authored and can intentionally alter presentation. Localized
 aria-valuetext belongs on the root. Region-level aria-busy and announcements remain application-owned.
 
-This migration adds no host wrappers, client directive, hooks, provider, browser observer, runtime
-path generation, styling engine or rule insertion. Default geometry, CSS extraction imports,
-finite spring curves, fixed linear passes, circular carrier/winding/sweep choreography and reduced
-motion remain defined by the existing [design contract](../components/progress-indicator.md).
-Callbacks, event handlers and refs obey React's serialization boundary; native tag strings/static
-serializable props are suitable for server composition, and interactive consumer callbacks require
-an appropriate client boundary.
+ProgressIndicator supports server rendering with static slot props. Pass native tag names across client
+boundaries and define event handlers, callback refs, and interactive callbacks on the client.
+See the [motion contract](../components/progress-indicator.md) for finite springs, fixed linear passes,
+circular winding and sweep, and reduced motion.
 
 ## Material UI comparison and provenance
 
@@ -94,19 +91,6 @@ buffer variant, enableTrackSlot switch, disableShrink option, classes/sx/theme r
 palette alias. Remaining-track visibility follows the existing MD3 rules. Exact MUI DOM compatibility
 and top-level native forwarding are deliberately outside this API. No MUI implementation source
 was copied for the slot migration; preexisting motion attribution remains in the package notices.
-
-## Verification limits
-
-Dated initial invariants, oracle amendment and actual source check results are recorded under
-`test-results/ui-review/all-slots-2026-12-02/progress-indicator/`. Strict local-source types and six
-SSR/runtime cases cover both geometries/appearances/thicknesses, boundary/custom ranges, exact
-default nesting, conditional callback evaluation, native decorations, protected semantics/geometry,
-registered roots and manual event/ref cleanup transport. The harness stubs extracted class strings;
-it does not establish fresh CSS extraction or real browser attachment. Production declarations,
-RSC/streaming integration, browser imagery and responsive/RTL geometry, intermediate normal/reduced
-motion with adequate native-frame cadence, accessibility engines and independent QA remain
-UNVERIFIED in this component task and are coordinated by the parent. Live MD3/Figma visual parity
-and unexecuted browser engines are not claimed.
 
 <!-- customization-contract:start -->
 
@@ -130,15 +114,20 @@ on the existing native hosts; no wrappers or browser-derived React state are add
 
 ### Prop-state classes
 
-The root carries `linear` / `circular`, `determinate` / `indeterminate`, `flat` / `wavy`,
-`thickness4` / `thickness8`, and `colorPrimary` / `colorSecondary` / `colorTertiary` / `colorInherit`.
-It also carries `empty` at a normalized zero value, `complete` at a normalized full value,
-`trackHidden` for flat circular indeterminate progress, when the remaining circular track cannot
-fit its gaps, or when progress is complete, and
-`waveActive` when a wavy appearance has an enabled wave phase. Unknown progress is neither empty
-nor complete. The svg also carries its mode, appearance, thickness and `waveActive` classes for its
-native drawing rules. Every value is `md3e-ProgressIndicator-<key>`. These are render-known states,
-not an animation playhead; compatibility data markers remain present but are not structural hooks.
+Each state class uses `md3e-ProgressIndicator-<key>`. The classes describe the current props and value,
+not the animation frame.
+
+| Key                                                               | Target and condition                                                                                                     |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `linear`, `circular`                                              | Root for the resolved `type`.                                                                                            |
+| `determinate`, `indeterminate`                                    | Root and SVG for the resolved `variant`.                                                                                 |
+| `flat`, `wavy`                                                    | Root and SVG for the resolved `appearance`.                                                                              |
+| `thickness4`, `thickness8`                                        | Root and SVG for the resolved `thickness`.                                                                               |
+| `colorPrimary`, `colorSecondary`, `colorTertiary`, `colorInherit` | Root for the resolved `color`.                                                                                           |
+| `empty`                                                           | Root at the minimum determinate value.                                                                                   |
+| `complete`                                                        | Root at the maximum determinate value.                                                                                   |
+| `trackHidden`                                                     | Root at completion, for flat circular indeterminate progress, or when the remaining circular track cannot fit both gaps. |
+| `waveActive`                                                      | Root and SVG for wavy indeterminate progress or a wavy determinate fraction strictly between 0.1 and 0.95.               |
 
 ### Component tokens
 
@@ -174,9 +163,4 @@ Reduced motion keeps a visible static partial unknown indicator and current dete
 Forced colors intentionally use Highlight/GrayText instead of the cosmetic color controls.
 Ordinary consumer classes in `app` or unlayered CSS override layered library rules; no hash,
 diagnostic selector, repeated class or important declaration is necessary.
-
-The dated CSS pre-test inventory and scoped check report are in
-`test-results/ui-review/css-customization/progress-indicator/`. Fresh compiled CSS, browser/native
-frame motion, RSC integration and independent QA are coordinated centrally; source checks alone
-do not establish those outcomes.
 <!-- customization-contract:end -->

@@ -1,13 +1,10 @@
 # List and ListItem
 
-Native DOM props belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/list.md) for replacement parts,
-owner-state callbacks, native routing and the explicit own-prop contract.
+A `List` can display static rows, actions, selectable options, or expandable content. The
+`standard` and `segmented` variants change appearance independently of behavior. Static lists
+render native `ul` and `li` elements on the server. Only interactive rows need client behavior.
 
-MD3 Expressive lists support non-interactive presentation, single/multiple actions, single/multiple
-selection, and expandable rows. Standard and segmented are visual styles, independent of behavior.
-Static lists render server-compatible ul/li; action, expansion and selection rows introduce client implementations. Theme colors,
-typography, shapes, states, and motion are precompiled CSS.
+Use the [List slots](../slots/list.md) for the list container and the [ListItem slots](../slots/list-item.md) for each row.
 
 ```tsx
 import { List, ListItem } from '@flaut-travel/react-md3e';
@@ -74,19 +71,19 @@ export function Currencies() {
 }
 ```
 
-| List prop                                       | Values / contract                                                                      |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------- |
-| selectionMode                                   | none (default), single, multiple                                                       |
-| variant                                         | segmented (default), standard; both use current Expressive tokens                      |
-| disablePadding                                  | Remove the default 8px web list block padding; default false                           |
-| value / defaultValue                            | Single: string or null; multiple: readonly string array; omitted value is uncontrolled |
-| onValueChange                                   | Single: string; multiple: string array; no Base UI event details leak into the API     |
-| selectionIndicator                              | Single: radio (default) or checkmark; multiple: checkbox                               |
-| controlPosition                                 | end (default), start                                                                   |
-| disabled                                        | Disable all options and remove them from keyboard navigation                           |
-| readOnly                                        | Keep selection visible and focusable, but reject changes                               |
-| slotProps.root aria-label / aria-labelledby     | A nonempty accessible name is required for selectable lists                            |
-| slotProps.root native ul props, class/style/ref | Apply to the ul root; ref is HTMLUListElement                                          |
+| List prop                                               | Values / contract                                                                      |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `selectionMode`                                         | none (default), single, multiple                                                       |
+| `variant`                                               | segmented (default), standard; both use current Expressive tokens                      |
+| `disablePadding`                                        | Remove the default 8px web list block padding; default false                           |
+| `value`, `defaultValue`                                 | Single: string or null; multiple: readonly string array; omitted value is uncontrolled |
+| `onValueChange`                                         | Single: string; multiple: string array; no Base UI event details leak into the API     |
+| `selectionIndicator`                                    | Single: radio (default) or checkmark; multiple: checkbox                               |
+| `controlPosition`                                       | end (default), start                                                                   |
+| `disabled`                                              | Disable all options and remove them from keyboard navigation                           |
+| `readOnly`                                              | Keep selection visible and focusable, but reject changes                               |
+| `slotProps.root` with `aria-label` or `aria-labelledby` | A nonempty accessible name is required for selectable lists                            |
+| `slotProps.root`                                        | Apply to the ul root; ref is HTMLUListElement                                          |
 
 The type union rejects values on static lists, mismatched single/multiple value shapes, and checkbox
 visuals on single selection. Grouping labels and search fields belong outside the listbox; all its
@@ -97,22 +94,22 @@ selectionMode="none" has no row selection and can contain informational, action 
 readOnly on a selectable list instead presents
 locked selection with aria-readonly on the listbox. They have different semantics and server costs.
 
-| ListItem prop                                   | Behavior                                                                                    |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| primary / children                              | Inline primary label; primary takes precedence                                              |
-| secondary, overline                             | Optional supporting text and overline                                                       |
-| leading, leadingKind                            | Decorative leading slot; icon (default), avatar, image, video                               |
-| trailing, trailingKind                          | Trailing text (default) or decorative icon                                                  |
-| lines                                           | 1, 2, 3 minimum-height/alignment configuration; inferred from secondary/overline if omitted |
-| value                                           | Opts the row into its parent selection group; required for selectable rows                  |
-| disabled, readOnly                              | disabled restricts interactive rows; readOnly only applies to selection                     |
-| disableRipple                                   | Suppress press ripple without removing focus feedback                                       |
-| textValue                                       | Plain typeahead label for custom primary markup; ordinary text is inferred                  |
-| divider                                         | Optional decorative divider with 16px logical insets                                        |
-| slotProps.root native li props, class/style/ref | Apply to the li surface; ref is HTMLLIElement                                               |
-| action                                          | Native button props, or native anchor props with required href; primary action only         |
-| leadingAction / trailingAction                  | Independent interactive slots on action/expansion rows; never hidden from assistive tech    |
-| expansion                                       | Disclosure configuration; mutually exclusive with action and value                          |
+| ListItem prop                     | Behavior                                                                                    |
+| --------------------------------- | ------------------------------------------------------------------------------------------- |
+| `primary`, `children`             | Inline primary label; primary takes precedence                                              |
+| `secondary`, `overline`           | Optional supporting text and overline                                                       |
+| `leading`, `leadingKind`          | Decorative leading slot; icon (default), avatar, image, video                               |
+| `trailing`, `trailingKind`        | Trailing text (default) or decorative icon                                                  |
+| `lines`                           | 1, 2, 3 minimum-height/alignment configuration; inferred from secondary/overline if omitted |
+| `value`                           | Opts the row into its parent selection group; required for selectable rows                  |
+| `disabled`, `readOnly`            | disabled restricts interactive rows; readOnly only applies to selection                     |
+| `disableRipple`                   | Suppress press ripple without removing focus feedback                                       |
+| `textValue`                       | Plain typeahead label for custom primary markup; ordinary text is inferred                  |
+| `divider`                         | Optional decorative divider with 16px logical insets                                        |
+| `slotProps.root`                  | Apply to the li surface; ref is HTMLLIElement                                               |
+| `action`                          | Native button props, or native anchor props with required href; primary action only         |
+| `leadingAction`, `trailingAction` | Independent interactive slots on action/expansion rows; never hidden from assistive tech    |
+| `expansion`                       | Disclosure configuration; mutually exclusive with action and value                          |
 
 Selected state comes from the parent value, not a second selected/checked prop on ListItem. The
 interactive option is a native type=button inside a presentation li. Name/description ARIA props
@@ -142,11 +139,14 @@ Links retain native destinations, targets, downloads and modified-click behavior
 lose their href and tab stop, announce `role="link"`/`aria-disabled`, and reject primary/auxiliary clicks.
 Space also activates enabled primary links, as required by Material's action-list keyboard guidance.
 
-Put action handlers and action-element refs in `slotProps.action` (or the retained `action` object).
-ListItem native li props and ref belong in `slotProps.root`. Native li events bubble normally; an li `onClick` is not the primary-action API.
-The row's `aria-label`, `aria-labelledby` and `aria-describedby` describe the primary action; values
-inside `action` take precedence. Visible primary and supporting text supply the default accessible name.
-Decorative content in primary/secondary/leading/trailing must contain no nested interactive elements.
+Pass the primary control's handlers, ref, and accessible name through `slotProps.action`.
+The legacy `action` object also accepts native control props. For ordinary attributes,
+`slotProps.action` takes precedence. Classes, styles, handlers, and refs compose.
+
+Use `slotProps.root` for the outer `li`, not for the action. ARIA attributes there stay on the
+list item. An `onClick` on the `li` also receives bubbled events from other controls.
+By default, the primary and supporting text name the action. Do not put nested controls in
+`primary`, `secondary`, `leading`, or `trailing`.
 
 ## Multi-action lists
 
@@ -210,14 +210,13 @@ disables the primary action and makes supplementary areas inert. Disabled appear
 controls remains consumer-owned: pass their `disabled` prop too. Arbitrary expanded content is not
 disabled by disabling its disclosure trigger.
 
-The supplementary slot distributes its existing 16px inline padding budget evenly: 8px on each
-side of the control, preserving slot width and label placement. This centers the control's hit target
-and circular hover/ripple surface between the primary action and the row edge, including in RTL.
-Previously the full budget was on the outside edge, leaving a 16px/0px split. The main action keeps
-its row-shaped state layer; IconButton and Checkbox keep their own independent state-layer shapes.
-This padding split is a web composition decision for the library's 48px control targets, based on the
-[official common List measurements](https://m3.material.io/components/lists/specs)
-(16px insets, 12px gaps); it is not a separate Material slot-padding token or Figma parity claim.
+Each supplementary control has 8px of inline padding on both sides. This centers the hit target
+and circular hover and ripple effects between the primary action and the row edge, including in RTL.
+The primary action keeps its row-shaped state layer. IconButton and Checkbox retain their own shapes.
+
+The 8px split adapts the [Material List measurements](https://m3.material.io/components/lists/specs)
+of 16px insets and 12px gaps for the library's 48px targets. It is not a separate Material token
+or a claim of Figma parity.
 
 Tab enters the first enabled action. Arrows traverse enabled actions in DOM order: Down/Right go
 forward, Up/Left go backward, with wrapping. Home/End reach the boundaries. Native Tab exits the
@@ -258,18 +257,18 @@ This is an explicit web adaptation of Material's general action-key table, not a
 </List>
 ```
 
-For controlled expansion, use `expansion={{ open, onOpenChange: setOpen, content }}`. No new public
-component or root List mode is needed. `value`, `action` and `expansion` are mutually exclusive
+For controlled expansion, use `expansion={{ open, onOpenChange: setOpen, content }}`.
+`value`, `action`, and `expansion` are mutually exclusive
 in the ListItem type union. Runtime selection context rejects action/disclosure rows inside a listbox.
 
 | expansion field | Contract                                                                                           |
 | --------------- | -------------------------------------------------------------------------------------------------- |
-| content         | Required arbitrary React content, including nested List and form controls                          |
-| open            | Controlled boolean; takes precedence over defaultOpen                                              |
-| defaultOpen     | Initial uncontrolled state; defaults to false                                                      |
-| onOpenChange    | `(open: boolean, event: Event) => void \| boolean`; return false or newly preventDefault to cancel |
-| keepMounted     | Keep content/state in the DOM after closing; defaults to false                                     |
-| panelProps      | Native div props/ref for the panel, including optional id, role and accessible labels              |
+| `content`       | Required arbitrary React content, including nested List and form controls                          |
+| `open`          | Controlled boolean; takes precedence over defaultOpen                                              |
+| `defaultOpen`   | Initial uncontrolled state; defaults to false                                                      |
+| `onOpenChange`  | `(open: boolean, event: Event) => void \| boolean`; return false or newly preventDefault to cancel |
+| `keepMounted`   | Keep content/state in the DOM after closing; defaults to false                                     |
+| `panelProps`    | Native div props/ref for the panel, including optional id, role and accessible labels              |
 
 Base UI Collapsible owns state, trigger/panel association, measured height and exit lifecycle.
 The trigger has stable SSR/hydration IDs, `aria-expanded` and `aria-controls`. The native li encloses
@@ -295,16 +294,16 @@ The rendered official specs page's `design-system-data` was inspected on 2026-11
 token set `md.comp.list.expand`, revision **d34f**. These are token-dataset revisions, not an
 AndroidX or Figma revision. References below retain the exact token suffixes:
 
-| `md.comp.list.expand.` suffix                     | Official reference             |
-| ------------------------------------------------- | ------------------------------ |
-| expanded.list-item.container.color                | md.sys.color.surface           |
-| expanded.list-item.segmented.container.color      | md.sys.color.surface           |
-| collapsed.list-item.trailing-icon.container.color | md.sys.color.surface           |
-| expanded.list-item.trailing-icon.container.color  | md.sys.color.surface-container |
-| collapsed.list-item.trailing-icon.icon.color      | md.sys.color.on-surface        |
-| expanded.list-item.trailing-icon.icon.color       | md.sys.color.on-surface        |
-| container.shape                                   | md.sys.shape.corner.large      |
-| trailing-icon.shape                               | md.sys.shape.corner.full       |
+| `md.comp.list.expand.` suffix                       | Official reference             |
+| --------------------------------------------------- | ------------------------------ |
+| `expanded.list-item.container.color`                | md.sys.color.surface           |
+| `expanded.list-item.segmented.container.color`      | md.sys.color.surface           |
+| `collapsed.list-item.trailing-icon.container.color` | md.sys.color.surface           |
+| `expanded.list-item.trailing-icon.container.color`  | md.sys.color.surface-container |
+| `collapsed.list-item.trailing-icon.icon.color`      | md.sys.color.on-surface        |
+| `expanded.list-item.trailing-icon.icon.color`       | md.sys.color.on-surface        |
+| `container.shape`                                   | md.sys.shape.corner.large      |
+| `trailing-icon.shape`                               | md.sys.shape.corner.full       |
 
 CSS uses these system roles, and component color/shape overrides use their kebab-case
 `--md-comp-list-expand-*` names. Icon colors stay onSurface in both states; disabled foregrounds
@@ -365,12 +364,12 @@ with an interaction-only context. ThemeProvider remains a server CSS scope.
 Menu and Autocomplete reuse the private content layout, slots, typography and token helpers.
 Their adapters retain their own menuitem/option, highlighting, popup and keyboard
 semantics; nesting this listbox inside a menu or autocomplete list is not the reuse mechanism.
-Swiping (Android Views only), tree/select-all selection and virtualization are outside this slice.
+List does not support swipe actions, tree selection, select-all controls, or virtualization.
 
 The Next fixture provides /lists, including a responsive two-column language/currency Dialog with
 independent values and a currency filter. Storybook includes Components/List, Components/ListItem,
 and Examples/Language and currency. Both consumers include single actions, navigation, multiple
-actions, expansion, nested expansion and controlled expansion. These examples use local data; Flaut has not been migrated.
+actions, expansion, nested expansion and controlled expansion. These examples use local data.
 
 ## Provenance and verification
 
@@ -383,7 +382,7 @@ Read on 2026-11-15:
   version 29.0.0; CheckboxTokens.kt, RadioButtonTokens.kt and ListItem.kt at the same revision.
   Current selected secondary-container roles take precedence over older baseline diagrams.
 - [Base UI ToggleGroup](https://base-ui.com/react/components/toggle-group),
-  [Toggle render API](https://base-ui.com/react/components/toggle), and installed 1.9.0 source.
+  [Toggle render API](https://base-ui.com/react/components/toggle), and version 1.9.0 source.
 
 Rechecked on 2026-11-26:
 
@@ -394,17 +393,16 @@ Rechecked on 2026-11-26:
   configurable item semantics. Its baseline styling does not override current Expressive tokens.
 - [Google's Android Views List guidance](https://github.com/material-components/material-components-android/blob/master/docs/components/List.md)
   (master as read on that date), for anatomy, minimum targets and state-layer context; no Android API/source copied.
-- [Base UI Collapsible](https://base-ui.com/react/components/collapsible) and installed 1.9.0 public API,
+- [Base UI Collapsible](https://base-ui.com/react/components/collapsible) and version 1.9.0 public API,
   [WAI-ARIA Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
 - [Google Material Icons keyboard_arrow_down SVG, revision d3d4aca5a7cf50bc68bbd401cefa708e364194e8](https://github.com/google/material-design-icons/blob/d3d4aca5a7cf50bc68bbd401cefa708e364194e8/src/hardware/keyboard_arrow_down/materialicons/24px.svg).
   Path coordinates are normalized, the empty viewport path is omitted, and List CSS supplies size,
   color and motion. Apache 2.0 attribution and license are included with the package.
 
-The follow-up audit covers the requested action/disclosure functionality. It does not certify full
-MD3 visual parity: the full-screen container transform, Figma frame comparison and engines other
-than Chromium remain unverified/unimplemented as described above. The repository has no committed
-pixel-baseline comparison infrastructure; browser tests attach new-state screenshots and assert
-theme colors, shapes, focus, layout and reduced-motion values instead of claiming screenshot parity.
+The action and disclosure review covered Chromium only. The full-screen container transform is
+not implemented. Figma frame matching and other engines remain unverified in that review.
+The browser tests check colors, shapes, focus, layout, and reduced motion. See the
+[UI quality workflow](../testing/ui-quality.md) for screenshot comparison and baseline review.
 
 Measurements are independently adapted to CSS px/rem. No MUI/AndroidX implementation source was
 copied; Figma parity is not claimed. Checks cover NodeNext/Bundler declarations, static modules
@@ -461,34 +459,34 @@ Export: `listTokens`.
 
 Export: `listItemClasses`. [Authoritative slot and class contract](../slots/list-item.md).
 
-| Key                  | Stable class                       | Target, state or fallback                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| -------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `root`               | `md3e-ListItem-root`               | Native li in every static, selectable, action and disclosure branch.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `action`             | `md3e-ListItem-action`             | Native option/button/link/disclosure trigger, not its li.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `content`            | `md3e-ListItem-content`            | Shared label-content span.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `primary`            | `md3e-ListItem-primary`            | Primary label span.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `secondary`          | `md3e-ListItem-secondary`          | Optional supporting-text span.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `overline`           | `md3e-ListItem-overline`           | Optional overline span.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `leading`            | `md3e-ListItem-leading`            | Optional aria-hidden decorative span.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `trailing`           | `md3e-ListItem-trailing`           | Optional decorative content/indicator span.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `selectionIndicator` | `md3e-ListItem-selectionIndicator` | Shared decorative indicator span.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `actionRow`          | `md3e-ListItem-actionRow`          | Div containing primary/supplementary actions.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `leadingAction`      | `md3e-ListItem-leadingAction`      | Independent leading-action span wrapper.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `secondaryAction`    | `md3e-ListItem-secondaryAction`    | Independent trailing-action span wrapper.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `expansionIndicator` | `md3e-ListItem-expansionIndicator` | Decorative disclosure-icon span.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `expansionPanel`     | `md3e-ListItem-expansionPanel`     | Native Base UI panel div.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `expansionContent`   | `md3e-ListItem-expansionContent`   | Panel's content div.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `ripple`             | `md3e-ListItem-ripple`             | Native press-feedback span.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `static`             | `md3e-ListItem-static`             | Root state keys are `static`, `selectable`, `actionable`, `expandable`, `divider`, `disabled`, `readOnly`, and `lines1` / `lines2` / `lines3`, with values `md3e-ListItem-<key>`. `actionable` also mounts on disclosure rows; `expandable` additionally identifies those rows. Resolved parent-disabled/readOnly selection values control their corresponding classes. The resolved line class also mounts on `actionRow` for its three-line alignment. Selected state stays driven by the option's real `aria-selected`; expansion uses Base UI `data-open`/`aria-expanded`. Browser focus, hover, pressed, reduced-motion and forced-colors states remain CSS inputs, without mirrored hooks. |
-| `selectable`         | `md3e-ListItem-selectable`         | Root state keys are `static`, `selectable`, `actionable`, `expandable`, `divider`, `disabled`, `readOnly`, and `lines1` / `lines2` / `lines3`, with values `md3e-ListItem-<key>`. `actionable` also mounts on disclosure rows; `expandable` additionally identifies those rows. Resolved parent-disabled/readOnly selection values control their corresponding classes. The resolved line class also mounts on `actionRow` for its three-line alignment. Selected state stays driven by the option's real `aria-selected`; expansion uses Base UI `data-open`/`aria-expanded`. Browser focus, hover, pressed, reduced-motion and forced-colors states remain CSS inputs, without mirrored hooks. |
-| `actionable`         | `md3e-ListItem-actionable`         | Root state keys are `static`, `selectable`, `actionable`, `expandable`, `divider`, `disabled`, `readOnly`, and `lines1` / `lines2` / `lines3`, with values `md3e-ListItem-<key>`. `actionable` also mounts on disclosure rows; `expandable` additionally identifies those rows. Resolved parent-disabled/readOnly selection values control their corresponding classes. The resolved line class also mounts on `actionRow` for its three-line alignment. Selected state stays driven by the option's real `aria-selected`; expansion uses Base UI `data-open`/`aria-expanded`. Browser focus, hover, pressed, reduced-motion and forced-colors states remain CSS inputs, without mirrored hooks. |
-| `expandable`         | `md3e-ListItem-expandable`         | Root state keys are `static`, `selectable`, `actionable`, `expandable`, `divider`, `disabled`, `readOnly`, and `lines1` / `lines2` / `lines3`, with values `md3e-ListItem-<key>`. `actionable` also mounts on disclosure rows; `expandable` additionally identifies those rows. Resolved parent-disabled/readOnly selection values control their corresponding classes. The resolved line class also mounts on `actionRow` for its three-line alignment. Selected state stays driven by the option's real `aria-selected`; expansion uses Base UI `data-open`/`aria-expanded`. Browser focus, hover, pressed, reduced-motion and forced-colors states remain CSS inputs, without mirrored hooks. |
-| `divider`            | `md3e-ListItem-divider`            | Root state keys are `static`, `selectable`, `actionable`, `expandable`, `divider`, `disabled`, `readOnly`, and `lines1` / `lines2` / `lines3`, with values `md3e-ListItem-<key>`. `actionable` also mounts on disclosure rows; `expandable` additionally identifies those rows. Resolved parent-disabled/readOnly selection values control their corresponding classes. The resolved line class also mounts on `actionRow` for its three-line alignment. Selected state stays driven by the option's real `aria-selected`; expansion uses Base UI `data-open`/`aria-expanded`. Browser focus, hover, pressed, reduced-motion and forced-colors states remain CSS inputs, without mirrored hooks. |
-| `disabled`           | `md3e-ListItem-disabled`           | Root state keys are `static`, `selectable`, `actionable`, `expandable`, `divider`, `disabled`, `readOnly`, and `lines1` / `lines2` / `lines3`, with values `md3e-ListItem-<key>`. `actionable` also mounts on disclosure rows; `expandable` additionally identifies those rows. Resolved parent-disabled/readOnly selection values control their corresponding classes. The resolved line class also mounts on `actionRow` for its three-line alignment. Selected state stays driven by the option's real `aria-selected`; expansion uses Base UI `data-open`/`aria-expanded`. Browser focus, hover, pressed, reduced-motion and forced-colors states remain CSS inputs, without mirrored hooks. |
-| `readOnly`           | `md3e-ListItem-readOnly`           | Root state keys are `static`, `selectable`, `actionable`, `expandable`, `divider`, `disabled`, `readOnly`, and `lines1` / `lines2` / `lines3`, with values `md3e-ListItem-<key>`. `actionable` also mounts on disclosure rows; `expandable` additionally identifies those rows. Resolved parent-disabled/readOnly selection values control their corresponding classes. The resolved line class also mounts on `actionRow` for its three-line alignment. Selected state stays driven by the option's real `aria-selected`; expansion uses Base UI `data-open`/`aria-expanded`. Browser focus, hover, pressed, reduced-motion and forced-colors states remain CSS inputs, without mirrored hooks. |
-| `lines1`             | `md3e-ListItem-lines1`             | Root state keys are `static`, `selectable`, `actionable`, `expandable`, `divider`, `disabled`, `readOnly`, and `lines1` / `lines2` / `lines3`, with values `md3e-ListItem-<key>`. `actionable` also mounts on disclosure rows; `expandable` additionally identifies those rows. Resolved parent-disabled/readOnly selection values control their corresponding classes. The resolved line class also mounts on `actionRow` for its three-line alignment. Selected state stays driven by the option's real `aria-selected`; expansion uses Base UI `data-open`/`aria-expanded`. Browser focus, hover, pressed, reduced-motion and forced-colors states remain CSS inputs, without mirrored hooks. |
-| `lines2`             | `md3e-ListItem-lines2`             | Root state keys are `static`, `selectable`, `actionable`, `expandable`, `divider`, `disabled`, `readOnly`, and `lines1` / `lines2` / `lines3`, with values `md3e-ListItem-<key>`. `actionable` also mounts on disclosure rows; `expandable` additionally identifies those rows. Resolved parent-disabled/readOnly selection values control their corresponding classes. The resolved line class also mounts on `actionRow` for its three-line alignment. Selected state stays driven by the option's real `aria-selected`; expansion uses Base UI `data-open`/`aria-expanded`. Browser focus, hover, pressed, reduced-motion and forced-colors states remain CSS inputs, without mirrored hooks. |
-| `lines3`             | `md3e-ListItem-lines3`             | Root state keys are `static`, `selectable`, `actionable`, `expandable`, `divider`, `disabled`, `readOnly`, and `lines1` / `lines2` / `lines3`, with values `md3e-ListItem-<key>`. `actionable` also mounts on disclosure rows; `expandable` additionally identifies those rows. Resolved parent-disabled/readOnly selection values control their corresponding classes. The resolved line class also mounts on `actionRow` for its three-line alignment. Selected state stays driven by the option's real `aria-selected`; expansion uses Base UI `data-open`/`aria-expanded`. Browser focus, hover, pressed, reduced-motion and forced-colors states remain CSS inputs, without mirrored hooks. |
+| Key                  | Stable class                       | Target, state or fallback                                            |
+| -------------------- | ---------------------------------- | -------------------------------------------------------------------- |
+| `root`               | `md3e-ListItem-root`               | Native li in every static, selectable, action and disclosure branch. |
+| `action`             | `md3e-ListItem-action`             | Native option/button/link/disclosure trigger, not its li.            |
+| `content`            | `md3e-ListItem-content`            | Shared label-content span.                                           |
+| `primary`            | `md3e-ListItem-primary`            | Primary label span.                                                  |
+| `secondary`          | `md3e-ListItem-secondary`          | Optional supporting-text span.                                       |
+| `overline`           | `md3e-ListItem-overline`           | Optional overline span.                                              |
+| `leading`            | `md3e-ListItem-leading`            | Optional aria-hidden decorative span.                                |
+| `trailing`           | `md3e-ListItem-trailing`           | Optional decorative content/indicator span.                          |
+| `selectionIndicator` | `md3e-ListItem-selectionIndicator` | Shared decorative indicator span.                                    |
+| `actionRow`          | `md3e-ListItem-actionRow`          | Div containing primary/supplementary actions.                        |
+| `leadingAction`      | `md3e-ListItem-leadingAction`      | Independent leading-action span wrapper.                             |
+| `secondaryAction`    | `md3e-ListItem-secondaryAction`    | Independent trailing-action span wrapper.                            |
+| `expansionIndicator` | `md3e-ListItem-expansionIndicator` | Decorative disclosure-icon span.                                     |
+| `expansionPanel`     | `md3e-ListItem-expansionPanel`     | Native Base UI panel div.                                            |
+| `expansionContent`   | `md3e-ListItem-expansionContent`   | Panel's content div.                                                 |
+| `ripple`             | `md3e-ListItem-ripple`             | Native press-feedback span.                                          |
+| `static`             | `md3e-ListItem-static`             | Root of a noninteractive row.                                        |
+| `selectable`         | `md3e-ListItem-selectable`         | Root of a selectable option.                                         |
+| `actionable`         | `md3e-ListItem-actionable`         | Root of an action, link, or disclosure row.                          |
+| `expandable`         | `md3e-ListItem-expandable`         | Disclosure root, alongside `actionable`.                             |
+| `divider`            | `md3e-ListItem-divider`            | Root with `divider` enabled.                                         |
+| `disabled`           | `md3e-ListItem-disabled`           | Disabled root, including disabled selection inherited from List.     |
+| `readOnly`           | `md3e-ListItem-readOnly`           | Read-only selectable root, including the inherited state.            |
+| `lines1`             | `md3e-ListItem-lines1`             | Root and any `actionRow` for the resolved line count.                |
+| `lines2`             | `md3e-ListItem-lines2`             | Root and any `actionRow` for the resolved line count.                |
+| `lines3`             | `md3e-ListItem-lines3`             | Root and any `actionRow` for the resolved line count.                |
 
 Export: `listItemTokens`.
 
@@ -524,13 +522,13 @@ Export: `listItemTokens`.
 | `focusIndicatorWidth`                      | `--md-comp-list-item-focus-indicator-width`                               | secondary / 3px. The inset outline offset tracks the width.                                                                                                                                                           |
 | `supplementaryActionMinSize`               | `--md-comp-list-item-supplementary-action-min-size`                       | 48px / 8px. Wrapper target reservation and balanced inline inset; supplied controls own their skin/state.                                                                                                             |
 | `supplementaryActionPaddingInline`         | `--md-comp-list-item-supplementary-action-padding-inline`                 | 48px / 8px. Wrapper target reservation and balanced inline inset; supplied controls own their skin/state.                                                                                                             |
-| `expandedContainerColor`                   | `--md-comp-list-expand-expanded-list-item-container-color`                | See the authoritative slot guide for its native target, state or fallback.                                                                                                                                            |
-| `expandedContainerShape`                   | `--md-comp-list-expand-container-shape`                                   | See the authoritative slot guide for its native target, state or fallback.                                                                                                                                            |
-| `expansionIndicatorContainerColor`         | `--md-comp-list-expand-collapsed-list-item-trailing-icon-container-color` | See the authoritative slot guide for its native target, state or fallback.                                                                                                                                            |
-| `expandedExpansionIndicatorContainerColor` | `--md-comp-list-expand-expanded-list-item-trailing-icon-container-color`  | See the authoritative slot guide for its native target, state or fallback.                                                                                                                                            |
-| `expansionIndicatorColor`                  | `--md-comp-list-expand-collapsed-list-item-trailing-icon-icon-color`      | See the authoritative slot guide for its native target, state or fallback.                                                                                                                                            |
-| `expandedExpansionIndicatorColor`          | `--md-comp-list-expand-expanded-list-item-trailing-icon-icon-color`       | See the authoritative slot guide for its native target, state or fallback.                                                                                                                                            |
-| `expansionIndicatorShape`                  | `--md-comp-list-expand-trailing-icon-shape`                               | See the authoritative slot guide for its native target, state or fallback.                                                                                                                                            |
+| `expandedContainerColor`                   | `--md-comp-list-expand-expanded-list-item-container-color`                | Expanded row background. Falls back to `containerColor`, then `listTokens.expandedSegmentedItemContainerColor` in segmented lists, then `surface`.                                                                    |
+| `expandedContainerShape`                   | `--md-comp-list-expand-container-shape`                                   | Expanded row radius. Falls back to `containerShape`, then the large system corner (`16px`).                                                                                                                           |
+| `expansionIndicatorContainerColor`         | `--md-comp-list-expand-collapsed-list-item-trailing-icon-container-color` | Collapsed indicator background. Defaults to `surface`.                                                                                                                                                                |
+| `expandedExpansionIndicatorContainerColor` | `--md-comp-list-expand-expanded-list-item-trailing-icon-container-color`  | Expanded indicator background. Falls back to `expansionIndicatorContainerColor`, then `surfaceContainer`.                                                                                                             |
+| `expansionIndicatorColor`                  | `--md-comp-list-expand-collapsed-list-item-trailing-icon-icon-color`      | Collapsed indicator icon. Defaults to the resolved label color.                                                                                                                                                       |
+| `expandedExpansionIndicatorColor`          | `--md-comp-list-expand-expanded-list-item-trailing-icon-icon-color`       | Expanded indicator icon. Falls back to `expansionIndicatorColor`, then the resolved label color.                                                                                                                      |
+| `expansionIndicatorShape`                  | `--md-comp-list-expand-trailing-icon-shape`                               | Indicator radius in either state. Defaults to the full system corner (`9999px`).                                                                                                                                      |
 | `expansionIndicatorSize`                   | `--md-comp-list-item-expansion-indicator-size`                            | 40px / 20px. The decorative indicator and its SVG; no extra interactive target.                                                                                                                                       |
 | `expansionIndicatorIconSize`               | `--md-comp-list-item-expansion-indicator-icon-size`                       | 40px / 20px. The decorative indicator and its SVG; no extra interactive target.                                                                                                                                       |
 | `expansionContentColor`                    | `--md-comp-list-item-expansion-content-color`                             | onSurface / 16px / 10px; inner panel content, whose top padding stays 0.                                                                                                                                              |

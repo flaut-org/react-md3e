@@ -72,7 +72,7 @@ Checked 2026-12-03 against these official sources:
 - [MUI Button API](https://mui.com/material-ui/api/button/) and the existing
   [Button slot adaptation](button.md): root, startIcon, endIcon, loadingIndicator names reuse the
   Button anatomy; label is this library's existing MD3 content wrapper.
-- [Base UI Toggle](https://base-ui.com/react/components/toggle): installed 1.9.0 render composition,
+- [Base UI Toggle](https://base-ui.com/react/components/toggle): version 1.9.0 render composition,
   actual pressed/disabled state and unique string value contract.
 
 All five slots expose existing anatomy. This is an explicit extension of the general MUI slots
@@ -81,21 +81,7 @@ There are no inert grouped, loadingWrapper or loadingIconPlaceholder slots. Nati
 forwarding, MUI arbitrary object values, independent selected/onChange, MD2 variants/palettes,
 classes/sx and a MUI styling runtime are not added. No MUI implementation source was copied.
 The [ButtonGroup design contract](../components/button-group.md) retains MD3 source provenance;
-live MD3/Figma visual conformance was not verified by this API migration.
-
-## Verification boundaries
-
-Initial dated invariants and scoped verification evidence are in
-`test-results/ui-review/all-slots-2026-12-02/button-group-button/`. Source types and five source
-SSR/runtime probes cover own/native separation, all five parts, default sibling anatomy,
-single/null/multiple/nested initial selection, actual render-state callbacks, unavailable loading,
-primitive ARIA/tabindex protection, handler order, ref cleanup transport and registered roots.
-Five parent ButtonGroup source probes were rerun for cancellation, context, direction and selection
-composition. The child source harness uses generated class-name stubs and does not require an
-existing built package; it cannot verify CSS extraction or visual output. Manual ref invocation
-proves transport/cleanup preservation, not actual browser attachment. Full package declarations,
-consumer builds, browser keyboard/focus/ref, responsive/RTL geometry, normal/reduced intermediate
-motion, viewed images, RSC/hydration and independent QA remain UNVERIFIED pending parent integration.
+visual parity with MD3 and Figma remains unverified.
 
 <!-- customization-contract:start -->
 
@@ -127,9 +113,4 @@ Use this component's slot `className` for local part overrides. Button's selecte
 disabled/loading, variant, size and shape classes remain on the same native root; there is no second
 state owner. Browser/primitive state attributes remain live internal inputs, not consumer structural
 selectors, and uncontrolled selection still comes directly from Base UI's render state.
-
-The CSS rollout inventory is
-`test-results/ui-review/css-customization/button-group-button/invariants-2026-12-05.md`.
-Fresh package exports, CSS extraction/layers, browser interaction/geometry, image review and
-independent QA are centralized integration gates and remain UNVERIFIED by source-only checks.
 <!-- customization-contract:end -->

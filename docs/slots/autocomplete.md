@@ -1,16 +1,5 @@
 # Autocomplete slots
 
-Sources accessed 2026-12-03:
-
-- [MUI Autocomplete API](https://mui.com/material-ui/api/autocomplete/), displayed version 9.6.0.
-- Current upstream [Autocomplete implementation](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/Autocomplete/Autocomplete.js)
-  and [types](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/Autocomplete/Autocomplete.d.ts),
-  master as accessed on that date; the documentation did not supply a pinned commit.
-- [Base UI Combobox](https://base-ui.com/react/components/combobox) and installed 1.9.0 implementation.
-
-Slot names follow MUI's eight current Autocomplete slots. No MUI implementation or runtime was copied;
-MD3 presentation and Base UI selection/focus remain owned by this package.
-
 | Slot             | Default                                        | Native prop target and behavior                                                                                                                             |
 | ---------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `root`           | `div`                                          | Outer field wrapper. Native id, class/style, direction, events and ref.                                                                                     |
@@ -36,7 +25,8 @@ After dismissal its accessible closed-state name returns.
 ```tsx
 <Autocomplete
   options={['Paris', 'Rome']}
-  label="Destination"
+  multiple
+  label="Destinations"
   slots={{ root: 'section', paper: PopupSurface }}
   slotProps={{
     root: { id: 'destination-field', className: 'destination' },
@@ -61,26 +51,29 @@ aria-label/aria-labelledby remain fallback input names for the existing unlabele
 explicit renderInput htmlInput name can override that fallback.
 
 ```tsx
-renderInput={(params) => (
-  <TextField
-    {...params}
-    InputProps={{ ...params.InputProps, startAdornment: '→' }}
-    slots={{ ...params.slots, inputLabel: CustomLabel }}
-    slotProps={{
-      ...params.slotProps,
-      input: { ref: fieldContainerRef },
-      htmlInput: { ...params.slotProps.htmlInput, id: 'destination-input', maxLength: 80 },
-    }}
-  />
-)}
+<Autocomplete
+  options={['Paris', 'Rome']}
+  label="Destination"
+  renderInput={(params) => (
+    <TextField
+      {...params}
+      InputProps={{ ...params.InputProps, startAdornment: '→' }}
+      slots={{ ...params.slots, inputLabel: CustomLabel }}
+      slotProps={{
+        ...params.slotProps,
+        input: { ref: fieldContainerRef },
+        htmlInput: { ...params.slotProps.htmlInput, id: 'destination-input', maxLength: 80 },
+      }}
+    />
+  )}
+/>
 ```
 
-Preserve params.slots.input/htmlInput, params.slotProps.htmlInput handlers/ref, params.inputRef and
-params.InputProps ref/adornments. Only input and htmlInput are required render-parameter slots; root,
-inputLabel and formHelperText remain optional. TextField merges a new slotProps.input.ref with the
-existing InputProps.ref, retaining Autocomplete's anchor. Overwriting InputProps.ref directly would
-discard that anchor. `params.id` remains adapter metadata; the supplied htmlInput slot carries the
-actual default id so spreading params works with TextField's explicit own-prop boundary.
+Preserve `params.slots.input`, `params.slots.htmlInput`, the handlers and ref in `params.slotProps.htmlInput`,
+`params.inputRef`, and the ref and adornments in `params.InputProps`.
+Only the `input` and `htmlInput` replacements are required. The `root`, `inputLabel`, and `formHelperText` slots are optional.
+TextField merges `slotProps.input.ref` with `InputProps.ref`. Replacing `InputProps.ref` directly would discard
+Autocomplete's anchor. The default ID comes from `params.slotProps.htmlInput`, not from the top-level `params.id`.
 
 `slotProps.chip` accepts native div decoration, callbacks/ref plus input Chip variant, shape, icon,
 avatar, trailingIcon, deleteIcon, deleteLabel, disableRipple, dragged, onDelete and nested Chip
@@ -110,22 +103,28 @@ grouping, virtualization, renderValue, unsupported MUI slot aliases, MD2 variant
 contract or automatic inference of a replacement's required props. Input parts stay under renderInput
 and TextField; Autocomplete does not expose competing input slots.
 
-Default layout, MD3 classes, finite/reduced motion, scoped portal behavior and existing client boundary
-are retained. No CSS runtime, new provider or browser observer was added. Focused source type checks
-and scoped lint/format checks run in the implementation worker. Browser/visual, intermediate motion,
-SSR and aggregate package checks require the parent-run integration; they remain UNVERIFIED until
-that evidence is collected. The new `Components/Autocomplete slots` stories and colocated browser
-scenarios cover replacements, callback state, protected ARIA, refs/cleanup, whole-chip pointer/RTL
-keyboard removal, the status container and own-prop-only Button composition. Figma parity and
-unexecuted browsers are not claimed.
+The [Autocomplete browser tests](../../packages/react-md3e/src/components/autocomplete/tests/autocomplete-slots.browser.spec.ts)
+cover replacements, callback state, ARIA, ref cleanup, and chip removal by pointer and keyboard in RTL layouts.
+
+## Sources and adaptations
+
+The 2026-12-03 review used these sources:
+
+- [MUI Autocomplete API](https://mui.com/material-ui/api/autocomplete/), displayed version 9.6.0.
+- Current upstream [Autocomplete implementation](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/Autocomplete/Autocomplete.js)
+  and [types](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/Autocomplete/Autocomplete.d.ts),
+  master as accessed on that date; the documentation did not supply a pinned commit.
+- [Base UI Combobox](https://base-ui.com/react/components/combobox) and version 1.9.0 implementation.
+
+The slot names follow the reviewed MUI Autocomplete API. No MUI implementation or runtime was copied;
+MD3 presentation and Base UI selection/focus remain owned by this package.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-Read [the accepted customization contract](../customization.md). The following semantic class and
-token API is documented before implementation; generated hashes and diagnostic data markers are
-not consumer selectors. Imports are available from `/autocomplete` or the package root.
+Import classes and tokens from `@flaut-travel/react-md3e/autocomplete` or the package root.
+Use the [public selectors](../customization.md), not generated hashes or diagnostic data attributes.
 
 ### `autocompleteClasses` / `AutocompleteClassKey`
 

@@ -1,18 +1,5 @@
 # TextField slots
 
-Sources accessed on 2026-12-02:
-
-- [MUI TextField API](https://mui.com/material-ui/api/text-field/) (documentation displayed Material UI v9.6.0).
-- [MUI InputBase API](https://mui.com/material-ui/api/input-base/),
-  [FilledInput API](https://mui.com/material-ui/api/filled-input/), and
-  [OutlinedInput API](https://mui.com/material-ui/api/outlined-input/).
-- Official upstream [TextField types](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/TextField/TextField.d.ts)
-  and [TextField implementation](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/TextField/TextField.js),
-  current master accessed on that date; no pinned commit was supplied by the documentation.
-
-The slot names follow MUI. The implementation and native MD3 presentation are owned by this package;
-no MUI implementation was copied and no MUI runtime, styling provider or types are imported.
-
 | Slot             | Default                           | Supported props and behavior                                                                                                                         |
 | ---------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `root`           | `div`                             | Outer field's native attributes, `className`, `style`, `dir`, ref and events.                                                                        |
@@ -82,9 +69,24 @@ MD2 `standard` variant, minRows/maxRows autosizing or MUI theme/context contract
 the default native parts rather than automatically inferring replacement-specific required props.
 
 Default DOM layout, extracted CSS, label motion, forced colors and existing client boundary are
-preserved. No styling runtime, observer, context or additional client entry is introduced. The new
+preserved. No styling runtime, observer, context or additional client entry is introduced. The
 `Components/TextField slots` stories exercise all five replacements, callback owner state, legacy
 alias precedence, event counts, native constraints, refs/unmount cleanup, multiline and RTL.
+
+## Sources and adaptations
+
+The 2026-12-02 review used these sources:
+
+- [MUI TextField API](https://mui.com/material-ui/api/text-field/) (documentation displayed Material UI v9.6.0).
+- [MUI InputBase API](https://mui.com/material-ui/api/input-base/),
+  [FilledInput API](https://mui.com/material-ui/api/filled-input/), and
+  [OutlinedInput API](https://mui.com/material-ui/api/outlined-input/).
+- Official upstream [TextField types](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/TextField/TextField.d.ts)
+  and [TextField implementation](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/TextField/TextField.js),
+  `master` as of the review date. The documentation did not link to a pinned commit.
+
+The slot names follow MUI. The implementation and native MD3 presentation are owned by this package;
+no MUI implementation was copied and no MUI runtime, styling provider or types are imported.
 
 <!-- customization-contract:start -->
 
@@ -94,9 +96,7 @@ outline thickness. The ordinary focused palette must not hide validation state. 
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table describes the actual native targets; aliases
-share existing elements and add no wrappers.
+See the [customization contract](../customization.md) for layer order and token inheritance.
 Import `textFieldClasses` from the component's public entry or the package root.
 
 | Key              | Stable class                    | Target and purpose                                                                                                                               |
@@ -107,10 +107,9 @@ Import `textFieldClasses` from the component's public entry or the package root.
 | `inputLabel`     | `md3e-TextField-inputLabel`     | Label native props/ref plus shrink; the association id and htmlFor remain coherent with the control.                                             |
 | `formHelperText` | `md3e-TextField-formHelperText` | Supporting text native props/ref; its id is included in the control's aria-describedby.                                                          |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The `textFieldClasses` map additionally exposes these existing styling-only parts; they do not add
-new replacement slots or wrappers:
+Use root tokens for shared values and `slotProps` classes for local overrides.
+State attributes are not public styling selectors.
+The following `textFieldClasses` keys target existing elements. They do not add replacement slots:
 
 | Key              | Stable class                    | Target and purpose                                                   |
 | ---------------- | ------------------------------- | -------------------------------------------------------------------- |
@@ -120,12 +119,21 @@ new replacement slots or wrappers:
 | `notch`          | `md3e-TextField-notch`          | Existing hidden legend that supplies native notch width.             |
 | `notchText`      | `md3e-TextField-notchText`      | Existing legend text span; shares the effective floating typography. |
 
-Root-only prop-derived state keys are `filled`, `outlined`, `error`, `disabled`, `fullWidth`,
-`hasLabel`, `hasStartAdornment`, `hasEndAdornment`, `multiline`, `shrink` and `notShrink`. Each value
-is `md3e-TextField-<key>`, present only when its corresponding resolved condition holds. `shrink`
-and `notShrink` represent explicit true/false label props, not browser focus or value state. The
-native `:focus`, `:placeholder-shown` and `:autofill` conditions remain CSS-driven. Error/disabled
-classes follow the effective native-control state; no new focus/value hooks are introduced.
+Each root state class uses `md3e-TextField-<key>`.
+
+| Key                                    | Root condition                                                           |
+| -------------------------------------- | ------------------------------------------------------------------------ |
+| `filled`, `outlined`                   | Resolved `variant`. The default is `outlined`.                           |
+| `error`                                | The field has a validation error.                                        |
+| `disabled`                             | The native control is disabled after resolving input overrides.          |
+| `fullWidth`                            | The field fills its container.                                           |
+| `hasLabel`                             | The field has a label.                                                   |
+| `hasStartAdornment`, `hasEndAdornment` | The field has the corresponding adornment.                               |
+| `multiline`                            | The field uses its multiline mode.                                       |
+| `shrink`, `notShrink`                  | The label's `shrink` prop is explicitly `true` or `false`, respectively. |
+
+When `shrink` is omitted, the browser determines label position through `:focus`, `:placeholder-shown`,
+and `:autofill`. Neither explicit shrink class represents focus or the current value.
 
 ### Component tokens
 

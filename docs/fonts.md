@@ -1,39 +1,27 @@
 # Fonts
 
-react-md3e controls **which font a typography role uses**, not **how that font is loaded**.
-Applications can use their own static or variable fonts, multiple families, system fonts, Fontsource,
-or a font service. Roboto is a replaceable default, not a required download.
+The application loads fonts. The theme selects a font stack for each typography role.
+Roboto is the default first choice, not a required download. No font package or client provider is required.
+See [theming](theming.md), [Typography](components/typography.md), and [CSS loading](css-loading.md).
 
-The existing theme and CSS APIs are sufficient for these integrations. No Next.js dependency,
-client font loader, additional provider, or font package is required by the library. Theme generation
-stays in server/build code; component CSS is precompiled. See [theming](theming.md),
-[Typography](components/typography.md), and [CSS loading](css-loading.md).
-
-Source review: **2026-12-08**. Next.js implementation details below are pinned to **16.4.6**.
-The recipes are integration examples, not executed fixtures or performance measurements. Font files
-shown in examples are application-owned placeholders and are not included in this repository.
+The source review on 2026-12-08 used Next.js 16.4.6. The recipes use placeholder files that you
+supply in your application. They are not browser measurements or tested deployment configurations.
 
 ## Choose a loading strategy
 
-| Strategy                                    | Convenience and performance                                                                                                                              | SSR/RSC and bundlers                                                                                                        | Caching, licensing, and maintenance                                                                                                                       |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Local WOFF2 with ordinary `@font-face`      | Full control over faces, subsets, preload, and fallback metrics; the application prepares its files.                                                     | CSS-only; works with Next.js, React/Vite, CSR, and SSR.                                                                     | Use versioned asset URLs and appropriate hosting headers. The application owns web-embedding/self-hosting rights and asset maintenance.                   |
-| `next/font/google`                          | Downloads Google-provided font assets for self-hosting; generates CSS, preload, and fallback adjustments. Requires Google access during the build.       | Next.js integration, including RSC; not a portable Vite API.                                                                | Assets are served by the application. Preserve each font's license; behavior follows the selected Next.js version.                                        |
-| `next/font/local`                           | Convenient for custom files and offline builds; does not automatically shrink or subset those files.                                                     | Next.js integration, including RSC and Webpack/Turbopack.                                                                   | Emits static assets. The application supplies licensed files and remains responsible for their preparation and updates.                                   |
-| Fontsource                                  | Versioned npm packages with ready-made CSS; select static faces or a variable package. Installed package contents are not the same as browser downloads. | Needs a CSS/assets-aware bundler such as Vite, Webpack, or Next.js. Native Node SSR must not directly evaluate CSS imports. | Normal application asset caching. Pin package versions and preserve the selected font's license. Adds application dependencies, not library requirements. |
-| System fonts                                | No font assets or font network requests; appearance and metrics vary by platform.                                                                        | No loading integration; works in CSR, SSR, and RSC.                                                                         | No redistributed font files or font cache configuration. Lowest maintenance, but test representative operating systems.                                   |
-| External font/CDN service                   | Convenient catalog or commercial service; additional connections and external availability can affect delivery.                                          | A stylesheet link can be emitted in server HTML; a JavaScript loader is not inherently required.                            | Service-controlled caching and updates; account for CSP/CORS, service terms, font embedding rights, and any fees.                                         |
-| Separate react-md3e font package or adapter | Would currently duplicate font loaders or distribution packages.                                                                                         | Framework adapters add a compatibility matrix; mandatory integration would compromise framework independence.               | Font binaries, subsets, licenses, and framework versions add maintenance. Not needed for the scenarios in this guide.                                     |
-
-The portable starting point is application-owned WOFF2 plus `@font-face`. In a Next.js application,
-`next/font/local` is a convenient wrapper around prepared local files; `next/font/google` is useful
-when the selected family is in Google's catalog and build-time network access is acceptable.
-Fontsource is an optional asset-distribution choice. System fonts are a valid zero-download choice.
+| Strategy                                                         | When to use it                                  | What to check                                                                        |
+| ---------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [Local WOFF2 and `@font-face`](#local-static-and-variable-woff2) | Portable CSS for React, Vite, and Next.js       | Prepare licensed subsets and fallback metrics. Version URLs and configure caching.   |
+| [`next/font/local`](#local-variable-fonts-in-app-router)         | Next.js with your own files or an offline build | Next.js emits the files you supply. It does not shrink them or remove unused glyphs. |
+| [`next/font/google`](#google-fonts-alternative)                  | Self-host Google Fonts through Next.js          | The build needs network access. Choose preloads and verify the font license.         |
+| [Fontsource](#optional-fontsource)                               | Versioned npm assets with CSS for a bundler     | Pin the package and choose faces. Keep CSS imports out of native Node.js.            |
+| [System fonts](#system-fonts-without-requests)                   | No font file requests                           | Test metrics and glyphs on representative operating systems.                         |
+| [External service](#external-font-services)                      | A provider hosts the stylesheet and files       | Check availability, caching, CSP, CORS, licensing, and fees.                         |
 
 [Fontsource installation](https://fontsource.org/docs/getting-started/install) explains its CSS/bundler
 requirements. [MDN's `@font-face` reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face)
 recommends WOFF2 for modern web delivery. The actual saving depends on the compared files, glyphs,
-styles, and axes; changing the filename extension does not convert a font.
+styles, and axes. Changing the filename extension does not convert a font.
 
 Google Fonts are open-source, but usage and redistribution still follow each font's license; see
 [the official FAQ](https://developers.google.com/fonts/faq). A Fontsource package or library wrapper
@@ -70,13 +58,12 @@ const theme = createTheme({
 });
 ```
 
-This example assigns families; it does not load any of them. Supply their font faces separately.
-There is no two-family limit: individual roles and fallback stacks can reference additional families.
+Supply the font files separately. Individual roles and fallback stacks can reference more than two families.
 
 Each role accepts `fontFamily`, `fontSize`, `lineHeight`, `fontWeight`, and `letterSpacing`.
-Size, line-height, and tracking are finite numbers in CSS px, emitted as rem using a 16px reference;
-size and line-height must be positive. Weight must be within 1–1000. A family must be a nonempty
-string. Unknown roles/properties and invalid metrics throw during generation.
+Specify size, line height, and tracking as finite numbers in CSS pixels. The generator converts them to
+`rem` using a 16px reference. Size and line height must be positive. Use weights between 1 and 1000
+and nonempty family strings. Unknown roles, unknown properties, and invalid metrics throw `TypeError`.
 
 Baseline and emphasized overrides are independent: changing `bodyLarge` does not change
 `bodyLargeEmphasized`. Shared brand/plain stacks apply to both sets. The resolver does not inspect
@@ -88,6 +75,8 @@ font files or verify that a family, glyph, or weight exists. See
 A family can reference an application CSS variable:
 
 ```ts
+import { createTheme } from '@flaut-travel/react-md3e/theme';
+
 const theme = createTheme({
   typography: {
     brandFontFamily: 'var(--app-font-brand, Georgia, serif)',
@@ -126,8 +115,7 @@ Avatar, Chip, Menu, navigation, tabs, and the other text-bearing components like
 tokens or compose existing text/control components. Individual [slot guides](slots/README.md)
 document their component tokens and native customization targets.
 
-Large and extra-large buttons therefore use the **brand** family by default. Setting only
-`plainFontFamily` is not a universal control-font override. An unlayered reset such as
+Large and extra-large buttons use the brand family. Changing `plainFontFamily` alone does not affect them. An unlayered reset such as
 `button, input { font: inherit; }` can also override library typography; put broad resets in the
 `reset` layer, following [the cascade contract](customization.md#cascade-guarantee).
 
@@ -147,9 +135,8 @@ not a consumer loading requirement. See the [package runtime dependencies](../pa
 
 ### Defining a variable is different from applying a family
 
-Setting `font-family` on `body` does not rewrite the library's role tokens. The same applies to a
-Next.js font's `className` on an ancestor: descendants that explicitly select role families do not
-simply inherit that ancestor's `font-family`.
+Setting `font-family` on `body` or a Next.js font's `className` on an ancestor does not change role tokens.
+A descendant that specifies its own font family does not inherit the ancestor's family.
 
 [`ThemeProvider`](../packages/react-md3e/src/theme/theme-provider/theme-provider.component.tsx) renders
 a native CSS scope without React theme context, hooks, or a client directive. Its scope's own
@@ -158,9 +145,8 @@ token changes the scope's property, not every descendant role's family.
 
 Declare application font variables on the ThemeProvider root or an ancestor, such as `html`.
 Custom properties resolve references in their values **before inheritance**, as specified by
-[CSS Variables](https://www.w3.org/TR/css-variables-1/#cycles). A role token declared on a provider
-cannot use a font variable that exists only on a descendant. Likewise, redefining only the alias
-below an ancestor's already-resolved role token does not re-resolve that inherited token.
+[CSS Variables](https://www.w3.org/TR/css-variables-1/#cycles). A role token declared on a provider cannot use a font variable defined only on a descendant.
+Changing the alias below the provider does not change the inherited role token.
 
 Use a fallback inside the family reference, such as
 `var(--app-font-plain, system-ui, sans-serif)`. It handles a missing variable, not missing glyphs;
@@ -175,8 +161,7 @@ also complete, not a partial merge with an ancestor's theme.
 
 For nested themes, pass the desired typography options again, or reuse the same generated theme
 when its tokens should stay identical. A CSS-exported nested theme must put its intended role values
-on that nested scope. `colorScheme="inherit"` inherits only the native color scheme; it does not
-enable theme merging or typography inheritance.
+on that nested scope. `colorScheme="inherit"` applies only to the native color scheme, not typography.
 
 ### Portals follow the physical DOM
 
@@ -185,17 +170,17 @@ Dialog, Popover, Tooltip, and modal BottomSheet use the shared
 It resolves the nearest theme or existing portal host, falling back to `body`, after hydration.
 BottomSheet delegates to [Sheet](../packages/react-md3e/src/components/sheet/sheet.component.tsx).
 The default destination therefore retains the enclosing theme's CSS ancestry without copying
-computed styles. Interactive overlays mounting after hydration is not a font-loading requirement.
+computed styles. The application can load fonts before the overlay mounts.
 
 Variables on an unrelated trigger, field, or intermediate wrapper do not automatically reach a
 popup mounted elsewhere. An explicit `container` outside the original theme needs its own correct
-theme/ancestor token scope. Merely declaring a Next.js font variable on `html` makes the alias
-available there, but does not supply missing role-token overrides outside the original theme.
+theme/ancestor token scope. A Next.js font variable on `html` makes the alias available throughout the document.
+It does not apply a theme's role overrides outside that scope.
 See [physical DOM inheritance](customization.md).
 
 ## Next.js
 
-### What next/font actually does
+### How Next.js loads fonts
 
 The [official font reference](https://nextjs.org/docs/app/api-reference/components/font) documents
 the CSS exports, loading options, and route-dependent preloading. For Next.js 16.4.6:
@@ -210,9 +195,8 @@ the CSS exports, loading options, and route-dependent preloading. For Next.js 16
   finds the response's font files and marks matching subsets for preload. Other emitted subsets can
   still be fetched when matching text is rendered. This is not application-text-based subsetting.
 - Selected Google weights/styles and additional variable axes affect the requested assets.
-  Extra axes are opt-in; the documented default keeps the weight axis without requesting every
-  possible additional axis. There is no promise to analyze an application's strings or remove all
-  unused glyphs automatically.
+  By default, the loader keeps the weight axis. Request extra axes explicitly.
+  The loader does not analyze application strings to remove unused glyphs.
 - `next/font/local` generates font-face CSS and publishes the supplied files. It does **not**
   automatically convert TTF to WOFF2, subset glyphs, or trim variable axes. The
   [Webpack loader](https://github.com/vercel/next.js/blob/v16.4.6/packages/font/src/local/loader.ts)
@@ -220,9 +204,9 @@ the CSS exports, loading options, and route-dependent preloading. For Next.js 16
   also uses the original file contents. Prepare suitable webfonts before calling it.
 
 Both loaders generate family/style exports and support `display`, `preload`, fallback families,
-and fallback metric adjustment. The documented display default is `swap`; preload defaults to true.
-Google adjustment defaults to true; local adjustment defaults to Arial, with Times New Roman or
-false available. Adjustment uses available metrics; it is not a guarantee of zero layout shift.
+and fallback metric adjustment. Both default to `display: 'swap'` and `preload: true`.
+The Google loader defaults to `adjustFontFallback: true`. The local loader defaults to `'Arial'`
+and also accepts `'Times New Roman'` or `false`. Metric adjustment does not prevent every layout shift.
 
 Preloading follows the page/layout using the font: a root layout can preload it on every route.
 All files in one local loader call share its preload setting, so a long static face list can
@@ -421,21 +405,23 @@ for SSR asset integration. No font-related client effect or hydration boundary i
 
 ### Optional Fontsource
 
-After adding the selected Fontsource package to the application's dependencies, import its CSS once
-from the application entry or framework-approved global stylesheet location:
+Add the font package to your application. Import its CSS once in the application entry or global stylesheet.
+For example, [Storybook](../.storybook/preview.tsx) uses these static weights from `@fontsource/roboto`:
 
 ```ts
-import '@fontsource-variable/inter';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/500.css';
+import '@fontsource/roboto/600.css';
+import '@fontsource/roboto/700.css';
 ```
 
-In the separate server/build theme configuration, set the desired families to its actual CSS name,
-for example `plainFontFamily: '"Inter Variable", system-ui, sans-serif'`. Set the brand family too if
-it should use the same font. Do not import the CSS package into a plain Node theme-generation script.
+Import only the weights and styles you use. Normal faces do not include italic.
+For a variable font such as Inter, install `@fontsource-variable/inter` and import it in the application entry.
+Use its CSS family name in the theme, for example `plainFontFamily: '"Inter Variable", system-ui, sans-serif'`.
+Set the brand family too if both stacks should use Inter. Do not import font CSS in a Node.js theme script.
 
-For static packages, import the weights/styles used, such as `@fontsource/inter/400.css` and
-`@fontsource/inter/500.css`, plus 700/italic faces when required. Normal imports do not include italic
-automatically. Fontsource's generated `unicode-range` rules let the browser select subset files;
-they do not imply that it downloads only individual glyph bytes. Check the
+Fontsource's `unicode-range` rules let the browser select subset files, not individual glyph bytes.
+See the
 [installation](https://fontsource.org/docs/getting-started/install),
 [variable-font](https://fontsource.org/docs/getting-started/variable), and
 [subset](https://fontsource.org/docs/getting-started/subsets) guides for the selected package.
@@ -445,6 +431,8 @@ they do not imply that it downloads only individual glyph bytes. Check the
 Generate a theme with both stacks set explicitly and omit font-face/font-package imports:
 
 ```ts
+import { createTheme } from '@flaut-travel/react-md3e/theme';
+
 const theme = createTheme({
   typography: {
     brandFontFamily: 'system-ui, sans-serif',
@@ -493,7 +481,7 @@ A generic subset name alone is not evidence that a particular symbol exists.
 itself. Prepare actual subsets with licensed tooling if needed, and provide script-appropriate
 fallback families. Do not preload every script merely because it exists in the catalog.
 
-### Fallbacks, font-display, and CLS
+### Fallbacks, `font-display`, and cumulative layout shift (CLS)
 
 Choose fallback families for both readability and compatible metrics: glyph widths, x-height,
 ascender/descender, and line gap can change wrapping and alignment. The
@@ -507,7 +495,7 @@ Preload only genuinely critical faces with matching URLs and request/CORS modes.
 weight, script, and family can consume bandwidth without benefiting the current screen. See
 [font delivery guidance](https://web.dev/articles/font-best-practices).
 
-Neither `font-display`, matching line-height, nor Next's fallback adjustment guarantees zero CLS.
+Neither `font-display`, matching line height, nor Next.js fallback adjustment guarantees zero CLS.
 Measure the actual transition from fallback to font, including TextField labels/notches, narrow
 buttons, multiline content, and already-open overlays.
 
@@ -523,27 +511,23 @@ Choose expressive faces for suitable display/headline content; preserve readabil
 small labels. Adjust line-height and tracking for the selected font rather than assuming Roboto's
 metrics fit every family. See [applying type](https://m3.material.io/styles/typography/applying-type).
 
-The current official guidance also includes language-height categories introduced in August 2026.
+The guidance reviewed in December 2026 includes language-height categories introduced in August 2026.
 react-md3e does not automatically select script-height categories or expand fixed-height components
-by language. Its role metrics and relevant component geometry can be overridden explicitly. A font
-with all required glyphs can still need taller lines or controls; automatic script-height adaptation
-would be a separate feature, not a reason to add a font loader.
+by language. Its role metrics and relevant component geometry can be overridden explicitly. A font with all required glyphs can still need taller lines or controls.
 
-## Measure three different sizes
+## Measure package size, build output, and network transfers
 
-Keep these results separate:
+These measurements answer different questions:
 
-1. **npm distribution/install size:** the package tarball and unpacked contents, including files an
-   application never imports. Account for optional application font dependencies separately.
-2. **Emitted asset size:** all font files in a production build, including faces/subsets not used by
-   the current route. A file copied to the output is not necessarily downloaded by every visitor.
-3. **Actual browser transfer:** font/CSS bytes transferred for a specified route, text, weights,
-   preload policy, and cache state. An unused font-face normally differs from an explicit preload.
+| Measure          | What to include                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------------- |
+| npm distribution | The tarball and unpacked contents, including unused files. Count optional font packages separately.  |
+| Build output     | Every emitted font file, including faces and subsets unused on the current route.                    |
+| Network transfer | Font and CSS bytes transferred for a specific route, text, weights, preload policy, and cache state. |
 
 Record unique URLs, file formats, response sizes, transferred bytes, and cache outcomes. Compare
 TTF and WOFF2 with equivalent family/version, glyph coverage, styles, and axes before attributing a
-difference solely to format. A consumer choosing full TTF files does not establish a library defect.
-No numerical download reduction or Lighthouse improvement is claimed without measurements.
+difference solely to format. Measure any claimed transfer or Lighthouse improvement in the application.
 
 ## Integration verification checklist
 
@@ -570,6 +554,5 @@ cross-origin Resource Timing can hide size details without the appropriate timin
 The CSS Font Loading API can help wait for a face, but does not by itself prove that every visible
 glyph came from the intended file or that no synthetic style was used.
 
-This guide records source-supported behavior and proposed checks. The placeholder recipes,
-cross-browser rendering, font transfers, and CLS outcomes remain **UNVERIFIED** until exercised with
-the application's real files and deployment. It makes no new Figma-parity or benchmark claim.
+Cross-browser rendering, network transfers, and cumulative layout shift (CLS) remain **UNVERIFIED**
+until you test the application's own fonts and deployment.

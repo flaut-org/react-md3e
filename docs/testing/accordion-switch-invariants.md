@@ -44,3 +44,8 @@ normal/reduced, light/dark, differing timing overrides, real pointer/keyboard, r
 unmounted content. Observe seam paint before, during, near contact and after native hidden, not
 only final screenshots or computed transition names. Figma, physical devices/AT and unexecuted
 engines stay UNVERIFIED. Independent QA saves a separate fresh inventory before fix observation.
+
+## Verification record
+
+The [controlled switch results](accordion-switch-verification.md) record the original failure,
+the correction, and the limits of independent testing.

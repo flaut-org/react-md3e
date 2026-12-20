@@ -1,4 +1,4 @@
-# TabPanel slots — 2026-12-03
+# TabPanel slots
 
 `TabPanel` exposes its existing `root` only, a `div` by default. Its component props are
 `value`, `children`, `keepMounted`, `slots` and `slotProps`. Generic native classes, styles,
@@ -39,7 +39,7 @@ substitute for a `selected` field. The default tab family remains horizontal.
 ## Generated IDs and explicit naming
 
 `slotProps.root.id` is intentionally unsupported, both in objects and callbacks, and supplying
-a defined ID from JavaScript throws a useful error. Base UI **1.9.0** generates a Panel ID using
+a defined ID from JavaScript throws a `TypeError`. Base UI generates the panel ID with
 `useBaseUiId()` without an external-ID argument. Its layout effect registers that generated ID
 for the matching tab's `aria-controls`. A native/render override changes only the DOM ID; the
 effect continues registering the generated value on subsequent value/mount registrations.
@@ -52,11 +52,8 @@ put an anchor ID on an owned child when navigation needs a stable application ID
 Tab, providing a supported SSR accessible name without replacing the panel identity. Explicit
 `aria-label` suppresses inferred labeling; an explicit `aria-labelledby` takes precedence.
 
-Default tab/panel associations retain Base UI's existing post-commit registration timing.
-This migration does not promise fully associated automatic server markup. When an upstream
-version publicly supports registering an external Panel ID, reassess this restriction with
-mounted value, unmount/remount, keepMounted and hydration association tests. Do not replace
-the primitive's private context or patch DOM IDs to emulate support.
+Automatic tab and panel associations depend on registration after the client commits.
+For an accessible name in server-rendered HTML, supply an explicit label rather than changing the panel ID.
 
 ## MUI comparison and provenance
 
@@ -64,39 +61,25 @@ Checked official sources on **2026-12-03**:
 
 - [MUI TabPanel API](https://mui.com/material-ui/api/tab-panel/) identifies `@mui/lab/TabPanel`
   as the counterpart, with `value`, children, `keepMounted=false`, a root div and a root ref.
-  The latest fetch reports **v9.6.0** and has no formal slots table. This package extends its
+  The reviewed version is v9.6.0 and has no formal slots table. This package extends its
   semantic root through the shared structural convention. It omits MUI styling APIs and moves
-  generic native props under `slotProps.root` at the user's request.
+  generic native props under `slotProps.root`.
 - [MUI TabContext API](https://mui.com/material-ui/api/tab-context/) reports **v9.5.0** and
   owns the selected value without a host ref. Our existing Tabs/Base UI context remains the
-  selection owner; this change does not introduce a second context or state owner.
+  selection owner.
 - [MUI structural customization](https://mui.com/material-ui/customization/overriding-component-structure/)
   reports **v9.6.0** and establishes root naming, replacement components and slot props. Our
   shared callback contract retains default native typing and requires compatible ref forwarding.
 - [Base UI Tabs documentation](https://base-ui.com/react/components/tabs) reports **1.9.0**:
   Panel uses a div, supports value/keepMounted/render, and supplies actual hidden, orientation,
-  activation direction and transition lifecycle. Installed `@base-ui/react@1.9.0`
+  activation direction and transition lifecycle. The reviewed `@base-ui/react@1.9.0`
   `tabs/panel/TabsPanel.mjs` confirms ID generation/registration behavior; this is a compatibility
   observation, not a copied implementation or dependency on private state.
 
 The API links to
 [MUI v9.6.0 TabPanel source](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-lab/src/TabPanel/TabPanel.tsx).
-That link and the corresponding raw URL were unavailable through the browsing tool; source-code
+That link and the corresponding raw URL were unavailable during the review; source-code
 comparison there is **UNVERIFIED**. No MUI source was copied and no MUI dependency was added.
-
-## Verification
-
-Initial constraints were recorded before testing in
-`test-results/ui-review/all-slots-2026-12-02/tab-panel/initial-invariants-2026-12-03.md`.
-The colocated source tests cover selected/inactive/null SSR mounting, retained hidden/inert
-content, native/custom roots, merged classes/styles, actual callback lifecycle, refs with cleanup,
-event order, ID rejection/preservation and explicit labeling. The type fixture covers own-only
-props, native root routing, ref/event inference, rejected root IDs and content ownership.
-
-The source SSR harness uses existing built class-name modules and does not establish fresh CSS
-extraction. Live association after registration, focus/keyboard/hydration, visual/RTL/theme and
-normal/reduced intermediate motion checks remain **UNVERIFIED** in this worker; the parent
-catalog integration owns those browser and independent QA checks. No visual baselines changed.
 
 <!-- customization-contract:start -->
 
@@ -149,8 +132,4 @@ width and offset still consume their controls. No panel animation is introduced.
 </TabPanel>
 ```
 
-The source render/type checks cover class/token forwarding and primitive ownership; the colocated
-browser contracts cover ordinary-class priority in both CSS orders, ancestor/root focus tokens,
-unchanged baseline/forced-color focus and retained hidden content. Fresh emitted CSS, hydrated
-behavior and independent visual review are parent integration checks, not implied by source tests.
 <!-- customization-contract:end -->

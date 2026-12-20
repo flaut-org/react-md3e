@@ -1,11 +1,12 @@
 # Tabs
 
-See the [Tabs](../slots/tabs.md), [TabList](../slots/tab-list.md), [Tab](../slots/tab.md) and
-[TabPanel](../slots/tab-panel.md) slot APIs for native props, callback state and Material UI adaptations.
+Use `Tabs` to switch between related panels at the same level. Choose the primary or secondary
+variant. Both retain their geometry across Material You and Expressive themes. The theme's
+motion scheme controls the indicator springs. Import the family from the package root or
+`/tabs`. Both load the compiled CSS.
 
-Material 3 primary and secondary tabs organize related content at the same level. The same geometry
-works with Material You and Expressive themes; the existing theme's motion scheme controls indicator
-springs. Import the family from the root or `/tabs` with automatic CSS loading, including ThemeProvider defaults.
+For native attributes and callbacks, see the [Tabs](../slots/tabs.md), [TabList](../slots/tab-list.md),
+[Tab](../slots/tab.md), and [TabPanel](../slots/tab-panel.md) slot guides.
 
 ```tsx
 import { Tabs, TabList, Tab, TabPanel } from '@flaut-travel/react-md3e/tabs';
@@ -28,27 +29,29 @@ import { Tabs, TabList, Tab, TabPanel } from '@flaut-travel/react-md3e/tabs';
 
 ## API
 
-| Owner    | Prop                        | Default / contract                                                                                                                                |
-| -------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tabs     | `variant`                   | `primary`; `secondary` gives a full-width, square 2px underline and onSurface active content.                                                     |
-| Tabs     | `value`, `defaultValue`     | Controlled/initial string or number. `null` means no active tab. With neither supplied, Base UI selects the first enabled tab after registration. |
-| Tabs     | `onChange(event, value)`    | Called for selection changes. Return false or newly prevent the native event to cancel user selection.                                            |
-| TabList  | `scrollable`                | false; fixed rows divide available width equally, scrollable rows use intrinsic widths and a 52px leading inset.                                  |
-| TabList  | `selectionFollowsFocus`     | false; arrows move focus and Enter/Space select. Set true for automatic activation when content is immediately available.                         |
-| TabList  | `loopFocus`                 | true; arrows wrap at the ends. Set false to stop at the first/last tab.                                                                           |
-| Tab      | `value`                     | Required stable, unique string or number, matching a panel.                                                                                       |
-| Tab      | `label`, `children`         | Visible label. `label` takes precedence over children. Keep labels short and consistent across the row.                                           |
-| Tab      | `icon`, `iconPosition`      | Decorative icon; default stacked for primary, inline for secondary. Explicit `top` or logical `start` overrides placement.                        |
-| Tab      | `badge`                     | Optional consumer-owned status content. Stacked icons anchor badges with 6px overlap; inline/label badges sit 4px after the content.              |
-| Tab      | `disabled`, `disableRipple` | false; disabled tabs cannot activate; arrows may focus them so assistive technology can announce their state.                                     |
-| TabPanel | `value`                     | Required matching tab value.                                                                                                                      |
-| TabPanel | `keepMounted`               | false; inactive content unmounts. With true, it stays in the DOM with hidden semantics and retains local state.                                   |
+| Owner      | Prop                        | Default / contract                                                                                                                                |
+| ---------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tabs`     | `variant`                   | `primary`; `secondary` gives a full-width, square 2px underline and onSurface active content.                                                     |
+| `Tabs`     | `value`, `defaultValue`     | Controlled/initial string or number. `null` means no active tab. With neither supplied, Base UI selects the first enabled tab after registration. |
+| `Tabs`     | `onChange(event, value)`    | Called for selection changes. Return false or newly prevent the native event to cancel user selection.                                            |
+| `TabList`  | `scrollable`                | false; fixed rows divide available width equally, scrollable rows use intrinsic widths and a 52px leading inset.                                  |
+| `TabList`  | `selectionFollowsFocus`     | false; arrows move focus and Enter/Space select. Set true for automatic activation when content is immediately available.                         |
+| `TabList`  | `loopFocus`                 | true; arrows wrap at the ends. Set false to stop at the first/last tab.                                                                           |
+| `Tab`      | `value`                     | Required stable, unique string or number, matching a panel.                                                                                       |
+| `Tab`      | `label`, `children`         | Visible label. `label` takes precedence over children. Keep labels short and consistent across the row.                                           |
+| `Tab`      | `icon`, `iconPosition`      | Decorative icon; default stacked for primary, inline for secondary. Explicit `top` or logical `start` overrides placement.                        |
+| `Tab`      | `badge`                     | Optional consumer-owned status content. Stacked icons anchor badges with 6px overlap; inline/label badges sit 4px after the content.              |
+| `Tab`      | `disabled`, `disableRipple` | false; disabled tabs cannot activate; arrows may focus them so assistive technology can announce their state.                                     |
+| `TabPanel` | `value`                     | Required matching tab value.                                                                                                                      |
+| `TabPanel` | `keepMounted`               | false; inactive content unmounts. With true, it stays in the DOM with hidden semantics and retains local state.                                   |
 
-Native attributes, className, style and refs belong in each part's `slotProps.root` (or the
-corresponding interior slot). Tab always renders a type=button, so it does not submit a surrounding form. TabList requires aria-label
-or aria-labelledby. Icon-only tabs require one of those names as well. Selection, panel roles and
-relationships belong to the components. Use explicit values for initial SSR selection; do not rely
-on registration fallback when a selected panel must appear before hydration.
+Pass native attributes, classes, styles, and refs through each part's `slotProps.root` or an
+interior slot. A Tab has `type="button"`, so it does not submit a form. Give the TabList and
+each icon-only Tab an `aria-label` or `aria-labelledby` on the root slot. TabList also accepts
+the name through `slotProps.list` or `slotProps.scroller`. All three refer to the same element.
+
+The components set selection, panel roles, and ARIA relationships. To show a selected panel before
+hydration, pass `value` or `defaultValue`. Registration fallback happens on the client.
 
 Base UI owns controlled/uncontrolled selection, roving focus, arrows, Home/End, disabled-item focus without activation,
 automatic fallback when a selected tab disappears or becomes disabled, and tab/panel ID relationships.
@@ -66,17 +69,17 @@ an outlineVariant 1px divider inside the height, 24px icons, and at least 48px t
 rows are 48px; stacked icon/label rows are 64px with a 2px gap; inline icons have an 8px gap.
 Fixed rows truncate long labels; use scrollable rows to preserve longer labels and larger sets.
 
-Tabs/TabList/Tab/TabPanel are interactive client entries with server-rendered markup and can be
-composed from RSC, including server/streamed panel children. Initial server markup has a static
-selected underline (24px primary fallback); Base UI's measured shared indicator replaces it after
-hydration. Panel ARIA associations settle when Base UI registers the parts. Tab accepts a static root ID
-before registration; live root callbacks cannot change it. Base UI 1.9 always registers its own panel
-ID, so TabPanel rejects custom root IDs. Use data-testid/ref or a child-owned anchor for application
-targets; explicit panel aria-labelledby/aria-label remain supported. See the slot documents for this
-version-specific limit. ThemeProvider stays
-server-compatible. Geometry measurements set only a label-width variable; Base UI measures tab
-geometry. ResizeObserver tracks font/label width changes. Selection and focus reveal overflow only
-inside the owning list, avoiding ancestor page scrolling.
+`Tabs`, `TabList`, `Tab`, and `TabPanel` render HTML on the server and hydrate for interaction.
+Panels can contain streamed Server Components. The server renders a static underline for the selected tab
+with a 24px primary fallback. Base UI replaces it with a measured indicator after hydration.
+
+Base UI registers tab and panel associations after mounting. A Tab can supply a static root ID before
+registration. A live callback cannot change it. [TabPanel](../slots/tab-panel.md#generated-ids-and-explicit-naming)
+rejects custom root IDs because Base UI registers its own generated ID. Use a ref, `data-testid`, or an ID
+on a child instead. Use `aria-labelledby` or `aria-label` for an explicit panel name.
+
+Base UI measures the tabs. A `ResizeObserver` tracks label width as text and fonts change.
+Selection and focus scroll only the owning list, not its ancestors.
 
 All rules are extracted from typed style objects. UI JavaScript contains no style compiler, theme
 generator, rule insertion or animation solver. Indicator translation/width use fast spatial theme
@@ -126,14 +129,14 @@ Inspected on 2026-11-23:
   revision `009564af4f3f92df06e213711cb5327ceabc4e47`, token version v0_162: geometry,
   typography and color references. The current official outlineVariant divider takes precedence over
   the older SecondaryNavigationTabTokens surfaceVariant divider role.
-- Requested [M3E documentation](https://matraic.github.io/m3e/#/components/tabs.html), its
+- [M3E documentation](https://matraic.github.io/m3e/#/components/tabs.html), its
   [static page](https://matraic.github.io/m3e/components/tabs.html),
   [TabElement.ts](https://github.com/matraic/m3e/blob/e8bf648be92ae30ca11f51645d4d9d0167730a5c/packages/web/src/tabs/TabElement.ts)
   and [TabsElement.ts](https://github.com/matraic/m3e/blob/e8bf648be92ae30ca11f51645d4d9d0167730a5c/packages/web/src/tabs/TabsElement.ts),
   revision `e8bf648be92ae30ca11f51645d4d9d0167730a5c`. Label-sized primary indicators,
   primary/secondary hierarchy, disabled semantics and reduced motion were inspected. This library
   uses its own Base UI adapter, typed object styles and theme springs. No source or icon assets were copied.
-- [Base UI Tabs](https://base-ui.com/react/components/tabs), installed version 1.9.0, for interaction,
+- [Base UI Tabs](https://base-ui.com/react/components/tabs), version 1.9.0, for interaction,
   SSR, registration, indicator geometry and panel persistence contracts.
 - Google's [Material 3 Figma kit](https://www.figma.com/community/file/1035203688168086460/material-3-design-kit)
   is identified, but its nodes were not accessed or visually verified. Figma parity is not claimed.
@@ -145,8 +148,9 @@ are outside this implementation. The minimum scrollable tab width is 90px; inlin
 Badges are arbitrary content; the separate Badge API loads its CSS automatically.
 Consumer routing should not turn this content-switching button into a navigation link.
 
-Verification lives in `tabs/tests`, the Next fixture `/tabs` and Storybook Components/Tabs. Browser
-coverage is Chromium; other browser engines and platform-native gestures are not claimed.
+The [Tabs tests](../../packages/react-md3e/src/components/tabs/tests), the `/tabs` fixture, and
+**Components/Tabs** in Storybook cover the API. Browser verification is limited to Chromium.
+Platform-native gestures are unverified.
 
 <!-- customization-contract:start -->
 

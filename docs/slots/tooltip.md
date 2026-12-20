@@ -1,9 +1,8 @@
 # Tooltip slots
 
-Implemented 2026-12-03. Native attributes, DOM events, `className`, `style` and `ref` belong to
-`slotProps`. Tooltip's default native-prop target is **`slotProps.tooltip`**, the popup surface.
-`children` stays the trigger element; native trigger attributes can be added through
-`slotProps.trigger` without replacing that element or dropping its original children/ref/handlers.
+Use `slotProps.tooltip` for native attributes, DOM events, classes, styles, and refs on the popup.
+The child is the trigger. Give the child its own accessible name.
+Use `slotProps.trigger` to add attributes without replacing its children, ref, or handlers.
 
 ```tsx
 <Tooltip
@@ -11,12 +10,12 @@ Implemented 2026-12-03. Native attributes, DOM events, `className`, `style` and 
   slots={{ tooltip: 'aside', body: 'section' }}
   slotProps={{
     tooltip: (state) => ({ 'className': 'journey-hint', 'data-open': state.open }),
-    trigger: { 'aria-label': 'Journey settings' },
+    trigger: { id: 'journey-settings' },
     arrow: { className: 'hint-caret' },
   }}
   arrow
 >
-  <IconButton>…</IconButton>
+  <IconButton slotProps={{ root: { 'aria-label': 'Journey settings' } }}>…</IconButton>
 </Tooltip>
 ```
 
@@ -65,13 +64,13 @@ Tooltip design contract continue to apply. Raw `id`, `dir`, ARIA and DOM callbac
 
 ## MUI correspondence and limits
 
-Official references accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI Tooltip API](https://mui.com/material-ui/api/tooltip/) (served v9.6.0).
 - [MUI Tooltip current source](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/Tooltip/Tooltip.js)
   ([raw source](https://raw.githubusercontent.com/mui/material-ui/master/packages/mui-material/src/Tooltip/Tooltip.js)).
 - [Base UI Tooltip](https://base-ui.com/react/components/tooltip) and
-  [Base UI Popover](https://base-ui.com/react/components/popover), installed 1.9.0.
+  [Base UI Popover](https://base-ui.com/react/components/popover), version 1.9.0.
 - [WAI-ARIA tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) and
   [WCAG content on hover or focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html).
 
@@ -94,16 +93,6 @@ arrow replacement remains absent when `arrow` is false. No MD2 styles or `.Mui*`
 are introduced; plain continues description semantics and rich continues named nonmodal dialog
 semantics. The existing [Tooltip design contract](../components/tooltip.md) supplies the Material
 provenance and all retained browser adaptations.
-
-## Verification scope
-
-Pre-test discovery: `test-results/ui-review/all-slots-2026-12-02/tooltip/invariants.initial.md`.
-Colocated source type checks reject top-level native props and unsupported/inert parts; browser
-checks cover actual custom portal/positioner/popup/caret/content nodes, existing Button description
-and event/ref composition, rich action focus, cancellation, disabled/empty/zero/default states,
-narrow viewport and reduced motion. Source bundles reuse existing extracted CSS without changing
-dist or any visual baselines. Actual results and image-review limits are recorded in the review
-artifacts; passing types alone do not establish visual, motion or accessibility conformance.
 
 <!-- customization-contract:start -->
 
@@ -172,8 +161,4 @@ coupled and are deliberately not exposed as independent geometry tokens.
 For example, `slotProps={{ root: { style: { [tooltipTokens.containerColor]: '#17324d' } } }}`
 changes the plain popup and caret through ordinary inherited custom properties. A plain application
 class on `slotProps.tooltip` can override library styling from the documented app cascade layer.
-
-Pre-test CSS discovery: `test-results/ui-review/css-customization/tooltip/invariants.initial.md`.
-Source/type checks do not establish compiled/browser, visual, motion or accessibility signoff;
-fresh built-package integration and independent QA are coordinated at the catalog level.
 <!-- customization-contract:end -->

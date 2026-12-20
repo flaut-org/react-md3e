@@ -1,43 +1,37 @@
-# UI QA infrastructure verification — 2026-11-27
+# UI QA infrastructure verification, 2026-11-27
 
-The independent-only baseline gate described in this dated report was subsequently extended to
-support explicit PR-author maintainer confirmation. See the current [baseline review policy](ui-quality.md#baseline-review).
-Historical verification results below remain unchanged.
+These results describe the initial tooling, not the current test inventory. At the time, only an
+independent collaborator could approve baselines. The [current policy](ui-quality.md#baseline-review)
+also accepts explicit maintainer confirmation from the PR author.
 
-## Audit and delivered scope
+## Audit scope
 
-The audit covered AGENTS.md, architecture/design/tooling documents, package scripts, Playwright,
-GitHub Actions, the Storybook preview and production Next.js fixtures. The existing suite had 71
-colocated browser-spec files, production HTTP/RSC/streaming/package checks and 53 Storybook story
-files before the new QA story group. It already contained regressions for all five reported date
-defects, including pixel-run checks for range dashes. Several checks observed only settled state or
-sampled paused animations; screenshots were diagnostic artifacts rather than reviewed comparisons.
-The browser suite used Chromium, a list reporter and failure traces.
+The review covered `AGENTS.md`, architecture, design, tooling, package scripts, Playwright, GitHub
+Actions, the Storybook preview, and production Next.js fixtures. The existing suite had 71 browser
+spec files and 53 Storybook story files. It also checked HTTP, RSC, streaming, and package behavior.
+All five reported date defects already had regressions, including checks on pixel runs for range
+dashes. Some checked only settled states or paused animations. The Chromium suite used a list
+reporter, failure traces, and diagnostic screenshots rather than reviewed comparisons.
 
-The implementation preserves that stack and adds strict Storybook screenshot comparisons, 22 initial
-Linux x64 baseline candidates, real-frame motion/focus/resize/clipping probes, constrained and nested
-fixtures, cross-browser and touch projects, console checks, a requirement inventory/report and policy
-tests. The fast UI suite contains 25 checks. The expanded suite contains 103 checks across three
-engines in normal and reduced motion plus Chromium touch. Their scopes and exact versions are
-recorded in artifacts. The traceability inventory contains 21 significant initial requirements.
-No package runtime dependency, styling runtime or client boundary was added.
+The change added strict Storybook comparisons with 22 Linux x64 baseline candidates. It also added
+native motion, focus, resize, and clipping measurements, constrained and nested fixtures, cross-browser
+and touch projects, console checks, a requirement registry, reports, and policy tests.
+The initial fast suite had 25 checks. The extended suite had 103 across three engines, normal and
+reduced motion, and Chromium touch emulation. The initial registry had 21 requirements. The change
+added no package runtime dependency, styling runtime, or client boundary.
 
 ## Commands and CI
 
-See [the workflow guide](ui-quality.md) for complete commands and review instructions. The main commands
-are `test:ui:container`, `test:ui:extended:container`, `test:ui:review`, `test:ui:update`,
-`test:ui:mutations:container` and `check:ui-contract`. Component paths, project names and `--grep`
-can narrow a run. Updates are explicit candidate generation; regular tests and CI never update images.
+The [workflow guide](ui-quality.md#commands-and-environments) lists the current commands and filters.
+Regular comparisons and CI did not generate candidates. The fast UI job reused package and Storybook
+builds. The extended matrix ran manually, weekly, or for PRs labeled `ui-extended`. Configured uploads
+included reports, traces, videos, screenshots, diffs, motion data, and specification coverage.
 
-CI reuses existing package/Storybook builds for a new fast UI job and the stable `UI Quality Gate`.
-The expanded matrix runs manually, weekly or for a PR labeled `ui-extended`. Reports, traces, videos,
-screenshots, visual diffs, motion data and specification coverage are uploaded. A separate baseline
-approval check requires an independent human collaborator's current-head approval. Branch protection
-must require both that check and the quality gate. Repository settings were not changed.
-
-Existing architecture, package, HTTP/RSC, bundler and release checks remain. `npm run check` adds only
-the inexpensive specification/policy validation; it does not include the expanded UI matrix. General
-browser output now has its own directory so it cannot erase UI or independent-review artifacts.
+The configuration called for both **UI Quality Gate** and the independent baseline approval check in
+branch protection. The review changed no repository settings. Existing architecture, package, HTTP,
+RSC, bundler, and release checks stayed in place. `npm run check` added contract and policy validation,
+not the extended UI matrix. The browser suite moved its output to a separate directory to preserve
+UI and independent review artifacts.
 
 ## Known-defect regression evidence
 
@@ -49,27 +43,24 @@ browser output now has its own directory so it cannot erase UI or independent-re
 | DP-004: nested clipping    | PASS               | PASS: constrained scrollable picker content fails the per-frame clipping/scrollbar assertion  |
 | DP-005: preview dash joins | PASS               | PASS: per-cell dash restart produces an actual/expected/diff mismatch                         |
 
-Each sensitivity proof runs an unchanged healthy control first, then injects only browser-local
-DOM/event/CSS faults. No component source, built asset or baseline is changed by injection. Only a
-failure at the named defect assertion earns detection; startup failures and missing baselines are
-rejected. Policy unit tests also reject those false-positive cases. These are mechanism reproductions,
-not claims of checking out unavailable historical revisions.
+Each regression ran first without a fault, then with a browser-only DOM, event, or CSS change.
+Injection changed no component source, build asset, or baseline. Only the named assertion could
+establish detection. The policy tests rejected startup failures and missing baselines. The injections
+reproduced the mechanisms, not historical source revisions.
 
-## Independent review and real defect found
+## Independent review and TextField overlap
 
-The independent QA agent received the original task and read the specification itself. It reviewed
-the infrastructure, exercised Storybook through a separate real browser driver and actually viewed
-state and intermediate-motion images. Its findings led to regression-tested corrections for incomplete
-project results incorrectly receiving PASS, stale test-title links and unrelated failures incorrectly
-counting as successful fault detection. It also verified the native-entry synchronization and the
-distinction between hidden inert reduced-motion frames and completed animated-frame removal.
+The independent reviewer used the original task and specification, drove Storybook in a separate
+browser, and inspected state and intermediate motion images. The review led to regression tests and
+corrections for incomplete project results marked PASS, stale test titles, and unrelated failures
+counted as fault detection. It verified synchronization with native entry and distinguished hidden
+inert reduced-motion frames from removal after animation.
 
-The reviewer found a real visible collision: in a narrow RTL field with 150% typography, a long
-resting label overlapped the calendar icon while the original operability check passed. TF-001 was
-added and failed at its intended geometry assertion against the old built assets. TextField now uses
-native grid areas that reserve the actual trailing adornment space. The label spans leading+input
-tracks to preserve existing floating-label coordinates and motion. Multiple Autocomplete retains its
-wrapping flex composition through its own adapter. A patch changeset records this package fix.
+In a narrow RTL field with 150% typography, a long resting label overlapped the calendar icon even
+though the operability test passed. TF-001 failed its geometry assertion against the old build.
+TextField now reserves grid space for the trailing adornment. The label spans the leading and input
+tracks to preserve floating coordinates and motion. Multiple Autocomplete keeps a wrapping flex layout
+through its own adapter. A patch changeset recorded the package fix.
 
 Independent re-verification in host Chromium 159 passed 18 scenario groups with zero browser diagnostics, including the
 corrected label, currency adornments in both directions/variants, label blur frames, multiline,
@@ -80,11 +71,10 @@ Image inspection is evidence for those states, not approval of baseline candidat
 
 ## Verification record and limits
 
-The final pinned toolchain is Playwright 1.64.1, including an explicit matching development-only
-`playwright-core` dependency for axe's peer resolution. npm's dependency graph resolves every
-Playwright entry to that version. The digest-pinned Docker image contains matching browsers:
-Chromium 156.0.8078.4, Firefox 157.0 and WebKit 27.2 on Linux. Canonical screenshot runs used Linux
-x64; the expanded matrix ran with native Linux arm64 engines on this Apple Silicon host.
+The review used Playwright 1.64.1 and a matching `playwright-core` development dependency for axe.
+npm resolved every Playwright entry to that version. The pinned Docker image supplied Chromium
+156.0.8078.4, Firefox 157.0, and WebKit 27.2 on Linux. Screenshot comparisons used Linux x64.
+The extended matrix ran with native Linux arm64 engines on Apple Silicon.
 
 The regular, non-update fast run passed **25/25** checks against 22 candidate images. The expanded
 matrix passed **103/103**, with no skips, expected failures or retries. Three specification/policy
@@ -99,7 +89,7 @@ Build, lint, consumer type checks and package validation passed. The Autocomplet
 CSS is 84,950 bytes, below the unchanged 85,000-byte budget. An initial 85,032-byte result was corrected by
 shortening two private CSS variable names, without changing their values or raising the budget.
 
-The final **`npm run check` completed successfully** after the synchronization fixes below. It includes
+After the synchronization fixes below, `npm run check` passed. The command covered
 formatting, package build, lint, both public type-resolution modes, contract/policy checks, package
 validation, Next Turbopack/Webpack, Vite and Storybook production builds, 49 unit tests, 14 HTTP tests
 under each Next bundler, 5 release-tooling tests, **474/474 Chromium tests under each bundler**, Webpack
@@ -122,7 +112,7 @@ Diagnostic failures were retained rather than hidden:
   typography tokens for an explicit font scale. The existing Search RTL test passes.
 - A full run exposed an existing Toolbar test race: asserting the already-visible state did not wait
   for the focused scroll event. Moving focus could let native scroll coalescing consume subsequent
-  directions. The test now awaits that real event before changing focus and additionally asserts
+  directions. The test now awaits that real event before changing focus and checks
   retained focus. All hide/reveal/inert/layout assertions remain; Toolbar implementation is unchanged.
   The targeted check passes, and its original failing trace is preserved in
   `test-results/browser-before-scroll-event-sync`.
@@ -141,13 +131,11 @@ Diagnostic failures were retained rather than hidden:
 | Remaining verification                           | Status     | Evidence / limitation                                             |
 | ------------------------------------------------ | ---------- | ----------------------------------------------------------------- |
 | Native extended browser matrix                   | PASS       | 103/103 checks, three engines, both motion preferences and touch  |
-| Full existing npm run check                      | PASS       | Completed successfully; 474/474 Chromium cases under each bundler |
+| Full `npm run check`                             | PASS       | Completed successfully; 474/474 Chromium cases under each bundler |
 | GitHub-hosted workflow execution                 | UNVERIFIED | Workflows configured locally; no remote run triggered             |
 | Human baseline approval                          | UNVERIFIED | Initial candidates require independent human image/diff review    |
 | Physical touch devices / keyboards               | UNVERIFIED | Chromium touch emulation is distinct from hardware testing        |
 | Figma parity / exhaustive assistive technologies | UNVERIFIED | Out of this task's verified scope                                 |
 
-Use the [checklist/report template](ui-quality-report.template.md) for future component changes.
-Register significant requirements first, run the appropriate fast checks, inspect images, obtain
-independent review, fix findings and request independent re-verification. Keep missing evidence
-UNVERIFIED and keep baseline acceptance separate from screenshot equality.
+For current review steps and reporting, use the [UI quality workflow](ui-quality.md) and
+[report template](ui-quality-report.template.md).

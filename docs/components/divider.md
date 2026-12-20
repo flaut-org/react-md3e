@@ -1,23 +1,26 @@
 # Divider
 
-Native DOM props belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/divider.md) for replacement parts,
-owner-state callbacks, native routing and the explicit own-prop contract.
-
-A server-compatible MD3 separator, exported from the root and `/divider`.
+`Divider` separates content with a horizontal or vertical rule. Import it from the package root or `/divider`.
+It renders a native `hr` on the server without hydration.
 
 ```tsx
-<Divider variant="middle" />
-<Divider orientation="vertical" flexItem />
+<>
+  <Divider variant="middle" />
+  <Divider orientation="vertical" flexItem />
+</>
 ```
 
-`variant`: `fullWidth` (default), `inset` (16px at the logical start), `middle` (16px on both ends).
-`orientation`: `horizontal` (default) or `vertical`. `flexItem` stretches a vertical divider across
-its flex row. Without flexItem, give a vertical divider a containing block with a definite height.
-Native hr attributes, style and ref are supported through `slotProps.root`. `decorative` removes separator semantics.
+The default divider is horizontal and spans the available width. Set `variant` to `inset` for a 16px
+gap at the logical start or `middle` for a 16px gap at each end. Use `fullWidth` to remove both gaps.
 
-The one-pixel rule uses `outlineVariant`; semantic dividers expose `aria-orientation`. No JS or
-hydration is required. Forced colors uses CanvasText. Dimensions are web adaptations of the
+Set `orientation="vertical"` for a vertical rule. In a flex row, add `flexItem` to stretch the rule
+to the row height. Otherwise, give the containing block a definite height.
+
+The root exposes `role="separator"` and `aria-orientation`. Set `decorative` to hide the rule from
+assistive technology. Pass native attributes, styles, and the ref through `slotProps.root`.
+See [Divider slots](../slots/divider.md) for root replacement.
+
+The 1px rule uses `outlineVariant` or `CanvasText` in forced colors. Dimensions follow the
 [MD3 Divider specifications](https://m3.material.io/components/divider/specs).
 
 <!-- customization-contract:start -->

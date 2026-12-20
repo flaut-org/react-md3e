@@ -1,17 +1,13 @@
 # Menu
 
-Menu implements Material 3 Expressive vertical command menus. Component and ThemeProvider styles load automatically. All public parts and their own types are
-available from the package root and `/menu`; Base UI remains an implementation detail.
-
-MenuSurface and MenuItemContent are private, passive presentation shared with Autocomplete. They
-own extracted surface/item styles and unfolding compensation; Menu retains its own interaction,
-context, trigger/group/submenu styles and public API. Autocomplete uses the same presentation with
-Combobox listbox semantics rather than mounting a Menu inside the text field.
+`Menu` presents a vertical list of commands. Import the menu parts and their types from the
+package root or `/menu`. Both imports load the compiled CSS. [Autocomplete](autocomplete.md)
+shares the same visual styles but keeps Combobox listbox semantics.
 
 ```tsx
-import { Button, Menu, MenuItem, MenuDivider, MenuSubmenu } from '@flaut-travel/react-md3e';
+import { Menu, MenuItem, MenuDivider, MenuSubmenu } from '@flaut-travel/react-md3e';
 
-<Menu trigger={<Button>Document actions</Button>}>
+<Menu trigger={<button type="button">Document actions</button>}>
   <MenuItem leading="☆" trailing="⌘N">
     New document
   </MenuItem>
@@ -24,11 +20,13 @@ import { Button, Menu, MenuItem, MenuDivider, MenuSubmenu } from '@flaut-travel/
 </Menu>;
 ```
 
-This composition can be authored in an RSC. The trigger renders on the server; the portalled menu
-content mounts in the browser after its theme/portal container is resolved. Event handlers and
-controlled state belong in consumer client components. The trigger must be a native button or a
-component forwarding button props and ref, such as Button/IconButton. Its content, handlers and ref
-are retained without a second button wrapper. Native non-button triggers are rejected.
+The server renders the trigger. The menu mounts in the browser after it resolves its portal host.
+Use a Client Component for controlled state and event handlers. The trigger must be a native button
+or a component that forwards button props and the ref. Menu rejects other native tags.
+
+For a server-created trigger, use a native `button` or a [client trigger adapter](../slots/README.md).
+Inside a Client Component, you can use Button or IconButton directly. Menu preserves the trigger's
+content, handlers, and ref without adding a second button.
 
 ## Public API
 
@@ -37,8 +35,9 @@ Menu accepts `open`, `defaultOpen`, `onOpenChange(open,event)`, `onClose(event,r
 triggerClick, focusOut, itemClick, tabKeyDown and programmatic. Returning false or newly preventing
 the native callback event cancels a request. Direct controlled prop updates do not synthesize events.
 
-The popup is named by its trigger by default; aria-label/aria-labelledby can supply a separate name.
-Native div attributes, ref, style and className in `slotProps.paper` apply to the popup. The menu owns its role.
+The trigger names the popup by default. To provide a separate name, set `aria-label` or
+`aria-labelledby` in `slotProps.paper`. Use the same slot for native popup attributes, styles,
+and the ref. Menu sets the role. See [Menu slots](../slots/menu.md).
 
 `placement` defaults to bottom-start and accepts top/bottom/left/right, optionally suffixed
 -start/-end. Start/end follow direction. `offset` defaults to 4px, `collisionPadding` to 8px and
@@ -64,7 +63,8 @@ Hidden retained content is excluded from keyboard navigation and the accessibili
   preventDefault cancels activation and dismissal. textValue supplies typeahead text for custom
   JSX labels. Icons are decorative; supporting text is an accessible description and shortcuts do
   not replace or extend the primary accessible name. Content may wrap and grow.
-- MenuGroup and MenuRadioGroup accept a visible label, or aria-label/aria-labelledby. MenuDivider
+- MenuGroup and MenuRadioGroup accept a visible label or an accessible name in `slotProps.root`.
+  MenuDivider
   is a nonfocusable semantic separator. Use dividers within a continuous surface, or `layout="grouped"`
   with direct MenuGroup/MenuRadioGroup children for separate surfaces with a transparent gap.
 - MenuSubmenu accepts label, optional leading/textValue, disabled, controlled/uncontrolled open
@@ -123,7 +123,7 @@ The Next `/menus` route and Storybook **Vertical menu with gap**, **Vibrant menu
 leading icon; checkbox/radio items use a checkmark for their checked state.
 
 The official guidelines describe gaps as an Android treatment and recommend dividers on web.
-This web adaptation was explicitly requested with the supplied grouped-menu screenshot and video.
+The grouped layout follows the reference screenshot and video.
 Prefer one or two gaps and short menus. Use standard layout and dividers for long scrolling menus;
 grouped menus still scroll if the viewport becomes too small, preserving access to all commands.
 
@@ -155,7 +155,7 @@ transforms synchronized without measuring text or generating rules in JavaScript
 at 0.001–1.05, allowing the selected theme's subtle overshoot while preventing a flipped surface or
 division by zero. Expansion and corner morphs use shared fast spatial springs; opacity/colors use
 fast effects. This matches the token assignment in the pinned AndroidX Menu implementation and the
-requested m3e reference. Base UI retains closing content until transitions finish. Reduced
+m3e reference. Base UI retains closing content until transitions finish. Reduced
 motion disables finite transitions; forced colors preserve selection, focus rings and separators.
 No runtime rule insertion, observer for styling or browser spring solver is added.
 
@@ -167,7 +167,7 @@ not fixed Menu durations mandated by Google. The selected theme can override bot
 
 ## Unfolding reference analysis
 
-Both requested Google recordings were decoded in Chromium at 60fps, including every frame:
+The reference analysis used every frame of two Google recordings decoded in Chromium at 60fps:
 
 | Reference                                                                                                                                                                  | Frames | Native dimensions | Duration | SHA-256                                                            |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----------------- | -------- | ------------------------------------------------------------------ |
@@ -197,7 +197,7 @@ velocity-preserving physical springs and pixel-perfect video reproduction are no
 
 ## Interaction and accessibility
 
-Base UI 1.9.0 Menu owns focus, typeahead, dismissal, pointer/touch behavior and submenu safe areas.
+Base UI Menu handles focus, typeahead, dismissal, pointer and touch input, and submenu safe areas.
 Enter/Space and Up/Down open the menu. Up/Down move focus, Home/End visit endpoints and text keys
 perform typeahead. Disabled commands can receive focus but cannot activate, following official
 Material accessibility guidance. Enter/Space select a command, Escape closes the active level and
@@ -218,22 +218,21 @@ Read on 2026-11-20:
   [specs](https://m3.material.io/components/menus/specs),
   [guidelines](https://m3.material.io/components/menus/guidelines) and
   [accessibility](https://m3.material.io/components/menus/accessibility), including the expanded
-  Menus – Common token table. The living reference identifies the November 2025 Expressive update.
+  **Menus, Common** token table. The living reference identifies the November 2025 Expressive update.
 - AndroidX [MenuTokens.kt](https://github.com/androidx/androidx/blob/33b3d2d28722bf91670634ab0e707192330de497/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/MenuTokens.kt),
   v0_210, inspected to distinguish the baseline corner/elevation/color mappings from Expressive.
 - AndroidX [Menu.kt](https://github.com/androidx/androidx/blob/33b3d2d28722bf91670634ab0e707192330de497/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Menu.kt#L1827-L1839),
   at the same revision, explicitly assigns FastSpatial/FastEffects to both menu popup paths.
-  Its uniform 0.8–1 scale is not copied: this component keeps the requested recording's vertical
+  Its uniform 0.8–1 scale is not copied: this component keeps the recording's vertical
   unfolding and unchanged glyph dimensions while following the official spring-token assignment.
-- The requested [m3e Autocomplete reference](https://matraic.github.io/m3e/#/components/autocomplete.html)
+- [m3e Autocomplete reference](https://matraic.github.io/m3e/#/components/autocomplete.html)
   and its related [Menu examples](https://matraic.github.io/m3e/components/menu.html).
   [MenuElement.ts](https://github.com/matraic/m3e/blob/54bb59c2a8270dd6fde905b68761d3e968cad81a/packages/web/src/menu/MenuElement.ts)
   and [MenuItemElementBase.ts](https://github.com/matraic/m3e/blob/54bb59c2a8270dd6fde905b68761d3e968cad81a/packages/web/src/menu/MenuItemElementBase.ts)
   informed the independent CSS adaptation. Official updated colors, spacing and 48px web targets
   take precedence over differences in that reference. No source implementation or icon was copied.
-- [Base UI Menu](https://base-ui.com/react/components/menu) and the installed 1.9.0 source/types
-  supply interaction primitives. Public conventions follow the library's existing Menu-independent
-  Popover API and familiar MUI names where appropriate; no MUI dependency is introduced.
+- [Base UI Menu](https://base-ui.com/react/components/menu) and its 1.9.0 source and types informed interaction behavior.
+  The public API follows [Popover](popover.md) and MUI naming conventions without a MUI dependency.
 - Google's [Figma kit](https://www.figma.com/community/file/1035203688168086460/material-3-design-kit)
   returned HTTP 403 during inspection. No Figma node inspection or pixel-perfect parity is claimed.
 

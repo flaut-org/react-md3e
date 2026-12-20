@@ -1,14 +1,5 @@
 # DialogActions slots
 
-Reviewed 2026-12-03 against the official
-[MUI DialogActions API](https://mui.com/material-ui/api/dialog-actions/) (page reports v9.6.0) and
-[structural slot guide](https://mui.com/material-ui/customization/overriding-component-structure/).
-The API identifies the root and spacing state but has no formal slots table. This library applies
-MUI's general root convention to its existing action container. No MUI implementation source was
-copied. The API-linked
-[v9.6.0 implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/DialogActions/DialogActions.js)
-was inaccessible through the browser tool; exact implementation inspection remains UNVERIFIED.
-
 | Slot   | Default | Purpose                                                                               |
 | ------ | ------- | ------------------------------------------------------------------------------------- |
 | `root` | `div`   | Existing action layout, native attributes, ARIA/data, generic events, class/style/ref |
@@ -60,10 +51,17 @@ retains focus, dismissal, scrolling and normal/reduced-motion behavior.
 
 MUI classes, sx, theme overrides and identical MD2 DOM/CSS are outside this API. See the
 [Dialog design document](../components/dialog.md) for exact MD3/AndroidX provenance and adaptations.
-Focused source types and SSR/composition checks live in `dialog-actions/tests`; the dated inventory
-and results are under `test-results/ui-review/all-slots-2026-12-02/dialog-actions/`. Browser geometry,
-keyboard/pointer/DOM-ref lifecycle, viewed images, fresh CSS extraction, built RSC/streaming/hydration
-and independent QA remain parent integration checks and are UNVERIFIED in this source-only task.
+
+## Sources and adaptations
+
+The 2026-12-03 review covered the official
+[MUI DialogActions API](https://mui.com/material-ui/api/dialog-actions/) (page reports v9.6.0) and
+[structural slot guide](https://mui.com/material-ui/customization/overriding-component-structure/).
+The API identifies the root and spacing state but has no formal slots table. This library applies
+MUI's general root convention to its existing action container. No MUI implementation source was
+copied. The API-linked
+[v9.6.0 implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/DialogActions/DialogActions.js)
+was inaccessible during the review; exact implementation inspection remains UNVERIFIED.
 
 <!-- customization-contract:start -->
 
@@ -114,9 +112,4 @@ declarations. Tokens inherit through physical DOM ancestry: put dialog-wide over
 theme/portal-host ancestor or this root, not an unrelated trigger. No computed styles are copied
 across portal boundaries. Existing action order, native semantics, passive server boundary and
 parent-owned focus/dismissal/motion remain unchanged.
-
-The dated pre-test inventory and scoped evidence are under
-`test-results/ui-review/css-customization/dialog-actions/`. Source checks cannot establish fresh
-compiled CSS, browser geometry, viewed images, portal/RSC integration or independent QA PASS; those
-remain parent integration checks until executed.
 <!-- customization-contract:end -->

@@ -1,7 +1,8 @@
 # Slider
 
-Slider provides Material 3 standard, centered and range selection with five Expressive sizes.
-Import Slider and its public types from the root or `/slider`, with automatic CSS loading. ThemeProvider loads theme defaults.
+`Slider` selects one value or a range. The standard and centered variants use one handle.
+The range variant uses two. Import Slider and its types from the package root or `/slider`.
+Component imports load the compiled CSS.
 
 ```tsx
 import { Slider } from '@flaut-travel/react-md3e/slider';
@@ -9,18 +10,28 @@ import { Slider } from '@flaut-travel/react-md3e/slider';
 <Slider label="Volume" defaultValue={40} step={5} marks valueLabelDisplay="auto" />;
 ```
 
-This example can be composed in an RSC. Event handlers and formatting functions belong to consumer
-client components. The component itself renders HTML on the server and hydrates for interaction.
+You can render this example in a Server Component. For a controlled range, keep state, event handlers,
+and formatting functions in a Client Component:
 
 ```tsx
-// Inside a consumer client component:
-<Slider
-  label="Price range"
-  variant="range"
-  value={price}
-  onChange={(_event, next) => setPrice(next)}
-  getAriaLabel={(index) => (index === 0 ? 'Minimum price' : 'Maximum price')}
-/>
+'use client';
+
+import { useState } from 'react';
+import { Slider } from '@flaut-travel/react-md3e/slider';
+
+export function PriceRange() {
+  const [price, setPrice] = useState<[number, number]>([20, 80]);
+
+  return (
+    <Slider
+      label="Price range"
+      variant="range"
+      value={price}
+      onChange={(_event, next) => setPrice(next)}
+      getAriaLabel={(index) => (index === 0 ? 'Minimum price' : 'Maximum price')}
+    />
+  );
+}
 ```
 
 ## Values and interaction
@@ -31,10 +42,13 @@ defaults to the midpoint; use a symmetric negative/positive range when the midpo
 `range` uses exactly two values, defaults to [min,max], and fills between its two handles.
 Range inputs accept a readonly pair; change callbacks receive a mutable [number,number] pair.
 
-Use value for controlled state or defaultValue for uncontrolled state. min/max default to 0/100,
-step to 1, and shiftStep to 10. Bounds and increments must be finite, max must exceed min, and
-increments must be positive. Base UI clamps values to the bounds and sorts range values. Choose
-initial values that match the step grid. Range handles cannot cross; minStepsBetweenValues (default 0) sets their minimum separation in step units and must fit the bounds and initial selection.
+Use `value` for controlled state or `defaultValue` for initial state. The defaults are
+`min={0}`, `max={100}`, `step={1}`, and `shiftStep={10}`. Bounds and their difference must be finite,
+and `max` must exceed `min`. Both increments must be positive and finite. Base UI clamps values
+to the bounds and sorts range values. Choose initial values on the step grid.
+
+Range handles cannot cross. `minStepsBetweenValues` sets their minimum separation in steps.
+It defaults to 0 and must fit the bounds and initial selection.
 
 `onChange(event,value,activeThumb)` runs during pointer movement, track selection and keyboard input.
 Returning false or newly preventing that event cancels the change. `onChangeCommitted(event,value)`
@@ -50,13 +64,13 @@ instead of Material's Space+Arrow platform binding.
 
 ## Presentation
 
-| size                 | Track thickness | Handle length | Outer track corner |
-| -------------------- | --------------- | ------------- | ------------------ |
-| extraSmall (default) | 16px            | 44px          | small / 8px        |
-| small                | 24px            | 44px          | small / 8px        |
-| medium               | 40px            | 52px          | medium / 12px      |
-| large                | 56px            | 68px          | large / 16px       |
-| extraLarge           | 96px            | 108px         | extraLarge / 28px  |
+| `size`                 | Track thickness | Handle length | Outer track corner |
+| ---------------------- | --------------- | ------------- | ------------------ |
+| `extraSmall` (default) | 16px            | 44px          | small / 8px        |
+| `small`                | 24px            | 44px          | small / 8px        |
+| `medium`               | 40px            | 52px          | medium / 12px      |
+| `large`                | 56px            | 68px          | large / 16px       |
+| `extraLarge`           | 96px            | 108px         | extraLarge / 28px  |
 
 The handle is 4px thick, narrowing to 2px on focus/press; each target is at least 48×48px. Separate
 track segments leave a minimum 6px gap beside the handle and use fixed 2px inner corners, including
@@ -97,19 +111,20 @@ too short. No application icon catalog or JavaScript layout observer is added.
 
 ## Accessibility, forms and rendering
 
-Supply label, aria-label, aria-labelledby or getAriaLabel. A range additionally requires getAriaLabel
-to distinguish both handles. Visible labels and native range inputs are associated before hydration.
-The native inputs own slider roles, values, orientation and focus; inputRef points to the first one.
-`disabled` removes interaction and native form submission while preserving selected appearance.
+Supply `label`, `getAriaLabel`, or a name through `slotProps.root` using `aria-label` or
+`aria-labelledby`. A range requires `getAriaLabel` to distinguish the two handles.
+Visible labels and native range inputs are associated before hydration. The inputs provide slider
+roles, values, orientation, and focus. `inputRef` points to the first input. A disabled slider
+retains its selected appearance but cannot receive input or submit values.
 
-name/form are passed to the native range inputs, including explicit external form ownership. A
-range submits two entries with the same name; read them with FormData.getAll(). Reset controlled
-application values in the form's onReset; remount uncontrolled sliders when restoring defaultValue
-is required. No separate hidden form copy, required validation or internal reset policy is added.
+Set `name` and optionally `form` on Slider to submit native inputs, including to an external form.
+A range submits two entries under the same name. Read them with `formData.getAll(name)`. Reset
+controlled values in `onReset`. Remount uncontrolled sliders to restore `defaultValue`.
+Slider has no separate hidden inputs or required-field validation.
 
-Base UI 1.9.0 Slider owns pointer/touch behavior, keyboard input, focus, native values and commit
-lifecycle. Own CSS uses inherited logical direction even before JavaScript. Styling is build-time
-object CSS; UI JavaScript supplies only values/geometry and formats labels. Handle size and label
+Base UI Slider handles pointer, touch, and keyboard input, focus, native values, and commits.
+Compiled CSS respects inherited direction before hydration. JavaScript supplies geometry and
+formats labels. Handle size and label
 transforms use fast spatial springs; colors use fast effects. Pointer positions update
 directly. Reduced motion disables finite motion. Forced colors retain track outlines, handles,
 stop dots and keyboard focus using system colors. ThemeProvider stays an RSC-compatible CSS scope.
@@ -126,7 +141,7 @@ controls playback and presence; no animation timer, spring solver or runtime sty
 
 ## Value-indicator video analysis
 
-The requested [Google reference video](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flx2tddmn-GM3-Components-Sliders-4-1-v01.mp4?alt=media)
+The [Google reference video](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flx2tddmn-GM3-Components-Sliders-4-1-v01.mp4?alt=media)
 was decoded frame by frame in Chromium: 599 frames at 60fps, 656×600px, 9.9833 seconds.
 SHA-256: `473d6a9ffa151bb2a0dd94d5796398cd666475dd903a0209ac4fe77524c5f185`.
 
@@ -160,12 +175,12 @@ Read on 2026-11-19:
   version v2_3_5, and [Slider.kt](https://github.com/androidx/androidx/blob/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Slider.kt).
   Numerical/color roles inform XS geometry, handle gaps, inner corners, disabled states and value
   indicators. Larger dimensions come from the official rendered size table.
-- Requested [M3E Slider](https://matraic.github.io/m3e/#/components/slider.html), inspected through
+- [M3E Slider](https://matraic.github.io/m3e/#/components/slider.html), inspected through
   [SliderElement.ts](https://github.com/matraic/m3e/blob/f5bf147ce86c68ee7f8aec15767042a907028a22/packages/web/src/slider/SliderElement.ts)
   and [SliderThumbElement.ts](https://github.com/matraic/m3e/blob/f5bf147ce86c68ee7f8aec15767042a907028a22/packages/web/src/slider/SliderThumbElement.ts).
   Split tracks, handle feedback, value pills, ticks and vertical layout informed this independent
   React/CSS implementation. No upstream implementation or icon asset was copied.
-- [Base UI Slider](https://base-ui.com/react/components/slider), installed 1.9.0 source/types;
+- [Base UI Slider](https://base-ui.com/react/components/slider), version 1.9.0 source/types;
   MUI-style value, callback, marks, shiftStep and value-label prop conventions are adapted without
   a MUI dependency. Google's [Figma kit](https://www.figma.com/community/file/1035203688168086460/material-3-design-kit)
   was not accessible for node inspection; Figma parity is not claimed.

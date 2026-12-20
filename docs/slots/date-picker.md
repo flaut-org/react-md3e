@@ -1,17 +1,6 @@
 # DatePicker slots
 
-Reviewed 2026-12-03 against the official [MUI X DatePicker API](https://mui.com/x/api/date-pickers/date-picker/)
-(v9.18.0), [custom subcomponents](https://mui.com/x/react-date-pickers/custom-components/),
-[opening-button guidance](https://mui.com/x/react-date-pickers/custom-opening-button/),
-[Material Dialog](https://mui.com/material-ui/api/dialog/), [Popover](https://mui.com/material-ui/api/popover/)
-and [structure guidance](https://mui.com/material-ui/customization/overriding-component-structure/)
-(v9.6.0). The DatePicker API links to
-[v9.18.1 implementation](https://github.com/mui/mui-x/blob/v9.18.1/packages/x-date-pickers/src/DatePicker/DatePicker.tsx),
-which was inaccessible in this session: exact implementation inspection is UNVERIFIED. No MUI code,
-adapter, theme provider or styling runtime was copied. Existing MD3/AndroidX provenance remains in
-[the picker design document](../components/date-pickers.md).
-
-## Real parts and MUI adaptations
+## Slot targets and MUI differences
 
 | Slot                                | Default native target / purpose                                                                    |
 | ----------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -86,10 +75,9 @@ paths cannot replace canonical form values or the date model's restrictions.
 />
 ```
 
-**Root migration:** the earlier Picker implementation forwarded its ambiguous `slots.root` and
-`slotProps.root` to Calendar. Those calendar customizations now use `calendarRoot`. The new `root`
-consistently identifies the visible entry scope. Other existing calendar slot names stay unchanged.
-TextField retains its own nested `slots`/`slotProps` through the logical `textField` configuration.
+Use `root` for the visible entry and `calendarRoot` for the embedded Calendar.
+If you previously used `slots.root` or `slotProps.root` to customize Calendar, move those settings to `calendarRoot`.
+The `textField` configuration still accepts nested TextField slots and slot props.
 
 ## State, callbacks and lifecycle
 
@@ -117,26 +105,24 @@ used by DateEntry preserves keyboard mask composition. Default CSS, native host 
 presentation and existing normal/reduced-motion behavior remain owned by their current components.
 Events, refs and callback props are client functions and must respect RSC serialization rules.
 
-## Verification
+## Sources and adaptations
 
-The pre-test inventory and retained findings are under
-`test-results/ui-review/all-slots-2026-12-02/date-picker/`. Seven source SSR/composition checks cover
-canonical submission, root/input associations, callback domains, native paper alias/ref composition,
-actual modal toolbar/content/action markup, protected visibility and naming. A retained before-fix
-regression shows a nested input adornment dropping the opener; the unchanged opener/order assertion
-passes after the shared trailing-content fix. Unchanged DateField and DateRangeField source regressions
-are rerun after that shared change.
-
-Source smoke uses CSS class stubs. It does not establish actual CSS extraction, browser geometry,
-real keyboard/mask/focus/reset behavior, touch, live portal IDs, hydration, RSC production boundaries,
-intermediate normal/reduced motion, image inspection or independent QA. Those checks remain
-UNVERIFIED for the parent integration. No visual baselines were changed or approved.
+The 2026-12-03 review covered the official [MUI X DatePicker API](https://mui.com/x/api/date-pickers/date-picker/)
+(v9.18.0), [custom subcomponents](https://mui.com/x/react-date-pickers/custom-components/),
+[opening-button guidance](https://mui.com/x/react-date-pickers/custom-opening-button/),
+[Material Dialog](https://mui.com/material-ui/api/dialog/), [Popover](https://mui.com/material-ui/api/popover/)
+and [structure guidance](https://mui.com/material-ui/customization/overriding-component-structure/)
+(v9.6.0). The DatePicker API links to
+[v9.18.1 implementation](https://github.com/mui/mui-x/blob/v9.18.1/packages/x-date-pickers/src/DatePicker/DatePicker.tsx),
+which was inaccessible during the review: exact implementation inspection is UNVERIFIED. No MUI code,
+adapter, theme provider or styling runtime was copied. Existing MD3/AndroidX provenance remains in
+[the picker design document](../components/date-pickers.md).
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-Documented before implementation, 2026-12-05. Import `datePickerClasses`, `DatePickerClassKey`,
+Import `datePickerClasses`, `DatePickerClassKey`,
 `datePickerTokens` and `DatePickerTokenKey` from the component entry or package root. All values are
 readonly literals; the [customization contract](../customization.md) defines cascade-layer ordering.
 

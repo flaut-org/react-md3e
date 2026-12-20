@@ -52,15 +52,12 @@ Read 2026-12-03:
   replacement elements, root props and owner-state callbacks. This package intentionally places
   native props only inside `slotProps`, per its own API policy.
 - The API links the exact [v9.6.0 implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/CardActions/CardActions.js).
-  That page and the raw versioned implementation/type URLs were inaccessible in this session;
+  That page and the raw versioned implementation/type URLs were inaccessible during the review;
   implementation inspection remains UNVERIFIED. No MUI implementation was copied.
 - [Card design contract](../components/card.md): existing MD3 appearance and provenance.
 
-There is no MUI styling runtime, `sx`, classes/theme override API, MD2 spacing promise, extra action
-item wrapper, inferred custom-component API or Figma parity claim. Browser dimensions, themed/RTL
-images, built CSS/RSC/streaming and independent QA require parent integration verification. Focused
-source types/SSR/composition evidence is recorded under
-`test-results/ui-review/all-slots-2026-12-02/card-actions/`.
+CardActions does not add action wrappers or support MUI's theme overrides, `sx`, or `classes`.
+A replacement does not change the inferred slot prop type.
 
 <!-- customization-contract:start -->
 

@@ -15,11 +15,13 @@ kept-mounted overlay slot. The surface's default block display does not override
   component="section"
   color="primaryContainer"
   shape="largeIncreased"
+  elevation={2}
   slotProps={{
     root: (state) => ({
       'id': 'trip-summary',
       'aria-labelledby': 'trip-heading',
-      'className': state.clip ? 'clipped-summary' : 'summary',
+      'className': 'trip-summary',
+      'data-clipped': state.clip,
       'style': { padding: 16 },
     }),
   }}
@@ -63,7 +65,7 @@ valid HTML semantics and forwarding native props/ref to the real element.
 
 ## Official counterparts and adaptations
 
-Accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI Paper API](https://mui.com/material-ui/api/paper/), current Material UI v9.6.0: the nearest MUI
   surface counterpart has one styled root, a component override and native root ref. Its current API
@@ -75,21 +77,9 @@ Accessed 2026-12-03:
   provenance for shape, colors and elevation. No upstream implementation code was copied here.
 
 This is a composition convention adaptation, not MUI Paper prop or DOM compatibility: Surface keeps
-MD3 elevation 0–5, filled/outlined variants, named shape/color roles and its RSC/CSS architecture.
-MUI's top-level native forwarding, square, sx, classes, 0–24 elevations, elevation variant, theme
+MD3 elevation 0 to 5, filled/outlined variants, named shape/color roles and its RSC/CSS architecture.
+MUI's top-level native forwarding, square, sx, classes, 0 to 24 elevations, elevation variant, theme
 provider and `.MuiPaper-*` class contracts are absent. Surface has no interior slot to expose.
-
-## Focused evidence and remaining verification
-
-Pre-test discovery is saved under
-`test-results/ui-review/all-slots-2026-12-02/surface/invariants-initial-2026-12-03.md`. Colocated
-`surface-slots.types.tsx` checks own-only props, callback state, replacement/native roots, nested native
-props/ref typing and component-owned children. `surface-slots.test.mjs` checks SSR anatomy, native
-attributes, protected selectors, callback resolution, root replacement and primitive composition.
-
-Focused source checks do not establish browser visual, real input/ref attachment, hydration, forced
-colors, RTL, reduced-motion, built package or independent QA claims. Those remain UNVERIFIED until
-the parent completes aggregate validation. No Figma parity or visual baseline approval is claimed.
 
 <!-- customization-contract:start -->
 
@@ -172,7 +162,7 @@ Canvas/CanvasText and no shadow so platform contrast remains perceivable.
 requested shape. General shadow overrides remain effective at every level unless a level-specific
 override is set. All values follow normal CSS cascade/layer and inheritance rules.
 
-````css
+```css
 @layer app {
   .trip-summary {
     --md-comp-surface-container-color: #f2ecff;
@@ -180,11 +170,10 @@ override is set. All values follow normal CSS cascade/layer and inheritance rule
     --md-comp-surface-border-radius: 18px;
     --md-comp-surface-elevation-2-shadow: 0 4px 12px #27134a33;
   }
-}n```
+}
+```
 
 Use an ordinary `slotProps.root.className` for local CSS or the stable root/state classes for
 scoped application rules. Do not target generated hashes or repeat a class for specificity. See
 [the layer and customization contract](../customization.md).
-
 <!-- customization-contract:end -->
-````

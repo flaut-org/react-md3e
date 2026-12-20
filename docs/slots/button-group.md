@@ -61,7 +61,7 @@ Reviewed 2026-12-03 against:
 - [MUI ToggleButtonGroup API](https://mui.com/material-ui/api/toggle-button-group/), current page
   v9.6.0, and [its versioned implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/ToggleButtonGroup/ToggleButtonGroup.js).
 - [MUI component structure guide](https://mui.com/material-ui/customization/overriding-component-structure/).
-- [Base UI ToggleGroup](https://base-ui.com/react/components/toggle-group), installed 1.9.0 root
+- [Base UI ToggleGroup](https://base-ui.com/react/components/toggle-group), version 1.9.0 root
   render/state/cancellation/composite APIs.
 
 The MUI APIs expose a root and grouped/first/middle/last child styling rules. Those child rules are
@@ -74,20 +74,8 @@ MUI's onChange uses a React synthetic event; this library retains its existing n
 boolean cancellation contract. No MUI implementation source was copied.
 
 The existing [design document](../components/button-group.md) records dimensions and motion.
-[Official MD3 specs](https://m3.material.io/components/button-groups/specs) currently provide only a
-JavaScript-required response to the text browser. Figma access, exact visual parity and live MD3
-source changes are not established by this migration.
-
-## Verification boundaries
-
-Dated invariants and scoped source results live under
-`test-results/ui-review/all-slots-2026-12-02/button-group/`. Parent-only type and SSR/runtime probes
-cover own/native separation, named roots, direct child/primitive composition, initial/null/multiple
-selection, nested groups, cancellation and direction/native prop transport. The runtime harness uses
-existing extracted class strings; it does not establish new CSS extraction. Manual ref invocation
-proves transport/cleanup preservation, not browser attachment. Actual DOM keyboard/focus/ref,
-geometry, intermediate normal/reduced motion, viewed images, compiled CSS, production declarations,
-RSC/hydration and independent QA remain UNVERIFIED pending parent integration.
+[Official MD3 specs](https://m3.material.io/components/button-groups/specs) required JavaScript at the time of review.
+Figma access, visual parity, and later MD3 changes remain unverified.
 
 <!-- customization-contract:start -->
 
@@ -139,9 +127,4 @@ child-only CSS cannot automatically change its siblings. Native `:active`, `:dis
 `aria-pressed` remain live state inputs; no React styling state mirrors them. Connected shape/flex
 transitions keep the shared spatial spring and are disabled by reduced motion. This parent adds no
 color, typography, focus, ripple or selection implementation.
-
-The CSS rollout invariant inventory is
-`test-results/ui-review/css-customization/button-group/invariants-2026-12-05.md`. Fresh extraction,
-browser geometry/interaction, intermediate motion, image review and independent QA are centralized
-integration gates and are not established by scoped source checks.
 <!-- customization-contract:end -->

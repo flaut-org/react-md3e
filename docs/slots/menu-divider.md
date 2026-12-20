@@ -1,13 +1,5 @@
 # MenuDivider slots
 
-Reviewed 2026-12-03 against the official [MUI Divider API](https://mui.com/material-ui/api/divider/),
-[MUI menu composition](https://mui.com/material-ui/react-menu/) and
-[structural slot guide](https://mui.com/material-ui/customization/overriding-component-structure/).
-The current pages report Material UI v9.6.0. The exact linked
-[Divider implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Divider/Divider.js)
-and its raw URL were unavailable through the source browser; versioned implementation inspection
-is UNVERIFIED. No MUI implementation was copied.
-
 | Slot   | Default | Purpose                                        |
 | ------ | ------- | ---------------------------------------------- |
 | `root` | `div`   | Actual horizontal separator between menu items |
@@ -51,18 +43,20 @@ required props and inferred polymorphic refs require a consumer adapter.
 
 [Base UI Menu Separator](https://base-ui.com/react/components/menu#separator) and
 [Separator](https://base-ui.com/react/components/separator) provide render/ref composition.
-Installed `@base-ui/react` 1.9.0 maps Menu.Separator to its actual Separator primitive; its source
-was inspected locally. The existing client directive stays because the primitive is a client
+The reviewed `@base-ui/react@1.9.0` source maps `Menu.Separator` to `Separator`. The existing client directive stays because the primitive is a client
 component; styling adds no client boundary or runtime CSS. Static configuration remains usable from
 RSC, while consumer events, callbacks and refs must respect React's client serialization rules.
 The [menu design document](../components/menu.md) retains MD3/AndroidX provenance and visual limits.
 
-Focused source type and five SSR/composition tests cover the boundary, callbacks, registration,
-protected semantics and direct native callback/ref cleanup. They use existing compiled class-name
-modules and do not establish fresh CSS extraction. The dated discovery inventory and report live
-under `test-results/ui-review/all-slots-2026-12-02/menu-divider/`. Final browser keyboard/focus,
-actual viewed images, normal/reduced popup integration, hydration, distribution/RSC checks and
-independent QA remain parent integration work and are UNVERIFIED in this component task.
+## Sources and adaptations
+
+The 2026-12-03 review covered the official [MUI Divider API](https://mui.com/material-ui/api/divider/),
+[MUI menu composition](https://mui.com/material-ui/react-menu/) and
+[structural slot guide](https://mui.com/material-ui/customization/overriding-component-structure/).
+The current pages report Material UI v9.6.0. The exact linked
+[Divider implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Divider/Divider.js)
+and its raw URL were unavailable during the review; versioned implementation inspection
+is UNVERIFIED. No MUI implementation was copied.
 
 <!-- customization-contract:start -->
 
@@ -112,9 +106,4 @@ Use ordinary consumer classes for local property overrides; they override the li
 layer without hash selectors or `!important`. Tokens follow physical inheritance: a portaled menu
 does not inherit from its unrelated trigger, so put them on the actual popup/container ancestor or
 separator root. There is no style copying, runtime CSS, added DOM or new client boundary.
-
-The 2026-12-05 CSS inventory/report is under
-`test-results/ui-review/css-customization/menu-divider/`. Scoped render/type checks cover the source
-contract. Browser coverage uses the shared emitted-CSS loader and must run after fresh extraction;
-final distribution/layer, popup integration, viewed visuals and independent QA remain parent work.
 <!-- customization-contract:end -->

@@ -73,31 +73,19 @@ Inspected 2026-12-03, with no copied MUI implementation or new MUI dependency:
   and SwitchBase anatomy do not apply to this menuitemradio; no inert `input` slot is exposed.
 - [MUI structure guide](https://mui.com/material-ui/customization/overriding-component-structure/)
   supplies replacement and per-part object/callback conventions. This package deliberately moves
-  top-level native props into slots under the user's chosen own-prop-only contract.
+  top-level native props into slots instead of forwarding them to the root.
 - [WAI-ARIA Menu/Menubar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) and
   [Base UI Menu](https://base-ui.com/react/components/menu) supply role/state and composite keyboard
-  expectations. Installed Base UI1.9.0 owns selection and interaction. Existing
+  expectations. The review covered selection and interaction in Base UI 1.9.0. Existing
   [Menu design sources](../components/menu.md) retain the MD3 geometry, motion and web adaptations.
 
-## Shared native-ID correction
+## Native IDs
 
-A retained browser regression showed a callback-provided CheckboxItem root ID being replaced by
-Base UI's generated ID. Checkable rows resolve their native decorators inside the primitive's render
-callback to observe live accepted state. The shared adapter now selects that explicit root ID before
-composing protected primitive props. Base UI1.9.0 registers these menu rows through refs/list indices;
-its common item ID is only a DOM decoration here. All generated role, focus and state attributes,
-event handlers and refs remain intact. Static and callback IDs work for RadioItem and CheckboxItem,
-including registered library replacements. No global bridge identity rules were relaxed.
-
-The dedicated unchanged before/after regression also checks focus, label/description references,
-keyboard selection/typeahead and Escape restoration. Evidence is retained under
-`test-results/ui-review/all-slots-2026-12-02/menu-radio-item/`. A shared-control change requires the
-existing CheckboxItem and MenuItem regressions to pass as well.
-
-Source type checks and focused browser evidence do not establish fresh CSS extraction, aggregate
-package/RSC/hydration behavior, other browser engines, assistive technologies, physical devices,
-normal-motion intermediate geometry or independent QA. Those checks remain parent integration work;
-no Figma parity or visual-baseline approval is claimed.
+[MenuCheckboxItem](menu-checkbox-item.md) and MenuRadioItem accept both static and callback IDs on `slotProps.root`.
+The shared adapter resolves the callback with the current Base UI state and preserves the explicit ID,
+including for registered replacements. Base UI retains the role, focus, state attributes, handlers, and refs.
+The [browser regression](../../packages/react-md3e/src/components/menu/menu-radio-item/tests/menu-radio-item-slots.browser.spec.ts)
+checks that selection, typeahead, Escape, and accessible references still work.
 
 <!-- customization-contract:start -->
 
@@ -106,7 +94,6 @@ no Figma parity or visual-baseline approval is claimed.
 The [customization contract](../customization.md) defines the `md3e` layer, native targets and
 physical inheritance. Import `menuRadioItemClasses`, `MenuRadioItemClassKey`,
 `menuRadioItemTokens` and `MenuRadioItemTokenKey` from `/menu` or the package root.
-This contract is recorded before the CSS migration, 2026-12-05; every target already exists.
 
 | Key                       | Stable class                                 | Target and purpose                                                                               |
 | ------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -155,6 +142,4 @@ Forced colors preserve Highlight/HighlightText/GrayText fallbacks and suppress t
 explicit public color/focus controls remain reads. Reduced motion keeps the existing no-transition
 behavior. All tokens preserve original defaults when absent, including standard/vibrant Menu colors
 and grouped-edge coupling. Other menu kinds and Autocomplete retain their separately owned skins.
-Fresh extraction, browser/image inspection, motion, RSC/hydration and independent QA remain parent
-integration checks until actual evidence is recorded.
 <!-- customization-contract:end -->

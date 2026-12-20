@@ -1,10 +1,7 @@
 # BottomSheet
 
-See the [slot contract](../slots/bottom-sheet.md) for existing replacement parts, native prop
-routing and Material UI Drawer adaptations. Panel naming and native attributes use `slotProps.paper`.
-
-MD3 BottomSheet on [Base UI Drawer](https://base-ui.com/react/components/drawer), exported from the
-root and `/bottom-sheet`. BottomSheet and SideSheet share a private Sheet implementation for behavior.
+`BottomSheet` displays a panel at the bottom edge. Import it from the package root or
+`/bottom-sheet`. Both sheet variants use [Base UI Drawer](https://base-ui.com/react/components/drawer).
 
 ```tsx
 <BottomSheet
@@ -19,21 +16,33 @@ root and `/bottom-sheet`. BottomSheet and SideSheet share a private Sheet implem
 </BottomSheet>
 ```
 
-An accessible name (`aria-label` or `aria-labelledby`) is required. `variant` is `modal` (default)
-or `standard`. Modal sheets use a scrim, dialog semantics, focus containment and restoration,
-scroll locking, outside/Escape dismissal, and swipe-to-dismiss. Standard sheets use complementary
-semantics, stay in layout, and allow outside interaction without dismissing or trapping focus.
+## Visibility and dismissal
 
-`open`/`defaultOpen`, `trigger`, `onOpenChange(open,event)`, `onOpenChangeComplete(open)`, and
-`onClose(event,reason)` are supported. Close reasons: escapeKeyDown, backdropClick, closeButtonClick,
-swipe, focusOut, programmatic. Returning false or newly preventing an event cancels the request.
-A controlled parent must update open. `disableEscapeKeyDown`/`disableSwipe` opt out of those gestures.
-A child interactive area can carry `data-base-ui-swipe-ignore=""` to keep its own pointer behavior.
+Give the panel an `aria-label` or `aria-labelledby` in `slotProps.paper`. Pass native panel attributes
+and the ref through the same slot. See [BottomSheet slots](../slots/bottom-sheet.md) for other parts.
 
-`header`, `actions`, and children compose content. `showCloseButton` defaults true; localize it via
-`closeText`. `keepMounted` preserves form state. `container` accepts an element or element-returning
-callback. `initialFocus`/`finalFocus` accept booleans or HTMLElement refs. Native div props/ref apply
-to the panel. Custom trigger components must forward props/ref.
+`variant="modal"` (default) uses a scrim, dialog semantics, and scroll locking. It traps focus
+and restores it on close. Press Escape, click outside, or swipe to dismiss the panel.
+`variant="standard"` stays in the layout as a complementary region. It allows outside interaction
+without closing or trapping focus.
+
+Use `open` to control visibility or `defaultOpen` to set the initial state. Custom triggers must
+forward native props and the ref. The callbacks run in this order for a close request:
+
+1. `onClose(event, reason)` reports `escapeKeyDown`, `backdropClick`, `closeButtonClick`, `swipe`,
+   `focusOut`, or `programmatic`.
+2. `onOpenChange(open, event)` reports the requested state. For a controlled sheet, update `open` here.
+3. `onOpenChangeComplete(open)` reports the completed transition.
+
+Either of the first two callbacks can cancel the request by returning `false` or preventing a
+previously unprevented event. Use `disableEscapeKeyDown` or `disableSwipe` to disable a gesture.
+Set `data-base-ui-swipe-ignore=""` on an interactive child to keep its pointer behavior.
+
+## Content and layout
+
+Supply `header`, `children`, and `actions`. The close button appears by default. Set
+`showCloseButton={false}` to hide it or `closeText` to localize it. Use `keepMounted` to preserve
+form state. `initialFocus` and `finalFocus` accept booleans or refs to an `HTMLElement`.
 
 `showDragHandle` defaults true. The decorative handle is 32×4px in a 48px region. The panel uses
 28px top corners, full compact width, a 72px top clearance, and 56px margins above 640px.
@@ -41,17 +50,20 @@ Its content scrolls independently. The modal `viewport` clips without scrolling 
 cannot move the entering panel away from the bottom edge. Keep scrolling on `content`, not on
 `viewport`, when customizing slots. Base UI keyboard handling is scoped inside the Drawer root.
 
-Surfaces use theme roles surfaceContainerLow/onSurface. Portals inherit the nearest CSS theme scope.
-Triggers render on the server; both modal and standard panel bodies mount through Base UI Portal
-after hydration. This is a behavior boundary, with all appearance CSS compiled at build time.
-An extracted, registered private offset follows Base UI swipe geometry and uses the same spring
-curve as other library motion. The transform clamps inward offset after interpolation, keeping the
-anchoring edge covered while allowing outward entry/exit travel and swipe-release motion;
-reduced motion disables transitions and forced colors retains contrast. Nested panels and
-Autocomplete compose without closing their parent on the first Escape.
+## Portals and motion
+
+The server renders the trigger. The panel mounts after hydration and uses the theme's
+`surfaceContainerLow` and `onSurface` roles. A modal portal inherits the nearest CSS theme by default.
+Use `container` to supply a host element or a function that returns one. A standard sheet uses its
+own inline host.
+
+The panel follows the swipe offset and uses the shared spring on release. Its transform limits
+inward travel to keep the anchoring edge covered during entry and exit. Reduced motion disables
+transitions. Forced colors preserve contrast. When a nested panel or Autocomplete is open, the first
+Escape closes the nested control without closing the parent.
 
 Reference: [MD3 BottomSheet specs](https://m3.material.io/components/bottom-sheets/specs).
-Snap points, swipe-to-open regions and native platform parity are outside this initial API.
+Snap points, swipe-to-open regions and native platform parity are outside the API.
 
 <!-- customization-contract:start -->
 

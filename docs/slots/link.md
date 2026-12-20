@@ -51,9 +51,7 @@ props/ref callbacks and custom client adapters still follow React serialization 
 ## Official counterpart and differences
 
 The [MUI Link API](https://mui.com/material-ui/api/link/) (v9.6.0, accessed 2026-12-04) supplies the
-familiar naming/defaults. Its API does not currently expose a Link slots pair; this library applies
-the repository's uniform native slot contract. Native props therefore move from MUI's top level
-into the root slot. MD3 typography roles, named colors and separate emphasis follow Typography.
+names and defaults. That API does not list slots. In this package, use `slotProps.root` for native attributes. MD3 typography roles, named colors and separate emphasis follow Typography.
 MUI's MD2 aliases, Emotion sx/classes and `.MuiLink-*` contract are absent. No upstream implementation
 code was copied. See [Link](../components/link.md) for Material source provenance, native semantics
 and verification limits.

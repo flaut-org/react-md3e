@@ -1,97 +1,62 @@
 # Styling contract
 
-The public override API is defined by [CSS customization](customization.md) and
-[ADR 0006](decisions/0006-component-customization.md): semantic class maps, component-token maps,
-and the single `md3e` cascade layer. Component/slot guides list exact classes and targets. Read this
-contract before component CSS changes; generated hashes and diagnostic structural attributes are
-not consumer styling hooks. The [implementation guide](customization-implementation.md) owns the
-component-by-component rollout and shared-file coordination.
-
-Status: requirements accepted; Linaria extraction implemented for all current components, including
-Skeleton, Divider, Tooltip, Collapsible, ButtonGroup, BottomSheet, SideSheet and Snackbar. See
-`decisions/0002-styling-engine.md` for evidence and remaining scope.
-
-## Required behavior
-
-All CSS rules, selectors, media queries, theme rules, keyframes, and predefined variants are
-generated at build time and delivered as normal CSS assets. No browser CSS rule generation, style
-insertion registry, or Emotion-style hydration is allowed.
-
-Extracted styles must be usable in a server-importable `*.styles.ts` module without `'use client'`,
-React context, or a client-only theme provider. Their use must not introduce a client boundary into
-a presentational component. A future `styled` factory must meet the same requirement.
-
-This does not prohibit normal server rendering or JavaScript for interactive component behavior.
-Choosing a precompiled class or forwarding a value to an existing CSS variable is different from
-generating CSS rules. Prop functions that calculate dynamic values must be identified explicitly; do
-not describe their browser execution as zero work.
+The library distributes precompiled CSS. Styling must not require React context, a client provider,
+a browser style registry, or `'use client'`. A server component can import extracted styles directly.
+Interactive components still need JavaScript for behavior.
 
 ## Authoring
 
-Current authoring uses typed objects in colocated `*.styles.ts`, checked with
-`satisfies StyleObject` (csstype). Linaria `css` tags only interpolate these objects as extraction
-markers; WyW/Vite turns them into static CSS. Nested selectors, media queries, custom properties,
-and keyframes share the same checked object format. Do not use untyped catch-all string keys. CSS
-types check property names and modeled values; they do not validate every possible CSS string. A
-public `styled` factory is not implemented. A future styled API must meet the same server boundary
-requirements; do not build a new compiler or runtime MUI compatibility resolver.
-
-`sx` is optional convenience. Moving styles out of JSX is an accepted migration cost. There is no
-foundation requirement for arbitrary `sx` callbacks, MUI System aliases, or runtime merging of style
-objects.
-
-Use static variants, attributes, and selectors for finite states. Use CSS custom properties for
-genuine runtime values when necessary. Keep responsive layout in CSS where possible. Do not use
-browser media-query hooks merely to choose presentation styles.
+- Write typed objects in colocated `*.styles.ts` files. Use `satisfies StyleObject` with the
+  [shared type](../packages/react-md3e/src/styles/style-object.types.ts) for properties, nested selectors,
+  media queries, custom properties, and keyframes. Do not add an unrestricted string index.
+  Types check property names and modeled values, not every CSS string.
+- Use Linaria `css` tags only to mark complete objects for [build-time extraction](decisions/0002-styling-engine.md).
+  WyW and Vite emit CSS assets. Do not write rules as template strings or insert rules in the browser.
+- Express finite states with precompiled classes, attributes, and selectors. Use CSS variables for
+  runtime values such as pointer coordinates. Computing a value in JavaScript still costs work.
+  Document any prop callbacks that calculate values in the browser.
+- Use [CSS queries](breakpoints.md) for layout. Do not subscribe to viewport changes in React just to style a component.
+- Follow the [customization workflow](customization-implementation.md) before editing component CSS.
+  Public selectors use stable semantic classes, not generated hashes or diagnostic attributes.
+  See [the override contract](customization.md) and [ADR 0006](decisions/0006-component-customization.md).
 
 ## Theme
 
-Represent reference, system, and component tokens explicitly. Generate light/dark token sets ahead
-of time. Prefer CSS custom properties that can change through a root selector without regenerating
-rules or rerendering server presentation.
-
-A small theme preference controller may run on the client to handle user preference and system mode.
-It is separate from style generation and must not be required by static presentation. The consumer's
-initial theme strategy must account for first-paint flashes.
-
-Theme helpers such as spacing or breakpoints may be pure build-time functions. Do not reintroduce
-MUI's client context by importing its theme utilities into the library.
+Generate light and dark role values in server code or at build time. Use CSS variables to switch
+schemes without generating new rules. [ThemeProvider](theming.md) renders a scope, not a React context.
+The optional [preference script](theming.md#restore-a-saved-preference-before-first-paint) initializes
+the document before paint. An application can update preferences in a Client Component without
+requiring that component for static presentation.
 
 ## Distribution and consumption
 
-Build and distribute the library's own CSS. Standard consumption of implemented components must not
-require the consumer to scan the library's source or install its compiler.
+Use [automatic component CSS imports](css-loading.md) and the `md3e` cascade layer.
+Keep CSS side effects in the package manifest. Consumers must not have to install the library compiler
+or scan package source to render distributed components.
 
-Consumer-authored `styled` extensions are a separate integration: they may require the same compiler
-in the consumer's build. Document that requirement honestly. Precompiling the library does not
-automatically compile a consumer's `styles.ts`.
-
-Automatic per-component CSS loading, canonical assets, native Node imports and the `md3e` layer are
-defined by [CSS loading](css-loading.md). Never configure `sideEffects: false` for a package that
-imports CSS.
+Move MUI `sx` styles into application CSS or colocated static styles during migration.
+The library does not provide a runtime `sx` resolver, MUI System aliases, or a public `styled` factory.
+A consumer that writes its own Linaria styles needs a compiler in its build.
+Precompiling the library does not compile an application's source.
 
 ## Compiler acceptance evidence
 
-Before accepting a compiler, verify all of the following in the production fixture:
+Before changing the compiler, define the expected behavior with the
+[UI quality workflow](testing/ui-quality.md). Check the following with actual build artifacts and browser evidence:
 
-1. A presentational component imports extracted styles from a server module without a client directive or
-   runtime theme context.
-2. Light/dark styles, a responsive condition, an interaction state, and a static variant become CSS
-   files at build time.
-3. The consumer imports the built package rather than source aliases.
-4. Next.js dev and production Turbopack builds both work.
-5. A styled Suspense fallback and delayed content stream without missing styles or order dependent
-   flashes, including after client navigation.
-6. Server-only presentation does not add a client boundary. Inspect the browser chunks and
-   manifests; do not infer this from the absence of a handwritten directive.
-7. The emitted client artifacts do not contain a runtime CSS engine. List any remaining
-   class-selection or dynamic-variable helper and explain its purpose.
-8. Consumer-authored extensions work under their documented and explicitly verified integration.
+1. Import the built package in a server-rendered fixture without source aliases.
+2. Verify the emitted styles for both color schemes, a responsive condition, an interaction state,
+   and a static variant.
+3. Run Next.js in development and production with Turbopack. Check production Webpack and Vite
+   [CSS consumption](css-loading.md#verification) and the Storybook build.
+4. Inspect a styled Suspense fallback and its delayed content on first load and after client navigation.
+   Check for missing styles and flashes caused by load order.
+5. Inspect client chunks and manifests. A server-compatible presentation component must not gain
+   a client boundary. The absence of a handwritten directive alone does not prove this.
+6. Verify that the client imports no CSS compiler, theme generator, or runtime style engine.
+   Identify any remaining class-selection and variable helpers and their purpose.
+7. Check any supported consumer extensions under their documented build configuration.
 
-The Button/theme slice now verifies emitted CSS, UI graph isolation, production Next/Turbopack and
-Storybook consumption, scoped/system themes, interaction without style insertion, and streamed
-styled content. Base UI and pointer-origin ripple justify the Button client boundary; ThemeProvider
-and its style module retain their server boundary. A real Linaria `css` consumer verifies public
-root/subpath class/token interpolation, ordinary app overrides, and constants-only tree-shaking;
-its compiler is consumer build tooling, not a library runtime dependency. A public `styled` factory,
-consumer-authored `styled` wrappers and exhaustive flash/order analysis are not claimed.
+The [Vite consumer](../packages/react-md3e/tests/vite-consumer/) tests Linaria `css` interpolation of
+public class and token constants, ordinary overrides, and tree-shaking for constants-only imports.
+It does not test consumer `styled` wrappers or establish ordering for every possible framework.

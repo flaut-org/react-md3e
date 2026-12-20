@@ -1,18 +1,8 @@
-# Catalog slot verification
+# Slot migration verification, 2026-12-03
 
-The results below are the original migration record. The later [PR #169 CI follow-up](../testing/pr-169-ci.md)
-records the prepared visual reference changes, motion-test isolation and their separate verification.
-
-Verified on 2026-12-03 in the shared working tree. The migration covers all 77 existing public UI
-components, including composition parts. Each component had a separate implementation agent;
-three additional independent QA agents covered the 22 forms/action, 24 overlay and 31 layout parts.
-
-The shared implementation lives in `src/internal/slots`. Public props contain explicit component
-APIs and `slots`/`slotProps`; native `id`, `dir`, `className`, `style`, generic DOM events and `ref`
-belong to the appropriate named slot. Named component APIs such as form/selection callbacks and
-`inputRef` remain explicit. The [inventory](components.json) and individual documents record MUI
-counterparts, exact source URLs, native targets and compatibility limits. The breaking API has a
-[major changeset](../../.changeset/component-slot-contracts.md).
+This record covers the 77 public components in the original [slot migration](../../.changeset/pre/component-slot-contracts.md).
+It does not report the status of the [current catalog](README.md#inventory-and-migration-targets).
+See [PR #169](../testing/pr-169-ci.md) for the later visual references, motion test isolation, and results.
 
 ## Package and integration checks
 
@@ -28,60 +18,63 @@ counterparts, exact source URLs, native targets and compatibility limits. The br
 | Production Next, Vite entry/subpath and Storybook builds | PASS                                                                                        |
 | Native Chromium NavigationDrawer quality controls        | PASS: 4 normal/reduced-motion cases, including interruption                                 |
 
-Supplemental final lint, types, formatting, contract and package checks passed after the
-fractional-cell coverage amendment.
+The follow-up checks for lint, types, formatting, contracts, and package contents also passed after the
+fractional-cell regression changed. That test checked actual fractional cell widths at 397.5px and 417.25px.
+At requested widths of 335px and 320px, it kept the 360px minimum and 48px day targets.
+The dash length, dash count, and hover geometry assertions passed in the full Webpack run and a separate Turbopack run.
 
-The full check includes formatting, lint, package/tooling/consumer types under NodeNext and Bundler
-with `skipLibCheck: false`, build and package validation, server/streaming and browser consumers,
-and both Next bundlers. The existing CSS-free Node export graph and passive server components were
-retained. A private native trigger adapter preserves SplitButton's internal RSC composition;
-[consumer RSC trigger adapters](README.md) document the opaque-client-reference boundary.
-
-The fractional-cell paint regression also verifies actual noninteger cell widths at 397.5/417.25px,
-while the requested 335/320px cases retain the 360px minimum and 48px day targets. Its original
-pixel dash-length, count and hover-geometry assertions remain intact.
-The strengthened case passed in the full Webpack run and a separate final Turbopack invocation.
+Package checks covered declarations under NodeNext and Bundler with `skipLibCheck: false`, CSS-free Node imports,
+and server rendering and streaming. SplitButton used a private native trigger adapter.
+See [server component triggers](README.md#react-server-components) for the consumer equivalent.
 
 ## Independent UI review
 
-Reviewers retained dated initial invariant inventories, original failed reproductions, source/method
-amendments and before/after evidence. Native and forwarding slots, actual refs/cleanup, keyboard,
-selection/forms/cancellation, representative light/dark/RTL and normal/reduced motion were exercised.
-They actually viewed the recorded images and native frames. These are scoped results, not exhaustive
-visual or state coverage of every component.
+Independent reviews covered 22 form and action parts, 24 overlay parts, and 31 layout parts.
+Reviewers inspected native and forwarding slots, ref cleanup, keyboard interaction, form submission, and cancellation.
+They viewed images and native frames for selected light, dark, RTL, and reduced and normal motion cases.
+The review did not cover every state of every component.
 
-All confirmed defects found during this migration were fixed and independently re-verified:
-Surface hidden backdrops, decorative TabList accessibility, narrow Toolbar targets, Slider label
-clearance, Calendar targets, sheet close controls/anchoring/autofocus travel, Radio read-only ARIA,
-Autocomplete indicator glyphs, selected Button forced-color text, and picker sizing/fullscreen/docked
-range layout. The final six docked range-picker reproductions and 26 additional controls, motion and
-Storybook cases passed without relaxing their original bounds.
+The reviewers confirmed fixes for the following defects:
 
-Local generated review reports, inventories and exact viewed-image lists are under
-`test-results/ui-review/all-slots-independent/{forms,overlays,layout}`. Source/type/runtime checks
-alone were not treated as evidence of visual quality. No baseline approval was submitted.
+- Hidden Surface backdrops, decorative TabList accessibility, narrow Toolbar targets, Slider label clearance,
+  and Calendar targets.
+- Sheet close controls, anchoring, and autofocus travel.
+- Read-only Radio semantics, Autocomplete indicator glyphs, and forced-color text on selected Buttons.
+- Picker sizing, fullscreen behavior, and docked range layout. The six docked range cases and 26 related control,
+  motion, and Storybook cases passed with the original bounds.
+
+## Evidence locations
+
+The original runs wrote local files under `test-results/`. Git does not track these artifacts.
+
+| Evidence                                                                         | Original location                                                       |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Per-component slot inventories and focused checks                                | `test-results/ui-review/all-slots-2026-12-02/<component>/`              |
+| Independent review reports, initial failures, amendments, and viewed-image lists | `test-results/ui-review/all-slots-independent/{forms,overlays,layout}/` |
+| Baseline comparisons and proposed images                                         | `test-results/all-slots/ui-baseline-review/review.html`                 |
+| Later CSS customization inventories, starting 2026-12-05                         | `test-results/ui-review/css-customization/<component>/`                 |
+
+Source checks that used class stubs or previously extracted CSS could not verify a fresh build.
+Server rendering and manual ref calls did not establish browser attachment, input, or cleanup.
+The [UI quality workflow](../testing/ui-quality.md) describes the evidence required for new checks.
 
 ## Remaining verification limits
 
-- **Visual baselines: review pending.** The final read-only Linux x64 UI run passed 27/32 cases.
-  Three visual cases differ because calendars retain complete targets and the compact RTL picker
-  becomes fullscreen when Dialog gutters cannot fit. The explicit update command produced five
-  review proposals: four constrained range images and one compact RTL image. All 22 source PNGs
-  were restored byte-for-byte. Local before/candidate/diff gallery:
-  `test-results/all-slots/ui-baseline-review/review.html`. Human signoff remains **UNVERIFIED**, as
-  required by [AGENTS.md](../../AGENTS.md#verification).
-- **Emulated Linux motion: UNVERIFIED.** The other two Linux failures are insufficient rAF cadence
-  in NavigationDrawer recordings, including 224/228ms gaps against the unchanged 100ms limit in an
-  isolated single-worker run. The same normal/reduced cases passed on native macOS arm64 Chromium.
-  The emulated failures and native evidence remain separate; no threshold or retry was added.
-- **Broader motion/capture claims: UNVERIFIED.** Independent reports retain cold FAB cadence gaps,
-  inadequate reduced-motion SplitButton sampling and a Search PNG/native-video capture discrepancy.
-  No confirmed Search behavior defect was established. Full choreography and velocity-preserving
-  motion are outside these claims.
-- **Unexecuted coverage: UNVERIFIED.** Firefox/WebKit, physical devices and assistive technology,
-  Figma parity, exhaustive optional-slot/state/variant combinations, full 200% text coverage and
-  consumer-authored styling factories were not established by this migration. Independent QA's
-  unexecuted RSC branches remain distinct from the package's executed server integration checks.
+The following limits apply to the original run:
 
-The original baseline comparisons keep failing until a human reviews and accepts the intentional
-image changes. Candidate generation and passing behavior tests do not constitute that approval.
+- **Visual baselines.** The read-only Linux x64 suite passed 27 of 32 cases.
+  Three comparisons failed after Calendar retained complete day targets and the compact RTL picker switched to fullscreen.
+  The explicit update command produced four constrained range candidates and one compact RTL candidate.
+  All 22 original PNGs were restored byte for byte. Human signoff was UNVERIFIED.
+- **Emulated Linux motion.** Two NavigationDrawer recordings failed the 100ms cadence limit.
+  An isolated single-worker run had gaps of 224ms and 228ms.
+  The normal and reduced motion cases passed on native macOS arm64 Chromium.
+  Motion on emulated Linux remained UNVERIFIED. No threshold or retry changed.
+- **Other recording limits.** Cold FAB recordings had cadence gaps. Reduced-motion SplitButton samples were insufficient.
+  Search PNGs and native video differed, but the review did not confirm a Search behavior defect.
+  Full choreography and velocity preservation remained UNVERIFIED.
+- **Unexecuted coverage.** Firefox, WebKit, physical devices, assistive technology, Figma parity, exhaustive slot and state
+  combinations, full 200% text coverage, and consumer-authored styling factories remained UNVERIFIED.
+  The package checks did not substitute for the RSC cases that independent reviewers did not run.
+
+Generating candidates and passing behavior tests do not constitute [baseline approval](../testing/ui-quality.md#baseline-review).

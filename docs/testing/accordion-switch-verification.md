@@ -1,24 +1,30 @@
-# Accordion shared-edge transition — 2026-12-08
+# Accordion shared-edge transition, 2026-12-08
 
-## Independent time-domain re-verification
+When panel 3 opened and panel 2 closed, the line between panels 1 and 2 disappeared abruptly after
+a delay. The requirement was a smooth or imperceptible change. The reviewer inspected a 16-frame
+contact sheet decoded from the 14:19:42 recording, which lasted 7.591667 s at 1346 × 260.
+The [pre-test inventory](accordion-switch-invariants.md) and independent review defined timing
+criteria separately from the [earlier static checks](accordion-feedback-verification.md).
 
-Seven independent switch groups passed after a diagnostic canvas readback hint was corrected
-(without filtering application warnings or changing assertions). Both schemes begin the 150ms
-effect at accepted close; 190/280ms contact probes are exactly flat before the 500ms spatial endpoint.
-Longer linear 600ms effects remain partial after 120ms content unmount and complete normally.
+## Independent timing checks
 
-Native paint continuity around that unmount was inspected, not inferred from alpha alone:
-nine actual screencast frames at approximately 16.67ms cadence had contact contrasts
-16,16,15,14,14,13,13,12,12. Native hiding falls between the 14→13 frames; the largest adjacent change
-is 1, not a lifecycle snap. Reversal, initial closed state, reduced motion and retained visual/theme
-cases were also checked. Raw report/checklist and viewed-image inventory are under
-`test-results/ui-review/accordion-switch-independent/`.
+Seven independent groups of switch tests passed after a correction to the canvas readback hint.
+No assertion changed and the reviewer did not filter application warnings. Both schemes started
+the 150 ms effect as soon as the consumer accepted the close. At 190 ms and 280 ms, contact probes
+were flat, before the 500 ms spatial transition ended. A linear 600 ms effect continued past the
+120 ms content unmount and finished normally.
+
+The reviewer inspected nine native frames about 16.67 ms apart. The contact contrast values were
+16, 16, 15, 14, 14, 13, 13, 12, and 12. The browser hid the panel between the last 14 and the first 13.
+The largest change between adjacent frames was 1. The review also covered reversal, initial closed
+state, reduced motion, and the earlier visual and theme cases. The report, checklist, and list of
+inspected images were recorded under `test-results/ui-review/accordion-switch-independent/`.
 
 | Combined UI checklist  | Result        | Scope / limits                                                                        |
 | ---------------------- | ------------- | ------------------------------------------------------------------------------------- |
 | Functional correctness | PASS          | Accepted controlled switching and preserved original API/lifecycle checks             |
 | Behavioral correctness | PASS          | Repeat/reversal, native hidden/unmount and unchanged focus/press semantics            |
-| Visual correctness     | PASS          | Before/after/contact/native handoff images actually viewed; no late line pop          |
+| Visual correctness     | PASS          | Inspected before, after, contact, and handoff images. No delayed line disappearance.  |
 | Motion correctness     | PASS          | Both exact inherited schemes, effects/spatial independence, native intermediate poses |
 | Layout stability       | PASS          | Paired rectangles, source-supported overshoot, retained interior/outer contours       |
 | Accessibility          | PASS          | Native semantics/focus and retained axe checks; physical AT UNVERIFIED                |
@@ -32,16 +38,9 @@ cases were also checked. Raw report/checklist and viewed-image inventory are und
 | RSC compatibility      | PASS (parent) | Package/native graph checks; independent full RSC re-audit UNVERIFIED                 |
 | Browser compatibility  | PASS (scoped) | Chromium 156.0.8078.4/macOS arm64; other engines/platforms UNVERIFIED                 |
 
-The combined table credits parent integration separately from independent UI diagnostics; it is
-not a claim that independent QA reran every package/bundler/server check. No unresolved component
-violation remains in the executed transition scope; limitations at the end remain UNVERIFIED.
-
-Original request: when controlled panel3 opens and panel2 closes, the panel1/panel2 seam remains
-visible briefly and then disappears abruptly; make the disappearance smooth or imperceptible.
-
-The supplied 14:19:42 recording (7.591667s,1346×260) was decoded and a 16-frame contact sheet was
-actually viewed. The new [pre-test inventory](accordion-switch-invariants.md) and independent
-discovery preserve the temporal requirements; earlier static-seam PASS is not reused for them.
+The table combines integration checks with independent UI diagnostics. The independent reviewer
+did not repeat every package, bundler, or server check. No unresolved component violation remained
+in the tested transitions. The limits below remain UNVERIFIED.
 
 ## Cause and correction
 
@@ -65,27 +64,28 @@ client boundary were added; public props/tokens/classes are unchanged.
 
 Pinned Node.js 26.13.1 via asdf; native Chromium 156.0.8078.4/macOS arm64.
 
-| Check              | Result | Evidence                                                                             |
-| ------------------ | ------ | ------------------------------------------------------------------------------------ |
-| Package build      | PASS   | Static layered CSS, declarations and native/bundler graphs                           |
-| Production Next    | PASS   | New controlled single-open consumers for both schemes and120ms spatial/600ms effects |
-| Storybook          | PASS   | Built Controlled consumer for source-like switching                                  |
-| Type consumers     | PASS   | Library, Next, tooling, NodeNext/Bundler without skipLibCheck                        |
-| ESLint             | PASS   | No new rule exceptions                                                               |
-| Package validation | PASS   | 3075 packed files, no runtime styling/generator leakage                              |
-| Full unit suite    | PASS   | 738 passed; no failures/skips                                                        |
-| Scoped Chromium    | PASS   | 18 passed, no retries/skips; ACC-019/020 plus retained appearance/API/ripple checks  |
-| UI registry/policy | PASS   | Exact links, no focused/skipped/expected-failure tests                               |
+| Check              | Result | Evidence                                                                            |
+| ------------------ | ------ | ----------------------------------------------------------------------------------- |
+| Package build      | PASS   | Static layered CSS, declarations and native/bundler graphs                          |
+| Production Next    | PASS   | Both schemes and a controlled case with 120 ms spatial and 600 ms effects           |
+| Storybook          | PASS   | Built Controlled consumer for source-like switching                                 |
+| Type consumers     | PASS   | Library, Next, tooling, NodeNext/Bundler without skipLibCheck                       |
+| ESLint             | PASS   | No new rule exceptions                                                              |
+| Package validation | PASS   | 3075 packed files, no runtime styling/generator leakage                             |
+| Full unit suite    | PASS   | 738 passed; no failures/skips                                                       |
+| Scoped Chromium    | PASS   | 18 passed, no retries/skips; ACC-019/020 plus retained appearance/API/ripple checks |
+| UI registry/policy | PASS   | Exact links, no focused/skipped/expected-failure tests                              |
 
-ACC-019 uses real 2→3 pointer input, native before/after contact pixels at a late230ms geometry
-pose, both schemes, retained images and paired rectangle recordings. ACC-020 requires intermediate
-fade alpha after a120ms content unmount with600ms effects, then checks the settled result and
-immediate reduced-motion alternative. Original fractional seam/contour, hover, ripple and state/
-SSR/overlay tests remain enabled. No baseline images were created or approved.
+ACC-019 used pointer input to switch from panel 2 to panel 3. It compared native contact pixels
+before and after the fix at 230 ms in both schemes. The run retained images and paired rectangles.
+ACC-020 checked the intermediate opacity of a 600 ms effect after the content unmounted at 120 ms.
+It also checked the final state and immediate reduced-motion alternative. Existing fractional-edge,
+contour, hover, ripple, state, server rendering, and overlay tests remained enabled. No baseline images
+were created or approved.
 
-The implementation reviewer actually viewed the user contact sheet, failing-before image,
-corrected late-contact image and fade-after-unmount image. The native body/spatial recordings
-retain0.5px numeric tolerance, <=100ms rAF cadence and source-supported gutter overshoot.
+The implementation reviewer inspected the contact sheet, original failure, corrected contact,
+and fade after unmount. The recordings kept the 0.5 px tolerance, maximum 100 ms frame gap, and
+source-supported gutter overshoot.
 
 Raw implementation evidence: `test-results/ui-review/accordion-switch-2026-12-08/`.
 Independent discovery/results/report: `test-results/ui-review/accordion-switch-independent/`.

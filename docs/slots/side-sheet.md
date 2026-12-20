@@ -1,14 +1,5 @@
 # SideSheet slots
 
-Reviewed 2026-12-03 against the official MUI Material v9.6.0
-[Drawer API](https://mui.com/material-ui/api/drawer/),
-[Dialog API](https://mui.com/material-ui/api/dialog/) and
-[structure customization guide](https://mui.com/material-ui/customization/overriding-component-structure/).
-The actual [Base UI Drawer primitives](https://base-ui.com/react/components/drawer)
-(documentation version 1.9.0 at access) retain interaction ownership. HTML direction inheritance was
-checked against the [native `dir` documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir).
-No MUI source was copied.
-
 ## Own props and native props
 
 SideSheet declares `children`, `anchor`, `open`, `defaultOpen`, `trigger`, `onOpenChange`, `onClose`,
@@ -16,16 +7,17 @@ SideSheet declares `children`, `anchor`, `open`, `defaultOpen`, `trigger`, `onOp
 `disableSwipe`, `showCloseButton`, `closeText`, `container`, `initialFocus`, `finalFocus`, `slots` and
 `slotProps`. It does not inherit generic HTML attributes or events.
 
-The default native target is `slotProps.paper`. The panel's id, direction, ref, class, styles, ARIA
-and native events move there. `slotProps.paper` is required and must provide a nonempty `aria-label`
-or `aria-labelledby`, directly or from a callback. Blank or missing names fail explicitly.
-Role, modal state, internal data markers and children remain component-owned: modal paper is a
-dialog; standard paper is a complementary region.
+Use `slotProps.paper` for the panel's ID, direction, ref, class, styles, ARIA attributes, and native events.
+Supply a nonempty `aria-label` or `aria-labelledby`, directly or through a callback.
+A missing or blank name causes an error. SideSheet controls the role, modal state, children, and state markers.
+The modal panel is a dialog. The standard panel is a complementary region.
+
+In this controlled example, `isOpen` is a boolean and `setOpen` updates it when the sheet requests a change.
 
 ```tsx
 <SideSheet
   anchor="end"
-  open={open}
+  open={isOpen}
   onOpenChange={setOpen}
   header="Options"
   slotProps={{
@@ -38,7 +30,7 @@ dialog; standard paper is a complementary region.
 </SideSheet>
 ```
 
-## Actual parts
+## Slot targets
 
 | Name            | Existing default node / primitive               | Availability and compatibility                                 |
 | --------------- | ----------------------------------------------- | -------------------------------------------------------------- |
@@ -99,20 +91,16 @@ Default hosts, styles, client boundaries, close/dismissal callbacks, focus defau
 payloads and mounted-hidden behavior remain in place. Modal content mounts after hydration. Standard
 content retains its existing outer host and inner portal/viewport without a scrim or modal focus trap.
 
-## Verification boundaries
+## Sources and adaptations
 
-Source type checks and six source runtime/SSR tests cover trigger bridging, native routing,
-root aliases/conflicts, callback counts, logical placement and native direction priority, naming,
-protected paper semantics and measured custom render payloads. The six BottomSheet source tests were
-rerun after the narrow shared Sheet changes. A pre-fix standard root/inner-portal conflict reproduced
-the wrong direction; the added regression passes with closest-node priority.
-
-These tests stub style modules to class strings and do not establish rendered CSS, browser focus,
-pointer dragging, hydration or intermediate motion geometry. Built distribution checks, real-browser
-normal/reduced-motion geometry, image inspection and independent UI QA are coordinated by the parent
-migration; their unexecuted portions remain UNVERIFIED. Evidence and the dated initial invariant
-inventory are under `test-results/ui-review/all-slots-2026-12-02/side-sheet/`. No baselines were updated
-or approved, and Figma parity is not claimed.
+The 2026-12-03 review covered the official MUI Material v9.6.0
+[Drawer API](https://mui.com/material-ui/api/drawer/),
+[Dialog API](https://mui.com/material-ui/api/dialog/) and
+[structure customization guide](https://mui.com/material-ui/customization/overriding-component-structure/).
+The actual [Base UI Drawer primitives](https://base-ui.com/react/components/drawer)
+(documentation version 1.9.0 at access) retain interaction ownership. HTML direction inheritance was
+checked against the [native `dir` documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir).
+No MUI source was copied.
 
 <!-- customization-contract:start -->
 

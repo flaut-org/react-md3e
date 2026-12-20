@@ -1,19 +1,11 @@
 # NavigationBar slots
 
-Sources reviewed 2026-12-03: [Material UI BottomNavigation API](https://mui.com/material-ui/api/bottom-navigation/),
-[BottomNavigationAction API](https://mui.com/material-ui/api/bottom-navigation-action/) and
-[overriding component structure](https://mui.com/material-ui/customization/overriding-component-structure/)
-(the pages identify v9.6.0), plus [Base UI Button](https://base-ui.com/react/components/button) (1.9.0).
-The versioned MUI implementation links were unavailable through the browsing tool; this change uses
-the official API documentation and does not copy source. MD3 adaptations follow
-[the navigation design](../components/navigation.md).
-
 | Slot    | Default | Native props target and adaptation                                                                                  |
 | ------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
 | `root`  | `nav`   | Actual navigation landmark. Uses the familiar MUI root name; keeps navigation semantics even when replaced.         |
 | `items` | `div`   | Existing direct child that lays out destinations. An MD3 extension reflecting the actual shared navigation anatomy. |
 
-The current MUI BottomNavigation API documents a root and `component`, but no interior slots table.
+The reviewed MUI BottomNavigation API documents a root and `component`, but no interior slots table.
 This library uses its shared `slots.root` convention for replacement. MUI BottomNavigationAction
 owns its own root and label; those belong to the separate NavigationItem API rather than the bar.
 No label/action/icon/modal parts are invented here. MD3 flexible/baseline presentation, visible
@@ -58,10 +50,15 @@ plain native-slot class names for its family owners. NavigationBar exposes only 
 root/items anatomy. Rail/drawer resolve their own callbacks before passing that same private slot
 map; the shared layout takes accessible names and direction for modal panels from the resolved root.
 
-Focused source types and SSR/handler/ref tests cover the slot contract. Responsive dimensions,
-keyboard/native-link behavior, selection cancellation, CSS extraction, RSC distribution, motion,
-real-browser image inspection and independent QA are aggregate parent checks; this document does
-not claim them verified from SSR.
+## Sources and adaptations
+
+The 2026-12-03 review covered [Material UI BottomNavigation API](https://mui.com/material-ui/api/bottom-navigation/),
+[BottomNavigationAction API](https://mui.com/material-ui/api/bottom-navigation-action/) and
+[overriding component structure](https://mui.com/material-ui/customization/overriding-component-structure/)
+(the pages identify v9.6.0), plus [Base UI Button](https://base-ui.com/react/components/button) (1.9.0).
+The versioned MUI implementation links were unavailable during the review. The component uses
+the official API documentation and does not copy source. MD3 adaptations follow
+[the navigation design](../components/navigation.md).
 
 <!-- customization-contract:start -->
 
@@ -120,7 +117,7 @@ bar stylesheet, so a rail/drawer import does not acquire bar-token dependencies.
 General geometry/color tokens stay effective in every applicable variant, explicit layout and auto
 media-query branch. Existing private navigation geometry channels carry contextual values to the
 destination; NavigationItem's own public controls take precedence when supplied. No computed style
-is read or copied. The baseline selected-label weight additionally uses the destination's private
+is read or copied. The baseline selected-label weight also uses the destination's private
 effective selected-label-weight alias, with the baseline value as contextual fallback; this keeps
 inherited general NavigationItem label typography effective even in the bold baseline state.
 Ordinary slot classes can also override either native slot without specificity

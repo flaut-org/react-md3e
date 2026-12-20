@@ -1,18 +1,16 @@
-# Tooltip investigation and documentation — 2026-12-12
+# Tooltip colors and hover timing, 2026-12-12
 
 ## Scope and finding
 
-This independent branch contains documentation and the **Custom timing** / **Material baseline** Storybook examples.
-No Tooltip runtime, CSS, public API, theme or dependencies change; no package Changeset is needed.
+The default theme used the expected inverse color roles and hover delays, but its colors differed
+from the supplied Google kit. The earlier contrast check alone could not establish visual parity.
+The isolated change added documentation and **Custom timing** and **Material baseline** Storybook
+examples. It changed no runtime code, CSS, API, theme, or dependencies and required no changeset.
 
-No incorrect role binding or default-hover-delay implementation defect was reproduced. However,
-the follow-up below confirms a default-theme color mismatch with the supplied Google kit; an earlier
-contrast-only conclusion did not establish visual parity. The GitHub search found no directly matching
-open issue. Existing issues [#104](https://github.com/flaut-org/react-md3e/issues/104),
+The GitHub search found no directly matching open issue. Existing issues [#104](https://github.com/flaut-org/react-md3e/issues/104),
 [#105](https://github.com/flaut-org/react-md3e/issues/105),
 [#106](https://github.com/flaut-org/react-md3e/issues/106) and
 [#63](https://github.com/flaut-org/react-md3e/issues/63) remain outside this documentation change.
-This branch does not close or claim to fix them.
 
 ## Sources and explanation
 
@@ -24,54 +22,53 @@ agree with pinned AndroidX revision `009564af4f3f92df06e213711cb5327ceabc4e47`:
 [PlainTooltipTokens.kt](https://github.com/androidx/androidx/blob/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/PlainTooltipTokens.kt)
 and [BasicTooltip.kt](https://github.com/androidx/androidx/blob/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/internal/BasicTooltip.kt).
 
-Material Color Utilities 0.4.0's installed `ColorSpecDelegateImpl2025` generates the current inverse
-roles. The observed default light pair `#a09ba1` / `#0f0d12` has 7.084:1 contrast; the dark pair
-`#575459` / `#fdf7fe` has 7.067:1 contrast. Gray text is intentional role generation, not inherited
-dark document text. This does not establish correspondence with the Google kit's baseline palette.
+The review compared foreground and background colors in the default dynamic theme with the
+Google kit's baseline palette. In Material Color Utilities 0.4.0, `ColorSpecDelegateImpl2025`
+generated the inverse roles. The gray text came from those roles, not inherited document text.
 
-## Follow-up: user screenshot and actual Figma variables
+| Mode  | Default text | Default background | Measured contrast | Baseline text | Baseline background |
+| ----- | ------------ | ------------------ | ----------------- | ------------- | ------------------- |
+| Light | `#a09ba1`    | `#0f0d12`          | 7.084:1           | `#f5eff7`     | `#322f35`           |
+| Dark  | `#575459`    | `#fdf7fe`          | 7.067:1           | `#322f35`     | `#e6e0e9`           |
 
-The user supplied a second comparison showing near-white Google kit text and named its exact role.
-Before checking the new example, the revised invariant was recorded: the baseline example must
-resolve the actual system roles to #f5eff7/#322f35 in light and #322f35/#e6e0e9 in dark, retain the
-usual tooltip semantics/focus and inherit the enclosing mode. The default dynamic example must
-remain unchanged. Geometry/motion requirements remain those in the earlier initial inventory;
-this example is a palette demonstration, not a new transition implementation.
+## Comparison with Figma variables
 
-Actual Figma access on 2026-12-12: [Tooltip node 54061:33882](https://www.figma.com/design/ynHnytFp5SVgnzDU69WuoR/Material-3-Design-Kit--Community-?node-id=54061-33882),
-page 55141:14261. Design context and variable definitions both return
-`M3/sys/light/inverse-on-surface: #f5eff7` and inverse surface #322f35. The returned screenshot was
-actually viewed. Pinned AndroidX ColorLightTokens v0_210 resolves Neutral95/Neutral20 to the same
-pair; dark resolves Neutral20/Neutral90 to #322f35/#e6e0e9.
+A second screenshot showed near-white text and identified the kit's role. Before testing the new
+example, the reviewer recorded that both modes must resolve to the baseline pairs above. The story
+had to inherit the enclosing mode and retain Tooltip semantics and focus. The default dynamic
+example and the existing geometry and motion criteria had to remain unchanged.
 
-The installed MCU 0.4.0, using the same #6750a4 seed, TonalSpot and contrast0, returns this baseline
-inverse pair for spec2021, but #a09ba1/#0f0d12 for spec2025. ADR 0003 explicitly selects 2025;
-ThemeOptions does not expose specVersion. Existing scheme-role overrides can provide baseline
-inverse colors without altering the Tooltip implementation or changing all generated color roles.
+On 2026-12-12, the reviewer accessed [Tooltip node 54061:33882](https://www.figma.com/design/ynHnytFp5SVgnzDU69WuoR/Material-3-Design-Kit--Community-?node-id=54061-33882)
+on page `55141:14261` and inspected the screenshot. Both design context and variable definitions
+returned `M3/sys/light/inverse-on-surface: #f5eff7` and inverse surface `#322f35`.
+AndroidX `ColorLightTokens` v0_210 resolved Neutral95 and Neutral20 to the same pair. The dark
+palette resolved Neutral20 and Neutral90 to `#322f35` and `#e6e0e9`.
 
-The earlier conclusion is corrected: role binding and 7:1 contrast are correct for our dynamic
-theme, but the default does **not** visually match the supplied Google baseline. The new
-MaterialBaseline story uses two system-role CSS overrides on a nested inheriting ThemeProvider.
-The package default remains unchanged; selecting a different global palette would affect Snackbar
-and other inverse-role consumers and is not silently folded into a Tooltip documentation change.
+With seed `#6750a4`, TonalSpot, and contrast 0, Material Color Utilities 0.4.0 returned the light
+baseline pair for the 2021 specification and the light default pair for 2025.
+[ADR 0003](../decisions/0003-theme-and-button.md) selects 2025. `ThemeOptions` does not expose
+`specVersion`. The `MaterialBaseline` story overrides two system roles on a nested, inheriting
+ThemeProvider. The package default stays unchanged. A global palette change would also affect
+Snackbar and other consumers of inverse roles.
 
-Follow-up branch verification: production Storybook build, scoped ESLint/Prettier and tooling
-typecheck passed. Real Chromium/WebKit checks of MaterialBaseline in light/dark and unchanged
-Playground in light passed all six cases: exact computed foreground/background values, real Tab
-entry, preserved trigger focus and Escape dismissal. Baseline light/dark Chromium images, baseline
-light WebKit image and the actual Figma screenshot were opened and visually inspected. These
-endpoint/color checks do not establish new motion or full Figma layout parity. The local script,
+The production Storybook build, scoped ESLint and Prettier checks, and tooling typecheck passed.
+Chromium and WebKit passed all six cases for `MaterialBaseline` in both modes and `Playground` in
+light mode. Checks covered computed colors, Tab entry, trigger focus, and Escape dismissal.
+The reviewer inspected both Chromium baseline images, the WebKit light image, and the Figma screenshot.
+These checks did not establish motion or full Figma layout parity. The local script,
 measurements and images are retained in the original worktree's ignored
 `test-results/tooltip-baseline-followup`; Figma/source evidence is in
 `test-results/ui-review/2026-12-12-tooltip-color-followup`.
 
-The library's 500ms opening / 100ms closing hover defaults are a web adaptation, not mandatory
+## Hover timing
+
+The library's 500 ms opening and 100 ms closing hover defaults are a web adaptation, not mandatory
 Material timings. Material's behavior guidance describes a 1500ms **departure** delay. The pinned
 AndroidX mouse handling shows and dismisses immediately; its nonpersistent timeout is separate.
-Keyboard focus opens promptly. `enterDelay` / `leaveDelay` are per-instance hover controls;
-`enterTouchDelay` / `leaveTouchDelay` separately configure long-press timing. There is no global
-Tooltip-defaults provider/API. The documented application wrapper provides shared defaults while
-retaining individual overrides; these props do not control Dialog.
+Keyboard focus opens promptly. `enterDelay` and `leaveDelay` control hover per instance.
+`enterTouchDelay` and `leaveTouchDelay` control long presses. There is no global Tooltip defaults
+provider. The [application wrapper](../components/tooltip.md) shares defaults and allows per-instance
+overrides. These props do not control Dialog.
 
 ## Earlier investigation and independent UI QA
 

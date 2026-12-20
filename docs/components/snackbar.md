@@ -1,10 +1,11 @@
 # Snackbar
 
-See the [slot contract](../slots/snackbar.md) for root/content targets, real replacement parts,
-owner-state callbacks and Material UI adaptations. Native toast attributes belong in `slotProps.content`.
+`Snackbar` announces a temporary message without taking focus. Import it from the package root or
+`/snackbar`. Each instance includes its own [Base UI Toast](https://base-ui.com/react/components/toast)
+provider.
 
-Transient messages on [Base UI Toast](https://base-ui.com/react/components/toast), exported from the
-root or `/snackbar`. Each Snackbar owns a Toast provider; no mandatory application provider is needed.
+In a Client Component, use a boolean state variable such as `saved` to control visibility.
+The example passes the application's `undo` handler to the action button.
 
 ```tsx
 <Snackbar
@@ -27,26 +28,37 @@ root or `/snackbar`. Each Snackbar owns a Toast provider; no mandatory applicati
 />
 ```
 
-`message` is required. `open`/`defaultOpen` control visibility; default closed. `onClose(event,reason)`
-reports timeout, escapeKeyDown or closeButtonClick. `onOpenChange(false,event)` follows an accepted
-close request. Either callback can return false or newly prevent the event to veto. A timeout has a
-null event. A controlled parent must update open; the primitive never dismisses around its veto.
+## Visibility and timing
 
-`autoHideDuration` is a non-negative millisecond value or null (default: persistent). Pointer hover,
-focus inside and window blur pause the remaining duration. `disableWindowBlurListener` opts out of
-window pausing. Localize the region with notificationsLabel and close action with closeText.
-`showCloseButton` defaults false; `action` accepts application-owned actions. `priority` is polite
-(default) or assertive; reserve assertive for urgent information. `anchorOrigin` selects top/bottom
-and left/center/right, default bottom-center. `container` overrides the nearest CSS theme host.
-Native div props/ref apply to the message container.
+Supply `message`. The Snackbar starts closed. Use `open` for controlled visibility or `defaultOpen`
+for the initial state. `onClose(event, reason)` reports `timeout`, `escapeKeyDown`, or
+`closeButtonClick`. A timeout supplies a `null` event. If the request continues,
+`onOpenChange(false, event)` runs next. Either callback can cancel by returning `false` or
+preventing a previously unprevented event. For controlled visibility, update `open` to close the message.
 
-The live region announces without taking focus. Escape from the focused message/actions requests
-close. Swipe dismissal and queue management are deliberately outside the public API. Render one
-active notification per application position; multiple independent instances do not arrange a stack.
-Keep critical information available elsewhere and provide sufficient time or persistent dismissal
-for actions. Button actions are regular library components, with inversePrimary text in the Snackbar.
+`autoHideDuration` accepts a nonnegative duration in milliseconds or `null` (default) for a persistent
+message. Hover, focus within the message, and window blur pause the timer. Set
+`disableWindowBlurListener` to keep the timer running when the window loses focus.
 
-Precompiled appearance follows inverseSurface/inverseOnSurface, 4px corners, 48px minimum height,
+## Actions and accessibility
+
+Localize the region with `notificationsLabel` and the close button with `closeText`.
+Set `showCloseButton` to display the close button. Use `action` for your own controls.
+A text Button uses `inversePrimary` here. Escape requests dismissal when focus is in the message
+or its actions. The default live region priority is `polite`. Reserve `priority="assertive"`
+for urgent information.
+
+Keep critical information available elsewhere. Give users time to respond or let them dismiss
+the message manually. Render one notification per position. Separate instances do not form a stack,
+and Snackbar does not manage a queue or support swipe dismissal.
+
+## Placement and appearance
+
+`anchorOrigin.vertical` accepts `top` or `bottom` (default). `anchorOrigin.horizontal` accepts
+`left`, `center` (default), or `right`. Use `container` to override the nearest CSS theme host.
+Pass native toast attributes and the ref through [`slotProps.content`](../slots/snackbar.md).
+
+The compiled CSS uses `inverseSurface` and `inverseOnSurface`, 4px corners, 48px minimum height,
 viewport-safe width, and reduced-motion/forced-colors behavior. The portal body mounts after hydration
 and inherits the CSS theme. Reference: [MD3 Snackbar specs](https://m3.material.io/components/snackbar/specs).
 
@@ -54,7 +66,7 @@ Supporting text uses the active `bodyMedium` typography, without browser heading
 the registered message element defaults to `h2`. Standard text is 14px/20px, regular weight; single-line
 and two-line surfaces are 48px and 68px at that scale. Custom/larger typography can increase the height.
 
-Sizing was checked against the [Material kit examples supplied for this review](https://www.figma.com/design/ynHnytFp5SVgnzDU69WuoR/?node-id=53977-34279)
+Sizing was checked against the [Material kit Snackbar examples](https://www.figma.com/design/ynHnytFp5SVgnzDU69WuoR/?node-id=53977-34279)
 (design context, rendered examples and hover/press prototype data accessed 2026-12-12) and AndroidX
 [Snackbar tokens, revision `160825094a81825468a95b115bfb1b541e549856`, v0_103](https://github.com/androidx/androidx/blob/160825094a81825468a95b115bfb1b541e549856/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/SnackbarTokens.kt).
 This verifies the sizing/type roles, not full Figma parity or all Snackbar configurations.

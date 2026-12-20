@@ -1,16 +1,18 @@
 # AccordionSummary slots
 
-Official [MUI API](https://mui.com/material-ui/api/accordion-summary/), v9.6.0 composition conventions;
-[Accordion design notes](../components/accordion.md) document adaptations.
+The `root` button toggles the panel. Supply noninteractive phrasing content for the `content` span.
+The decorative `expandIconWrapper` span renders only when you supply `expandIcon`.
+The slot callbacks receive `expanded`, `disabled`, and `disableGutters`. See [Accordion slots](accordion.md) for native props, refs, and panel behavior.
 
-Recorded 2026-12-08 before implementation. See [Accordion](accordion.md) for composition, native props, slot forwarding and lifecycle.
+The [MUI AccordionSummary API](https://mui.com/material-ui/api/accordion-summary/) informed the composition. See the
+[Accordion design guide](../components/accordion.md) for adaptations to MUI v9.6.0, documented on 2026-12-08.
 
 ## CSS customization
 
-Export `accordionSummaryClasses` / `AccordionSummaryClassKey` and
-`accordionSummaryTokens` / `AccordionSummaryTokenKey`.
+Import `accordionSummaryClasses`, `AccordionSummaryClassKey`, `accordionSummaryTokens`, and `AccordionSummaryTokenKey`
+from `@flaut-travel/react-md3e/accordion` or the package root.
 
-| `Key`               | Stable class                              | Target and purpose                   |
+| Key                 | Stable class                              | Target and purpose                   |
 | ------------------- | ----------------------------------------- | ------------------------------------ |
 | `root`              | `md3e-AccordionSummary-root`              | Disclosure button                    |
 | `content`           | `md3e-AccordionSummary-content`           | Summary label                        |
@@ -29,13 +31,10 @@ Export `accordionSummaryClasses` / `AccordionSummaryClassKey` and
 
 Summary typography uses the shared title-medium system tokens. Body text uses body-medium.
 
-Feedback correction recorded 2026-12-08 before CSS changes: hover tint is limited to collapsed,
-enabled summaries. Expanded summaries keep the resting background on pointer entry/leave.
-Keyboard focus and deliberate pressed ripple remain available; they are not hover feedback.
-State-layer opacity inherits the nearest fast-effects spring; height and indicator inherit
-default-spatial through Accordion's transition-tail token. No hardcoded local motion scheme is added.
+Only enabled, collapsed summaries show a hover tint.
+Expanded summaries retain keyboard focus and press feedback without changing the background on hover.
+State-layer opacity uses the fast effects spring. Height and icon rotation use Accordion's `heightTransition` token.
 
-Shared ripple inheritance also requires a full-header native surface (zero private outline inset).
-While the shared ink exists, Summary does not add a second solid pressed layer. When ink is disabled
-or suppressed by reduced motion/forced colors, static pressed feedback remains available. The carrier
-keeps the library's reference-calibrated 450ms/350ms timing rather than a local spring replacement.
+The ripple covers the full header. While the ripple is visible, the summary suppresses the solid pressed layer.
+When the ripple is disabled or suppressed, static press feedback remains available.
+The shared ripple uses its own 450ms and 350ms timings rather than a spring.

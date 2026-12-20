@@ -56,7 +56,7 @@ must choose valid noninteractive semantics and forward props/ref/content to the 
 
 ## Official sources and adaptations
 
-Accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI SvgIcon API](https://mui.com/material-ui/api/svg-icon/) and
   [current SvgIcon source](https://raw.githubusercontent.com/mui/material-ui/master/packages/mui-material/src/SvgIcon/SvgIcon.js):
@@ -74,18 +74,6 @@ Accessed 2026-12-03:
 Shape does not implement MUI SvgIcon/Box props, top-level native forwarding, SVG viewBox/titleAccess,
 sx, classes, theme-provider behavior or `.Mui*` DOM/class compatibility. There is only one real
 slot; consumer visual children do not create additional owned image/icon slots.
-
-## Evidence and limits
-
-Pre-test discovery is saved at
-`test-results/ui-review/all-slots-2026-12-02/shape/invariants-initial-2026-12-03.md`.
-Colocated source type checks cover own props, root native props/ref, callbacks and excluded content.
-`shape-slots.test.mjs` covers source-rendered SSR anatomy/classes/content, names/decorative defaults,
-callbacks, root replacement, event/ref forwarding, registered composition and every finite styling
-choice. CSS customization adds inherited property controls without changing geometry generators or
-path data. Source checks do not establish browser visual/input, actual DOM ref attachment,
-hydration/RSC distribution, motion/reduced-motion, forced-colors, RTL or independent QA claims;
-these remain UNVERIFIED pending aggregate validation. No visual baselines were updated or approved.
 
 <!-- customization-contract:start -->
 
@@ -150,8 +138,4 @@ Contour data is not a token: choose `variant` and `morph`, or apply deliberate c
 }
 ```
 
-Initial CSS pre-test discovery is retained at
-`test-results/ui-review/css-customization/shape/invariants-initial-2026-12-05.md`.
-Fresh-build browser, extraction/layer, RSC and independent visual QA evidence remains separate from
-the source SSR/type checks; no browser presentation claim follows from source checks alone.
 <!-- customization-contract:end -->

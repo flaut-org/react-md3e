@@ -73,8 +73,8 @@ Accessed 2026-12-02 UTC / 2026-12-03 Europe/Kyiv:
   this component applies MUI's general slot composition pattern to that root.
 - [MUI component structure guidance](https://mui.com/material-ui/customization/overriding-component-structure/):
   semantic root replacement, owner-state callbacks, merged class/style decorations and default
-  prop types independent from replacement slots. The requested nested-only native prop API is an
-  intentional difference from MUI's top-level native forwarding.
+  prop types independent from replacement slots. Unlike MUI, Typography accepts native attributes
+  only in `slotProps.root`.
 - [Android Material3 Typography](https://developer.android.com/reference/kotlin/androidx/compose/material3/Typography)
   documents the MD3 role families and independent emphasized styles. The existing
   [Typography design document](../components/typography.md) retains exact token revisions and
@@ -90,21 +90,6 @@ Typography remains a passive server-compatible component with no hooks, client d
 calculation or runtime CSS insertion. Existing font/token behavior, default DOM and stylesheet
 are preserved. Handlers, refs and non-serializable callbacks used across a server/client boundary
 still require appropriate consumer client ownership; slots do not automatically create that boundary.
-
-## Focused evidence and limits
-
-Pre-test invariants are recorded in
-`test-results/ui-review/all-slots-2026-12-02/typography/invariants.md`. Colocated source type tests
-cover own-only props, static/callback slots, polymorphic native/custom props, required custom props,
-events, refs and component-owned children. `typography-slots.test.mjs` covers SSR anatomy/rich text,
-MD3 data selectors, root replacements, callback state, native decorations and registered event/ref
-composition.
-
-The focused source typecheck and six source-transpiled runtime checks passed. The runtime check
-used the existing unchanged compiled class module; it did not rebuild CSS or establish visual
-parity. Built package exports, browser visuals, real input/ref attachment, hydration, RSC streaming,
-RTL geometry, forced colors, reduced motion, independent QA and Figma parity remain UNVERIFIED
-until aggregate verification. No visual baselines were generated or approved.
 
 <!-- customization-contract:start -->
 

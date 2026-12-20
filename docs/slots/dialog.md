@@ -1,17 +1,8 @@
 # Dialog slots
 
-Official sources accessed 2026-12-02:
-
-- [MUI Dialog API](https://mui.com/material-ui/api/dialog/), documentation identifies Material UI v9.6.0.
-- [MUI Dialog implementation](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/Dialog/Dialog.js),
-  current `master`; no upstream source was copied.
-- [MUI structure and slot-prop conventions](https://mui.com/material-ui/customization/overriding-component-structure/).
-- [WAI-ARIA modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
-
-`slots` replaces actual DOM parts through Base UI's render composition. The primitive stays mounted
-and retains its focus, dismissal, registration and presence behavior. `slotProps` accepts native
-div props or a callback receiving `DialogOwnerState`. The callback state includes public props and
-normalized fullScreen, fullWidth, scroll, keepMounted, disableEscapeKeyDown and role defaults.
+`slots` replaces DOM elements while Base UI handles focus, dismissal, registration, and mounting.
+Each `slotProps` entry accepts native `div` attributes or a callback that receives `DialogOwnerState`.
+The state includes the resolved values of `fullScreen`, `fullWidth`, `scroll`, `keepMounted`, `disableEscapeKeyDown`, and `role`.
 
 | MUI name  | This library's target               | Props / compatibility                              |
 | --------- | ----------------------------------- | -------------------------------------------------- |
@@ -20,16 +11,19 @@ normalized fullScreen, fullWidth, scroll, keepMounted, disableEscapeKeyDown and 
 | container | Base UI positioning/scroll viewport | Native div props, className, style, ref and events |
 | paper     | Base UI popup surface               | Native div props, className, style, ref and events |
 
+Dialog is controlled. The examples use the boolean `isOpen` and a `handleClose` callback that sets it to `false`.
+
 ```tsx
 <Dialog
-  open={open}
-  onClose={close}
+  open={isOpen}
+  onClose={handleClose}
   slots={{ paper: ForwardingPaper }}
   slotProps={{
     root: { 'data-testid': 'dialog-root' },
     backdrop: { className: 'collection-scrim' },
     container: { 'data-testid': 'dialog-container' },
     paper: (ownerState) => ({
+      'aria-label': 'Collection settings',
       'data-open': ownerState.open,
       'className': ownerState.fullScreen ? 'task-dialog' : 'prompt-dialog',
     }),
@@ -52,7 +46,7 @@ The component owns modal role, aria-modal, layout state and required MD3 data ma
 inherits to the popup unless overridden by container/paper direction. Consumer callbacks never
 replace the controlled open state or the Base UI focus/dismissal implementation.
 
-## Deliberate compatibility limits
+## Compatibility limits
 
 MUI exposes a `transition` component with a React Transition Group lifecycle. Here Base UI owns
 presence/unmounting and the existing extracted CSS independently transitions both backdrop and
@@ -66,6 +60,16 @@ native style/className or supply a forwarding component. No additional wrappers,
 boundaries are introduced when slots are omitted. There is no promise of `.Mui*` selectors or
 MUI's internal DOM structure. Existing `fullScreen`/`maxWidth`/focus/close-reason adaptations remain
 documented in [Dialog](../components/dialog.md).
+
+## Sources and adaptations
+
+The 2026-12-02 review used these sources:
+
+- [MUI Dialog API](https://mui.com/material-ui/api/dialog/), documentation identifies Material UI v9.6.0.
+- [MUI Dialog implementation](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/Dialog/Dialog.js),
+  `master` as of the review date. No upstream source was copied.
+- [MUI structure and slot-prop conventions](https://mui.com/material-ui/customization/overriding-component-structure/).
+- [WAI-ARIA modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
 
 <!-- customization-contract:start -->
 
@@ -147,11 +151,15 @@ The library does not read, copy or inject computed token values across these bou
 
 ```tsx
 <Dialog
-  open={open}
-  onClose={close}
+  open={isOpen}
+  onClose={handleClose}
   slotProps={{
     root: { style: { [dialogTokens.backdropColor]: 'rgb(0 0 0 / 45%)' } },
-    paper: { className: 'booking-dialog', style: { [dialogTokens.borderRadius]: '20px' } },
+    paper: {
+      'aria-label': 'Booking details',
+      'className': 'booking-dialog',
+      'style': { [dialogTokens.borderRadius]: '20px' },
+    },
   }}
 >
   {children}

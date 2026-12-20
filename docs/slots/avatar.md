@@ -1,7 +1,7 @@
 # Avatar slots
 
-Implemented 2026-12-03. Avatar exposes MUI's `root`, `img` and `fallback` names while retaining
-the MD3/List adaptation and server/image split documented in [Avatar](../components/avatar.md).
+Avatar exposes `root`, `img`, and `fallback`. See [Avatar](../components/avatar.md) for MD3 list styles and the
+boundary between static server rendering and client image handling.
 No MUI code was copied.
 
 | Slot       | Default                  | Native props target and behavior                                                                                                                                                                                                                           |
@@ -64,7 +64,7 @@ replacement or support replacement-specific required props.
 
 ## Compatibility and sources
 
-Official MUI sources accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [Avatar API](https://mui.com/material-ui/api/avatar/) reports root/img/fallback, with a div root
   and Person-icon fallback. The names are compatible; this library retains its native span root,
@@ -72,7 +72,7 @@ Official MUI sources accessed 2026-12-03:
 - [MUI v9.6.0 Avatar source](https://raw.githubusercontent.com/mui/material-ui/v9.6.0/packages/mui-material/src/Avatar/Avatar.js)
   provides the versioned reference for its slots and client loading model. This implementation
   deliberately keeps server configuration separate from Base UI image state.
-- [Base UI Avatar](https://base-ui.com/react/components/avatar), with installed 1.9.0 source,
+- [Base UI Avatar](https://base-ui.com/react/components/avatar), with version 1.9.0 source,
   supplies the actual keepMounted lifecycle, fallback stacking, prehydration HTML and cached-image
   behavior. Completed prehydration requests do not replay native load/error events.
 - [Material List specifications](https://m3.material.io/components/lists/specs) is the recorded
@@ -83,16 +83,11 @@ MUI `component`, `classes`, `sx`, native top-level inheritance, live client owne
 variant strings are not implemented. `sizes` stays a native image-slot prop. All actual Avatar
 anatomy is replaceable; no additional MUI-only feature or runtime styling dependency was added.
 
-Focused source type/SSR/event/ref verification is recorded under
-`test-results/ui-review/all-slots-2026-12-02/avatar/`. Browser image lifecycle, image inspection,
-cross-browser, full distribution/RSC checks and independent QA are coordinated by the parent and
-remain UNVERIFIED until executed. No visual baseline has been updated or approved.
-
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-Contract recorded before implementation, 2026-12-05. The [customization contract](../customization.md)
+The [customization contract](../customization.md)
 defines the `md3e` layer, physical DOM inheritance and ordinary consumer-class overrides. Import
 readonly `avatarClasses` / `AvatarClassKey` and `avatarTokens` / `AvatarTokenKey` from
 `@flaut-travel/react-md3e/avatar` or the package root. Classes attach to actual native slots,

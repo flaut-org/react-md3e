@@ -1,142 +1,153 @@
 # UI QA report
 
-Task / original requirements:
-Component purpose and public contract in scope:
-Commit or worktree identity (including relevant uncommitted changes):
-Reviewer / independent session:
+- Original requirements:
+- Component purpose and public contract in scope:
+- Commit or worktree, including relevant uncommitted changes:
+- Reviewer and independent session:
 
-## UI Invariant Discovery — complete before testing
+## UI Invariant Discovery
 
-Initial inventory version / saved path / date-time:
-First UI check date-time (fill during execution):
-Prior exposure to implementation claims, test outcomes, images or traces / independence limitations:
+Complete [discovery](ui-quality.md#ui-invariant-discovery-mandatory-before-testing) and save the dated
+inventory before testing or reading implementation results. Preserve the initial version. Put observations
+in the execution section.
 
-Derive expectations independently before executing checks or analyzing results. Save the initial
-inventory; keep observations in the later sections. Consult all six bases below. For each reference,
-record exact URL/file/node/section, revision/date/platform, actual access and applicable adaptation.
-Distinguish explicit requirements, derived UI invariants (with user-impact rationale) and open
-hypotheses. Existing implementation, snapshots and passing tests do not establish correctness.
+- Initial version, saved path, date, and time:
+- First UI check date and time, recorded during execution:
+- Prior exposure to implementation claims, results, images, or traces and limits on independence:
 
-| Discovery basis                 | Sources actually consulted / derived expectations / gaps or conflicts |
-| ------------------------------- | --------------------------------------------------------------------- |
-| Official specification          |                                                                       |
-| Component purpose               |                                                                       |
-| Public contract                 |                                                                       |
-| Spatial relationships           |                                                                       |
-| Expected user interactions      |                                                                       |
-| General UI quality requirements |                                                                       |
+For each source, record the exact URL, file, node, or section. Include the revision, date, platform,
+access, and any web adaptation. Record gaps and conflicts. Existing implementations, snapshots,
+and passing tests do not define correct behavior.
 
-Anatomy / state ownership / transitions / input map:
-Core user tasks, meaningful states and boundary conditions protected by the proposed invariants:
-Legitimate counterexamples considered (supported variation the invariants must permit):
+| Discovery basis                 | Sources consulted, expectations, and gaps |
+| ------------------------------- | ----------------------------------------- |
+| Official specification          |                                           |
+| Component purpose               |                                           |
+| Public contract                 |                                           |
+| Spatial relationships           |                                           |
+| Expected user interactions      |                                           |
+| General UI quality requirements |                                           |
 
-Assess every category; give a component-specific rationale for NOT APPLICABLE. This table records
-discovery coverage, not test success. It must link actual invariants rather than repeat generic prompts.
+- Parts, state owners, transitions, and inputs:
+- Core tasks, meaningful states, and boundary conditions:
+- Supported variations that could invalidate a proposed invariant:
 
-| Invariant category | Applicable invariant IDs / NOT APPLICABLE rationale / unresolved discovery gaps |
-| ------------------ | ------------------------------------------------------------------------------- |
-| geometry           |                                                                                 |
-| layout             |                                                                                 |
-| motion             |                                                                                 |
-| visual             |                                                                                 |
-| state              |                                                                                 |
-| interaction        |                                                                                 |
-| integration        |                                                                                 |
+Assess all seven categories. Link specific invariants rather than describing test results.
+For each inapplicable category, explain why it does not apply to this component.
 
-Repeat this entry for every invariant. Use stable local IDs and link registry requirement IDs where
-they actually match. Hypotheses with unresolved criteria cannot establish PASS or a confirmed defect.
+| Invariant category | Invariant IDs, NOT APPLICABLE rationale, or unresolved gaps |
+| ------------------ | ----------------------------------------------------------- |
+| geometry           |                                                             |
+| layout             |                                                             |
+| motion             |                                                             |
+| visual             |                                                             |
+| state              |                                                             |
+| interaction        |                                                             |
+| integration        |                                                             |
 
-- **ID / primary category / related categories / requirement IDs:**
-- **Scenario, preconditions, affected elements and scope:** variants, states, content, viewport,
-  theme/direction, input and lifecycle phase as applicable.
-- **Expected constraint or outcome:** measurable range/relationship, visual criterion or event/state
-  sequence; include reference geometry and predeclared tolerance with rationale/measurement limits.
-- **Allowed exceptions and conditions / source or rationale:** write "none identified" if applicable.
-- **Requirement source / explicit, derived or hypothesis / user consequence protected:**
-- **Verification method / planned cases / required evidence / decision and adequacy criteria:**
-- **Applicable component checklist rows:**
+### Invariant entry
 
-Planned scenario/environment matrix (including at least two boundary/exploratory cases):
-Open criteria/source conflicts and checks that can proceed independently:
-Pre-test spatial contracts per transition, if applicable: allowed envelope/overshoot, reference
-viewport or parent, anchor edge, permitted gap/overlap and coupled movement (link invariant IDs):
+Repeat this entry for each invariant. Use stable local IDs and link matching
+[registry requirements](ui-requirements.json). Open hypotheses cannot establish PASS or confirm a defect.
 
-Inventory amendments (append; preserve the dated initial version):
+- Local ID, primary category, related categories, and requirement IDs:
+- Scenario, preconditions, affected elements, variants, states, and lifecycle phase:
+- Content, viewport, theme, direction, and input:
+- Expected bounds, reference geometry, visual criterion, or sequence of events and states:
+- Tolerance, rationale, and measurement limits:
+- Exceptions, conditions, and supporting source or rationale. Write "none identified" if none apply.
+- Source and type. Choose explicit requirement, derived invariant, or open hypothesis.
+- Consequence for the user:
+- Verification method, planned cases, required evidence, and decision criteria:
+- What would make the evidence inadequate:
+- Applicable component checklist rows:
 
-| Revision / date-time | Affected IDs | Before testing or discovered after observation / trigger | New source or rationale / correction or exception | Preserved prior failure / affected checks to rerun |
-| -------------------- | ------------ | -------------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------- |
+### Planned checks
+
+- Scenarios and environments, including at least two boundary or exploratory cases:
+- Open questions, source conflicts, and unrelated checks that can proceed:
+- For each transition, list invariant IDs, allowed path and overshoot, reference viewport or parent,
+  anchored edges, allowed gaps, overlaps, clipping, and coupled movement:
+
+### Inventory amendments
+
+Append each change. Mark criteria added after seeing results as **discovered after observation**.
+Preserve the initial requirement and any failure. Justify corrections independently of observed behavior.
+
+| Revision and timestamp | Affected IDs | Before testing or after observation, trigger | Source, rationale, and change | Original failure and checks to rerun |
+| ---------------------- | ------------ | -------------------------------------------- | ----------------------------- | ------------------------------------ |
 
 ## Execution and invariant results
 
-Inventory version used for this run:
-Browser versions / OS / viewport / themes / input emulation:
-Commands executed and outcomes (retain failures, including invalid-oracle or recorder failures):
-Images actually opened with vision tooling:
-Source access or environment changes since discovery:
+- Inventory version used for this run:
+- Browser and OS versions, viewport, themes, input, and emulation:
+- Commands and outcomes, including failures due to incorrect expectations or recorder errors:
+- Images opened and inspected with vision tools:
+- Source access or environment changes since discovery:
 
-Use PASS, FAIL, NOT APPLICABLE with rationale, or UNVERIFIED. Compare the observed behavior with the
-specified invariant; do not treat green assertions as sufficient evidence for uncovered behavior.
+Compare observations with the declared invariants. Use PASS, FAIL, NOT APPLICABLE with a reason,
+or UNVERIFIED. Do not infer untested behavior from passing assertions.
 
-| Invariant ID / inventory version | Status | Expected vs observed / tested scope | Method / command / artifact / images viewed | Adequacy limits / related anomaly IDs |
-| -------------------------------- | ------ | ----------------------------------- | ------------------------------------------- | ------------------------------------- |
+| Invariant ID and version | Status | Expected and observed behavior in scope | Method, command, artifacts, and images inspected | Evidence limits and anomaly IDs |
+| ------------------------ | ------ | --------------------------------------- | ------------------------------------------------ | ------------------------------- |
 
-Spatial evidence, if applicable: violating frame/time/max excursion, sampled violation interval,
-rAF max gap, paired sample coverage, truncation, native frames/video viewed; no sub-frame certainty:
+For each applicable motion check, record the following:
+
+- Violating frames and timestamps, maximum excursion, and sampled violation interval:
+- Maximum frame gap, paired sample coverage, truncation, and intermediate positions:
+- Native frames or video inspected and any limits on what the samples establish:
 
 ## Anomalies and investigation beyond assertions
 
-Record unexplained deviations even when existing assertions pass. If none were observed, state the
-observations/evidence actually examined. For each anomaly, record the following:
+Record each unexplained deviation, including one-off observations and anomalies outside passing
+assertions. If you find none, list the evidence you examined.
 
-- **Anomaly ID / affected invariant IDs or discovery gap:**
-- **Observation / conditions / potential user impact / raw artifact paths:**
-- **Existing assertion outcome and what those assertions do not cover:**
-- **Competing explanations:** intended behavior, implementation defect, wrong oracle, fixture or
-  measurement artifact; identify the uncertainty that prevents a decision.
-- **Additional investigation actually performed / discriminating controls / results / limits:**
-- **Disposition and supporting source/evidence:** intended behavior, confirmed defect or unconfirmed
-  anomaly. A demonstrated test/recorder artifact may be closed as such, with the affected check rerun;
-  that alone does not establish component correctness. A known invariant violation remains a defect
-  even when its root cause is unknown. A one-off observation is not silently discarded.
-- **Affected claim status / next check if unresolved / fix and independent re-verification if needed:**
+- Anomaly ID and affected invariant IDs or discovery gap:
+- Observation, conditions, potential user impact, and raw artifact paths:
+- Assertion results and behavior the assertions do not cover:
+- Competing explanations and uncertainty. Consider intended behavior, a component defect,
+  an incorrect expectation, and fixture or measurement errors:
+- Investigation performed, controls, results, and limits:
+- Classification and evidence. Distinguish intended behavior, a confirmed defect, and an unconfirmed anomaly:
+- Affected claim status, next check, fix, and independent re-verification:
 
-Unconfirmed anomalies leave affected claims UNVERIFIED; confirmed violations remain FAIL. Intended
-behavior needs applicable source/rationale and evidence, not just an existing baseline or token.
-Do not suppress a failed assertion when correcting an invalid oracle: preserve the original criteria,
-failure, justified amendment and rerun outcome.
+Intended behavior requires a source or rationale and evidence. An unconfirmed anomaly leaves the
+affected claim UNVERIFIED. A demonstrated violation remains FAIL even if the root cause is unknown.
+If the test or recorder caused the anomaly, document the evidence, retain the original failure,
+and rerun the corrected check. The correction alone does not establish PASS.
 
 ## Component checklist
 
-Map invariant IDs and anomaly dispositions to each row. PASS requires adequate current evidence for
-the applicable scope; unresolved relevant invariants/anomalies prevent PASS. Confirmed violations
-make the affected row FAIL even if other checks remain UNVERIFIED. NOT APPLICABLE needs a rationale.
+Map invariants and anomalies to the [checklist](ui-quality.md#component-checklist). PASS requires
+current evidence for the applicable scope. A confirmed violation makes the row FAIL even if other
+checks remain UNVERIFIED. Unresolved anomalies prevent PASS. Explain each NOT APPLICABLE result.
 
-| Category               | Status     | Invariant/anomaly IDs / evidence / rationale / limitation |
-| ---------------------- | ---------- | --------------------------------------------------------- |
-| Functional correctness | UNVERIFIED |                                                           |
-| Behavioral correctness | UNVERIFIED |                                                           |
-| Visual correctness     | UNVERIFIED |                                                           |
-| Motion correctness     | UNVERIFIED |                                                           |
-| Layout stability       | UNVERIFIED |                                                           |
-| Accessibility          | UNVERIFIED |                                                           |
-| Keyboard interaction   | UNVERIFIED |                                                           |
-| Touch interaction      | UNVERIFIED |                                                           |
-| Responsive behavior    | UNVERIFIED |                                                           |
-| Integration            | UNVERIFIED |                                                           |
-| Theme compatibility    | UNVERIFIED |                                                           |
-| RTL                    | UNVERIFIED |                                                           |
-| SSR and hydration      | UNVERIFIED |                                                           |
-| RSC compatibility      | UNVERIFIED |                                                           |
-| Browser compatibility  | UNVERIFIED |                                                           |
+| Category               | Status     | Invariant and anomaly IDs, evidence, reasons, and limits |
+| ---------------------- | ---------- | -------------------------------------------------------- |
+| Functional correctness | UNVERIFIED |                                                          |
+| Behavioral correctness | UNVERIFIED |                                                          |
+| Visual correctness     | UNVERIFIED |                                                          |
+| Motion correctness     | UNVERIFIED |                                                          |
+| Layout stability       | UNVERIFIED |                                                          |
+| Accessibility          | UNVERIFIED |                                                          |
+| Keyboard interaction   | UNVERIFIED |                                                          |
+| Touch interaction      | UNVERIFIED |                                                          |
+| Responsive behavior    | UNVERIFIED |                                                          |
+| Integration            | UNVERIFIED |                                                          |
+| Theme compatibility    | UNVERIFIED |                                                          |
+| RTL                    | UNVERIFIED |                                                          |
+| SSR and hydration      | UNVERIFIED |                                                          |
+| RSC compatibility      | UNVERIFIED |                                                          |
+| Browser compatibility  | UNVERIFIED |                                                          |
 
 ## Findings and handoff
 
-For each confirmed defect: severity, invariant/requirement ID, reproduction or captured transient,
-expected behavior, actual behavior, user impact, artifact paths, fix identity and independent
-re-verification outcome against the retained contract. Keep unconfirmed anomalies separately labeled.
+For each confirmed defect, record severity, invariant or requirement IDs, reproduction steps or a
+captured transient, expected and actual behavior, user impact, and artifacts. Identify the fix and
+the independent re-verification outcome against the retained criteria. List unconfirmed anomalies separately.
 
-Oracle/discovery gaps found in existing tests and follow-up regression requirements:
-Baseline candidates and human image/diff review: UNVERIFIED.
-Signoff route (independent Approve or PR-author maintainer confirmation), human identity, review URL
-and matching head commit; maintainer confirmation must be labeled as such:
-Remaining unverified requirements, unresolved anomalies and release/merge implications:
+- Missing or incorrect test criteria and regression requirements:
+- Baseline candidates and human review of images and diffs: UNVERIFIED.
+- [Signoff route](ui-quality.md#baseline-review), reviewer, review URL, and matching head commit:
+  Label a PR-author **Comment** review as maintainer confirmation, not independent **Approve**.
+- Remaining unverified requirements, unresolved anomalies, and consequences for merge or release:

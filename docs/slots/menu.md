@@ -73,7 +73,7 @@ Inspected 2026-12-02 UTC:
   MUI names root, paper, list, backdrop and transition. Its Modal/PopoverPaper/MenuList anatomy is
   adapted explicitly above. No MUI or Emotion dependency, `.Mui*` selectors or MD2 variant aliases
   are added.
-- [Base UI Menu](https://base-ui.com/react/components/menu) and installed 1.9.0 source/types:
+- [Base UI Menu](https://base-ui.com/react/components/menu) and version 1.9.0 source/types:
   actual Portal/Positioner/Backdrop/Popup/Trigger primitives retain their `render` composition,
   presence, focus, keyboard and portal lifecycles.
 - [WAI-ARIA menu-button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) supports the
@@ -83,11 +83,6 @@ There is no `transition` slot: compiled MD3 unfolding CSS and Base UI presence o
 Grow-compatible adapter and its transition callbacks are not implemented. The existing MD3 names,
 disabled-item navigation and cancelable callbacks remain this library's documented contract.
 New Figma parity or changed animation design is not claimed.
-
-Colocated source type tests reject top-level native props and unsupported slots. The isolated browser
-fixture bundles current component source in memory with existing extracted styles; it does not start
-a server, write distribution files, or verify a fresh extraction. Aggregate package/build/RSC checks
-and independent QA remain separate verification steps.
 
 <!-- customization-contract:start -->
 

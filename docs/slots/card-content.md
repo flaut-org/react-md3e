@@ -35,7 +35,7 @@ and styling remains build-time CSS.
 
 ## Official references and adaptations
 
-Accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI CardContent API](https://mui.com/material-ui/api/card-content/), page reporting v9.6.0,
   identifies the root styling part and its native root/ref convention. The current API does not
@@ -43,7 +43,7 @@ Accessed 2026-12-03:
 - [MUI component-structure guide](https://mui.com/material-ui/customization/overriding-component-structure/)
   informs semantic replacement and object/callback decoration.
 - The API links to [MUI v9.6.0 CardContent implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/CardContent/CardContent.js),
-  but that source URL was inaccessible through the browsing tool; source inspection is UNVERIFIED.
+  but that source URL was inaccessible during the review; source inspection is UNVERIFIED.
   No MUI code was copied.
 
 The semantic `root` slot adapts the existing body wrapper. MUI's `component`, `classes`, `sx`, theme
@@ -51,19 +51,12 @@ runtime, last-child spacing and `.Mui*` classes are not introduced. Root replace
 MD3 spacing and the current default DOM remain this library's contract. Exact existing MD3/AndroidX
 sources and visual limitations remain in [the Card design document](../components/card.md).
 
-## Verification
-
-Focused source types and SSR/composition checks live under `card-content/tests`. The dated pre-test
-inventory and actual outcomes are in `test-results/ui-review/all-slots-2026-12-02/card-content/`.
-CSS extraction, browser layout/visual/input checks, built RSC/hydration and independent QA require
-parent integration evidence and remain UNVERIFIED in this component task.
-
 <!-- customization-contract:start -->
 
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component tokens
-and stable semantic classes. Contract expanded before CSS changes on 2026-12-05.
+and stable semantic classes.
 Import `cardContentClasses`, `CardContentClassKey`, `cardContentTokens` and `CardContentTokenKey`
 from `/card` or the package root. These maps are readonly plain constants.
 
@@ -102,9 +95,4 @@ root's writing mode and direction. For example:
 One ordinary application class can also override root padding in the `app` layer or unlayered CSS,
 regardless of library stylesheet order. Generated hashes and compatibility data markers are not
 consumer selectors. CardContent does not structurally select another public card part.
-
-The dated independent inventory and scoped outcomes live under
-`test-results/ui-review/css-customization/card-content/`. Source SSR/type/lint checks do not establish
-fresh extracted CSS, browser layout/cascade, mounted refs/events or built RSC behavior; those remain
-parent integration checks until executed against the current package build.
 <!-- customization-contract:end -->

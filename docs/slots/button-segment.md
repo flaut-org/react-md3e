@@ -45,7 +45,7 @@ observer is introduced to calculate slot styling.
 ```
 
 Classes/styles merge with extracted defaults, native handlers compose consumer-first and refs
-compose with the actual primitive/ripple refs, including React19 cleanup functions. Preventing
+compose with the actual primitive/ripple refs, including React 19 cleanup functions. Preventing
 the native click default retains the existing selection cancellation contract. The actual Base UI
 Toggle/ToggleGroup still own roving navigation and selection. Root type=button, native disabled,
 roving tabindex, role, checked/readOnly state and required MD3 markers remain protected. Native
@@ -83,31 +83,16 @@ Reviewed 2026-12-03 against:
 - API-linked [v9.6.0 ToggleButton source](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/ToggleButton/ToggleButton.js):
   both GitHub and raw source fetches were inaccessible through the web tool. Implementation inspection
   is therefore UNVERIFIED; no MUI source was copied.
-- [Base UI Toggle](https://base-ui.com/react/components/toggle), installed1.9.0 render/state,
+- [Base UI Toggle](https://base-ui.com/react/components/toggle), version 1.9.0 render/state,
   native-button and group-value contract; [W3C APG radio semantics](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
   The repository retains documented focus-only arrows/Enter or Space activation for segmented buttons,
   rather than claiming all outside-toolbar APG radio interactions.
 
-Intentional differences: own-only top-level props follow the user's explicit requirement; string
-values, group-owned selection/form semantics, baseline MD3 outlined appearance and native Event
-cancellation remain existing contracts. MUI independent selected/onChange, MD2 sizes/colors,
-classes/sx/theme runtime and fake CSS-state slots are not introduced. Exact MD3/Figma visual parity
-was not established. Original AndroidX/MD3 provenance and web adaptations remain in
+Use slot props for native attributes. ButtonSegment values are strings.
+The group controls selection, form behavior, and cancellation through a native `Event`.
+ButtonSegment keeps its outlined MD3 appearance. It does not expose MUI's independent `selected` or `onChange`,
+MD2 sizes or colors, `classes`, `sx`, or a theme runtime. Exact Figma parity remains unverified. Original AndroidX/MD3 provenance and web adaptations remain in
 [the segmented-button design document](../components/segmented-button.md).
-
-## Verification boundaries
-
-Initial dated invariants and scoped source verification are recorded under
-`test-results/ui-review/all-slots-2026-12-02/button-segment/`. Strict local-source type checking uses
-skipLibCheck:false. Five child SSR/native-adapter probes cover all parts, once-only callbacks, actual
-initial single/null/multiple/disabled state, optional content/name validation, hidden form ownership,
-handler/ref cleanup transport, primitive cancellation and registered/native replacements. Five parent
-source probes were rerun against the new child for group context, state, direction and submission.
-The source harness creates class stubs and requires no preexisting ignored artifact or package build;
-it does not verify CSS extraction. Manual ref/handler calls verify transport, not DOM attachment/input.
-Browser keyboard/focus, hydration/reset, responsive/RTL bounds, viewed images, intermediate normal and
-reduced motion, actual extracted CSS, production declarations/consumers/RSC and independent QA remain
-UNVERIFIED pending parent integration. No visual baseline was generated or approved.
 
 <!-- customization-contract:start -->
 

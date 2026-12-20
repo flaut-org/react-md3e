@@ -1,16 +1,17 @@
-# PR #169 CI follow-up
+# Motion sampling and calendar screenshots in PR #169
 
-Investigated on 2026-12-03 against PR head `cb7a2db6c90999af11cb58ff0920502c2ee12ffd`.
-The [original CI run](https://github.com/flaut-org/react-md3e/actions/runs/47104007935)
-had two independent failures; the aggregate checks reflected those failures.
+The review on 2026-12-03 covered [PR #169](https://github.com/flaut-org/react-md3e/pull/169)
+at commit `cb7a2db6c90999af11cb58ff0920502c2ee12ffd`. The
+[original CI run](https://github.com/flaut-org/react-md3e/actions/runs/47104007935)
+had two independent failures. Both affected the aggregate checks.
 
 ## Motion recording
 
-The Turbopack third shard passed 143/144 tests. SHS-003 failed its unchanged 50ms maximum
-sampling interval with a 52.3ms gap in the right-forwarding autofocus entry. The recording contained
-real interior travel, zero positioning-viewport scroll and no sampled geometry violation. The gap
-overlapped a 124.9ms PNG capture while another browser worker was active. This establishes inadequate
-sampling and a load correlation; it is not a CPU profile proving which operation caused the delay.
+The third Turbopack shard passed 143 of 144 tests. In the right-forwarding autofocus case,
+SHS-003 recorded a 52.3 ms gap against the 50 ms limit. The recording showed intermediate travel,
+no scrolling of the positioning viewport, and no sampled geometry violation. The gap overlapped
+a 124.9 ms PNG capture while another browser worker was active. The evidence established inadequate
+sampling under load, not which operation caused the delay.
 
 The main browser configuration now follows Playwright's
 [single-worker CI recommendation](https://playwright.dev/docs/ci#workers). The existing eight
@@ -43,10 +44,10 @@ The local before/candidate/diff gallery is
 `test-results/all-slots/ui-baseline-review/review.html`; downloaded original CI traces, videos,
 images and the dated discovery inventory are under `test-results/ci-pr169`.
 
-Human image/diff review remains **UNVERIFIED**. After the final head is pushed, the separate
-`UI baseline approval` check requires an independent human Approve or the PR author's documented
-maintainer Comment review. Follow [the baseline review workflow](ui-quality.md#baseline-review);
-agents must not submit either form of signoff.
+Human review of the images and diffs was **UNVERIFIED** at the time of this record.
+The [baseline review workflow](ui-quality.md#baseline-review) requires an independent human
+**Approve** or the PR author's **Comment** as maintainer confirmation on the current head.
+Agents must not submit either form of signoff.
 
 ## Verification
 

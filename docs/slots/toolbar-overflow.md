@@ -1,9 +1,7 @@
 # ToolbarOverflow slots
 
-ToolbarOverflow keeps explicit `actions`, `label`, `icon`, `slots` and `slotProps` props. Native
-HTML attributes, generic DOM events, id, dir, className, style and ref belong in the relevant slot;
-the usual migration target is **slotProps.root**. The root remains a passive layout/measurement
-container within Toolbar; `label` names the existing overflow action button.
+ToolbarOverflow accepts `actions`, `label`, `icon`, `slots`, and `slotProps`. The `label` names the overflow button.
+Use `slotProps.root` for attributes, events, styles, and refs on the layout container inside Toolbar.
 
 | Slot              | Default | Actual target                                                                         |
 | ----------------- | ------- | ------------------------------------------------------------------------------------- |
@@ -26,7 +24,7 @@ hasCustomIcon. Existing resize/open/context state remains the only owner; no sta
 is introduced for customization. During a pending resize render, the existing measured distribution
 remains authoritative until its observer updates it.
 
-The action and menuItemContainer callbacks additionally receive the original action, its original
+The action and menuItemContainer callbacks also receive the original action, its original
 zero-based actionIndex, and overflowed. Action resolves once per authored action; menuItemContainer
 resolves once per overflowed action. Other callbacks resolve once per ToolbarOverflow render. Icon
 configuration is used only for the default SVG; an explicitly authored icon remains application-owned.
@@ -49,7 +47,7 @@ that a portal is mounted in SSR or a closed browser state.
 ```
 
 Native classes/styles merge with compiled root defaults. Native root/action/trigger/popup refs and
-handlers reach the intended element; consumer refs preserve React19 cleanup alongside existing
+handlers reach the intended element; consumer refs preserve React 19 cleanup alongside existing
 measurement/trigger refs. The native trigger is still rendered by IconButton's actual Base UI root,
 and Menu still owns open/dismissal/focus behavior. Its type remains button and its accessible name
 remains the required nonempty label; native aria-labelledby cannot erase that name. Slot-provided
@@ -77,7 +75,7 @@ across this client boundary; callbacks/events/refs belong in an appropriate clie
 
 ## Material UI comparison and sources
 
-Reviewed2026-12-03 against official current Material UI9.6.0:
+The 2026-12-03 review used these Material UI v9.6.0 references:
 
 - [MUI Toolbar API](https://mui.com/material-ui/api/toolbar/) and
   [ButtonGroup API](https://mui.com/material-ui/api/button-group/): root/group composition conventions.
@@ -97,30 +95,6 @@ icon, menuItemContainer, portal and positioner explicitly describe existing libr
 standalone overflow API, arbitrary Menu DOM parity, sx/classes/theme overrides, MD2 variants, runtime
 MUI dependency or unsupported transition interface is claimed. No MUI source was copied. The design
 document records pinned MD3/Android references; fresh Figma/video conformance is UNVERIFIED.
-
-## Verification boundaries
-
-Dated discovery, initial failed source oracle and its justified amendment are retained under
-`test-results/ui-review/all-slots-2026-12-02/toolbar-overflow/`. Strict local-source type checks and
-six SSR/native-adapter probes cover own/native separation, eleven real slot paths, once-only
-callbacks, normalized live/config state, deterministic empty/always/never modes, preserved hidden
-control markers, registered roots, actual Menu/IconButton primitive SSR identities/ARIA, popup prop
-transport and ref cleanup transport. The harness uses class stubs; a test-only Menu adapter exposes
-otherwise unmounted authored wrappers for inspection, and actual Menu rendering remains its default.
-Manual ref invocation proves transport, not actual DOM attachment. One initial assertion incorrectly
-required root-handler function identity, while the documented merger composes handlers; unchanged
-exact callback order/count and cleanup assertions pass after correcting that oracle.
-
-Mounted keyboard/pointer/touch, focus/resize/removal, real refs, compiled CSS, fresh package declarations,
-production RSC/hydration, real browser geometry/images, intermediate normal/reduced native frames,
-independent QA, Figma parity and unexecuted engines remain UNVERIFIED in this worker task. The parent
-coordinates aggregate verification; no visual baseline was modified or approved.
-
-CSS migration, 2026-12-05: the six source-render probes additionally cover native semantic class
-merging, normalized finite classes, Menu/IconButton trigger co-ownership, popup alias class transport,
-optional-backdrop preservation and inline token inputs. Strict source API types, scoped lint and
-formatting pass. The new computed-CSS regression loads the real emitted CSS closure but has not
-been browser-executed by this owner; rebuilt package and mounted portal checks remain parent-owned.
 
 <!-- customization-contract:start -->
 

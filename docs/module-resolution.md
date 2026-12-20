@@ -1,53 +1,43 @@
 # Source imports and ESM output
 
-Owned JS/TS source imports and re-exports omit file extensions, including type-only imports:
+Omit JavaScript and TypeScript extensions in source imports and re-exports, including type-only imports.
+For example, in [Button](../packages/react-md3e/src/components/button/button.component.tsx):
 
 ```ts
 import { useRipple } from '../../internal/hooks/use-ripple.hook';
 import type { ButtonProps } from './button.types';
-export { Button } from './components/button';
 ```
 
-CSS and JSON assets keep their extensions. Package imports such as `react`,
-`@base-ui/react/button`, and `@flaut-travel/react-md3e/theme` keep their public entry names.
-ESLint's `import-x/extensions` enforces the convention, including type imports.
+Keep extensions on CSS and JSON assets. Use public entry names for package imports such as
+`react`, `@base-ui/react/button`, and `@flaut-travel/react-md3e/theme`.
+[ESLint](../eslint.config.mjs) enforces the convention with `import-x/extensions`.
 
 ## Build and consumers
 
-TypeScript uses `moduleResolution: Bundler` for source checking. Vite resolves extensionless
-files and directory indexes, extracts CSS, and writes real `.js` module paths to the distributed
-JavaScript while preserving client directives. The componentCss() plugin adds static CSS imports
-to their owning implementation modules and keeps a parallel CSS-free `dist/node` graph for native
-Node. UI conditional exports select the styled graph for `module`/`browser`, the CSS-free graph
-for `node`, and the styled graph for other `import`/`default` consumers. See
-[CSS loading](css-loading.md) for SSR externalization and resolver requirements.
+Source checks use TypeScript's `Bundler` resolution. Vite resolves files and directory indexes and
+writes explicit `.js` paths to emitted ESM. It preserves client directives. The `componentCss()`
+plugin adds static CSS imports to the owning modules and emits a separate CSS-free `dist/node` graph.
+See [CSS loading](css-loading.md#native-node-and-ssr-compatibility) for export conditions and SSR.
 
-Raw `tsc` declaration emit retains source module specifiers. After that step,
-`scripts/finalize-declarations.mjs` parses each `.d.ts` with the installed TypeScript compiler API
-and resolves relative code imports against the emitted declaration tree. It writes explicit ESM
-paths, including `/index.js` for directory imports. The pass handles imports, exports, import types,
-module references, and augmentations; package names and CSS/JSON assets are left as authored.
-Unresolved relative code imports fail the build.
+TypeScript retains source paths in emitted declarations. The
+[declaration finalizer](../scripts/finalize-declarations.mjs) parses each `.d.ts` file with TypeScript
+and resolves relative code paths against the declaration tree. It writes `/index.js` for directory
+imports and fails the build if a code import cannot resolve. The pass covers imports, exports,
+import types, module references, and augmentations. It leaves package names and asset paths intact.
 
-Thus source code uses `./button.types`, while a declaration can use `./button.types.js` and
-TypeScript resolves it to `button.types.d.ts`. Consumers receive ready JS, CSS, and declarations;
-they do not need a compiler plugin or a custom runtime resolver.
-
-Directly executed Node scripts use `node:` built-ins and public package imports. The source
-extensionless convention does not enable extension searching in native Node ESM.
+For example, a declaration refers to `./button.types.js` and TypeScript resolves it to `button.types.d.ts`.
+Consumers need no resolver plugin. Native Node.js does not search for missing ESM extensions.
+Use `node:` built-ins and public package imports in directly executed scripts.
 
 ## Verification
 
-`npm run typecheck` includes public package consumer checks in `packages/react-md3e/tests/types-consumer`:
+Run `npm run build` before standalone checks.
 
-- NodeNext module resolution with `skipLibCheck: false`.
-- Bundler module resolution with the same strict declaration checks.
-- An expected type error verifies that invalid MD2 button variants are rejected.
+- `npm run typecheck` checks [NodeNext and Bundler consumers](../packages/react-md3e/tests/types-consumer/)
+  with `skipLibCheck: false`. The consumer tests also reject invalid Material 2 button variants.
+- `npm run check:package` imports distributed JavaScript in Node.js and inspects the UI import graph.
+- `npm run check` includes these steps, both Next.js bundlers, Vite, and Storybook.
+  Next.js tests the React Server Component boundary. The other consumers also check automatic CSS loading.
 
-`npm run check:package` imports distributed JavaScript in Node and inspects the actual UI module
-graph. Production Next/Turbopack, Next/Webpack, Vite and Storybook builds validate RSC/client boundaries
-and automatic CSS consumption. Build before standalone lint/type checks; `npm run check` orders these steps.
-
-References:
-[TypeScript library bundling considerations](https://www.typescriptlang.org/docs/handbook/modules/guides/choosing-compiler-options.html#considerations-for-bundling-libraries)
+See [TypeScript's library bundling guidance](https://www.typescriptlang.org/docs/handbook/modules/guides/choosing-compiler-options.html#considerations-for-bundling-libraries)
 and [compiler API](https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API).

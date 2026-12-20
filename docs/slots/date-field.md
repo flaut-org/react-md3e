@@ -1,12 +1,5 @@
 # DateField slots
 
-Reviewed 2026-12-03 against the official [MUI X DateField API](https://mui.com/x/api/date-pickers/date-field/)
-(Date Pickers v9.18.0), [custom field guide](https://mui.com/x/react-date-pickers/custom-field/) and
-[Material TextField API](https://mui.com/material-ui/api/text-field/) (v9.6.0). No MUI code or runtime
-was copied. Exact versioned [DateField implementation](https://github.com/mui/mui-x/blob/v9.18.0/packages/x-date-pickers/src/DateField/DateField.tsx)
-and [types](https://github.com/mui/mui-x/blob/v9.18.0/packages/x-date-pickers/src/DateField/DateField.types.ts)
-were unavailable through the source browser; inspection of those files remains UNVERIFIED.
-
 | Slot        | Default             | Target                                                                                   |
 | ----------- | ------------------- | ---------------------------------------------------------------------------------------- |
 | root        | div                 | Existing outer DateEntry scope, including its text field and hidden canonical form value |
@@ -95,23 +88,20 @@ props/ref to the corresponding div/button/svg node. Slot props retain default-pa
 replacement-specific required props are not inferred. Events, callbacks and refs are client functions
 and must respect RSC serialization. Slots introduce no styling runtime or theme provider.
 
-## Verification
+## Sources and adaptations
 
-The dated initial inventory and scoped evidence are under
-`test-results/ui-review/all-slots-2026-12-02/date-field/`. Focused types and six source SSR/composition
-regressions cover actual slot targets, native associations, canonical submission, restrictions,
-consumer handler order, ref cleanup and shared multi-input wiring. Source CSS classes are stubbed in
-that smoke bundle, so those results do not verify CSS extraction, browser layout, selection/focus,
-hydration, native reset, intermediate motion or physical keyboards. Final built-package/browser and
-independent QA remain the parent integration owner's checks; unexecuted claims remain UNVERIFIED.
+The 2026-12-03 review covered the official [MUI X DateField API](https://mui.com/x/api/date-pickers/date-field/)
+(Date Pickers v9.18.0), [custom field guide](https://mui.com/x/react-date-pickers/custom-field/) and
+[Material TextField API](https://mui.com/material-ui/api/text-field/) (v9.6.0). No MUI code or runtime
+was copied. Exact versioned [DateField implementation](https://github.com/mui/mui-x/blob/v9.18.0/packages/x-date-pickers/src/DateField/DateField.tsx)
+and [types](https://github.com/mui/mui-x/blob/v9.18.0/packages/x-date-pickers/src/DateField/DateField.types.ts)
+were unavailable during the review; inspection of those files remains UNVERIFIED.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table describes the actual native targets; aliases
-share existing elements and add no wrappers.
+See the [customization contract](../customization.md) for layer order and token inheritance.
 Import `dateFieldClasses` and `dateFieldTokens` from the component's public entry or the package root.
 
 | Key           | Stable class                 | Target and purpose                                                                          |

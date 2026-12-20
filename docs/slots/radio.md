@@ -4,12 +4,12 @@ Radio exposes its explicit selection-item API plus `slots` and `slotProps`. Gene
 attributes, DOM events, raw ARIA, className, style and visible ref belong in `slotProps.root`.
 Move the former native input-association id into `slotProps.input.id`.
 
-| Slot      | Default / purpose                                             | Supported configuration                                                |
-| --------- | ------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| root      | Existing visible span with Base UI role, focus and activation | Replacement plus native props or live owner-state callback             |
-| input     | Registered native radio beside the visible root               | Five supported static settings only; no replacement API in Base UI 1.9 |
-| indicator | Existing decorative MD3 ring/selected dot span                | Replacement plus native props or live callback; MD3 extension          |
-| ripple    | Existing decorative press-feedback span                       | Replacement plus native props or live callback; MD3 extension          |
+| Slot      | Default / purpose                                             | Supported configuration                                       |
+| --------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| root      | Existing visible span with Base UI role, focus and activation | Replacement plus native props or live owner-state callback    |
+| input     | Registered native radio beside the visible root               | Five supported static settings only; no replacement           |
+| indicator | Existing decorative MD3 ring/selected dot span                | Replacement plus native props or live callback; MD3 extension |
+| ripple    | Existing decorative press-feedback span                       | Replacement plus native props or live callback; MD3 extension |
 
 `RadioOwnerState` contains the own string `value`, actual group-selected `checked`, effective
 `disabled`, `readOnly` and `required`, plus `error` and `disableRipple`. Visual slot callbacks resolve
@@ -59,7 +59,7 @@ serialization rules. The existing interactive client entry and build-extracted C
 
 ## Official comparison and adaptations
 
-Sources accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI Radio API](https://mui.com/material-ui/api/radio/), v9.6.0, supplies root/input names and
   slot replacement/object/callback conventions.
@@ -67,9 +67,9 @@ Sources accessed 2026-12-03:
   was inspected: its SwitchBase permits a replaceable input and independent state/name callbacks.
   No implementation source was copied. The corresponding exact Radio.d.ts fetch was unavailable.
 - [MUI structure guide](https://mui.com/material-ui/customization/overriding-component-structure/)
-  describes custom forwarding components and default-slot typing. This package intentionally removes
-  native top-level inheritance as requested instead of MUI's additional-prop forwarding.
-- [Base UI Radio Group](https://base-ui.com/react/components/radio-group) and installed 1.9.0
+  describes custom forwarding components and default-slot typing. Unlike MUI, Radio accepts native
+  attributes through slots only.
+- [Base UI Radio Group](https://base-ui.com/react/components/radio-group) and version 1.9.0
   `radio/root/RadioRoot.mjs` establish the actual sibling input, group-owned name/form/value state
   and supported id/inputRef/restriction routes.
 - [Radio design contract](../components/radio.md) retains pinned AndroidX/MD3 sources and web
@@ -81,17 +81,6 @@ exposed. Visible root decoration handles naming/native events; RadioGroup handle
 form policy. Indicator/ripple are MD3 extensions over existing anatomy. Standalone MUI checked
 state, per-radio onChange/name overrides, icon/checkedIcon/color/size aliases, ButtonBase inheritance,
 classes/sx/theme context and exact MD2 DOM/CSS are outside this focused contract.
-
-## Verification
-
-Original slot evidence: `test-results/ui-review/all-slots-2026-12-02/radio/`.
-CSS invariants and scoped results: `test-results/ui-review/css-customization/radio/`.
-Colocated types and rendered SSR/composition tests cover own-prop exclusion, actual initial
-controlled/uncontrolled state classes, input routing/precedence, default anatomy, group restrictions,
-token-style placement and forwarding/registered roots. Authored browser checks extend real selection
-updates, inherited geometry/color tokens, disabled precedence and ordinary-class overrides. Parent
-integration owns their fresh execution, actual images, normal/reduced-motion frames, compiled CSS,
-Next/RSC/hydration and independent QA; these remain UNVERIFIED until executed.
 
 <!-- customization-contract:start -->
 
@@ -112,7 +101,7 @@ with the compiled skin and consumer classes on actual native slots, including re
 | `readOnly`  | `md3e-Radio-readOnly`  | Root when Base UI reports effective readOnly, including group context.    |
 | `error`     | `md3e-Radio-error`     | Root when the own `error` prop is true.                                   |
 
-There is no `input` class key: Base UI 1.9 creates its hidden sibling input outside the root render
+There is no `input` class key: Base UI renders its hidden sibling input outside the root render
 callback and offers no input class/render route. Its supported settings, registered refs and form
 semantics remain unchanged; no imperative DOM mutation is used. Checked/disabled/readOnly classes
 come from live primitive state in both controlled and uncontrolled groups. Focus, hover and press

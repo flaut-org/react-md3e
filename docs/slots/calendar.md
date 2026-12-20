@@ -1,8 +1,7 @@
 # Calendar slots
 
-Implemented 2026-12-03. Calendar retains Temporal/Intl date values, its MD3 geometry and compiled
-styles, Base UI button behavior, inline layout and existing client boundary. It renders HTML on
-the server. No date adapter, LocalizationProvider or runtime styling dependency was added.
+Calendar uses `Temporal` and `Intl` without a date adapter or `LocalizationProvider`.
+The interactive calendar renders HTML on the server. Slots retain Base UI button behavior and extracted styles.
 
 Native roots retain a minimum 360px footprint, or 408px with the optional week-number column,
 so days keep their 48px interaction targets. Use an authored `overflowX: 'auto'` container for
@@ -51,7 +50,7 @@ Day callbacks retain CalendarDayState. Callbacks resolve without passing state t
 Classes/styles merge with defaults. Consumer handlers run first and `preventDefault()` vetoes the
 corresponding built-in action. Root and day refs survive internal composition. Required group/grid/
 radio semantics, heading associations, navigation bounds, validation-disabled state, day identities,
-active tab stops and transition data stay coherent. A slot may disable a control additionally;
+active tab stops and transition data stay coherent. A slot can disable an additional control.
 `shouldDisableDate`/`Month`/`Year` remain the availability APIs for date traversal.
 
 Replacements must forward supplied native props and refs to their actual element. Button-slot
@@ -83,7 +82,7 @@ and `slotProps`.
 
 ## Sources and limits
 
-Official sources accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI X DateCalendar API](https://mui.com/x/api/date-pickers/date-calendar/), v9.18.0 at access:
   slot names, view choices and customization contract.
@@ -102,10 +101,6 @@ theme overrides, `sx`, MUI DateCalendar focused-view control, full replacement-h
 or arbitrary internal DOM compatibility is promised. The weekday row, table and loading renderer
 retain their existing anatomy; `renderLoading` remains the loading-content API. DatePicker owns its
 separate popup/dialog/actions anatomy. Figma parity is **UNVERIFIED**.
-
-The initial invariant inventory and scoped evidence are under
-`test-results/ui-review/all-slots-2026-12-02/calendar/`. Parent integration owns aggregate builds,
-real-browser/visual/motion checks and independent QA; unexecuted checks remain **UNVERIFIED**.
 
 <!-- customization-contract:start -->
 
@@ -173,8 +168,4 @@ computed styles, added observers or new client boundaries copy tokens. Native/AR
 compatibility markers remain intact; stable class constants, not markers or generated hashes,
 identify structural CSS targets. Ordinary application classes in `app` or unlayered CSS override
 library rules with either stylesheet order. RangeCalendar owns its multi-panel arrangement.
-
-The dated independent customization invariants are retained under
-`test-results/ui-review/css-customization/calendar/`; built browser, motion, RSC and independent QA
-remain parent-owned until executed against the integrated build.
 <!-- customization-contract:end -->

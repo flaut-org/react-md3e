@@ -1,44 +1,47 @@
-# Slots
+# Slot helpers
 
-Shared, server-safe slot types and prop composition live here. They are private implementation
-helpers, not a new package entry point. Define a map of semantic slot names to default elements,
-then use `Slots<Elements>` and `SlotPropsMap<Elements>` for the component's public contract.
-`SlotProps<Element>` is also available for individually declared slots.
+These private helpers compose native props without hooks or a client directive.
+For component-specific names and restrictions, see the [slot guides](../../../../../docs/slots/README.md).
 
-`slots` selects replacement elements/components. Replacements must forward the default element's
-props, children and ref to the actual DOM node. Slot props remain typed for the default element;
-replacement-specific required props and inferred polymorphic refs are not supported. Replacement
-types are broad ElementType like MUI; forwarding compatibility is the custom component's obligation.
-Components with a different polymorphic contract should declare it explicitly.
+## Types and replacements
 
-`slotProps` accepts static objects, including native attributes, data attributes, className, style,
-event handlers and ref. Children and dangerouslySetInnerHTML are excluded because the owning
-component controls content. `SlotPropsMap<Elements, OwnerState>` also accepts a callback per slot;
-`resolveSlotProps(value, ownerState)` resolves it without hooks. `SlotPropsValue<Props, OwnerState>`
-is available for component-specific slot prop types. Omit OwnerState for a static-only contract.
+Define a map of semantic slot names to default elements. The [shared types](slots.types.ts) use that map:
 
-`mergeSlotProps` delegates composition to Base UI's pure merge helper. Later ordinary props win;
-classes concatenate, styles merge with later values winning, and handlers run consumer-first using
-Base UI's internal handler composition. Its event extensions do not appear in our public types.
-Refs are replaced by the prop merger; components compose forwarded and slot refs separately with
-the server-safe `mergeSlotRefs` helper, or the existing client `useMergedRefs` hook. `mergeSlotRefs`
-preserves callback cleanup, object refs, deduplication and stable identity for the same ref pair;
-its weak cache retains no DOM node. None of these pure helpers adds a client directive.
+- `Slots<Elements>` accepts replacement element types. A replacement must forward props, children, and the
+  ref to the actual DOM node. `ElementType` does not enforce forwarding.
+- `SlotProps<Element>` includes native props, data attributes, styles, events, and refs. It excludes
+  `children` and `dangerouslySetInnerHTML` because the component controls content.
+- `SlotPropsMap<Elements>` accepts static props. Add `OwnerState` as the second type argument to allow
+  per-slot callbacks. Use `SlotPropsValue<Props, OwnerState>` for a custom prop type.
+  [resolveSlotProps](resolve-slot-props.ts) evaluates a callback with the current state.
 
-Component-owned structural attributes belong after the merged props so consumer data attributes
-cannot remove required semantics or CSS selectors. Consumer style values may intentionally override
-presentation defaults. Components document MUI-compatible part names and MD3 adaptations in
-`docs/slots`. Public components expose explicit own props; native HTML inheritance is replaced by
-the corresponding `slotProps` entry throughout the catalog.
+Slot props retain the default element's types. Declaring a replacement does not infer its required
+props or ref type. Document polymorphic roots separately. Across a React Server Component boundary,
+pass serializable props. Keep browser handlers and callback refs in consumer Client Components.
 
-RSC callers must supply serializable props across client boundaries. Events and callback refs belong
-in consumer client components; slot configuration alone does not make a component a client entry.
+## Merge order and refs
 
-`getSlotElementId` reads a native/unregistered element's id or a registered component's static
-native-slot id before a primitive registers its trigger. It never evaluates owner-state callbacks.
-An explicit parent trigger-slot id takes precedence; dynamic registration IDs belong to that
-parent slot, which has the appropriate live state before native composition.
+[mergeSlotProps](merge-slot-props.ts) uses Base UI's prop merger. Later ordinary props and style values win.
+Classes concatenate, and consumer handlers run before internal handlers. Do not expose Base UI event
+extensions in public types. Apply required structural and semantic attributes after merging.
 
-`SlotElement` is the JSX form of the native element factory. It introduces no host element, hooks or
-client directive. It can defer a native callback that closes over a ref through JSX when React's
-static analysis cannot establish that a direct helper call will not invoke that callback in render.
+The prop merger replaces refs. To notify both refs, compose them separately with
+[mergeSlotRefs](merge-slot-refs.ts) or [useMergedRefs](../hooks/use-merged-refs.hook.ts) in a client component.
+`mergeSlotRefs` preserves React 19 callback cleanup, deduplicates identical refs, and returns the
+same callback for the same ordered pair. Its weak cache stores no DOM nodes.
+
+## Composed triggers
+
+The [element adapter](render-slot-element.ts) routes native props to registered component slots.
+It does not add native attributes to a component's public API.
+
+1. Before reading a deferred trigger's props, call `resolveSlotElement`. It uses React traversal to preserve
+   element identity and the original key. It throws `TypeError` if traversal does not yield one valid element.
+2. Use `getSlotElementId` to read a native or unregistered element's `id` or a registered native slot's static `id`.
+   It does not evaluate owner-state callbacks. Put a dynamic ID on the parent's trigger slot, which takes precedence.
+3. Use `renderSlotElement` for an existing element or `createSlotElement` for an element type.
+   Preserve registered IDs, roles, and live ARIA relationships. The adapter combines description IDs
+   and keeps React's reserved `key` out of DOM props.
+
+[SlotElement](slot-element.component.tsx) exposes the factory as JSX without adding a DOM wrapper.
+Use it when React's static analysis cannot tell that a helper call defers a callback that captures a ref.

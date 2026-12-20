@@ -1,14 +1,14 @@
 # Navigation bar, rail and drawer
 
-The [Bar](../slots/navigation-bar.md), [Rail](../slots/navigation-rail.md),
-[Drawer](../slots/navigation-drawer.md) and [Item](../slots/navigation-item.md) slot contracts
-describe native prop routing, replacements and Material UI adaptations. Navigation containers
-receive native attributes, accessible naming, direction and refs through `slotProps.root`.
+Use `NavigationBar`, `NavigationRail`, or `NavigationDrawer` to present destinations. All three
+accept `NavigationItem` children. Import from the package root, `/navigation-bar`,
+`/navigation-rail`, or `/navigation-drawer`. Each subpath exports NavigationItem and its types
+and loads its compiled CSS. The examples use icons supplied by the application.
 
-`NavigationBar`, `NavigationRail`, `NavigationDrawer` and their shared `NavigationItem` implement
-primary destination navigation. Import the roots from the package root or `/navigation-bar`,
-`/navigation-rail`, `/navigation-drawer`; each family entry also exports NavigationItem and its types.
-Each family and ThemeProvider load their precompiled CSS automatically.
+Pass native attributes, the accessible name, direction, and ref through `slotProps.root`.
+See the slot guides for [NavigationBar](../slots/navigation-bar.md),
+[NavigationRail](../slots/navigation-rail.md), [NavigationDrawer](../slots/navigation-drawer.md),
+and [NavigationItem](../slots/navigation-item.md).
 
 ```tsx
 import { NavigationBar, NavigationItem } from '@flaut-travel/react-md3e/navigation-bar';
@@ -44,7 +44,7 @@ the item's own click also cancels selection. Filtering a destination does not cl
 
 Alternatively, supply `selected` on items without `value` to let the router own current-route
 presentation. Types reject combining the two selection contracts on one item. Unique values and
-the application’s routing policy belong to the consumer.
+the application's routing policy belong to the consumer.
 
 NavigationItem uses a native button by default and always has type=button. `href` renders a native
 anchor; `component` supports compatible router components that forward native props and refs.
@@ -58,7 +58,7 @@ while a forwarded `div` gets the same button role, Enter/Space activation and di
 
 Navigation is a named navigation landmark; the current item has `aria-current="page"`. These are
 destinations, without tab/panel, listbox or toggle semantics. Tab visits each enabled item. Rail and
-drawer additionally support Up/Down and Home/End, skipping disabled items, wrapping at the ends and
+drawer also support Up/Down and Home/End, skipping disabled items, wrapping at the ends and
 moving focus without selection. Space/Enter activate buttons; links preserve native Enter behavior
 and native Space scrolling. Arrow reveal scrolls only the owning navigation container.
 
@@ -74,11 +74,11 @@ in the relevant native slot; use `slotProps.root` for an item's actual button/li
 
 ## NavigationBar
 
-| Prop         | Default / behavior                                     |
-| ------------ | ------------------------------------------------------ |
-| variant      | flexible; baseline retains the taller Material You bar |
-| iconPosition | auto; top stacks labels, start places them inline      |
-| position     | static; fixed/sticky pin to the logical bottom edge    |
+| Prop           | Default / behavior                                     |
+| -------------- | ------------------------------------------------------ |
+| `variant`      | flexible; baseline retains the taller Material You bar |
+| `iconPosition` | auto; top stacks labels, start places them inline      |
+| `position`     | static; fixed/sticky pin to the logical bottom edge    |
 
 The flexible container is 64px high before the safe-area inset. Vertical items use a 56×32px pill,
 24px icons, 4px indicator-to-label gap, labelMedium and 6px top/bottom space. Horizontal items use
@@ -95,12 +95,15 @@ bold selected label. It always uses vertical items. Flexible selected labels use
 stacked and onSecondaryContainer when inline. Both use secondaryContainer indicators,
 onSecondaryContainer active icons, onSurfaceVariant inactive content and surfaceContainer surfaces.
 
-Auto uses a native media query generated through createBreakpointQueries from the default theme’s
+Auto uses a native media query generated through createBreakpointQueries from the default theme's
 sm=600px breakpoint. Runtime breakpoint-variable overrides do not rewrite that compiled condition;
 explicitly control iconPosition when the application has different responsive rules. No client
 media/style observer is installed. Fixed/sticky positioning is opt-in, with safe-area bottom padding.
 
 ## NavigationRail
+
+In a Client Component, store the expanded state in `expanded` and the selected value in `destination`.
+The two states change independently:
 
 ```tsx
 <NavigationRail
@@ -137,9 +140,9 @@ media/style observer is installed. Fixed/sticky positioning is opt-in, with safe
 </NavigationRail>
 ```
 
-The expressive appearance defaults to a 96px collapsed rail and a 220–360px expanded rail whose
-width hugs its contents. An ancestor `--md-navigation-rail-expanded-width` can choose an explicit
-width within those limits. Standard expansion is controlled by `expanded`, keeping the same DOM,
+The Expressive rail defaults to 96px when collapsed. The expanded rail fits its contents between
+220px and 360px. Set `--md-comp-navigation-rail-expanded-width` on the rail or an ancestor to
+choose a width within those limits. Standard expansion is controlled by `expanded`, keeping the same DOM,
 selection and focus. Native intrinsic-size interpolation animates width without an observer.
 Expanded labels can wrap and increase row height. Wrapping is enabled after expansion settles so
 words stay on one line during the reveal. Type is never shrunk and labels are not replaced with
@@ -163,8 +166,9 @@ library's 48px interactive target on the destination icons. Embedded FABs use le
 or level 1 on hover. Compose ExtendedFab with
 `extended={expanded}` if desired. `alignment` is start (default), center or end, applying to the
 destination block while the header stays above it. Give the rail a bounded parent height to fill.
-Default standard surfaces use AndroidX's surface role; `--md-navigation-rail-container-color` can
-apply the official optional surfaceContainer fill.
+The standard rail defaults to the `surface` role. Set `--md-comp-navigation-rail-container-color`
+to use `surfaceContainer` instead. The legacy `--md-navigation-rail-expanded-width` and
+`--md-navigation-rail-container-color` properties remain fallbacks.
 
 `appearance="baseline"` keeps the Material You 80px rail, 56px minimum targets, 4px block padding
 and bold onSurface selected labels. It cannot expand. `hideWhenCollapsed` hides a standard expressive
@@ -183,7 +187,7 @@ Expressive update. This library preserves that distinction.
 
 ```tsx
 <NavigationDrawer
-  trigger={<Button>Open navigation</Button>}
+  trigger={<button type="button">Open navigation</button>}
   header="Mail"
   defaultValue="inbox"
   slotProps={{
@@ -207,7 +211,7 @@ indicators at the default width, 16px internal insets, 24px icons, 12px icon-lab
 Header typography is titleSmall; the 56px minimum header slot, 12px block padding and optional footer
 are explicit web composition defaults. Standard surfaces use surface; modal surfaces use
 surfaceContainerLow and level-1 elevation. Short trailing badge labels align after the item label.
-Other sections/headings/dividers can be composed as children; import their family CSS separately.
+Use sections, headings, and dividers as children. Component imports load their styles automatically.
 
 Modal drawer/rail use Base UI Drawer for portals, focus containment/restoration, scroll locking,
 outside/Escape dismissal, swipe dismissal and exit retention. A named dialog contains the named
@@ -221,7 +225,7 @@ onOpenChangeComplete(open), onClose(event,reason), keepMounted, disableEscapeKey
 container, initialFocus and finalFocus. Return false or newly prevent an event to cancel dismissal.
 Triggers must forward props/ref. Focus targets accept booleans or HTMLElement refs. Modal bodies
 mount after hydration inside the nearest CSS theme/portal scope. Selection persists outside the
-portal lifecycle; keepMounted additionally preserves child input state. Closing after navigation
+portal lifecycle; keepMounted also preserves child input state. Closing after navigation
 and moving focus to a destination heading are application responsibilities, because only the
 application knows when its routed content is ready. A controlled header/footer close button can
 update open directly.
@@ -248,7 +252,7 @@ registered private CSS progress/length properties project the rendered translati
 offscreen-to-open interval. This is a **web-specific spatial invariant**: an edge-attached drawer may
 move outside its anchoring edge while entering/leaving, but must never move inward past its resting
 edge and expose a temporary gap. For LTR the left edge stays at or left of viewport x=0; for RTL the
-right edge stays at or right of the viewport right edge. The translation is additionally bounded by
+right edge stays at or right of the viewport right edge. The translation is also bounded by
 the closed position. This projection does not disable expressive motion or change spring tokens on
 other components. Reduced motion removes both private-property transitions; swipe tracking stays
 direct while dragging and settles with the selected spring on release.
@@ -267,7 +271,7 @@ directions/schemes and normal/reduced motion. Its independently declared 0.05px 
 detects the observed 0.24px rail gap; it does not change other components' tolerances or imply a wide
 visible strip at that subpixel magnitude.
 
-The focus frame uses the reference’s 3→6→3px, 500ms ease emphasis:
+The focus frame uses the reference's 3→6→3px, 500ms ease emphasis:
 inward with 12px corners for stacked items and outward around inline pills with a 2px resting gap. This explicit focus
 choreography is independent of theme springs. Reduced motion disables transitions/ripple/pulse;
 forced colors preserve current, disabled and focused states.
@@ -275,7 +279,7 @@ forced colors preserve current, disabled and focused states.
 The official Guidelines 27 rail expansion recording was decoded in Chromium, with 60 requested
 samples per second. Repeated decoded frames limit onset accuracy to about 33ms. At a fixed scanline
 in an 800×689 canvas, the adjacent content boundary travels 181→317px, peaking at 319px. The measured
-checkpoints and source URL are committed in navigation-rail/tests/navigation-motion.reference.json.
+checkpoints and source URL are in the [rail motion reference](../../packages/react-md3e/src/components/navigation-rail/tests/navigation-motion.reference.json).
 The browser test synchronizes actual CSSAnimation playheads to those elapsed times, compares the
 normalized width trajectory for the expressive scheme and captures both schemes. Its 0.14 normalized
 tolerance accounts for onset/frame cadence; this is trajectory evidence, not a pixel-parity claim.
@@ -315,7 +319,7 @@ not only computed transform or a final screenshot; they do not claim sub-frame s
 
 ## Sources
 
-Inspected 2026-11-23–24:
+References inspected on 2026-11-23 and 2026-11-24:
 
 - Official Material 3 [rail specs](https://m3.material.io/components/navigation-rail/specs),
   [guidelines](https://m3.material.io/components/navigation-rail/guidelines),
@@ -334,11 +338,11 @@ Inspected 2026-11-23–24:
   [NavigationBar.kt](https://github.com/androidx/androidx/blob/0fb269260ea4c1e7b27b58500699ab07cefdca83/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/NavigationBar.kt),
   [NavigationItem.kt](https://github.com/androidx/androidx/blob/0fb269260ea4c1e7b27b58500699ab07cefdca83/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/NavigationItem.kt),
   [NavigationDrawer.kt](https://github.com/androidx/androidx/blob/0fb269260ea4c1e7b27b58500699ab07cefdca83/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/NavigationDrawer.kt).
-  Token files in the same revision’s tokens/ directory: NavigationBarTokens,
+  Token files in the same revision's tokens/ directory: NavigationBarTokens,
   NavigationBarHorizontalItemTokens, NavigationBarVerticalItemTokens, NavigationRailCollapsedTokens,
   NavigationRailExpandedTokens, NavigationRailColorTokens, NavigationRailHorizontalItemTokens,
   NavigationRailVerticalItemTokens, NavigationRailBaselineItemTokens (all v0_11_0), and
-  NavigationDrawerTokens (v0_210). The newer official bar dimension diagram’s 20px inline inset takes
+  NavigationDrawerTokens (v0_210). The newer official bar dimension diagram's 20px inline inset takes
   precedence over AndroidX's 16px horizontal-item token.
 - M3E revision `e8bf648be92ae30ca11f51645d4d9d0167730a5c`, used as an additional web reference;
   no separate reference was attached to this request:
@@ -350,16 +354,15 @@ Inspected 2026-11-23–24:
   [DrawerContainerToken.ts](https://github.com/matraic/m3e/blob/e8bf648be92ae30ca11f51645d4d9d0167730a5c/packages/web/src/drawer-container/styles/DrawerContainerToken.ts),
   [DrawerContainerStyle.ts](https://github.com/matraic/m3e/blob/e8bf648be92ae30ca11f51645d4d9d0167730a5c/packages/web/src/drawer-container/styles/DrawerContainerStyle.ts).
 - [Base UI Button](https://base-ui.com/react/components/button),
-  [Drawer](https://base-ui.com/react/components/drawer), installed 1.9.0 source and types.
-- [Google’s Material 3 Figma kit](https://www.figma.com/community/file/1035203688168086460/material-3-design-kit):
+  [Drawer](https://base-ui.com/react/components/drawer), version 1.9.0 source and types.
+- [Google's Material 3 Figma kit](https://www.figma.com/community/file/1035203688168086460/material-3-design-kit):
   access attempted and denied (403). No component implementation or icon source was copied;
   numerical measurements are independently adapted to static CSS and the existing motion tokens.
 
-Spatial-constraint correction inspected 2026-11-28: the pinned AndroidX `NavigationDrawer.kt` above
-uses `MotionSchemeKeyTokens.DefaultSpatial` for open and anchored drag settling and `FastEffects`
-for close (lines 351–355 in that revision). Those mappings are preserved. The browser-specific
-edge-attachment envelope and registered-property projection are explicitly our web adaptation;
-no claim is made that Material prescribes this CSS mechanism or forbids all spring overshoot.
+The 2026-11-28 review of `NavigationDrawer.kt`, lines 351 to 355 at the pinned revision, confirmed
+`MotionSchemeKeyTokens.DefaultSpatial` for opening and drag settling and `FastEffects` for closing.
+The library follows those assignments. Keeping the sheet anchored by projecting a registered CSS
+property is a web adaptation. Material does not prescribe that mechanism or forbid all overshoot.
 
 <!-- customization-contract:start -->
 

@@ -1,7 +1,7 @@
 # Application breakpoints
 
-The shared layout scale is a library convention, independent of MD3 component variants. It uses
-familiar MUI names without adding MUI System, a client theme context, or JavaScript media observers.
+Use `theme.breakpoints` for layout widths. The [default scale](../packages/react-md3e/src/internal/breakpoints.ts)
+uses familiar Material UI names. These widths are library conventions, not Material 3 component variants.
 
 | Name | Default (CSS px) | CSS variable         |
 | ---- | ---------------- | -------------------- |
@@ -13,30 +13,34 @@ familiar MUI names without adding MUI System, a client theme context, or JavaScr
 
 ## Configure a theme
 
-Create themes on the server or during the consumer build:
+Create the theme on the server or during the application build:
 
 ```tsx
+import type { ReactNode } from 'react';
 import { ThemeProvider } from '@flaut-travel/react-md3e';
 import { createTheme } from '@flaut-travel/react-md3e/theme';
 
 const theme = createTheme({ breakpoints: { sm: 640, md: 1024 } });
 
-export default function Layout({ children }) {
+export default function Layout({ children }: { children: ReactNode }) {
   return <ThemeProvider theme={theme}>{children}</ThemeProvider>;
 }
 ```
 
-`breakpoints` is a partial map merged with defaults. Values must be finite, non-negative numbers
-in CSS px, strictly increasing in xs/sm/md/lg/xl order. Unknown keys and invalid scales are rejected.
-`theme.breakpoints` is immutable and serializable; `theme.cssVariables` contains all five widths.
-`themeToCss(theme, { selector: '.brand[data-md3-theme]' })` exports them alongside the other tokens.
+`createTheme` merges partial overrides with the defaults. Use finite, nonnegative widths in CSS pixels.
+Unknown keys and invalid widths throw `TypeError`. If the merged scale violates `xs < sm < md < lg < xl`,
+the generator throws `RangeError`.
 
-A provider with a theme sets ordinary style attributes; a provider without a theme uses compiled
-CSS defaults. Nested providers reset the scale rather than partially inheriting the outer theme.
-Portalled components mounted inside the theme scope inherit its CSS variables. An explicit portal
-container outside the scope uses the container's theme, as with color tokens.
+`theme.breakpoints` is immutable and serializable. `theme.cssVariables` contains all five widths.
+Use `themeToCss(theme, { selector: '.brand' })` to export them with the other tokens.
+
+A provider without `theme` resets the scale to the compiled defaults. A portal inherits variables from
+its physical container. If you mount the portal outside the scope, the container's theme applies.
 
 ## Use and override from CSS
+
+Use a variable for a layout dimension. To override the scale in a stylesheet, assign `brand` through
+`slotProps.root.className` on a provider without an inline theme:
 
 ```css
 .content {
@@ -44,68 +48,57 @@ container outside the scope uses the container's theme, as with color tokens.
   margin-inline: auto;
 }
 
-/* For a provider without an inline theme; use sufficient specificity. */
-.brand[data-md3-theme] {
+.brand {
   --md-breakpoint-sm: 640px;
   --md-breakpoint-md: 1024px;
 }
 ```
 
-Inline theme tokens take precedence over stylesheet declarations. Prefer `createTheme` or generated
-theme CSS rather than `!important`. Normal CSS inheritance and the cascade control all dimensions;
-no effect copies values to portal nodes or inserts styles. CSS-authored overrides must use valid
-lengths and preserve ordering; generator validation cannot validate the stylesheet cascade.
+Put the overrides in [the app layer](customization.md#cascade-guarantee) or leave them unlayered.
+Inline theme values take precedence. The generator cannot validate CSS overrides, so preserve valid
+lengths and increasing order in your stylesheet.
 
-Dialog supports `maxWidth="md"` (and the other names or false) through these variables. Omitting
-maxWidth preserves MD3's 560px width. Its xs cap has a documented 444px minimum because xs=0 denotes
-a range starting at zero. See [Dialog](components/dialog.md).
+[Dialog](components/dialog.md) reads these variables for named `maxWidth` values.
+Omit `maxWidth` for the default 560px cap or use `maxWidth={false}` for the available width.
+The `xs` cap uses the greater of 444px and the `xs` variable because the default `xs` starts at zero.
+The available viewport still limits the panel.
 
 ## Responsive rules at build time
 
-CSS variables **cannot** be used in native media-query conditions. `@media (width >= var(--md-breakpoint-md))`
-is invalid. Changing a ThemeProvider token updates dimensions immediately, but cannot move a compiled
-media-query threshold. See [MDN's custom property restrictions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties).
-
-Generate native query conditions from the same scale during the build:
+A [native media query cannot read CSS variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties).
+Changing `--md-breakpoint-md` changes dimensions, not a compiled media threshold.
+Use the server or build entry to generate literal conditions:
 
 ```ts
 import { createBreakpointQueries, createTheme } from '@flaut-travel/react-md3e/theme';
 
 const theme = createTheme({ breakpoints: { md: 1024 } });
 const queries = createBreakpointQueries(theme.breakpoints);
-// queries.up.md === '(width >= 1024px)'
-// queries.down.md === '(width < 1024px)'
-```
-
-`up` is inclusive and `down` exclusive, so there is no fractional-pixel gap. Each contains all five
-names. The helper validates the scale and returns frozen data; it is exported only from the
-server/build `/theme` entry. Do not import this entry into client components. In extracted style
-objects, interpolate the query into the at-rule key during build-time evaluation:
-
-```ts
 const styles = {
   [`@media ${queries.up.md}`]: { display: 'flex' },
 };
 ```
 
-For plain CSS/CSS Modules, generate `@custom-media --md-up-md (width >= 1024px);` and compile
+`queries.up.md` is `(width >= 1024px)`. `queries.down.md` is `(width < 1024px)`.
+The inclusive and exclusive conditions leave no fractional-pixel gap.
+`createBreakpointQueries()` validates the scale and returns frozen data for all five names.
+Omit the argument for `defaultBreakpoints`. Rebuild the stylesheet after changing a threshold.
+
+For plain CSS or CSS Modules, generate `@custom-media --md-up-md (width >= 1024px);` and compile
 `@media (--md-up-md)` with [PostCSS Custom Media](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-custom-media).
-For CSS Modules, the plugin recommends [PostCSS Global Data](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-global-data)
-to share the definitions across files. Both are consumer build dependencies, not library or browser
-runtime dependencies. Rebuild stylesheets when changing query thresholds. Different nested runtime
-themes can have different width caps; they do not create different global media-query rules.
+Use [PostCSS Global Data](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-global-data)
+to share definitions across CSS Modules. Both plugins belong in the application's build.
 
-The Next fixture `/breakpoints` verifies server HTML with JavaScript disabled, every Dialog width,
-nested defaults, stylesheet overrides, live CSS-variable changes, full-screen precedence, and
-viewport bounds. Behavior is currently verified in Chromium.
+## Picker behavior
 
-DatePicker and DateRangePicker use matchMedia only to choose interaction presentation: fine hover
-pointers plus the default sm width and 480px height select a docked panel. The threshold strings
-use the same `internal/breakpoints.ts` default scale as the theme generator, without generated files
-or a client import of the generator.
-This is a behavioral capability subscription, independent of runtime CSS scopes; changing a theme's
-CSS breakpoint variables does not rewrite these native queries. Explicit picker variant overrides
-the capability-based choice. Additional queries check whether the viewport can fit every docked
-month at its full width/height plus actions and gutters. A panel that cannot fit falls back to modal,
-then full-screen or input mode as needed; an individual month grid is never compressed into a scroll
-area. See [date picker behavior](components/date-pickers.md).
+[Date pickers](components/date-pickers.md) use [`matchMedia`](../packages/react-md3e/src/internal/hooks/use-picker-media.hook.ts)
+to choose an interaction mode. A responsive picker starts with modal behavior on the server.
+After hydration, docking requires a fine pointer, hover support, at least 600px of width, and at least 480px of height.
+The width uses the default `sm` value, not a runtime theme override.
+
+An explicit docked variant bypasses the pointer and default viewport thresholds, not the fit check.
+If the months, actions, and gutters cannot fit, the picker uses a modal.
+It can switch to full screen or input mode instead of compressing the grid.
+
+The [Next.js fixture](../apps/next-fixture/app/breakpoints/) covers server HTML, Dialog widths, nested
+defaults, CSS overrides, live changes, full-screen precedence, and viewport bounds.

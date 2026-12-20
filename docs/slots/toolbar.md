@@ -1,8 +1,7 @@
 # Toolbar slots
 
-Toolbar exposes explicit own props and eight replacement parts from its existing docked/floating
-anatomy. Native HTML props, generic events, id, dir, className, style and ref belong in the relevant
-slot. No new host wrapper, CSS rule, state store or client entry point is introduced.
+Use `slotProps` for `id`, `dir`, `className`, `style`, native events, and refs.
+The same slots apply to docked and floating toolbars.
 
 | Slot          | Default | Actual target                                                                    |
 | ------------- | ------- | -------------------------------------------------------------------------------- |
@@ -83,7 +82,7 @@ Styling remains extracted and introduces no mandatory provider.
 
 Reviewed 2026-12-03 against the official [MUI Toolbar API](https://mui.com/material-ui/api/toolbar/)
 (v9.6.0), [component structure guide](https://mui.com/material-ui/customization/overriding-component-structure/)
-(v9.6.0), [Base UI Toolbar](https://base-ui.com/react/components/toolbar) (installed 1.9.0), and
+(v9.6.0), [Base UI Toolbar](https://base-ui.com/react/components/toolbar) (version 1.9.0), and
 [WAI-ARIA Toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/).
 The MUI API's root is the closest naming counterpart. Its dense/gutters/regular CSS rules do not
 represent independent hosts. The other seven names explicitly expose this library's existing MD3
@@ -92,26 +91,9 @@ forwarding, sx/classes/theme overrides, disableGutters and MUI regular/dense var
 not introduced. This library retains docked/floating variants and its existing dense boolean.
 
 The API-linked [versioned Toolbar source](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Toolbar/Toolbar.js)
-returned a web-tool error during this task; its contents were not inspected or copied. The current
-[MD3 specs](https://m3.material.io/components/toolbars/specs) returned JavaScript-required text.
-The [design document](../components/toolbar.md) records previously accessed numerical sources,
-versioned Android references, geometry and motion adaptations. Fresh Figma/video conformance is not
-established by this API migration. No MUI implementation code was copied.
-
-## Verification boundaries
-
-Dated initial discovery, retained first failures, justified harness amendments and source evidence
-live under `test-results/ui-review/all-slots-2026-12-02/toolbar/`. Strict local-source type checks and
-seven source SSR/native-adapter probes cover all real parts, own/native separation, conditional
-callbacks, normalized configuration, named root routing, collapsed markers, primitive role/orientation,
-registered replacements, static children, native event/ref/cleanup transport and configuration errors.
-The harness stubs only class strings and does not establish compiled CSS or pixels. Calling a
-Base UI stable callback from unmounted SSR is invalid; event order/veto probes therefore exercise
-the actual private native-prop merger before the primitive lifecycle, while SSR verifies primitive
-handler/ref transport. Real mounted events/refs/focus and dynamic expansion remain browser checks.
-Full declarations/builds, CSS extraction, production RSC/hydration, actual browser images/geometry,
-normal/reduced intermediate motion, touch, independent QA and unexecuted engines remain UNVERIFIED
-in this component task and are coordinated by the parent.
+was unavailable during the review. The [MD3 specs](https://m3.material.io/components/toolbars/specs) required JavaScript.
+See the [design guide](../components/toolbar.md) for measurements, versioned Android references, and motion adaptations.
+Figma and video parity remain unverified. No MUI implementation code was copied.
 
 <!-- customization-contract:start -->
 
@@ -176,7 +158,7 @@ ancestor. Defaults are consumed through private effective values, never public d
 | `floatingFabBetweenSpace`  | `floating-fab-between-space` | Expanded controls/FAB gap, 8px; collapse removes the absent region's gap.                            |
 | `dockedContainerShape`     | `docked-container-shape`     | Docked surface corners: 0px square, large/16px rounded.                                              |
 | `floatingContainerShape`   | `floating-container-shape`   | Floating surface corners, full/9999px.                                                               |
-| `containerShadow`          | `container-shadow`           | Surface shadow at every elevation: none docked/level 0; shared level 1–3 shadows floating.           |
+| `containerShadow`          | `container-shadow`           | Surface shadow at every elevation: none docked/level 0; shared level 1 to 3 shadows floating.        |
 
 Toolbar supplies private contextual defaults for the existing Button/IconButton roles and the
 adjacent shared FabButton. An application's explicit child-specific token wins first, then its

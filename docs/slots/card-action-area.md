@@ -55,7 +55,7 @@ stays extracted; no CSS runtime, theme provider or new animation is added.
 
 ## Official sources and compatibility
 
-Reviewed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI CardActionArea API](https://mui.com/material-ui/api/card-action-area/), reporting v9.6.0,
   provides root and focusHighlight names, with ButtonBase as its root.
@@ -73,11 +73,6 @@ root's CSS ::before pseudo-element, so there is no compatible replaceable focusH
 Customize its presentation through the root's class/styles and CSS selectors. `ripple` is the real
 MD3 ripple-surface extension; it is not a misleading alias for focusHighlight. No extra content
 wrapper, ButtonBase API inheritance, MUI class/theme/sx runtime or MD2 DOM/Figma parity is promised.
-
-Focused source type/SSR/composition evidence and the pre-test inventory are recorded under
-`test-results/ui-review/all-slots-2026-12-02/card-action-area/`. Actual browser focus/forms/refs,
-intermediate normal/reduced motion, themed/RTL images, fresh CSS extraction, built RSC/hydration
-and independent QA remain parent integration checks.
 
 <!-- customization-contract:start -->
 
@@ -122,9 +117,4 @@ controller, color and motion. `disableRipple` changes feedback only, not click/k
 Reduced motion removes the state-layer transition and suppresses ripple; forced colors retains
 system-color focus and disabled feedback. Ordinary consumer classes in `app` or unlayered CSS
 override the library's `md3e` layer without repeated selectors or `!important`.
-
-The dated customization inventory and scoped verification report are recorded under
-`test-results/ui-review/css-customization/card-action-area/`. Source checks do not establish fresh
-CSS extraction, browser presentation, hydration/RSC integration or independent visual QA; those
-remain parent integration checks until executed.
 <!-- customization-contract:end -->

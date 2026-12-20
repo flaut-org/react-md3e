@@ -1,14 +1,14 @@
 # Calendar and RangeCalendar
 
-Native DOM props belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/calendar.md) for replacement parts,
-owner-state callbacks, native routing and the explicit own-prop contract.
+`Calendar` selects a date and `RangeCalendar` selects a pair of dates. Both render inline with
+native Temporal date arithmetic and Intl localization. For fields, popups, and confirmation
+actions, use [DatePicker or DateRangePicker](date-pickers.md).
 
-Inline Material calendars with native Temporal date arithmetic, Intl localization and extracted CSS.
-They render directly in the page. [DatePicker and DateRangePicker](date-pickers.md) compose these
-same grids with fields, docked popups, modal input modes and confirmation actions, without an
-adapter/provider. Both are client components for selection, keyboard focus and navigation, with
-server-rendered HTML. ThemeProvider remains server-compatible.
+The server renders the calendar HTML. Selection, focus, and navigation hydrate on the client.
+Neither component needs a date adapter or a client theme provider.
+
+See [Calendar slots](../slots/calendar.md), [CalendarDay slots](../slots/calendar-day.md), and
+[RangeCalendar slots](../slots/range-calendar.md) for native attributes and replacements.
 
 ```tsx
 import { Calendar, RangeCalendar } from '@flaut-travel/react-md3e';
@@ -17,10 +17,10 @@ import { Calendar, RangeCalendar } from '@flaut-travel/react-md3e';
 <RangeCalendar defaultValue={['2026-11-18', '2026-12-04']} calendars={2} />;
 ```
 
-The range stylesheet includes Calendar and its IconButton/ripple dependencies. Importing only that
-stylesheet is sufficient when using both. Theme CSS is still a separate application-level import.
-Exports are available from the root, `/calendar` and `/range-calendar`; `/calendar` also exports
-CalendarDay for day-slot composition. No MUI implementation or date-library runtime is included.
+Import the components from the package root, `/calendar`, or `/range-calendar`.
+The `/calendar` entry also exports `CalendarDay`. Component imports load CSS automatically.
+If you load styles explicitly, `/range-calendar/styles.css` includes the styles for Calendar,
+IconButton, and ripple. [ThemeProvider](../theming.md) loads its own scope.
 
 ## Values and time zones
 
@@ -75,33 +75,33 @@ verified with TypeScript 6 under NodeNext and Bundler resolution.
 
 The selection/validation names follow MUI DateCalendar where they fit this library:
 
-| Props                                 | Contract/default                                                                           |
-| ------------------------------------- | ------------------------------------------------------------------------------------------ |
-| value, defaultValue, onChange         | Controlled/uncontrolled date; `onChange(value, selectionState, selectedView)`              |
-| valueFormat                           | temporal (default) or iso; affects callback representation                                 |
-| views, view, openTo, onViewChange     | day/month/year views; defaults to `['year', 'day']` and day                                |
-| onYearChange, onMonthChange           | Normalized PlainDate; month changes report its first day                                   |
-| minDate, maxDate                      | Inclusive bounds, default 1900-01-01 through 2099-12-31                                    |
-| disablePast, disableFuture            | Limit selection relative to today                                                          |
-| shouldDisableDate/Month/Year          | Synchronous PlainDate predicates; month/year receive their first day                       |
-| readOnly, disabled                    | readOnly permits navigation and focus; disabled prevents interaction                       |
-| autoFocus                             | Focus the current view's active enabled date on mount                                      |
-| onFocusedViewChange                   | `(view, hasFocus)` when focus enters/leaves the calendar                                   |
-| locale                                | Intl locale; deterministic en-US default                                                   |
-| localeText                            | Override previousMonth, nextMonth, calendarLabel, loading, weekNumber and switchView(view) |
-| weekStartsOn                          | ISO weekday 1–7; defaults to Intl.Locale's first day                                       |
-| dayOfWeekFormatter                    | `(PlainDate) => string`; Intl narrow weekday by default                                    |
-| showDaysOutsideCurrentMonth           | false; display adjacent dates in complete weeks when true                                  |
-| fixedWeekNumber                       | Minimum row count 1–6; always retain every day in the month                                |
-| displayWeekNumber                     | Show ISO week numbers, based on the Thursday in each row                                   |
-| disableHighlightToday                 | Remove the visual today outline; aria-current remains accurate                             |
-| loading, renderLoading                | Replace the view with a status region; preserve the navigation header                      |
-| reduceAnimations                      | Disable month/view transitions; CSS reduced-motion preferences always take priority        |
-| monthsPerRow, yearsPerRow, yearsOrder | 3/4 columns, default 3; ascending/descending years                                         |
-| currentMonth                          | Optional controlled displayed month for application composition                            |
-| focusedDate, onFocusedDateChange      | Optional controlled grid focus for coordinated calendars                                   |
-| slots.day, slotProps.day              | Replace/decorate a day; static props or function of CalendarDayState                       |
-| classes                               | root, header, viewTransitionContainer and day class names                                  |
+| Props                                                          | Contract/default                                                                           |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `value`, `defaultValue`, `onChange`                            | Controlled/uncontrolled date; `onChange(value, selectionState, selectedView)`              |
+| `valueFormat`                                                  | temporal (default) or iso; affects callback representation                                 |
+| `views`, `view`, `openTo`, `onViewChange`                      | day/month/year views; defaults to `['year', 'day']` and day                                |
+| `onYearChange`, `onMonthChange`                                | Normalized PlainDate; month changes report its first day                                   |
+| `minDate`, `maxDate`                                           | Inclusive bounds, default 1900-01-01 through 2099-12-31                                    |
+| `disablePast`, `disableFuture`                                 | Limit selection relative to today                                                          |
+| `shouldDisableDate`, `shouldDisableMonth`, `shouldDisableYear` | Synchronous PlainDate predicates; month/year receive their first day                       |
+| `readOnly`, `disabled`                                         | readOnly permits navigation and focus; disabled prevents interaction                       |
+| `autoFocus`                                                    | Focus the current view's active enabled date on mount                                      |
+| `onFocusedViewChange`                                          | `(view, hasFocus)` when focus enters/leaves the calendar                                   |
+| `locale`                                                       | Intl locale; deterministic en-US default                                                   |
+| `localeText`                                                   | Override previousMonth, nextMonth, calendarLabel, loading, weekNumber and switchView(view) |
+| `weekStartsOn`                                                 | ISO weekday 1–7; defaults to Intl.Locale's first day                                       |
+| `dayOfWeekFormatter`                                           | `(PlainDate) => string`; Intl narrow weekday by default                                    |
+| `showDaysOutsideCurrentMonth`                                  | false; display adjacent dates in complete weeks when true                                  |
+| `fixedWeekNumber`                                              | Minimum row count 1–6; always retain every day in the month                                |
+| `displayWeekNumber`                                            | Show ISO week numbers, based on the Thursday in each row                                   |
+| `disableHighlightToday`                                        | Remove the visual today outline; aria-current remains accurate                             |
+| `loading`, `renderLoading`                                     | Replace the view with a status region; preserve the navigation header                      |
+| `reduceAnimations`                                             | Disable month/view transitions; CSS reduced-motion preferences always take priority        |
+| `monthsPerRow`, `yearsPerRow`, `yearsOrder`                    | 3/4 columns, default 3; ascending/descending years                                         |
+| `currentMonth`                                                 | Optional controlled displayed month for application composition                            |
+| `focusedDate`, `onFocusedDateChange`                           | Optional controlled grid focus for coordinated calendars                                   |
+| `slots.day`, `slotProps.day`                                   | Replace/decorate a day; static props or function of CalendarDayState                       |
+| `classes`                                                      | root, header, viewTransitionContainer and day class names                                  |
 
 The root div receives ref, native attributes, style and className through `slotProps.root`. Its `aria-label` names the calendar
 group; the grid is named by its live month heading. `aria-multiselectable`, when supplied, belongs to
@@ -114,11 +114,12 @@ enabled finer view. The final configured view emits `finish`. Navigating or focu
 changes the value. Disabled-day predicates may be called repeatedly for rendering and focus searches;
 keep them inexpensive and use month/year predicates for coarse restrictions.
 
-Day slots receive CalendarDayProps, including the normalized day, selection/today/outside/disabled
-state and range/preview state where applicable. Forward the supplied ref, events, tabIndex and ARIA
-attributes to the actual button, usually by composing CalendarDay. `slotProps.day` handlers run before
-built-in handlers and can veto them with preventDefault. Slot props cannot enable a date disabled by
-validation. Put date availability in shouldDisableDate so keyboard searches can skip it as well.
+A custom day receives the normalized day, selection, current date, outside-month state, disabled
+state, and any range or preview flags. Forward the ref, event handlers, `tabIndex`, and ARIA
+attributes to the button. See [CalendarDay slots](../slots/calendar-day.md) for the button contract.
+Handlers in `slotProps.day` run before built-in handlers. Call `event.preventDefault()` to cancel.
+A slot cannot enable a date that validation disables. Use `shouldDisableDate` for availability
+so keyboard navigation skips unavailable dates.
 
 ## RangeCalendar API
 
@@ -128,19 +129,19 @@ It shares Calendar's date bounds, localization, loading, motion and day customiz
 including shouldDisableMonth/shouldDisableYear. Calendar and date-entry fields use the same validation
 functions; grid focus and field errors agree about date availability.
 
-| Props                                                      | Contract/default                                                                       |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| value, defaultValue, onChange                              | Two nullable endpoints; `onChange(range, selectionState, 'day')`                       |
-| calendars                                                  | 1, 2 (default), or 3 panels; wrap to the available width                               |
-| currentMonthCalendarPosition                               | 1 (default), 2 or 3; must fit the panel count                                          |
-| rangePosition, defaultRangePosition, onRangePositionChange | Controlled/uncontrolled start/end editing; start default                               |
-| availableRangePositions                                    | Editable endpoints; `['start', 'end']` by default                                      |
-| shouldDisableDate                                          | `(day, 'start'                                                                         | 'end') => boolean` |
-| disableAutoMonthSwitching                                  | false; choosing a start can reveal an existing offscreen end                           |
-| disableDragEditing                                         | false; mouse/pen dragging edits existing endpoints; touch uses day taps                |
-| referenceDate                                              | A date or pair of reference dates; the first non-null reference anchors an empty range |
-| currentMonth                                               | Optional controlled anchor month, positioned by currentMonthCalendarPosition           |
-| view, views, openTo                                        | day only                                                                               |
+| Props                                                            | Contract/default                                                                       |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `value`, `defaultValue`, `onChange`                              | Two nullable endpoints; `onChange(range, selectionState, 'day')`                       |
+| `calendars`                                                      | 1, 2 (default), or 3 panels; wrap to the available width                               |
+| `currentMonthCalendarPosition`                                   | 1 (default), 2 or 3; must fit the panel count                                          |
+| `rangePosition`, `defaultRangePosition`, `onRangePositionChange` | Controlled/uncontrolled start/end editing; start default                               |
+| `availableRangePositions`                                        | Editable endpoints; `['start', 'end']` by default                                      |
+| `shouldDisableDate`                                              | `(day, 'start' \| 'end') => boolean`                                                   |
+| `disableAutoMonthSwitching`                                      | false; choosing a start can reveal an existing offscreen end                           |
+| `disableDragEditing`                                             | false; mouse/pen dragging edits existing endpoints; touch uses day taps                |
+| `referenceDate`                                                  | A date or pair of reference dates; the first non-null reference anchors an empty range |
+| `currentMonth`                                                   | Optional controlled anchor month, positioned by currentMonthCalendarPosition           |
+| `view`, `views`, `openTo`                                        | day only                                                                               |
 
 Choosing a start advances to end with `partial`. A valid end completes the range with `finish` and
 returns editing to start. An end before the start begins a new partial range, with that date as its
@@ -194,7 +195,7 @@ Month changes follow the supplied MUI recording and m3e's full-width page-slide 
 The outgoing and incoming date grids stay opaque and adjacent, moving by 100% of one calendar's
 viewport. Weekday headings and navigation remain stationary. Timing matches MUI's 375ms complex
 duration with cubic-bezier(0.35, 0.8, 0.4, 1), rather than a short fade or an overshooting spring.
-This explicitly requested paging behavior is an exception to the generic theme spring mapping.
+This paging behavior is an exception to the generic theme spring mapping.
 Override `--md-calendar-slide-duration` and `--md-calendar-slide-easing` together for custom timing.
 CSS logical positioning preserves inherited RTL even when consumer tooling lowers direction selectors
 to language selectors. No animation engine or rule generation runs in the browser.
@@ -254,9 +255,9 @@ Read on 2026-11-18:
 - [Temporal PlainDate](https://tc39.es/proposal-temporal/docs/plaindate.html) and
   [APG calendar grid keyboard guidance](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/).
   Only the grid navigation applies; these components do not implement a modal dialog.
-- Installed Base UI 1.9.0 Button and the library's IconButton provide applicable button semantics.
-  Base UI has no public date-calendar primitive in this version, so date arithmetic, grid semantics
-  and roving date focus belong to Calendar.
+- The 2026-11-18 review used Base UI Button 1.9.0 and the library's IconButton for button semantics.
+  That release of Base UI had no public date calendar. Calendar handles date arithmetic, grid semantics,
+  and roving date focus.
 
 `/calendars`, `/streaming` and the Components/Calendar and Components/RangeCalendar Storybook entries
 exercise the built public package and granular CSS. Colocated unit/type/browser checks cover date

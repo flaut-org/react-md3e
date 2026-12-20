@@ -1,11 +1,7 @@
 # Avatar
 
-See the [slot API and Material UI compatibility notes](../slots/avatar.md). Native props,
-className, style and ref belong in `slotProps.root`; image props use `slotProps.img`.
-
-Avatar owns the image/initials presentation previously embedded in the List leading slot. It is
-available from the package root and /avatar. List can allocate its avatar slot without owning the
-avatar's colors, shape, typography or image loading.
+An `Avatar` displays an image, initials, or an icon. Import it from the package root or `/avatar`.
+For a 40px avatar in a [ListItem](list.md), set `leadingKind="avatar"` and pass an `Avatar` to `leading`.
 
 ```tsx
 import { Avatar, List, ListItem } from '@flaut-travel/react-md3e';
@@ -24,39 +20,45 @@ export function Travelers() {
 }
 ```
 
-This image is decorative because the adjacent list text names the person. For a standalone meaningful
-avatar, set alt="Alex Morgan". The visible avatar root owns one role=img accessible name throughout
-loading, failure and success; the inner img/fallback do not create duplicate names. Empty alt defaults
-to decorative aria-hidden=true. Explicit aria-hidden is respected; aria-label or aria-labelledby can supply the root name as well.
+## Accessible names and fallback content
 
-| Prop                                              | Contract                                                                                      |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| children                                          | Fallback initials or icon, visible when src is absent or fails/loading                        |
-| src / srcSet                                      | Image sources; Base UI Avatar manages their lifecycle                                         |
-| alt                                               | Root accessible name; empty means decorative                                                  |
-| size                                              | small=32px, medium=40px (default), large=56px                                                 |
-| variant                                           | circular (default), rounded (theme small corner), square                                      |
-| imgProps                                          | Native img props except src/srcSet/alt/children; supports loading, sizes, ref, onLoad/onError |
-| slotProps.root native span props, class/style/ref | Apply to the outer HTMLSpanElement                                                            |
+The example leaves `alt` empty because the adjacent text already names the person.
+For a standalone image, set `alt="Alex Morgan"`. The root keeps a single accessible name and
+`role="img"` while the image loads, after it loads, and if it fails.
+You can also name the root with `aria-label` or `aria-labelledby` in `slotProps.root`.
+An unnamed avatar defaults to `aria-hidden="true"`. An explicit `aria-hidden` takes precedence.
 
-Without children, the first Unicode code point of trimmed alt is the fallback; with no name, a
-simple person silhouette is used. Small/large sizes and rounded/square variants are library
-conveniences with familiar API names, not additional official Material avatar variants. The circular
-40px default comes from the Material List avatar slot. Colors use primaryContainer/onPrimaryContainer
-and titleMedium typography from the nearest theme. Forced colors retain a visible boundary.
+| Prop             | Behavior                                                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `children`       | Initials or an icon to show while the image loads, if it fails, or if no source is set                                   |
+| `src`, `srcSet`  | Image sources for Base UI Avatar                                                                                         |
+| `alt`            | Accessible name for the root. Defaults to an empty string.                                                               |
+| `size`           | `small` (32px), `medium` (40px, default), or `large` (56px)                                                              |
+| `variant`        | `circular` (default), `rounded` (the theme's small corner), or `square`                                                  |
+| `slotProps.img`  | Native image props such as `loading`, `sizes`, `ref`, `onLoad`, and `onError`. Set `src`, `srcSet`, and `alt` on Avatar. |
+| `imgProps`       | Legacy image props. `slotProps.img` takes precedence and composes handlers, styles, and refs.                            |
+| `slotProps.root` | Native attributes, styles, and ref for the outer `span`                                                                  |
 
-Avatar's wrapper and initials-only path stay server-compatible without hooks or hydration. Image
-loading uses a nested private AvatarImage client boundary based on Base UI Avatar. keepMounted puts
-the real img in the server HTML, so loading begins before hydration and native lazy/srcSet behavior
-works. Native img onLoad/onError callbacks observe events after hydration; already-completed server
-image requests are resolved by Base UI without replaying native callbacks. Fallback remains visible until hydration determines load status. Loading/error images use
-visibility:hidden, preserving lazy-load intersection and the avatar's dimensions. No style rules
-are generated or inserted at runtime.
+Without children, the fallback is the first Unicode code point of the trimmed `alt` text, or a
+person icon if that text is empty. See [Avatar slots](../slots/avatar.md) for custom fallbacks.
 
-Components/Avatar stories cover initials, image, failure, automatic initial, sizes, shapes and List
-composition. /selection-controls exercises actual load/error/source replacement and server-created
-themes. Colocated tests cover pre-JavaScript HTML, streaming, stable loading dimensions, lazy image
-callbacks, failure/recovery, decorative/meaningful names, dark themes, system colors and accessibility.
+The default 40px circle fits the Material List avatar slot. The other sizes and shapes are library
+extensions. Avatars use `primaryContainer`, `onPrimaryContainer`, and `titleMedium` from the nearest
+theme. Forced colors preserve a visible boundary.
+
+## Image loading
+
+Avatars without an image need no hydration. For images, the server renders an `img` with
+Base UI's `keepMounted` option. The browser can start loading before hydration and respects
+`loading="lazy"` and `srcSet`. The fallback remains visible until the client resolves the load state.
+Loading and failed images use `visibility: hidden` to preserve the layout and lazy-load intersection.
+
+Native `onLoad` and `onError` handlers observe events after hydration. Base UI resolves completed
+requests without replaying those events.
+
+The **Components/Avatar** stories illustrate sizes, shapes, and list composition.
+The `/selection-controls` fixture exercises loading, failures, source changes, and server-created themes.
+Colocated tests also cover streaming, accessible names, and stable dimensions before hydration.
 
 ## References
 
@@ -64,7 +66,7 @@ callbacks, failure/recovery, decorative/meaningful names, dark themes, system co
   research documented in [List](list.md), for the default 40px leading avatar. Material does not have
   a separate avatar component specification in this library's recorded component references.
 - [Base UI Avatar](https://base-ui.com/react/components/avatar), including its keepMounted, stacking,
-  server-rendering and loading/error guidance; documentation and installed 1.9.0 source inspected on
+  server-rendering and loading/error guidance; documentation and version 1.9.0 source inspected on
   2026-11-15. The CSS and fallback silhouette are independently authored. Figma parity is not claimed.
 
 <!-- customization-contract:start -->

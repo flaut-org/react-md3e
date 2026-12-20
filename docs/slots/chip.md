@@ -1,12 +1,5 @@
 # Chip slots
 
-Accessed 2026-12-03: the official [MUI Chip API](https://mui.com/material-ui/api/chip/)
-and [current Chip implementation](https://raw.githubusercontent.com/mui/material-ui/master/packages/mui-material/src/Chip/Chip.js).
-The API supplies root/label replacements; avatar, icon and deleteIcon are presentation parts in its
-source. This implementation exposes those parts and the independent MD3 action/removal controls.
-The versioned [MUI v7.3.5 source](https://github.com/mui/material-ui/blob/v7.3.5/packages/mui-material/src/Chip/Chip.js)
-was also inspected. No MUI code was copied.
-
 | Slot           | Default element | Conditions and ownership                                                                                                           |
 | -------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `root`         | `div`           | Chip container; root native attributes, events, classes, styles and ref.                                                           |
@@ -22,7 +15,7 @@ was also inspected. No MUI code was copied.
 `slots` replaces elements or forwarding components. `slotProps` accepts native props or a callback
 receiving the current `ChipOwnerState`: `kind`, resolved `variant`/`shape`, current `selected`,
 `disabled`, `dragged`, `disableRipple`, `readOnly` and effective `removable`. State describes Chip's
-own props; an enclosing ChipSet additionally owns inherited disabled interaction. Classes/styles
+own props; an enclosing ChipSet also owns inherited disabled interaction. Classes/styles
 merge with compiled defaults, and consumer handlers run before internal behavior. Both native slot
 refs and primitive internal refs survive custom replacements. Replacements must forward native
 props, children and ref to their actual element. Slots never receive an `ownerState` DOM attribute.
@@ -68,10 +61,16 @@ slot is decorative; interaction belongs to `deleteButton`. This is functional sl
 not a promise of identical MUI DOM. Google's [versioned Material Web chips reference](https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/chip.md)
 and [Chip design document](../components/chip.md) retain the MD3 sources and web adaptations.
 
-The original slot migration preserved default geometry. Passive input stays server-compatible;
-interactive branches keep client primitives. Static CSS loading is unchanged. Inventory and scoped
-verification artifacts live under `test-results/ui-review/all-slots-2026-12-02/chip/`. Unexecuted
-production integration, full motion matrices, browsers and independent QA remain UNVERIFIED.
+Passive input chips support server rendering. Interactive chips use client components.
+
+## Sources and adaptations
+
+The 2026-12-03 review covered the official [MUI Chip API](https://mui.com/material-ui/api/chip/)
+and [current Chip implementation](https://raw.githubusercontent.com/mui/material-ui/master/packages/mui-material/src/Chip/Chip.js).
+The API supplies root/label replacements; avatar, icon and deleteIcon are presentation parts in its
+source. This implementation exposes those parts and the independent MD3 action/removal controls.
+The versioned [MUI v7.3.5 source](https://github.com/mui/material-ui/blob/v7.3.5/packages/mui-material/src/Chip/Chip.js)
+was also inspected. No MUI code was copied.
 
 <!-- customization-contract:start -->
 
@@ -94,14 +93,24 @@ Import `chipClasses` / `ChipClassKey` and `chipTokens` / `ChipTokenKey` from `/c
 | `deleteButton` | `md3e-Chip-deleteButton` | Independent removal action; retains the existing custom primitive composition API.                                               |
 | `deleteIcon`   | `md3e-Chip-deleteIcon`   | Decorative remove glyph inside the existing circular remove surface.                                                             |
 
-Root modifier keys are `kindAssist`, `kindFilter`, `kindInput`, `kindSuggestion`, `outlined`, `elevated`,
-`shapeStandard`, `shapeExpressive`, `selected`, `disabled`, `dragged`, `readOnly`, `removable`,
-`hasAvatar`, `hasLeadingIcon` and `hasTrailingIcon`; each maps to `md3e-Chip-<key>` and represents its
-normalized prop/content condition. `selected` uses the current controlled/uncontrolled selection,
-not merely the initial prop. `disabled` reflects Chip's own disabled prop; enclosing ChipSet and
-primitive/native disabled semantics additionally disable interaction and styling without mirrored state.
-`passive` (`md3e-Chip-passive`) marks the existing passive action span, not the root. Browser focus,
-hover, active and primitive-owned disabled state remain CSS inputs, not manufactured state classes.
+Each state class uses `md3e-Chip-<key>`.
+
+| Key                                                       | Target and condition                                                                                               |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `kindAssist`, `kindFilter`, `kindInput`, `kindSuggestion` | Root for the selected `kind`.                                                                                      |
+| `outlined`, `elevated`                                    | Root for the resolved `variant`. Input chips support only `outlined`.                                              |
+| `shapeStandard`, `shapeExpressive`                        | Root for the resolved `shape`.                                                                                     |
+| `selected`                                                | Root for the current controlled or uncontrolled selection.                                                         |
+| `disabled`                                                | Root when the chip's own `disabled` prop is true. An enclosing ChipSet can disable interaction without this class. |
+| `dragged`                                                 | Root when `dragged` is true.                                                                                       |
+| `readOnly`                                                | Root when `readOnly` is true.                                                                                      |
+| `removable`                                               | Root when removal is enabled and the chip is not read-only.                                                        |
+| `hasAvatar`                                               | Root with an avatar.                                                                                               |
+| `hasLeadingIcon`                                          | Root with a leading icon or avatar.                                                                                |
+| `hasTrailingIcon`                                         | Root with a trailing icon.                                                                                         |
+| `passive`                                                 | Noninteractive action span, not the root.                                                                          |
+
+Browser focus, hover, press, and Base UI disabled state remain CSS inputs.
 
 ### Component tokens
 

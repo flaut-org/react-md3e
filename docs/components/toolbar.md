@@ -1,13 +1,12 @@
 # Toolbar
 
-The [Toolbar slot contract](../slots/toolbar.md) and
-[ToolbarOverflow slot contract](../slots/toolbar-overflow.md) describe native targets,
-owner-state callbacks, existing replacement parts and Material UI adaptations.
+`Toolbar` groups controls in a docked or floating panel. Use `ToolbarOverflow` to move actions into
+a menu when space runs out. Import both from the package root or `/toolbar`. The imports load CSS
+automatically. The `/toolbar/styles.css` entry supports explicit loading.
 
-Toolbar implements MD3 Expressive docked and floating action panels. Import `Toolbar` and
-`ToolbarOverflow` from the root or `/toolbar`. CSS loads automatically; `/toolbar/styles.css`
-is the compatibility entry. It is independent of AppBar and does not add MUI's AppBar spacer.
-Existing AppBar APIs are unchanged. The library has no separate BottomAppBar API to migrate.
+Toolbar works independently of [AppBar](app-bar.md). It does not add a spacer for AppBar.
+See [Toolbar slots](../slots/toolbar.md) and [ToolbarOverflow slots](../slots/toolbar-overflow.md)
+for native attributes, replacement parts, and callbacks.
 
 ```tsx
 import { Toolbar, IconButton, Divider, Button, Fab } from '@flaut-travel/react-md3e';
@@ -88,7 +87,7 @@ import { Toolbar, IconButton, Divider, Button, Fab } from '@flaut-travel/react-m
 | `orientation`                       | Horizontal by default; vertical is floating-only                                                                                                                     |
 | `children`, `leading`, `trailing`   | Arbitrary ReactNode composition; no extraction or cloning of child props                                                                                             |
 | `primaryAction`                     | Persistent embedded action. With this slot, children join the leading region. Docked layouts center the primary action between equal-width leading/trailing columns. |
-| `fab`, `fabPosition`                | Floating-only, separate existing Fab and logical `start`/`end` placement (default end). Use Fab's regular size to enable its 56→80px expansion.                      |
+| `fab`, `fabPosition`                | Floating only. A separate Fab and logical `start`/`end` placement (default end). Use Fab's regular size to enable its expansion from 56px to 80px.                   |
 | `fullWidth`                         | Docked-only; true by default. Floating panels always size to their content and available space.                                                                      |
 | `shape`, `dense`                    | Docked-only; square (default) or rounded, regular 64px or compact 48px container with 48px targets                                                                   |
 | `align`                             | `start`, `center`, `end`, `space-between`, `responsive`. Docked defaults to responsive; floating defaults to center.                                                 |
@@ -101,7 +100,7 @@ import { Toolbar, IconButton, Divider, Button, Fab } from '@flaut-travel/react-m
 | `scrollTarget`                      | Element/window or resolver returning either after hydration. Defaults to nearest vertically scrolling ancestor, then window.                                         |
 | `scrollThreshold`                   | Positive finite directional distance, default 40px from AndroidX                                                                                                     |
 | `keyboardNavigation`, `loopFocus`   | Both true by default. False navigation renders a passive named `group` with ordinary native tab order.                                                               |
-| `slotProps.root` native props/ref   | Div attributes, accessible name, `dir`, className, style, event handlers and outer placement-frame ref                                                               |
+| `slotProps.root`                    | Div attributes, accessible name, `dir`, className, style, event handlers and outer placement-frame ref                                                               |
 
 Supply a nonempty `aria-label` or `aria-labelledby` in `slotProps.root`; its name is routed to the
 actual inner toolbar/group. `slotProps.controls` decorates that interactive node directly.
@@ -164,27 +163,28 @@ These override points are CSS custom properties, scoped through ordinary CSS/cla
 | `floating-container-padding`                         | 8px                                                  |
 | `item-spacing`                                       | 4px floating/group spacing                           |
 | `docked-item-spacing`                                | 8px, the centered docked configuration               |
-| `external-margin`                                    | 16px floating                                        |
+| `external-margin`                                    | 16px for horizontal floating panels                  |
+| `vertical-external-margin`                           | 24px for vertical floating panels                    |
 | `floating-fab-between-space`                         | 8px                                                  |
 | `docked-container-shape`                             | 0px                                                  |
 | `floating-container-shape`                           | full corner token                                    |
 | `container-shadow`                                   | Shared elevation level 3 shadow at default elevation |
 
-Integration adds optional `--md-comp-button-{text-color,tonal-container-color,tonal-color,
-tonal-selected-container-color,tonal-selected-color,filled-unselected-container-color,
-filled-unselected-color}` and equivalent `--md-comp-icon-button-*` variables, including
-`standard-selected-color`. Divider reads `--md-comp-divider-color`. FAB reads
-`--md-comp-fab-{container-color,color,container-size,container-shape,elevation,hover-elevation}`. Standalone fallbacks retain
-their previous values. Toolbar uses 56px/large corners for the regular adjacent FAB while expanded,
-80px/large-increased while collapsed; shared Fab owns its interaction and disabled behavior. Adjacent toolbar FABs use elevation 2,
-hover 3 from the pinned AndroidX toolbar FAB helpers; standalone FAB defaults remain 3/4.
-The 20px collapsed corner uses the existing medium FAB shape as a web adaptation.
-Its outer frame reserves the maximum cross-axis size to avoid shifting static neighboring content.
+Toolbar sets component tokens for its child [Button](../slots/button.md),
+[IconButton](../slots/icon-button.md), [Divider](../slots/divider.md), and [Fab](../slots/fab.md).
+The overrides do not change standalone controls.
+
+A regular adjacent Fab is 56px with large corners when the toolbar is expanded. When the toolbar
+collapses, the Fab grows to 80px with 20px corners. Its outer frame reserves the largest cross-axis
+size to avoid shifting neighboring content. The pinned AndroidX toolbar helpers specify elevation 2
+at rest and 3 on hover. A standalone Fab uses 3 and 4. Fab handles interaction and disabled state.
 
 All roles reference the current CSS theme, including light/dark, source-color palettes, custom
 roles and contrast levels. No client color calculations or theme provider hooks are involved.
 
 ## Overflow
+
+Pass the same `share` handler to the toolbar button and the menu item in a Client Component:
 
 ```tsx
 <Toolbar
@@ -314,7 +314,7 @@ Read on 2026-11-26:
   primaryContainer; this library follows the MD3 FAB table, secondaryContainer for Standard,
   tertiaryContainer for Vibrant.
 - [WAI-ARIA Toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) for keyboard grouping;
-  [MUI Toolbar API](https://mui.com/material-ui/api/toolbar/) for children/native props/ref conventions only.
+  [MUI Toolbar API](https://mui.com/material-ui/api/toolbar/) for children and native props and refs conventions only.
 
 The MD3 specs color diagram names primary for standard non-selected standard buttons; Android's
 v34 overlay instead uses onSurfaceVariant. This implementation follows the MD3 diagram for that
@@ -324,15 +324,11 @@ placement, overflow priority policy, focus adapters, threshold-based hiding, den
 configuration and CSS shadows are documented web decisions, not copied Android runtime behavior.
 No Android/MUI source implementation was copied.
 
-Google's kit is file `069YnUCbHFX6TEmu4G6aLS`, Toolbars page `58295:22726`. MCP listed its page on
-2026-11-26, then rejected the subtree read because the Starter account quota was exhausted.
-Figma dimensions and pixel parity are **unverified**. Browser measurements, computed role/state
-colors, source diagrams and locally rendered light/vibrant/vertical/collapsed-FAB captures provide
-the visual evidence. Toolbar captures are review artifacts, while numerical geometry and interaction
-assertions are regression tests. The [shared UI quality workflow](../testing/ui-quality.md) now provides
-screenshot comparisons and baseline review; its initial baseline inventory covers other components.
-Screen-reader user testing, Safari/Firefox and pixel comparison of every official Figma state
-remain unverified. The component is not labeled fully visually verified.
+The 2026-11-26 review located the Toolbars page in Google's Figma kit, file `069YnUCbHFX6TEmu4G6aLS`,
+page `58295:22726`. The page contents were inaccessible. The review compared browser measurements,
+computed colors, reference diagrams, and captures of light, vibrant, vertical, and collapsed layouts.
+It did not verify Figma parity, screen-reader use, Safari, or Firefox. See the
+[UI quality workflow](../testing/ui-quality.md) for screenshot comparison and baseline review.
 
 Owner tests cover server rendering/validation, overflow distribution, public union types, native
 refs/attributes, Chromium geometry and colors, custom/dynamic themes, disabled states, roving focus,
@@ -340,14 +336,9 @@ editing keys, RTL, expansion, focus restoration, parent resizing and dynamic con
 scrolling, reduced motion, forced colors, hydration/streaming and axe. Next RSC examples live at
 `/toolbars`, `/toolbars/server` and `/streaming`; Storybook covers the public configurations.
 
-Validation on 2026-11-26: `npm run check` passed, including formatting, package build, lint,
-both consumer type-resolution modes, package/native Node/directive/source-map checks, Next
-Turbopack and Webpack production builds, Vite and Storybook builds, 44 unit tests, 14 HTTP tests
-under each Next bundler, 5 release-tooling tests, and 449 Chromium tests under each Next bundler.
-Toolbar contributes 5 owner unit tests and 25 browser scenarios, including axe and rendered review
-captures. Actual Flight references confirm that `/toolbars/server` adds no library client modules.
-The existing Vite Button/Checkbox root and subpath consumers both contain 37,958 CSS bytes and
-244,169 JavaScript bytes; their CSS excludes Toolbar. These checks do not establish Figma parity.
+The 2026-11-26 `npm run check` run passed. Its Flight payload for `/toolbars/server` included
+no library client modules. The root and subpath Vite consumers for Button and Checkbox excluded
+Toolbar CSS. For current results, run `npm run check` from the repository root.
 
 <!-- customization-contract:start -->
 
@@ -423,7 +414,7 @@ Export: `toolbarTokens`.
 | `floatingFabBetweenSpace`  | `--md-comp-toolbar-floating-fab-between-space` | `floating-fab-between-space` — Expanded controls/FAB gap, 8px; collapse removes the absent region's gap.                |
 | `dockedContainerShape`     | `--md-comp-toolbar-docked-container-shape`     | `docked-container-shape` — Docked surface corners: 0px square, large/16px rounded.                                      |
 | `floatingContainerShape`   | `--md-comp-toolbar-floating-container-shape`   | `floating-container-shape` — Floating surface corners, full/9999px.                                                     |
-| `containerShadow`          | `--md-comp-toolbar-container-shadow`           | `container-shadow` — Surface shadow at every elevation: none docked/level 0; shared level 1–3 shadows floating.         |
+| `containerShadow`          | `--md-comp-toolbar-container-shadow`           | `container-shadow` — Surface shadow at every elevation: none docked/level 0; shared level 1 to 3 shadows floating.      |
 
 ### ToolbarOverflow
 

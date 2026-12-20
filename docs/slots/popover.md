@@ -1,11 +1,5 @@
 # Popover slots
 
-Accessed 2026-12-03: [Material UI Popover API](https://mui.com/material-ui/api/popover/),
-[official implementation](https://raw.githubusercontent.com/mui/material-ui/master/packages/mui-material/src/Popover/Popover.js)
-and [Base UI Popover](https://base-ui.com/react/components/popover). MUI names its portal/modal root,
-paper, backdrop and transition. This library preserves its Base UI anchored-panel implementation and
-MD3 token appearance; these slot names do not promise MUI's modal DOM or positioning API.
-
 | Slot                   | Default native target | Behavior                                                                                                                                                                        |
 | ---------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `root`                 | `div`                 | Actual theme-inheriting Base UI portal.                                                                                                                                         |
@@ -67,20 +61,19 @@ wrapper with DOM props would not honor it. Style the real paper's transitions in
 `transition` slot/props or new transition runtime is exposed. MUI modal inheritance, virtual anchors,
 anchor/transform origin mapping, imperative actions and runtime `sx` remain outside this API.
 
-Focused source type tests and Chromium scenarios cover nested native props, replacement anatomy,
-Button trigger event/ref composition, named dialog semantics, positioning, accepted owner state,
-Escape/outside dismissal, default backdrop absence and the real modal dismiss control. The isolated
-browser fixture bundles source behavior in memory using existing extracted styles; it does not
-establish full distributed-package, cross-browser, motion or Figma parity. Evidence and outstanding
-checks live under `test-results/ui-review/all-slots-2026-12-02/popover/`.
+## Sources and adaptations
+
+The 2026-12-03 review covered [Material UI Popover API](https://mui.com/material-ui/api/popover/),
+[official implementation](https://raw.githubusercontent.com/mui/material-ui/master/packages/mui-material/src/Popover/Popover.js)
+and [Base UI Popover](https://base-ui.com/react/components/popover). MUI names its portal/modal root,
+paper, backdrop and transition. This library preserves its Base UI anchored-panel implementation and
+MD3 token appearance; these slot names do not promise MUI's modal DOM or positioning API.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table describes the actual native targets; aliases
-share existing elements and add no wrappers.
+See the [customization contract](../customization.md) for layer order and token inheritance.
 Import `popoverClasses` / `PopoverClassKey` and `popoverTokens` / `PopoverTokenKey` from the
 component's public entry or the package root. Maps are readonly literal constants.
 

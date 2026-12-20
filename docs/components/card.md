@@ -1,13 +1,12 @@
 # Card
 
-See the [Card slot API](../slots/card.md) and its composition-part documents for the current
-own-prop contract and Material UI adaptations. Native attributes, events, class/style/ref belong
-in each part's `slotProps.root`.
+`Card` groups content and actions about one subject. It uses [Surface](surface.md) for its
+filled, elevated, or outlined appearance. The container, `CardContent`, `CardActions`, and
+`CardMedia` render without hydration. Only `CardActionArea` needs a client boundary for
+interaction and ripple.
 
-Card displays content and actions about one subject. It composes [Surface](surface.md) with the MD3
-filled, elevated or outlined surface. The container is noninteractive and server-compatible.
-CardContent, CardActions and CardMedia also remain server components; only CardActionArea adds a
-client boundary for primary actions and ripple.
+Pass each part's native attributes, handlers, styles, and ref through its `slotProps.root`.
+See [Card slots](../slots/card.md) for the available parts.
 
 ```tsx
 import { Button, Card, CardContent, CardActions, CardMedia } from '@flaut-travel/react-md3e';
@@ -34,30 +33,30 @@ consumer. Media and action parts are optional.
 
 ## Container and parts
 
-| Card prop                                                  | Behavior                                                                                        |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `variant`                                                  | filled, elevated or outlined; default filled                                                    |
-| `shape`                                                    | Surface corner role; default medium, normally 12px or the theme override                        |
-| `component`                                                | Same structural native tags as Surface; default div; article/section are available              |
-| `dragged`                                                  | Controlled elevated drag appearance; default false. The application owns actual drag/reordering |
-| `children`, `slotProps.root` native props, class/style/ref | Forwarded to the surface; ref follows component                                                 |
+| Card prop                    | Behavior                                                                                        |
+| ---------------------------- | ----------------------------------------------------------------------------------------------- |
+| `variant`                    | filled, elevated or outlined; default filled                                                    |
+| `shape`                      | Surface corner role; default medium, normally 12px or the theme override                        |
+| `component`                  | Same structural native tags as Surface; default div; article/section are available              |
+| `dragged`                    | Controlled elevated drag appearance; default false. The application owns actual drag/reordering |
+| `children`, `slotProps.root` | Forwarded to the surface; ref follows component                                                 |
 
-| Variant  | Container color         | Resting elevation | Outline            |
-| -------- | ----------------------- | ----------------- | ------------------ |
-| filled   | surfaceContainerHighest | level 0           | none               |
-| elevated | surfaceContainerLow     | level 1           | none               |
-| outlined | surface                 | level 0           | 1px outlineVariant |
+| Variant    | Container color         | Resting elevation | Outline            |
+| ---------- | ----------------------- | ----------------- | ------------------ |
+| `filled`   | surfaceContainerHighest | level 0           | none               |
+| `elevated` | surfaceContainerLow     | level 1           | none               |
+| `outlined` | surface                 | level 0           | 1px outlineVariant |
 
 All use onSurface content. Card lets the variant own color and elevation; use Surface for a generic
 surface with independent values. Media is clipped to the themed corners. No fixed height, internal
 scroll area or automatic heading is installed. Place mobile content in the page's scroll flow.
 
-| Part           | API and presentation                                                                                                            |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| CardContent    | Native div props/ref in slotProps.root, 16px padding, wrapping content                                                          |
-| CardActions    | Native div props/ref in slotProps.root, 16px padding, trailing alignment, 8px gap, wrapping; disableSpacing removes the gap     |
-| CardMedia      | Native img props/ref in slotProps.root; alt is required, including empty alt for decorative media. Full width, object-fit cover |
-| CardActionArea | Native button/anchor props/ref in slotProps.root; own href selects a link; disabled and disableRipple are available             |
+| Part             | API and presentation                                                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `CardContent`    | Native div props/ref in slotProps.root, 16px padding, wrapping content                                                          |
+| `CardActions`    | Native div props/ref in slotProps.root, 16px padding, trailing alignment, 8px gap, wrapping; disableSpacing removes the gap     |
+| `CardMedia`      | Native img props/ref in slotProps.root; alt is required, including empty alt for decorative media. Full width, object-fit cover |
+| `CardActionArea` | Native button and anchor props and refs in slotProps.root; own href selects a link; disabled and disableRipple are available    |
 
 CardMedia uses src/srcSet and native image attributes. It does not implement a CSS background-image
 alias, video player, polymorphic component or Next Image integration. Consumers can compose their own
@@ -102,12 +101,13 @@ export function InteractiveTrip({ onOpen, onSave }: { onOpen: () => void; onSave
 }
 ```
 
-A default CardActionArea uses Base UI Button and defaults to type=button, preventing accidental form
-submission. Enter/Space activate it; type=submit and native name/value can be supplied deliberately.
-With href it renders a native link: Enter navigates, Space retains browser scrolling, and link
-features such as target/download/modified-click remain native. Using Base UI Button for that branch
-would introduce button role/Space activation, so it is intentionally a native anchor with the shared
-ripple controller. Public types retain the correct button/anchor ref and attributes.
+`CardActionArea` uses Base UI Button with `type="button"` by default, so pressing Enter or Space
+does not submit a surrounding form. For a submit action, pass `type: 'submit'` and optional `name`
+and `value` through `slotProps.root`.
+
+With `href`, the action renders a native anchor. Enter navigates, Space scrolls, and `target`,
+`download`, and modified clicks retain native behavior. Both roots share the ripple controller.
+The root's attribute and ref types follow the selected element.
 
 Keep other buttons, links, checkboxes and controls outside CardActionArea. Use a static Card for a
 card containing independent controls, or make CardActions a sibling of the primary area as above.
@@ -155,7 +155,7 @@ Read on 2026-11-15:
   [ElevatedCardTokens.kt](https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ElevatedCardTokens.kt)
   (v0_210), [OutlinedCardTokens.kt](https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/OutlinedCardTokens.kt)
   (v0_192), at revision 89d9aa6a5b9fc6e4847002be42f3c6891b091c9e: colors, corners and elevation states.
-- [Base UI Button](https://base-ui.com/react/components/button), installed 1.9.0: primary button
+- [Base UI Button](https://base-ui.com/react/components/button), version 1.9.0: primary button
   interaction; native HTML semantics are used for navigation links.
 
 No MUI/AndroidX Card implementation source was copied. Shadow rendering and composition APIs are

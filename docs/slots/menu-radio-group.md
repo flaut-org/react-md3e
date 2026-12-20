@@ -70,24 +70,13 @@ Inspected 2026-12-03:
 - [MUI structural slot guidance](https://mui.com/material-ui/customization/overriding-component-structure/)
   supplies the root/replacement/object-or-callback pattern. Unlike MUI, this library intentionally
   rejects top-level native inheritance.
-- [Base UI Menu](https://base-ui.com/react/components/menu) and installed `@base-ui/react` 1.9.0
+- [Base UI Menu](https://base-ui.com/react/components/menu) and `@base-ui/react@1.9.0`
   RadioGroup/GroupLabel sources supply the preserved interaction and label association primitives.
   [The Menu design](../components/menu.md) retains exact MD3/AndroidX visual provenance and adaptations.
 
 No MUI `name`, row form layout, `.Mui*` classes, `sx`, MUI context, MD2 DOM, Figma parity or additional
 component catalog is promised. The `root` name follows the common structural pattern; `label` is the
 explicit adaptation for this existing nested menu part.
-
-## Verification
-
-The dated pre-test invariant inventory, retained initial attribute-order oracle correction and report
-live under `test-results/ui-review/all-slots-2026-12-02/menu-radio-group/`. Focused source types and
-source-bundled SSR/composition cover default anatomy, both callbacks, initial controlled/uncontrolled
-selection, inherited disabled state, explicit naming, custom registered parts and top-level native
-exclusion. Runtime checks use built CSS-free class-name modules and do not establish fresh extraction.
-Real keyboard/pointer selection/cancellation, ref lifecycle, automatic label hydration, intermediate
-normal/reduced motion, viewed browser images, package declarations, RSC/hydration and independent QA
-remain UNVERIFIED until parent integration evidence supplies them.
 
 <!-- customization-contract:start -->
 

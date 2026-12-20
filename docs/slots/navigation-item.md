@@ -71,7 +71,7 @@ The existing Base UI Button, navigation context and keyboard reveal helper retai
 interaction. Tab visits enabled destinations. Rail/drawer arrows and Home/End move focus without
 selecting; native link modifiers, non-self targets and downloads do not change the current destination
 in the original page. Link callbacks, classes, native props/ref and custom root children survive the
-bridge. Root and ripple refs preserve their existing composition and React19 cleanup contract.
+bridge. Root and ripple refs preserve their existing composition and React 19 cleanup contract.
 
 CSS, finite motion, RTL layout, selection label phases and client boundaries remain those of the
 [navigation design contract](../components/navigation.md). This is already an interactive client
@@ -81,7 +81,7 @@ tag strings or client component adapters that forward native props/ref.
 
 ## Material UI references and differences
 
-Accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI BottomNavigationAction API](https://mui.com/material-ui/api/bottom-navigation-action/), page
   v9.6.0: `root` and `label` slots, state callbacks and destination content conventions.
@@ -90,32 +90,15 @@ Accessed 2026-12-03:
 - [MUI component structure guide](https://mui.com/material-ui/customization/overriding-component-structure/):
   root/interior replacements, default native slot typing and owner-state callback pattern.
 - API-linked versioned [BottomNavigationAction implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/BottomNavigationAction/BottomNavigationAction.js)
-  was requested but inaccessible through the web tool; its contents were not inspected or copied.
-- [Base UI Button](https://base-ui.com/react/components/button), installed 1.9.0 source: actual
+  was unavailable. No code was copied.
+- [Base UI Button](https://base-ui.com/react/components/button), version 1.9.0 source: actual
   native-button adaptation/render/disabled behavior. Base UI internals remain private.
 
 MUI's showLabel, implicit child-index values, arbitrary object values, top-level native forwarding,
 theme/classes/sx, MD2 appearance and exact internal DOM are not introduced. The existing explicit
 string/number values and optional router-owned selected mode remain. MD3 uses a navigation landmark
 with aria-current destinations, not tabs/panels or toggles. No MUI implementation or icon was copied.
-Live MD3 text browsing returned a JavaScript-required shell; this migration does not establish
-fresh Figma access, pixel parity or native motion equivalence.
-
-## Verification boundaries
-
-Initial dated invariants, original source failures, justified oracle amendments and final scoped
-results live under `test-results/ui-review/all-slots-2026-12-02/navigation-item/`. Focused source types
-cover own/native separation, default button and anchor refs, router-specific root props, callback
-state and valid slot names. Six SSR/native-adapter probes cover default hierarchy, zero-valued/current
-selection, all parts/callbacks, native attributes and semantics, icon-only naming, modifiers,
-cancellation, disabled links, registered roots and root/ripple ref transport.
-
-Source runtime tests use stub class constants, not compiled CSS. Base UI deliberately omits forwarded
-refs in SSR without document; actual Base UI button-root DOM attachment/cleanup remains UNVERIFIED.
-Direct anchor/ripple manual ref invocation establishes transport only. Browser keyboard/focus/touch,
-real rerenders, form/navigation integration, responsive/RTL geometry, viewed images, normal/reduced
-intermediate motion, CSS extraction, emitted declarations, hydration/RSC streaming, independent QA,
-Figma parity and unexecuted browser engines remain UNVERIFIED pending parent integration.
+The MD3 site required JavaScript. Figma access, pixel parity, and equivalent motion remain unverified.
 
 <!-- customization-contract:start -->
 

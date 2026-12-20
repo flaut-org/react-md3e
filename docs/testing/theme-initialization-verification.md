@@ -1,41 +1,36 @@
-# Theme initialization verification
+# Theme initialization verification, 2026-12-05
 
-Date: 2026-12-05. Implementation worktree: `fix/color-scheme-initialization`, based on `5c3cf21`.
-This is the implementer's evidence, not independent QA or a browser-support expansion.
-The [initial invariant inventory](theme-initialization-invariants.md) was recorded before new tests
-were executed and is preserved. The previously reported Flaut defect and existing code were known.
+The implementer reviewed `fix/color-scheme-initialization` at base `5c3cf21`. The
+[initial inventory](theme-initialization-invariants.md) predates the new checks.
+The implementer already knew about the reported Flaut defect and existing implementation.
+The independent review appears separately below. These results do not expand browser support.
 
 ## Architecture amendments and retained failures
 
-1. **First browser run: four genuine failures.** Saved light on dark OS and saved dark on light OS
-   displayed the OS palette despite a correct native document `color-scheme`; a storage-denied
-   switch and nonce-restricted CSP reproduced the same divergence. The expected color assertions
-   were retained. A viewed initial failure screenshot showed the dark application with native
-   light controls while hydration was blocked.
-2. Inspecting actual production CSS established the cause: Next's CSS compiler lowered
-   `light-dark()` into declarative compatibility variables. The base provider's dual scheme
-   established local OS-driven values, and changing native document style did not update the
-   compiler's selectors. Native `inherit` alone was therefore insufficient.
-3. The initial CSS-free-bootstrap implementation target was revised, not the first-paint oracle:
-   the bootstrap now brings 486 bytes of extracted document-scheme CSS. System declarations moved
-   from the provider base onto its explicit system selector, and document light/dark/system selectors
-   accompany the bootstrap. No private compiler variables are read or written. The native Node
-   graph remains CSS-free under the normal package contract. Documentation explains document
-   ownership and placing generic resets below library rules.
-4. Before testing the final edge, inspection found that the aggregate stylesheet could otherwise
-   opt an application into global document scheme management without rendering the bootstrap.
-   TPI-007 was extended with a scoped ownership regression: document selectors require the script
-   marker's presence. Importing CSS alone remains inert. The original geometry invariant remains
-   covered by TPI-004's before/after rectangles.
+1. Four browser cases failed. A saved light preference on a dark OS and a saved dark preference on
+   a light OS both showed the OS palette despite the correct document `color-scheme`. The same
+   divergence appeared with denied storage and a nonce-restricted Content Security Policy (CSP).
+   The reviewer inspected a failure screenshot with hydration blocked. It showed a dark application
+   with light native controls. The expected colors did not change.
+2. Next.js compiled `light-dark()` into compatibility variables in production CSS. The provider
+   set local values based on the OS. Changing the document's native scheme did not update the
+   compiler's selectors. Native `inherit` alone was insufficient.
+3. The fix changed the CSS-free bootstrap design, not the first-paint requirement. The tested build
+   included 486 bytes of extracted document scheme CSS. System declarations moved to the provider's
+   explicit system selector. The bootstrap loaded document selectors for light, dark, and system.
+   It accessed no private compiler variables. The native Node graph stayed CSS-free. The
+   [theming guide](../theming.md) explains document ownership and reset order.
+4. Code inspection revealed that the aggregate stylesheet alone could opt an application into
+   document scheme management. The TPI-007 regression required the script marker to activate
+   the selectors. Importing CSS alone left the document unchanged. TPI-004 retained the original
+   geometry check with before and after rectangles.
 
-Initial failure artifacts are retained locally under
-`test-results/theme-initialization-initial-failure/`; final runs use
-`test-results/theme-initialization/`. No visual baselines were changed or approved.
+The review saved initial failures in `test-results/theme-initialization-initial-failure/` and final
+runs in `test-results/theme-initialization/`. No visual baselines changed or received approval.
 
-An invalid npm argument forwarding attempt failed before a package compile and was rerun using
-the documented build command. One lint run overlapped package clean/build and reported unresolved
-exports while dist was temporarily absent; sequential lint after the completed build passed.
-Neither incident was counted as verification or suppressed through rule changes.
+One npm invocation failed before compilation because it forwarded arguments incorrectly. A concurrent
+lint run reported missing exports while the build replaced `dist/`. Rerunning the documented build
+and then lint passed. Neither setup failure counted as verification. No lint rules changed.
 
 ## Executed checks
 
@@ -72,74 +67,71 @@ only the example's consumer controls hydrate, not the bootstrap or scope.
 | TPI-006   | PASS   | Escaped closing-script delimiters/HTML-sensitive data, nonce preservation and actual nonce-restricted response CSP while framework hydration is blocked.                                                              |
 | TPI-007   | PASS   | Script is layout-inert; user switching retains geometry. The emitted public stylesheet alone leaves document ownership unchanged; its marker activates/deactivates the document rules.                                |
 
-Images actually opened with vision tooling: the initial failing light-on-dark screenshot, and both
-`saved-light-before-hydration.png` and `saved-dark-before-hydration.png` in their corresponding final
-test directories. They show the correct outer preference, independent contrasting nested scopes,
-and the unhydrated controller placeholder. No unexplained visual anomaly remains in those inspected
-frames. This is not an exhaustive accessibility, physical-touch, RTL, motion or full-catalog audit.
+The reviewer inspected the original light-on-dark failure, `saved-light-before-hydration.png`,
+and `saved-dark-before-hydration.png`. The final images showed the saved outer preference,
+independent contrasting nested scopes, and the controller placeholder before hydration.
+No visual anomaly remained in those frames. The review did not cover all accessibility,
+physical touch, RTL, motion, or catalog scenarios.
 
 ## Review and release limits
 
-Independent QA completed in the separate `theme_independent_qa` agent session: PASS within its
-retained pre-test inventory, with no confirmed defects or unresolved product anomalies. That reviewer
-did not modify source, tests or expected values. Its local report and artifacts are retained under
-`test-results/ui-review/theme-independent-qa/` rather than committed as generated output.
+The separate `theme_independent_qa` review passed within its pre-test inventory. It found no confirmed
+defects or unresolved product anomalies. The reviewer changed no source, tests, or expected values.
+The review saved local evidence in `test-results/ui-review/theme-independent-qa/`.
 
-The independent session exercised 14 production Chromium browser cases (eight focused and six
-existing automatic-CSS cases), 17 Node tests, 15 HTTP tests and 243 boundary assertions. It actually
-viewed first-content native frames and screenshots; tested opposing OS preferences, custom/nested
-scopes, genuinely chunked custom-color streams, nonce/hostile-key controls, denied storage writes,
-normal/reduced geometry, keyboard, emulated touch and compact RTL/resizing; and obtained zero axe
-violations or incomplete checks in both light and dark fixture modes. Two diagnostic HTML-rendering
-setup errors and one apparent image-interpretation anomaly were investigated and retained, not hidden
-as passing checks. Neither required a product change.
+Independent checks included 14 production Chromium cases, 17 Node tests, 15 HTTP tests, and 243
+boundary assertions. The Chromium cases comprised eight focused checks and six automatic CSS checks.
+The reviewer inspected native frames at first paint and screenshots. Tests covered opposing OS
+preferences, custom and nested scopes, chunked custom-color streams, nonces, hostile storage keys,
+and denied writes. They also covered geometry with and without reduced motion, keyboard, emulated
+touch, compact RTL, and resizing. In both light and dark modes, axe reported no violations or
+incomplete checks. The review retained two diagnostic HTML setup errors and one apparent image
+interpretation anomaly. Neither investigation required a product change.
 
-This independent QA is not a human PR approval or visual-baseline signoff. CI, full Webpack,
-Storybook and Vite consumer rebuilds were not rerun for this targeted theme change and remain
-UNVERIFIED here. Other engines, physical devices, assistive technologies, forced colors, arbitrary
-consumer CSS conflicts and unrelated popup-family integrations remain UNVERIFIED. Existing package
-checks do not substitute for those jobs. No Figma parity is claimed. The review follow-up below
-corrects the initial additive/minor changeset classification to flag the source-breaking owner-state
-type. Package version and publication state are deliberately unchanged. Flaut's repository is untouched.
+Independent QA did not approve the PR or visual baselines. CI and full Webpack, Storybook, and Vite
+consumer rebuilds were UNVERIFIED for that review. Other engines, physical devices, assistive technology,
+forced colors, arbitrary consumer CSS conflicts, and unrelated popup integrations were also UNVERIFIED.
+The package checks did not establish Figma parity. The later review corrected the initial minor
+changeset to flag a source-breaking owner state type. The package version, publication state, and
+Flaut repository did not change.
 
-## PR177 review follow-up: nonce diagnostics and callback migration
+## Nonce diagnostics and callback migration in PR #177
 
-Recorded 2026-12-05 after the original verification. The retained original inventory is unchanged;
-new pre-test criteria and failed/passing evidence are under
-`test-results/ui-review/pr177-review-followup/`. This follow-up was verified by the implementing
-agent, not represented as a new independent QA signoff.
+The implementer verified this follow-up on 2026-12-05, without a new independent signoff.
+The original inventory stayed intact. The review saved new criteria and failed and passing runs
+under `test-results/ui-review/pr177-review-followup/`.
 
-The installed React19.3.1 reads a nonce through its DOM property during hydration, but the supported
-minimum [React19.0.0 reads the hidden attribute](https://github.com/facebook/react/blob/v19.0.0/packages/react-dom-bindings/src/client/DOMPropertyOperations.js#L18).
-An isolated React/React DOM19.0 development runtime reproduced a real nonce-only warning under an
-actual CSP response, despite matching server/client props and successful button hydration. The
-original warning, hidden attribute and unchanged nonce property were retained. No repository runtime
-dependency or lockfile was changed to run this minimum-peer check.
+React 19.3.1 read the nonce through its DOM property during hydration. The minimum supported
+[React 19.0.0 read the hidden attribute](https://github.com/facebook/react/blob/v19.0.0/packages/react-dom-bindings/src/client/DOMPropertyOperations.js#L18).
+An isolated development build with React and React DOM 19.0 reproduced a nonce-only warning under
+a CSP response. Server and client props matched, and the button hydrated successfully. The reviewer
+retained the warning, hidden attribute, and unchanged nonce property. No dependency or lockfile changed.
 
-The bootstrap now applies `suppressHydrationWarning` only when its own nonce is nonempty. It does not
-suppress the document, siblings or a non-nonced script's configuration. The unchanged minimum-peer
-harness subsequently passed three cases: matching nonce/CSP without warnings; different non-nonced
-storage key with a real warning; unrelated sibling mismatch with a real warning. These positive
-diagnostic controls prevent treating blanket suppression as the fix.
+The bootstrap applies `suppressHydrationWarning` only when its own nonce is nonempty. It does not
+suppress warnings on the document, siblings, or scripts without a nonce. Three checks passed on
+the same minimum peer version:
 
-Playwright chooses the server React runtime before test imports, independently of the explicitly
-development browser bundle. This reuses the already diagnosed Vite/SSR environment isolation from
-the CSS integration work; fixture compilation cannot silently mix cached development JSX with a
-production server renderer. An explicitly configured NODE_ENV is preserved.
+- Matching nonce and CSP produced no warning.
+- Different storage keys without a nonce produced a warning.
+- An unrelated sibling mismatch produced a warning.
 
-On the pinned runtime, `playwright.theme.config.ts` now runs **11 passing cases**: the original eight
-production no-flash checks and three new development SSR/hydration diagnostic cases. The new checks
-assert actual CSP nonce hiding, a single initialization, hidden script layout and a genuinely hydrated
-button increment. The `nonce-csp-hydrated.png` screenshot was opened with vision tooling; it shows only
-the expected native Count1 button, not a rendered bootstrap. No visual baselines were created or updated.
+Playwright selects the server React runtime before test imports and preserves an explicit `NODE_ENV`.
+The browser bundle uses development mode separately. This prevents Vite fixture compilation from
+mixing cached development JSX with a production server renderer.
 
-Package/production Next builds, **490 unit tests**, **15 HTTP checks**, lint, full types (including
-NodeNext/Bundler consumers), formatting, package boundaries and UI-contract checks passed locally.
-Original fixture path and exact-optional-prop diagnostic setup failures were corrected without
-loosening acceptance criteria. Fresh full CI is recorded on the PR; unrelated visual/browser/device
-limits from the original report are not reclassified as newly tested by this small follow-up.
+On the pinned runtime, [the theme configuration](../../playwright.theme.config.ts) passed the eight
+original production checks and three development hydration checks. The latter checked nonce hiding,
+a single initialization, invisible script layout, and an increment after button hydration. The reviewer
+inspected `nonce-csp-hydrated.png`. Only the expected native counter button was visible.
+No visual baselines were created or updated.
 
-`ThemeProviderOwnerState.colorScheme` intentionally remains the honest four-valued scope type.
+Local checks passed for package and production Next.js builds, 490 unit tests, 15 HTTP checks,
+lint, types, formatting, package boundaries, and UI contracts. Type checks included NodeNext and
+Bundler consumers. The reviewer corrected the fixture path and exact optional property setup
+without relaxing acceptance criteria. [PR #177](https://github.com/flaut-org/react-md3e/pull/177)
+records the later CI run. It does not change the original visual, browser, or device limits.
+
+`ThemeProviderOwnerState.colorScheme` accepts four scope values.
 There is no callback compatibility shim or mapping of `inherit` to `system`. The changeset flags the
 source break, and [the migration](../theming.md#alpha-migration-callback-scheme-types) explains changing
 local/helper annotations to `ColorSchemeScope` or explicitly narrowing before persistence. Public type

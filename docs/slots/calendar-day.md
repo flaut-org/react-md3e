@@ -1,8 +1,7 @@
 # CalendarDay slots
 
-Implemented 2026-12-03. CalendarDay retains its Base UI Button, existing client boundary, compiled
-calendar styles and default button markup. Its only visual part is the interactive date root;
-the day number or consumer children stay directly inside that root.
+The only slot is the interactive `root`. It renders a Base UI button with the day number or supplied children
+as its direct content. The button retains its client boundary and extracted Calendar styles.
 
 | Slot   | Default native target | Contract                                                            |
 | ------ | --------------------- | ------------------------------------------------------------------- |
@@ -40,7 +39,7 @@ The date identity, selected/today/outside/range/preview data markers and `type="
 Native root decorations cannot enable a semantically disabled day; they may disable an additional
 day. Use Calendar validation predicates for availability so keyboard searches also skip that date.
 The default 48px hit target, 40px circle/range bands, keyboard focus styling and range geometry are
-unchanged. Browser appearance and geometry still require the aggregate QA described below.
+unchanged.
 
 ## Calendar integration and forwarding wrappers
 
@@ -113,7 +112,7 @@ Temporal dates or semantic day flags as HTML attributes.
 
 ## Sources and compatibility limits
 
-Official sources accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI X PickerDay API](https://mui.com/x/api/date-pickers/picker-day/), v9.18.0 at access:
   current name and day-button semantic API. It has no separate documented slots table; CalendarDay's
@@ -122,7 +121,7 @@ Official sources accessed 2026-12-03:
   [versioned source](https://github.com/mui/mui-x/blob/v8.29.2/packages/x-date-pickers/src/PickersDay/PickersDay.tsx):
   root button, day content and ref/event forwarding reference. The unversioned former API and the
   current API's [v9.18.1 source link](https://github.com/mui/mui-x/blob/v9.18.1/packages/x-date-pickers/src/PickerDay/PickerDay.tsx)
-  were inaccessible in this session; current-source inspection remains UNVERIFIED.
+  were inaccessible during the review; current-source inspection remains UNVERIFIED.
 - [Official Android date-picker guidance](https://developer.android.com/develop/ui/compose/components/datepickers)
   and [APG date-grid keyboard example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/):
   date-selection purpose and applicable inline grid behavior. Exact AndroidX token revisions and
@@ -131,15 +130,7 @@ Official sources accessed 2026-12-03:
 No MUI implementation was copied. Native top-level inheritance, MUI adapters/context, `sx`,
 `.Mui*` classes, ButtonBase/TouchRipple APIs, MD2 geometry and arbitrary internal DOM compatibility
 are not promised. Calendar owns validation, roving focus, localization, outside-day placeholders
-and range state. This change adds neither a second grid implementation nor a styling runtime.
-
-The dated initial inventory and focused evidence are under
-`test-results/ui-review/all-slots-2026-12-02/calendar-day/`. Scoped source type and SSR/runtime checks
-cover the own-prop boundary, root callbacks, semantic markers, registered replacements, native ref/
-handler composition and Calendar day integration. CSS stubs in source SSR cannot verify extraction
-or appearance. Parent integration owns built-package checks, real-browser keyboard/touch, hydration,
-viewed images, geometry, normal/reduced motion and independent QA. Unexecuted checks and Figma parity
-remain **UNVERIFIED**.
+and range state.
 
 <!-- customization-contract:start -->
 
@@ -198,5 +189,5 @@ size remains 100% of its column/containing block, as before. For standalone use,
 owns inline sizing. `indicatorShape` changes the Day circles only, not parent range-end geometry.
 Use ordinary slot `className` for local overrides; no generated hash, repeated class or important
 declaration is needed. Existing keyboard, refs, event order, ARIA, RTL and reduced-motion behavior
-remain unchanged. Browser/visual evidence is recorded separately; source checks do not establish it.
+remain unchanged.
 <!-- customization-contract:end -->

@@ -1,12 +1,5 @@
 # NavigationDrawer slots
 
-Reviewed 2026-12-03 against the official [MUI Drawer API](https://mui.com/material-ui/api/drawer/),
-its accessible [versioned v9.6.0 source](https://raw.githubusercontent.com/mui/material-ui/v9.6.0/packages/mui-material/src/Drawer/Drawer.js),
-the [component structure guide](https://mui.com/material-ui/customization/overriding-component-structure/)
-and [Base UI Drawer](https://base-ui.com/react/components/drawer), installed 1.9.0. No MUI
-implementation source was copied. Existing MD3 dimensions, motion and platform adaptations remain
-documented in [Navigation](../components/navigation.md).
-
 | Slot     | Default | Native target                                                                |
 | -------- | ------- | ---------------------------------------------------------------------------- |
 | root     | nav     | Actual named navigation landmark in standard and modal variants.             |
@@ -88,18 +81,14 @@ handlers and component references. Across RSC/client boundaries use serializable
 or appropriate client forwarding adapters; ordinary server functions are not interchangeable
 with serializable client component references.
 
-## Verification boundaries
+## Sources and adaptations
 
-The initial dated inventory and scoped results are recorded under
-`test-results/ui-review/all-slots-2026-12-02/navigation-drawer/`. Source strict consumer types and
-eight SSR/native-adapter probes cover own/native separation, default and replaced native anatomy,
-required naming, callback cardinality/defaults, modal option/direction transport, actual Base UI
-strict Button trigger composition, ref cleanup transport and shared Bar/Rail selection integration.
-The runtime uses class-string stubs and cannot establish actual CSS extraction or browser geometry.
-Manual ref calls demonstrate transport/cleanup, not actual DOM attachment. Parent integration owns
-full package exports/declarations, CSS extraction, Next RSC/hydration, real input/focus/touch,
-responsive/RTL geometry, normal/reduced intermediate native-frame motion and viewed browser images.
-Those checks, independent QA, exact Figma parity and unexecuted engines remain UNVERIFIED here.
+The 2026-12-03 review covered the official [MUI Drawer API](https://mui.com/material-ui/api/drawer/),
+its accessible [versioned v9.6.0 source](https://raw.githubusercontent.com/mui/material-ui/v9.6.0/packages/mui-material/src/Drawer/Drawer.js),
+the [component structure guide](https://mui.com/material-ui/customization/overriding-component-structure/)
+and [Base UI Drawer](https://base-ui.com/react/components/drawer), version 1.9.0. No MUI
+implementation source was copied. Existing MD3 dimensions, motion and platform adaptations remain
+documented in [Navigation](../components/navigation.md).
 
 <!-- customization-contract:start -->
 
@@ -168,6 +157,6 @@ typography remain effective. Native Item classes select structural parts; the ex
 inner clipping span remains private. Forced colors retains Canvas/CanvasText and removes paper
 shadows. Reduced motion, logical-start RTL, native focus/dismissal/swipe and selection stay unchanged.
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
+Use root tokens for shared values and `slotProps` classes for local overrides.
+State attributes are not public styling selectors.
 <!-- customization-contract:end -->

@@ -1,13 +1,5 @@
 # AppBar slots
 
-Reviewed 2026-12-03 against the official [MUI AppBar API](https://mui.com/material-ui/api/app-bar/)
-(current page v9.6.0) and [MUI structure guidance](https://mui.com/material-ui/customization/overriding-component-structure/).
-MUI AppBar documents its root styling rule but no formal slots table. `root` follows the shared
-structural convention; four existing content wrappers below are explicit MD3 extensions. No MUI
-implementation was copied. The API's linked [versioned source](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/AppBar/AppBar.js)
-and corresponding declaration URL were attempted but unavailable through the browsing tool; source
-inspection is not claimed. Existing MD3/AndroidX references remain in [AppBar](../components/app-bar.md).
-
 | Slot             | Default  | Target                                                                         |
 | ---------------- | -------- | ------------------------------------------------------------------------------ |
 | `root`           | `header` | Actual app-bar surface, native attributes, class/style, generic events and ref |
@@ -66,11 +58,15 @@ No runtime styling, theme provider, MUI palette mapping, MD2 aliases, Paper API,
 slot is introduced. Replacement components can intentionally alter styling and must maintain the
 layout/forwarding they need; identical MUI DOM is not promised.
 
-Focused source type checks and five SSR/composition tests are recorded in
-`test-results/ui-review/all-slots-2026-12-02/app-bar/`. Source smoke uses class-name stubs solely to
-verify rendering/composition; it does not establish CSS extraction or visual correctness. Final
-built package/RSC/hydration, browser input, responsive/RTL geometry, normal/reduced scroll motion,
-viewed images and independent QA remain UNVERIFIED until parent integration.
+## Sources and adaptations
+
+The 2026-12-03 review covered the official [MUI AppBar API](https://mui.com/material-ui/api/app-bar/)
+(current page v9.6.0) and [MUI structure guidance](https://mui.com/material-ui/customization/overriding-component-structure/).
+MUI AppBar documents its root styling rule but no formal slots table. `root` follows the shared
+structural convention; four existing content wrappers below are explicit MD3 extensions. No MUI
+implementation was copied. The API's linked [versioned source](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/AppBar/AppBar.js)
+and corresponding declaration URL were attempted but unavailable during the review; source
+inspection is not claimed. Existing MD3/AndroidX references remain in [AppBar](../components/app-bar.md).
 
 <!-- customization-contract:start -->
 
@@ -128,7 +124,7 @@ scroll positioning as well as the header. Portaled Search content does not inher
 AppBar adjusts only the persistent Search field, not the results view.
 
 Variant-specific heights fall back to the general `containerHeight` and then the exact per-variant
-default. Subtitle-specific heights additionally fall back to the corresponding non-subtitle variant
+default. Subtitle-specific heights also fall back to the corresponding non-subtitle variant
 height. General typography applies to both expanded and compact labels; each property otherwise
 uses the original role for its variant, including during scroll interpolation. Dimensions need CSS
 units; weights and `zIndex` are unitless. Token overrides do not manufacture new scroll observations.
@@ -188,7 +184,4 @@ state subscription or observer is introduced.
 }
 ```
 
-Default geometry, reduced-motion/forced-colors/RTL behavior and theme-color synchronization must
-remain unchanged. Focused source tests cannot establish extracted CSS, browser geometry, real refs,
-RSC bundling or visual correctness; the parent integration run owns those checks.
 <!-- customization-contract:end -->

@@ -1,12 +1,5 @@
 # NavigationRail slots
 
-Sources reviewed 2026-12-03: [Material UI Drawer API](https://mui.com/material-ui/api/drawer/),
-[BottomNavigation API](https://mui.com/material-ui/api/bottom-navigation/) and
-[overriding component structure](https://mui.com/material-ui/customization/overriding-component-structure/)
-(the pages identify Material UI v9.6.0), plus the installed Base UI 1.9.0 Drawer API/types.
-The component follows the existing [MD3 navigation design](../components/navigation.md) and
-[motion contract](../motion.md). No Material UI source was copied.
-
 Material UI has no NavigationRail counterpart. Drawer supplies applicable `paper`/`backdrop` names;
 BottomNavigation supplies selection conventions. `root` remains this library's actual named
 navigation landmark in both variants. MUI Drawer's temporary root is a Modal and its docked root
@@ -33,7 +26,7 @@ exit retention when their rendered native elements are replaced. Strict own-only
 registered library components receive injected handlers/ref/ARIA in their native slot.
 
 Own props are children, header, footer, value, defaultValue, onChange, variant, appearance, expanded,
-hideWhenCollapsed, alignment, indicator, slots and slotProps. Modal mode additionally keeps open,
+hideWhenCollapsed, alignment, indicator, slots and slotProps. Modal mode also keeps open,
 defaultOpen, trigger, onOpenChange, onOpenChangeComplete, onClose, keepMounted, disableEscapeKeyDown,
 disableSwipe, container, initialFocus and finalFocus. Native id/dir/className/style/ref/ARIA/data
 attributes and generic events move to the exact slot. No whole native prop interface is inherited.
@@ -72,10 +65,14 @@ Static objects and component/callback references follow React's normal serializa
 Standard Rail remains server-compatible; its existing client selection boundary and modal adapter
 are retained. No wrapper, extracted-CSS/motion changes, styling runtime or dependency is added.
 
-Focused source types, SSR and ref/handler/trigger/owner-state/direction checks establish the source
-slot contract. Actual browser geometry/images, intermediate normal/reduced motion, keyboard/touch,
-selection/open/focus lifecycles, CSS extraction, production Next hydration/RSC distribution and
-independent QA are aggregate parent checks, not claims established by source SSR.
+## Sources and adaptations
+
+The 2026-12-03 review covered [Material UI Drawer API](https://mui.com/material-ui/api/drawer/),
+[BottomNavigation API](https://mui.com/material-ui/api/bottom-navigation/) and
+[overriding component structure](https://mui.com/material-ui/customization/overriding-component-structure/)
+(the pages identify Material UI v9.6.0), plus the Base UI 1.9.0 Drawer API/types.
+The component follows the existing [MD3 navigation design](../components/navigation.md) and
+[motion contract](../motion.md). No Material UI source was copied.
 
 <!-- customization-contract:start -->
 
@@ -153,6 +150,6 @@ keeps the owned inner clipping span private. Forced colors retains Canvas/Canvas
 decorative paper/FAB shadows. Reduced motion, logical RTL reveal, expansion phases, selection and
 modal focus/dismissal remain unchanged.
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
+Use root tokens for shared values and `slotProps` classes for local overrides.
+State attributes are not public styling selectors.
 <!-- customization-contract:end -->

@@ -1,32 +1,28 @@
 # 0004: Base UI Button, ripple, and typed object styles
 
-Status: accepted, 2026-11-15. Amends 0002 and 0003 at the user's request.
-The source import spelling decision below is superseded by
-[0005](0005-extensionless-source-imports.md).
+Accepted 2026-11-15. Amends [ADR 0002](0002-styling-engine.md) and [ADR 0003](0003-theme-and-button.md).
+[ADR 0005](0005-extensionless-source-imports.md) supersedes the original use of relative `.js` extensions in source.
 
 ## Decisions
 
-- Compose Base UI Button rather than maintaining a parallel native-only behavior implementation. Its
-  hooks and the pointer/keyboard ripple justify a client Button entry point. Keep the package root,
-  ThemeProvider, and all style modules free of client directives.
-- Preserve native button public props, ref forwarding, form behavior, and controlled selection.
-  Support both decorative startIcon and endIcon in logical DOM order.
-- Author every component/theme/ripple rule as a checked object using csstype-based StyleObject.
-  Linaria tags mark whole objects for build-time extraction; do not write rules in CSS strings. No
-  styled runtime or custom compiler is introduced.
-- Implement press ripple as private interaction code plus static CSS keyframes/transitions.
-  JavaScript computes geometry and manages transient ink nodes/timers, never stylesheet rules.
-  Support mouse, touch delay/cancel, keyboard, assistive click, cleanup, and disableRipple. Reduced
-  motion and forced colors retain static focus/state feedback.
-- Keep relative .js source specifiers for emitted ESM. Vite already compiles the corresponding
-  TypeScript on demand; ordinary npm consumers receive compiled JS, declarations, and CSS.
+- Compose Base UI Button instead of maintaining separate native behavior. Its hooks and press ripple
+  require a client entry for Button. Keep the root, ThemeProvider, and style modules server-compatible.
+- Preserve native button behavior, ref forwarding, form submission, and controlled selection.
+  Render decorative `startIcon` and `endIcon` in logical DOM order. See [Button slots](../slots/button.md)
+  for the current placement of native props.
+- Check component, theme, and ripple style objects with `satisfies StyleObject`.
+  Use Linaria tags to mark whole objects for extraction, not to write CSS strings.
+- Use a private controller for ripple geometry, temporary ink nodes, and timers.
+  Keep keyframes and transitions in static CSS. Support mouse input, delayed and cancelled touches,
+  keyboard and assistive activation, cleanup, and `disableRipple`.
+  Preserve static focus and state feedback under reduced motion and forced colors.
 
 ## Verification
 
-Production Next and Storybook exercise SSR, RSC imports and streaming, Base UI interaction, icon
-order in RTL, pointer-origin growth, keyboard centering, touch cancellation, and animation opt-out.
-Type examples reject misspelled CSS properties and invalid modeled values, including nested rules.
-Package inspection verifies preserved client directives, server-only theme imports, and absence of
-style/color generation runtimes in the UI graph. Bare Node's react-server condition does not
-implement client references, so it is used only for truly server-compatible modules; Next verifies
-mixed root exports.
+Production Next.js and Storybook checks cover server rendering, streaming, Base UI interaction,
+icon order in RTL, pointer-origin growth, centered keyboard feedback, touch cancellation, and ripple opt-out.
+Type tests reject misspelled CSS properties and invalid modeled values, including nested rules.
+
+Package inspection checks client directives and keeps theme and style generation out of UI imports.
+Native Node.js with `react-server` does not implement client references. Use it for server-compatible
+modules and Next.js for mixed root exports.

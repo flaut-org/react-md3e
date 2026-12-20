@@ -1,11 +1,10 @@
 # LoadingIndicator
 
-See the [slot contract](../slots/loading-indicator.md) for root/rotor/shape replacements,
-owner-state callbacks and the required nested accessible-name contract.
+Use `LoadingIndicator` for short operations, typically under five seconds. Without a numeric
+`value`, it cycles through seven shapes. With a value, it morphs from a circle into a soft burst.
 
-An MD3 Expressive indicator for short operations, typically under five seconds. The indeterminate
-form cycles through seven official silhouettes: softBurst, cookie9Sided, pentagon, pill, sunny,
-cookie4Sided and oval. A numeric value selects the determinate circle-to-soft-burst morph.
+Give the indicator an accessible name or mark it as decorative through `slotProps.root`.
+See [LoadingIndicator slots](../slots/loading-indicator.md) for the root, rotor, and shape.
 
 ```tsx
 import { LoadingIndicator } from '@flaut-travel/react-md3e';
@@ -42,24 +41,26 @@ hooks or client directive and works in RSC and streamed Suspense fallbacks befor
 
 ## Props
 
-| Prop      | Values/default                                  | Meaning                                                                                |
-| --------- | ----------------------------------------------- | -------------------------------------------------------------------------------------- |
-| variant   | uncontained (default), contained                | Optional primaryContainer surface and onPrimaryContainer ink                           |
-| value     | number, null/undefined (default)                | Numeric values are determinate; absent/null runs the seven-shape loop                  |
-| min / max | 0 / 100                                         | Finite range; max must be greater than min                                             |
-| size      | CSS width, default 48px                         | Scales the 48px frame and nominal 38px rotor proportionally                            |
-| color     | primary (default), secondary, tertiary, inherit | Theme role or inherited ink; contained secondary/tertiary use matching container pairs |
+| Prop         | Values/default                                  | Meaning                                                                                |
+| ------------ | ----------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `variant`    | uncontained (default), contained                | Optional primaryContainer surface and onPrimaryContainer ink                           |
+| `value`      | number, null/undefined (default)                | Numeric values are determinate; absent/null runs the seven-shape loop                  |
+| `min`, `max` | 0 / 100                                         | Finite range; max must be greater than min                                             |
+| `size`       | CSS width, default 48px                         | Scales the 48px frame and nominal 38px rotor proportionally                            |
+| `color`      | primary (default), secondary, tertiary, inherit | Theme role or inherited ink; contained secondary/tertiary use matching container pairs |
 
 Finite values are clamped to the range. NaN, infinities, invalid ranges and overflowing ranges are
 rejected. `ref`, `className`, `style`, DOM attributes and events belong in `slotProps.root` and
 forward to the root span. A numeric
 value changes the actual morph and its accessible value; it does not imply measured time remaining.
 
-Provide `aria-label` or `aria-labelledby` in `slotProps.root`. Use `slotProps={{ root: { 'aria-hidden': true } }}` for a decorative indicator whose
-surrounding control/region already announces loading. The type contract requires one of these.
-The root uses progressbar semantics; indeterminate mode omits aria-valuenow. No live region is
-created, so frequent updates do not produce duplicate announcements. Manage aria-busy on the
-application's loading region where appropriate.
+Set `aria-label` or `aria-labelledby` in `slotProps.root`. If a surrounding control or region
+already announces loading, use `slotProps={{ root: { 'aria-hidden': true } }}` instead.
+TypeScript requires one of these choices.
+
+The root has `role="progressbar"`. Indeterminate mode omits `aria-valuenow`. The indicator
+does not create a live region, so frequent updates do not trigger duplicate announcements.
+Set `aria-busy` on the loading region when appropriate.
 
 These passive indicators use direct native ARIA semantics rather than Base UI Progress's client
 context for compound Label/Value parts. There is no input, focus, keyboard or dismissal behavior to
@@ -67,9 +68,11 @@ delegate. This preserves the library's RSC/no-hydration contract for passive loa
 
 ## Theme and motion
 
-Color roles and shape corners inherit from ThemeProvider. Component overrides are
-`--md-loading-indicator-size`, `--md-loading-indicator-color`, and
-`--md-loading-indicator-container-color`. Inline size/style props take precedence over defaults.
+Color roles and corners inherit from the nearest theme. Use `loadingIndicatorTokens.size`,
+`loadingIndicatorTokens.color`, `loadingIndicatorTokens.containerColor`, and
+`loadingIndicatorTokens.borderRadius` to customize them. The older `--md-loading-indicator-size`,
+`--md-loading-indicator-color`, and `--md-loading-indicator-container-color` properties remain CSS
+fallbacks. The `size` prop and inline dimensions on `slotProps.root.style` override CSS sizing.
 
 The indeterminate choreography is calibrated against the supplied screen recording and the m3e
 reference. It combines a constant outer turn with a monotonic inner winding and contour morph.
@@ -106,7 +109,7 @@ Reduced motion freezes the indeterminate loop and rotation while retaining a vis
 Determinate progress remains accurate through its original paused timeline with no running motion. Forced
 colors use system colors and a contained boundary. The component is never focusable by default.
 
-A Button can opt into this indicator through its existing loadingIndicator prop:
+To show the indicator in a Button, pass it to `loadingIndicator`:
 
 ```tsx
 <Button
@@ -150,7 +153,8 @@ controlled updates, theme inheritance, reduced motion, forced colors and CSS/run
 The supplied 604x364 recording (5.508s) was decoded at 60 sample positions per second, retaining
 actual frame timestamps. Radial contour harmonics measured rotation on cookie4Sided, oval and pill;
 the reference curve fit has approximately 0.05–0.14deg RMS error on these intervals. The colocated
-`tests/loading-motion.reference.json` contains numerical measurements only, without the video.
+The [loading motion reference](../../packages/react-md3e/src/components/loading-indicator/tests/loading-motion.reference.json)
+contains numerical measurements, not the video.
 Browser regressions check measured relative angles, dense forward-only winding through two full
 loops, resistance to overshooting theme overrides, and rendered contour profiles at sixteen video
 phases. Profile values encode half-pixel radii around the recorded center every two degrees;

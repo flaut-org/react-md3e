@@ -1,15 +1,5 @@
 # DialogContentText slots
 
-Reviewed 2026-12-03 against the official
-[MUI DialogContentText API](https://mui.com/material-ui/api/dialog-content-text/) (v9.6.0),
-[MUI structural slot guidance](https://mui.com/material-ui/customization/overriding-component-structure/)
-and [Base UI Dialog Description](https://base-ui.com/react/components/dialog#description).
-MUI names its root rule and forwards its root ref; this component applies the shared root-slot
-convention to the existing paragraph. The API-linked
-[exact v9.6.0 implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/DialogContentText/DialogContentText.js)
-was requested but inaccessible, so implementation-source inspection remains UNVERIFIED. No MUI
-source was copied.
-
 | Slot   | Default | Purpose                                                                                 |
 | ------ | ------- | --------------------------------------------------------------------------------------- |
 | `root` | `p`     | Actual Base UI description paragraph, compiled text class, native attributes/events/ref |
@@ -52,20 +42,27 @@ style runtime, provider, new motion or wrapper element.
 
 MUI's inherited Typography properties, `sx`, `classes`, theme overrides and `.Mui*` selectors are
 outside this existing MD3 short-description API. The [Dialog design document](../components/dialog.md)
-retains MD3/AndroidX appearance sources; this task does not establish fresh Figma or visual parity.
+lists the MD3 and AndroidX appearance sources. Figma parity remains unverified.
 
-Focused source type/SSR/composition checks and the dated pre-test inventory are recorded under
-`test-results/ui-review/all-slots-2026-12-02/dialog-content-text/`. Fresh CSS extraction, real DOM ref
-lifecycle, live dialog accessibility, images, parent motion, hydration, production module boundaries
-and independent QA remain parent integration checks and are UNVERIFIED in this component task.
+## Sources and adaptations
+
+The 2026-12-03 review covered the official
+[MUI DialogContentText API](https://mui.com/material-ui/api/dialog-content-text/) (v9.6.0),
+[MUI structural slot guidance](https://mui.com/material-ui/customization/overriding-component-structure/)
+and [Base UI Dialog Description](https://base-ui.com/react/components/dialog#description).
+MUI names its root rule and forwards its root ref; this component applies the shared root-slot
+convention to the existing paragraph. The API-linked
+[exact v9.6.0 implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/DialogContentText/DialogContentText.js)
+was requested but inaccessible, so implementation-source inspection remains UNVERIFIED. No MUI
+source was copied.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, physical DOM inheritance
-and ordinary application-class overrides. Contract updated before implementation on 2026-12-05;
-the official MUI root-class and Base UI Description/render contracts above were rechecked that day.
+and ordinary application-class overrides. The 2026-12-05 review also checked the MUI root class
+and the Base UI Description render contract.
 Import `dialogContentTextClasses`, `DialogContentTextClassKey`, `dialogContentTextTokens` and
 `DialogContentTextTokenKey` from `@flaut-travel/react-md3e/dialog` or the package root.
 
@@ -108,8 +105,4 @@ DialogContent's separate typography/color controls. There is no fullscreen-speci
 </DialogContentText>
 ```
 
-Scoped source/type evidence and the pre-test inventory are in
-`test-results/ui-review/css-customization/dialog-content-text/`. Fresh compiled token consumption,
-layer/no-shadow checks, live ARIA association, browser images, hydration/RSC and independent QA are
-parent integration checks, not established by source types or static rendering.
 <!-- customization-contract:end -->

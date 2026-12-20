@@ -1,32 +1,6 @@
 # LoadingIndicator slots
 
-Accessed 2026-12-03. The nearest Material UI counterpart is CircularProgress, rather than a direct
-counterpart to MD3 Expressive LoadingIndicator. The current official documentation identifies
-Material UI **v9.6.0**.
-
-## References and adaptation
-
-- [MUI component structure](https://mui.com/material-ui/customization/overriding-component-structure/):
-  semantic root/interior replacements, native slot props and `ownerState` callbacks. This component
-  follows those conventions and retains the shared class/style/event/ref composition rules.
-- [MUI CircularProgress API](https://mui.com/material-ui/api/circular-progress/) and its linked
-  [v9.6.0 source](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/CircularProgress/CircularProgress.js):
-  the root owns progressbar semantics, naming and the progress range. Its SVG/circle/optional track
-  anatomy is different from the existing CSS-contour LoadingIndicator. Those names are not invented
-  as inert slots here. The referenced CircularProgress version does not itself expose a `slots` or
-  `slotProps` prop in its API/source; the general MUI structure contract supplies that convention.
-- [MUI Progress guidance](https://mui.com/material-ui/react-progress/): CSS loading presentation
-  should operate before JavaScript loads. Our passive component remains hookless/server-compatible.
-- [LoadingIndicator design](../components/loading-indicator.md) and [motion contract](../motion.md):
-  MD3 contained/uncontained appearance, the existing pinned AndroidX silhouettes and fixed
-  video-calibrated m3e choreography. No MUI implementation code is copied for this migration.
-
-Google's [MD3 overview](https://m3.material.io/components/loading-indicator/overview) required
-JavaScript in the web tool, and the linked Android guidance was unavailable. The existing pinned
-source/adaptation record in the component design document remains authoritative for this web
-implementation. No new Figma inspection or visual-conformance claim is made.
-
-## Actual parts
+## Slot targets
 
 | Slot    | Default | Native props target | Responsibility                                                                           |
 | ------- | ------- | ------------------- | ---------------------------------------------------------------------------------------- |
@@ -42,15 +16,12 @@ same shared native-slot bridge as other components.
 
 `LoadingIndicatorProps` explicitly contains `variant`, `color`, `size`, `value`, `min`, `max`, `slots`
 and `slotProps`. Generic DOM attributes, ARIA, events, classes, styles and refs belong to the selected
-native slot. This intentionally differs from MUI's top-level native forwarding, per the user's
-own-prop-only contract.
+native slot. Unlike MUI, LoadingIndicator does not forward native props from the top level.
 
 `slotProps.root` is required and must provide `aria-label`, `aria-labelledby`, or `aria-hidden: true`.
-This preserves the previous compile-time named-or-decorative requirement while moving native ARIA
-to its correct part. A root callback must return the same naming contract. Progressbar role and
-min/max/current values remain component-owned; indeterminate mode omits `aria-valuenow`. Structural
-data attributes, hidden rotor semantics and component-owned children remain protected at runtime.
-No live region, keyboard behavior or new focus target is introduced.
+A root callback must return the same naming attributes. The component sets the progressbar role and range.
+Indeterminate progress omits `aria-valuenow`. The rotor stays hidden from assistive technology.
+The component does not introduce a live region or a focus target.
 
 ```tsx
 <LoadingIndicator
@@ -62,7 +33,11 @@ No live region, keyboard behavior or new focus target is introduced.
     shape: (state) => ({ 'data-current-value': state.value }),
   }}
 />
+```
 
+For a decorative indicator next to a visible label, hide the indicator from assistive technology:
+
+```tsx
 <LoadingIndicator size={20} color="inherit" slotProps={{ root: { 'aria-hidden': true } }} />
 ```
 
@@ -76,33 +51,43 @@ never the instantaneous animation playhead. It adds no hooks, browser observers 
 when a custom replacement is selected, following the general MUI typing limitation. Consumer
 geometry/motion overrides are deliberate customization and do not establish default visual parity.
 
-## Preserved motion and verification
+## Motion
 
-Build-time geometry and choreography remain unchanged: nominal 48/38 frame/carrier, 0.842 inset,
-4666ms outer/inner cycles, unequal seven-shape intervals, monotonic inner winding, determinate paused
-timeline and reduced-motion freezing. CSS customization below adds semantic selectors and inherited
-design controls, retaining forced-color system colors. The slot helpers add no DOM wrapper or client
-boundary.
+At the default size, a 48px frame contains a 38px carrier. The animated shape uses `scale(0.842)`. The inner and outer cycles last 4666ms.
+The seven shape intervals have unequal durations, and the inner rotation moves in one direction.
+Determinate progress pauses the timeline. Reduced motion freezes the animation.
+See [LoadingIndicator](../components/loading-indicator.md) for the reference motion.
 
-The colocated source-type test verifies own-only props, native span refs, all slots, callback state
-and required accessible naming. Seven source SSR/runtime tests verify nesting, range/clamping,
-class/style composition, protected semantics/content, callbacks, forwarding replacements, native
-event/ref cleanup, registered native-slot composition and stable classes across every color/variant
-and indeterminate/determinate boundary. These use temporary Vite modules with
-stubbed style exports and do not validate compiled CSS or real browser lifecycle.
+## References and adaptations
 
-The dated initial invariant inventory and evidence limits are recorded under
-`test-results/ui-review/all-slots-2026-12-02/loading-indicator/`. Real browser geometry, viewed
-images, native intermediate motion frames in normal/reduced motion, independent QA, full package
-build/export checks and Next streaming integration remain **UNVERIFIED** by this component worker
-and are handed to parent integration. No visual baselines were generated or approved.
+Material UI v9.6.0 has no direct equivalent to LoadingIndicator. The 2026-12-03 review compared it with CircularProgress:
+
+- [MUI component structure](https://mui.com/material-ui/customization/overriding-component-structure/):
+  semantic root/interior replacements, native slot props and `ownerState` callbacks. This component
+  follows those conventions and retains the shared class/style/event/ref composition rules.
+- [MUI CircularProgress API](https://mui.com/material-ui/api/circular-progress/) and its linked
+  [v9.6.0 source](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/CircularProgress/CircularProgress.js):
+  the root owns progressbar semantics, naming and the progress range. Its SVG/circle/optional track
+  anatomy is different from the existing CSS-contour LoadingIndicator. Those names are not invented
+  as inert slots here. The referenced CircularProgress version does not itself expose a `slots` or
+  `slotProps` prop in its API/source; the general MUI structure contract supplies that convention.
+- [MUI Progress guidance](https://mui.com/material-ui/react-progress/): CSS loading presentation
+  should operate before JavaScript loads. Our passive component remains hookless/server-compatible.
+- [LoadingIndicator design](../components/loading-indicator.md) and [motion contract](../motion.md):
+  MD3 contained/uncontained appearance, the existing pinned AndroidX silhouettes and fixed
+  video-calibrated m3e choreography. No MUI implementation code was copied.
+
+Google's [MD3 overview](https://m3.material.io/components/loading-indicator/overview) required
+JavaScript in the web tool, and the linked Android guidance was unavailable. The existing pinned
+source/adaptation record in the component design document remains authoritative for this web
+implementation. No new Figma inspection or visual-conformance claim is made.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. Updated **2026-12-05 before CSS changes**. Import the plain
+tokens and stable semantic classes. Import the plain
 readonly `loadingIndicatorClasses` / `LoadingIndicatorClassKey` and `loadingIndicatorTokens` /
 `LoadingIndicatorTokenKey` from the component's public entry or the package root.
 
@@ -150,8 +135,5 @@ intentionally retains system Canvas/CanvasText and the contained border instead 
 
 The fixed 4666ms carrier/morph timing, monotonic angles, unequal phases, 0.842 inset, build-only
 geometry, paused determinate timeline and reduced-motion freeze are not public design tokens.
-No per-phase/sample or overshooting spring controls are exposed. The dated CSS-specific initial
-invariants and scoped source evidence live under
-`test-results/ui-review/css-customization/loading-indicator/`; compiled CSS, actual browser motion,
-viewed frames, layer ordering and independent QA remain parent-integration verification.
+The component does not expose tokens for individual phases, samples, or spring overshoot.
 <!-- customization-contract:end -->

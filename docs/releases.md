@@ -1,238 +1,153 @@
-# Releases: where to run each step
+# Release react-md3e
 
-The npm package is `@flaut-travel/react-md3e`. Its GitHub repository is
-`flaut-org/react-md3e`: the npm organization and GitHub owner deliberately differ.
-Only packages/react-md3e is published; the root and Next fixture remain private.
+The [Release workflow](../.github/workflows/release.yml) publishes only
+[`@flaut-travel/react-md3e`](../packages/react-md3e/package.json) to npmjs.org. The GitHub owner is
+`flaut-org`, not the npm organization `flaut-travel`. The root workspace and Next.js fixture are private.
 
-**Publishing from a developer's computer is not required.** The recommended flow prepares versions
-and publishes releases through GitHub Actions. Maintainers review/merge PRs in GitHub. The package
-already exists following the initial alpha.1 bootstrap; subsequent publications use npm Trusted
-Publishing (OIDC) exclusively. The only package registry is npmjs.org. GitHub Releases and canonical
-Git tags remain part of release bookkeeping.
+Use GitHub Actions for versioning and publication. Run the local commands below from the repository root
+with the [pinned Node.js version](../.tool-versions). Use [the repository wrappers](../scripts/release.mjs)
+instead of raw Changesets version or publish commands. The wrappers synchronize the fixture dependency,
+lockfile, release notes, and npm channel.
 
-## Execution locations
+## Release a package change
 
-| Action                                                    | Where                           | Workflow/command                                                                 |
-| --------------------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------- |
-| Install dependencies, develop, test changes               | Local terminal, repository root | `asdf install`, `asdf exec npm ci`, `asdf exec npm run check`                    |
-| Add a feature release note                                | Local terminal, repository root | `asdf exec npm run changeset`; commit its .md file with the change               |
-| Add a release note without a local checkout               | GitHub UI, feature PR branch    | Create `.changeset/<unique-name>.md`; example below                              |
-| Validate a PR/main commit                                 | CI, automatic                   | **CI**, `.github/workflows/ci.yml`                                               |
-| Rerun validation manually                                 | GitHub UI                       | **Actions → CI → Run workflow → select branch → Run workflow**                   |
-| Prepare versions, changelog, lockfile, fixture dependency | CI                              | **Release**, `.github/workflows/release.yml`, `npm run version-packages`         |
-| Review/merge the generated version PR                     | GitHub UI                       | PR from `changeset-release/main`                                                 |
-| Build, pack, publish, push tag, create GitHub Release     | CI                              | **Release**, `.github/workflows/release.yml`, `node scripts/release.mjs publish` |
-| Start/retry release automation manually                   | GitHub UI                       | **Actions → Release → Run workflow → main → Run workflow**                       |
-| Request alpha/beta/stable transitions                     | Local terminal, feature branch  | Channel commands below; commit state changes and open a PR                       |
-| Configure credentials and enable automation               | npm/GitHub UI                   | Settings described below; no terminal command                                    |
+1. On your task branch, run `npm run changeset`. Follow the [version increment rules](../.changeset/README.md).
+   Commit the note with the change. For a GitHub-only edit, use **Add file** and **Create new file**
+   on the PR branch. For example, create `.changeset/improve-button-focus.md`:
 
-Commands marked local are run from the **repository root**, not packages/react-md3e. asdf installs
-Node from .tool-versions locally. On CI, actions/setup-node reads node-version-file: .tool-versions;
-the YAML runs npm directly. Do not copy local `asdf exec` commands into the Actions UI: the UI starts
-a workflow, and its run steps execute the commands on the runner.
+   ```md
+   ---
+   '@flaut-travel/react-md3e': patch
+   ---
 
-The workflows must first be committed/pushed to main to appear in Actions. Their display names are
-**CI** (ci.yml) and **Release** (release.yml), not filenames of additional unpublished workflows.
-The Release workflow accepts only main, the public canonical repository, and RELEASE_ENABLED=true.
-There is no separate alpha.yml, beta.yml, publish.yml, or bootstrap.yml.
+   Keep the keyboard focus ring visible when a button stops loading.
+   ```
+
+2. Merge the reviewed change into `main`. If the previous release is complete, **Release** runs
+   [CI](../.github/workflows/ci.yml) and invokes `changesets/action@v2` with `npm run version-packages`.
+   The action opens or updates a version PR from `changeset-release/main` when there are changes to release.
+3. Review the generated version, changelog, fixture dependency, lockfile, and release marker.
+   If the bot-created PR lacks checks, open **Actions**, select **CI**, and run the workflow on
+   `changeset-release/main`. Events created with `GITHUB_TOKEN` do not always trigger PR checks.
+   Check the repository's required checks before merging.
+4. Merge the version PR. The next **Release** run verifies the candidate, publishes the tarball using
+   npm Trusted Publishing, and creates the canonical Git tag and GitHub Release.
+5. Check the Actions job summary for the version, candidate commit, and verification commit.
+   If the workflow recovered a previous release instead, run **Release** again on `main` to process pending notes.
+
+To start a run manually, open **Actions**, select **Release**, choose **Run workflow**, and select `main`.
+A manual run uses the same checks as a push. Do not version a second time locally.
 
 ## Channels
 
-| Package version | npm dist-tag | Git tag                                  | GitHub Release |
+The version wrapper starts each prerelease channel at `.1`. Later prereleases increment the counter.
+The npm dist-tag, Git tag, and GitHub prerelease flag are separate. Examples:
+
+| Version         | npm dist-tag | Git tag                                  | GitHub Release |
 | --------------- | ------------ | ---------------------------------------- | -------------- |
 | `1.0.0-alpha.1` | `alpha`      | `@flaut-travel/react-md3e@1.0.0-alpha.1` | Prerelease     |
 | `1.0.0-beta.1`  | `beta`       | `@flaut-travel/react-md3e@1.0.0-beta.1`  | Prerelease     |
 | `1.0.0`         | `latest`     | `@flaut-travel/react-md3e@1.0.0`         | Stable         |
 
-Changesets 3.0.3 and changesets/action@v2 manage release PRs and notes. Our version wrapper starts
-new channels at .1 and resets the counter for alpha → beta; later versions increment normally.
-The publisher explicitly selects the matching npm dist-tag in its packed publish plan. A new npm
-package may also receive latest on its first publication; until the stable release exists, install
-an explicit channel or version. Git tags, npm aliases and GitHub's prerelease flag are independent.
+Before the first stable version, use an explicit channel or version in the consuming application.
+For example, run `npm install @flaut-travel/react-md3e@beta`. A first publication can also receive
+`latest`, so that tag alone does not prove stability.
 
-**Consumer terminal**, in the consuming application's directory:
+### Change the release channel
 
-```sh
-npm install @flaut-travel/react-md3e@alpha
-npm install @flaut-travel/react-md3e@beta
-npm install @flaut-travel/react-md3e@1.0.0-alpha.1
-# After the first stable release:
-npm install @flaut-travel/react-md3e
-```
+Check `.changeset/pre.json` on the latest `main` before you start. On a maintenance branch, run only
+the command for the intended transition:
 
-## Trusted Publishing setup: npm/GitHub UI
+| Starting state       | Command                  | Result                                                                                                |
+| -------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| No active prerelease | `npm run release:alpha`  | Starts an alpha series. Add the appropriate changeset for the new release.                            |
+| Active alpha         | `npm run release:beta`   | Changes the tag to `beta` and creates a promotion note. The first beta starts at `.1`.                |
+| Active prerelease    | `npm run release:stable` | Requests exit from prerelease mode. The version PR removes `pre.json` and includes accumulated notes. |
 
-On **npmjs.org → @flaut-travel/react-md3e → Settings → Trusted publishing**, configure:
+Review the changes to `.changeset/`, including the accumulated notes in `pre/`. Do not edit consumed notes.
+Commit the state change and open a PR. After that PR merges, review and merge the generated version PR
+as for a regular release. The current workflow targets `main`. Concurrent stable maintenance would
+require a separate release strategy.
 
-| Field                | Value                                                                        |
-| -------------------- | ---------------------------------------------------------------------------- |
-| Organization or user | flaut-org — the GitHub owner                                                 |
-| Repository           | react-md3e                                                                   |
-| Workflow filename    | release.yml — no .github/workflows/ prefix                                   |
-| Environment          | Leave blank; the workflow has no named environment                           |
-| Allowed actions      | Allow npm publish; stage-only permission cannot perform a direct publication |
+## Configure Trusted Publishing
 
-**GitHub UI → Settings → Secrets and variables → Actions → Variables:** set RELEASE_ENABLED=true.
-In **Settings → Actions → General**, enable **Allow GitHub Actions to create and approve pull
-requests** so Changesets can create the version PR. The bot does not approve or merge it.
+The workflow requires an existing public npm package. It cannot create the first package because
+npm configures Trusted Publishing on the package itself.
 
-The release job has id-token: write and uses the Node/npm versions pinned by .tool-versions and
-packageManager. It does not load NPM_BOOTSTRAP_TOKEN, NODE_AUTH_TOKEN or NPM_TOKEN. setup-node does
-not create a token-based registry configuration for this job. The publisher requires the GitHub
-OIDC environment and rejects token fallback, so a successful publication validates Trusted Publishing.
-Do not introduce a named GitHub environment without updating the matching npm configuration.
+1. On npmjs.org, open the package's **Settings**, then **Trusted publishing**. Configure GitHub Actions:
 
-Keep the existing bootstrap token while validating OIDC if desired; this workflow never reads it.
-After a successful token-free release, delete NPM_BOOTSTRAP_TOKEN from GitHub's Actions secrets,
-and revoke the actual token in **npm UI → Access Tokens**. These are two separate actions.
-First-ever package creation needs a separate bootstrap because the Trusted Publisher configuration
-belongs to an existing npm package; this OIDC-only workflow does not bootstrap new packages.
+   | Field                | Value                                                         |
+   | -------------------- | ------------------------------------------------------------- |
+   | Organization or user | `flaut-org`                                                   |
+   | Repository           | `react-md3e`                                                  |
+   | Workflow filename    | `release.yml` without a directory prefix                      |
+   | Environment          | Leave blank. The workflow has no named environment.           |
+   | Allowed actions      | Allow **npm publish**. Staging alone cannot publish directly. |
 
-**GitHub UI → Actions → Release → Run workflow → main:** leaving the current channel state intact
-runs the normal verified Changesets flow. If a version PR is pending, review/check/merge it first;
-the resulting main run performs the actual OIDC publication. Do not version a second time locally.
+2. In the GitHub repository, open **Settings**, **Actions**, **General**.
+   Enable **Allow GitHub Actions to create and approve pull requests**.
+   The release action creates PRs but does not approve or merge them.
+3. Under **Settings**, **Secrets and variables**, **Actions**, **Variables**, set `RELEASE_ENABLED` to `true`.
+   The workflow runs only on `main` in the public `flaut-org/react-md3e` repository.
+   Unset the variable to disable releases without disabling read-only CI.
 
-## Regular releases: local change, GitHub review, CI publication
+The release job uses `id-token: write`. The publisher requires GitHub's OIDC environment and rejects
+`NODE_AUTH_TOKEN` and `NPM_TOKEN`. Do not add a named GitHub environment without changing the matching npm setting.
+After a successful token-free release, remove any obsolete bootstrap secret in GitHub and revoke the
+corresponding token separately under npm **Access Tokens**.
 
-**Local terminal**, feature branch, repository root:
+## Diagnostics and recovery
 
-```sh
-asdf exec npm run changeset
-```
+Inspect the failed job and the npm version, dist-tag, Git tag, and GitHub Release before retrying.
+A new run reconciles an incomplete publication before preparing another version PR.
+Never bump the version to repair release metadata.
 
-Select only @flaut-travel/react-md3e and choose patch/minor/major. Commit the generated .changeset
-file with the feature and open a PR. Tests/docs-only changes can omit a release note. During the
-initial 1.0.0 prerelease series, changes accumulate toward the target selected by the initial major
-changeset. After 1.0.0, use normal SemVer for compatible fixes/additions/breaking changes.
+### Failing checks block releases
 
-**GitHub UI alternative**, feature PR branch: create a uniquely named file such as
-.changeset/improve-button-focus.md using **Add file → Create new file**, with:
+The workflow runs `plan`, then `verify` with the reusable CI workflow. The `release` job requires both.
+If verification fails, inspect the aggregate **check** job and the failed prerequisite.
+Browser diagnostics include traces under `test-results/` and any `playwright-report/` in
+`playwright-<bundler>-shard-<index>-<attempt>`. See [CI jobs](tooling.md#ci-job-graph) for retention.
 
-```md
----
-'@flaut-travel/react-md3e': patch
----
+Fix the cause and run **Release** on the corrected `main`. Rerunning an old commit does not include a later fix.
+Do not bypass a failed check. If production inputs have changed, recovery verifies the original candidate,
+not the changed implementation.
 
-Improve keyboard focus behavior for buttons.
-```
+### Candidate and verification commits
 
-Use release notes describing the actual change. Merge the feature PR in GitHub. **CI / release.yml**
-opens/updates the version PR. Review/merge that PR in **GitHub UI**; **CI / release.yml** publishes
-and creates the tag/Release. Do not run the version or publish commands locally as well.
+The version wrapper records the version and a hash of production sources and build inputs in
+[`.changeset/release.json`](../.changeset/release.json). The most recent first-parent commit that
+changed this marker identifies the candidate. If its inputs differ from the recorded hash, planning stops.
+Review the source and changelog before resealing. Never move an already published candidate.
 
-For manual execution/retry, use **GitHub UI → Actions → Release → Run workflow → main**. It is the
-same process as the main push trigger, not a separate unverified publish shortcut. The workflow
-serializes releases and performs its own full checks before the release job. It does not run with
-write credentials on fork PRs.
+When `main` has identical inputs, CI can verify that newer commit with its test or tooling fixes.
+Otherwise CI checks the original candidate. Publication requires the same input hash, a clean tracked
+checkout at the candidate commit, and the package artifact from that successful CI run.
+The publisher packs it without rerunning `prepack`. The Git tag and npm provenance identify the original
+candidate. Pending changes stay on `main` for the next release.
 
-If a bot-created release PR lacks CI checks, use **GitHub UI → Actions → CI → Run workflow**, select
-**changeset-release/main**, and run it. ci.yml has workflow_dispatch and can verify that branch.
-GitHub's handling of GITHUB_TOKEN-created events can suppress automatic PR checks. Inspect the PR
-checks before merging; repository policy may require a GitHub App integration for required checks.
+### Registry, tags, and release notes
 
-## Alpha → beta → stable: request locally, version/publish in CI
+- A package-level 404, a network error, or invalid registry data stops the release.
+  Only a missing version in a valid package document means the version is unpublished.
+- After npm accepts a publication, the publisher checks visibility up to 13 times with 30 seconds
+  between attempts. It does not republish while waiting. If the version remains invisible, wait for
+  registry propagation and retry the same workflow.
+- For an existing version, the verified tarball must match the registry integrity value.
+  An integrity mismatch or a Git tag pointing at another commit stops recovery.
+- Recovery preserves a newer version's channel tag. Repairing an older or missing tag requires
+  **Allow npm dist-tag** in the npm Trusted Publisher settings. Only that operation uses `npm@11.21.0`
+  through `npm exec` for OIDC support. Normal publication does not require that permission.
+- The publisher creates a missing canonical tag through the GitHub API and preserves a matching tag.
+  It creates or updates the GitHub Release with the version's changelog section and prerelease flag.
 
-**Local terminal**, on a normal maintenance branch based on the latest main, repository root:
+### Local diagnostics
 
-```sh
-# Change alpha to beta and create a promotion changeset:
-asdf exec npm run release:beta
-```
+`npm run release:check` checks the package version, workspace visibility, registry settings, lockfile,
+fixture dependency, changelog heading, and prerelease state. It does not query npm or publish.
+`npm run test:release` exercises version transitions, offline packing, candidate checks, and recovery
+in temporary repositories. The publisher is for CI only.
 
-Commit the .changeset state/files, push the branch and open a PR. **GitHub UI:** merge the request
-PR. **CI / release.yml:** prepare the version PR for 1.0.0-beta.1. **GitHub UI:** review/merge that
-version PR. **CI / release.yml:** publish beta and create a GitHub prerelease. Later changesets
-produce beta.2, beta.3, etc. Do not run this channel command inside the Actions UI.
-
-To finish the series, **local terminal**, maintenance branch, repository root:
-
-```sh
-asdf exec npm run release:stable
-```
-
-Review the accumulated .changeset/pre notes and commit the exit state. **GitHub UI:** merge that
-PR, then review/merge the generated stable version PR. **CI / release.yml:** publish 1.0.0 to latest
-and create a stable GitHub Release. The version PR removes pre.json and includes accumulated notes.
-
-For a later prerelease series, **local terminal**, maintenance branch: run npm run release:alpha,
-add the appropriate minor/major changeset, then commit and open a PR. The current workflow targets
-main; use a separate branch/workflow strategy if stable maintenance must continue concurrently.
-
-## Diagnostics and recovery: choose the correct location
-
-**GitHub UI:** inspect the failed Release run and npm/GitHub version/tag before retrying. Both
-**Actions → Release → Run workflow → main** and a normal push to main first reconcile the current
-prepared release. New changesets cannot cause another version PR until that release has its npm
-artifact, channel tag, canonical Git tag and GitHub Release. A recovery run ends after completing
-that release; the next push/manual run can prepare the next version PR.
-
-The version wrapper writes `.changeset/release.json` with a production-source/build-input fingerprint.
-If a version PR merges with different production inputs, planning stops for source/changelog review
-and explicit resealing before any publication. Its last first-parent commit is the immutable
-candidate SHA, including version, changelog, fixture dependency and lockfile. Do not edit this marker
-to move an already published candidate. Recovery checks out that SHA even after main advances and
-runs the **entire current reusable CI workflow** on that production source. When main has exactly
-the same sealed production source/build inputs, CI may use main's newer test/tooling fixes; otherwise
-it checks the original candidate SHA. Every CI job uses the selected verification SHA. The publisher
-checks that successful CI SHA against the candidate's complete production/build fingerprint, retains
-the original candidate checkout and Git tag target, consumes the verified package-build artifact and packs
-without rerunning prepack. npm provenance records that verified candidate SHA, while the OIDC
-identity remains the canonical main Release workflow. Pending changesets and later source commits stay on main for the next
-release. Older candidates incompatible with current quality tooling fail closed and require a
-reviewed repair; no checks are skipped.
-
-The existing alpha.3 candidate predates this marker. The initial recovery commit deliberately seals
-that version with corrected notes: its squash merge already contained the navigation edge and
-TextField label fixes described by two still-pending alpha.4 changesets. Those files remain untouched.
-No library source is changed by this recovery.
-
-Registry discovery requires a successful, valid public package document; HTTP errors (including a
-package-level 404), timeouts, DNS errors and invalid JSON stop planning/publication. Only a missing
-version in a valid versions map means unpublished. After npm acknowledges a publish, the workflow bypasses stale CDN entries and polls for visible
-version metadata for at most six minutes. Transport/HTTP errors still stop immediately, and an
-exhausted wait fails without creating tags or claiming success. It never repeats publish during
-that wait. On retry, an existing npm artifact must have the
-same integrity as the verified candidate tarball before metadata can be reconciled. A conflicting
-Git tag stops recovery. Tags are created only for that candidate and pushed through the GitHub API;
-existing correct tags are preserved. A missing GitHub Release is created automatically, and an
-existing one is reconciled to the candidate's version-scoped notes and prerelease flag.
-
-Publication explicitly sets alpha/beta/latest. Recovery never rolls a newer version's channel tag
-backward. Repairing an older or missing dist-tag uses exactly npm 11.21.0 (the minimum npm 11 release
-with OIDC dist-tag support), via npm exec, without changing the pinned build runtime. For that
-uncommon repair, enable **Allow npm dist-tag** on this workflow's npm Trusted Publisher configuration.
-Lack of that permission fails visibly without falling back to a token. Normal publication does not
-need this extra permission. See [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
-
-The Actions Job Summary reports the actual published/recovered version and SHA, the created/updated
-Release PR link, no changes, or the blocking failure. A failure after npm accepts the artifact is
-recoverable by the same workflow; never bump the version to repair bookkeeping.
-
-**Local terminal**, repository root: npm run release:check validates a prepared candidate without
-publishing; npm run test:release exercises real version transitions, offline packing, priority over pending
-changesets, exact-SHA guards, registry failures, artifact integrity, idempotency and interruptions
-before/after each external release step in temporary repositories. **CI only:** npm run release is the publisher invoked by release:ci, not a local
-maintenance command. Use wrappers instead of raw changeset version/publish so the fixture, lockfile,
-numbering and npm channel stay synchronized. Keep prerelease state/files tracked.
-
-**GitHub UI → Settings → Secrets and variables → Actions → Variables:** unset RELEASE_ENABLED to
-disable release automation. Read-only CI remains enabled.
-
-References: [Changesets prereleases](https://changesets.dev/guide/prereleases),
-[Changesets automation](https://changesets.dev/guide/automating),
-[npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/),
-[npm granular tokens](https://docs.npmjs.com/creating-and-viewing-access-tokens/).
-
-## Failing checks block releases
-
-A failed test in CI is a release blocker. release.yml reuses ci.yml in its verify job, including
-parallel validation, builds and production tests, and its release job has needs: verify. A failed verify
-skips version PR creation/publication for that run; do not bypass it with continue-on-error.
-Fix the cause, merge the fix, and run Release on the corrected main commit.
-Rerunning an old failed commit does not include a local fix.
-
-In GitHub UI, open the failed CI or Release run, then the failing named job (under verify for Release).
-The aggregate check job lists all prerequisite results. Failed browser runs upload test-results/
-(including retained Playwright traces) and any playwright-report/ as a playwright-shard-<index>-<attempt>
-artifact on the run's summary page.
-Download the artifact for diagnostics; run-attempt suffixes distinguish it.
+See [Changesets prereleases](https://changesets.dev/guide/prereleases),
+[Changesets automation](https://changesets.dev/guide/automating), and
+[npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).

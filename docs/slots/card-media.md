@@ -53,7 +53,7 @@ Read 2026-12-03:
   semantic root replacements, object/callback slot props and valid native forwarding contracts.
 - Exact version [CardMedia.js](https://raw.githubusercontent.com/mui/material-ui/v9.6.0/packages/mui-material/src/CardMedia/CardMedia.js)
   and [CardMedia.d.ts](https://raw.githubusercontent.com/mui/material-ui/v9.6.0/packages/mui-material/src/CardMedia/CardMedia.d.ts)
-  requests were inaccessible during this task; source inspection for those files is UNVERIFIED.
+  requests were inaccessible at the time of review; source inspection for those files is UNVERIFIED.
   No implementation source was copied.
 
 MUI background `image`, polymorphic `component`, video/audio/picture/iframe modes, children,
@@ -61,15 +61,6 @@ classes/sx/theme integration and identical DOM/CSS are outside this existing ima
 Unlike MUI, generic native props are intentionally absent at the top level. Existing MD3 Card
 sources and browser adaptations remain in the [Card design document](../components/card.md).
 New Figma parity is not claimed.
-
-## Verification
-
-The dated pre-test inventory and focused source type/SSR/composition evidence are under
-`test-results/ui-review/all-slots-2026-12-02/card-media/`. These checks cover content precedence,
-callback state, native decorations, custom-root forwarding and composed handlers/ref cleanup.
-Source style stubs do not verify CSS extraction. Browser image/load behavior, geometry, actual DOM
-ref lifecycle, automatic CSS, built RSC/hydration and independent QA remain the parent integration
-checks and are UNVERIFIED until executed there.
 
 <!-- customization-contract:start -->
 
@@ -120,7 +111,4 @@ picture, audio, video, iframe, background-media or `component` branches in this 
 
 An ordinary application class in `@layer app` or unlayered CSS can override native image
 properties without generated hashes or `!important`, independent of library stylesheet order.
-The dated customization invariants and scoped evidence live in
-`test-results/ui-review/css-customization/card-media/`. Fresh extracted-CSS/browser/RSC and
-independent visual QA stay UNVERIFIED until parent integration runs them.
 <!-- customization-contract:end -->

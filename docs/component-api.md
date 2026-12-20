@@ -1,86 +1,66 @@
 # Component API policy
 
-The [public component inventory](slots/components.json) defines this policy's scope. Each component
-has an API/design document in `components` and a native/slot contract in `slots`.
+Use the [component guides](../README.md#component-support) for behavior and design decisions.
+The [slot guides](slots/README.md) specify native targets, owner state, and compatibility differences.
+The [inventory](slots/components.json) links each component with slots to its implementation.
 
 ## Familiar conventions
 
-Use familiar MUI conventions when they fit the component's Material 3 behavior: `children`,
-`disabled`, `size`, controlled/uncontrolled state pairs, refs, slots, and callbacks. Preserve useful
-semantics deliberately rather than importing MUI types as the public API.
+Use Material UI conventions such as `children`, `disabled`, `size`, and controlled and uncontrolled
+state pairs when they fit Material 3. Define the library's own public types.
+Do not expose Base UI event details, DOM attributes, or internal composition by default.
 
-Base UI stays behind our API. Its event details, part composition, and DOM attributes are
-implementation choices unless a component explicitly exposes them.
-
-No promise is made that every MUI prop, callback reason, DOM selector, or slot remains
-interchangeable. Document accepted differences and update the consumer explicitly.
+Document default values, keyboard changes, callback order, cancellation, commit events, and dismissal
+reasons before implementing a family. When an API differs from Material UI, describe the difference
+and how to update the consumer. Compatibility does not extend to private DOM selectors or `.Mui*` classes.
 
 ## Native MD3 Expressive values
 
-When Material 3 differs from Material 2, use native MD3 names and values. For example, button design
-uses the relevant MD3 appearances such as `filled`, `tonal`, `outlined`, `text`, and `elevated`, as
-supported by the component specification.
+Use Material 3 names when they differ from Material 2. For example, [Button](components/button.md)
+accepts `filled`, `tonal`, `outlined`, `text`, and `elevated`. Do not alias `contained` to `filled`.
+[Typography](components/typography.md) separates the visual role from the HTML element.
+An `h1` does not imply a particular Material type style.
 
-Do not introduce `contained` as an alias for `filled`, or automatically map `h1` through `h6` to MD3
-typescale roles. Typography appearance should use MD3 roles; HTML heading semantics are selected
-independently. Each component documents its supported names and complete prop unions.
+## Native props and slots
 
-State behavior needs the same care. Controlled values, defaults, keyboard changes, commit/change
-events, and dismissal reasons must be specified before implementing a family. Autocomplete and
-slider migration must preserve the consumer's required behavior even when an old prop name is
-intentionally changed.
+Keep component behavior, content, and design choices at the top level. Declare form, selection,
+and navigation props explicitly. For example, `Button` accepts `href` directly, but the button's
+native `type` belongs in `slotProps.root`.
+
+- Use `slots` to replace a part and `slotProps` to configure its native attributes, events,
+  `className`, `style`, and `ref`. A slot name describes the part, not the default HTML tag.
+- Do not inherit an entire native prop interface by default. [Accordion](components/accordion.md)
+  and [Timeline](components/timeline.md) and their parts also accept native root props for compatibility.
+  Check each family's slot guide for merge and ref behavior.
+- Document the type and React Server Component serialization rules for polymorphic roots,
+  replacements, and owner-state callbacks. Client handlers and callback refs cannot cross a server-to-client boundary.
+- Use the [shared slot helpers](../packages/react-md3e/src/internal/slots/README.md) to merge props,
+  route native attributes through composed components, and preserve React 19 ref cleanup.
+  Keep `key` out of native props. Protect required semantic attributes after merging.
+
+See [ThemeProvider slots](theming.md#themeprovider-slots) for an example of a server-compatible root.
+The [customization contract](customization.md) defines public classes and tokens. The library does not require
+a runtime `sx` resolver.
 
 ## Disabled fieldsets
 
-Checkbox, Switch, Radio, RadioGroup, Slider and Search follow the
+Checkbox, Switch, Radio, RadioGroup, Slider, and Search follow the
 [HTML disabled fieldset rule](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#enabling-and-disabling-form-controls:-the-disabled-attribute).
-After hydration their visible controls, slot state, keyboard and pointer behavior follow changes to
-ancestor fieldsets. The first legend of each fieldset is exempt from that fieldset only; an explicit
-`disabled` still wins. Native validation and submission remain browser-owned. Search also disables
-the portaled editor when its source is disabled, without taking ownership of controlled values.
+After hydration, changes to ancestor fieldsets affect the visible controls, slot state, and keyboard and pointer behavior.
+Descendants of the first `legend` are exempt only from that fieldset. An explicit `disabled` still takes precedence.
 
-## Styling and structure
-
-Component implementation files use `component-name.component.tsx` in an ownership tree. Private
-children live in subdirectories; components shared by multiple parents live at the top component
-level. Styles/types stay with their component, contexts go in `contexts`, and tests in `tests`.
-Only intentional public boundaries need an `index.ts`. See [component structure](component-structure.md).
-Framework-reserved filenames such as Next.js `page.tsx` and `layout.tsx` retain their names.
-
-Component props contain explicitly declared own behavior, content and presentation choices plus
-`slots` and `slotProps`. Native attributes, generic DOM events, `className`, `style` and `ref` belong
-to the corresponding slot; public components do not inherit whole native HTML prop interfaces.
-Intentional component callbacks and form/selection/navigation APIs remain explicitly declared.
-`sx` is optional. Colocated static styles are an accepted integration path. Polymorphism and slot
-support must have a documented type and RSC serialization model.
-
-Shared slot types and server-safe prop composition live in `src/internal/slots`. Semantic names
-such as `root` describe a part's role rather than its default HTML tag. ThemeProvider uses this
-contract: its own props stay at the top level, `slots.root` replaces the wrapper, and
-`slotProps.root` accepts native props. Classes and styles merge with component defaults; required
-structural attributes remain component-owned. Owner-state callbacks resolve without hooks; refs
-retain React 19 cleanup. React element keys remain renderer-owned and never become native slot
-props or trigger reserved-prop warnings. Internal primitive composition routes generated native props into a library
-component's registered native slot. See [theming](theming.md#themeprovider-slots), the
-[component slot guide](slots/README.md) and [inventory](slots/components.json) and the
-[shared slot contract](../packages/react-md3e/src/internal/slots/README.md). Per-component documents
-under `slots/` record exact Material UI names, official references and architectural adaptations.
-
-Do not reproduce `.Mui*` classes or MD2 DOM structure as a hidden compatibility promise. Selectors
-tied to the old structure should be migrated in the consumer.
+The browser handles validation and submission. Search also disables its editor in the portal when the
+source control becomes disabled. It does not change a controlled value.
 
 ## Accessibility and motion
 
-Use native HTML where it provides the required semantics. Use Base UI for applicable interactive
-patterns, and verify focus, keyboard, accessible names, touch behavior, and controlled state at our
-public component boundary.
-
-Use official MD3 visual references together with web accessibility patterns. Android code is a
-reference for appearance and tokens, not a direct substitute for browser interaction rules. Define
-reduced-motion and forced-colors behavior where relevant.
+Prefer native HTML semantics. Use Base UI for applicable interactions and verify keyboard behavior,
+focus, accessible names, touch input, and controlled state through the public API.
+Use [Material references](design-sources.md) for appearance and tokens, not as a substitute for web
+interaction rules. Define reduced motion, forced colors, and bidirectional layout where relevant.
 
 ## Component readiness
 
-A component becomes public when its API is documented, its CSS is generated by the accepted
-pipeline, its module boundary is verified, and its relevant behavior is tested. Track homepage
-integration in `migration/homepage.md` instead of creating a global wish list.
+Before publishing an API, document its behavior and [file ownership](component-structure.md).
+Verify extracted CSS, server and client boundaries, and [UI behavior](testing/ui-quality.md).
+Keep consumer-specific migration work in the [homepage guide](migration/homepage.md).

@@ -1,46 +1,46 @@
 # TimelineDot slots
 
-[MUI TimelineDot API](https://mui.com/material-ui/api/timeline-dot/) defines the compatible
-composition. See [Timeline](../components/timeline.md) for defaults and intentional MUI System
-and Material 3 typography differences. The native root is span; component/slots.root can
-replace it. Native props, className, style, ref and events work at the top level or in
-slotProps.root; slot props merge over native props. Callbacks receive TimelineDotOwnerState.
-No context, browser hooks or client boundary is added. Custom roots must forward props/ref/children.
+The default root is `span`. Use `component` to change its type. If both are set, `slots.root` takes precedence.
+Pass native attributes, events, `className`, `style`, and `ref` at the top level or in `slotProps.root`.
+A root callback receives `TimelineDotOwnerState`. See [slot precedence](README.md) for merging and ref behavior.
+A replacement must forward props, children, and the ref to the native node.
 
-The default marker keeps a circular border box as content grows. Its diameter is at least size
-and large enough for both intrinsic child axes plus padding/border. A 24px square icon therefore
-uses a 36px circle with default insets; tall/wide icons retain their supplied proportions. Text
-glyphs use their natural line box without compressing either axis. Multiple children retain
-horizontal source order and are centered as a group. Explicit consumer width/height/aspect-ratio
-overrides may intentionally request a different geometry.
+The default marker is a filled grey circle. Its diameter is at least `size` and grows to fit the larger
+content dimension plus the border and padding. A 24px square icon needs a 36px circle with the default insets.
+The marker preserves icon proportions and text line height. Multiple children stay centered in source order.
+Explicit `width`, `height`, or `aspect-ratio` styles can change the shape.
+
+The [MUI TimelineDot API](https://mui.com/material-ui/api/timeline-dot/) informed the composition.
+See [Timeline](../components/timeline.md) for MUI System and MD3 typography differences.
+The component requires no React context, browser hooks, or client boundary.
 
 ## CSS customization
 
-Export timelineDotClasses/TimelineDotClassKey and timelineDotTokens/TimelineDotTokenKey
-from /timeline or the root. All CSS belongs to the md3e layer. Ancestor tokens stay inherited;
-public defaults are consumed through var() fallbacks, never redeclared on descendants.
+Import `timelineDotClasses`, `TimelineDotClassKey`, `timelineDotTokens`, and `TimelineDotTokenKey`
+from `@flaut-travel/react-md3e/timeline` or the package root.
+See [CSS customization](../customization.md) for layer order and token inheritance.
 
-| Key                 | Stable class                         | Native target / state                        |
-| ------------------- | ------------------------------------ | -------------------------------------------- |
-| `root`              | `md3e-TimelineDot-root`              | Actual span root                             |
-| `filled`            | `md3e-TimelineDot-filled`            | Dot root for the corresponding variant/color |
-| `outlined`          | `md3e-TimelineDot-outlined`          | Dot root for the corresponding variant/color |
-| `filledGrey`        | `md3e-TimelineDot-filledGrey`        | Dot root for the corresponding variant/color |
-| `filledPrimary`     | `md3e-TimelineDot-filledPrimary`     | Dot root for the corresponding variant/color |
-| `filledSecondary`   | `md3e-TimelineDot-filledSecondary`   | Dot root for the corresponding variant/color |
-| `outlinedGrey`      | `md3e-TimelineDot-outlinedGrey`      | Dot root for the corresponding variant/color |
-| `outlinedPrimary`   | `md3e-TimelineDot-outlinedPrimary`   | Dot root for the corresponding variant/color |
-| `outlinedSecondary` | `md3e-TimelineDot-outlinedSecondary` | Dot root for the corresponding variant/color |
-| `colorGrey`         | `md3e-TimelineDot-colorGrey`         | Dot root for the corresponding color         |
-| `colorInherit`      | `md3e-TimelineDot-colorInherit`      | Dot root for the corresponding color         |
-| `colorPrimary`      | `md3e-TimelineDot-colorPrimary`      | Dot root for the corresponding color         |
-| `colorSecondary`    | `md3e-TimelineDot-colorSecondary`    | Dot root for the corresponding color         |
-| `colorError`        | `md3e-TimelineDot-colorError`        | Dot root for the corresponding color         |
-| `colorInfo`         | `md3e-TimelineDot-colorInfo`         | Dot root for the corresponding color         |
-| `colorSuccess`      | `md3e-TimelineDot-colorSuccess`      | Dot root for the corresponding color         |
-| `colorWarning`      | `md3e-TimelineDot-colorWarning`      | Dot root for the corresponding color         |
+| Key                 | Stable class                         | Target and state                                      |
+| ------------------- | ------------------------------------ | ----------------------------------------------------- |
+| `root`              | `md3e-TimelineDot-root`              | Root element, `span` by default                       |
+| `filled`            | `md3e-TimelineDot-filled`            | Root for `variant="filled"`                           |
+| `outlined`          | `md3e-TimelineDot-outlined`          | Root for `variant="outlined"`                         |
+| `filledGrey`        | `md3e-TimelineDot-filledGrey`        | Root for `variant="filled"` and `color="grey"`        |
+| `filledPrimary`     | `md3e-TimelineDot-filledPrimary`     | Root for `variant="filled"` and `color="primary"`     |
+| `filledSecondary`   | `md3e-TimelineDot-filledSecondary`   | Root for `variant="filled"` and `color="secondary"`   |
+| `outlinedGrey`      | `md3e-TimelineDot-outlinedGrey`      | Root for `variant="outlined"` and `color="grey"`      |
+| `outlinedPrimary`   | `md3e-TimelineDot-outlinedPrimary`   | Root for `variant="outlined"` and `color="primary"`   |
+| `outlinedSecondary` | `md3e-TimelineDot-outlinedSecondary` | Root for `variant="outlined"` and `color="secondary"` |
+| `colorGrey`         | `md3e-TimelineDot-colorGrey`         | Root for `color="grey"`                               |
+| `colorInherit`      | `md3e-TimelineDot-colorInherit`      | Root for `color="inherit"`                            |
+| `colorPrimary`      | `md3e-TimelineDot-colorPrimary`      | Root for `color="primary"`                            |
+| `colorSecondary`    | `md3e-TimelineDot-colorSecondary`    | Root for `color="secondary"`                          |
+| `colorError`        | `md3e-TimelineDot-colorError`        | Root for `color="error"`                              |
+| `colorInfo`         | `md3e-TimelineDot-colorInfo`         | Root for `color="info"`                               |
+| `colorSuccess`      | `md3e-TimelineDot-colorSuccess`      | Root for `color="success"`                            |
+| `colorWarning`      | `md3e-TimelineDot-colorWarning`      | Root for `color="warning"`                            |
 
-| Key               | CSS custom property                       | Default / scope                                                           |
+| Key               | CSS custom property                       | Default and scope                                                         |
 | ----------------- | ----------------------------------------- | ------------------------------------------------------------------------- |
 | `size`            | `--md-comp-timeline-dot-size`             | 12px minimum diameter including the border                                |
 | `padding`         | `--md-comp-timeline-dot-padding`          | 4px interior padding; the larger content axis increases circular diameter |
@@ -51,14 +51,12 @@ public defaults are consumed through var() fallbacks, never redeclared on descen
 | `borderColor`     | `--md-comp-timeline-dot-border-color`     | Transparent when filled; color-specific role when outlined                |
 | `shadow`          | `--md-comp-timeline-dot-shadow`           | none; optional marker elevation                                           |
 
-Filled inherit keeps a transparent background and currentColor border to preserve icon readability.
-Info/success/warning use documented static web status pairs, not extra MD3 system roles. General
-backgroundColor/color/borderColor tokens apply to every variant/color. Status meaning must also
-be expressed in event text; dot content is not automatically hidden from assistive technology.
+The `inherit` color uses a transparent background and a `currentColor` border, even when filled.
+The `info`, `success`, and `warning` colors use static web status pairs, not additional MD3 roles.
+The `backgroundColor`, `color`, and `borderColor` tokens apply to every variant.
+Include status information in the event text. The dot does not hide its content from assistive technology.
 
-Forced colors preserves variant distinction using the user's system palette: filled uses
-CanvasText fill/Canvas foreground; outlined and inherit use Canvas fill/CanvasText foreground.
-Every variant retains a CanvasText border. Filled non-inherit markers use forced-color-adjust:none
-with that explicit system pair so native text backplates cannot cover nested glyphs. The system
-colors still honor the user's palette. Outlined/inherit keep automatic adjustment; multicolor
-consumer artwork retains its own color responsibility.
+In forced colors, every variant uses a `CanvasText` border. Filled markers use a `CanvasText` background and a
+`Canvas` foreground. They set `forced-color-adjust: none` so browser text backplates do not cover nested glyphs.
+Outlined and `inherit` markers use a `Canvas` background and a `CanvasText` foreground with automatic color adjustment.
+Check the contrast of any multicolor artwork you supply.
