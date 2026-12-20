@@ -1,13 +1,10 @@
 # Typography
 
-Native DOM props belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/typography.md) for replacement parts,
-owner-state callbacks, native routing and the explicit own-prop contract.
+`Typography` applies Material 3 text styles to a native element or a custom React component.
+A static Server Component needs no hydration. In a Client Component, you can also use native
+events and React 19 refs.
 
-Typography renders native or custom React elements with precompiled MD3 text styles. The component
-has no hooks, theme context, client directive or style calculation. A static RSC use needs no
-component hydration; a consumer client component can use normal native events and React 19 refs.
-Base UI is unnecessary for text presentation without interaction behavior.
+Pass native attributes and refs through `slotProps.root`. See [Typography slots](../slots/typography.md).
 
 ```tsx
 import { Typography } from '@flaut-travel/react-md3e/typography';
@@ -32,49 +29,44 @@ export function TripHeading() {
 }
 ```
 
-Import the component/types from the package root or `/typography`; precompiled CSS loads automatically. Typography follows the ordinary component ownership/files/tests conventions.
+Import `Typography` and its types from the package root or `/typography`. Both load precompiled CSS.
 
 ## API
 
-| Prop                                                       | Default     | Meaning                                                                   |
-| ---------------------------------------------------------- | ----------- | ------------------------------------------------------------------------- |
-| `variant`                                                  | `bodyLarge` | One of 15 MD3 roles below, or `inherit`                                   |
-| `component`                                                | `span`      | HTML tag or custom React component; independent of visual variant         |
-| `emphasized`                                               | false       | Select the role's emphasized token set; has no effect for variant inherit |
-| `color`                                                    | `inherit`   | Any named MD3 ColorRole or inherited content color                        |
-| `align`                                                    | `inherit`   | start, end, left, right, center, justify, inherit                         |
-| `noWrap`                                                   | false       | white-space nowrap, hidden overflow and ellipsis                          |
-| `children`, `slotProps.root` native props, class/style/ref | —           | Forwarded to the chosen component; native attributes/ref types follow it  |
+| Prop                         | Default     | Meaning                                                                   |
+| ---------------------------- | ----------- | ------------------------------------------------------------------------- |
+| `variant`                    | `bodyLarge` | One of 15 MD3 roles below, or `inherit`                                   |
+| `component`                  | `span`      | HTML tag or custom React component; independent of visual variant         |
+| `emphasized`                 | false       | Select the role's emphasized token set; has no effect for variant inherit |
+| `color`                      | `inherit`   | Any named MD3 ColorRole or inherited content color                        |
+| `align`                      | `inherit`   | start, end, left, right, center, justify, inherit                         |
+| `noWrap`                     | false       | white-space nowrap, hidden overflow and ellipsis                          |
+| `children`, `slotProps.root` | —           | Forwarded to the chosen component; native attributes/ref types follow it  |
 
-The five visual role families are display, headline, title, body and label, each in Large/Medium/Small:
-`displayLarge` through `labelSmall`. Legacy MUI h1/body1/caption variants are intentionally absent.
-Emphasized is a separate boolean, rather than another set of variant names.
+Each of the display, headline, title, body, and label families has large, medium, and small roles.
+Use names such as `displayLarge` or `labelSmall`. MUI's `h1`, `body1`, and `caption` variants are
+not aliases. Set `emphasized` separately.
 
-The component resets its own margin to zero and inherits color/alignment by default. It does not
-apply paragraph spacing, automatic heading levels, ARIA roles or tab stops. Use native h1–h6 in the
-appropriate document hierarchy; label styles do not automatically create an HTML label. Choose
-component="label" and slotProps.root.htmlFor when labeling an input. A custom component must forward className and
-applicable attributes/ref to its DOM node; its own RSC/client boundary still applies.
+Typography resets margins to zero. It does not infer heading levels, paragraph spacing, ARIA roles,
+or tab stops. Select a heading element that fits the document hierarchy. For a form label, use
+`component="label"` with `slotProps.root.htmlFor`. A custom component must forward `className`,
+native attributes, and the ref.
 
-Font family, size, line-height, weight and tracking come from the selected visual style. Changing
-component to strong/b does not override that MD3 weight; select an emphasized role when needed.
-Nested ordinary strong/b and em/i preserve the browser's semantic bold/italic treatment. Typography
-leaves font-style alone, including when rendering em/i. `variant="inherit"` inherits the five font
-metrics explicitly and does not select a role. MD3 emphasized styles and HTML em represent different
-choices; neither automatically implies the other.
+The visual role sets the font family, size, line height, weight, and tracking.
+`variant="inherit"` inherits all five. A `strong` or `b` root does not override the role's weight.
+Use `emphasized` to change the visual style. Nested `strong`, `b`, `em`, and `i` elements keep
+their native bold or italic behavior. An `em` or `i` root keeps its font style.
 
-noWrap retains complete accessible/DOM text. Ellipsis needs a constrained block or inline-block box:
-for example component="p" with an inline-size from a compiled consumer class. It does not change an
-inline span into a block or choose a width. Logical start/end alignment follows the current direction;
-text itself remains in normal browser flow. Rem metrics respect the document root font size. Native
-forced-color adjustment is retained instead of forcing arbitrary palette colors.
+`noWrap` preserves the complete text in the DOM. Ellipsis needs a constrained block or inline-block
+box. For example, use `component="p"` with a class that sets `inline-size`. The prop does not set
+a width or change a `span` into a block. Logical alignment follows text direction. Font sizes in
+`rem` follow the document's root size. Browsers retain native forced-color adjustment.
 
 ## Theme and all 30 styles
 
-createTheme now returns 30 immutable styles in theme.typography: the existing 15 baseline keys,
-and 15 paired keys such as bodyLargeEmphasized. TypeScaleRole remains the 15-role visual catalog;
-TypographyTokenRole includes all 30 theme keys. TypographyOptions is also exported from the root
-and /theme.
+`createTheme` returns 30 immutable styles in `theme.typography`. Each of the 15 baseline keys has
+an emphasized counterpart, such as `bodyLargeEmphasized`. `TypeScaleRole` names the 15 visual roles.
+`TypographyTokenRole` includes all 30 keys. Import `TypographyOptions` from the root or `/theme`.
 
 ```tsx
 import { createTheme, themeToCss } from '@flaut-travel/react-md3e/theme';
@@ -91,12 +83,14 @@ const theme = createTheme({
 const css = themeToCss(theme, { selector: '.brand' });
 ```
 
-Each optional role override accepts fontFamily, fontSize, lineHeight, fontWeight and letterSpacing.
-Dimensions/tracking are numbers in CSS px; output tokens use rem. Font size/line-height must be
-positive, weight must be 1–1000, tracking must be finite (negative is allowed), and font-family
-strings must not be empty. Unknown roles/properties and invalid metrics throw at generation time.
-Baseline and emphasized overrides are independent; setting bodyLarge does not silently change
-bodyLargeEmphasized. Shared brand/plain font stacks apply to both sets.
+Each role accepts `fontFamily`, `fontSize`, `lineHeight`, `fontWeight`, and `letterSpacing`.
+Specify dimensions and tracking in CSS pixels. The output tokens use `rem`. Font size and line
+height must be positive. Weight must be between 1 and 1000. Tracking must be finite and can be
+negative. Font families must not be empty. Invalid metrics, unknown roles, and unknown properties
+throw during theme generation.
+
+Overrides are independent. Setting `bodyLarge` does not change `bodyLargeEmphasized`. Shared brand
+and plain font stacks apply to both sets.
 
 Brand fonts apply to display/headline/titleLarge; plain fonts apply to the remaining roles, including
 their emphasized counterparts. Emphasis has its own weight and tracking data, not a universal bold

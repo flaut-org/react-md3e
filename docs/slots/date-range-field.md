@@ -1,15 +1,5 @@
 # DateRangeField slots
 
-Reviewed 2026-12-03 against official [MUI X range-field guidance](https://mui.com/x/react-date-pickers/date-range-field/),
-[SingleInputDateRangeField API](https://mui.com/x/api/date-pickers/single-input-date-range-field/),
-[MultiInputDateRangeField API](https://mui.com/x/api/date-pickers/multi-input-date-range-field/) and
-[Material TextField API](https://mui.com/material-ui/api/text-field/). The API pages reported Date
-Pickers v9.18.0 and Material UI v9.6.0. Their linked implementations resolved to
-[v9.18.1 SingleInputDateRangeField](https://github.com/mui/mui-x/blob/v9.18.1/packages/x-date-pickers-pro/src/SingleInputDateRangeField/SingleInputDateRangeField.tsx)
-and [v9.18.1 MultiInputDateRangeField](https://github.com/mui/mui-x/blob/v9.18.1/packages/x-date-pickers-pro/src/MultiInputDateRangeField/MultiInputDateRangeField.tsx),
-which were inspected for composition. This version difference is recorded explicitly; no MUI code,
-adapter runtime or styling dependency was copied.
-
 | Slot        | Default             | Purpose                                                                              |
 | ----------- | ------------------- | ------------------------------------------------------------------------------------ |
 | root        | div                 | Existing shared DateEntry scope around the text field(s) and canonical hidden values |
@@ -95,24 +85,23 @@ validation, default-value form reset and the existing client boundary remain own
 field implementation. Slot configuration adds no CSS runtime or provider. Callback/event/ref props
 must respect React's server/client serialization rules.
 
-## Verification
+## Sources and adaptations
 
-The initial invariant inventory and source evidence are under
-`test-results/ui-review/all-slots-2026-12-02/date-range-field/`. Source type checks and five
-SSR/composition tests cover real slot targets, per-field callbacks, label priorities, unique IDs,
-canonical values and owned restrictions. The retained before-fix label regression demonstrates
-callback labels being lost; the same assertion passes after the shared precedence correction.
-Source smoke CSS classes are stubbed, so browser layout, images, actual mask keyboard/focus/reset,
-responsive/RTL interaction, hydration, extracted CSS, built RSC and independent QA remain
-UNVERIFIED until the parent integration checks run. No visual baselines were changed or approved.
+The 2026-12-03 review covered official [MUI X range-field guidance](https://mui.com/x/react-date-pickers/date-range-field/),
+[SingleInputDateRangeField API](https://mui.com/x/api/date-pickers/single-input-date-range-field/),
+[MultiInputDateRangeField API](https://mui.com/x/api/date-pickers/multi-input-date-range-field/) and
+[Material TextField API](https://mui.com/material-ui/api/text-field/). The API pages reported Date
+Pickers v9.18.0 and Material UI v9.6.0. Their linked implementations resolved to
+[v9.18.1 SingleInputDateRangeField](https://github.com/mui/mui-x/blob/v9.18.1/packages/x-date-pickers-pro/src/SingleInputDateRangeField/SingleInputDateRangeField.tsx)
+and [v9.18.1 MultiInputDateRangeField](https://github.com/mui/mui-x/blob/v9.18.1/packages/x-date-pickers-pro/src/MultiInputDateRangeField/MultiInputDateRangeField.tsx),
+which were inspected for composition. This version difference is recorded explicitly; no MUI code,
+adapter runtime or styling dependency was copied.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table describes the actual native targets; aliases
-share existing elements and add no wrappers.
+See the [customization contract](../customization.md) for layer order and token inheritance.
 Import `dateRangeFieldClasses` and `dateRangeFieldTokens` from the component's public entry or the package root.
 
 | Key           | Stable class                      | Target and purpose                                                                      |
@@ -157,8 +146,4 @@ each native TextField root or the native clear parts directly. Replacements own 
 skin. DateRangeField creates no portal: picker overlay tokens belong on their documented physical
 popup scope or a shared ancestor. No public defaults are redeclared inline/on descendants and no
 runtime token copying, styling state or CSS engine is introduced.
-
-Customization coverage and current execution limits are recorded under
-`test-results/ui-review/css-customization/date-range-field/`; parent integration owns emitted CSS,
-browser engines, native keyboard/form behavior, RSC and independent visual QA.
 <!-- customization-contract:end -->

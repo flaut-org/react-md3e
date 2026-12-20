@@ -1,10 +1,5 @@
 # Fab slots
 
-Read 2026-12-03 against [MUI Fab API](https://mui.com/material-ui/api/fab/) (v9.6.0) and
-[the MUI structural slot guide](https://mui.com/material-ui/customization/overriding-component-structure/).
-The exact API-linked [v9.6.0 implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Fab/Fab.js)
-was inaccessible, so source inspection is UNVERIFIED. No MUI implementation was copied.
-
 | Slot | Default                                | Contract                                                                                       |
 | ---- | -------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | root | button, or a when own href is supplied | Actual Button/Base UI interactive root; native attrs, handlers, style/class and ref            |
@@ -68,22 +63,22 @@ provider or styling-driven client directive. Existing family CSS and geometry re
 
 Material 3 size/color names stay as documented in [Floating action buttons](../components/fab.md):
 small/regular/medium/large and explicit tone/container roles. MUI's variant, default palette aliases,
-sx/classes and focus-ripple configuration are not added by this migration. Applications retain
+`sx`, `classes`, and focus-ripple configuration are unsupported. Applications retain
 placement and scroll behavior. ExtendedFab and FabMenu are separate public components with their
 own slot contracts.
 
-Focused source types and five SSR/composition checks are recorded under
-`test-results/ui-review/all-slots-2026-12-02/fab/`, including the pre-test invariant inventory.
-The source runtime smoke uses CSS class stubs and therefore does not establish extraction or visual
-quality. Browser/form/focus/ref lifecycle, normal/reduced-motion frames, production RSC/hydration,
-automatic CSS loading, independent QA and unexecuted engines remain UNVERIFIED in this component task;
-the parent coordinates aggregate verification.
+## Sources and adaptations
+
+The 2026-12-03 review covered [MUI Fab API](https://mui.com/material-ui/api/fab/) (v9.6.0) and
+[the MUI structural slot guide](https://mui.com/material-ui/customization/overriding-component-structure/).
+The exact API-linked [v9.6.0 implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Fab/Fab.js)
+was inaccessible, so source inspection is UNVERIFIED. No MUI implementation was copied.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-Contract recorded before CSS changes, 2026-12-05. The [customization contract](../customization.md)
+The [customization contract](../customization.md)
 defines the `md3e` layer, physical inheritance and ordinary application-class overrides. Import
 `fabClasses` / `FabClassKey` and `fabTokens` / `FabTokenKey` from the public Fab entry or package root.
 
@@ -128,10 +123,7 @@ ExtendedFab or FabMenu API is changed by this contract. Forced colors intentiona
 ButtonFace/ButtonText/GrayText/Highlight rather than decorative color tokens. Reduced-motion,
 RTL, hit-area expansion, native forms/links, refs and event order remain unchanged.
 
-The MUI API was re-read on 2026-12-05 (v9.6.0); its root/state class convention informs these
-names, not its MD2 sizes, palette, DOM or styling runtime. The pinned AndroidX URL in the component
-design guide was unavailable on this date; measurements retain the previously documented official
-source/adaptation, with no new conformance claim. Focused rendered/type checks are recorded under
-`test-results/ui-review/css-customization/fab/`; fresh compiled CSS, browser/motion and independent
-QA are coordinated by the parent and remain UNVERIFIED until actually run.
+The [MUI Fab API](https://mui.com/material-ui/api/fab/) informed the class names, not the MD2 size or palette.
+The 2026-12-05 review used MUI v9.6.0. The pinned AndroidX source was unavailable for a second check.
+See the [Fab design guide](../components/fab.md) for the original measurements and adaptations.
 <!-- customization-contract:end -->

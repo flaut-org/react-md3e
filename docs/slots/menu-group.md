@@ -51,7 +51,7 @@ Read 2026-12-03:
 - [MUI structure guide](https://mui.com/material-ui/customization/overriding-component-structure/)
   for semantic root/interior replacement and owner-state callbacks.
 - [Base UI Menu groups](https://base-ui.com/react/components/menu#group) and
-  [group captions](https://base-ui.com/react/components/menu#group-label), plus installed 1.9.0
+  [group captions](https://base-ui.com/react/components/menu#group-label), plus version 1.9.0
   `menu/group/MenuGroup.mjs` and `menu/group-label/MenuGroupLabel.mjs` for native registration.
 
 Material UI has no separate MenuGroup export in the inspected catalog. `root` follows its structural
@@ -59,16 +59,8 @@ convention; `label` is an explicit adaptation of our existing accessible group c
 slots such as paper/list/transition/backdrop are not fabricated on a passive group. MUI ListSubheader
 palette, sticky/inset/gutter APIs, classes/sx and MD2 DOM/style compatibility are outside this API.
 No MUI implementation source was copied. The exact ListSubheader implementation URL was attempted
-but unavailable through the browsing tool; its source implementation inspection remains UNVERIFIED.
+but unavailable during the review; its source implementation inspection remains UNVERIFIED.
 [Menu design notes](../components/menu.md) retain the MD3 sources and grouped-surface adaptation.
-
-## Verification boundaries
-
-Dated pre-test invariants and focused source type/SSR/composition evidence are under
-`test-results/ui-review/all-slots-2026-12-02/menu-group/`. Server HTML checks anatomy, native
-forwarding and explicit associations only; client implicit association, live input/ref lifecycle,
-images, intermediate normal/reduced motion, extracted CSS, hydration and independent QA require
-parent integration evidence and remain UNVERIFIED in this component task.
 
 <!-- customization-contract:start -->
 

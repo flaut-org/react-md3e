@@ -1,14 +1,5 @@
 # BottomSheet slots
 
-Reviewed 2026-12-03 against the official MUI Material v9.6.0
-[Drawer API](https://mui.com/material-ui/api/drawer/), API-linked
-[Drawer implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Drawer/Drawer.js),
-[SwipeableDrawer API](https://mui.com/material-ui/api/swipeable-drawer/),
-[Dialog API](https://mui.com/material-ui/api/dialog/) and
-[structure customization guide](https://mui.com/material-ui/customization/overriding-component-structure/).
-The implementation keeps the actual [Base UI Drawer primitives](https://base-ui.com/react/components/drawer)
-(documentation version 1.9.0 at access) as its interaction owners. No MUI source was copied.
-
 ## Own props and native props
 
 BottomSheet declares its own props: `children`, `open`, `defaultOpen`, `trigger`, `onOpenChange`,
@@ -16,16 +7,16 @@ BottomSheet declares its own props: `children`, `open`, `defaultOpen`, `trigger`
 `disableEscapeKeyDown`, `disableSwipe`, `showCloseButton`, `closeText`, `container`, `initialFocus`,
 `finalFocus`, `showDragHandle`, `slots` and `slotProps`. Native props do not belong at the top level.
 
-The previous native panel props, including its ref, id, class, styles, direction and accessible name,
-move to `slotProps.paper`. That entry is required and must contain a nonempty `aria-label` or
-`aria-labelledby`; a callback may return the named props. Panel role, modal state, children and
-internal state markers remain component-owned. A modal paper is a dialog; a standard paper is a
-complementary region. A wrong or blank name fails explicitly instead of silently rendering an unnamed
-sheet.
+Use `slotProps.paper` for the panel's ref, ID, class, styles, direction, and accessible name.
+Supply a nonempty `aria-label` or `aria-labelledby`, directly or through a callback.
+A missing or blank name causes an error. BottomSheet controls the role, modal state, children, and state markers.
+The modal panel is a dialog. The standard panel is a complementary region.
+
+In this controlled example, `isOpen` is a boolean and `setOpen` updates it when the sheet requests a change.
 
 ```tsx
 <BottomSheet
-  open={open}
+  open={isOpen}
   onOpenChange={setOpen}
   header="Passengers"
   slotProps={{
@@ -38,7 +29,7 @@ sheet.
 </BottomSheet>
 ```
 
-## Actual parts
+## Slot targets
 
 | Name                  | Existing default node / primitive               | Availability and compatibility                                       |
 | --------------------- | ----------------------------------------------- | -------------------------------------------------------------------- |
@@ -80,7 +71,7 @@ The shared bridge supports this package's own-only components as replacements. R
 cleanup and alias refs compose. Consumer close handlers run once before the primitive handler;
 `preventDefault()` cancels that activation.
 
-## Deliberate adaptations and verification limits
+## Differences from MUI Drawer
 
 MUI Drawer exposes `root`, `docked`, `paper`, `backdrop` and a React Transition Group `transition`.
 This component uses the existing MD3 `modal`/`standard` variants, Base UI gesture/focus/portal lifecycle
@@ -90,17 +81,20 @@ aliases, swipe-to-open area or unimplemented gesture features. Slot props descri
 they do not promise MUI internal DOM or component-specific Modal/Paper APIs. The Dialog API was
 consulted for naming; no new dialog-container node was introduced.
 
-The migration preserves default nodes, static style modules, client boundaries, mounted-hidden state,
-focus defaults, close/escape/swipe vetoes and measured Base UI popup render props. Portal content
-continues to mount after hydration. The standard variant retains its existing outer inline host and
-inner portal/viewport, without a scrim or modal focus trap.
+Portal content mounts after hydration. The standard variant keeps its inline host, inner portal, and viewport
+without a scrim or modal focus trap. Base UI controls measurement, mounted visibility, focus, and dismissal.
+Close, Escape, and swipe requests can still be canceled.
 
-Colocated source type checks and six source runtime/SSR adapter tests cover native routing, alias
-conflicts/composition, callback counts, naming, primitive payloads and ref/event cleanup. They do not
-establish browser focus, pointer dragging, intermediate motion geometry, rendered CSS, hydration or
-visual parity. Those checks, built distribution checks and independent UI QA are coordinated by the
-parent migration. Their unexecuted portions remain UNVERIFIED. The dated inventory and source
-evidence are under `test-results/ui-review/all-slots-2026-12-02/bottom-sheet/`.
+## Sources and adaptations
+
+The 2026-12-03 review covered the official MUI Material v9.6.0
+[Drawer API](https://mui.com/material-ui/api/drawer/), API-linked
+[Drawer implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Drawer/Drawer.js),
+[SwipeableDrawer API](https://mui.com/material-ui/api/swipeable-drawer/),
+[Dialog API](https://mui.com/material-ui/api/dialog/) and
+[structure customization guide](https://mui.com/material-ui/customization/overriding-component-structure/).
+The implementation keeps the actual [Base UI Drawer primitives](https://base-ui.com/react/components/drawer)
+(documentation version 1.9.0 at access) as its interaction owners. No MUI source was copied.
 
 <!-- customization-contract:start -->
 

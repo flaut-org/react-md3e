@@ -80,7 +80,7 @@ boundary. The change adds no styling runtime, theme provider or runtime token ge
 
 ## Official sources and adaptations
 
-Accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI Menu API, reporting Material UI v9.6.0](https://mui.com/material-ui/api/menu/#slots)
   and [versioned Menu.js](https://raw.githubusercontent.com/mui/material-ui/v9.6.0/packages/mui-material/src/Menu/Menu.js):
@@ -91,17 +91,13 @@ Accessed 2026-12-03:
   explicit MD3 composition extensions rather than a claim of a matching MUI export.
 - [MUI structure guide](https://mui.com/material-ui/customization/overriding-component-structure/):
   replacement/slot-prop conventions; this library deliberately keeps native props off the top level.
-- [Base UI Menu nesting](https://base-ui.com/react/components/menu#nested-menu), installed 1.9.0
+- [Base UI Menu nesting](https://base-ui.com/react/components/menu#nested-menu), version 1.9.0
   SubmenuRoot/SubmenuTrigger/Popup source, and
   [WAI-ARIA menu/menubar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/): preserved nested
   keyboard/association behavior. Base UI distinguishes pointer popup focus from highlighted keyboard entry.
 - [Menu design](../components/menu.md) retains MD3/AndroidX geometry, unfolding and adaptation sources.
 
-No MUI dependency, `.Mui*` selectors, Modal DOM equivalence, MD2 aliases, new menu variants or Figma
-parity is introduced. Source types and focused browser checks are colocated under this component.
-Dated pre-test invariants, retained harness/oracle investigations and executed verification live in
-`test-results/ui-review/all-slots-2026-12-02/menu-submenu/`. Fresh CSS extraction, built-package/RSC
-hydration, intermediate motion, other engines and independent QA require parent integration evidence.
+The slot names do not imply MUI Modal markup, `.Mui*` selectors, or MD2 variants.
 
 <!-- customization-contract:start -->
 

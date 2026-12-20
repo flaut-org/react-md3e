@@ -1,16 +1,10 @@
 # Surface
 
-Native DOM props belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/surface.md) for replacement parts,
-owner-state callbacks, native routing and the explicit own-prop contract.
+`Surface` renders a structural HTML element with themed corners, paired background and content
+colors, and Material 3 elevation. Its precompiled CSS needs no client boundary. For decorative
+silhouettes, use [Shape](shape.md). For content about one subject, use [Card](card.md).
 
-Surface is the library's surface primitive: a structural HTML element with themed corners, matched
-container/content colors and MD3 elevation. Card composes it. Surface has no hooks, context, portal,
-interaction state or client directive. Its styles are typed objects extracted to CSS at build time.
-
-Surface is our web adaptation of MD3 surface foundations. Google's Material 3 Compose library also
-calls its base container Surface; this React API uses our own theme token contracts. Use [Shape](shape.md) for the 35
-abstract Expressive silhouettes, and [Card](card.md) for content about one subject.
+The name follows Google's Material 3 Compose container. The React API uses this library's theme tokens.
 
 ```tsx
 import { Surface } from '@flaut-travel/react-md3e/surface';
@@ -19,27 +13,27 @@ export function TripSummary() {
   return (
     <Surface component="section" shape="largeIncreased" color="secondaryContainer" elevation={1}>
       <h2>Trip summary</h2>
-      <p>Application-owned content.</p>
+      <p>Two passengers, one checked bag.</p>
     </Surface>
   );
 }
 ```
 
-Precompiled styles load automatically from the component import. The root and `/surface` entry export Surface and its
-own types. The example is usable from RSC and streamed content. Supply layout/padding through a
-compiled className; Surface does not prescribe padding or a content hierarchy.
+Import `Surface` and its types from the package root or `/surface`. Both load compiled styles.
+The example works in a Server Component and in streamed content. Surface adds no padding.
+Pass a layout class, native attributes, and refs through [`slotProps.root`](../slots/surface.md).
 
 ## API
 
-| Prop                                                       | Behavior                                                                                                                         |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `component`                                                | Structural native tag; default div. Also span, article, section, aside, figure, header, footer or main                           |
-| `shape`                                                    | none, extraSmall, small, medium, large, largeIncreased, extraLarge, extraLargeIncreased, extraExtraLarge or full; default medium |
-| `color`                                                    | A named MD3 container role with its paired content color; default surface                                                        |
-| `elevation`                                                | MD3 level 0–5; default 0                                                                                                         |
-| `variant`                                                  | filled or outlined; default filled. Outlined adds a 1px outlineVariant border                                                    |
-| `clip`                                                     | Clip descendants to the corner shape; false by default                                                                           |
-| `children`, `slotProps.root` native props, class/style/ref | Forwarded to the chosen native element; the ref type follows component                                                           |
+| Prop                         | Behavior                                                                                                                         |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `component`                  | Structural native tag; default div. Also span, article, section, aside, figure, header, footer or main                           |
+| `shape`                      | none, extraSmall, small, medium, large, largeIncreased, extraLarge, extraLargeIncreased, extraExtraLarge or full; default medium |
+| `color`                      | A named MD3 container role with its paired content color; default surface                                                        |
+| `elevation`                  | MD3 level 0–5; default 0                                                                                                         |
+| `variant`                    | filled or outlined; default filled. Outlined adds a 1px outlineVariant border                                                    |
+| `clip`                       | Clip descendants to the corner shape; false by default                                                                           |
+| `children`, `slotProps.root` | Forwarded to the chosen native element; the ref type follows component                                                           |
 
 Supported color roles are surface, surfaceDim, surfaceBright, surfaceContainerLowest,
 surfaceContainerLow, surfaceContainer, surfaceContainerHigh, surfaceContainerHighest, inverseSurface,
@@ -57,12 +51,12 @@ an old MD2 surface-tint overlay or silently change the requested background. Cho
 container role separately. These shadows are a web adaptation of MD3 levels, not Android shadow
 rasterization. Outlined and elevation can be combined deliberately.
 
-Surface has no role or tab stop of its own. Choose section/article and a heading when content requires
-those semantics. Native event handlers belong in consumer client components; they do not turn the
-style module or an RSC use of Surface into a client component. A clickable card uses CardActionArea
-rather than giving a div keyboard behavior. clip=false preserves outside focus rings, shadows and
-positioned content; Card explicitly clips its own media. Forced colors provides a Canvas surface,
-CanvasText content/boundary and removes shadows.
+Surface adds no role or tab stop. Use `component="section"` or `component="article"` with a heading
+when those semantics fit. Put event handlers in a Client Component. For a clickable card, use
+`CardActionArea` instead of adding keyboard handling to a `div`.
+
+The default `clip={false}` keeps outside focus rings, shadows, and positioned content visible.
+Card clips its own media. Forced colors use `Canvas` and `CanvasText` and remove shadows.
 
 ## Verification and references
 

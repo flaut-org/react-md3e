@@ -1,23 +1,31 @@
 # Floating action buttons
 
-See the [Fab](../slots/fab.md), [ExtendedFab](../slots/extended-fab.md),
-[FabMenu](../slots/fab-menu.md) and [FabMenuItem](../slots/fab-menu-item.md) slot APIs.
-Generic native attributes/events/class/style/ref belong to the corresponding slot.
+Use `Fab` for an icon action, `ExtendedFab` for an action with a label, or `FabMenu` for a group
+of `FabMenuItem` actions. Import from the package root, `/fab`, `/extended-fab`, or `/fab-menu`.
+Component imports load the compiled CSS.
 
-`Fab`, `ExtendedFab`, `FabMenu` and its `FabMenuItem` actions implement the Material 3 Expressive
-floating action family. Import from the root or `/fab`, `/extended-fab` and `/fab-menu`. Styles and their dependencies load automatically from the component imports.
+Pass native attributes, events, styles, and refs through the corresponding slots:
+[Fab](../slots/fab.md), [ExtendedFab](../slots/extended-fab.md),
+[FabMenu](../slots/fab-menu.md), and [FabMenuItem](../slots/fab-menu-item.md).
+The example uses icon components supplied by the application.
 
 ```tsx
-<Fab slotProps={{
-    root: {
-        "aria-label": "Create document"
-    }
-}}><AddIcon /></Fab>
-<ExtendedFab startIcon={<EditIcon />}>Compose</ExtendedFab>
-<FabMenu label="Create" closeLabel="Close create menu" icon={<AddIcon />}>
-  <FabMenuItem icon={<DocumentIcon />}>Document</FabMenuItem>
-  <FabMenuItem icon={<FolderIcon />}>Folder</FabMenuItem>
-</FabMenu>
+<>
+  <Fab
+    slotProps={{
+      root: {
+        'aria-label': 'Create document',
+      },
+    }}
+  >
+    <AddIcon />
+  </Fab>
+  <ExtendedFab startIcon={<EditIcon />}>Compose</ExtendedFab>
+  <FabMenu label="Create" closeLabel="Close create menu" icon={<AddIcon />}>
+    <FabMenuItem icon={<DocumentIcon />}>Document</FabMenuItem>
+    <FabMenuItem icon={<FolderIcon />}>Folder</FabMenuItem>
+  </FabMenu>
+</>
 ```
 
 ## Buttons
@@ -29,10 +37,10 @@ floating action family. Import from the root or `/fab`, `/extended-fab` and `/fa
 | medium                          | 80px      | 28px | 20px   | titleLarge    | 26px / 12px               |
 | large                           | 96px      | 36px | 28px   | headlineSmall | 28px / 16px               |
 
-Fab defaults to `regular`; ExtendedFab defaults to `small`. These are the current MD3 names:
-the legacy 40px Fab `small` is retained explicitly but is no longer recommended. The old baseline
-extended FAB's labelLarge typography is superseded by small/titleMedium. The large icon uses the
-current specification's 36px, correcting the older AndroidX token's 32px TODO.
+Fab defaults to `regular`. ExtendedFab defaults to `small`. Both are 56px high.
+For new designs, prefer `regular`, `medium`, or `large` to the legacy 40px Fab.
+A small ExtendedFab uses `titleMedium`, not the earlier `labelLarge` role. Large icons follow
+the 36px measurement in the Material specification rather than the older 32px AndroidX token.
 
 `color` is primaryContainer (default), secondaryContainer, tertiaryContainer, primary, secondary,
 tertiary or legacy surface. Container names are explicit and are not aliases for tone colors.

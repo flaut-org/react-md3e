@@ -58,35 +58,23 @@ not use hooks, but functions must still respect server/client serialization boun
 
 ## Official counterparts and adaptations
 
-Accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI Card API](https://mui.com/material-ui/api/card/), reporting Material UI v9.6.0, describes a
-  root part with Paper inheritance. It has no explicit interior slot table. This migration applies
+  root part with Paper inheritance. It has no explicit interior slot table. Card applies
   MUI's general root-slot convention to the existing Card container.
 - [MUI structural customization](https://mui.com/material-ui/customization/overriding-component-structure/)
   guides replacement naming, slot callbacks and default-element prop typing. This package's explicit
   own-prop-only policy intentionally replaces MUI's additional top-level native forwarding.
 - The API's exact linked [v9.6.0 Card implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Card/Card.js)
   and [versioned types](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Card/Card.d.ts)
-  were requested but unavailable through the source browser. Implementation-source inspection is
+  were requested but unavailable during the review. Implementation-source inspection is
   UNVERIFIED; no upstream code was copied and no source-level parity is claimed.
 - [The Card design contract](../components/card.md) retains official MD3 sources, exact AndroidX
   revisions and the web adaptations for variant/state appearance and independent actions.
 
 MUI `raised`, Paper elevation variants, `sx`, theme overrides, `.MuiCard-*` selectors and identical
 DOM are outside this API. No action, content or media feature is invented solely to add a slot.
-
-## Focused evidence
-
-Initial discovery is retained in
-`test-results/ui-review/all-slots-2026-12-02/card/invariants-initial-2026-12-03.md`.
-Source type tests cover own-prop exclusion, callback state, replacement names and native ref typing.
-Eight focused source SSR/runtime tests cover one-root variant composition, native attributes,
-protected markers, replacement/child ordering, callbacks, composed handlers/ref cleanup, exact
-Card/Surface native class forwarding and inherited/local token declarations.
-Their source bundle substitutes class-name strings for style modules and does not establish CSS
-extraction or visual conformance. Production builds, hydration, real browser input/image/motion,
-forced colors, RTL and independent QA remain UNVERIFIED pending parent integration.
 
 <!-- customization-contract:start -->
 
@@ -159,9 +147,6 @@ target private hashes or repeat classes for specificity.
 }
 ```
 
-The dated initial invariants and scoped verification report live under
-`test-results/ui-review/css-customization/card/`. Source SSR/types cannot establish fresh CSS
-extraction, browser state/cascade/geometry, image review, RSC or independent QA. Root state-style
-integration additionally requires CardActionArea to attach its declared stable native root class
-on both button and link branches; that public part has a separate implementation owner.
+CardActionArea applies its [root class](card-action-area.md) to both buttons and links.
+Card uses that class for interactive state selectors.
 <!-- customization-contract:end -->

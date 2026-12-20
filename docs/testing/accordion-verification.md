@@ -1,18 +1,18 @@
-# Accordion verification — 2026-12-08
+# Accordion verification, 2026-12-08
 
-Later user feedback corrected the adjacent-surface/hover oracle and added deeper animation
-integration coverage. See [the follow-up verification](accordion-feedback-verification.md);
-the original results below are retained as historical scope, not reused for those new criteria.
+The review covered Accordion, AccordionSummary, AccordionDetails, and AccordionActions.
+The [component guide](../components/accordion.md) describes the styled panels, the supplied M3E
+example, and Material UI composition conventions. The family uses Base UI's Collapsible. The
+[initial inventory and amendments](accordion-invariants.md) record the implementation criteria.
+The independent review used `test-results/ui-review/accordion-independent/`.
 
-Scope: Accordion, AccordionSummary, AccordionDetails and AccordionActions. Original request:
-add a styled expansion-panel family beyond Collapsible, using the supplied M3E example and a
-Material UI-compatible composition/API. See [design/API](../components/accordion.md),
-[initial implementation inventory and amendments](accordion-invariants.md) and the independent
-QA inventory/report under `test-results/ui-review/accordion-independent/`.
+The [presentation review](accordion-feedback-verification.md) revised the criteria for adjacent
+panels and hover feedback. The [switch review](accordion-switch-verification.md) assessed the
+timing of the shared shadow. The original visual results below do not cover those later criteria.
 
 ## Executed checks
 
-Commands use the pinned Node.js 26.13.1 runtime through `/opt/homebrew/bin/asdf exec`.
+The checks used Node.js 26.13.1 through `asdf exec`.
 
 | Check                   | Result | Evidence                                                                                                                                        |
 | ----------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -61,8 +61,8 @@ They are diagnostics, not approved image baselines. The dated initial inventorie
 ## Independent QA and limits
 
 Independent verification used Chromium 156.0.8078.4 / Playwright 1.64.1 on macOS arm64.
-All nine primary and five supplemental diagnostic groups passed after fixes. The independent
-reviewer stopped the QA services and reported no unresolved component findings.
+All nine primary and five supplemental diagnostic groups passed after fixes. The reviewer
+reported no unresolved component findings in the tested scope.
 
 The independently derived QA inventory covers all six discovery bases and all seven invariant
 categories before implementation observations. Its report supplies per-invariant and full UI
@@ -100,5 +100,6 @@ The following checks remain **UNVERIFIED** and are not inferred from Chromium or
 - Consumer-authored runtime styled factories, arbitrary MUI/RTG transition components and velocity-preserving
   spring retargeting; these are not implemented compatibility promises.
 
-MUI-compatible composition and core props are intentional, not a claim of full drop-in MUI runtime
-compatibility: no `sx`/Emotion/theme dependency, no legacy RTG adapters, and elevation uses MD3 levels 0..5.
+Compatibility covers composition and core props, not the entire MUI runtime. The implementation
+uses MD3 elevation levels 0 through 5. It has no `sx`, Emotion or MUI theme dependency, or legacy
+React Transition Group adapters.

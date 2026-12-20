@@ -1,12 +1,10 @@
 # Shape
 
-Native DOM props belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/shape.md) for replacement parts,
-owner-state callbacks, native routing and the explicit own-prop contract.
+`Shape` clips decorative content to one of 35 Material 3 Expressive silhouettes, including
+cookies, flowers, clovers, hearts, and pixel shapes. Use [Surface](surface.md) for a container
+with rounded corners or [Card](card.md) for a group of related content.
 
-Shape renders the 35 decorative MD3 Expressive silhouettes, including cookies, flowers, clovers,
-hearts and pixel shapes. It is separate from [Surface](surface.md), which owns ordinary surfaces and
-rounded corners, and [Card](card.md), which builds content containers on Surface.
+Use `slotProps.root` for native attributes and refs. See [Shape slots](../slots/shape.md).
 
 All contours come from Google's AndroidX MaterialShapes definitions and are exported offline using
 the official graphics-shapes library. During the normal Node build, Linaria prepares compatible
@@ -42,15 +40,15 @@ from the root and `/shape`. The example works in RSC, server HTML without JS and
 
 ## API and catalog
 
-| Prop                                               | Behavior                                                                                                   |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `variant`                                          | One of the 35 official silhouettes; default cookie9Sided                                                   |
-| `morph`                                            | Animate variant changes on the same mounted element; default true. False selects the exact static SVG mask |
-| `size`                                             | small 40px, medium 80px or large 120px; default medium                                                     |
-| `color`                                            | Same named container/content pairs as Surface; default primaryContainer/onPrimaryContainer                 |
-| `slotProps.root` aria-label / aria-labelledby      | Names a meaningful illustration and gives the wrapper role img                                             |
-| `children`                                         | Optional noninteractive image, decorative SVG or visual content, clipped by the silhouette                 |
-| `slotProps.root` native div props, class/style/ref | Apply to the wrapper; role is owned by Shape                                                               |
+| Prop                                                    | Behavior                                                                                                   |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `variant`                                               | One of the 35 official silhouettes; default cookie9Sided                                                   |
+| `morph`                                                 | Animate variant changes on the same mounted element; default true. False selects the exact static SVG mask |
+| `size`                                                  | small 40px, medium 80px or large 120px; default medium                                                     |
+| `color`                                                 | Same named container/content pairs as Surface; default primaryContainer/onPrimaryContainer                 |
+| `slotProps.root` with `aria-label` or `aria-labelledby` | Names a meaningful illustration and gives the wrapper role img                                             |
+| `children`                                              | Optional noninteractive image, decorative SVG or visual content, clipped by the silhouette                 |
+| `slotProps.root`                                        | Apply to the wrapper; role is owned by Shape                                                               |
 
 The public shapeVariants readonly catalog uses camelCase versions of the official names:
 
@@ -73,10 +71,10 @@ Theme color-scheme and container/onContainer roles inherit through ordinary CSS.
 
 ## Semantics and limits
 
-Shapes are decorative and aria-hidden by default. Supply a concise aria-label or aria-labelledby
-for meaningful imagery; the whole wrapper becomes one image for assistive technology. Use empty alt
-on a masked child image when the wrapper provides its accessible name. The illustration's label
-should convey its meaning, not just repeat the silhouette's name.
+Shapes are decorative and hidden from assistive technology by default. For meaningful imagery,
+set `aria-label` or `aria-labelledby` on `slotProps.root`. The wrapper then has `role="img"`.
+Describe the illustration's meaning, not its shape. Use `alt=""` on a child image if the wrapper
+supplies its name.
 
 Shape is for decorative UI, image crops and illustrations. Keep essential text outside a shape that
 could crop it. Use Surface or Card for interactive content: masks can clip focus indicators and touch
@@ -128,23 +126,24 @@ Every morph contour has 256 points with a consistent winding direction and a sha
 start. The build samples the existing cubic paths by perimeter and snaps nearby samples to sharp
 corners. CSS can therefore interpolate every catalog pair without generating geometry in the
 browser. Endpoint polygons approximate the original curves; browser tests compare all 35 endpoints
-with their original SVG masks at 120px. Use morph=false when exact static cubic rendering is wanted.
+with their original SVG masks at 120px. Set `morph={false}` for exact static cubic contours.
 
 The default transition follows the theme's precompiled default-spatial spring curve and duration. Native
 CSS transitions retarget from the current visible contour when variant changes again. This provides
 position continuity; it does not claim AndroidX Morph feature matching or velocity-preserving
 spring retargeting. Replacing/remounting the element starts at its new shape rather than morphing.
 
-Public CSS properties customize motion through an ordinary compiled class or enclosing scope:
+Set the motion tokens on the root or an ancestor:
 
 ```css
 .slow-illustration {
-  --md3e-shape-morph-duration: 700ms;
-  --md3e-shape-morph-easing: ease-in-out;
+  --md-comp-shape-morph-duration: 700ms;
+  --md-comp-shape-morph-easing: ease-in-out;
 }
 ```
 
-morph=false switches directly using the exact SVG mask. prefers-reduced-motion disables the
+The older `--md3e-shape-morph-duration` and `--md3e-shape-morph-easing` properties remain fallbacks.
+`morph={false}` switches directly to the SVG mask. `prefers-reduced-motion` disables the
 transition while retaining the polygon silhouette; browsers without clip-path polygon support fall
 back to the SVG mask. Responsive percentage coordinates scale with the box without a resize observer.
 There is no requestAnimationFrame loop, animation dependency, runtime CSS factory or client theme

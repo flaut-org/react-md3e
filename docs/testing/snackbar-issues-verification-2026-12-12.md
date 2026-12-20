@@ -1,36 +1,36 @@
-# Snackbar supporting-text verification — 2026-12-12
+# Snackbar supporting text verification, 2026-12-12
 
 ## Scope and finding
 
-Fixes [#127](https://github.com/flaut-org/react-md3e/issues/127): the registered Toast.Title message
-uses a native `h2`, whose browser font size, weight and block margins overrode inherited BodyMedium.
-The focused correction resets message margins and inherits its active parent font and color.
-The public class/token contract, native registration, padding, timer and close behavior are unchanged.
-A patch Changeset and the SB-101 regression accompany the fix.
+In [#127](https://github.com/flaut-org/react-md3e/issues/127), the browser's default `h2` font
+size, weight, and block margins overrode the inherited BodyMedium style on `Toast.Title`.
+The fix resets message margins and inherits the parent font and color. It preserves public
+classes and tokens, title registration, padding, timing, and dismissal.
 
-The isolated branch contains only Snackbar source, its documentation/tests/requirement, this report
-and its Changeset. It has no dependency on the accompanying Dialog or Tooltip branches.
+The isolated change included Snackbar, its documentation, SB-101, the regression test, this
+record, and a patch changeset. It did not depend on the Dialog or Tooltip changes.
 
 ## Sources and prior UI discovery
 
-The initial dated implementer and independent QA inventories were saved before their respective
-browser checks. They remain in the original review worktree's ignored `test-results/ui-review/`
-directories; the following results summarize those actual runs, not a new visual review of this branch.
+The implementer and independent reviewer saved dated inventories before their respective browser
+checks in the original worktree's ignored `test-results/ui-review/` directory. The visual evidence
+below comes from that combined review, not a browser rerun on the isolated branch.
 
 - [Material Snackbar specs](https://m3.material.io/components/snackbar/specs): supporting-text and
   inverse color roles.
 - [AndroidX SnackbarTokens.kt](https://github.com/androidx/androidx/blob/160825094a81825468a95b115bfb1b541e549856/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/SnackbarTokens.kt),
   revision `160825094a81825468a95b115bfb1b541e549856`, token v0_103: BodyMedium and 48/68dp heights.
 - The supplied [Figma prototype](https://www.figma.com/proto/ynHnytFp5SVgnzDU69WuoR/Material-3-Design-Kit--Community-?node-id=53977-34279)
-  was actually accessed through design context, a viewed screenshot and prototype interactions.
-  Single-line/two-line samples are 344×48 / 344×68, regular BodyMedium 14px/20px.
+  was available through design context, an inspected screenshot, and prototype interactions.
+  The single-line and two-line samples measured 344 × 48 and 344 × 68, respectively.
+  Both used regular BodyMedium at 14 px with a 20 px line height.
 - The shared library theme keeps its existing 0.2px tracking; this kit uses 0.25px. This change does
   not alter the shared type scale or claim exact full-kit parity.
 
-## Actual UI evidence from the original combined review
+## UI evidence from the combined review
 
-Implementer and separate independent QA used the built package in Storybook, Chromium 156 and
-WebKit 27.2 on macOS arm64. Images were actually opened and visually inspected.
+The implementer and independent reviewer tested the built package in Storybook using Chromium 156
+and WebKit 27.2 on macOS arm64. Both inspected the images.
 
 | Check                         | Result and evidence scope                                                                                                                              |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -46,9 +46,9 @@ The original combined worktree also passed 738 unit tests, package/Next/Storyboo
 format, public type checks, package validation and UI-contract validation. Those totals include
 other components and are **not** represented as an isolated-branch rerun.
 
-Independent QA retained and resolved a fixture-precondition failure: punctuation-bearing Storybook
-URL arguments left the original short message in place, invalidating a supposed two-line case.
-The corrected public message was read back and measured at 68px. No threshold was relaxed.
+The independent reviewer found that punctuation in Storybook URL arguments left the short message
+in place during the two-line case. The reviewer retained that failed setup, checked the corrected
+message, and measured a height of 68 px without changing the threshold.
 
 ## Isolated-branch checks
 

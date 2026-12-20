@@ -1,17 +1,16 @@
-# Component customization migration
+# Add or change CSS customization
 
-Documented before CSS changes, 2026-12-05. Each implementation agent owns one public component (and
-only explicitly assigned private children), not another public composition part. The parent owns
-shared build infrastructure, root exports, shared styles and grouped documentation integration.
+Before editing CSS, read the [customization contract](customization.md), the component design guide,
+and the corresponding [slot guide](slots/README.md). Update the slot guide first.
+Describe each class target and condition, each token's scope, and the fallback when no override is set.
+Document only real parts and supported controls.
 
-Read [the accepted contract](customization.md), repository instructions, component design and its
-slot guide first. Component/slot guides already declare the semantic slot class targets. Extend the
-class table before adding extra styling-only parts or prop-derived state keys. Keep every declared
-key attached to a real, documented element/condition; remove speculative/unimplemented keys.
+## Declare the public API
 
-## Files and names
-
-For `TextField`, colocate `text-field.classes.ts` and `text-field.tokens.ts` with the implementation:
+Colocate the maps with the component in `*.classes.ts` and `*.tokens.ts`.
+Export the readonly objects and key types through the component's public entry and package root.
+For example, these are subsets of the [TextField classes](../packages/react-md3e/src/components/text-field/text-field.classes.ts)
+and [tokens](../packages/react-md3e/src/components/text-field/text-field.tokens.ts):
 
 ```ts
 export const textFieldClasses = {
@@ -28,66 +27,79 @@ export const textFieldTokens = {
 export type TextFieldTokenKey = keyof typeof textFieldTokens;
 ```
 
-This is an illustrative subset, not the complete TextField contract. The existing semantic slot
-names are the canonical keys. Add useful styling-only parts such as a notch only if they exist.
-Attach stable classes alongside private Linaria classes in every render branch. Avoid new render
-wrappers, context, class registries, runtime token resolution and additional client directives.
-Use direct constants in extracted structural selectors, importing from the `*.classes` module
-rather than an implementation barrel (which can create evaluation cycles). Keep compatibility data
-attributes in markup and behavior hooks; styling must no longer require them for structural parts.
-Keep browser focus/value/autofill predicates and Base UI-owned state attributes as CSS inputs.
+Use explicit `as const` objects. The [reference generator](../scripts/generate-customization-reference.mjs)
+reads literal keys and values. Use `md3e-<Component>-<key>` for classes and `--md-comp-<component>-<property>` for tokens.
+Keep token names unique across maps. For example, Calendar's hypothetical `dayIndicatorSize` and CalendarDay's
+`indicatorSize` would both map to `--md-comp-calendar-day-indicator-size`.
+Use a distinct parent role such as `cellIndicatorSize`.
 
-Do not derive a primitive's checked/open/selected classes solely from controlled props: uncontrolled
-state would become stale. Prefer the existing native/primitive state selector, or the primitive's
-own `className`/render-state callback when a public state class is useful. Such a callback selects
-plain constants during the primitive's existing render; it must not introduce mirrored state,
-effects, observers or extra rerenders. Verify controlled and uncontrolled interaction, not SSR alone.
+A part that delegates all visual styling can export an empty readonly token map with a `never` key type.
+Name the visual owner in the guide. Do not invent unused tokens or add wrappers to populate the map.
 
-Use `var(${tokens.someProperty}, existingFallback)` where the property is consumed. General tokens
-must remain effective in every relevant variant/state. More specific state tokens may fall back to
-general tokens, then the exact old value. Tokens must work when declared on the owning root or an
-ancestor; do not redeclare public defaults on descendants. Do not expose unused tokens or introduce
-an arbitrary token factory. Dimension fallbacks retain their units; numerical CSS variables must
-not accidentally become px values through object serialization.
+## Attach classes
 
-Use private contextual fallback channels only for controls that an existing composition actually
-sets. The build-only `componentValue(names, fallback, contextualNames)` accepts an explicit subset
-for this purpose; its default retains all supplied names for shared composition bridges. A component
-may centralize its known contextual subset in a local build-only value helper. Do not inflate every
-size/typography fallback with hypothetical contextual channels: those names are private, not future
-public controls, and duplicated fallback chains increase extracted CSS without improving DX.
+1. Use the semantic slot name for each native part. Document any styling-only parts, such as an outline notch.
+2. Attach stable classes alongside the extracted classes. Merge consumer classes in every render branch,
+   including replacements, portals, loading states, empty states, and polymorphic roots.
+3. Preserve native and ARIA attributes, compatibility markers, Base UI behavior, and [slot composition](slots/implementation-guide.md).
+   Do not add wrappers, runtime registries, React context, or client directives for styling.
+4. Import structural selector constants directly from `*.classes`. Importing the component barrel can create evaluation cycles.
+   For shared private parts without a documented public class, reuse the native part's extracted class constant.
+   Do not expose generated hashes or depend on diagnostic data attributes for structural styling.
 
-Keep public token identities unique across component maps. A parent property beginning with a
-child's suffix can collide with that child's namespace: Calendar's hypothetical `dayIndicatorSize`
-and CalendarDay's `indicatorSize` would both become `--md-comp-calendar-day-indicator-size`.
-Use a distinct parent role such as `cellIndicatorSize`; a transparent wrapper delegates to the
-visual owner's map instead of accidentally aliasing a second set of names.
+Keep browser states such as focus, value, and autofill in CSS. Use Base UI state attributes for state that Base UI owns.
+If you expose a state class, select its constant in the existing `className` or render callback.
+Do not derive checked, open, or selected classes from controlled props alone. Uncontrolled changes would leave them stale.
 
-## Coordination and verification
+Keep disabled states above ordinary variant and selection rules. Use `:where()` to reduce unnecessary specificity,
+but keep state selectors strong enough to override the base rules. Do not use `!important` to block application overrides.
 
-- Modify only the assigned component/private files, its individual `docs/slots/<name>.md` and
-  colocated tests. Do not edit root exports, package metadata, shared helpers, grouped component
-  guides, aggregate changesets or other components. Report required shared changes to the parent.
-- In a shared styles/types family, coordinate ownership with the parent before editing. Do not
-  overwrite another agent's changes. Avoid global build/format/lint commands and generated dist.
-- Preserve slot forwarding, Base UI primitives, native/ARIA behavior, refs and event ordering.
-- Preserve RSC serialization: JSX may arrive deferred. Use the private `resolveSlotElement` adapter
-  before direct trigger-prop inspection; React's public traversal resolves it without reading
-  private fields, changing the element key or introducing a client wrapper.
-- Record independent pre-test invariants under `test-results/ui-review/css-customization/<name>/`;
-  source assertions and previous snapshots are not the definition of correct behavior.
-- Add meaningful component coverage for emitted stable classes and token behavior. Scoped type and
-  source tests may run without mutating shared build outputs. The parent runs final global checks,
-  browser integration, independent QA and commit/PR steps. Do not change image baselines.
-- Report exact owned files, classes/tokens, verified checks, and remaining limitations. Do not claim
-  browser PASS from compilation or source inspection. Do not commit or push the shared branch.
+## Consume tokens
 
-Transparent composition/behavior parts with no independent visual skin may export an empty readonly
-token map and a `never` TokenKey; document the delegated visual owner explicitly. Do not invent unused
-tokens, change defaults or add native wrappers merely to make a token map nonempty. Independently
-styled parts must expose meaningful controls consumed by their own skin.
+Use `var(${tokens.someProperty}, existingFallback)` where the style reads the value.
+Keep the original units and preserve unitless numbers during serialization.
+Share typography and geometry tokens between parts that must align, such as the TextField label and legend.
+Do not expose private animation samples as tokens.
 
-In this macOS environment, run tooling with `/opt/homebrew/bin/asdf exec npm` and escalate execution
-when the filesystem sandbox cannot read the external asdf runtime. The pinned Node binary is
-`/Users/abriginets/.asdf/installs/nodejs/26.13.1/bin/node`; Git is `/opt/homebrew/bin/git`. Always set
-the supplied CSS worktree as working directory. Do not use the original checkout or flaut-nextjs.
+Keep public tokens inherited. Do not assign public defaults inline, on descendants, or in a parent component's styles.
+Use [`componentValue(names, fallback, contextualNames)`](../packages/react-md3e/src/styles/component-value.ts)
+at build time for composition defaults. Order `names` from specific to general.
+The helper checks all public names before the corresponding private `--_md3e-context-*` properties.
+By default, `contextualNames` includes every supplied name. Pass an explicit subset when a composition sets only
+some of those defaults. Unused fallback chains increase the size of extracted CSS.
+
+Keep the `md3e` layer across automatic, compatibility, and aggregate assets.
+Preserve [CSS splitting, deduplication, source maps, and client directives](css-loading.md).
+Avoid runtime rule generation or style insertion.
+
+## Verify the change
+
+1. Before testing or reading implementation results, record independent invariants under the
+   [UI quality workflow](testing/ui-quality.md). Snapshots and current code do not define correct behavior.
+2. Add colocated coverage for class forwarding, inherited token values, and ordinary application overrides.
+   Check both stylesheet orders and both controlled and uncontrolled interaction.
+   Include nested scopes, portals, outlined geometry, browser states, reduced motion, forced colors, and RTL where applicable.
+3. Run `npm run docs:customization` to regenerate the grouped guides and [complete reference](customization-classes.md).
+   Run `npm run check:customization` to check for drift without writing files.
+4. Build the package before linting. Run `npm run check` for package, server import, CSS, browser, and bundler checks.
+   Verify layer order and tree shaking against the built package.
+5. Follow the UI workflow for real browser inspection and independent review. Never approve image baselines automatically.
+   Mark unexecuted checks UNVERIFIED.
+
+## Coordinate parallel changes
+
+Assign each public component, its slot guide, its tests, and any private children explicitly.
+A public child needs its own assignment. Agree on ownership before editing shared styles and types.
+Leave root exports, package metadata, shared helpers, grouped guides, generation, and changesets to the coordinator.
+The coordinator runs the global builds, browser integration, and independent QA.
+
+Work only on your assigned files. Avoid shared build output, global fixes, and commits to a shared branch.
+Report the files and contracts you changed, the checks you ran, and any remaining gaps.
+Use scoped commands while others edit the workspace. For example:
+
+```sh
+npm exec -- eslint packages/react-md3e/src/components/text-field --fix
+npm exec -- prettier docs/slots/text-field.md --write
+```
+
+Do not pass a path to `npm run lint:fix` to limit its scope. The script also passes `.` to ESLint.

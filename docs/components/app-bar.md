@@ -1,12 +1,10 @@
 # AppBar
 
-See the [slot API and Material UI compatibility notes](../slots/app-bar.md) for native root
-props, owner-state callbacks and the existing MD3 content wrapper slots.
+`AppBar` renders a native `header`. With the default `scrollBehavior="none"`, a Server Component
+can render it without hydration. Automatic scrolling adds a client subscription. The layout and
+labels still render on the server. Actions such as IconButton hydrate independently.
 
-A server-compatible MD3 Expressive top app bar. It renders a native header, uses precompiled CSS,
-and requires no hydration in its default static mode when rendered from RSC. Opt-in automatic
-scrolling adds a private client subscription; layout, labels and actions still render on the server.
-Interactive actions can be independent client components such as IconButton.
+Use [AppBar slots](../slots/app-bar.md) for native header props and content wrappers.
 
 ```tsx
 import { AppBar, IconButton } from '@flaut-travel/react-md3e';
@@ -46,27 +44,27 @@ this static layout; its interactive children use the relevant primitives.
 | `position`                                         | fixed (default), absolute, sticky, static, relative                    |
 | `scrolled`                                         | Surface/elevation override; automatically derived with scroll behavior |
 | `children`                                         | Custom title-area content; Search composition for the search variant   |
-| `slotProps.root` native attributes/ref             | Native header props, including dir, aria attributes, and React 19 ref  |
+| `slotProps.root`                                   | Native header props, including dir, aria attributes, and React 19 ref  |
 | `slotProps.root.className`, `slotProps.root.style` | Standard React composition                                             |
 
-MD3 Expressive replaces older medium/large bars with **mediumFlexible/largeFlexible**. Centered
-layout is an alignment option rather than a separate obsolete variant. No MD2 variant aliases or
-MUI palette-color mappings are added.
+Use `mediumFlexible` or `largeFlexible` for an expanded bar. For a centered title, set
+`titleAlign="center"`. AppBar does not support MD2 variant aliases or MUI palette names.
 
-The root is a header. Title appearance does not imply a heading level: pass the appropriate h1/h2
-with its default margin/font reset, or use a string when the page heading is elsewhere. Navigation
-and action controls must provide their own accessible names. `dir="rtl"` changes logical placement.
-Centered small bars balance side columns when space allows and preserve room for unequal action
-counts on narrower screens. Long titles wrap and can increase the minimum bar height.
+The title style does not set a heading level. Pass a heading with its default margin and font reset,
+or use a string if the page heading appears elsewhere. Give navigation and action controls accessible
+names. Use `slotProps.root.dir` to override text direction.
+
+Centered small bars balance the side columns when space permits. Narrow bars leave room for different
+numbers of actions on each side. Long titles wrap and can increase the height.
 
 ## Measurements and theme
 
-| Variant        | Minimum height | With subtitle | Title role      | Subtitle role |
-| -------------- | -------------- | ------------- | --------------- | ------------- |
-| search         | 64px           | —             | bodyLarge input | —             |
-| small          | 64px           | 64px          | titleLarge      | labelMedium   |
-| mediumFlexible | 112px          | 136px         | headlineMedium  | labelLarge    |
-| largeFlexible  | 120px          | 152px         | displaySmall    | titleMedium   |
+| Variant          | Minimum height | With subtitle | Title role      | Subtitle role |
+| ---------------- | -------------- | ------------- | --------------- | ------------- |
+| `search`         | 64px           | —             | bodyLarge input | —             |
+| `small`          | 64px           | 64px          | titleLarge      | labelMedium   |
+| `mediumFlexible` | 112px          | 136px         | headlineMedium  | labelLarge    |
+| `largeFlexible`  | 120px          | 152px         | displaySmall    | titleMedium   |
 
 The first navigation/action row is at least 64px. Expanded labels have 16px horizontal insets.
 They grow instead of clipping long text or larger user typography. Custom children are responsible
@@ -80,8 +78,7 @@ Theme changes update AppBar colors with the rest of the scope, without a separat
 background-color fade. A registered numeric scroll blend retains the fast effects
 transition between surface and surfaceContainer. The background color blends both
 roles from the current theme on every frame; no previous-scheme color is retained.
-Native root background styles still override that color normally. Forced colors,
-scroll settling and the server boundary are unchanged.
+A background style on `slotProps.root` overrides the blended color.
 
 ## Scroll and positioning
 
@@ -190,10 +187,9 @@ navigation, clear/back actions, focus restoration and docked/full-screen results
 application-owned results follow the [Search contract](search.md). A bare SearchBar supplies only
 an input and does not implement the recommended expanding search view.
 
-The header remains server-compatible and does not import Search's client implementation.
-Only an explicitly enabled scroll behavior adds the private scroll subscription. Pass the Search composition from a server page, or from
-a consumer client component when controlled query/results behavior is needed. Search stays owned
-by its existing feature directory.
+The header does not import the Search client implementation. A Server Component can compose both.
+Use a Client Component for controlled queries or results. Only automatic scroll behavior adds an
+AppBar scroll subscription.
 
 Use `navigationIcon` and `actions` for controls outside the search surface; use Search's `leading`
 and `trailing` for controls inside. Omit the internal search glyph with `leading={null}` when
@@ -213,9 +209,6 @@ Leading and trailing icons use onSurfaceVariant. The expanded Search view keeps 
 colors, geometry and theme inheritance. Reduced-motion and forced-colors handling remain in the
 shared Search implementation. AppBar automatically loads Search, SearchBar, IconButton and ripple styles. Additional result
 components load their own CSS from their imports. The legacy `/app-bar/styles.css` export remains available.
-
-All four current Material variants and automatic scroll behaviors are available; AppBar is marked
-implemented in the README. Platform adaptations and visual verification limits are listed below.
 
 ## Sources
 

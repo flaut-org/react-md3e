@@ -1,4 +1,4 @@
-# Dialog closed-backdrop verification — 2026-12-15
+# Dialog closed-backdrop verification, 2026-12-15
 
 ## Initial invariant discovery (v1, before browser execution)
 
@@ -54,38 +54,41 @@ this is a web hit-testing fix, not a redesign or complete component conformance 
   check, workspace/tooling/NodeNext/Bundler consumer typechecks, package checks (CSS extraction,
   ESM/server boundaries), customization synchronization/drift and UI-contract validation passed.
   All 738 unit tests and all eight UI-contract utility tests passed.
-- Browser command: `npm exec -- playwright test --config test-results/dialog.playwright.config.ts`.
-  The ignored task-local config selects every Dialog `*.browser.spec.ts`, one Chromium worker,
-  zero retries, and production Next/Storybook web servers; no source aliases or motion overrides.
-  For a standard full-runner environment, use `npm run test:browser -- dialog` after its fixture
-  builds (that config also starts the unrelated Vite consumer).
-- The implementer actually viewed the reopened expressive Dialog screenshot from the passing
-  run: readable title/body/actions, centered surface, expected scrim, no visible clipping.
-  Independent intermediate-frame inspection is recorded separately below.
+- The review ran `npm exec -- playwright test --config test-results/dialog.playwright.config.ts`
+  with an ignored local configuration, not a file in the checkout. It selected every Dialog
+  `*.browser.spec.ts` file, one Chromium worker, zero retries, and production Next.js and Storybook
+  servers. It used neither source aliases nor motion overrides.
+- The implementer inspected the screenshot of the reopened expressive Dialog. The title, body,
+  and actions were readable. The dialog was centered over its scrim without visible clipping.
+  The independent review below covers intermediate frames.
 
-### Harness anomalies retained and resolved
+To use the [standard runner](../../playwright.config.ts) instead, build the package, production
+Next.js fixture, Storybook, and Vite fixture. Then run `npm run test:browser -- dialog`.
+The standard runner also starts the Vite consumer.
 
-Initial post-fix runs are retained rather than reported as green: background/parent ARIA role
-locators timed out while a modal intentionally hid them, including after child reopening.
-Capturing their real element handles before opening fixed the oracle without altering interaction
-or waiting for unmount. A native transition's `finished` promise rejected with AbortError when
-rapid reopening legitimately cancelled/retargeted it. The settle helper now observes cancellation
-and resamples the replacement animations until genuinely idle; it does not treat cancellation
-as completion. Transient closed/connected/running/hit-target assertions remain unchanged.
-The corrected run passed all 24 cases. Initial tooling type errors for optional recorder samples
-were corrected with explicit missing-sample handling; spatial coverage requirements remain intact.
+### Test and recorder findings
+
+The initial post-fix checks timed out because the modal hid background and parent elements from
+role locators. The same happened after reopening the child. The corrected check captured element
+handles before opening, without changing the interaction or waiting for unmount.
+
+Rapid reopening canceled or redirected the native transition. The `finished` promise rejected with
+`AbortError`. The helper now checks replacement animations until none are running instead of treating
+cancellation as completion. The original assertions still require a closed, connected popup, running
+motion, and a reachable target. All 24 cases then passed. Explicit handling of missing samples also
+fixed the initial recorder type errors without lowering spatial coverage requirements.
 
 ## Independent QA
 
-Independent `ui-qa` review found no component/source blockers. Its separately saved initial
-inventory and execution report are retained under ignored
+The independent `ui-qa` reviewer found no blocking component defects. The review recorded its
+initial inventory and results in the ignored file
 `test-results/ui-review/dialog-backdrop-independent-discovery-2026-12-15.md`.
 
 - Actual raw-click reopening on the same connected paper during native exit, nested parent
   shielding, retained input identity/value, controlled veto and final keyboard focus restoration
   passed. Exploratory coverage included dark/compact/RTL/reduced motion, a hidden parent with
   resize, and emulated touch veto. No new console errors or clipping were observed.
-- The reviewer actually viewed nine matrix images, including standard/expressive enter/open/exit,
+- The reviewer inspected nine matrix images, including standard/expressive enter/open/exit,
   dark RTL retained state, nested dark and touch veto, plus final standard-control native frames.
   This is visual inspection, not screenshot-baseline approval or complete Material/Figma parity.
 - Independent spatial constraints passed for viewport-contained paper and every scrim edge.

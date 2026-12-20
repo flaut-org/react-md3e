@@ -1,51 +1,52 @@
-# Offline Material shape export
+# Regenerate Material shape paths
 
-Normal package builds need only the pinned Node.js/asdf toolchain. The 35 paths are checked into
-`src/tokens/shape-paths.generated.ts`; Linaria encodes them into CSS at build time. No
-geometry library or path generation is used by a component at runtime.
+Normal package builds use the [checked-in contours](../../packages/react-md3e/src/tokens/shape-paths.generated.ts).
+You need Java and Kotlin only to update the contours after a source change.
 
-`ExportShapes.kt` adapts the original Apache-2.0 AndroidX MaterialShapes definitions at
-revision `89d9aa6a5b9fc6e4847002be42f3c6891b091c9e`:
-https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/MaterialShapes.kt
+## Source and output
 
-The adapter removes Compose UI/path/composable functions, replaces Offset/Matrix with local
-2D operations and fastMap with map, and exports the existing normalized cubic contours with six
-decimal places. Shape coordinates, corner roundings, repetition/mirroring and rotations are retained.
-Rounding and normalization use Google's unmodified graphics-shapes JVM artifact. No shape is
-approximated with a hand-drawn star or polygon. This exporter supplies exact static cubic contours.
+[ExportShapes.kt](ExportShapes.kt) adapts AndroidX
+[MaterialShapes.kt at `89d9aa6`](https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/MaterialShapes.kt)
+under Apache 2.0. See the [third-party notices](../../packages/react-md3e/THIRD_PARTY_NOTICES.md).
 
-The normal Node/Linaria build derives compatible 256-point polygons from those checked-in paths in
-src/styles/shape-morph.ts, with consistent winding/phase and sharp-corner samples. These approximations
-support CSS-only morphing; they do not require rerunning the Java exporter. Exact SVG masks remain
-available through morph=false. No sampler or animation geometry enters the UI JavaScript graph.
+The exporter removes Compose UI functions, substitutes local 2D operations for `Offset` and `Matrix`,
+and uses `map` instead of `fastMap`. It retains the coordinates, corner rounding, repetitions, reflections,
+and rotations. Google's graphics-shapes JVM library rounds and normalizes the cubic contours.
+The exporter writes coordinates to six decimal places.
 
-Only maintainers regenerating assets need a temporary Java/Kotlin toolchain. Verified with:
+`<Shape morph={false} />` uses the static SVG masks. For CSS transitions, the
+[build-time sampler](../../packages/react-md3e/src/styles/shape-morph.ts) derives compatible 256-point polygons
+with consistent winding, starting points, and sharp corners. No geometry library runs in the browser.
 
-- Zulu OpenJDK 21.0.6 (an isolated temporary installation; no system/asdf configuration change).
-- Kotlin compiler 2.1.20, from JetBrains' official release archive.
-- `androidx.graphics:graphics-shapes-desktop:1.0.1` from Google's Maven repository.
-- `androidx.collection:collection-jvm:1.5.0` from Google's Maven repository.
+## Prepare the tools
 
-Pass tool locations explicitly; no global installation is required:
+The reference export used Zulu OpenJDK 21.0.6, JetBrains' Kotlin compiler 2.1.20, and two artifacts from Google's Maven repository:
+`androidx.graphics:graphics-shapes-desktop:1.0.1` and `androidx.collection:collection-jvm:1.5.0`.
+You can use a temporary installation without changing asdf or system settings.
 
-```sh
-asdf exec node scripts/shapes/generate.mjs \
-  /path/to/java \
-  /path/to/kotlinc \
-  /path/to/graphics-shapes-desktop-1.0.1.jar \
-  /path/to/collection-jvm-1.5.0.jar
-```
-
-The script compiles/runs in a temporary directory, cleans that directory in finally, validates the
-catalog, and writes formatted paths only when changed. It leaves geometry names in `shape-variants.ts`
-as a deliberate public API catalog; keep those names and the Kotlin export list synchronized when
-adopting a different upstream revision. Review the rendered gallery and rerun `npm run check` after
-regeneration. The package includes the Apache-2.0 license and provenance in THIRD_PARTY_NOTICES.md.
-
-Verified artifact SHA-256 values:
+Check the downloaded artifacts against these SHA-256 values:
 
 | Artifact                          | SHA-256                                                          |
 | --------------------------------- | ---------------------------------------------------------------- |
 | Kotlin compiler 2.1.20 ZIP        | a118197b0de55ffab2bc8d5cd03a5e39033cfb53383d6931bc761dec0784891a |
 | graphics-shapes-desktop 1.0.1 JAR | f305c1e1ac3eb7d20e54550f48e07b56a96951473dd3fe7bb8913ed0cd3a5e91 |
 | collection-jvm 1.5.0 JAR          | 70b35924e4babcdffa37d0e575ee039c56a2d97123342624c48b603233704341 |
+
+## Run the exporter
+
+1. Set `JAVA_HOME` to the JDK directory and `KOTLIN_HOME` to the extracted compiler directory containing `lib/kotlin-stdlib.jar`.
+   Set `JAR_DIR` to the directory that contains both JAR files.
+2. From the repository root, run:
+
+   ```sh
+   asdf exec node scripts/shapes/generate.mjs \
+     "$JAVA_HOME/bin/java" \
+     "$KOTLIN_HOME" \
+     "$JAR_DIR/graphics-shapes-desktop-1.0.1.jar" \
+     "$JAR_DIR/collection-jvm-1.5.0.jar"
+   ```
+
+3. Check that [the public shape names](../../packages/react-md3e/src/tokens/shape-variants.ts) match the Kotlin export list.
+   The [generator](generate.mjs) expects 35 contours. It formats the output and writes only changed content.
+4. Follow the [UI quality workflow](../../docs/testing/ui-quality.md) to inspect the rendered gallery.
+   Run `npm run check`.

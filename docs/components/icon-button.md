@@ -1,12 +1,10 @@
 # IconButton
 
-Native DOM props now belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/icon-button.md) for the current
-own-prop contract, native routing, replacement parts and documented adaptations.
+`IconButton` renders a single icon as a button or toggle. The server renders the button HTML.
+Base UI Button and the press ripple hydrate for interaction. Compiled CSS inherits the nearest
+theme without React context.
 
-An MD3 Expressive icon-only action built on Base UI Button. It is a client component for input,
-focus handling, and press ripple; it is also server-rendered and usable inside RSC. Styling is
-precompiled and follows ThemeProvider without React context.
+Give the button an accessible name through `slotProps.root`. See [IconButton slots](../slots/icon-button.md).
 
 ```tsx
 import { IconButton } from '@flaut-travel/react-md3e';
@@ -25,39 +23,39 @@ import { IconButton } from '@flaut-travel/react-md3e';
 </IconButton>;
 ```
 
-The direct entry is `@flaut-travel/react-md3e/icon-button`. This component accepts an icon from the
-consumer; it does not install an icon font or depend on an icon package.
+For a direct import, use `@flaut-travel/react-md3e/icon-button`. Supply your own icon. The component
+does not require an icon package or font.
 
 ## API
 
-| Prop                                               | Values / behavior                                                               |
-| -------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `variant`                                          | filled (default), tonal, outlined, standard                                     |
-| `size`                                             | extraSmall, small (default), medium, large, extraLarge                          |
-| `width`                                            | narrow, default (default), wide                                                 |
-| `shape`                                            | round (default), square                                                         |
-| `children`                                         | Decorative icon content; hidden from assistive technology                       |
-| `slotProps.root` aria-label / aria-labelledby      | At least one is required in TypeScript and must be nonempty at runtime          |
-| `selected`                                         | Controlled toggle state, reflected as aria-pressed; omit for an ordinary action |
-| `disableRipple`                                    | Disable press animation without losing focus feedback; default false            |
-| `slotProps.root.type`                              | Native button type; default button                                              |
-| `disabled`, `slotProps.root`                       | Native button behavior and React 19 ref forwarding                              |
-| `slotProps.root.className`, `slotProps.root.style` | Standard React composition                                                      |
+| Prop                                                    | Values / behavior                                                               |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `variant`                                               | filled (default), tonal, outlined, standard                                     |
+| `size`                                                  | extraSmall, small (default), medium, large, extraLarge                          |
+| `width`                                                 | narrow, default (default), wide                                                 |
+| `shape`                                                 | round (default), square                                                         |
+| `children`                                              | Decorative icon content; hidden from assistive technology                       |
+| `slotProps.root` with `aria-label` or `aria-labelledby` | At least one is required in TypeScript and must be nonempty at runtime          |
+| `selected`                                              | Controlled toggle state, reflected as aria-pressed; omit for an ordinary action |
+| `disableRipple`                                         | Disable press animation without losing focus feedback; default false            |
+| `slotProps.root.type`                                   | Native button type; default button                                              |
+| `disabled`, `slotProps.root`                            | Native button behavior and React 19 ref forwarding                              |
+| `slotProps.root.className`, `slotProps.root.style`      | Standard React composition                                                      |
 
-Use a stable action name for toggle buttons. Own state and callbacks in a consumer client component,
+Keep a toggle button's name stable. Manage selection and callbacks in a Client Component,
 for example `selected={favorite}` and `slotProps={{ root: { onClick: () => setFavorite(!favorite) } }}`. Selection changes
 both color and resting shape. Round changes to square; square changes to round. Pressing uses a
 smaller corner token. `aria-labelledby` references must point to existing meaningful text.
 
 ## Measurements and theme
 
-| Size       | Visual height | Icon | Narrow / default / wide visual width | Square corner     | Pressed corner |
-| ---------- | ------------- | ---- | ------------------------------------ | ----------------- | -------------- |
-| extraSmall | 32px          | 20px | 28 / 32 / 40px                       | medium / 12px     | small / 8px    |
-| small      | 40px          | 24px | 32 / 40 / 52px                       | medium / 12px     | small / 8px    |
-| medium     | 56px          | 24px | 48 / 56 / 72px                       | large / 16px      | medium / 12px  |
-| large      | 96px          | 32px | 64 / 96 / 128px                      | extraLarge / 28px | large / 16px   |
-| extraLarge | 136px         | 40px | 104 / 136 / 184px                    | extraLarge / 28px | large / 16px   |
+| Size         | Visual height | Icon | Narrow / default / wide visual width | Square corner     | Pressed corner |
+| ------------ | ------------- | ---- | ------------------------------------ | ----------------- | -------------- |
+| `extraSmall` | 32px          | 20px | 28 / 32 / 40px                       | medium / 12px     | small / 8px    |
+| `small`      | 40px          | 24px | 32 / 40 / 52px                       | medium / 12px     | small / 8px    |
+| `medium`     | 56px          | 24px | 48 / 56 / 72px                       | large / 16px      | medium / 12px  |
+| `large`      | 96px          | 32px | 64 / 96 / 128px                      | extraLarge / 28px | large / 16px   |
+| `extraLarge` | 136px         | 40px | 104 / 136 / 184px                    | extraLarge / 28px | large / 16px   |
 
 The actual button occupies at least **48×48px**, while the inner container retains the specified
 visual dimensions. This reserves interaction space in layout instead of overlapping neighboring
@@ -83,8 +81,7 @@ Read on 2026-11-15:
 - [Official icon-button specifications](https://m3.material.io/components/icon-buttons/specs),
   rendered in a browser: four variants, default filled appearance, width options, shape morphs,
   selected states, and 48px interaction targets.
-- [Base UI Button](https://base-ui.com/react/components/button), also verified against installed
-  version 1.9.0.
+- [Base UI Button](https://base-ui.com/react/components/button), also verified against version 1.9.0.
 - [AndroidX tokens at revision 89d9aa6a5b9fc6e4847002be42f3c6891b091c9e](https://github.com/androidx/androidx/tree/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens):
   XSmall/Small/Medium/XLargeIconButtonTokens and variant tokens 14_1_0;
   LargeIconButtonTokens v0_11_0 (its Uniform width supplies the default width).
@@ -129,38 +126,38 @@ Export: `iconButtonClasses`. [Authoritative slot and class contract](../slots/ic
 
 Export: `iconButtonTokens`.
 
-| Key                              | CSS custom property                                       | Target, state or fallback                                                               |
-| -------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `height`                         | `--md-comp-icon-button-height`                            | Visual container height; size-specific default, independent of the >=48px hit target.   |
-| `width`                          | `--md-comp-icon-button-width`                             | Visual width; by default effective icon size plus effective padding.                    |
-| `iconSize`                       | `--md-comp-icon-button-icon-size`                         | Icon wrapper inline/block size and font size; existing size-specific default.           |
-| `paddingInline`                  | `--md-comp-icon-button-padding-inline`                    | General visual horizontal padding, used when no width-specific token is set.            |
-| `narrowPaddingInline`            | `--md-comp-icon-button-narrow-padding-inline`             | Narrow-width padding; overrides paddingInline.                                          |
-| `defaultPaddingInline`           | `--md-comp-icon-button-default-padding-inline`            | Default-width padding; overrides paddingInline.                                         |
-| `widePaddingInline`              | `--md-comp-icon-button-wide-padding-inline`               | Wide-width padding; overrides paddingInline.                                            |
-| `borderRadius`                   | `--md-comp-icon-button-border-radius`                     | General visual radius, including selection; default existing round/square geometry.     |
-| `squareBorderRadius`             | `--md-comp-icon-button-square-border-radius`              | Square resting geometry, also selected round geometry; falls back to borderRadius.      |
-| `pressedBorderRadius`            | `--md-comp-icon-button-pressed-border-radius`             | Active pressed geometry; falls back to borderRadius, then size-specific pressed corner. |
-| `outlineWidth`                   | `--md-comp-icon-button-outline-width`                     | Visual border width; existing per-size 1/2/3px default.                                 |
-| `containerColor`                 | `--md-comp-icon-button-container-color`                   | General background color across variants and states.                                    |
-| `iconColor`                      | `--md-comp-icon-button-icon-color`                        | General foreground color inherited by decorative icon content.                          |
-| `outlineColor`                   | `--md-comp-icon-button-outline-color`                     | General outline color across variants and states.                                       |
-| `selectedContainerColor`         | `--md-comp-icon-button-selected-container-color`          | Selected background, ahead of containerColor.                                           |
-| `selectedIconColor`              | `--md-comp-icon-button-selected-icon-color`               | Selected foreground, ahead of iconColor.                                                |
-| `selectedOutlineColor`           | `--md-comp-icon-button-selected-outline-color`            | Selected outline, ahead of outlineColor.                                                |
-| `disabledContainerColor`         | `--md-comp-icon-button-disabled-container-color`          | Disabled background, ahead of containerColor.                                           |
-| `disabledIconColor`              | `--md-comp-icon-button-disabled-icon-color`               | Disabled foreground, ahead of iconColor.                                                |
-| `disabledOutlineColor`           | `--md-comp-icon-button-disabled-outline-color`            | Disabled outline, ahead of outlineColor.                                                |
-| `focusRingColor`                 | `--md-comp-icon-button-focus-ring-color`                  | Keyboard-visible focus outline color; default theme secondary.                          |
-| `focusRingWidth`                 | `--md-comp-icon-button-focus-ring-width`                  | Keyboard-visible focus outline width; default 3px.                                      |
-| `focusRingOffset`                | `--md-comp-icon-button-focus-ring-offset`                 | Keyboard-visible focus outline offset; default 3px.                                     |
-| `tonalContainerColor`            | `--md-comp-icon-button-tonal-container-color`             | See the authoritative slot guide for its native target, state or fallback.              |
-| `tonalColor`                     | `--md-comp-icon-button-tonal-color`                       | See the authoritative slot guide for its native target, state or fallback.              |
-| `standardColor`                  | `--md-comp-icon-button-standard-color`                    | See the authoritative slot guide for its native target, state or fallback.              |
-| `filledUnselectedContainerColor` | `--md-comp-icon-button-filled-unselected-container-color` | Existing filled-toggle-unselected background; ahead of containerColor.                  |
-| `filledUnselectedColor`          | `--md-comp-icon-button-filled-unselected-color`           | Existing filled-toggle-unselected foreground; ahead of iconColor.                       |
-| `tonalSelectedContainerColor`    | `--md-comp-icon-button-tonal-selected-container-color`    | Existing tonal-selected background; ahead of selectedContainerColor.                    |
-| `tonalSelectedColor`             | `--md-comp-icon-button-tonal-selected-color`              | Existing tonal-selected foreground; ahead of selectedIconColor.                         |
-| `standardSelectedColor`          | `--md-comp-icon-button-standard-selected-color`           | Existing standard-selected foreground; ahead of selectedIconColor.                      |
+| Key                              | CSS custom property                                       | Target, state or fallback                                                                                       |
+| -------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `height`                         | `--md-comp-icon-button-height`                            | Visual container height; size-specific default, independent of the >=48px hit target.                           |
+| `width`                          | `--md-comp-icon-button-width`                             | Visual width; by default effective icon size plus effective padding.                                            |
+| `iconSize`                       | `--md-comp-icon-button-icon-size`                         | Icon wrapper inline/block size and font size; existing size-specific default.                                   |
+| `paddingInline`                  | `--md-comp-icon-button-padding-inline`                    | General visual horizontal padding, used when no width-specific token is set.                                    |
+| `narrowPaddingInline`            | `--md-comp-icon-button-narrow-padding-inline`             | Narrow-width padding; overrides paddingInline.                                                                  |
+| `defaultPaddingInline`           | `--md-comp-icon-button-default-padding-inline`            | Default-width padding; overrides paddingInline.                                                                 |
+| `widePaddingInline`              | `--md-comp-icon-button-wide-padding-inline`               | Wide-width padding; overrides paddingInline.                                                                    |
+| `borderRadius`                   | `--md-comp-icon-button-border-radius`                     | General visual radius, including selection; default existing round/square geometry.                             |
+| `squareBorderRadius`             | `--md-comp-icon-button-square-border-radius`              | Square resting geometry, also selected round geometry; falls back to borderRadius.                              |
+| `pressedBorderRadius`            | `--md-comp-icon-button-pressed-border-radius`             | Active pressed geometry; falls back to borderRadius, then size-specific pressed corner.                         |
+| `outlineWidth`                   | `--md-comp-icon-button-outline-width`                     | Visual border width; existing per-size 1/2/3px default.                                                         |
+| `containerColor`                 | `--md-comp-icon-button-container-color`                   | General background color across variants and states.                                                            |
+| `iconColor`                      | `--md-comp-icon-button-icon-color`                        | General foreground color inherited by decorative icon content.                                                  |
+| `outlineColor`                   | `--md-comp-icon-button-outline-color`                     | General outline color across variants and states.                                                               |
+| `selectedContainerColor`         | `--md-comp-icon-button-selected-container-color`          | Selected background, ahead of containerColor.                                                                   |
+| `selectedIconColor`              | `--md-comp-icon-button-selected-icon-color`               | Selected foreground, ahead of iconColor.                                                                        |
+| `selectedOutlineColor`           | `--md-comp-icon-button-selected-outline-color`            | Selected outline, ahead of outlineColor.                                                                        |
+| `disabledContainerColor`         | `--md-comp-icon-button-disabled-container-color`          | Disabled background, ahead of containerColor.                                                                   |
+| `disabledIconColor`              | `--md-comp-icon-button-disabled-icon-color`               | Disabled foreground, ahead of iconColor.                                                                        |
+| `disabledOutlineColor`           | `--md-comp-icon-button-disabled-outline-color`            | Disabled outline, ahead of outlineColor.                                                                        |
+| `focusRingColor`                 | `--md-comp-icon-button-focus-ring-color`                  | Keyboard-visible focus outline color; default theme secondary.                                                  |
+| `focusRingWidth`                 | `--md-comp-icon-button-focus-ring-width`                  | Keyboard-visible focus outline width; default 3px.                                                              |
+| `focusRingOffset`                | `--md-comp-icon-button-focus-ring-offset`                 | Keyboard-visible focus outline offset; default 3px.                                                             |
+| `tonalContainerColor`            | `--md-comp-icon-button-tonal-container-color`             | Tonal background. Falls back to `containerColor`, the enclosing component's default, then `secondaryContainer`. |
+| `tonalColor`                     | `--md-comp-icon-button-tonal-color`                       | Tonal icon. Falls back to `iconColor`, contextual defaults, then `onSecondaryContainer`.                        |
+| `standardColor`                  | `--md-comp-icon-button-standard-color`                    | Standard icon. Falls back to `iconColor`, contextual defaults, then `onSurfaceVariant`.                         |
+| `filledUnselectedContainerColor` | `--md-comp-icon-button-filled-unselected-container-color` | Existing filled-toggle-unselected background; ahead of containerColor.                                          |
+| `filledUnselectedColor`          | `--md-comp-icon-button-filled-unselected-color`           | Existing filled-toggle-unselected foreground; ahead of iconColor.                                               |
+| `tonalSelectedContainerColor`    | `--md-comp-icon-button-tonal-selected-container-color`    | Existing tonal-selected background; ahead of selectedContainerColor.                                            |
+| `tonalSelectedColor`             | `--md-comp-icon-button-tonal-selected-color`              | Existing tonal-selected foreground; ahead of selectedIconColor.                                                 |
+| `standardSelectedColor`          | `--md-comp-icon-button-standard-selected-color`           | Existing standard-selected foreground; ahead of selectedIconColor.                                              |
 
 <!-- customization-contract:end -->

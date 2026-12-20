@@ -1,42 +1,33 @@
 # 0002: Styling compiler selection
 
-Status: accepted for the Button/theme slice, 2026-11-15; authoring amended by
-[0004](0004-button-behavior-and-object-styles.md).
+Accepted for Button and ThemeProvider on 2026-11-15. [ADR 0004](0004-button-behavior-and-object-styles.md)
+amends the authoring format. [CSS loading](../css-loading.md) describes the current asset layout.
 
 ## Decision
 
-Use Linaria 8 `css` tags in `*.styles.ts`, extracted by WyW 2 through Vite 7. CSS rules, variants,
-theme defaults, and motion curves become per-module CSS assets with dependency-aware public component
-entries; see [CSS loading](../css-loading.md). `dist/styles.css` is a compatibility opt-in. The distributed style modules export
-class-name strings and statically import their extracted CSS; they do not import a styling engine.
-The componentCss() plugin also emits a parallel CSS-free native Node graph. Conditional exports
-select the styled graph for bundlers and the CSS-free graph for Node; see CSS loading for conditions.
+Use Linaria 8 `css` tags in `*.styles.ts`. WyW 2 extracts the styles through Vite 7.
+Rules, variants, theme defaults, and motion curves become CSS assets.
+The distributed style modules export class names and import CSS, not a styling engine.
 
-Vite preserves UI modules. The preserve-directives plugin retains future client directives without
-adding one to the root. The Node/build theme factory is a separate bundled entry.
-
-Do not build a custom CSS compiler, runtime `sx` resolver, or MUI System adapter. A public styled
-factory is outside this slice. Linaria's React styled API remains a possible future consumer
-integration, but is not installed or represented as zero JavaScript.
+Preserve UI modules and individual client directives without adding a client directive to the package root.
+Bundle the theme generator separately for Node.js and build scripts.
+Do not add a custom compiler, runtime `sx` resolver, or MUI System adapter.
 
 ## Evidence
 
-- The actual Button and ThemeProvider styles compile from TypeScript, with light/dark colors,
-  pseudo-classes, sizes, selected state, media queries, and a sampled spring.
-- UI artifacts contain only class strings and React component logic. Package checks follow their
-  imports and reject Linaria, WyW, color utilities, rule insertion, or the theme factory.
-- Both Next.js/Turbopack and Storybook consume the compiled package without source aliases.
-- Production browser checks cover custom/nested/system themes and styled Suspense fallback and
-  content, including a client navigation.
-- Interaction changes do not insert style elements.
+- Button and ThemeProvider compile from TypeScript with both color schemes, pseudo-classes, sizes,
+  selection states, media queries, and a sampled spring.
+- [Package checks](../../scripts/check-package.mjs) inspect UI imports for Linaria, WyW, color utilities,
+  rule insertion, and the theme generator.
+- Next.js with Turbopack and Storybook consume the built package without source aliases.
+  Browser checks cover custom, nested, and system themes, interaction without style insertion,
+  and styled Suspense fallbacks and content after client navigation.
 
 ## Limits
 
-The selected API is class-based CSS-in-JS extraction, not a new public styled abstraction.
-Consumer-authored styled extraction, additional browsers, and exhaustive CSS ordering/flash analysis
-remain separate acceptance work. The current coverage does not prove every future component's RSC
-boundary automatically.
+The decision covers class-based extraction, not a public `styled` factory or consumer-authored
+`styled` wrappers. Each new component still needs its own server boundary and browser checks.
+The original tests did not establish exhaustive CSS ordering or first-paint behavior.
 
-References: [Linaria](https://github.com/callstack/linaria),
-[WyW Vite integration](https://github.com/Anber/wyw-in-js), and
-[the contract](../styling-contract.md).
+See [Linaria](https://github.com/callstack/linaria), [WyW](https://github.com/Anber/wyw-in-js),
+and the [styling contract](../styling-contract.md).

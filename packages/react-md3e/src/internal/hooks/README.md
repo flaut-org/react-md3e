@@ -1,27 +1,23 @@
 # Internal hooks
 
-Private React hooks live in this directory. Use kebab-case filenames ending in `*.hook.ts`,
-for example `use-ripple.hook.ts`, and React function names such as `useRipple`.
+Name private hooks `useSomething` and their files `use-something.hook.ts`. Keep hooks out of package exports.
+Put tests in [tests](tests/) and extracted CSS in the owning `*.styles.ts` module.
 
-Keep hooks out of public package exports unless a public hook API is explicitly introduced.
-Hooks that use state, effects, or browser interaction retain their client boundary; their CSS
-rules remain in separate build-time `*.styles.ts` modules. `use-ripple.hook.ts` imports the
-compiled ripple classes from `../ripple/ripple.styles.ts`.
+Keep browser state and subscriptions inside the client boundary. Separate calculations and DOM creation
+from the interaction lifecycle. For example, [useRipple](use-ripple.hook.ts) calls
+[measureRipple](../ripple/ripple-geometry.ts) for geometry and `createRippleInk` for node creation.
+It imports [compiled classes](../ripple/ripple.styles.ts) rather than generating CSS.
 
-Keep optional behavior inside clear positive conditional blocks. Separate calculations and DOM
-creation from lifecycle orchestration: `use-ripple.hook.ts` delegates measurement to
-`../ripple/ripple-geometry.ts` and creates ink through a focused `createRippleInk` helper.
+## Integration details
 
-`use-portal-container.hook.ts` resolves a themed portal container and inherited direction from a
-hidden DOM anchor. It reads DOM ancestry only, not computed style values; it does not create a
-client theme context or insert CSS rules.
-
-`use-list-typeahead.hook.ts` adds accent-insensitive label-prefix navigation to the public Base UI
-ToggleGroup composite. It has no timers or rendering state; Base UI owns roving arrow-key focus.
-
-`use-list-entry-focus.hook.ts` synchronizes the external listbox tab stop after selection/filtering
-changes and on focus exit. It leaves Base UI's in-group navigation intact, forwards the public root
-ref, and disconnects its observer when unmounted. It does not compute or mutate styles.
-
-`use-merged-refs.hook.ts` combines internal/consumer object and callback refs and retains React 19
-callback cleanup; TextField and Autocomplete use it without reading refs during rendering.
+- [usePortalContainer](use-portal-container.hook.ts) resolves the host after hydration.
+  A supplied container takes precedence over the nearest theme or Base UI portal and the document body.
+  A hidden anchor supplies the DOM ancestry and nearest explicit `dir`. No hook copies theme values.
+- [useListTypeahead](use-list-typeahead.hook.ts) matches label prefixes without accent marks.
+  Base UI retains arrow-key navigation and roving focus.
+- [useListEntryFocus](use-list-entry-focus.hook.ts) updates the listbox tab stop only while focus is outside.
+  It observes option and selection changes, forwards the root ref, and disconnects on unmount.
+- [useMergedRefs](use-merged-refs.hook.ts) combines callback and object refs with React 19 cleanup.
+  For components without hooks, use [mergeSlotRefs](../slots/merge-slot-refs.ts).
+- [usePickerMedia](use-picker-media.hook.ts) selects picker behavior and checks panel fit.
+  Use [CSS media queries](../../../../../docs/breakpoints.md) for layout alone.

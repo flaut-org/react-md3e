@@ -1,13 +1,5 @@
 # RadioGroup slots
 
-Read 2026-12-03 against the official [MUI RadioGroup API](https://mui.com/material-ui/api/radio-group/)
-(page reporting v9.6.0), [FormGroup API](https://mui.com/material-ui/api/form-group/) (page reporting
-v9.5.0), [structure guide](https://mui.com/material-ui/customization/overriding-component-structure/)
-and [RadioGroup implementation at v9.6.0](https://raw.githubusercontent.com/mui/material-ui/v9.6.0/packages/mui-material/src/RadioGroup/RadioGroup.js).
-The API/source identify one root and row layout; this component applies the shared slot convention
-to that existing root. There are no interior group parts or separate label/input slots to replace.
-No MUI implementation code was copied.
-
 | Slot   | Default | Purpose                                                                                       |
 | ------ | ------- | --------------------------------------------------------------------------------------------- |
 | `root` | `div`   | Actual Base UI radio group container, native attributes/events, class/style/ref and direction |
@@ -57,17 +49,22 @@ styling runtime or new theme provider. The existing client boundary remains just
 static slot configuration can cross RSC boundaries, while event handlers/refs/callbacks must respect
 React serialization rules. The [Radio design notes](../components/radio.md) retain MD3/AndroidX sources.
 
-Focused source types/SSR/composition checks and the pre-test inventory are recorded under
-`test-results/ui-review/all-slots-2026-12-02/radio-group/`. Actual browser selection/reset/ref/focus,
-RTL keyboard input, CSS extraction, images, hydration, built RSC and independent QA remain parent
-integration checks; source class stubs do not establish those claims.
+## Sources and adaptations
+
+The 2026-12-03 review covered the official [MUI RadioGroup API](https://mui.com/material-ui/api/radio-group/)
+(page reporting v9.6.0), [FormGroup API](https://mui.com/material-ui/api/form-group/) (page reporting
+v9.5.0), [structure guide](https://mui.com/material-ui/customization/overriding-component-structure/)
+and [RadioGroup implementation at v9.6.0](https://raw.githubusercontent.com/mui/material-ui/v9.6.0/packages/mui-material/src/RadioGroup/RadioGroup.js).
+The API/source identify one root and row layout; this component applies the shared slot convention
+to that existing root. There are no interior group parts or separate label/input slots to replace.
+No MUI implementation code was copied.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component tokens
-and stable semantic classes. This contract was extended before CSS changes on 2026-12-05.
+and stable semantic classes.
 Import `radioGroupClasses`, `RadioGroupClassKey`, `radioGroupTokens` and `RadioGroupTokenKey` from
 `@flaut-travel/react-md3e/radio-group` or the package root. The maps are readonly literal constants.
 
@@ -113,8 +110,4 @@ unlayered application CSS) can override layout without generated hashes, repeate
 </RadioGroup>
 ```
 
-Pre-test invariants and scoped source checks are recorded under
-`test-results/ui-review/css-customization/radio-group/`. Source SSR uses nonvisual style stubs;
-fresh extracted CSS, browser layout/cascade/keyboard/form behavior, production RSC/hydration and
-independent image review remain parent integration checks until actually executed.
 <!-- customization-contract:end -->

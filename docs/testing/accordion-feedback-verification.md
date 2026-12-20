@@ -1,20 +1,20 @@
-# Accordion presentation feedback — 2026-12-08
+# Accordion presentation review, 2026-12-08
 
-The later14:19 controlled-switch report exposed a separate temporal seam issue. Its correction
-and fresh discovery/results are in [accordion-switch-verification.md](accordion-switch-verification.md);
-the earlier static/lifecycle results below are retained as historical scope.
+The review covered outlines and gray bands between panels, hover feedback on expanded headers,
+and inherited motion. These results supersede the [initial visual assessment](accordion-verification.md)
+for those relationships.
 
-Scope: the user's adjacent-panel outlines/grey-band report, expanded-header hover behavior and
-correct inheritance of the library's animations. This follow-up supersedes the earlier broad
-visual result for these specific relationships; the original report/inventory remains preserved.
+A later recording at 14:19 showed a separate delay before the shadow disappeared between panels.
+The [controlled switch review](accordion-switch-verification.md) covers the revised timing requirement
+and correction. The static and lifecycle results below predate that change.
 
 ## Sources and criteria
 
-The two supplied screenshots and the 5.986667s, 1418×962 screen recording were inspected through
-native decoded frames. The live M3E reference was inspected again. The dated discovery amendment
-in [accordion-invariants.md](accordion-invariants.md) precedes the new implementation UI checks;
-independent QA derives its own criteria under `test-results/ui-review/accordion-feedback-independent/`.
-The existing [motion contract](../motion.md) supplies scheme, override and ripple expectations.
+The reviewer examined the two supplied screenshots, native frames from the 5.986667 s recording
+at 1418 × 962, and the live M3E reference. The [dated amendment](accordion-invariants.md) preceded
+the new UI checks. Independent QA recorded separate criteria under
+`test-results/ui-review/accordion-feedback-independent/`. The [motion contract](../motion.md)
+defines motion schemes, overrides, and ripple behavior.
 
 - Contiguous closed panels share outside corner ownership; an expanded panel is fully rounded.
 - Native closed surfaces have no artificial separator or overlapping shadow/outline band.
@@ -61,11 +61,10 @@ the two review directories above. No baseline images were added or approved.
 
 ## Verification scope
 
-Executed commands/results and independent checklist are recorded below. Browser
-evidence is native Chromium on macOS arm64, not a claim of all-engine or Figma parity. Geometry
-criteria retain 0.5 CSS px tolerance, complete paired recordings, <=100ms rAF gaps and actual
-intermediate poses. Gutter maxima derive from 16px times the generated spring peak; monotonic
-override easings use 16px. Positive permitted spring overshoot is not classified as a defect.
+Browser evidence covers native Chromium on macOS arm64. The geometry checks required complete
+paired recordings, intermediate positions, a 0.5 CSS px tolerance, and frame gaps of at most 100 ms.
+The maximum gutter was 16 px times the generated spring peak, or 16 px with monotonic easing overrides.
+The criteria allowed positive spring overshoot.
 
 **UNVERIFIED:** other browser engines/OSes, physical touch and assistive technology, exact Figma/
 official standalone MD3 Accordion parity, complete cross-component/bundler matrix and remote CI.
@@ -94,7 +93,7 @@ hover and keyboard focus; standard/expressive and system/component-tail timing/e
 paired geometry with permitted overshoot; reduced-motion/static press; native full-header ripple;
 and all original state/lifecycle/SSR/overlay integration checks.
 
-The implementation reviewer actually viewed the supplied-video reference frames 1/3, initial seam
+The implementer inspected the supplied video's reference frames 1/3, the initial seam
 failure, corrected closed/outlined groups, expanded-hover state, intermediate standard-motion frame
 and final pressed-ripple image. Image existence alone is not counted as visual evidence. No visual
 baselines were created, changed or approved.
@@ -116,23 +115,23 @@ as component failures or hover feedback. Source failures and justified amendment
 The combined checklist credits both parent integration and independent UI evidence; independent
 feedback QA did not repeat the full package/RSC graph audit.
 
-| UI checklist           | Result        | Scope / limits                                                                          |
-| ---------------------- | ------------- | --------------------------------------------------------------------------------------- |
-| Functional correctness | PASS          | Original values/events/lifecycle and current paint/token behavior                       |
-| Behavioral correctness | PASS          | Repetition, accepted/rejected state, closing lifecycle and press cancellation           |
-| Visual correctness     | PASS          | Source/final/intermediate images actually viewed; interior and outside contours checked |
-| Motion correctness     | PASS          | Both inherited schemes, overrides, native intermediate poses and shared ripple          |
-| Layout stability       | PASS          | Paired native geometry, permitted overshoot, no separation/overlap and fractional paint |
-| Accessibility          | PASS          | Native semantics, focus and zero axe violations; actual AT UNVERIFIED                   |
-| Keyboard interaction   | PASS          | Summary activation, visible focus, hidden-content skip and existing nested restoration  |
-| Touch interaction      | PASS          | Emulation only; native transient pressed feedback distinguished from settled hover      |
-| Responsive behavior    | PASS          | Compact/large-text inherited coverage and actual fractional/DPR paint controls          |
-| Integration            | PASS          | Production Next/Storybook, public overrides, nested controls and server streaming       |
-| Theme compatibility    | PASS          | Light/dark, standard/expressive, overrides and forced-color shadow suppression          |
-| RTL                    | PASS          | Existing compact interaction and custom-shape seam/contour cases                        |
-| SSR and hydration      | PASS          | Production native/deferred IDs and console-clean interaction                            |
-| RSC compatibility      | PASS (parent) | Native package/RSC checks; independent feedback re-audit remains UNVERIFIED             |
-| Browser compatibility  | PASS          | Chromium 156.0.8078.4 on macOS arm64 only; other engines/platforms UNVERIFIED           |
+| UI checklist           | Result        | Scope / limits                                                                            |
+| ---------------------- | ------------- | ----------------------------------------------------------------------------------------- |
+| Functional correctness | PASS          | Original values/events/lifecycle and current paint/token behavior                         |
+| Behavioral correctness | PASS          | Repetition, accepted/rejected state, closing lifecycle and press cancellation             |
+| Visual correctness     | PASS          | Inspected source, final, and intermediate images, including interior and outside contours |
+| Motion correctness     | PASS          | Both inherited schemes, overrides, native intermediate poses and shared ripple            |
+| Layout stability       | PASS          | Paired native geometry, permitted overshoot, no separation/overlap and fractional paint   |
+| Accessibility          | PASS          | Native semantics, focus and zero axe violations; actual AT UNVERIFIED                     |
+| Keyboard interaction   | PASS          | Summary activation, visible focus, hidden-content skip and existing nested restoration    |
+| Touch interaction      | PASS          | Emulation only; native transient pressed feedback distinguished from settled hover        |
+| Responsive behavior    | PASS          | Compact/large-text inherited coverage and actual fractional/DPR paint controls            |
+| Integration            | PASS          | Production Next/Storybook, public overrides, nested controls and server streaming         |
+| Theme compatibility    | PASS          | Light/dark, standard/expressive, overrides and forced-color shadow suppression            |
+| RTL                    | PASS          | Existing compact interaction and custom-shape seam/contour cases                          |
+| SSR and hydration      | PASS          | Production native/deferred IDs and console-clean interaction                              |
+| RSC compatibility      | PASS (parent) | Native package/RSC checks; independent feedback re-audit remains UNVERIFIED               |
+| Browser compatibility  | PASS          | Chromium 156.0.8078.4 on macOS arm64 only; other engines/platforms UNVERIFIED             |
 
 No unresolved component defect remains in the independently executed feedback scope. Full raw
 report/checklist and the exact viewed-image list are under

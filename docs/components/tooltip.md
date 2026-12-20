@@ -1,35 +1,59 @@
 # Tooltip
 
-`Tooltip` is exported from the root and `/tooltip`. `variant="plain"` (default) provides a short,
-noninteractive description. `variant="rich"` provides a longer explanation with an optional headline
-and up to two relevant text actions. JSX never selects a visual variant automatically. Forms and
-general interactive panels belong in Popover.
+Use `Tooltip` for a short description or a longer explanation with actions. Import it from the
+package root or `/tooltip`. The default `variant="plain"` is noninteractive. Set `variant="rich"`
+for an optional headline and up to two text actions. JSX does not select the variant.
+Use [Popover](popover.md) for forms or other interactive panels.
+The rich example uses the application's `reviewAllowance` click handler in a Client Component.
 
 ```tsx
-<Tooltip title={<>Delete <strong>selected items</strong></>}>
-  <IconButton slotProps={{
-    root: {
-        "aria-label": "Delete"
+<>
+  <Tooltip
+    title={
+      <>
+        Delete <strong>selected items</strong>
+      </>
     }
-}}>…</IconButton>
-</Tooltip>
+  >
+    <IconButton
+      slotProps={{
+        root: {
+          'aria-label': 'Delete',
+        },
+      }}
+    >
+      …
+    </IconButton>
+  </Tooltip>
 
-<Tooltip
-  variant="rich"
-  headline="Baggage allowance"
-  title={<Typography variant="bodyMedium">Carry-on baggage: 8 kg.</Typography>}
-  actions={<Button variant="text" slotProps={{
-    root: {
-        "onClick": reviewAllowance
+  <Tooltip
+    variant="rich"
+    headline="Baggage allowance"
+    title={<Typography variant="bodyMedium">Carry-on baggage: 8 kg.</Typography>}
+    actions={
+      <Button
+        variant="text"
+        slotProps={{
+          root: {
+            onClick: reviewAllowance,
+          },
+        }}
+      >
+        Review allowance
+      </Button>
     }
-}}>Review allowance</Button>}
->
-  <IconButton slotProps={{
-    root: {
-        "aria-label": "Baggage information"
-    }
-}}>…</IconButton>
-</Tooltip>
+  >
+    <IconButton
+      slotProps={{
+        root: {
+          'aria-label': 'Baggage information',
+        },
+      }}
+    >
+      …
+    </IconButton>
+  </Tooltip>
+</>
 ```
 
 ## Content and API
@@ -44,7 +68,7 @@ component renders nothing, pass a null `title` to disable the tooltip explicitly
 | Prop                                 | Contract                                                                                 |
 | ------------------------------------ | ---------------------------------------------------------------------------------------- |
 | `variant`                            | `'plain'` (default) or `'rich'`; independent of content type                             |
-| `title`                              | Required ReactNode supporting text/content; retains the existing meaning                 |
+| `title`                              | Required supporting content, rendered as a `ReactNode`                                   |
 | `children`                           | One element forwarding received props and ref                                            |
 | `headline`                           | Rich-only ReactNode, rendered with titleSmall and used as the dialog name                |
 | `actions`                            | Rich-only ReactNode; at most two short text buttons or a relevant link                   |
@@ -54,29 +78,30 @@ component renders nothing, pass a null `title` to disable the tooltip explicitly
 | `placement`                          | top/bottom/left/right, optionally `-start`/`-end`; plain defaults top, rich bottom-start |
 | `offset`                             | Anchor gap in CSS pixels; default 4 for bounded controls, use 8 for unbounded text       |
 | `arrow`                              | Optional Material 16 × 8 caret; default false, as in AndroidX                            |
-| `enterDelay`, `leaveDelay`           | Hover delays; retain the existing 500ms / 100ms defaults                                 |
+| `enterDelay`, `leaveDelay`           | Hover delays in milliseconds. Defaults to 500 on entry and 100 on exit.                  |
 | `enterTouchDelay`, `leaveTouchDelay` | Long press threshold 700ms; plain release delay 1500ms                                   |
 | `disableTouchListener`               | Disables long press activation                                                           |
 | `disableInteractive`                 | Plain-only opt-out from hoverable content; default false                                 |
-| `disableHoverablePopup`              | Existing plain alias; explicit disableInteractive takes precedence                       |
+| `disableHoverablePopup`              | Plain alias. An explicit `disableInteractive` takes precedence.                          |
 | `disabled`                           | Disables the hint without disabling its child action                                     |
 | `container`                          | HTMLElement or resolver; nearest CSS theme/portal scope by default                       |
 
-Native div attributes and ref apply to the popup. `TooltipProps`, `TooltipPlacement` and
-`TooltipVariant` are public types. Rich tooltips require a nonempty headline, `aria-label` or
-`aria-labelledby`. TypeScript checks that a naming option is supplied; runtime validation rejects
-structurally empty names. A JSX headline is rendered and referenced by ID, never converted to text.
-Use an explicit ARIA name when `title` contains a custom heading instead of the headline slot.
+Use [`slotProps.tooltip`](../slots/tooltip.md) for native popup attributes and the ref.
+Rich tooltips need a nonempty `headline` or an `aria-label` or `aria-labelledby` in that slot.
+TypeScript requires a naming option. Runtime validation rejects structurally empty names.
+A JSX headline supplies the name by ID. If `title` includes a custom heading instead of a
+`headline`, provide an explicit ARIA name.
+
+`TooltipProps`, `TooltipPlacement`, and `TooltipVariant` are public types.
 
 ### Hover timing and application defaults
 
-The 500ms opening and 100ms closing hover delays are deliberate **library web defaults**, not
-mandatory Material You timings. Keyboard focus does not wait for the hover opening timer.
-The [Material behavior guidance](https://m3.material.io/components/tooltips/guidelines#behavior)
-describes a **1.5-second departure delay**, not a 1.5-second opening delay. The pinned AndroidX
-`internal/BasicTooltip.kt` handles mouse enter/exit immediately; Android's nonpersistent display
-timeout is a separate behavior. Our shorter browser departure delay is an existing documented
-adaptation, not exact timing parity with the guideline.
+The browser defaults are 500ms to open on hover and 100ms to close after pointer departure.
+Keyboard focus opens the tooltip without the hover delay. The
+[Material behavior guidance](https://m3.material.io/components/tooltips/guidelines#behavior)
+recommends **1.5 seconds after departure**, not before opening. The pinned AndroidX
+`internal/BasicTooltip.kt` handles pointer entry and exit immediately. Android's timeout for
+nonpersistent tooltips is a separate behavior.
 
 Set `enterDelay` and `leaveDelay` on either plain or transient rich tooltips; both values are in
 milliseconds. `enterTouchDelay` and `leaveTouchDelay` separately control plain long-press behavior
@@ -118,10 +143,10 @@ the surrounding document. Escape dismisses it and restores focus when it was ins
 or clicking elsewhere retains outside focus. Rich cannot disable interactivity. Text is selectable;
 actions do not implicitly dismiss the tooltip. Close a controlled tooltip in an action if desired.
 
-Hover opening is applied through controlled Root state: Base UI 1.9.0's own hover transition disables
-its focus manager while retaining a trigger Tab guard. Cancelling that primitive transition after
-accepting our state change keeps Base UI's nonmodal focus navigation active with initialFocus false.
-This also makes switching from pointer input to keyboard input reach real content rather than a guard.
+Rich Tooltip controls the open state on hover and cancels the underlying hover transition.
+This keeps nonmodal focus navigation active with `initialFocus={false}`. After opening the
+tooltip with the pointer, users can press Tab to reach an action without an extra stop on
+a focus guard.
 
 Transient rich opens on hover, visible keyboard focus or long press. The pointer can cross the gap
 using Base UI's safe hover region. Focus inside the trigger or popup keeps it open. For touch, rich
@@ -174,10 +199,11 @@ light foreground. Both the background and the foreground differ. This explains t
 mismatch; it does not make the gray version a match for the Google kit. The component's role binding
 is correct, but default-theme color parity with that kit is **not** implemented.
 
-For the baseline inverse pair, configure the existing build/server theme API rather than hardcoding
-white inside Tooltip:
+To use the baseline colors, override both roles on the server or at build time:
 
 ```ts
+import { createTheme } from '@flaut-travel/react-md3e/theme';
+
 const theme = createTheme({
   schemes: {
     light: { inverseSurface: '#322f35', inverseOnSurface: '#f5eff7' },
@@ -207,7 +233,7 @@ boundary is introduced.
 
 ## Sources, adaptations and audit (2026-11-26)
 
-The requested [Material overview](https://m3.material.io/components/tooltips/overview),
+The [Material overview](https://m3.material.io/components/tooltips/overview),
 [guidelines](https://m3.material.io/components/tooltips/guidelines),
 [specs](https://m3.material.io/components/tooltips/specs) and
 [accessibility](https://m3.material.io/components/tooltips/accessibility) return a JavaScript-only shell
@@ -227,21 +253,19 @@ Primary implementation evidence is AndroidX revision `009564af4f3f92df06e213711c
   nonmodal dialog for focusable content, dismissal, hoverability and persistence.
 - [MUI guide](https://mui.com/material-ui/react-tooltip/) and [API](https://mui.com/material-ui/api/tooltip/):
   ReactNode title, disableInteractive and touch delay conventions only. No MUI visual style or source is copied.
-- Installed Base UI 1.9.0 [Tooltip](https://base-ui.com/react/components/tooltip) and
+- Base UI 1.9.0 [Tooltip](https://base-ui.com/react/components/tooltip) and
   [Popover](https://base-ui.com/react/components/popover) source/types: safe hover regions, portals,
   ResizeObserver positioning, dismissal and nonmodal focus. No primitive implementation is copied.
 
-Web decisions: all rich tooltips use dialog semantics so consumer components can contain actions
-without DOM inspection; the name is explicit. Existing hover delays are retained instead of Material's
-1.5s departure delay. Touch rich has no timeout. Base UI shifts continuously for collisions instead
-of quantizing to 8dp. These are browser/accessibility adaptations. `title` describes rather than
-replacing the child's name (MUI describeChild behavior); MD2 styles and Popper/slot APIs are absent.
+Rich tooltips use dialog semantics because they can contain actions. The library uses its own
+hover delays rather than Material's 1.5-second departure delay. Rich tooltips have no touch timeout.
+Base UI adjusts placement continuously for collisions rather than in 8dp steps.
+The `title` describes the child without replacing its name, as in MUI's `describeChild` mode.
+The [Tooltip slots](../slots/tooltip.md) do not implement MUI's Popper API or MD2 styles.
 
-The audit covers both variants' tokens, DOM semantics, motion configuration and Chromium interaction.
-Figma access, frame/pixel parity, manual screen-reader and other-browser verification are not claimed.
-Tests attach screenshots and assert computed styles; there is no existing whole-tooltip screenshot
-baseline suite. Colocated tests and `/tooltips` / Storybook demonstrate reproducible cases. README
-retains a partial verification status.
+The 2026-11-26 review covered both variants' tokens, DOM semantics, motion settings, and Chromium
+interaction. It did not establish Figma access, pixel parity, manual screen-reader behavior, or
+other-browser behavior. See the colocated tests, `/tooltips` fixture, and Storybook examples.
 
 ### Follow-up source verification (2026-12-12)
 

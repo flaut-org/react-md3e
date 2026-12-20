@@ -1,46 +1,24 @@
 # Button slots
 
-Sources checked 2026-12-02:
+The root is a button unless you supply `href` or change the root component.
+Use `slotProps.root` for `onClick`, `className`, `style`, `ref`, `type`, `target`, `rel`, ARIA attributes, and form attributes.
+Keep `href` and the appearance props on Button.
 
-- https://mui.com/material-ui/api/button/
-- https://github.com/mui/material-ui/blob/master/packages/mui-material/src/Button/Button.js
-- https://github.com/mui/material-ui/blob/master/packages/mui-material/src/Button/Button.d.ts
-- https://mui.com/material-ui/customization/overriding-component-structure/
+| Slot               | Default         | Target                                                                            |
+| ------------------ | --------------- | --------------------------------------------------------------------------------- |
+| `root`             | `button` or `a` | Base UI button or navigation link. A disabled or loading link has no `href`.      |
+| `startIcon`        | `span`          | Decorative wrapper for a supplied `startIcon`.                                    |
+| `endIcon`          | `span`          | Decorative wrapper for a supplied `endIcon`.                                      |
+| `loadingIndicator` | `span`          | Centered indicator while loading. An omitted indicator uses the built-in spinner. |
+| `label`            | `span`          | Label content.                                                                    |
 
-MUI's current Button API exposes `component`, `startIcon`, `endIcon` and `loadingIndicator` rather
-than a public Button `slots`/`slotProps` API. This implementation makes those existing anatomy parts
-available using MUI's semantic source names and general slot composition convention. No MUI source
-was copied and there is no MUI runtime/type dependency.
+Every slot accepts an object or a callback. `ButtonOwnerState` provides `variant`, `size`, `shape`, `disabled`,
+`loading`, `fullWidth`, `disableRipple`, and `selected`. The button controls its children, toggle state, busy state,
+activation, and decorative `aria-hidden` markers. Classes and styles merge. Event handlers compose.
+The root ref supports React 19 cleanup.
 
-| Slot             | Default             | Contract                                                                                                            |
-| ---------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| root             | button; a with href | Native root props; custom button roots stay composed through Base UI. Existing guarded anchor behavior is retained. |
-| startIcon        | span                | Existing decorative startIcon wrapper; rendered only when startIcon is supplied.                                    |
-| endIcon          | span                | Existing decorative endIcon wrapper; rendered only when endIcon is supplied.                                        |
-| loadingIndicator | span                | Existing centered loading wrapper; rendered while loading; retains spinner fallback.                                |
-| label            | span                | Library-specific text wrapper preserving MD3 content layout.                                                        |
-
-Every slot accepts static native props or a callback of `ButtonOwnerState`, containing resolved
-variant, size, shape, disabled, loading, fullWidth, disableRipple and selected. Component-owned
-children and raw HTML are excluded from slot props. Native attributes, styles, DOM event handlers,
-form attributes and refs belong in `slotProps.root`; they are not exposed on Button's top level.
-The intentional navigation prop `href` remains component-owned. Classes/styles merge with defaults,
-event handlers compose, and the root-slot ref preserves React 19 cleanup.
-`slots.root` takes precedence over `component`. Native props remain typed
-for the selected component/default slot; custom components must forward props/ref.
-
-Required MD3 data markers, toggle/loading state, unavailable behavior and decorative aria-hidden
-remain component-owned. Styling alone introduces no additional client entry; Button retains its
-existing interactive client boundary and automatic CSS dependency graph.
-
-This own-prop-only top level intentionally differs from MUI's native root forwarding, as required
-by the package's slot migration contract. Migrate `onClick`, `className`, `style`, `ref`, `type`,
-`target`, `rel`, ARIA/data and form attributes into `slotProps.root`.
-
-`loadingWrapper` and `loadingIconPlaceholder` from MUI's CSS anatomy are absent because this MD3
-implementation has a centered indicator and does not implement MUI loadingPosition modes. No new
-default wrappers are inserted merely to expose inert customization points. Ripple is private.
-MD3 variants/sizes remain native; there is no contained alias or MUI styling runtime.
+`slots.root` overrides `component` without changing the inferred prop types.
+Custom roots must forward the native props, children, and ref.
 
 ```tsx
 <Button
@@ -55,25 +33,32 @@ MD3 variants/sizes remain native; there is no contained alias or MUI styling run
 </Button>
 ```
 
+## MUI compatibility
+
+The [MUI Button API](https://mui.com/material-ui/api/button/) reviewed on 2026-12-02 exposes `component`,
+`startIcon`, `endIcon`, and `loadingIndicator` but no public slot map.
+The [Button source](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/Button/Button.js)
+and [type declarations](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/Button/Button.d.ts)
+informed the names. This package follows the [MUI slot convention](https://mui.com/material-ui/customization/overriding-component-structure/)
+without copying MUI code or importing MUI types. The centered indicator does not use `loadingPosition`,
+`loadingWrapper`, or `loadingIconPlaceholder`. The ripple is private.
+The [MD3 variants](../components/button.md) do not include `contained`.
+
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table describes the actual native targets; aliases
-share existing elements and add no wrappers.
+See the [customization contract](../customization.md) for layer order and token inheritance.
 Import `buttonClasses` from the component's public entry or the package root.
 
-| Key                | Stable class                   | Target and purpose                                                                                                  |
-| ------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `root`             | `md3e-Button-root`             | Native root props; custom button roots stay composed through Base UI. Existing guarded anchor behavior is retained. |
-| `startIcon`        | `md3e-Button-startIcon`        | Existing decorative startIcon wrapper; rendered only when startIcon is supplied.                                    |
-| `endIcon`          | `md3e-Button-endIcon`          | Existing decorative endIcon wrapper; rendered only when endIcon is supplied.                                        |
-| `loadingIndicator` | `md3e-Button-loadingIndicator` | Existing centered loading wrapper; rendered while loading; retains spinner fallback.                                |
-| `label`            | `md3e-Button-label`            | Library-specific text wrapper preserving MD3 content layout.                                                        |
-
-`buttonClasses.loadingSpinner` (`md3e-Button-loadingSpinner`) identifies the built-in decorative
-spinner, present only when loading without a custom indicator. It is a styling part, not a new slot.
+| Key                | Stable class                   | Target and purpose                                                                                |
+| ------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `root`             | `md3e-Button-root`             | Button or anchor, including a custom root.                                                        |
+| `startIcon`        | `md3e-Button-startIcon`        | Decorative wrapper when `startIcon` is set.                                                       |
+| `endIcon`          | `md3e-Button-endIcon`          | Decorative wrapper when `endIcon` is set.                                                         |
+| `loadingIndicator` | `md3e-Button-loadingIndicator` | Centered wrapper while loading.                                                                   |
+| `label`            | `md3e-Button-label`            | Label wrapper.                                                                                    |
+| `loadingSpinner`   | `md3e-Button-loadingSpinner`   | Built-in decorative spinner when no custom indicator is supplied. This is not a replacement slot. |
 
 The root respects the native boolean `hidden` attribute, including forwarded non-button hosts.
 The browser retains control of `hidden="until-found"`; no additional state class or token is needed.

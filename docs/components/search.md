@@ -1,15 +1,13 @@
 # Search and SearchBar
 
-Native DOM props belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/search.md) for replacement parts,
-owner-state callbacks, native routing and the explicit own-prop contract.
+`Search` displays a persistent round bar and a separate rounded results panel. This is the
+Material 3 Expressive contained layout. Use `SearchBar` by itself for an input without a results
+panel. The server renders both bars. They hydrate for interaction and use compiled CSS for styling
+and motion.
 
-Search implements Material 3 Expressive **contained** search: a persistent round bar and a separate
-rounded results surface. `SearchBar` is its independently usable input. Both compose Base UI and
-render their bars on the server; interactive behavior hydrates. Styles and springs are compiled CSS,
-and ThemeProvider remains an RSC-compatible CSS scope.
+See [Search slots](../slots/search.md) and [SearchBar slots](../slots/search-bar.md) for native input and container attributes.
 
-A consumer client component owns filtering, fetching, result selection and routing:
+Handle filtering, fetching, result selection, and routing in your application. For example:
 
 ```tsx
 'use client';
@@ -64,10 +62,10 @@ export function DestinationSearch() {
 }
 ```
 
-Import both components/types from the root or `/search`. Component and ThemeProvider styles load automatically. For a search app bar, pass Search
-as the direct child of `AppBar variant="search"`; `/app-bar/styles.css` includes the Search family.
-See [AppBar](app-bar.md) for its spacing, alignment and scrolled colors.
-`SearchBar` belongs to Search's ownership directory but is an intentional public composition part.
+Import both components and their types from the package root or `/search`. Component imports load
+CSS automatically. For a search app bar, pass Search as the direct child of `<AppBar variant="search">`.
+The explicit `/app-bar/styles.css` entry includes the Search family. See [AppBar](app-bar.md) for
+spacing, alignment, and scrolled colors.
 
 ## Shared input API
 
@@ -198,14 +196,14 @@ Reviewed on 2026-11-15:
   [accessibility](https://m3.material.io/components/search/accessibility): recommended Expressive
   contained style, 56px bar, typography/color roles, compact fullscreen and larger docked layouts,
   results separation, keyboard and focus behavior. The older divided style is intentionally absent.
-- [Requested M3E reference](https://matraic.github.io/m3e/#/components/search.html),
+- [M3E reference](https://matraic.github.io/m3e/#/components/search.html),
   [SearchViewElement.ts at ea07174df53e40e723431fa7df2fa5d0e3a37ab1](https://github.com/matraic/m3e/blob/ea07174df53e40e723431fa7df2fa5d0e3a37ab1/packages/web/src/search/SearchViewElement.ts),
   and its SearchBar/View styles: visual/motion reference for docked scaling, persistent query,
   round contained surfaces and fullscreen rectangle expansion. Original React/CSS implementation;
   no upstream source copied and no M3E dependency. The reference's JS/WAAPI animation is replaced
   with precompiled CSS and the library's existing spring.
 - [Base UI Dialog](https://base-ui.com/react/components/dialog) and
-  [Input](https://base-ui.com/react/components/input), installed @base-ui/react 1.9.0: interaction
+  [Input](https://base-ui.com/react/components/input), version 1.9.0: interaction
   primitives, rather than coupling freeform search to Autocomplete's selected-value API.
 
 Tests cover production Next RSC/streaming, Storybook, public types, native forms/IME/reset,

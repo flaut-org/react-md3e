@@ -1,7 +1,6 @@
 # Badge slots
 
-Slots implemented 2026-12-03; CSS customization contract extended 2026-12-05. Badge remains passive
-and server compatible: no hooks, client directive, runtime CSS generation or new dependency.
+Badge renders on the server without hooks or runtime CSS.
 
 ## Public API and native-prop migration
 
@@ -47,16 +46,16 @@ arbitrary replacement internals cannot be made decorative by Badge alone.
 
 Each configured callback is resolved once per render with the same `BadgeOwnerState` object:
 
-| Field          | Meaning                                                                               |
-| -------------- | ------------------------------------------------------------------------------------- |
-| `badgeContent` | Current input count/text/null/undefined.                                              |
-| `variant`      | Resolved Material `small` or `large`, including content-based inference.              |
-| `max`          | Supplied maximum or default `999`; label formatting retains the existing 0–999 clamp. |
-| `showZero`     | Resolved own prop, default false.                                                     |
-| `invisible`    | Requested own prop, default false.                                                    |
-| `label`        | Formatted large label or empty string for a small badge.                              |
-| `hidden`       | Effective visibility, including invalid/empty content and hidden numeric zero.        |
-| `anchored`     | Whether children provide an anchor: non-null and non-boolean, including numeric zero. |
+| Field          | Meaning                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------- |
+| `badgeContent` | Current input count/text/null/undefined.                                                          |
+| `variant`      | Resolved Material `small` or `large`, including content-based inference.                          |
+| `max`          | Supplied maximum or default `999`; label formatting retains the existing clamp between 0 and 999. |
+| `showZero`     | Resolved own prop, default false.                                                                 |
+| `invisible`    | Requested own prop, default false.                                                                |
+| `label`        | Formatted large label or empty string for a small badge.                                          |
+| `hidden`       | Effective visibility, including invalid/empty content and hidden numeric zero.                    |
+| `anchored`     | Whether children provide an anchor: non-null and non-boolean, including numeric zero.             |
 
 `BadgeProps`, `BadgeVariant`, `BadgeOwnerState`, `BadgeSlots` and `BadgeSlotProps` are exported by
 the component's barrel. Callback state is never forwarded as a DOM prop.
@@ -76,18 +75,16 @@ anchoring CSS to apply.
 
 ## MUI provenance and concrete differences
 
-Consulted on 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [Official MUI Badge API](https://mui.com/material-ui/api/badge/), displaying Material UI v9.6.0:
   the two part names `root` and `badge`, default spans, replacements and per-slot callbacks.
 - [Current MUI Badge source](https://raw.githubusercontent.com/mui/material-ui/master/packages/mui-material/src/Badge/Badge.js):
   owner state and the root/indicator slot composition pattern. This mutable master URL was inspected
   on the access date; no MUI implementation was copied.
-- [Official Material Badge specifications](https://m3.material.io/components/badges/specs) returned
-  a JavaScript-only shell in this session. The [existing Badge design document](../components/badge.md)
-  retains the previously verified Material and pinned AndroidX sources. Its raw AndroidX URLs were
-  inaccessible through this session's web tool; this migration makes no new source-conformance or
-  Figma-parity claim.
+- The [Material Badge specifications](https://m3.material.io/components/badges/specs) required JavaScript.
+  The raw AndroidX sources were unavailable during this review. See [Badge](../components/badge.md) for the
+  original Material and AndroidX references. Figma parity remains unverified.
 
 Slot-name and callback parity covers both actual Badge parts. Material `small`/`large` names,
 default maximum `999`, logical top-trailing placement, count normalization, four-grapheme label
@@ -95,28 +92,13 @@ truncation, error/onError colors and CSS visibility springs remain this library'
 MUI `dot`/`standard`, arbitrary colors, `anchorOrigin`, `overlap`, `sx`, theme overrides, `classes`
 and top-level native prop/ref compatibility are not implemented. Badge is not a drop-in MUI adapter.
 
-## Verification
-
-The pre-test inventory and focused evidence are under
-`test-results/ui-review/all-slots-2026-12-02/badge/`. Local-source types cover accepted static/callback
-slots and rejected top-level native props, unknown parts, raw HTML, slot children and indicator
-semantic overrides. Ten focused source tests cover default SSR anatomy, count/Unicode edge cases,
-both replacement paths, callback state, native props, defensive semantics, events and ref cleanup.
-The source run stubs extracted class-name exports; it is not evidence for CSS extraction.
-
-Scoped ESLint and Prettier checks pass. Built package exports, actual RSC/streaming consumers, browser
-geometry, images, input, accessibility-tree behavior, normal/reduced motion, forced colors and
-independent visual QA remain **UNVERIFIED** in this component task and are parent-coordinated.
-No visual baselines were generated or approved.
-
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component tokens
-and stable semantic classes. The following contract was recorded before the CSS migration on
-2026-12-05. Import `badgeClasses`, `BadgeClassKey`, `badgeTokens` and `BadgeTokenKey` from the
-component's public entry; package-root integration is coordinated with the catalog rollout.
+Import `badgeClasses`, `BadgeClassKey`, `badgeTokens`, and `BadgeTokenKey` from
+`@flaut-travel/react-md3e/badge` or the package root. See [CSS customization](../customization.md) for layer order
+and token inheritance.
 
 | Key         | Stable class           | Target and purpose                                                                              |
 | ----------- | ---------------------- | ----------------------------------------------------------------------------------------------- |
@@ -185,9 +167,4 @@ semantics when applying such overrides.
 </Badge>
 ```
 
-The dated independent inventory and current scoped evidence are under
-`test-results/ui-review/css-customization/badge/`. Source SSR verifies class placement and native
-composition, not generated CSS or browser presentation. Fresh-build CSS/layer/inheritance, actual
-browser input/geometry/motion, RSC/streaming and independent visual QA are parent-coordinated and
-remain **UNVERIFIED** until executed. No visual baselines are generated or approved here.
 <!-- customization-contract:end -->

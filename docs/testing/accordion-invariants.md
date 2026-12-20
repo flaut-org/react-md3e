@@ -160,3 +160,11 @@ the side elevation into tiny notches. Preserve this visual FAIL even though inte
 Refine the shadow-only mask to guard the interior seam while retaining full outside-left/right
 strips; the root surface and hitboxes still remain unmasked. Verify both flat interior pixels and
 continuous outside elevation, rather than accepting either alone.
+
+## Related verification records
+
+The [initial verification](accordion-verification.md) and
+[presentation review](accordion-feedback-verification.md) cover the inventory above.
+The [controlled switch inventory](accordion-switch-invariants.md) supersedes the requirement to
+retain full shadow until the closing panel hides. See the
+[shared-edge transition results](accordion-switch-verification.md) for the timing checks.

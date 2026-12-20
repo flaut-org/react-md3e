@@ -1,11 +1,11 @@
 # Checkbox
 
-See the [slot API and Material UI compatibility notes](../slots/checkbox.md). Native visible-control
-props belong in `slotProps.root`; native label IDs belong in `slotProps.input.id`.
+`Checkbox` is a standalone form control built on Base UI Checkbox. A selectable
+[ListItem](list.md) shares the indicator but remains one listbox option, without a nested
+checkbox or an extra tab stop.
 
-Checkbox is a standalone MD3 form control built on Base UI Checkbox. List selection reuses its
-private SelectionIndicator presentation; a ListItem remains one listbox option, with no nested
-checkbox input or extra tab stop.
+Use [`slotProps.root`](../slots/checkbox.md) for the visible control. Set `slotProps.input.id`
+to connect an external label to the native input.
 
 ```tsx
 'use client';
@@ -30,28 +30,28 @@ export function TravelUpdates() {
 }
 ```
 
-| Prop                           | Contract                                                                                                         |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| checked / defaultChecked       | Controlled / initial uncontrolled boolean state                                                                  |
-| onChange(event, checked)       | Native DOM Event and next boolean; event.preventDefault() vetoes the change                                      |
-| indeterminate                  | Controlled mixed appearance and aria-checked=mixed; the consumer clears this flag after activation               |
-| disabled / readOnly            | Block changes; readOnly keeps the control focusable                                                              |
-| error                          | Error/onError colors and aria-invalid; supply an error message via aria-describedby                              |
-| required / name / value / form | Native hidden input validation, association and successful form values                                           |
-| disableRipple                  | Suppress press ripple; retain keyboard focus feedback                                                            |
-| slotProps.root.ref / inputRef  | Visible HTMLSpanElement / native HTMLInputElement                                                                |
-| slotProps.input.id             | Label association with the hidden input; slotProps.root events/style/className/ARIA apply to the visible control |
+| Prop                                | Contract                                                                                                         |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `checked`, `defaultChecked`         | Controlled / initial uncontrolled boolean state                                                                  |
+| `onChange(event, checked)`          | Native DOM Event and next boolean; event.preventDefault() vetoes the change                                      |
+| `indeterminate`                     | Controlled mixed appearance and aria-checked=mixed; the consumer clears this flag after activation               |
+| `disabled`, `readOnly`              | Block changes; readOnly keeps the control focusable                                                              |
+| `error`                             | Error/onError colors and aria-invalid; supply an error message via aria-describedby                              |
+| `required`, `name`, `value`, `form` | Native hidden input validation, association and successful form values                                           |
+| `disableRipple`                     | Suppress press ripple; retain keyboard focus feedback                                                            |
+| `slotProps.root.ref`, `inputRef`    | Visible HTMLSpanElement / native HTMLInputElement                                                                |
+| `slotProps.input.id`                | Label association with the hidden input; slotProps.root events/style/className/ARIA apply to the visible control |
 
-Use a wrapping label, htmlFor with slotProps.input.id, or root slot aria-label/aria-labelledby. Labels are consumer composition;
-there is no implicit label text prop. Unchecked and disabled fields are omitted from FormData.
-Indeterminate is a visual/ARIA state independent of checked, which determines submission. An
+Wrap the checkbox in a `label`, match `htmlFor` to `slotProps.input.id`, or set `aria-label` or
+`aria-labelledby` on `slotProps.root`. Unchecked and disabled fields do not appear in `FormData`.
+The mixed state changes the appearance and ARIA state. Only `checked` determines submission. An
 uncanceled [native form reset](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form)
 restores the initial uncontrolled `defaultChecked` (false if omitted) without firing `onChange`.
 Controlled `checked` and `indeterminate` remain consumer-owned; update them in `onReset` if needed.
 
-The callback uses a native Event from Base UI rather than fabricating a React.ChangeEvent. This is
-an intentional API difference from MUI. Base UI types/event-detail objects are not public props.
-There are no legacy color/size/icon or MD2 variant aliases in this slice.
+Unlike MUI's callback, `onChange` receives a native `Event`, not a `React.ChangeEvent`.
+Call `event.preventDefault()` to cancel the change. Base UI event details stay private.
+Checkbox does not accept legacy color, size, icon, or MD2 variant aliases.
 
 The visual box is 18px with 2px corners/outline; its state layer is 40px inside a 48px interaction
 target. Selected colors are primary/onPrimary, unselected outline onSurfaceVariant, and disabled
@@ -62,7 +62,7 @@ transitions, and forced colors use system colors. Theme roles inherit through CS
 nested scopes, without a theme context.
 
 Checkbox is a client boundary for Base UI behavior and ripple. Server HTML includes the styled
-control and native input before hydration. Styling adds no runtime CSS engine. The /selection-controls
+control and native input before hydration. Styling adds no runtime CSS engine. The `/selection-controls`
 fixture and Components/Checkbox stories cover mixed, checked, error, disabled, readOnly and controlled
 examples. Colocated tests exercise labels, Space, event veto, refs, native required validation and
 FormData, themes, ripple, accessibility, streaming and pre-hydration HTML.
@@ -73,7 +73,7 @@ FormData, themes, ripple, accessibility, streaming and pre-hydration HTML.
 - [AndroidX CheckboxTokens.kt, revision 89d9aa6a5b9fc6e4847002be42f3c6891b091c9e](https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/CheckboxTokens.kt),
   version 14_1_0, read from the reference captured for List. Values are independently adapted to CSS;
   no AndroidX implementation code is copied.
-- [Base UI Checkbox](https://base-ui.com/react/components/checkbox), documentation and installed 1.9.0
+- [Base UI Checkbox](https://base-ui.com/react/components/checkbox), documentation and version 1.9.0
   source inspected on 2026-11-15. Figma parity is not claimed.
 
 Wrapping-label names are synchronized by Base UI during hydration. Supply explicit aria-label or

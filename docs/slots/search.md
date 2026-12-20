@@ -1,23 +1,5 @@
 # Search slots
 
-Accessed 2026-12-03:
-
-- [MUI InputBase API](https://mui.com/material-ui/api/input-base/) (`root` and native `input`).
-- [MUI TextField API](https://mui.com/material-ui/api/text-field/) distinguishes the field component
-  from its native `htmlInput`. Search uses InputBase's native `input` name because it has no label or
-  outlined/filled field component between its bar and input.
-- [MUI Dialog API](https://mui.com/material-ui/api/dialog/) supplies `paper` and `backdrop` names for
-  the expanded modal anatomy. Its React transition/container slots do not exist in Search's CSS
-  choreography. Search has a persistent outer root and calls the actual portal `portal`.
-- [Base UI Dialog](https://base-ui.com/react/components/dialog) and
-  [Input](https://base-ui.com/react/components/input) remain the interaction primitives.
-- [Material Search accessibility](https://m3.material.io/components/search/accessibility) was requested
-  but returned only a JavaScript shell in the web reader. Existing MD3/web adaptations remain documented
-  in [Search](../components/search.md); no new Figma or Google visual-parity claim is made.
-
-There is no direct Material UI Search counterpart. These are names for this library's contained
-Search anatomy, with MUI's replacement/owner-state prop convention. No MUI source was copied.
-
 | Slot                          | Default  | Target                                                                   |
 | ----------------------------- | -------- | ------------------------------------------------------------------------ |
 | `root`                        | `div`    | Persistent enclosing Search layout and generated root id                 |
@@ -90,21 +72,33 @@ the persistent input controls that exact resolved id. Consumer handlers run befo
 actions and can cancel them with `preventDefault`; Base UI keeps its modal registration and lifecycle.
 Consumer classes/styles merge with extracted classes. Measured anchor geometry remains component-owned.
 
-The migration preserves default DOM, compiled styles, motion tokens and the private inert picture.
-Focused source-import type cases and browser cases live in Search's `tests` directory. Its isolated
-browser bundle consumes source behavior with existing extracted style modules and writes no library
-build output. Type/browser verification across the delegated SearchBar migration and independent
-normal/reduced-motion/image review are required before claiming the complete family verified.
+## Sources and adaptations
+
+The 2026-12-03 review used these sources:
+
+- [MUI InputBase API](https://mui.com/material-ui/api/input-base/) (`root` and native `input`).
+- [MUI TextField API](https://mui.com/material-ui/api/text-field/) distinguishes the field component
+  from its native `htmlInput`. Search uses InputBase's native `input` name because it has no label or
+  outlined/filled field component between its bar and input.
+- [MUI Dialog API](https://mui.com/material-ui/api/dialog/) supplies `paper` and `backdrop` names for
+  the expanded modal anatomy. Its React transition/container slots do not exist in Search's CSS
+  choreography. Search has a persistent outer root and calls the actual portal `portal`.
+- [Base UI Dialog](https://base-ui.com/react/components/dialog) and
+  [Input](https://base-ui.com/react/components/input) remain the interaction primitives.
+- [Material Search accessibility](https://m3.material.io/components/search/accessibility) was requested
+  but returned only a JavaScript shell in the web reader. Existing MD3/web adaptations remain documented
+  in [Search](../components/search.md); no new Figma or Google visual-parity claim is made.
+
+There is no direct Material UI Search counterpart. These are names for this library's contained
+Search anatomy, with MUI's replacement/owner-state prop convention. No MUI source was copied.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This table describes the actual native targets; aliases
-share existing elements and add no wrappers.
+See the [customization contract](../customization.md) for layer order and token inheritance.
 Import `searchClasses`, `SearchClassKey`, `searchTokens` and `SearchTokenKey` from the component's
-public entry or the package root. The contract below was extended before implementation on 2026-12-05.
+public entry or the package root.
 
 | Key                | Stable class                   | Target and purpose                                                       |
 | ------------------ | ------------------------------ | ------------------------------------------------------------------------ |

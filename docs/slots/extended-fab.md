@@ -1,13 +1,5 @@
 # ExtendedFab slots
 
-Reviewed 2026-12-03 against the official [MUI Fab API](https://mui.com/material-ui/api/fab/)
-(v9.6.0) and [structural slot guide](https://mui.com/material-ui/customization/overriding-component-structure/).
-MUI represents extended buttons through Fab's variant and documents root customization, without a
-formal interior-slot table. This library keeps its separate MD3 ExtendedFab API. `root` follows
-MUI's structure convention; `icon` and `label` name existing MD3 parts. The API-linked
-[v9.6.0 implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Fab/Fab.js)
-was inaccessible, so exact source inspection is UNVERIFIED. No MUI implementation was copied.
-
 | Slot  | Default                   | Target                                                                                                          |
 | ----- | ------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | root  | button, or a for own href | Actual Button/Base UI interaction root; native attributes, style/class, handlers and ref                        |
@@ -70,19 +62,22 @@ directive are added. Static slot objects work across RSC boundaries; events, ref
 custom component references must follow React's serialization rules. Use consumer client forwarding
 adapters when required by that boundary.
 
-The dated pre-test inventory and source evidence are under
-`test-results/ui-review/all-slots-2026-12-02/extended-fab/`. Focused source types and SSR/composition
-checks use CSS class stubs, so visual geometry, actual focus/form/ref lifecycle, normal/reduced-motion
-intermediate frames, CSS extraction, production hydration/RSC, independent QA, Figma parity and
-unexecuted browsers remain UNVERIFIED until parent integration evidence is available.
+## Sources and adaptations
+
+The 2026-12-03 review covered the official [MUI Fab API](https://mui.com/material-ui/api/fab/)
+(v9.6.0) and [structural slot guide](https://mui.com/material-ui/customization/overriding-component-structure/).
+MUI represents extended buttons through Fab's variant and documents root customization, without a
+formal interior-slot table. This library keeps its separate MD3 ExtendedFab API. `root` follows
+MUI's structure convention; `icon` and `label` name existing MD3 parts. The API-linked
+[v9.6.0 implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Fab/Fab.js)
+was inaccessible, so exact source inspection is UNVERIFIED. No MUI implementation was copied.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. This contract was extended before CSS implementation on
-2026-12-05. Import `extendedFabClasses` / `ExtendedFabClassKey` and `extendedFabTokens` /
+tokens and stable semantic classes. Import `extendedFabClasses` / `ExtendedFabClassKey` and `extendedFabTokens` /
 `ExtendedFabTokenKey` from the component's public entry or the package root.
 
 | Key                                                                                                                                             | Stable class                | Target and purpose                                                                                                                       |
@@ -136,9 +131,6 @@ precede private composition defaults. The existing Button client primitive still
 activation, focus, ripple and its private label wrapper. ExtendedFab does not emit public Fab classes
 or promise that shared private Button/FabButton parts are additional ExtendedFab slots.
 
-An ordinary application class on root/icon/label can override the layered library CSS without hash
-knowledge, selector repetition or important declarations. No wrappers, inline defaults, state,
-runtime styling or new client boundary are introduced. Current focused source checks do not prove
-built CSS, browser geometry, normal/reduced-motion trajectories or independent QA; those remain
-UNVERIFIED until the parent integration run.
+An application class on the root, icon, or label can override layered library CSS without generated hashes,
+repeated selectors, or `!important`.
 <!-- customization-contract:end -->

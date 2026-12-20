@@ -1,7 +1,5 @@
 # SegmentedButton slots
 
-Reviewed 2026-12-03 against Material UI v9.6.0 and Base UI 1.9.0.
-
 | Slot   | Default | Contract                                                                                       |
 | ------ | ------- | ---------------------------------------------------------------------------------------------- |
 | `root` | `div`   | Actual Base UI ToggleGroup root; native attributes, handlers, class, style, direction and ref. |
@@ -47,6 +45,8 @@ presentation fallbacks and motion; it adds no selection-state mirror or runtime 
 
 ## MUI compatibility and adaptations
 
+The 2026-12-03 review covered Material UI v9.6.0 and Base UI 1.9.0:
+
 - [ToggleButtonGroup API](https://mui.com/material-ui/api/toggle-button-group/) supplies the nearest
   MUI convention for grouped selection and a root. Its `grouped`, `firstButton`, `middleButton` and
   `lastButton` entries describe CSS classes on child controls, not additional host elements.
@@ -57,24 +57,13 @@ presentation fallbacks and motion; it adds no selection-state mirror or runtime 
   including owner-state callbacks and merged classes/styles. No MUI source was copied.
 - [Base UI ToggleGroup](https://base-ui.com/react/components/toggle-group) remains the interaction
   primitive. Its render API customizes the actual root; its current state exposes disabled,
-  multiple and orientation. Our already-owned selection state additionally supports native reset.
+  multiple and orientation. SegmentedButton also supports native form reset.
 
-Intentional differences: native props are nested as explicitly requested; baseline MD3 outlined
-SegmentedButton uses `selectionMode`/`allowEmpty` instead of MUI `exclusive`, string values instead
-of arbitrary reference-equal values, radio/checkbox checked semantics, and a named horizontal row.
-MUI `sx`, theme classes, vertical layout, color/size variants and synthetic grouped slots are absent.
-ButtonSegment owns its actual content slots in the separately documented child API. Existing MD3,
-AndroidX and inaccessible-Figma provenance is retained in
-[the component design document](../components/segmented-button.md).
-
-## Verification scope
-
-Initial independent requirement inventory:
-`test-results/ui-review/all-slots-2026-12-02/segmented-button/initial-invariants-2026-12-03.md`.
-Focused local-source type and SSR/native adapter tests cover the new parent API, actual initial
-selection/form markup, semantic protection, root composition and cancellation shapes. Browser geometry,
-real ref attachment, form reset, hydration, intermediate normal/reduced motion, distributed CSS,
-RSC/consumer checks and independent QA remain UNVERIFIED until aggregate integration verification.
+SegmentedButton uses `selectionMode` and `allowEmpty` rather than MUI's `exclusive`.
+Values are strings. The horizontal row uses radio or checkbox semantics and requires an accessible name.
+The component does not support vertical layout, color or size variants, `sx`, theme classes, or grouped wrapper slots.
+See [ButtonSegment](button-segment.md) for child slots and the [design guide](../components/segmented-button.md)
+for MD3, AndroidX, and Figma access limits.
 
 <!-- customization-contract:start -->
 

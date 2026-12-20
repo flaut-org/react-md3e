@@ -1,33 +1,34 @@
 # TimelineContent slots
 
-[MUI TimelineContent API](https://mui.com/material-ui/api/timeline-content/) defines the compatible
-composition. See [Timeline](../components/timeline.md) for defaults and intentional MUI System
-and Material 3 typography differences. The native root is div; component/slots.root can
-replace it. Native props, className, style, ref and events work at the top level or in
-slotProps.root; slot props merge over native props. Callbacks receive TimelineContentOwnerState.
-No context, browser hooks or client boundary is added. Custom roots must forward props/ref/children.
+The default root is `div`. Use `component` to change its type. If both are set, `slots.root` takes precedence.
+Pass native attributes, events, `className`, `style`, and `ref` at the top level or in `slotProps.root`.
+A root callback receives `TimelineContentOwnerState`. See [slot precedence](README.md) for merging and ref behavior.
+A replacement must forward props, children, and the ref to the native node.
+
+`paragraph` changes the default root to `p`. Use `div` for rich content that cannot go in a paragraph.
+[Typography](typography.md) controls the font, tracking, line height, and `noWrap` behavior.
+Set `typographyTokens` on the root or an ancestor. Explicit `color` and `align` override positional defaults.
+
+The [MUI TimelineContent API](https://mui.com/material-ui/api/timeline-content/) informed the composition.
+See [Timeline](../components/timeline.md) for MUI System and MD3 typography differences.
+The component requires no React context, browser hooks, or client boundary.
 
 ## CSS customization
 
-Export timelineContentClasses/TimelineContentClassKey and timelineContentTokens/TimelineContentTokenKey
-from /timeline or the root. All CSS belongs to the md3e layer. Ancestor tokens stay inherited;
-public defaults are consumed through var() fallbacks, never redeclared on descendants.
+Import `timelineContentClasses`, `TimelineContentClassKey`, `timelineContentTokens`, and `TimelineContentTokenKey`
+from `@flaut-travel/react-md3e/timeline` or the package root.
+See [CSS customization](../customization.md) for layer order and token inheritance.
 
-| Key            | Stable class                        | Native target / state       |
-| -------------- | ----------------------------------- | --------------------------- |
-| `root`         | `md3e-TimelineContent-root`         | Actual div root             |
-| `gutterBottom` | `md3e-TimelineContent-gutterBottom` | Root when gutterBottom=true |
-| `paragraph`    | `md3e-TimelineContent-paragraph`    | Root when paragraph=true    |
+| Key            | Stable class                        | Target and state                 |
+| -------------- | ----------------------------------- | -------------------------------- |
+| `root`         | `md3e-TimelineContent-root`         | Root element, `div` by default   |
+| `gutterBottom` | `md3e-TimelineContent-gutterBottom` | Root when `gutterBottom` is true |
+| `paragraph`    | `md3e-TimelineContent-paragraph`    | Root when `paragraph` is true    |
 
-| Key                | CSS custom property                            | Default / scope                                                    |
+| Key                | CSS custom property                            | Default and scope                                                  |
 | ------------------ | ---------------------------------------------- | ------------------------------------------------------------------ |
 | `padding`          | `--md-comp-timeline-content-padding`           | 6px 16px content padding, also reserved on an absent opposite side |
 | `color`            | `--md-comp-timeline-content-color`             | onSurface text; explicit Typography color wins                     |
 | `textAlign`        | `--md-comp-timeline-content-text-align`        | inherited positional alignment; explicit align wins                |
-| `gutterBottom`     | `--md-comp-timeline-content-gutter-bottom`     | 0.35em when gutterBottom=true                                      |
-| `paragraphSpacing` | `--md-comp-timeline-content-paragraph-spacing` | 16px when paragraph=true                                           |
-
-Typography owns fontFamily/fontSize/lineHeight/fontWeight/letterSpacing and noWrap presentation;
-use typographyTokens on an ancestor/root. Explicit color/align use Typography's semantic classes
-and take precedence over positional defaults. Content components default to div, preserving
-arbitrary rich event children; paragraph selects p unless component is supplied.
+| `gutterBottom`     | `--md-comp-timeline-content-gutter-bottom`     | 0.35em when `gutterBottom` is true                                 |
+| `paragraphSpacing` | `--md-comp-timeline-content-paragraph-spacing` | 16px when `paragraph` is true                                      |

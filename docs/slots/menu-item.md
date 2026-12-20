@@ -62,7 +62,7 @@ description and leading content remains decorative. Custom label/description IDs
 the root's generated ARIA references; empty IDs fall back to generated IDs. Explicit root
 `aria-label`, `aria-labelledby` or `aria-describedby` can supply application-authored alternatives.
 Changing a label slot does not change typeahead text: supply `textValue` for custom JSX labels.
-The ripple host and text-layout scaffolding remain private. No wrapper, style, motion or density
+The ripple host and internal text wrappers remain private. No wrapper, style, motion or density
 change is required by this API. MenuItem's passive wrapper remains server-compatible; the private
 Base UI/ripple adapter retains its existing client boundary.
 
@@ -81,7 +81,7 @@ Inspected 2026-12-03:
   shortcut slots explicitly adapt this library's MD3 row anatomy. MUI's li/ButtonBase topology,
   MD2 density/gutter/divider APIs, `.Mui*` classes, classes/sx, role switching, automatic focus and
   Select integration are not implied. No MUI source code is copied.
-- [Base UI Menu](https://base-ui.com/react/components/menu), installed 1.9.0 Item implementation
+- [Base UI Menu](https://base-ui.com/react/components/menu), version 1.9.0 Item implementation
   and render composition retain interaction ownership; custom slots never replace the primitive.
 - [WAI-ARIA menu pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) supplies keyboard and
   action semantics. [W3C Label in Name guidance](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html)
@@ -92,31 +92,17 @@ Inspected 2026-12-03:
   retain the versioned MD3 token, recording and web-target adaptations. The live MD3 specs page
   returns JavaScript-only content through web retrieval; no new Figma access/parity is claimed.
 
-Colocated source type tests cover own-only props and slot typing. The isolated browser fixture
-bundles current source in memory with already extracted styles; it writes no distribution files
-and does not verify fresh extraction. Aggregate package/RSC/hydration checks, normal-motion frame
-analysis, independent QA and other platforms remain separate verification steps.
+The [MenuItem browser regression](../../packages/react-md3e/src/components/menu/menu-item/tests/menu-item-slots.browser.spec.ts)
+records one `label-content-name-mismatch` diagnostic from axe-core 4.14.0.
+The checker counts the supporting text and shortcut as part of the visible label.
+The test checks the exact target, text, and ARIA references, verifies the browser's name and description,
+and rejects other violations. The scan does not establish accessibility conformance.
 
-The focused axe-core 4.14.0 scan records one known `label-content-name-mismatch` diagnostic for
-the descriptive item: that checker includes supporting text and the shortcut in its visible-label
-comparison. The regression retains that exact single diagnostic, its target/text/ARIA relationship
-and independent browser name/description checks, rejecting every other violation. The initial
-failure and standards-based oracle amendment are retained in the dated QA artifacts; this is
-not a zero-violations scan or a blanket accessibility-conformance claim.
+## Related menu items
 
-## Private shared presentation adapters
-
-MenuItemContent accepts private optional static `slots`/`slotProps` for `leadingIcon`, `label`,
-`supportingText` and `trailing`, plus `checked`, `labelId` and `descriptionId`. `checked` retains
-the existing selection checkmark replacement; the leading wrapper still owns decorative ARIA.
-Menu adapters resolve callbacks and IDs before passing these static parts. ListItemContent uses
-private ListItemContentAdapterProps for static `leading`, `content`, `primary`, `secondary`,
-`overline` and `trailing` wrappers, plus its existing indicator/controlPosition inputs. Its public
-ListItemContentProps remains content-only. Neither adapter adds a public entry or client boundary.
-
-MenuCheckboxItem and MenuRadioItem continue through the shared MenuItemControl. Their public slot
-contracts and checked owner-state callbacks are migrated separately. The temporary private native
-bridge in that control preserves their existing native behavior until those migrations remove it.
+[MenuCheckboxItem](menu-checkbox-item.md) and [MenuRadioItem](menu-radio-item.md) share the same native
+composition as MenuItem. Their slot callbacks also receive checked state.
+The shared content layout does not expose the private MenuItemContent or ListItemContent adapters.
 
 <!-- customization-contract:start -->
 
@@ -124,8 +110,7 @@ bridge in that control preserves their existing native behavior until those migr
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
 tokens and stable semantic classes. Import `menuItemClasses`, `MenuItemClassKey`, `menuItemTokens`
-and `MenuItemTokenKey` from `/menu` or the package root. The contract below is recorded before
-the CSS migration, 2026-12-05. Every target is an existing native node; no wrapper is added.
+and `MenuItemTokenKey` from `/menu` or the package root.
 
 | Key                       | Stable class                            | Target and purpose                                                                                                        |
 | ------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
@@ -182,9 +167,6 @@ behavior. Menu variants/density and grouped-edge coupling remain inherited; no t
 style resolution are introduced. FabMenuItem deliberately supplies its own higher-priority action
 geometry/skin and exposes its corresponding controls; use that public part's tokens in a FAB menu.
 
-Checkbox/radio/submenu and Autocomplete continue to own their separate skins. The shared passive
-MenuItemContent adapter only forwards optional native class names, leaving other callers' defaults
-unchanged. This slice's focused tests cover native maps, replacement refs/semantics and token/cascade
-contracts; fresh extraction, browser execution, motion frames, RSC/hydration and independent visual
-QA remain parent integration checks until actual execution is recorded.
+The shared MenuItemContent adapter forwards optional native classes.
+Checkable items, submenus, and Autocomplete retain their own styles.
 <!-- customization-contract:end -->

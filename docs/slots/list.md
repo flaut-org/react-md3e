@@ -1,7 +1,6 @@
 # List slots
 
-Implemented 2026-12-03. List exposes its existing native list wrapper as `root` in both static and
-selectable modes. There is no additional wrapper or subheader part.
+List exposes `root` on the list element in both static and selectable modes. It has no subheader slot.
 
 | Slot | Default element | Native props target                                                                |
 | ---- | --------------- | ---------------------------------------------------------------------------------- |
@@ -56,7 +55,7 @@ and any native static-list semantics their chosen tag requires.
 
 ## MUI correspondence and limits
 
-Sources accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [Official MUI List API](https://mui.com/material-ui/api/list/).
 - [MUI List implementation](https://github.com/mui/material-ui/blob/master/packages/mui-material/src/List/List.js),
@@ -66,19 +65,10 @@ Sources accessed 2026-12-03:
 
 MUI's root customization uses `component`; `root` is the matching anatomy name for this library's
 shared slot API. MUI's `subheader` is supplied content and a root styling condition, while this List
-has no existing subheader API or node. This change does not invent one. MUI dense context, `classes`,
+has no existing subheader API or node. MUI dense context, `classes`,
 `sx`, runtime theme overrides, native prop inheritance and `.MuiList-*` selectors are unsupported.
 MD3 standard/segmented variants and List's selectable behavior remain library APIs. ListItem owns
 its own composition and is migrated independently. No MD2 DOM compatibility or Figma parity is claimed.
-
-## Focused verification
-
-The dated invariant inventory and implementation-session report are under
-`test-results/ui-review/all-slots-2026-12-02/list/`. Colocated tests cover root typing, server markup,
-protected semantics, callback state, custom/registered roots, selection, focus, native events/ref
-cleanup and narrow RTL layout. Browser checks use source implementations and existing extracted CSS
-without rebuilding the package or starting a server. Aggregate distribution, production RSC/streaming
-and independent QA are coordinated separately.
 
 <!-- customization-contract:start -->
 

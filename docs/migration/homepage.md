@@ -1,52 +1,57 @@
 # Flaut homepage migration
 
-Status: audited inventory and plan. Button, IconButton, AppBar, Dialog, List/ListItem, and theme infrastructure are implemented; no Flaut
-consumer migration has been performed.
+The first migration covers the homepage and its shared locale layout. The
+[source inventory](homepage-inventory.json) describes the consumer on 2026-11-14, not its current deployment.
+It does not establish that any route has migrated.
 
 ## Source snapshot and method
 
-The audit was recorded on 2026-11-14 against `flaut-org/flaut-nextjs` at commit
-`b99a09ff403d9f1f499377f4e86bc2fa553cf44c`. Its declared versions were React 19.3.1, Next.js 16.4.3,
-and MUI 9.4.0.
+The audit used `flaut-org/flaut-nextjs` at `b99a09ff403d9f1f499377f4e86bc2fa553cf44c`.
+The project declared React 19.3.1, Next.js 16.4.3, and MUI 9.4.0.
 
-The roots are `src/app/[locale]/page.tsx` and its shared `layout.tsx`. The graph follows relative
-value imports, re-exports, and literal dynamic imports after TypeScript's syntactic type-import
-removal. Tests and generated type/import-map files are excluded. It does not model tree shaking,
-execute modules, or resolve aliases.
+The audit starts at `src/app/[locale]/page.tsx` and `src/app/[locale]/layout.tsx`.
+It follows relative value imports, re-exports, and literal dynamic imports after TypeScript removes type imports.
+It excludes tests and generated files. It does not resolve aliases, execute modules, or model tree-shaking.
 
-This is a conservative source inventory, not a production bundle analysis. Imported files can
-include unused exports and legacy implementations. Narrow the list to rendered parts before
-designing each public component. The accompanying `homepage-inventory.json` records the imported
-component names and source files for review.
+An imported file can contain unused exports and legacy implementations.
+Check what the route renders before replacing an API. Import counts cannot predict production bundle size.
 
 ## Scope
 
 The complete homepage includes:
 
 - Skip-to-content link and main landmark.
-- App bar, desktop/mobile navigation, theme control, language and currency selection.
-- Hero, form container, full search form, autocomplete, passenger/trip-class controls,
-  desktop/mobile calendar shells, and validation/error feedback.
+- App bar, desktop and mobile navigation, theme control, language and currency selection.
+- Hero, form container, full search form, autocomplete, passenger and cabin class controls,
+  desktop and mobile calendar shells, and validation and error feedback.
 - Discover and advantages sections.
 - Special offers, popular directions, origin-city selectors, and blog cards.
 - Loading, empty, and error states under the existing Suspense boundaries.
 - Footer, including asynchronously loaded entity links.
 - Shared locale-layout UI, including the language suggestion toast and theme initialization.
 
-Fetching, analytics, prices, search submission, and locale/currency application state stay in Flaut.
-Preserve its existing calendar behavior while adapting presentation and overlays; adding React Aria
+Keep data fetching, analytics, pricing, and search submission in Flaut. Flaut also manages the locale and currency.
+Preserve its existing calendar behavior while adapting presentation and overlays. Adding React Aria
 to the library is not a prerequisite.
 
 ## Conservative component inventory
 
-The page import graph contains 120 MUI-using files, 43 files importing MUI `styled`, and 44
-component names. Shared layout adds three more names. These are audited source names, not a
-requirement to publish 47 replacements.
+The page graph includes 120 files that use MUI, 43 files that import MUI `styled`, and 44 component names.
+The shared layout adds three names. To check the counts against the recorded snapshot, run this at the repository root:
 
-| Group                   | Existing MUI names                                                                                 |
+```sh
+node --input-type=commonjs -e '
+  const [page, layout] = require("./docs/migration/homepage-inventory.json").roots;
+  const names = Object.keys(page.componentImports);
+  console.log(page.muiSourceFiles, page.styledSourceFiles, names.length);
+  console.log(Object.keys(layout.componentImports).filter(name => !names.includes(name)));
+'
+```
+
+| Group                   | Names in the snapshot                                                                              |
 | ----------------------- | -------------------------------------------------------------------------------------------------- |
 | Layout and text         | Box, Container, Grid, Stack, Typography, Link, Divider, Skeleton                                   |
-| Surfaces                | Paper, Card, CardContent, CardMedia, Avatar                                                        |
+| Surfaces                | Surface, Card, CardContent, CardMedia, Avatar                                                      |
 | Actions                 | Button, ButtonBase, ButtonGroup, IconButton                                                        |
 | Header and lists        | AppBar, Toolbar, List, ListItemButton, ListItemIcon, ListItemText                                  |
 | Inputs                  | TextField, Input, InputAdornment, FormControl, FormControlLabel, Radio, RadioGroup, Autocomplete   |
@@ -55,56 +60,38 @@ requirement to publish 47 replacements.
 | Motion                  | Collapse, Grow, Slide                                                                              |
 | Shared-layout functions | CssBaseline, InitColorSchemeScript, Unstable_TrapFocus                                             |
 
-Some rows can become compositions, CSS motion, theme initialization, or Base UI behavior rather than
-one public component for each MUI name. Main risks are autocomplete state and keyboard handling,
-focus restoration, mobile overlay behavior, and existing DOM selectors.
+The audit notes refer to MUI `Paper`, but the JSON snapshot labels those entries `Surface`.
+Check the consumer import before replacing it. For MUI `Paper`, use
+[Surface](../components/surface.md), not the decorative [Shape](../components/shape.md).
+The inventory does not require a public replacement for every name. Some uses need only CSS or composition.
 
-No MUI X Charts import was found in this homepage graph. Charts remain separate work. The page graph
-references 45 distinct MUI icons; an icon-package migration is not a prerequisite for preparing the
-library foundation.
+The audit found 45 distinct MUI icon imports and no MUI X Charts import in the page graph.
+Neither a full icon package nor a chart library is required for this route.
 
 ## Implementation and migration sequence
 
-1. Complete the repository foundation and choose a styling compiler with recorded evidence.
-2. Confirm APIs and implement the component families needed by the homepage, including interactive
-   families and mobile states; avoid expanding to the full MUI catalog.
-3. Migrate the page shell, form container, hero, and footer.
-4. Migrate discover, advantages, blog, and offer/direction cards and their fallbacks.
-5. Migrate header controls, navigation, theme preference, language, and currency overlays.
-6. Migrate the full search form, autocomplete, calendar shells, and mobile panels.
-7. Verify the whole route and shared layout before moving to the next page.
+Use the [component catalog](../../README.md#component-support) and [slot guides](../slots/README.md)
+to check each replacement. The [essentials fixture](../../apps/next-fixture/app/essentials/)
+and [Storybook examples](../../stories/) show the library APIs, not the consumer migration.
 
-Preparing APIs and risky behavior can precede replacing the corresponding section. During migration,
-old and new CSS may coexist; define their cascade and theme interoperability. Removing MUI/Emotion
-globally is not a success criterion for the first section replacement.
+1. Check the rendered components and existing DOM selectors. Define the [cascade order](../customization.md)
+   and how the old and new themes coexist while both libraries are present.
+2. Replace the page shell, form container, hero, and footer.
+3. Migrate the discover and advantages sections, the blog, and the offer and destination cards with their fallbacks.
+4. Migrate header controls, navigation, [saved theme preferences](../theming.md#restore-a-saved-preference-before-first-paint),
+   language selection, and currency overlays.
+5. Migrate the complete search form, autocomplete, calendar containers, and mobile panels.
+6. Check the whole route and shared layout before moving to another page.
 
 ## Homepage acceptance
 
-- The shell and fallbacks remain available while offer/direction/blog data is pending.
-- Static presentation does not gain client boundaries from styling.
-- The production consumer uses compiled CSS without browser rule generation.
-- Keyboard interaction, focus restoration, mobile dialogs/drawers, form selection, error feedback,
-  locale switching, and theme behavior remain functional.
-- MD3 roles and appearance are explicit; obsolete MD2 values are changed in the consumer.
-- Existing integration and accessibility checks are updated to the new API and structure.
-- Inspect the route's emitted JS/CSS; do not promise a bundle reduction from import counts.
+- The shell and fallbacks remain available while offers, directions, and blog data load.
+- Static presentation gains no client boundary from styling. Production consumers load compiled CSS.
+- Keyboard interaction, autocomplete state, focus restoration, mobile overlays, and form selection still work.
+- Error feedback, locale changes, and theme preferences work with the shared layout.
+- The application uses explicit Material 3 roles and variants instead of relying on Material 2 aliases.
+- Integration and accessibility checks exercise the new DOM and public APIs.
 
-The existing Flaut test `src/web/app/pages/home/homepage-streaming.test.tsx` checks streaming but
-mocks MUI. Keep its behavioral intent and add production integration coverage with real library
-styles once they exist.
-
-The audited MUI Paper usage migrates to this library's Surface (`/surface`). The MUI inventory above
-retains the original source component names. Shape is a separate decorative/morphing primitive.
-
-## Implementation status — 2026-11-16
-
-The missing UI primitives from this audit are implemented: Skeleton, Divider, Tooltip, BottomSheet,
-SideSheet, Snackbar, ButtonGroup/ButtonGroupButton and Collapsible. Button now supports loading,
-fullWidth, native href and custom routing-link components. Autocomplete supports selectOnFocus and
-clearOnEscape. Component documentation and `/essentials`/Storybook show the public contracts.
-
-The audited source inventory above remains a record of the MUI consumer. No Flaut route has been
-migrated in this change. Next work is application composition and page-by-page replacement, with
-calendar/price behavior, navigation, forms, data fetching and locale/currency state remaining in
-flaut-nextjs. No extra layout library, chart package, icon catalog or React Aria dependency is needed
-for this component milestone. Existing calendar integration requires consumer migration work.
+The audited `src/web/app/pages/home/homepage-streaming.test.tsx` mocks MUI.
+Retain its streaming assertions and check the production route with real library styles.
+Inspect the emitted JavaScript and CSS before reporting any bundle reduction.

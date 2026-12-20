@@ -1,14 +1,5 @@
 # DialogContent slots
 
-Reviewed 2026-12-03 against the official
-[MUI DialogContent API](https://mui.com/material-ui/api/dialog-content/) (page reports v9.6.0) and
-[component structure guide](https://mui.com/material-ui/customization/overriding-component-structure/).
-The API identifies the root and `dividers` state but currently has no formal slots table. This
-library applies the general `root` slot convention to the existing content container. No MUI source
-was copied. The API-linked
-[v9.6.0 implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/DialogContent/DialogContent.js)
-was inaccessible through the browser tool, so that source inspection remains UNVERIFIED.
-
 | Slot   | Default | Purpose                                                                                                        |
 | ------ | ------- | -------------------------------------------------------------------------------------------------------------- |
 | `root` | `div`   | Dialog body container, existing compiled content/scroll styling and native attributes, events, class/style/ref |
@@ -65,11 +56,16 @@ There are no absent inner content or transition slots. The
 [Dialog design document](../components/dialog.md) retains the MD3/AndroidX provenance, measurements,
 scrolling adaptations and conformance limits.
 
-Focused source types and SSR/composition checks live in `dialog-content/tests`. The dated invariant
-inventory and executed results are under
-`test-results/ui-review/all-slots-2026-12-02/dialog-content/`. Browser geometry, native DOM ref/event
-lifecycles, viewed images, actual CSS extraction, built RSC/streaming/hydration and independent QA
-remain parent integration checks; source SSR success does not establish those claims.
+## Sources and adaptations
+
+The 2026-12-03 review covered the official
+[MUI DialogContent API](https://mui.com/material-ui/api/dialog-content/) (page reports v9.6.0) and
+[component structure guide](https://mui.com/material-ui/customization/overriding-component-structure/).
+The API identifies the root and `dividers` state but currently has no formal slots table. This
+library applies the general `root` slot convention to the existing content container. No MUI source
+was copied. The API-linked
+[v9.6.0 implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/DialogContent/DialogContent.js)
+was inaccessible during the review, so that source inspection remains UNVERIFIED.
 
 <!-- customization-contract:start -->
 
@@ -135,9 +131,4 @@ Tokens follow physical DOM inheritance. An open Dialog's body inherits from its 
 host, not an unrelated trigger. Use a shared theme/host ancestor or this native root's class/style;
 the library does not copy computed values across portal boundaries. Body-scroll/fullscreen scroll
 ownership, native semantics, parent-owned focus/motion and passive RSC compatibility do not change.
-
-The dated pre-test inventory and scoped verification report are under
-`test-results/ui-review/css-customization/dialog-content/`. Source SSR and types do not establish
-fresh extracted CSS, browser geometry, hydration, viewed-image or independent QA PASS; those remain
-explicit parent integration checks until executed.
 <!-- customization-contract:end -->

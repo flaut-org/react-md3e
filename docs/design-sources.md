@@ -1,20 +1,10 @@
 # Design and implementation sources
 
-Reference inventory recorded on 2026-11-14. Component-specific references and implementation status
-are recorded in `components/button.md`, `components/icon-button.md`, `components/app-bar.md`,
-`components/dialog.md`, `components/list.md`, `components/checkbox.md`, `components/radio.md`,
-`components/avatar.md`, `components/text-field.md`, `components/autocomplete.md`, `components/popover.md`, `components/search.md`, `components/surface.md`, `components/shape.md`, `components/card.md`, `components/typography.md`, and `theming.md`.
+Use the [component catalog](../README.md#component-support) to find exact references, adaptations, and
+verification limits. The initial reference inventory dates to 2026-11-14.
+A live specification or a branch link can change. Record the URL, access date, and revision when adopting a value.
 
 ## Primary references
-
-Timeline is a web adaptation requested with MUI's composition API. Its live MUI 9.5–9.6 API
-references, access date, Material 3 role/type adaptation and limits are recorded in
-[Timeline](components/timeline.md). MUI explicitly has no Material component specification for it;
-no Figma parity, inaccessible versioned source or copied MUI implementation is claimed.
-
-Calendar and RangeCalendar use pinned AndroidX DatePickerModalTokens v0_210 and the requested
-MUI/m3e full-width page-slide choreography. [Calendar documentation](components/calendar.md) records the exact revision,
-MUI API references, native Temporal/Intl adaptation and the unverified Figma access.
 
 | Reference                                                                                                                                                                | Purpose                                                         |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
@@ -25,113 +15,99 @@ MUI API references, native Temporal/Intl adaptation and the unverified Figma acc
 | [Google Material 3 Figma kit](https://www.figma.com/community/file/1035203688168086460/material-3-design-kit)                                                            | Visual variants, dimensions, and variables                      |
 | [Material 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3)                                                                        | Official Material 3 Expressive implementation context           |
 | [AndroidX Material3 tokens](https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens) | Implementation values to pin by commit when adopted             |
-| [Material Color Utilities](https://github.com/material-foundation/material-color-utilities)                                                                              | Build-time color generation candidate                           |
+| [Material Color Utilities](https://github.com/material-foundation/material-color-utilities)                                                                              | Build-time color generation                                     |
 | [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/)                                                                                                                | Browser keyboard and accessibility patterns                     |
-| [Base UI](https://base-ui.com/react/overview/quick-start)                                                                                                                | Applicable interaction primitives and integration requirements  |
+| [Base UI](https://base-ui.com/react/overview/quick-start)                                                                                                                | Interaction and accessibility behavior                          |
 | [MUI source](https://github.com/mui/material-ui)                                                                                                                         | Familiar API conventions and adaptable implementation patterns  |
-| [Google Material Symbols](https://github.com/google/material-design-icons)                                                                                               | Official SVG/icon source for later icon work                    |
+| [Google Material Symbols](https://github.com/google/material-design-icons)                                                                                               | Official SVG assets, including the List expansion icon          |
 
-The Figma kit has not been read in this foundation. Direct Figma access must be confirmed before
-attributing dimensions or implementation decisions to a specific node.
+The initial review did not inspect the Figma kit. Later reviews had different levels of access.
+For example, the [motion audit](motion.md#sources-and-verification) inspected prototype transitions,
+but could not verify playback. A page listing or a generated color scheme does not establish visual parity.
 
-## Google Design MCP
+## Record provenance
 
-The official endpoint is `https://design.googleapis.com/mcp`.
-[Its published reference](https://developers.google.com/design-mcp/reference/mcp) lists
-`generate_color_scheme`, `search_icons`, `icons_instructions`, `search_fonts`, and `describe_font`.
+For each design decision, cite the specification, pinned source file, or inspected Figma node.
+Identify any differences between references and explain which values the web implementation uses.
+For browser interaction, check native HTML and accessibility guidance as well as Android behavior.
 
-These tools assist with colors, fonts, and icons. They do not replace complete component
-specifications, Figma inspection, or browser interaction tests. An expressive color scheme does not
-by itself implement Material 3 Expressive components.
+For copied or adapted source, record the upstream path and commit. Preserve copyright and license notices
+in the [distributed package](../packages/react-md3e/THIRD_PARTY_NOTICES.md). Examples include:
 
-No MCP server, credentials, or external design connection is required for the repository's local
-checks. Integrations can be added when they are actually used.
+- [Shape](components/shape.md) uses AndroidX geometry. The [offline exporter](../scripts/shapes/README.md)
+  documents its source revision, toolchain, and artifact checksums.
+- [List](components/list.md) adapts the Google Material Icons `keyboard_arrow_down` SVG.
+  The icon repository distinguishes official assets from third-party npm distributions.
+- [ProgressIndicator](components/progress-indicator.md) adapts linear timing from MUI and circular timing
+  from matraic/m3e. Neither implementation is a runtime dependency.
+- [Spring sampling and ripple geometry](motion.md) adapt matraic/m3e.
+  The [theme bundle](theming.md) includes Google's Material Color Utilities.
 
-## Provenance when implementing
+## Component references
 
-Navigation bar/rail/drawer use the rendered official specifications and expanded token tables,
-AndroidX revision 0fb269260ea4c1e7b27b58500699ab07cefdca83, and M3E revision
-e8bf648be92ae30ca11f51645d4d9d0167730a5c. [Navigation](components/navigation.md) records
-exact source paths, baseline/Expressive distinctions, the Figma 403, web adaptations and the
-normalized width trajectory measured from the official Guidelines 27 expansion recording.
+The following guides explain where source values differ from the web implementation.
 
-SplitButton uses the rendered official split-button specifications, AndroidX SplitButton and its
-five size token sets (18_0_18) at 33b3d2d28722bf91670634ab0e707192330de497, and the m3e reference
-at 54bb59c2a8270dd6fde905b68761d3e968cad81a. See [SplitButton](components/split-button.md) for exact
-URLs, optical offsets, the required standard-motion rotation, web hit targets and reuse of Menu.
+### Navigation and actions
 
-Menu uses the rendered November 2025 Expressive menu specifications and expanded common token
-table, baseline AndroidX MenuTokens v0_210 at 33b3d2d28722bf91670634ab0e707192330de497, and
-the related m3e Menu/Autocomplete reference at 54bb59c2a8270dd6fde905b68761d3e968cad81a.
-See [Menu](components/menu.md) for exact paths, CSS/web adaptations, the verified Figma 403 and
-frame-by-frame analysis of the requested Guidelines 20/22 recordings (555 frames at 60fps).
+- [Navigation](components/navigation.md) compares the rendered specifications with AndroidX
+  `0fb269260ea4c1e7b27b58500699ab07cefdca83` and m3e `e8bf648be92ae30ca11f51645d4d9d0167730a5c`.
+  The guide records the width measurements from Guidelines 27 and the Figma HTTP 403 response.
+- [SplitButton](components/split-button.md) compares five AndroidX size token sets, version `18_0_18`,
+  at `33b3d2d28722bf91670634ab0e707192330de497` with m3e `54bb59c2a8270dd6fde905b68761d3e968cad81a`.
+  It documents optical offsets, standard-motion rotation, hit targets, and Menu composition.
+- [Toolbar](components/toolbar.md) records Android Material Components v34.0.0 at
+  `ca5b9e4ca22b23adc8f50e178f267793ac741ca4` and AndroidX defaults at `1b7fa70578d3045e52d699228a6c9e4d6490cb87`.
+  The 2026-11-26 review inspected the rendered specification. Figma listed page `58295:22726`
+  but rejected the detailed read because of the quota.
 
-Autocomplete shares that Expressive Menu presentation, independently of its Combobox interactions.
-The requested m3e Autocomplete and OptionPanelElement/OptionElement sources at the same pinned
-revision confirm large panel corners, labelLarge typography, tertiary selection and leading checks.
-See [Autocomplete](components/autocomplete.md) for exact URLs and the retained web adaptations.
+### Selection and input
 
-Slider combines the rendered official MD3 slider specifications, AndroidX SliderTokens v2_3_5 at
-009564af4f3f92df06e213711cb5327ceabc4e47 and the requested M3E CSS reference at
-f5bf147ce86c68ee7f8aec15767042a907028a22. See [Slider](components/slider.md) for exact source paths,
-independent CSS adaptations, all-size measurements and Figma access limits.
+- [Menu](components/menu.md) compares the November 2025 Expressive specifications with AndroidX
+  `MenuTokens` v0_210 at `33b3d2d28722bf91670634ab0e707192330de497`.
+  The guide records the Figma HTTP 403 response and the analysis of Guidelines 20 and 22.
+- [Autocomplete](components/autocomplete.md) shares the Menu presentation, not its focus behavior.
+  The m3e Menu and Autocomplete references at `54bb59c2a8270dd6fde905b68761d3e968cad81a` cover
+  panel corners, `labelLarge` typography, tertiary selection, and leading checkmarks.
+- [Slider](components/slider.md) and [SegmentedButton](components/segmented-button.md) use AndroidX
+  `009564af4f3f92df06e213711cb5327ceabc4e47`, token versions `v2_3_5` and `v0_162` respectively.
+  Their m3e references are `f5bf147ce86c68ee7f8aec15767042a907028a22` and
+  `aa2f9ad252c06301e8874d3188d486464e8cc170`. Both guides identify limits on Figma access.
+- [Search](components/search.md) compares the Expressive contained-search specifications with m3e
+  `ea07174df53e40e723431fa7df2fa5d0e3a37ab1`. It adapts the motion without copying implementation code.
+- [Calendar](components/calendar.md) uses AndroidX `DatePickerModalTokens` v0_210 and a full-width
+  page transition. The [date picker references](components/date-pickers.md#references-and-evidence)
+  cover date entry, overlays, and web adaptations using `Temporal` and `Intl`.
 
-SegmentedButton uses the rendered official MD3 segmented-button specifications, AndroidX token
-version v0_162 at 009564af4f3f92df06e213711cb5327ceabc4e47 and the requested M3E CSS reference at
-aa2f9ad252c06301e8874d3188d486464e8cc170. See [SegmentedButton](components/segmented-button.md)
-for exact paths, independent CSS adaptations and Figma access limits.
+### Typography and web adaptations
 
-For each adopted component or token family, record the official page, source revision or Figma
-file/node version when available, and any web-specific adaptation. Branch links above are discovery
-links, not pinned specifications.
+[Typography](components/typography.md) uses the numerical metrics from AndroidX `TypeScaleTokens` v0_103
+at `160825094a81825468a95b115bfb1b541e549856` for the emphasized roles.
+[Timeline](components/timeline.md) adapts the MUI composition API to Material 3 roles.
+It has no separate Material component specification. The guide records the MUI API versions and access limits.
 
-For copied code, record the upstream path and commit and retain its copyright/license notice. Add
-third-party notices to the distributed package when such source is adopted. No MUI or icon source has been copied. Shape now includes derived Apache-2.0 AndroidX geometry,
-with pinned provenance, a reproducible offline exporter and a bundled license; see components/shape.md.
+### Homepage components
 
-Google's icon repository contains official assets. Its README distinguishes those from the
-third-party npm distributions it lists. The icon distribution strategy is not selected yet.
-
-Search uses official MD3 Expressive contained-search specifications and the requested M3E motion
-reference pinned at ea07174df53e40e723431fa7df2fa5d0e3a37ab1. See components/search.md for exact URLs
-and web/CSS adaptations. No code was copied from that reference.
-
-Typography's 15 emphasized metric sets use pinned AndroidX TypeScaleTokens v0_103 at
-160825094a81825468a95b115bfb1b541e549856; components/typography.md records the original sources and
-the independent HTML/CSS adaptation. Numerical token data is transcribed without implementation code.
-
-## Homepage primitives (2026-11-16)
-
-Tooltip's 2026-11-26 plain/rich audit adds the supplied Material mirror, pinned AndroidX Tooltip.kt /
-PlainTooltipTokens / RichTooltipTokens at `009564af4f3f92df06e213711cb5327ceabc4e47`, WAI-ARIA and
-MUI API references. [Tooltip](components/tooltip.md) records exact sources, browser adaptations and
-the outstanding Figma/manual assistive-technology verification.
-
-Official rendered specifications consulted for [Divider](https://m3.material.io/components/divider/specs),
+The 2026-11-16 audit used the rendered specifications for [Divider](https://m3.material.io/components/divider/specs),
 [Tooltip](https://m3.material.io/components/tooltips/specs),
 [Button groups](https://m3.material.io/components/button-groups/specs),
 [Bottom sheets](https://m3.material.io/components/bottom-sheets/specs),
 [Side sheets](https://m3.material.io/components/side-sheets/specs) and
-[Snackbar](https://m3.material.io/components/snackbar/specs). These are living web references with no
-pinned revision. Interaction contracts were checked against installed Base UI 1.9.0 source/types
-(Drawer, Tooltip, ToggleGroup/Toggle, Collapsible and Toast); no implementation was copied.
+[Snackbar](https://m3.material.io/components/snackbar/specs).
+The pages have no pinned revision. The audit checked Drawer, Tooltip, ToggleGroup, Toggle, Collapsible,
+and Toast against Base UI 1.9.0 without copying implementation code.
+The [package manifest](../packages/react-md3e/package.json) records the current dependency.
 
-Skeleton and Collapsible are web utilities rather than claims of separate MD3 visual specifications.
-Button loading uses a circular web progress visual; the separate Expressive LoadingIndicator catalog
-is not included. See each component document for exact adaptations and intentionally bounded APIs.
-No Google Figma access or pixel-perfect conformance is claimed. Motion uses the library's existing
-precomputed CSS spring curve; native gesture geometry comes from Base UI.
+The 2026-11-26 [Tooltip audit](components/tooltip.md) adds AndroidX `Tooltip.kt`, `PlainTooltipTokens`,
+and `RichTooltipTokens` at `009564af4f3f92df06e213711cb5327ceabc4e47`, plus WAI-ARIA and MUI references.
+The guide records outstanding Figma and assistive technology checks.
 
-## Toolbar
+[Skeleton](components/skeleton.md) and [Collapsible](components/collapsible.md) are web utilities.
+[Button](components/button.md) uses a circular loading visual distinct from the standalone
+[LoadingIndicator](components/loading-indicator.md).
 
-[Toolbar](components/toolbar.md) records official MD3 diagrams, Android Material Components v34.0.0
-tokens at ca5b9e4ca22b23adc8f50e178f267793ac741ca4, and AndroidX defaults at
-1b7fa70578d3045e52d699228a6c9e4d6490cb87. Chromium rendered the official specs on 2026-11-26.
-Figma listed Toolbars page 58295:22726, then the account quota rejected the detailed read.
-Color-reference differences, density/placement/overflow/focus adaptations and unverified Figma parity
-are explicit in the component document.
+## Google Design MCP
 
-Date fields and docked/modal/responsive date pickers extend those calendars with existing
-TextField/Popover/Dialog primitives. The [date picker audit](components/date-pickers.md#references-and-evidence)
-records available official Google/Android sources, API references and the bounded web adaptations.
-No Figma inspection or pixel parity is claimed.
+The [published reference](https://developers.google.com/design-mcp/reference/mcp) for
+`https://design.googleapis.com/mcp` lists `generate_color_scheme`, `search_icons`, `icons_instructions`,
+`search_fonts`, and `describe_font`. These tools cover colors, icons, and fonts.
+Local checks need no MCP connection or credentials.

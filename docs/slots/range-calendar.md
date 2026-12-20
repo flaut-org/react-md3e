@@ -1,8 +1,8 @@
 # RangeCalendar slots
 
-Implemented 2026-12-03. RangeCalendar still composes Calendar for every grid. Temporal/Intl date
-handling, ordered endpoint selection, hover preview, mouse/pen drag editing, one shared roving day
-tab stop, transparent wrapping layout, compiled styles and the existing client boundary remain.
+RangeCalendar uses a [Calendar](calendar.md) for each grid. The grids share a single roving tab stop.
+Slots preserve ordered endpoint selection, hover previews, and drag editing with a mouse or pen.
+Dates use `Temporal` and `Intl`.
 
 ## Parts and native targets
 
@@ -82,7 +82,7 @@ continue to decorate their corresponding Calendar parts.
 
 ## Sources and limits
 
-Official sources accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI X DateRangeCalendar API](https://mui.com/x/api/date-pickers/date-range-calendar/): applicable
   slot names, day-only views, edited endpoint, multiple calendars, outside-day suppression and drag API.
@@ -100,12 +100,6 @@ props. Field/form input, action bar, popup and modal anatomy belong to DateRange
 No MUI adapter/provider, `sx`, theme overrides, `.Mui*` selectors or arbitrary MUI DOM compatibility is
 promised. Existing Material numerical sources and page-slide adaptations remain recorded in
 [Calendar design](../components/calendar.md). Figma parity is **UNVERIFIED**.
-
-Initial invariants and scoped evidence are under
-`test-results/ui-review/all-slots-2026-12-02/range-calendar/`. Source type checks and server-rendered
-slot/state tests do not establish CSS extraction, browser layout, motion, hydration or visual parity.
-Parent integration owns built-package browser checks, images, intermediate motion, aggregate builds
-and independent QA; unexecuted checks remain **UNVERIFIED**.
 
 <!-- customization-contract:start -->
 
@@ -156,9 +150,6 @@ slot override cannot resize its ancestors or siblings. A panel-local token scope
 Nested range groups consume their nearest inherited values. Existing `classes` and slot classes
 merge with all aliases in native, custom-component and registered-component replacement paths.
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
-The [initial independent CSS inventory](../../test-results/ui-review/css-customization/range-calendar/invariants-2026-12-05.md)
-defines source-supported expectations; parent integration owns actual browser, motion and independent
-QA evidence. Unexecuted checks remain **UNVERIFIED**.
+Use root tokens for shared values and `slotProps` classes for local overrides.
+State attributes are not public styling selectors.
 <!-- customization-contract:end -->

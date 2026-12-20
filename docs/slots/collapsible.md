@@ -1,13 +1,5 @@
 # Collapsible slots
 
-Reviewed 2026-12-03 against the official [MUI Collapse API](https://mui.com/material-ui/api/collapse/)
-(v9.6.0), [structure guide](https://mui.com/material-ui/customization/overriding-component-structure/)
-and [Base UI Collapsible](https://base-ui.com/react/components/collapsible) (installed 1.9.0).
-The API-linked [MUI implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Collapse/Collapse.js)
-was inaccessible in this session; exact implementation inspection remains UNVERIFIED. No MUI source
-was copied. Existing MD3/web motion provenance remains in [the design document](../components/collapsible.md)
-and [motion contract](../motion.md); a standalone MD3 Collapsible visual specification is not claimed.
-
 | Slot         | Default | Native target                                               |
 | ------------ | ------- | ----------------------------------------------------------- |
 | root         | div     | Existing Base UI grouping root containing trigger and panel |
@@ -80,17 +72,22 @@ Horizontal collapse, nonzero collapsed size, MUI `in`/RTG transition callbacks, 
 MUI classes/sx/theme context and an interchangeable transition component are outside the current API.
 No inert compatibility slots or new feature aliases are introduced.
 
-Focused source/type/SSR evidence and the pre-test invariant inventory are under
-`test-results/ui-review/all-slots-2026-12-02/collapsible/`. Source smoke tests substitute class strings
-for styles, so actual CSS extraction, browser input/ref lifecycle, normal/reduced intermediate motion,
-images, hydration/RSC, distribution and independent QA remain parent integration checks.
+## Sources and adaptations
+
+The 2026-12-03 review covered the official [MUI Collapse API](https://mui.com/material-ui/api/collapse/)
+(v9.6.0), [structure guide](https://mui.com/material-ui/customization/overriding-component-structure/)
+and [Base UI Collapsible](https://base-ui.com/react/components/collapsible) (version 1.9.0).
+The API-linked [MUI implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Collapse/Collapse.js)
+was inaccessible during the review; exact implementation inspection remains UNVERIFIED. No MUI source
+was copied. Existing MD3/web motion provenance remains in [the design document](../components/collapsible.md)
+and [motion contract](../motion.md); a standalone MD3 Collapsible visual specification is not claimed.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. Reviewed 2026-12-05 before implementation. Import
+tokens and stable semantic classes. Import
 `collapsibleClasses`, `CollapsibleClassKey`, `collapsibleTokens` and `CollapsibleTokenKey` from
 the component's public entry or the package root. These are readonly constants/types, not a
 runtime styling API. Classes attach to the existing native nodes in default and replacement paths.

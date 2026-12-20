@@ -1,10 +1,11 @@
-# PR #170 CI follow-up
+# Ripple geometry in PR #170
 
-Investigated on 2026-12-04 against head `8617d172f1732de06fda6bcbd71b43a9d19b7eaf`.
+The review on 2026-12-04 covered [PR #170](https://github.com/flaut-org/react-md3e/pull/170)
+at commit `8617d172f1732de06fda6bcbd71b43a9d19b7eaf`.
 In [CI run 47389027045](https://github.com/flaut-org/react-md3e/actions/runs/47389027045),
-both fourth Playwright shards failed RIP-001; each passed its other 150 tests. The final
-`check` failure reflects those jobs. Dependency preparation, package validation, builds,
-the other six browser shards and the separate UI checks succeeded.
+the fourth Playwright shard for each bundler failed RIP-001. Both passed the other 150 tests.
+Those failures caused the aggregate `check` job to fail. Dependency preparation, package validation,
+builds, the other six browser shards, and the separate UI checks passed.
 
 ## Cause
 
@@ -15,10 +16,10 @@ to `12.030574690950269px` in the layer's layout coordinates. The farthest-corner
 therefore gives diameter `310.525901850387px`; the old expectation used the fractional
 visual width directly and produced `309.7498376336338px`.
 
-The `0.776064216753241px` discrepancy exactly matches both CI failures and the local
-Linux reproduction. The pointer coordinates were measured at native `pointerdown`, and
-an independent four-corner distance calculation reproduced the rendered disk's diameter.
-This establishes a test-oracle error; no component behavior change is needed.
+The `0.776064216753241px` discrepancy matched both CI failures and the local Linux reproduction.
+The reviewer measured pointer coordinates at native `pointerdown` and independently calculated
+the distance to all four corners. The resulting diameter matched the rendered disk. The expected
+value was wrong, not the component behavior.
 
 CSSOM distinguishes integer layout dimensions from transformed visual rectangles; see
 [CSSOM View](https://drafts.csswg.org/cssom-view/#dom-element-clientwidth). The documented
@@ -36,8 +37,8 @@ fixed fractional width/height and nonuniform scaling, independently known layout
 dimensions, native bounding-rectangle centers and release cleanup. The fixed geometry
 makes the rounding case reproducible independently of platform font metrics.
 
-The package, workflow, baseline images and retry policy are unchanged. These are test
-and tooling documentation changes, so no published-package changeset is required.
+The correction changed only tests and tooling documentation. It required no changeset and
+left the package, workflow, baselines, and retry policy unchanged.
 
 ## Evidence
 

@@ -1,15 +1,6 @@
 # DateRangePicker slots
 
-Reviewed 2026-12-03 against the official [MUI X DateRangePicker API](https://mui.com/x/api/date-pickers/date-range-picker/)
-(v9.18.0), [custom fields](https://mui.com/x/react-date-pickers/custom-field/),
-[Material TextField API](https://mui.com/material-ui/api/text-field/) and
-[structure guide](https://mui.com/material-ui/customization/overriding-component-structure/) (v9.6.0).
-The range API links to [v9.18.1 implementation](https://github.com/mui/mui-x/blob/v9.18.1/packages/x-date-pickers-pro/src/DateRangePicker/DateRangePicker.tsx),
-which was inaccessible: exact implementation inspection is UNVERIFIED. No MUI source, date adapter,
-theme provider or styling runtime was copied. Existing MD3/AndroidX sources remain in the
-[picker design document](../components/date-pickers.md).
-
-## Real slots and compatibility
+## Slot targets and compatibility
 
 DateRangePicker reuses the [DatePicker native-part contract](date-picker.md), with RangeCalendar
 callbacks and the actual modal month-window controls. These names follow the MUI range API where
@@ -112,31 +103,25 @@ actual part and ownerState never becomes a DOM attribute.
 
 The current controller retains draft/accept/cancel/reset, range validation, endpoint formatting,
 responsive dock/modal fallback, theme portal inheritance and normal/reduced motion. Native refs
-retain React19 cleanup through the shared adapters. Static slot configuration adds no CSS runtime;
-functions/events/refs respect React server/client serialization rules. No default host or CSS rule
-is changed by this wrapper migration.
+retain React 19 cleanup through the shared adapters. Static slot configuration adds no CSS runtime;
+functions/events/refs respect React server/client serialization rules.
 
-## Verification
+## Sources and adaptations
 
-The dated pre-test inventory, first failures, oracle amendments and source evidence are under
-`test-results/ui-review/all-slots-2026-12-02/date-range-picker/`. Focused source types and seven
-SSR/composition checks cover endpoint submission, two-field callbacks/associations, owner adornment
-order, separate calendar callback domains, active paper refs/alias precedence, real modal navigation
-anatomy and range callback formatting. Two initial new oracles assumed a start-month anchor despite
-end position, and a particular HTML attribute order; retained evidence supports their correction.
-No production assertion or threshold was weakened.
-
-Source smoke stubs CSS classes. Actual extracted styles, browser geometry/images, mask keyboard/
-focus/ref/reset behavior, live portals/ARIA, pointer/touch/RTL input, intermediate normal/reduced
-motion, hydration, built RSC and independent QA remain UNVERIFIED for the parent integration.
-No baseline images were generated, changed or approved. No shared implementation changes were
-needed; existing DatePicker/DateEntry behavior is reused.
+The 2026-12-03 review covered the official [MUI X DateRangePicker API](https://mui.com/x/api/date-pickers/date-range-picker/)
+(v9.18.0), [custom fields](https://mui.com/x/react-date-pickers/custom-field/),
+[Material TextField API](https://mui.com/material-ui/api/text-field/) and
+[structure guide](https://mui.com/material-ui/customization/overriding-component-structure/) (v9.6.0).
+The range API links to [v9.18.1 implementation](https://github.com/mui/mui-x/blob/v9.18.1/packages/x-date-pickers-pro/src/DateRangePicker/DateRangePicker.tsx),
+which was inaccessible: exact implementation inspection is UNVERIFIED. No MUI source, date adapter,
+theme provider or styling runtime was copied. Existing MD3/AndroidX sources remain in the
+[picker design document](../components/date-pickers.md).
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-Documented before CSS implementation, 2026-12-05. Import `dateRangePickerClasses`,
+Import `dateRangePickerClasses`,
 `DateRangePickerClassKey`, `dateRangePickerTokens` and `DateRangePickerTokenKey` from the component
 entry or package root. Maps are readonly literals. The [customization contract](../customization.md)
 defines the md3e layer and ordinary single-class override guarantee, independent of CSS arrival order.

@@ -68,7 +68,7 @@ including larger theme typography; the indicator's native animation and handle g
 Custom presentation that changes the value pill's line-height, padding or dimensions independently
 must retain readable spacing in the consumer.
 
-Base UI 1.9.0 has no Slider input render prop. The private Thumb render adapter replaces its generated
+Base UI has no Slider input render prop. The private Thumb render adapter replaces its generated
 range element while retaining its exact input props, merged registration ref and event handlers;
 it does not mount a second form input or replace the interactive primitive. Replacements must
 forward props, children and ref to the actual matching native node (`input type="range"` for input).
@@ -80,14 +80,14 @@ callers must pass serializable configuration; callback slot props, event handler
 in consumer client code. Extracted default CSS, RTL, reduced motion and value-label lifecycle remain
 owned by Slider. Replacements that swallow props/refs or add wrappers cannot preserve that contract.
 
-Sources accessed 2026-12-02:
+The 2026-12-02 review used these sources:
 
 - [Official MUI Slider API](https://mui.com/material-ui/api/slider/), current page reporting v9.6.0,
   supplies the eight semantic names and object/callback convention.
 - [MUI v9.6.0 Slider types](https://raw.githubusercontent.com/mui/material-ui/v9.6.0/packages/mui-material/src/Slider/Slider.d.ts)
   and [current Slider implementation](https://raw.githubusercontent.com/mui/material-ui/master/packages/mui-material/src/Slider/Slider.js)
   were inspected for replacement/owner-state composition. No implementation was copied.
-- [Base UI Slider](https://base-ui.com/react/components/slider), installed `@base-ui/react` 1.9.0
+- [Base UI Slider](https://base-ui.com/react/components/slider), `@base-ui/react@1.9.0`
   `slider/thumb/SliderThumb.mjs`, supplies native registration and render behavior.
 - [Slider design contract](../components/slider.md) retains exact MD3/AndroidX sources and adaptations.
   Material's live accessibility page returned JavaScript-only content; new Figma parity was not verified.
@@ -97,12 +97,8 @@ mark-only snapping, theme system/classes/sx and MUI's value-label wrapper API) a
 The value pill is a sibling of the native input inside the thumb, and label display follows the
 existing Material 3 press/focus contract rather than MUI hover behavior.
 
-Verification inventory: `test-results/ui-review/all-slots-2026-12-02/slider/initial-invariants.md`.
-Colocated source type tests cover own-prop exclusion, callback inference and all slot names. Node
-regressions cover rendered anatomy, resolved identities, form/disabled semantics and labeling;
-the Slider Slots Storybook browser regression covers registered-input keyboard updates, external
-form entries, owner-state updates and ref cleanup. Aggregate package/browser/image/motion and
-independent QA checks are coordinated by the parent; unexecuted checks remain UNVERIFIED.
+The [Slider browser test](../../packages/react-md3e/src/components/slider/tests/slider-slots.browser.spec.ts)
+covers keyboard updates, external form submissions, owner state, and ref cleanup.
 
 <!-- customization-contract:start -->
 
@@ -184,8 +180,8 @@ Unavailable-state controls take precedence over the ordinary color controls.
 | `valueLabelPaddingInline`   | `value-label-padding-inline`   | 12px per inline edge.                                                                                                                                         |
 | `valueLabelOffset`          | `value-label-offset`           | 12px from the handle end to the pill, both orientations; shared with horizontal clearance. The scale-origin offset remains 6px beyond the pill's facing edge. |
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
+Use root tokens for shared values and `slotProps` classes for local overrides.
+State attributes are not public styling selectors.
 All parts are physical descendants of the root; there is no portal boundary. Set coupled dimension
 and value-label typography tokens on the root or an ancestor so reservation and visible content
 resolve the same values. Slot-only value-label token/CSS changes cannot resize a sibling field

@@ -29,7 +29,7 @@ or private Base UI context is introduced.
   label="Flights"
   icon={<FlightIcon />}
   slotProps={{
-    root: { 'id': 'flights-tab', 'aria-controls': 'flights-panel', 'data-tracking': 'flights' },
+    root: { 'id': 'flights-tab', 'data-tracking': 'flights' },
     label: ({ selected }) => ({ className: selected ? 'active-label' : undefined }),
   }}
 />
@@ -40,10 +40,10 @@ Supply an ID through a static `slotProps.root` object instead. Base UI captures 
 registration before invoking its live render callback; accepting callback IDs would make the DOM and
 the panel relationship disagree. Types prohibit callback IDs, including structural callback return
 types, and untyped callback IDs throw with static-object guidance. Static IDs are passed to the
-primitive before registration. An explicit `aria-controls` is retained, including during SSR;
-automatic relationships retain the existing Base UI limitation that their counterpart must register
-on the client before the association settles. A matching panel ID remains the panel owner's
-responsibility. This change does not introduce a new SSR relationship registry.
+primitive before registration. Base UI registers the matching [TabPanel](tab-panel.md) on the client.
+Omit `aria-controls` for this automatic association. TabPanel generates its own ID.
+If you supply `aria-controls`, Tab preserves it, including during server rendering.
+You must ensure that the value references the intended panel.
 
 Role, button type, roving tab index, selected/disabled accessibility state and structural data markers
 remain component-owned. The disabled primitive remains keyboard discoverable as before; native
@@ -67,18 +67,18 @@ motion rules are unchanged.
 
 ## Material UI comparison and sources
 
-Reviewed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI Tab API](https://mui.com/material-ui/api/tab/), current page v9.6.0, lists its own content,
   value, disabled and ripple props, inherited ButtonBase props, and root/icon style rule names. It
   does not publish a Tab slots table. This API uses root/icon semantic names and shared MUI-style
-  object/callback props while deliberately removing native top-level inheritance as requested.
+  slot objects and callbacks. Native props belong on the root slot.
 - [MUI v9.6.0 Tab implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Tab/Tab.js),
-  linked from that API, was inaccessible to the source reader. Exact implementation inspection is
+  linked from that API, was inaccessible during the review. Exact implementation inspection is
   UNVERIFIED; no source was copied.
 - [MUI structural customization](https://mui.com/material-ui/customization/overriding-component-structure/)
   provides the root/part convention, owner-state callbacks and default-element typing model.
-- [Base UI Tabs](https://base-ui.com/react/components/tabs) and installed 1.9.0 Tab types/source
+- [Base UI Tabs](https://base-ui.com/react/components/tabs) and version 1.9.0 Tab types/source
   establish primitive state, native registration, keyboard ownership and render lifecycle.
 
 Content, label, badge, ripple and focusRing expose this implementation's real existing parts; no
@@ -86,16 +86,6 @@ absent wrapper is added for nominal compatibility. Existing MD3 icon positions s
 MUI bottom/end, wrapped, classes/sx, link navigation and runtime theme overrides are not added.
 See [the original Tabs design](../components/tabs.md) for dimensions, motion sources, adaptations
 and the existing unverified Figma parity.
-
-## Verification boundaries
-
-Dated initial invariants, the explicit oracle amendment and source evidence are under
-`test-results/ui-review/all-slots-2026-12-02/tab/`. Colocated type checks and six source SSR/adapter
-tests cover native exclusions, all real parts, live selection/disabled callbacks, composition,
-protected semantics, registered roots, static IDs, click/focus cancellation and React 19 ref cleanup.
-The runtime harness uses existing class strings, not fresh CSS extraction. Actual DOM attachment,
-keyboard/scroll/RTL behavior, measured geometry, viewed images, normal/reduced intermediate motion,
-compiled CSS, production RSC/hydration and independent QA remain UNVERIFIED for parent integration.
 
 <!-- customization-contract:start -->
 

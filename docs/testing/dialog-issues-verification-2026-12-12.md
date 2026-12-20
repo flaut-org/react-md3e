@@ -1,30 +1,29 @@
-# Dialog focus and nested scrim verification — 2026-12-12
+# Dialog focus and nested scrim verification, 2026-12-12
 
 ## Scope and outcome
 
-Fixes [#61](https://github.com/flaut-org/react-md3e/issues/61): an outside mouse press no longer
-blurs an editing field before a controlled consumer accepts or rejects the close request.
-The vetoed dialog remains open and receives continued typing; accepted dismissal still closes it.
+The fix for [#61](https://github.com/flaut-org/react-md3e/issues/61) prevents an outside mouse
+press from blurring an editing field before the consumer accepts or rejects the close request.
+After a veto, typing continues in the field. Accepted dismissal still closes the dialog.
 
-Every nested Dialog now requests its own Base UI backdrop with `forceRender`. Base UI 1.9.0
-intentionally suppresses nested backdrops by default; our Material wrapper supplies the scrim
-above the parent and below the child. No matching open nested-scrim issue was found. Added
-**Nested dialogs** and **Vetoed dismissal** Storybook examples.
+Base UI 1.9.0 suppresses nested backdrops by default. Each nested Dialog requests a backdrop with
+`forceRender` to place a scrim above the parent and below the child. The review found no matching
+open issue for nested scrims. The **Nested dialogs** and **Vetoed dismissal** stories cover both cases.
 
-No default focus-restoration departure from MUI/ARIA was reproduced. Closing the child restores
-its invoker inside the parent; closing the parent restores the outer invoker. The original vague
-feedback cannot be uniquely attributed to #61, which concerns focus retention while still open.
+The review did not reproduce a departure from the MUI and ARIA focus restoration rules. Closing
+the child restored its invoker inside the parent. Closing the parent restored the outer invoker.
+The original feedback could not be attributed to #61 alone. That issue covered focus while open.
 
 Sources and adaptations are recorded in the [Dialog guide](../components/dialog.md#sources-and-verification),
 including official Material guidance, the ARIA modal pattern, MUI's default restore-focus policy
 and the versioned Base UI backdrop source. Registry requirements **DLG-101** and **DLG-102** link
-the new browser regressions to that contract. This branch contains no Snackbar or Tooltip changes.
+the browser regressions to that contract. The isolated change did not modify Snackbar or Tooltip.
 
 ## Evidence from the implementation review
 
-Before implementation/UI checks, the component owner saved an initial invariant inventory; a
-separate UI QA reviewer independently derived and saved another inventory before testing. The
-reviewer disclosed prior exposure to reported findings and did not use passing tests as an oracle.
+The implementer saved an initial inventory before implementation and UI checks. An independent
+reviewer recorded separate criteria before testing and disclosed prior exposure to findings.
+Passing tests did not define the expected behavior.
 
 - The original combined review passed 50 Chromium component browser tests, 738 unit tests,
   package/Next/Storybook builds, typechecks, package validation, UI-contract validation and lint.
@@ -32,9 +31,9 @@ reviewer disclosed prior exposure to reported findings and did not use passing t
 - Independent Chromium 156 and WebKit 27.2 real-input checks passed nested Escape restoration,
   full-viewport scrim coverage/layering, vetoed outside dismissal with continued typing, accepted
   dismissal, dark/compact/RTL/reduced-motion controls and emulated-touch fullscreen nesting.
-- State images and native intermediate entry frames were actually viewed. Corrected shared spatial
-  constraints passed with maximum rAF gaps 91.1ms/93ms and no truncation. Recorder target mistakes
-  were retained as fixture failures, isolated and rerun without weakening component constraints.
+- The reviewer inspected state images and native entry frames. The corrected spatial checks passed
+  with maximum frame gaps of 91.1 ms and 93 ms and no truncation. The review retained failures
+  caused by wrong recorder targets and reran the checks without relaxing component constraints.
 - A separate source-only review found no concrete regression in slot-event composition, accepted
   dismissal or closed/keepMounted backdrop lifecycle. It does not replace visual evidence.
 

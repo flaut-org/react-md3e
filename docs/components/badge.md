@@ -1,13 +1,9 @@
 # Badge
 
-Native DOM props belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/badge.md) for replacement parts,
-owner-state callbacks, native routing and the explicit own-prop contract.
+A `Badge` shows a notification dot, a count, or a short status. It renders on the server without
+hydration. Import it from the package root or `/badge`. The import loads the compiled CSS.
 
-Badge displays a small notification dot or a large count/status label. It is available from the
-package root and `/badge`, with automatic precompiled CSS loading. It is a passive Server
-Component with no hooks, client directive, runtime style generation or additional dependency.
-Base UI has no applicable interaction primitive for this presentation component.
+Use the [Badge slots](../slots/badge.md) to customize the anchor and the indicator.
 
 ```tsx
 import { Badge, IconButton } from '@flaut-travel/react-md3e';
@@ -41,43 +37,42 @@ adjacent text; use a small badge when space is limited. Without children, the ba
 
 ## API
 
-| Prop                                                | Contract                                                                                               |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `children`                                          | Anchor content, normally an icon; omit for a standalone badge                                          |
-| `badgeContent`                                      | Number or localized string; null/undefined means no label                                              |
-| `variant`                                           | Material `small` or `large`; inferred as large when content is supplied, small otherwise               |
-| `max`                                               | Largest numeric count before `+`, default 999; floored and limited to 0–999; non-finite values use 999 |
-| `showZero`                                          | Display a numeric zero; false by default                                                               |
-| `invisible`                                         | Hide the indicator while preserving its anchor; false by default                                       |
-| `slotProps.badge`                                   | Native span attributes, className, style and ref for the decorative indicator                          |
-| `slotProps.root` native span props, class/style/ref | Apply to the outer span                                                                                |
+| Prop              | Contract                                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| `children`        | Anchor content, normally an icon; omit for a standalone badge                                          |
+| `badgeContent`    | Number or localized string; null/undefined means no label                                              |
+| `variant`         | Material `small` or `large`; inferred as large when content is supplied, small otherwise               |
+| `max`             | Largest numeric count before `+`, default 999; floored and limited to 0–999; non-finite values use 999 |
+| `showZero`        | Display a numeric zero; false by default                                                               |
+| `invisible`       | Hide the indicator while preserving its anchor; false by default                                       |
+| `slotProps.badge` | Native span attributes, className, style and ref for the decorative indicator                          |
+| `slotProps.root`  | Native attributes, styles, and ref for the outer `span`                                                |
 
 Small badges ignore label content. Large badges have a 16px minimum height/width, 4px inline padding
 and labelSmall typography. Small badges are 6px circles. Both use full corners and error/onError
 theme roles in standard and Expressive themes. Custom semantic color variants and arbitrary anchor
 positions are intentionally absent, following Material's color and placement guidance.
 
-Numeric counts are nonnegative integers: fractional values are floored, negative/non-finite counts
-are hidden. Empty large labels are hidden. Numeric zero follows showZero; the string `"0"` is an
-explicit text label. Counts above max become e.g. `999+`. Text is trimmed and limited to four Unicode
-grapheme clusters, with an ellipsis replacing the fourth cluster on longer labels. Strings let the
-application supply localized digits/status text; an accessible description can retain the full count.
-The component uses native Intl.Segmenter for grapheme boundaries.
+Badge rounds fractional counts down and hides negative or non-finite counts. It hides an empty
+large label. The number `0` follows `showZero`, but the string `"0"` always counts as text.
+With the default `max`, counts above 999 display as `999+`.
 
-badgeContent, max, showZero, invisible and slotProps.badge follow familiar MUI naming. The Material
-variant names small/large replace MUI's dot/standard names; this is not a complete MUI Badge adapter.
-There is no styling provider, sx engine or arbitrary element replacement API.
+Badge trims strings and uses `Intl.Segmenter` to count Unicode grapheme clusters. For labels over
+four clusters, it displays the first three and an ellipsis. Use a string for localized digits or
+status text.
+
+The prop names follow MUI, but the variants are `small` and `large`, not `dot` and `standard`.
+The `root` and `badge` slots support replacement. The indicator stays decorative.
 
 ## Accessibility and motion
 
-The indicator is always aria-hidden and never creates a live region or an additional focus target.
+The indicator has `aria-hidden="true"`. It does not create a live region or add a tab stop.
 Put its meaning **after the destination name** in the button/link's accessible name, including the
 visible label for voice control. For example, `Inbox, 12 unread messages` or `Inbox, new notification`.
 For an abbreviated count, use `Inbox, 999+ unread messages` and an aria-describedby reference to
 `1250 unread messages in total`. This preserves both the visible label and the precise count.
-Applications own clearing/hiding notifications when a destination is
-selected, and announcements of subsequent updates when needed. A standalone badge also needs its
-meaning conveyed by accompanying accessible text.
+Clear the notification when the user selects the destination. Announce later changes if needed.
+For a standalone badge, include adjacent accessible text that conveys its meaning.
 
 Visibility changes use the shared fast spatial spring for scale and fast effects spring for opacity.
 Reduced motion disables both transitions; the inherited standard/Expressive motion scheme controls

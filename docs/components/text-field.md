@@ -1,11 +1,10 @@
 # TextField
 
-Native DOM props now belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/text-field.md) for the current
-own-prop contract, native routing, replacement parts and documented adaptations.
+`TextField` renders an outlined or filled input with a floating label and optional supporting text.
+[Autocomplete](autocomplete.md) uses the same field with custom input and container slots.
 
-TextField provides MD3 filled and outlined fields. Autocomplete composes the same component through
-its input/container slots; labels, helper text, colors, adornments and outlines have one implementation.
+Use `slotProps.htmlInput` for native control attributes and `slotProps.root` for the wrapper.
+See [TextField slots](../slots/text-field.md) for replacements and callback state.
 
 ```tsx
 'use client';
@@ -29,29 +28,32 @@ export function Traveler() {
 }
 ```
 
-| Prop                                                                 | Contract                                                                                        |
-| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| variant                                                              | outlined (default) or filled; no standard/MD2 alias                                             |
-| label                                                                | Visible floating label; without one, supply aria-label or aria-labelledby                       |
-| helperText / error                                                   | Supporting text linked by aria-describedby; error applies error roles and aria-invalid          |
-| value / defaultValue / onChange                                      | Standard controlled/uncontrolled native input behavior; onChange is a React change event        |
-| disabled / readOnly / required                                       | Native control restrictions/validation; only disabled omits the field from submission           |
-| name / form / type / autoComplete / slotProps.htmlInput              | Passed to the actual control; native constraints such as email, pattern and maxLength apply     |
-| multiline / rows                                                     | Native textarea with a fixed initial number of rows (default 3) and vertical browser resizing   |
-| InputProps.startAdornment / endAdornment                             | Leading/trailing content; decorative icons should be aria-hidden                                |
-| InputProps.ref and native div props                                  | Input container ref/events, separate from the whole field root                                  |
-| InputLabelProps.shrink                                               | Force a floating (true) or resting (false) label; omitted follows focus/value/autofill          |
-| inputProps / slotProps.htmlInput                                     | Native control props; slotProps.htmlInput takes precedence over inputProps                      |
-| slots.root / input / htmlInput / inputLabel / formHelperText         | Replacement container/control components forwarding native props and refs; used by Autocomplete |
-| fullWidth                                                            | Fill available inline width; otherwise 280px, constrained by the parent                         |
-| slotProps.root.ref / inputRef                                        | Outer HTMLDivElement / HTMLInputElement or HTMLTextAreaElement                                  |
-| slotProps.root.className / slotProps.root.style / slotProps.root.dir | Root styling/direction; native input events and ARIA target the control                         |
+| Prop                                                                                       | Contract                                                                                        |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `variant`                                                                                  | outlined (default) or filled; no standard/MD2 alias                                             |
+| `label`                                                                                    | Visible floating label; without one, supply aria-label or aria-labelledby                       |
+| `helperText`, `error`                                                                      | Supporting text linked by aria-describedby; error applies error roles and aria-invalid          |
+| `value`, `defaultValue`, `onChange`                                                        | Standard controlled/uncontrolled native input behavior; onChange is a React change event        |
+| `disabled`, `readOnly`, `required`                                                         | Native control restrictions/validation; only disabled omits the field from submission           |
+| `name`, `form`, `type`, `autoComplete`, `slotProps.htmlInput`                              | Passed to the actual control; native constraints such as email, pattern and maxLength apply     |
+| `multiline`, `rows`                                                                        | Native textarea with a fixed initial number of rows (default 3) and vertical browser resizing   |
+| `slotProps.input.startAdornment`, `slotProps.input.endAdornment`                           | Leading/trailing content; decorative icons should be aria-hidden                                |
+| `slotProps.input.ref`                                                                      | Input container ref/events, separate from the whole field root                                  |
+| `slotProps.inputLabel.shrink`                                                              | Force a floating (true) or resting (false) label; omitted follows focus/value/autofill          |
+| `inputProps`, `slotProps.htmlInput`                                                        | Native control props; slotProps.htmlInput takes precedence over inputProps                      |
+| `slots.root`, `slots.input`, `slots.htmlInput`, `slots.inputLabel`, `slots.formHelperText` | Replacement container/control components forwarding native props and refs; used by Autocomplete |
+| `fullWidth`                                                                                | Fill available inline width; otherwise 280px, constrained by the parent                         |
+| `slotProps.root.ref`, `inputRef`                                                           | Outer HTMLDivElement / HTMLInputElement or HTMLTextAreaElement                                  |
+| `slotProps.root.className`, `slotProps.root.style`, `slotProps.root.dir`                   | Root styling/direction; native input events and ARIA target the control                         |
 
-TextFieldInputProps and onChange use the input/textarea element union. Narrow the actual element if
-consumer code requires input-only methods. Ref composition supports object refs and React 19 callback
-cleanup. `slotProps.htmlInput.id` identifies the input; `slotProps.root.id` identifies the wrapper. Container/control slot components must forward
-refs and the supplied native input props. Keep controlled value, disabled, required and
-readOnly in the field's explicit own props.
+`TextFieldInputProps` and `onChange` cover both `input` and `textarea`. Narrow the element type
+before calling input-only methods. Object refs and React 19 callback cleanup both work.
+`slotProps.htmlInput.id` identifies the control. `slotProps.root.id` identifies the wrapper.
+
+Custom container and control components must forward refs and native props. Set `value`,
+`disabled`, `required`, and `readOnly` on the field itself. The legacy `InputProps`,
+`InputLabelProps`, and `inputProps` map to `slotProps.input`, `slotProps.inputLabel`, and
+`slotProps.htmlInput`, respectively.
 
 Resting labels use a CSS grid area that truncates before trailing adornments, including
 multiple icon buttons, narrow RTL layouts and larger typography. This uses native layout without
@@ -63,11 +65,10 @@ also connected in server HTML. Explicit input aria-label/aria-labelledby is resp
 reference continues to work when a popup's focus manager temporarily hides neighboring label nodes.
 Input/helper associations do not wait for effects. Placeholder is supplementary text, not a label.
 
-A native input composes Base UI Input. The multiline branch is a native textarea; Base UI has no
-textarea primitive in the installed release. Each supports normal form values and browser validation.
-External validation supplies error/helperText; TextField does not automatically turn every initially
-required empty field red. Reset controlled state in the consumer's onReset; uncontrolled values use
-the native reset behavior.
+Single-line fields use Base UI Input. Multiline fields use a native `textarea`. Both support
+browser validation and normal form submission. Supply `error` and `helperText` for validation
+feedback. An empty required field does not show an error automatically. Reset controlled state
+in the form's `onReset` handler. Uncontrolled fields follow native reset behavior.
 
 ## Appearance and server boundaries
 
@@ -108,10 +109,11 @@ Read on 2026-11-15:
   v0_103, and [FilledTextFieldTokens.kt](https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/FilledTextFieldTokens.kt),
   v0_210, at revision 89d9aa6a5b9fc6e4847002be42f3c6891b091c9e. Tokens were read directly; values were
   independently adapted to CSS. No AndroidX or MUI implementation was copied.
-- [Base UI Input](https://base-ui.com/react/components/input), documentation and installed 1.9.0 source.
+- [Base UI Input](https://base-ui.com/react/components/input), documentation and version 1.9.0 source.
 
-This slice has no select mode, JS textarea autosizing/minRows/maxRows, density/legacy size aliases,
-counter, MUI System/sx or complete MUI slot API. Figma visual parity is not claimed.
+TextField does not support a select mode, automatic textarea sizing, `minRows`, `maxRows`, a
+character counter, or MUI density and size aliases. It does not implement `sx` or the complete
+MUI slot API. Figma parity is unverified.
 
 <!-- customization-contract:start -->
 
@@ -125,29 +127,29 @@ semantic API; edit authoritative slot guides and source maps, then run npm run d
 
 Export: `textFieldClasses`. [Authoritative slot and class contract](../slots/text-field.md).
 
-| Key                 | Stable class                       | Target, state or fallback                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `root`              | `md3e-TextField-root`              | Outer field's native attributes, className, style, dir, ref and events.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `input`             | `md3e-TextField-input`             | MD3 input container. Native container props/ref and startAdornment/endAdornment; input-component props listed below route to the actual control.                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `htmlInput`         | `md3e-TextField-htmlInput`         | Native control attributes, validation constraints, ARIA/data attributes, events and ref.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `inputLabel`        | `md3e-TextField-inputLabel`        | Label native props/ref plus shrink; the association id and htmlFor remain coherent with the control.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `formHelperText`    | `md3e-TextField-formHelperText`    | Supporting text native props/ref; its id is included in the control's aria-describedby.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `startAdornment`    | `md3e-TextField-startAdornment`    | Existing leading adornment span, only when supplied.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `endAdornment`      | `md3e-TextField-endAdornment`      | Existing trailing adornment span, only when supplied.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `notchedOutline`    | `md3e-TextField-notchedOutline`    | Existing outlined fieldset; decorative and aria-hidden.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `notch`             | `md3e-TextField-notch`             | Existing hidden legend that supplies native notch width.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `notchText`         | `md3e-TextField-notchText`         | Existing legend text span; shares the effective floating typography.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `filled`            | `md3e-TextField-filled`            | Root-only prop-derived state keys are `filled`, `outlined`, `error`, `disabled`, `fullWidth`, `hasLabel`, `hasStartAdornment`, `hasEndAdornment`, `multiline`, `shrink` and `notShrink`. Each value is `md3e-TextField-<key>`, present only when its corresponding resolved condition holds. `shrink` and `notShrink` represent explicit true/false label props, not browser focus or value state. The native `:focus`, `:placeholder-shown` and `:autofill` conditions remain CSS-driven. Error/disabled classes follow the effective native-control state; no new focus/value hooks are introduced. |
-| `outlined`          | `md3e-TextField-outlined`          | Root-only prop-derived state keys are `filled`, `outlined`, `error`, `disabled`, `fullWidth`, `hasLabel`, `hasStartAdornment`, `hasEndAdornment`, `multiline`, `shrink` and `notShrink`. Each value is `md3e-TextField-<key>`, present only when its corresponding resolved condition holds. `shrink` and `notShrink` represent explicit true/false label props, not browser focus or value state. The native `:focus`, `:placeholder-shown` and `:autofill` conditions remain CSS-driven. Error/disabled classes follow the effective native-control state; no new focus/value hooks are introduced. |
-| `error`             | `md3e-TextField-error`             | Root-only prop-derived state keys are `filled`, `outlined`, `error`, `disabled`, `fullWidth`, `hasLabel`, `hasStartAdornment`, `hasEndAdornment`, `multiline`, `shrink` and `notShrink`. Each value is `md3e-TextField-<key>`, present only when its corresponding resolved condition holds. `shrink` and `notShrink` represent explicit true/false label props, not browser focus or value state. The native `:focus`, `:placeholder-shown` and `:autofill` conditions remain CSS-driven. Error/disabled classes follow the effective native-control state; no new focus/value hooks are introduced. |
-| `disabled`          | `md3e-TextField-disabled`          | Root-only prop-derived state keys are `filled`, `outlined`, `error`, `disabled`, `fullWidth`, `hasLabel`, `hasStartAdornment`, `hasEndAdornment`, `multiline`, `shrink` and `notShrink`. Each value is `md3e-TextField-<key>`, present only when its corresponding resolved condition holds. `shrink` and `notShrink` represent explicit true/false label props, not browser focus or value state. The native `:focus`, `:placeholder-shown` and `:autofill` conditions remain CSS-driven. Error/disabled classes follow the effective native-control state; no new focus/value hooks are introduced. |
-| `fullWidth`         | `md3e-TextField-fullWidth`         | Root-only prop-derived state keys are `filled`, `outlined`, `error`, `disabled`, `fullWidth`, `hasLabel`, `hasStartAdornment`, `hasEndAdornment`, `multiline`, `shrink` and `notShrink`. Each value is `md3e-TextField-<key>`, present only when its corresponding resolved condition holds. `shrink` and `notShrink` represent explicit true/false label props, not browser focus or value state. The native `:focus`, `:placeholder-shown` and `:autofill` conditions remain CSS-driven. Error/disabled classes follow the effective native-control state; no new focus/value hooks are introduced. |
-| `hasLabel`          | `md3e-TextField-hasLabel`          | Root-only prop-derived state keys are `filled`, `outlined`, `error`, `disabled`, `fullWidth`, `hasLabel`, `hasStartAdornment`, `hasEndAdornment`, `multiline`, `shrink` and `notShrink`. Each value is `md3e-TextField-<key>`, present only when its corresponding resolved condition holds. `shrink` and `notShrink` represent explicit true/false label props, not browser focus or value state. The native `:focus`, `:placeholder-shown` and `:autofill` conditions remain CSS-driven. Error/disabled classes follow the effective native-control state; no new focus/value hooks are introduced. |
-| `hasStartAdornment` | `md3e-TextField-hasStartAdornment` | Root-only prop-derived state keys are `filled`, `outlined`, `error`, `disabled`, `fullWidth`, `hasLabel`, `hasStartAdornment`, `hasEndAdornment`, `multiline`, `shrink` and `notShrink`. Each value is `md3e-TextField-<key>`, present only when its corresponding resolved condition holds. `shrink` and `notShrink` represent explicit true/false label props, not browser focus or value state. The native `:focus`, `:placeholder-shown` and `:autofill` conditions remain CSS-driven. Error/disabled classes follow the effective native-control state; no new focus/value hooks are introduced. |
-| `hasEndAdornment`   | `md3e-TextField-hasEndAdornment`   | Root-only prop-derived state keys are `filled`, `outlined`, `error`, `disabled`, `fullWidth`, `hasLabel`, `hasStartAdornment`, `hasEndAdornment`, `multiline`, `shrink` and `notShrink`. Each value is `md3e-TextField-<key>`, present only when its corresponding resolved condition holds. `shrink` and `notShrink` represent explicit true/false label props, not browser focus or value state. The native `:focus`, `:placeholder-shown` and `:autofill` conditions remain CSS-driven. Error/disabled classes follow the effective native-control state; no new focus/value hooks are introduced. |
-| `multiline`         | `md3e-TextField-multiline`         | `tsx <TextField   label="Traveler"   helperText="Name shown on your booking"   slots={{ root: 'section' }}   slotProps={{     root: { className: 'traveler-field' },     input: { startAdornment: '→', inputProps: { maxLength: 80 } },     htmlInput: { id: 'traveler', autoComplete: 'name', maxLength: 60 },     inputLabel: (state) => (state.multiline ? { shrink: true } : {}),     formHelperText: { id: 'traveler-help' },   }} /> `                                                                                                                                                          |
-| `shrink`            | `md3e-TextField-shrink`            | The existing `InputProps`, `InputLabelProps.shrink` and `inputProps` aliases still work. Precedence:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `notShrink`         | `md3e-TextField-notShrink`         | Root-only prop-derived state keys are `filled`, `outlined`, `error`, `disabled`, `fullWidth`, `hasLabel`, `hasStartAdornment`, `hasEndAdornment`, `multiline`, `shrink` and `notShrink`. Each value is `md3e-TextField-<key>`, present only when its corresponding resolved condition holds. `shrink` and `notShrink` represent explicit true/false label props, not browser focus or value state. The native `:focus`, `:placeholder-shown` and `:autofill` conditions remain CSS-driven. Error/disabled classes follow the effective native-control state; no new focus/value hooks are introduced. |
+| Key                 | Stable class                       | Target, state or fallback                                                                                                                        |
+| ------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `root`              | `md3e-TextField-root`              | Outer field's native attributes, className, style, dir, ref and events.                                                                          |
+| `input`             | `md3e-TextField-input`             | MD3 input container. Native container props/ref and startAdornment/endAdornment; input-component props listed below route to the actual control. |
+| `htmlInput`         | `md3e-TextField-htmlInput`         | Native control attributes, validation constraints, ARIA/data attributes, events and ref.                                                         |
+| `inputLabel`        | `md3e-TextField-inputLabel`        | Label native props/ref plus shrink; the association id and htmlFor remain coherent with the control.                                             |
+| `formHelperText`    | `md3e-TextField-formHelperText`    | Supporting text native props/ref; its id is included in the control's aria-describedby.                                                          |
+| `startAdornment`    | `md3e-TextField-startAdornment`    | Existing leading adornment span, only when supplied.                                                                                             |
+| `endAdornment`      | `md3e-TextField-endAdornment`      | Existing trailing adornment span, only when supplied.                                                                                            |
+| `notchedOutline`    | `md3e-TextField-notchedOutline`    | Existing outlined fieldset; decorative and aria-hidden.                                                                                          |
+| `notch`             | `md3e-TextField-notch`             | Existing hidden legend that supplies native notch width.                                                                                         |
+| `notchText`         | `md3e-TextField-notchText`         | Existing legend text span; shares the effective floating typography.                                                                             |
+| `filled`            | `md3e-TextField-filled`            | Resolved `variant`. The default is `outlined`.                                                                                                   |
+| `outlined`          | `md3e-TextField-outlined`          | Resolved `variant`. The default is `outlined`.                                                                                                   |
+| `error`             | `md3e-TextField-error`             | The field has a validation error.                                                                                                                |
+| `disabled`          | `md3e-TextField-disabled`          | The native control is disabled after resolving input overrides.                                                                                  |
+| `fullWidth`         | `md3e-TextField-fullWidth`         | The field fills its container.                                                                                                                   |
+| `hasLabel`          | `md3e-TextField-hasLabel`          | The field has a label.                                                                                                                           |
+| `hasStartAdornment` | `md3e-TextField-hasStartAdornment` | The field has the corresponding adornment.                                                                                                       |
+| `hasEndAdornment`   | `md3e-TextField-hasEndAdornment`   | The field has the corresponding adornment.                                                                                                       |
+| `multiline`         | `md3e-TextField-multiline`         | The field uses its multiline mode.                                                                                                               |
+| `shrink`            | `md3e-TextField-shrink`            | The label's `shrink` prop is explicitly `true` or `false`, respectively.                                                                         |
+| `notShrink`         | `md3e-TextField-notShrink`         | The label's `shrink` prop is explicitly `true` or `false`, respectively.                                                                         |
 
 Export: `textFieldTokens`.
 

@@ -1,11 +1,10 @@
 # Radio and RadioGroup
 
-See the [Radio slot API](../slots/radio.md) and [RadioGroup slot API](../slots/radio-group.md). Native visible-control
-props belong in `slotProps.root`; native label IDs belong in `slotProps.input.id`.
+`RadioGroup` manages a single selection among its `Radio` children. Both use Base UI form controls.
+[List](list.md) shares the radio indicator but keeps listbox semantics and keyboard behavior.
 
-Radio composes Base UI Radio; RadioGroup composes Base UI RadioGroup. They are real form controls.
-List's radio-style selection shares their private SelectionIndicator drawing but keeps its own
-listbox/option semantics and keyboard behavior.
+See [Radio slots](../slots/radio.md) and [RadioGroup slots](../slots/radio-group.md).
+Use `slotProps.root` for the visible control and `slotProps.input.id` on Radio for an external label.
 
 ```tsx
 'use client';
@@ -39,38 +38,41 @@ export function Cabin() {
 }
 ```
 
-| RadioGroup prop                                            | Contract                                                                     |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| value / defaultValue                                       | Controlled string or null (nothing selected) / initial uncontrolled string   |
-| onChange(event, value)                                     | Native Event and selected string; event.preventDefault() cancels the change  |
-| name / form / required                                     | Shared native form field name/association and required validation            |
-| disabled / readOnly                                        | Group restrictions apply to all descendant radios                            |
-| row                                                        | Horizontal wrapping layout; default is vertical                              |
-| slotProps.root.dir                                         | Explicit ltr/rtl synchronizes layout and Base UI horizontal arrow navigation |
-| children, slotProps.root native div props, class/style/ref | Visible div root; provide aria-label or aria-labelledby                      |
+| RadioGroup prop              | Contract                                                                     |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| `value`, `defaultValue`      | Controlled string or null (nothing selected) / initial uncontrolled string   |
+| `onChange(event, value)`     | Native Event and selected string; event.preventDefault() cancels the change  |
+| `name`, `form`, `required`   | Shared native form field name/association and required validation            |
+| `disabled`, `readOnly`       | Group restrictions apply to all descendant radios                            |
+| `row`                        | Horizontal wrapping layout; default is vertical                              |
+| `slotProps.root.dir`         | Explicit ltr/rtl synchronizes layout and Base UI horizontal arrow navigation |
+| `children`, `slotProps.root` | Visible div root; provide aria-label or aria-labelledby                      |
 
-| Radio prop                                           | Contract                                                                     |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------- |
-| value                                                | Required string, unique within its RadioGroup                                |
-| disabled / readOnly / required                       | Per-control restrictions, in addition to group restrictions                  |
-| error                                                | Error role and aria-invalid; associate supporting text with aria-describedby |
-| disableRipple                                        | Suppress press ink while retaining focus feedback                            |
-| slotProps.root.ref / inputRef                        | Visible HTMLSpanElement / native HTMLInputElement                            |
-| slotProps.input.id; slotProps.root native span props | Label association / visible control props                                    |
+| Radio prop                             | Contract                                                                     |
+| -------------------------------------- | ---------------------------------------------------------------------------- |
+| `value`                                | Required string, unique within its RadioGroup                                |
+| `disabled`, `readOnly`, `required`     | Per-control restrictions, in addition to group restrictions                  |
+| `error`                                | Error role and aria-invalid; associate supporting text with aria-describedby |
+| `disableRipple`                        | Suppress press ink while retaining focus feedback                            |
+| `slotProps.root.ref`, `inputRef`       | Visible HTMLSpanElement / native HTMLInputElement                            |
+| `slotProps.input.id`, `slotProps.root` | Label association / visible control props                                    |
 
-Always render Radio inside RadioGroup. The group owns checked state and its callback; Radio has no
-independent checked/defaultChecked or onChange. This focused API does not implement standalone MUI
-radio state. Changes report a native DOM Event, not a fabricated React.ChangeEvent. An uncanceled
+Give each `Radio` a unique string `value` inside its `RadioGroup`. The group's `value` identifies the selected
+option. Use `defaultValue` for an initial uncontrolled selection. Only the group accepts `onChange`.
+The callback receives a native `Event`, not a `React.ChangeEvent`. An uncanceled
 [native form reset](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form)
 restores the initial uncontrolled `defaultValue` (no selection if omitted), including native checkedness,
 validation and the group's Tab entry, without firing `onChange`. Controlled selection stays with the
 consumer; update `value` in the form's `onReset` to change it.
 
-Label each Radio with a wrapping label, htmlFor with slotProps.input.id, or root-slot naming attributes, and label the group
-separately. Each group is one Tab stop; arrows move focus and select while skipping disabled items,
-and Space selects without clearing the current choice. This differs from the List listbox, where
-arrow navigation only moves focus until activation. Required validation and FormData use Base UI's
-real hidden radio inputs; the selected enabled value is submitted under the group name.
+Label each Radio and name the group separately. Wrap each control in a `label`, match `htmlFor`
+to `slotProps.input.id`, or set `aria-label` or `aria-labelledby` on the root slot. Base UI resolves
+wrapping labels during hydration. For a name in the initial server HTML, use an explicit ARIA label.
+
+Tab stops once per group. Arrow keys move focus and select the next enabled item. Space selects
+without clearing the current choice. In contrast, List arrows only move focus. Base UI's hidden
+radio inputs provide native validation. `FormData` includes the selected enabled value under the
+group name.
 
 The ring is 20px with a 10px dot, within a 40px state layer and a 48px hit target. Colors inherit
 primary, onSurfaceVariant, secondary focus and disabled onSurface at 38%. Error uses the theme error
@@ -79,7 +81,7 @@ system forced colors follow the same control presentation as Checkbox. No theme 
 CSS rule insertion is needed. Radio/RadioGroup hydrate for interaction; server HTML is already styled.
 
 Components/Radio and Components/RadioGroup stories include controlled, disabled, readOnly, horizontal
-and RTL examples. /selection-controls adds form values/validation, forwarded refs, server-created
+and RTL examples. `/selection-controls` adds form values/validation, forwarded refs, server-created
 light/dark themes and nested image/avatar examples. Colocated browser tests cover arrow selection,
 skipping, group restrictions, one tab stop, RTL, ripple opt-outs through reduced motion, accessible
 names, Storybook, pre-hydration and streaming output. Checkbox's form test also submits RadioGroup.
@@ -89,11 +91,7 @@ names, Storybook, pre-hydration and streaming output. Checkbox's form test also 
 - [Material radio button specifications](https://m3.material.io/components/radio-button/specs).
 - [AndroidX RadioButtonTokens.kt, revision 89d9aa6a5b9fc6e4847002be42f3c6891b091c9e](https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/RadioButtonTokens.kt),
   v0_117 from the captured List reference; independently adapted to CSS, without implementation copying.
-- [Base UI Radio Group](https://base-ui.com/react/components/radio-group), documentation and installed
-  1.9.0 source read on 2026-11-15. Figma parity is not claimed.
-
-Wrapping-label names are synchronized by Base UI during hydration. Supply explicit aria-label or
-aria-labelledby when the custom control must already have its accessible name in server-only HTML.
+- [Base UI Radio Group](https://base-ui.com/react/components/radio-group), documentation and version 1.9.0 source read on 2026-11-15. Figma parity is not claimed.
 
 <!-- customization-contract:start -->
 

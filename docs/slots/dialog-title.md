@@ -52,7 +52,7 @@ Read 2026-12-03:
   accessible and inspected. No source was copied.
 - [MUI structural customization guide](https://mui.com/material-ui/customization/overriding-component-structure/)
   supplies the semantic root/replacement and object/callback conventions.
-- [Base UI Dialog Title](https://base-ui.com/react/components/dialog) and installed 1.9.0 Title
+- [Base UI Dialog Title](https://base-ui.com/react/components/dialog) and version 1.9.0 Title
   implementation supply the preserved heading registration/render behavior.
 - [Library Dialog design](../components/dialog.md) retains MD3/AndroidX provenance and web adaptations.
 
@@ -61,12 +61,6 @@ its explicit content/icon API instead of inheriting MUI Typography/native props.
 component, classes, sx or theme-override API is added. To change the heading element use `slots.root`;
 its native prop/ref typing remains the default heading type. Replacement-specific required props
 need a consumer adapter. No MUI DOM/CSS-class or Figma parity is implied.
-
-Focused types and five source SSR/composition checks are recorded with the dated pre-test inventory
-under `test-results/ui-review/all-slots-2026-12-02/dialog-title/`. Source smoke substitutes class names,
-so it proves neither emitted CSS nor visual layout. Live dialog naming/focus, native DOM ref lifecycle,
-hydration, normal/reduced intermediate motion, actual images, built package checks and independent QA
-remain UNVERIFIED until parent integration.
 
 <!-- customization-contract:start -->
 

@@ -44,3 +44,8 @@ are outside this change and remain UNVERIFIED.
 
 Not started. Results and any post-observation inventory amendments are recorded in a separate
 verification report; this dated initial inventory is retained unchanged.
+
+## Subsequent verification
+
+The [verification record](theme-initialization-verification.md) covers the initial failures,
+the change in CSS ownership, the results for TPI-001 through TPI-007, and the nonce follow-up.

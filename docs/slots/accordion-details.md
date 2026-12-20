@@ -1,16 +1,17 @@
 # AccordionDetails slots
 
-Official [MUI API](https://mui.com/material-ui/api/accordion-details/), v9.6.0 composition conventions;
-[Accordion design notes](../components/accordion.md) document adaptations.
+The `root` slot renders a `div` for the panel body. The callback receives an empty owner state.
+Place interactive body content here rather than in the summary button. See [Accordion slots](accordion.md) for native props, refs, and panel behavior.
 
-Recorded 2026-12-08 before implementation. See [Accordion](accordion.md) for composition, native props, slot forwarding and lifecycle.
+The [MUI AccordionDetails API](https://mui.com/material-ui/api/accordion-details/) informed the composition. See the
+[Accordion design guide](../components/accordion.md) for adaptations to MUI v9.6.0, documented on 2026-12-08.
 
 ## CSS customization
 
-Export `accordionDetailsClasses` / `AccordionDetailsClassKey` and
-`accordionDetailsTokens` / `AccordionDetailsTokenKey`.
+Import `accordionDetailsClasses`, `AccordionDetailsClassKey`, `accordionDetailsTokens`, and `AccordionDetailsTokenKey`
+from `@flaut-travel/react-md3e/accordion` or the package root.
 
-| `Key`  | Stable class                 | Target and purpose |
+| Key    | Stable class                 | Target and purpose |
 | ------ | ---------------------------- | ------------------ |
 | `root` | `md3e-AccordionDetails-root` | Body container     |
 

@@ -1,476 +1,423 @@
 # UI quality assurance
 
-This workflow extends the existing Playwright, built Storybook and production Next.js fixtures.
-It does not replace behavioral, accessibility, RSC, HTTP, package or bundler checks. Start with the
-original task requirements and the affected component's design document. The first automated visual
-inventory covers DatePicker, DateRangePicker and Button; it is not coverage of the entire catalog.
+Use this workflow for component audits and user-facing UI changes. Start with the original requirements
+and the [component guide](../components/). The Storybook UI suites complement the production Next.js,
+accessibility, HTTP, React Server Component (RSC), bundler, and package checks. Screenshot comparisons
+cover Button, DatePicker, and DateRangePicker. Other components also have interaction and motion checks.
 
 ## UI Invariant Discovery (mandatory before testing)
 
-For **every component audit**, first define what correct behavior means, then observe the component.
-The QA agent must independently create and save a component-specific invariant inventory before
-executing automated or exploratory UI checks and before examining implementer conclusions, test
-outcomes, screenshots or traces. Use the discovery section of [the report template](ui-quality-report.template.md)
-under `test-results/ui-review/<review>/`. Record the date/time, reviewer, worktree identity and scope.
-If results were already disclosed, record that exposure and derive expectations from independent
-sources; do not retrospectively claim blind discovery or pre-test criteria. A new audit or changed
-scope requires this step even if regression tests already exist. For a fix re-verification, retain
-the original inventory and record any scope/source amendments before rerunning affected checks.
+Before running any UI check or reading implementation conclusions, test results, screenshots, or traces,
+define how you will judge the component. An invariant is a requirement you can disprove under stated
+conditions. It can allow wrapping, scrolling, or spring overshoot. A screenshot match,
+a token name, or a passing test cannot establish the requirement.
 
-An invariant is a falsifiable requirement that holds under stated preconditions: a relationship,
-permitted range, visual property, state rule or input/output sequence. It may be conditional and may
-allow intended movement or variation. "Looks correct", "matches the current screenshot", "uses the
-right token" and "existing tests pass" are not sufficient oracles. This stage addresses the **Test
-Oracle Problem**: collecting accurate observations does not establish how to judge them.
+1. Copy the [report template](ui-quality-report.template.md) into `test-results/ui-review/<review>/`.
+   Record the date, time, reviewer, worktree, and scope. Disclose any results you have already seen.
+2. Derive your own expectations from the six sources below. Map the parts, state owners, inputs,
+   transitions, and neighboring components.
+3. Write testable invariants for the applicable categories. Plan at least two boundary or exploratory cases.
+4. Save the dated inventory before the first UI check. Record missing sources, unresolved criteria,
+   and any limits on independence. Do not describe criteria derived after observation as pre-test criteria.
+
+Repeat discovery for each audit or change in scope, even if regression tests exist. To verify a fix,
+retain the original inventory and append any changes in scope or sources before rerunning affected checks.
 
 ### Derive expectations independently
 
-Consult and record all six bases. Neither the existing test list nor the known reported defect limits
-discovery. Implementation internals may explain behavior later; they cannot by themselves justify it.
+Consult all six sources. Distinguish a public guarantee from a description of the implementation.
 
-| Basis                      | Questions and source evidence                                                                                                                                                                                                                              |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Official specification     | Which anatomy, variants, states, dimensions and behavior apply? Record exact URL/node, revision/date, accessible content and platform. Identify web adaptations and inaccessible references; do not imply Figma access.                                    |
-| Component purpose          | What task must remain possible, what information must stay understandable, and what failure would obstruct that purpose? Explain derived expectations.                                                                                                     |
-| Public contract            | Which props, defaults, native semantics, values, events and controlled/uncontrolled guarantees are promised by public docs/types and the original task? Distinguish a promise from a description of current internals.                                     |
-| Spatial relationships      | Which elements align, contain, cover, avoid or move with each other? Identify viewport/parent references, clipping, layering and hit regions in resting and changing states.                                                                               |
-| Expected user interactions | What should keyboard, pointer, touch, cancellation, repetition and interruption do to focus, state, events and other surfaces? Include unavailable/disabled states where applicable.                                                                       |
-| General UI quality         | Which readability, accessibility, perceivability, responsive layout, operability and consistency requirements apply? Cite a relevant standard when available or label and explain a derived usability expectation. Avoid unsupported universal thresholds. |
+| Source                 | What to establish                                                                                                                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Official specification | Identify applicable parts, variants, states, dimensions, and behavior. Record the URL or node, revision, date, platform, and content you could access. Note web adaptations and inaccessible references, including Figma. |
+| Component purpose      | Identify tasks that must remain possible and information that users need to understand. Explain what would prevent completion.                                                                                            |
+| Public contract        | Check the original request, public docs, and types for props, defaults, native semantics, events, and controlled and uncontrolled behavior.                                                                               |
+| Spatial relationships  | Identify what must align, contain, cover, avoid, or move together. Name the reference viewport or parent, clipping boundaries, layers, and hit regions.                                                                   |
+| Expected interactions  | Check how keyboard, pointer, touch, cancellation, repetition, and interruption affect focus, state, events, and related components. Include disabled and unavailable states.                                              |
+| General UI quality     | Consider readability, accessibility, perception, reflow, operability, and consistency. Cite standards or justify a derived requirement. Do not invent universal thresholds.                                               |
 
-Build a small anatomy/state/input map from these sources: name the parts, state owner, supported
-transitions and surrounding components. Walk through successful use, cancellation, unavailable/error
-states and boundary conditions. For each step ask what must hold, what may change and what must stay
-related. Vary content, available space, theme, direction and input to discover relationships beyond
-one happy-path screenshot. Before accepting an invariant, challenge it with a legitimate counterexample:
-would it incorrectly prohibit supported wrapping, scrolling, state changes or expressive motion?
-Refine its preconditions/exceptions from source and purpose, and identify a concrete observation that
-would falsify it. If a core user task or meaningful state has no protecting invariant, revisit discovery.
+Walk through successful use, cancellation, errors, and unavailable states. Vary content, space,
+theme, direction, and input. For each step, identify what must hold and what may change.
+Challenge each invariant with a supported counterexample. For example, a fixed-height rule could
+incorrectly prohibit wrapping. Refine the conditions and specify an observation that would disprove
+the requirement. Cover each core task and meaningful state, not just the reported defect.
 
-Separate **explicit requirements**, **derived UI invariants** and **open hypotheses** in the source
-field. A derived invariant needs a concrete rationale tied to purpose or user impact; it need not be
-verbatim in a platform specification. A hypothesis whose expected behavior is still unresolved cannot
-establish PASS or a confirmed defect. Record conflicting sources, versions or platform assumptions
-and seek a discriminating source/check; continue independent checks while affected claims remain
-UNVERIFIED. Follow the original task and repository's documented adaptations when applicable, but
-report any conflict with an official conformance claim instead of silently choosing convenient rules.
-Existing implementation, snapshots, helper defaults and developer explanations are evidence to examine,
-not authority for an exception.
+Label each expectation as an **explicit requirement**, a **derived UI invariant**, or an **open hypothesis**.
+For a derived invariant, explain the user impact. An open hypothesis cannot establish PASS or a defect.
+Record conflicts between sources, versions, and platforms. Follow the original task and documented web
+adaptations, but report any conflict with official conformance claims. Identify a source or check that
+could resolve the conflict. Leave the affected claims UNVERIFIED and continue unrelated checks.
 
 ### Classify and make each invariant testable
 
-Consider all seven categories. Give each invariant a primary category and optional cross-category
-links. Record a component-specific reason for any inapplicable category. The prompts below generate
-questions; they are not universal requirements or substitutes for a component-specific inventory.
+Consider all seven categories. Assign one primary category and link related categories as needed.
+Explain why any category does not apply to this component.
 
-| Category      | Relationships and outcomes to consider                                                                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `geometry`    | Element dimensions, edge positions, alignment, containment, spacing, allowed overlap and actual hit bounds within a defined coordinate system.                                             |
-| `layout`      | Composition, wrapping/truncation, content growth, zoom/larger text, responsive reflow, scrolling, clipping, reserved space and stability of surrounding content.                           |
-| `motion`      | Allowed intermediate trajectories and changing relationships, continuity, completion, retargeting/interruption and reduced motion; intentional overshoot may be allowed.                   |
-| `visual`      | Typography, readable content, color/contrast, shape, elevation, state layers, focus visibility and visual distinction of meaningful states across themes.                                  |
-| `state`       | Valid states and transitions, selection/value ownership, disabled/readOnly/loading/error behavior, cancellation, persistence, reset and correspondence between rendered and exposed state. |
-| `interaction` | Input actions, event count/order, native semantics, keyboard paths, focus movement, dismissal, hit testing and prevention of unintended activation.                                        |
-| `integration` | Nested components, portals, constrained/scrolling/transformed ancestors, forms, theme scope, RTL/localization, browser behavior, SSR/hydration and server/client boundaries.               |
+| Category      | What to check                                                                                                                                                                          |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `geometry`    | Dimensions, edges, alignment, containment, spacing, permitted overlap, and hit bounds in a defined coordinate system                                                                   |
+| `layout`      | Wrapping, truncation, growth, zoom, enlarged text, reflow, scrolling, clipping, reserved space, and neighboring content                                                                |
+| `motion`      | Intermediate positions, continuity, completion, interruption, retargeting, allowed overshoot, and reduced motion                                                                       |
+| `visual`      | Typography, readability, color, contrast, shape, elevation, state layers, focus visibility, and distinct states across themes                                                          |
+| `state`       | Value ownership, transitions, disabled, read-only, loading and error states, cancellation, persistence, reset, and agreement between visible and exposed state                         |
+| `interaction` | Input, event counts and order, native semantics, keyboard paths, focus, dismissal, hit testing, and unintended activation                                                              |
+| `integration` | Nested components, portals, constrained or transformed ancestors, scrolling, forms, themes, RTL, localization, browsers, server rendering, hydration, and server and client boundaries |
 
-For **each invariant**, write these fields before the run:
+Record the following for each invariant:
 
-- Stable local ID, category, affected elements, scenario/preconditions and applicable variants/states.
-  Link an existing requirement ID where it actually matches; use a new local ID for newly discovered
-  requirements rather than forcing them into the seed inventory.
-- Expected constraint or observable outcome, including reference geometry, lifecycle phase or
-  event/state sequence. Specify applicable theme, direction, viewport/content and input conditions.
-  Explain any numeric tolerance and measurement uncertainty in advance; do not derive allowed bounds
-  from current output or accept a generic helper tolerance without checking its suitability.
-- Allowed exceptions and their conditions with supporting source/rationale. Write "none identified"
-  when appropriate. An exception is not permission to discard inconvenient samples.
-- Requirement source, exact location/revision/access and explicit/derived/hypothesis designation.
-  For inferred UI quality, state the user consequence the invariant protects.
-- Verification method, scenario matrix, required evidence and decision criteria. Include how to detect
-  a violation and what makes evidence inadequate. Use actual images/input/geometry/events appropriate
-  to the claim; separate endpoint checks from intermediate or transient behavior.
+- A stable local ID, category, affected elements, preconditions, variants, and states. Link a
+  [registered requirement](ui-requirements.json) only when it matches.
+- The expected result, reference geometry, lifecycle phase, or event sequence. Specify viewport, content,
+  theme, direction, and input. Justify tolerances and measurement uncertainty before the run.
+- Allowed exceptions, their conditions, and supporting sources. Write "none identified" if none apply.
+  Never discard an unexpected sample as an exception without evidence.
+- The source, location, revision, access, classification, and user impact.
+- The scenarios, verification method, required evidence, and criteria for a violation or inadequate evidence.
+  Separate endpoint checks from transient and intermediate states.
 
-For example, [TextField's public contract](../components/text-field.md) supports investigating whether
-a resting label avoids trailing controls in narrow RTL/larger-text layouts: truncation is allowed
-where documented, while the accessible name and controls must remain usable. Check actual text/control
-geometry, viewed images, names and real activation rather than only the field's outer width. Separately,
-[Button's controlled selection contract](../components/button.md) yields a state invariant: activation
-alone cannot change the controlled `selected` value when the consumer keeps the prop unchanged;
-`aria-pressed` and the visible state must correspond to that prop. Test with a non-updating consumer,
-real input and event/state evidence. These examples illustrate derivation, not a complete component audit.
+For example, test whether a [TextField](../components/text-field.md) label avoids the trailing controls
+in a narrow RTL layout with enlarged text. Allow documented truncation while checking the accessible
+name, text and control rectangles, images, and real activation. The outer width alone cannot reveal overlap.
 
-Save the initial inventory as a dated version before the first UI check. Assess all seven categories,
-plan at least two boundary/exploratory cases and make unresolved expectations visible. Discovery is
-complete enough to begin testing when applicable expectations have decision criteria and a method,
-and gaps are explicitly recorded; missing evidence must not block unrelated checks. Do not require
-user approval for ordinary derivation or routine checks.
+For a controlled [Button](../components/button.md), keep `selected` unchanged in the consumer.
+Activate the button and record events. Both `aria-pressed` and the visible state must still reflect the prop.
 
-Preserve the initial version. If exploration reveals a missing invariant or an invalid assumption,
-append a revision with discovery time, trigger, new source/rationale, affected IDs and checks to rerun.
-Mark it as **discovered after observation**. Independently validate the expectation before judging
-the observation. Do not silently relax thresholds, add post-hoc exceptions or rewrite the original
-plan to make observed behavior pass. A justified oracle correction must preserve the original failure
-and explain why its expectation was wrong; rerun affected scenarios against the corrected criteria.
+### Preserve the initial inventory
 
-### Investigate anomalies beyond assertions
+Start testing once each applicable expectation has a method and decision criteria, or an explicit gap.
+Routine discovery and checks need no separate user approval. Do not derive bounds from the implementation,
+snapshots, test defaults, or the developer's explanation.
 
-During every audit, actively inspect observations that assertions do not cover: unexpected geometry,
-clipping, visual discontinuities, unreadable text, state/event inconsistencies, focus changes, console
-messages and interference with neighboring components. A green suite does not resolve an unexplained
-observation. Register it with a local anomaly ID, affected invariant IDs or a discovery gap, conditions,
-raw evidence and potential user impact. If none were observed, state what evidence was actually examined.
+If observation reveals a missing requirement or a mistaken assumption, append a dated revision.
+Mark it **discovered after observation**. Record the trigger, new source or rationale, affected IDs,
+and checks to rerun. Independently validate the revised expectation. Retain the original criteria and
+failure, explain what was wrong, and rerun affected scenarios. Never change a threshold or add an
+exception just to make a result pass.
 
-1. Reproduce and isolate the deviation using the original conditions; retain transient/one-off evidence
-   even if a repeat does not reproduce it. Compare relevant states, variants or environments and verify
-   that the fixture and recorder represent the claimed scenario.
-2. Revisit the applicable source and predeclared exception. List competing explanations, including
-   intended behavior, implementation defect, wrong oracle and test/measurement artifact. Do not assume
-   any explanation from a token name, baseline match or assertion outcome.
-3. Perform a targeted check that can distinguish those explanations: for example paired hit testing,
-   event/focus tracing, a minimal consumer or a real-clock/native-frame control. Record actual outcomes,
-   adequacy limits and what remains unknown. No unexecuted proposed check counts as verification.
-4. Classify the observation below and link its evidence. If unresolved, record the next discriminating
-   check and the affected signoff limit instead of silently accepting or reporting it as a proven bug.
+## Investigate anomalies beyond assertions
 
-| Classification      | Required basis                                                                                                                                                                                                                      | Effect on the affected claim                                                                                                                                  |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Intended behavior   | Accessible source or independently justified UI rationale supports this behavior; any applicable exception is limited to evidenced conditions.                                                                                      | May support PASS only for that invariant and tested scope; retain the explanation.                                                                            |
-| Confirmed defect    | Adequate evidence demonstrates violation of an explicit or well-founded derived invariant. Identify reproduction or a sufficiently captured transient, expected/actual behavior and user consequence. Root cause need not be known. | FAIL, even if existing assertions pass. Add a regression when feasible and require independent re-verification after the fix.                                 |
-| Unconfirmed anomaly | Expected behavior, evidence adequacy, reproducibility or attribution remains unresolved. State which uncertainty matters; an unknown root cause alone does not demote a demonstrated violation.                                     | Affected claims remain UNVERIFIED unless a violation is already confirmed (FAIL). Preserve evidence, impact and follow-up; no clean signoff for those claims. |
+Inspect unexpected geometry, clipping, visual discontinuities, unreadable text, inconsistent state or
+events, focus changes, console messages, and interference with neighboring components. Investigate even
+when assertions pass. If you find no anomaly, record what you examined.
 
-These are observation classifications, **not additional checklist statuses**. An assertion failure
-still stays visible; it may reveal a defect, an invalid oracle or a measurement failure. A demonstrated
-test/recorder artifact can be closed as such with evidence and the affected check rerun; it does not
-establish intended component behavior or earn PASS by itself. Missing official wording does not
-invalidate a reasoned UI invariant, and an unusual appearance alone does not establish a defect.
+1. Log a local anomaly ID, related invariants or gaps, conditions, raw evidence, and potential user impact.
+2. Reproduce the original conditions. Keep evidence of a transient even if it does not recur.
+   Compare states, variants, and environments. Check the fixture and recorder.
+3. Review sources and predeclared exceptions. Consider intended behavior, a component defect, a wrong
+   expectation, and a measurement error.
+4. Run a check that distinguishes the explanations. Examples include paired hit tests, focus and event
+   tracing, a minimal consumer, and native frames recorded with a real clock.
+5. Record results, limits, and what remains unknown. Classify the observation and link the evidence.
+   If the cause remains unclear, specify the next check and the affected claims.
+
+| Classification      | Required evidence                                                                                                                                                               | Effect on the claim                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Intended behavior   | An accessible source or an independent UI rationale explains the observation and any applicable exception.                                                                      | May support PASS only for that invariant and tested scope.                                                         |
+| Confirmed defect    | A reproduction or captured transient violates an explicit or justified derived invariant. Record expected and actual behavior and the impact. The root cause need not be known. | FAIL, even when assertions pass. Add a regression when feasible and obtain independent verification after the fix. |
+| Unconfirmed anomaly | The expectation, evidence, reproducibility, or attribution remains uncertain. Identify which uncertainty matters.                                                               | UNVERIFIED unless a violation is already confirmed. Keep confirmed violations at FAIL.                             |
+
+These classifications do not replace checklist statuses. Retain failed assertions, even if the test
+or recorder was wrong. If you identify a measurement error, document the evidence and rerun the check.
+Finding a test error does not prove the component correct. An unusual appearance alone does not prove a defect.
 
 ## Commands and environments
 
-Use the Node version in `.tool-versions`, `npm ci`, and the lockfile's exact Playwright version.
-Roboto is bundled through the existing pinned `@fontsource/roboto`; tests prohibit external requests.
+Use the Node version in [`.tool-versions`](../../.tool-versions). Run `npm ci` at the repository root.
+Keep the Playwright version from the lockfile. For screenshot comparisons, use Docker and the Linux x64
+container. Do not substitute macOS or Windows screenshots for Linux baselines.
 
-| Command                                                             | Purpose                                                                                  |
-| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `npm run test:ui:container`                                         | Canonical Linux x64 screenshot comparisons and fast behavior checks                      |
-| `npm run test:ui:container -- --grep DP-003`                        | One requirement, with all its intermediate assertions                                    |
-| `npm run test:ui:container -- date-picker --project=chromium-light` | One component/project                                                                    |
-| `npm run test:ui:update -- --grep DP-008`                           | Explicitly generate baseline **candidates**, locally in the canonical container          |
-| `npm run test:ui`                                                   | Direct local run after package/Storybook builds; snapshots require the matching platform |
-| `npm run test:ui:extended:container`                                | Chromium/Firefox/WebKit, normal/reduced motion and emulated touch                        |
-| `npm run test:ui:review -- --grep DP-003`                           | Headed browser, retained trace/video and frame artifacts for interactive review          |
-| `npm run check:ui-contract`                                         | Validate requirement references and reject focused/skipped/expected-failure UI tests     |
-| `npm exec -- playwright show-report playwright-report/ui`           | Inspect assertions and expected/actual/diff attachments                                  |
+| Command                                                             | Purpose                                                                                          |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `npm run test:ui:container`                                         | Run Linux x64 screenshot comparisons and fast behavior checks.                                   |
+| `npm run test:ui:container -- --grep DP-003`                        | Run one requirement, including its intermediate assertions.                                      |
+| `npm run test:ui:container -- date-picker --project=chromium-light` | Filter by test file path and Playwright project.                                                 |
+| `npm run test:ui:extended:container`                                | Run Chromium, Firefox, and WebKit with normal and reduced motion, plus Chromium touch emulation. |
+| `npm run test:ui:mutations:container`                               | Check whether the date picker regressions detect browser-only faults.                            |
+| `npm run test:ui:review -- --grep DP-003`                           | Run a local headed browser with one worker, traces, video, and frame attachments.                |
+| `npm run check:ui-contract`                                         | Validate the requirement registry and test policy. Run the policy tests.                         |
+| `npm exec -- playwright show-report playwright-report/ui`           | Inspect assertions, expected and actual images, and diffs from a fast run.                       |
 
-`npm run test:ui:mutations:container` additionally proves the five known-defect regressions can reject
-isolated browser-only faults. Each fault first requires a passing healthy control; only its named
-defect-specific assertion counts as detection. Setup failures, missing baselines and generic timeouts
-cannot earn PASS. Reports and actual/expected/diff images are retained under `test-results/ui-mutations`.
-Component source, build assets and baseline files are unchanged by fault injection. The mutations
-reproduce each mechanism; they do not claim to restore an unavailable historical buggy revision.
+### Local runs
 
-The container wrapper builds `scripts/ui-quality/Dockerfile`, uses `linux/amd64`, a digest-pinned
-Playwright 1.64.1 Noble image and Node 26.13.1, installs dependencies into a separate Docker volume,
-and builds the package and Storybook. It leaves the host's node_modules intact. The workspace is
-mounted read/write for generated assets and diagnostics. CI uses the same Playwright image digest,
-architecture, pinned Node, fonts and dependency lock. Rebuild/update them together when upgrading.
-Host macOS/Windows screenshots are useful evidence but are not interchangeable with Linux baselines.
+Prepare the browser and built package before direct or headed runs:
 
-On Apple Silicon, the extended container command uses native Linux arm64 browser engines from the
-same pinned image/version and a separate dependency volume. Screenshot and mutation commands retain
-Linux x64 so their pixels match CI. The report records each browser version, Node version, OS and
-architecture. Native Linux x64 CI remains separately verifiable.
+1. Run `npm exec -- playwright install chromium`. For the extended suite, use
+   `npm exec -- playwright install chromium firefox webkit` instead.
+2. Run `npm run build` followed by `npm run build:storybook`.
+3. Run `npm run test:ui` or `npm run test:ui:extended`. For headed review, use `npm run test:ui:review`.
+   Direct screenshot comparisons require the matching baseline platform.
 
-The toolchain pins stable Playwright 1.64.1 and its matching image because 1.65.x's Firefox has a
-[documented ARIA reflection crash](https://github.com/microsoft/playwright/issues/44135), reproduced
-here on both native arm64 and emulated x64. Separating scans from keyboard tests did not reliably
-avoid that browser crash. No axe rules, ARIA attributes or checks were disabled. Upgrade the pinned
-version and matching image together only after verifying the full matrix. DP-017 keeps its static
-axe scan separate from DP-007's real keyboard/focus/dismissal interaction.
+Playwright starts and stops the static Storybook server at `127.0.0.1:6106`. Do not run another suite
+on that port at the same time. For exploratory work, run `npm run storybook` on port `6006`.
+Keep component scenarios and baselines in the owning component's `tests` directory, outside the
+published package. Shared helpers live in [the browser test utilities](../../packages/react-md3e/tests/browser/ui-quality/).
 
-Direct runs need `npm run build && npm run build:storybook` and
-`npm exec -- playwright install chromium`; extended direct runs also need `firefox webkit`.
-Playwright serves the static Storybook on 127.0.0.1:6106 and owns/stops that server. For exploratory
-work start `npm run storybook` in a persistent terminal (port 6006). Do not run both test suites on
-6106 concurrently. New utilities live in `packages/react-md3e/tests/browser/ui-quality`, outside src.
-Component scenarios and snapshots remain in each component owner's `tests` directory and are
-excluded from the published package.
+The [fast configuration](../../playwright.ui.config.ts) uses `en-US`, UTC, device scale 1, and no retries.
+The [extended configuration](../../playwright.ui.extended.config.ts) inherits those defaults.
+The [Storybook fixture](../../packages/react-md3e/tests/browser/ui-quality/storybook.ts) sets wall time
+to `2024-02-29T12:00:00Z` with `page.clock.setFixedTime`. Native timers, `performance.now`, and
+`requestAnimationFrame` continue to run. Provide `today`, `referenceDate`, values, and locale where needed.
+A fixed `Date` does not replace `Temporal.Now`. The fixture waits for a visible story and the locally bundled
+Roboto fonts. It blocks external HTTP and HTTPS requests and fails on browser errors and warnings.
 
-Tests fix locale to en-US, timezone to UTC, device scale to 1 and wall time to 2024-02-29T12:00Z.
-Stories explicitly supply `today`, `referenceDate`, values and locale where needed: fixed Date alone
-does not replace Temporal.Now. `page.clock.setFixedTime` preserves real timers, performance.now and
-requestAnimationFrame. Stories wait for local fonts and a rendered root, with no network-idle sleeps.
-No test retries are configured in the UI suites.
+### Container and mutation checks
+
+The [container runner](../../scripts/ui-quality/run-container.mjs) builds the
+[Docker image](../../scripts/ui-quality/Dockerfile) with digest-pinned Node 26.13.1 and Playwright
+1.64.1 Noble. It mounts the workspace read-write for builds and diagnostics. A separate volume holds
+`node_modules`. The container runs `npm ci`, builds the package and Storybook, then runs the selected suite.
+On arm64 hosts, only the extended suite uses native Linux arm64 browsers and a separate dependency volume.
+Screenshots and mutation checks stay on `linux/amd64` to match CI. The fixture reports browser, Node, OS,
+and architecture details.
+
+Update the pinned Playwright version, matching image, and CI configuration together. Verify the full
+matrix before upgrading. Firefox in Playwright 1.65.x reproduced an
+[ARIA reflection crash](https://github.com/microsoft/playwright/issues/44135) on native arm64 and
+emulated x64. Separating the DP-017 axe scan from DP-007 keyboard and dismissal checks did not reliably
+prevent the crash. The pin retains both checks without disabling axe rules or ARIA attributes.
+
+The [mutation runner](../../scripts/ui-quality/mutations.mjs) runs a healthy control and a matching
+browser-only fault for each requirement from DP-001 through DP-005. Detection requires a passing control
+and failure at the named assertion. Setup failures, missing baselines, and generic timeouts do not count.
+Reports and images go to `test-results/ui-mutations/`. Injection leaves the source, build assets,
+and baselines unchanged. It reproduces the failure mechanism, not a historical revision.
 
 ## Baseline review
 
-Ordinary runs use `updateSnapshots: 'none'`: a missing or mismatching image fails. CI rejects snapshot
-update modes. Pixel comparisons allow zero differing pixels after a 0.1 per-pixel color threshold;
-there is no percentage allowance. Never raise thresholds or add retries to hide a defect.
-Static screenshot assertions finish finite animations and hide the caret; **motion tests** keep native
-animations running and capture with `animations: 'allow'`. Their evidence is separate.
+Ordinary runs set `updateSnapshots: 'none'`. Missing or mismatched images fail. CI rejects update modes.
+The threshold is 0.1 per pixel, with zero differing pixels allowed after that threshold. Static screenshots
+finish finite animations and hide the caret. Motion captures leave native animations running with
+`animations: 'allow'`. Never raise thresholds, add retries, or skip checks to hide failures.
 
-1. Diagnose actual/expected/diff images before requesting an update.
-2. Make the implementation correct and rerun functional/motion/integration checks.
-3. Run the explicit update command for the smallest affected component. Inspect every candidate.
-4. Submit new/changed/deleted images with the reason, original requirements and supporting evidence.
-5. A human reviews the images/diffs and signs off on the current PR head through one of the routes
-   below. Neither the implementation agent nor the QA agent may submit baseline signoff.
-6. Rerun comparisons without update flags. The equality result establishes regression stability;
-   human image/diff review establishes whether the candidate should become an accepted reference.
+1. Compare the expected image, actual image, and diff. Correct the implementation if needed.
+2. Rerun the relevant functional, motion, and integration checks.
+3. To generate candidates, run the explicit update command locally in the canonical container.
+   Limit the run to affected tests, for example `npm run test:ui:update -- --grep DP-008`.
+4. Inspect every candidate. Submit changed, added, renamed, or deleted images with the reason,
+   original requirements, and evidence.
+5. Obtain human image and diff review on the current PR head through one of the routes below.
+   Agents must never submit either form of signoff on a person's behalf.
+6. Rerun comparisons without update flags. Equality shows regression stability, not visual approval.
 
-The `UI baseline approval` workflow requires human signoff for PNG changes under `tests/baselines`
-(including deletion/rename). It accepts either:
+The [UI baseline approval workflow](../../.github/workflows/ui-baseline-approval.yml) checks PNG changes
+under `tests/baselines`, including deletions and renames. The [approval check](../../scripts/ui-quality/baseline-approval.mjs)
+accepts either route:
 
-- **Independent review:** a non-author human collaborator's Approve of the current PR head. A later
-  dismissal or request for changes by that reviewer invalidates their approval.
-- **Maintainer confirmation on their own PR:** the human PR author with repository write/admin access
-  opens **Files changed → Review changes**, enters only `/approve-ui-baselines` in the summary,
-  selects **Comment** and clicks **Submit review**, after actually inspecting all changed images/diffs.
-  Maintain/custom roles are accepted when GitHub reports their base permission as write. The latest
-  submitted author review must contain that exact command and reference the current head commit.
+- **Independent review.** A human owner, member, or collaborator other than the PR author submits
+  **Approve**. A later dismissal or request for changes by that reviewer invalidates the approval.
+- **Maintainer confirmation.** After inspecting all images and diffs, the PR author opens **Files changed**,
+  then **Review changes**. Enter only `/approve-ui-baselines` in the summary. Select **Comment**,
+  then **Submit review**. GitHub must report `write` or `admin` access, including equivalent base
+  permissions for custom roles. The latest submitted author review must meet these conditions.
 
-The second route supports a sole maintainer: GitHub prevents authors from approving their own PRs,
-but allows Comment reviews. The review's `commit_id` binds either route to the reviewed head, so
-every new push requires fresh signoff. No manually copied hash, persistent label or separate repository
-setting is needed. To withdraw maintainer confirmation, edit its summary to remove the command or
-submit a later author review without it. Pending drafts do not count. Ordinary conversation comments,
-bot accounts, outdated reviews and read-only authors cannot provide maintainer confirmation.
-The gate's log distinguishes independent review from maintainer confirmation; report the actual route.
-Agents must not post the command or an Approve on a human's behalf to make the check pass.
+GitHub [does not allow authors to approve their own PRs](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews).
+Both routes bind the [review commit](https://docs.github.com/en/rest/pulls/reviews#create-a-review-for-a-pull-request)
+to the current head. Every new push requires fresh signoff. To withdraw maintainer confirmation, remove
+the command from the review or submit a later review without it. Drafts, conversation comments, bots,
+outdated reviews, and read-only authors cannot supply maintainer confirmation. Report the actual route
+from the check log. Maintainer confirmation is not independent approval.
 
-Configure this check and `UI Quality Gate` as required checks. Review submission, editing and dismissal
-rerun the signoff check; they do not rerun the browser matrix. The workflow uses only read permissions
-and does not change reviews, PRs or baseline files. GitHub can check account/commit/permission data;
-it cannot prove that a person actually viewed the images or distinguish an agent using that person's
-credentials. Human inspection and the prohibition on agent signoff remain explicit obligations.
-The initial baseline set delivered by this work is **pending human approval**, not agent-approved.
-
-Sources: [GitHub review restrictions](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews),
-[review actions and commit binding](https://docs.github.com/en/rest/pulls/reviews#create-a-review-for-a-pull-request),
-[repository permissions](https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user)
-and [review workflow events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request_review).
+For branch protection, require both **UI baseline approval** and **UI Quality Gate**.
+[Review submissions, edits, and dismissals](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request_review)
+rerun the read-only approval check, not the browser matrix. GitHub can verify the account, commit, and
+[repository permissions](https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user).
+It cannot establish that a human viewed the images or distinguish an agent using that account.
 
 ## Interactive agent workflow
 
-Use **Implementation → Independent QA (UI Invariant Discovery → Testing → Anomaly investigation →
-Report) → Fixes → QA Re-verification** for substantial UI changes. The same discovery, testing and
-investigation stages apply to audits without implementation changes and to components without motion.
+For substantial changes, use an independent [`ui-qa` reviewer](../../.codex/agents/ui-qa.toml) after
+implementation. If a [custom agent](https://developers.openai.com/codex/subagents#custom-agents) is
+unavailable, use a separate session with the same instructions. The agent inherits the session model,
+reasoning effort, and permissions. The no-edit rule does not create a separate read-only sandbox.
 
-After saving the discovery inventory, choose relevant stories and specification IDs, then interact
-through actual keyboard, pointer and touch events in a real browser. Compare observations with the
-declared invariants and investigate additional anomalies. Audit existing tests for missing or invalid
-oracles. Review the console, focus handoff, repeated interactions and integration with another component.
-Capture important states and intermediate animation frames, not just the final surface.
+1. Give the reviewer the original requirements, worktree identity, source links, and commands before
+   sharing the implementation report. The reviewer writes only diagnostics and reports under
+   `test-results/ui-review/`, not component code, tests, or baselines.
+2. Complete [discovery](#ui-invariant-discovery-mandatory-before-testing). Select related stories and
+   requirement IDs. Check whether existing tests cover the invariants and use valid criteria.
+3. Run built Storybook in a real browser. Use keyboard, pointer, and touch input as applicable.
+   Check the console, focus transfers, repeated interaction, and integration with other components.
+4. Open screenshots and intermediate native frames with a vision tool such as `view_image`.
+   Record which images you inspected. Check geometry, typography, colors, shapes, spacing, clipping,
+   focus rings, hover, press feedback, and motion against accessible sources and web adaptations.
+5. [Investigate anomalies](#investigate-anomalies-beyond-assertions), complete the
+   [checklist](#component-checklist), and send findings to the implementer.
+6. After fixes, rebuild Storybook and obtain independent re-verification. Keep the original inventory
+   and justified amendments. Rerun affected checks and explore beyond the reported failure.
 
-**Actually open the images with available vision tooling**, for example `view_image` on an absolute
-artifact path. Record which images were viewed. Inspect geometry, typography, colors, shapes,
-spacing, clipping, focus rings, hover/press state layers and intermediate motion. Compare accessible
-official references with the documented web adaptations. Image creation or a passing test alone
-does not satisfy this step. Fix findings and repeat the affected checks after rebuilding Storybook.
-
-The official [Playwright Interactive skill](https://github.com/openai/skills/blob/main/skills/.curated/playwright-interactive/SKILL.md)
-was inspected on 2026-11-27. It requires a persistent `js_repl` tool and currently documents an
-unsandboxed session prerequisite. This environment has shell Playwright and local image viewing,
-but no `js_repl`; it uses the existing runner and vision tools as the equivalent workflow. The skill
-is not installed automatically, and this repository does not relax sandbox settings. Where `js_repl`
-is already available and authorized, reuse its persistent handles for exploratory browser work.
-If a session lacks browser or image-viewing tools, record the affected checks as UNVERIFIED.
-
-The project custom agent is [`.codex/agents/ui-qa.toml`](../../.codex/agents/ui-qa.toml), using the
-official [standalone custom agent format](https://developers.openai.com/codex/subagents#custom-agents).
-Ask Codex to spawn `ui-qa` with the original requirements and worktree identity. The role intentionally
-inherits model/effort and permissions; instructions prohibiting source edits do not create a separate
-read-only sandbox. Reviewers can write diagnostics under `test-results/ui-review` but cannot modify
-component code, tests or baselines. If custom agents/subagents are unavailable, open a separate Codex
-session with those same instructions. Give it the original task and source links before the developer's
-report. Return its findings to the implementation session, then ask it to verify fixes independently
-against the retained invariant inventory and any justified amendments, with exploration beyond the fix.
+Discovery, testing, and investigation also apply to audits without code changes or motion.
+A passing test or a captured file does not prove visual quality. If browser or vision tools are missing,
+record affected checks as UNVERIFIED. Use the Playwright runner and local image tools, or an already
+authorized [Playwright Interactive](https://github.com/openai/skills/blob/main/skills/.curated/playwright-interactive/SKILL.md)
+session with persistent `js_repl` handles. Do not change sandbox settings or install the skill automatically.
 
 ## Motion and integration utilities
 
 ### Motion spatial constraints
 
-As part of UI Invariant Discovery, before reading implementation claims or recording a transition,
-define its spatial contract from the component's purpose and accessible specification. Ask: where may
-each element be at every stage; is
-overshoot allowed; which edge must stay covered; which gaps, overlaps, clipping and relative offsets
-are permitted? Record the chosen envelope and reference viewport/parent in the QA report. Endpoints,
-spring tokens and a correct transform do not establish that a surface follows a usable physical path.
-If the specification is silent, label the constraint as a web-specific UI invariant, with rationale.
+Before reading implementation claims or recording motion, define the permitted path for each transition.
+Name the reference viewport or parent, required edge coverage, and allowed gaps, overlaps, clipping,
+relative offsets, overshoot, and undershoot. Use the component's purpose and accessible specifications.
+If they do not prescribe a path, explain the derived web requirement. A transform, endpoint, spring
+token, screenshot match, or zero layout shift cannot establish an intermediate path.
 
-`spatial.ts` reuses the actual rectangles in `recordMotion`:
+Use the [spatial helpers](../../packages/react-md3e/tests/browser/ui-quality/spatial.ts) on recorded
+rectangles from the same frame:
 
-- `range` constrains x/y/right/bottom/width/height to an explicit envelope. This can permit deliberate
-  overshoot and undershoot; there is no global monotonicity or zero-overshoot policy.
-- `attachment` compares an edge with the viewport or another recorded element. `allowOutside: true`
-  permits the outward displacement needed for an entering/exiting sheet while rejecting detachment
-  into the content. Pair it with a `range` to bound the allowed outward travel too.
-- `containment` requires a rectangle to stay within its recorded viewport/parent boundary.
-- `gap` measures the signed separation from target end to other start on x/y. Positive values are
-  gaps, negative values overlaps; min/max declare whether either is allowed.
-- `relative` bounds the difference between two geometry metrics, protecting coupled movement.
+| Rule          | Constraint                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `range`       | Bounds `x`, `y`, `right`, `bottom`, `width`, or `height`. Permit overshoot only where the design allows it.                                                                    |
+| `attachment`  | Compares an edge with the viewport or a recorded element. Set `allowOutside: true` to permit outward movement but reject inward detachment. Bound outward travel with `range`. |
+| `containment` | Keeps the rectangle within its recorded viewport or parent.                                                                                                                    |
+| `gap`         | Measures the distance from the target's end to the other element's start on `x` or `y`. Positive values mean separation and negative values mean overlap.                      |
+| `relative`    | Bounds the difference between the same metric on two elements that move together.                                                                                              |
 
-For a left edge sheet, for example, define attachment to viewport left with outward travel allowed,
-plus x in `[-sheetWidth, 0]`. For right entry use right attachment and x in
-`[viewportWidth - sheetWidth, viewportWidth]`. An elastic inline indicator can instead declare an
-envelope beyond its endpoints. Container and child motion must use paired samples from the same frame.
-These are contract examples, not default constraints for every overlay.
+For example, a sheet entering from the left can attach to the left edge with outward travel and
+`x` in `[-sheetWidth, 0]`. A right-edge sheet can use `[viewportWidth - sheetWidth, viewportWidth]`.
+An elastic indicator may travel beyond its endpoints. Do not apply a global ban on overshoot.
 
-Arm the existing recorder before real input, stop it after the transition, then call
-`expectSpatialConstraints(recording, rules, options)`. `analyzeSpatialConstraints` returns every sampled
-violation with rule ID, timestamp, signed value and excess, plus coverage and maximum rAF gap.
-The assertion rejects truncated records, missing paired geometry, nonmonotonic timestamps and inadequate
-sampling. Defaults are 0.5 CSS px numerical tolerance, two paired samples per rule and a 100ms maximum
-rAF gap; set component-appropriate stricter contracts before the run, never relax them after a failure.
-Two samples alone do not prove normal-motion interpolation: separately require native animation and
-intermediate coverage appropriate to its duration. Reduced motion repeats the spatial/input contract
-without inventing an interpolation requirement.
-An apparently adequate rAF cadence is not sufficient either: clock fixtures can report small callback
-gaps while the native animation/paint timeline skips intermediate poses. If timing and visible motion
-disagree, retain the failure, inspect native frames/video and compare a real-clock control before
-attributing the problem to the component or its spring tokens.
+### Record and inspect motion
 
-Recorder frames include the viewport and element/ancestor scroll offsets so reviewers can compare
-actual movement with transform and identify autofocus/scroll compensation. Rectangles do not fully
-describe rounded masks, shadows or partial occlusion: use hit testing and actually inspect native
-frames/video as well. Capture the peak excursion, its observed timestamps and the duration between
-violating samples; rAF sampling does not establish exact continuous duration or absence of sub-frame
-violations. Large gaps mean motion evidence is inadequate, not that geometry was necessarily frozen;
-inspect retained video and report limits explicitly. Screenshot equality and zero CLS are not substitutes.
+1. Before input, call [`recordMotion(page, selectors)`](../../packages/react-md3e/tests/browser/ui-quality/motion.ts).
+   To exclude idle setup, pass `360` as the frame limit and `'pointerdown'` or `'keydown'` as the fourth
+   argument. A one-time capture listener samples before component handlers run. Stopping before that
+   event yields no frames. Do not trim post-input stalls.
+2. Trigger real input and record the entire transition. Call `stop(testInfo)` to attach the JSON.
+   Use `captureFrames` for screenshots with animations enabled. The sequence is not a recording of every
+   video frame. Headed review also retains video.
+3. Run `expectSpatialConstraints(recording, rules, options)`. Check for truncation, nonmonotonic
+   timestamps, insufficient paired samples, and excessive gaps. The defaults are 0.5 CSS px tolerance,
+   two samples per rule, and a maximum frame gap of 100 ms. Set any stricter bounds before testing.
+   A missing element can leave a frame unpaired. Check coverage over the required interval separately.
+4. Inspect native frames and verify intermediate positions for normal motion. Neither two samples nor
+   a regular `requestAnimationFrame` cadence proves interpolation. For reduced motion, repeat the same
+   geometry and input checks without requiring interpolation.
+5. Record the largest excursion, timestamps, and sampled violation interval. Use
+   `analyzeSpatialConstraints` for violations by rule, time, value, and excess, sample counts, and
+   the maximum frame gap. Samples cannot prove exact continuous duration or exclude sub-frame failures.
 
-Every discovered motion defect needs a failing pre-fix regression followed by the same passing contract
-after correction. Cover both directions, applicable schemes, normal/reduced, representative dimensions,
-entry/exit and interruption/repeat. Independent QA must derive additional relationships beyond the known
-regression and actually view intermediate frames. Keep baseline review separate and never auto-approve it.
+The recorder measures viewport and element rectangles, opacity, visibility, transforms, active animations,
+focus, scroll offsets, ancestor clipping, and scrollbars. It can track elements mounted after recording
+starts. It also records resize and focus events, and layout shifts where supported, including shifts
+after input. Compare movement with transforms and scrolling to identify autofocus compensation.
+Check rounded masks, shadows, and partial occlusion with native images and hit tests.
 
-`recordMotion(page, selectors)` arms recording **before** the action. It samples bounding rectangles,
-opacity, visibility, transform, running animations, activeElement, viewport/ancestor clipping and
-scrollbar conditions every requestAnimationFrame. ResizeObserver records size changes; focusin/out
-records even brief focus transfers. PerformanceObserver records layout shifts where supported and
-explicitly reports support. It keeps input-associated shifts instead of automatically dismissing them.
-Call `stop(testInfo)` to attach JSON; assert that recording was not truncated. Selectors can match
-elements mounted during recording. `captureFrames` attaches animation-enabled screenshot sequences;
-these are diagnostic samples, not a claim to capture every video frame. Headed review retains video.
+If the sample gaps exceed the contract, retain the failure and inspect video. Missing samples leave
+motion UNVERIFIED, not proof that the component froze. If a simulated clock disagrees with native
+painting, compare a real-clock control before attributing the discrepancy to the component.
 
-For input-driven transitions, `recordMotion(page, selectors, 360, 'pointerdown' | 'keydown')`
-arms a one-shot window capture listener. It samples immediately before that input reaches component
-handlers, then on every rAF through stop. This excludes idle setup from the motion interval without
-trimming recorded frames or relaxing cadence checks. Arm before real input; stopping before the
-event yields empty, inadequate evidence. Post-input stalls still fail the same sampling contract.
+For each motion defect, keep a failing regression before the fix. Run the same checks after the fix.
+Cover entry, exit, interruption, repetition, both directions, applicable schemes, normal and reduced
+motion, and representative dimensions. Independent QA must inspect intermediate frames and explore
+additional relationships. Keep baseline approval separate.
 
-Assertions belong to each component's contract. A popup entering or a slider moving is expected;
-an inline calendar doubling its height during a view switch is not. Check intermediate trajectories,
-not a universal rule of zero movement or a generic CLS threshold. Transformed ancestors, rounded
-clipping paths and partial occlusion can require additional targeted probes and image review.
-Synchronize scripted input with the expected focus handoff. An assertion of an already-present state
-does not prove a pending scroll or focus event was processed. Measure final precision geometry after
-finite native animations finish; keep intermediate-motion assertions separate and enabled.
-`expectUsableOverlay` combines viewport geometry, visible/enabled controls and browser hit testing;
-tests then perform an actual content interaction. DOM presence alone does not prove usability.
+### Exercise integration and input
 
-The opt-in `withUiStress` Storybook decorator accepts `parameters.uiQuality` or URL globals:
-`qaLayout` (normal/narrow/short/scroll/hidden), `qaEdge` (all four corners), `qaDirection` and
-`qaFontScale`. `QA/DatePicker` adds localized labels, fixed dates, nested Dialog/Popover and dynamic
-content. These are reusable consumer fixtures, not new library runtime behavior. Combine them with
-`page.setViewportSize` while an overlay is open, repeated opening/closing and real keyboard/touch
-input. Enlarged typography is a separate check from viewport size and device scale.
+Wait for the expected focus transfer or scroll event before sending the next input. An existing visible
+state does not prove a pending event occurred. Measure final geometry after finite animations finish.
+Keep separate assertions for the intermediate path.
 
-`interruptOpenClose` waits for actual native entry motion to begin, asserts that it is still running
-and interrupts it through real pointer input. Dismissal may intentionally be instant; the helper
-does not invent an exit-animation requirement. Reduced motion repeats the same interactions without
-requiring an animation. Tests never alter CSS to extend, pause or disable this motion.
+Use [`expectUsableOverlay`](../../packages/react-md3e/tests/browser/ui-quality/assertions.ts) to check
+viewport bounds, visibility, enabled state, and click targeting. Follow it with a real content interaction.
+For a nonmodal popup, `interruptOpenClose` checks that native entry is running before pointer interruption.
+Dismissal may be instant. Reduced motion does not require an animation. Do not pause, extend, or disable
+motion through CSS to make a test pass.
+
+The [`withUiStress` decorator](../../.storybook/ui-stress.decorator.tsx) accepts `parameters.uiQuality`
+and URL globals. Use `qaLayout` with `normal`, `narrow`, `short`, `scroll`, or `hidden`. Set `qaEdge` for
+a viewport corner, `qaDirection` for direction, and `qaFontScale` for text size.
+[QA/DatePicker](../../stories/ui-quality/ui-quality.stories.tsx) includes localized labels, fixed dates,
+nested Dialog and Popover examples, and dynamic content. Use `page.setViewportSize` while an overlay
+is open. Test enlarged typography separately from viewport size and device scale.
 
 ## Component checklist
 
-Use exactly **PASS**, **FAIL**, **NOT APPLICABLE**, or **UNVERIFIED**. PASS requires current evidence;
-NOT APPLICABLE requires a component-specific rationale. Missing tools/time/platform evidence means
-UNVERIFIED. Record the project, command, artifact and any limitation for each row.
+Map invariant IDs and anomaly findings to each applicable row in the [report template](ui-quality-report.template.md).
+Record the project, command, artifacts, and limits. Use only the following statuses:
 
-| Category               | Evidence to obtain                                                                    |
-| ---------------------- | ------------------------------------------------------------------------------------- |
-| Functional correctness | Values, validation, events, controlled/uncontrolled state and forms                   |
-| Behavioral correctness | Focus handoff, interruption, cancellation and repeated interaction                    |
-| Visual correctness     | Actually viewed state images, reviewed baseline differences and accessible references |
-| Motion correctness     | Intermediate normal/reduced-motion frames and expected trajectory                     |
-| Layout stability       | Per-frame dimensions, expected movement, clipping, overflow and scrollbar checks      |
-| Accessibility          | Semantics, accessible names, automated axe plus applicable manual checks              |
-| Keyboard interaction   | Tab, arrows, selection, dismissal, focus containment/restoration                      |
-| Touch interaction      | Emulated touch actions; explicitly distinguish physical devices/keyboards             |
-| Responsive behavior    | Compact/large/short viewport, orientation and resizing with open overlays             |
-| Integration            | Constrained/scrolling/hidden parent and nested Dialog/Popover                         |
-| Theme compatibility    | Light/dark and applicable brand/motion schemes                                        |
-| RTL                    | Directional navigation, logical alignment and localized content                       |
-| SSR and hydration      | Production Next fixture, server HTML and hydration console                            |
-| RSC compatibility      | Preserved server/client module graph, streaming and package validation                |
-| Browser compatibility  | Name/version of every actually tested browser/OS; emulation is not real iOS           |
+- PASS requires current evidence for all applicable invariants and no unresolved relevant anomalies.
+- FAIL records a confirmed violation, even when other checks remain UNVERIFIED. Preserve those gaps.
+- NOT APPLICABLE requires a component-specific reason.
+- UNVERIFIED covers missing tools, time, platforms, evidence, or unresolved questions.
 
-Copy [the report template](ui-quality-report.template.md) into review artifacts before testing any
-component. Retain the pre-test inventory, per-invariant results and anomaly investigation/dispositions.
-Findings need severity, invariant/requirement ID, reproduction, expected/actual behavior and evidence.
-Map invariants to applicable checklist rows; the seven discovery categories and this cross-cutting
-checklist serve different purposes. A row cannot be PASS while an applicable invariant is unverified
-or a relevant anomaly is unresolved. A confirmed violation makes its affected row FAIL; retain any
-additional verification gaps. Do not assign a blanket PASS from one screenshot or test command.
+| Category               | Evidence                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| Functional correctness | Values, validation, events, controlled and uncontrolled state, forms           |
+| Behavioral correctness | Focus transfers, interruption, cancellation, repeated interaction              |
+| Visual correctness     | Inspected images, reviewed baseline diffs, accessible references               |
+| Motion correctness     | Intermediate native frames, normal and reduced motion, expected trajectory     |
+| Layout stability       | Per-frame dimensions, expected movement, clipping, overflow, scrollbars        |
+| Accessibility          | Semantics, accessible names, axe results, applicable manual checks             |
+| Keyboard interaction   | Tab, arrows, selection, dismissal, focus containment and restoration           |
+| Touch interaction      | Emulated touch, clearly distinguished from physical devices and keyboards      |
+| Responsive behavior    | Compact, large, and short viewports, orientation, resizing with open overlays  |
+| Integration            | Constrained, scrolling, and hidden parents, nested Dialog and Popover          |
+| Theme compatibility    | Light and dark modes, applicable brands and motion schemes                     |
+| RTL                    | Directional navigation, logical alignment, localized content                   |
+| SSR and hydration      | Production Next.js fixture, server HTML, hydration console                     |
+| RSC compatibility      | Server and client module boundaries, streaming, package validation             |
+| Browser compatibility  | Tested browser and OS versions, with emulation distinguished from real devices |
+
+For each finding, record severity, invariant or requirement ID, reproduction, expected and actual
+behavior, and evidence. Keep the original inventory, revisions, per-invariant results, and investigation
+history. A single test or screenshot does not establish a checklist-wide PASS.
 
 ## Specification traceability
 
-[`ui-requirements.json`](ui-requirements.json) is a seed inventory with unique IDs, descriptions,
-official URLs or explicit web contracts, categories, verification methods and exact file/title links.
-Inventory statuses stay UNVERIFIED. The Playwright reporter derives current statuses from actual
-results and emits JSON/Markdown reports with the invocation's project scope. Filtered-out, skipped,
-interrupted and never-run tests cannot provide PASS; any observed failure survives later retries.
-Manual review and external HTTP/RSC checks remain UNVERIFIED in that report until evidenced in a
-separate review report. Add requirements before implementing a component's substantial changes.
+Before substantial changes, add significant requirements to [`ui-requirements.json`](ui-requirements.json).
+Use unique IDs, descriptions, sources, categories, methods, exact test file paths, and literal test titles.
+Leave registry statuses at UNVERIFIED. The QA reviewer records local IDs, not changes to the registry.
+The implementer adds reusable requirements and regression tests. Do not limit discovery to registered
+assertions or replace registry categories with the seven discovery categories.
 
-The discovery inventory is broader than this seed registry and must not be limited to registered
-assertions. Link stable applicable invariants to registry IDs where available; the implementation
-session promotes new reusable requirements/regressions into the registry. The QA agent records local
-IDs without editing tests or the registry. Preserve the registry's existing categories and reporter
-semantics; discovery categories do not change automated coverage calculations. `check:ui-contract`
-checks links and test policy, not whether an oracle is valid or discovery preceded testing. A passing
-automated report does not replace discovery, anomaly investigation or independent UI signoff.
+`npm run check:ui-contract` validates registry fields, local source files, linked tests, and test policy.
+It checks literal test registrations, not just IDs in source. It cannot establish the validity of a
+criterion or whether discovery preceded testing.
 
-Linked tests use literal titles. The validator checks test-registration strings, not an ID appearing
-elsewhere in a source file. Every collected project/test instance starts UNVERIFIED, so an unstarted
-project cannot inherit another project's PASS. Baseline-generation runs cannot provide visual-comparison
-PASS. Skipped UI checks also fail the reporter's quality policy.
+The [Playwright reporter](../../packages/react-md3e/tests/browser/ui-quality/spec-reporter.ts) writes
+`specification-coverage.json` and `specification-coverage.md` for each invocation. Each collected test
+starts UNVERIFIED. A requirement needs passing evidence for every linked test and collected project
+instance. Filtered-out tests supply no evidence. Skipped, interrupted, or unstarted tests cannot provide
+PASS. A failure persists across retries. Skipped UI tests also fail the reporter's policy. Do not add
+`skip`, `only`, `fixme`, or `fail` markers to UI checks. Candidate generation cannot establish visual
+comparison PASS. Record manual review and external HTTP and RSC checks separately.
 
-**Functional Coverage** = PASS applicable functional requirements / all registered applicable functional
-requirements. **Behavioral Coverage** uses the analogous behavioral set. UNVERIFIED and FAIL remain in
-the denominator; justified NOT APPLICABLE items are excluded. These percentages describe the explicit
-inventory and invocation scope, not implementation completeness, code coverage, visual fidelity or
-the full Material catalog. A filtered component run will naturally leave other requirements UNVERIFIED.
-No precise Figma-conformance percentage is computed or claimed.
+For each of the functional and behavioral categories, divide the number of passing requirements
+by all applicable registered requirements. Count FAIL and UNVERIFIED in the denominator.
+Exclude only justified NOT APPLICABLE entries. The percentages describe the registry and run scope,
+not code coverage, full catalog coverage, visual fidelity, or Figma conformance.
 
 ## Web-specific design contracts
 
-- DP-001: native textbox sections are a web entry contract documented in [Date pickers](../components/date-pickers.md),
-  not a claim that Android mandates this DOM or field behavior.
-- DP-002: activating the calendar icon on an empty field must not focus the textbox even briefly;
-  the resting label must retain its geometry throughout opening.
-- DP-003: Calendar's view transition uses an absolutely positioned inert outgoing frame; the calendar
-  height remains stable while year selection changes to a six-row day grid.
-- DP-004/006: docked overlays escape constrained/hidden ancestors, fit viewport gutters and preserve
-  clickable days. When the viewport cannot fit a calendar, the documented modal input fallback applies.
-- DP-005: range-preview top/bottom dashes continue uniformly across intermediate cells at fractional
-  widths. The existing pixel-run test and new strict preview snapshots protect the documented adaptation.
-- DP-009/010: localization, larger text, RTL and nested portals must preserve meaningful interactive
-  controls. Intentional parent scrolling is permitted; clipping the active popup is not.
+The [Android date picker guidance](https://developer.android.com/develop/ui/compose/components/datepickers)
+describes the parts and modes. The [date picker guide](../components/date-pickers.md) records the web
+adaptations and AndroidX revisions. Report any inaccessible Material pages or Figma nodes. These checks
+do not establish full Figma parity.
 
-The readable [official Android date-picker guidance](https://developer.android.com/develop/ui/compose/components/datepickers)
-provides anatomy and mode references. Existing design documents retain exact AndroidX revisions and
-adaptations. Material's JavaScript-only pages or unavailable Figma nodes must be reported honestly;
-this infrastructure does not require Figma access or establish full Figma parity.
+- DP-001: Native textbox sections advance on numeric entry without typed separators. Deleting a section
+  leaves the others intact. Android does not prescribe this DOM structure.
+- DP-002: Activating the calendar icon on an empty field must not focus the input even briefly.
+  The resting label must keep its geometry throughout opening.
+- DP-003: The inert outgoing calendar view uses absolute positioning. The calendar must keep its height
+  when year selection switches to a six-row day grid.
+- DP-004 and DP-006: Docked overlays escape constrained or hidden ancestors, respect viewport gutters,
+  and keep days clickable without grid scrollbars. If the calendar cannot fit, use modal input mode.
+- DP-005: The range preview keeps uniform dashes and gaps across adjacent cells on both edges, including
+  fractional widths. Check pixel runs and preview snapshots.
+- DP-009 and DP-010: Localized controls remain operable with enlarged text, RTL, and nested portals.
+  Allow intentional parent scrolling, not clipping of the active popup. Escape dismisses nested overlays in order.
+- DP-016: Rapid close and reopen during docked entry must not lose focus, the value, or the current open
+  state. Instant dismissal is allowed.
 
 ## CI and verification limits
 
-The existing CI builds package/Storybook once and shares them with the fast UI job. `UI Quality Gate`
-is a stable required-check candidate; existing architecture, RSC, publishing and bundler jobs remain.
-Extended cross-browser/reduced-motion/touch checks run on their own manual/scheduled workflow.
-Reports, traces, videos, screenshots, visual diffs, motion JSON and specification coverage are uploaded
-even after failures. Baseline images live in git; initial candidates require human image/diff review
-and current-head signoff through one of the documented routes.
+[CI](../../.github/workflows/ci.yml) reuses the package and Storybook builds for **UI visual and interaction checks**.
+**UI Quality Gate** requires that job to succeed. The [extended workflow](../../.github/workflows/ui-quality-extended.yml)
+runs manually, weekly, and on label, synchronization, or reopening events for PRs with `ui-extended`.
+It runs cross-browser, reduced-motion, touch, and mutation checks. Both workflows upload available
+diagnostics even after failures. CI retains the UI reports for 14 days.
 
-`npm run check` retains its existing browser/bundler scope and adds only the inexpensive contract
-validation. Use the separate UI commands for snapshot/extended work. CI execution, physical touch
-devices, assistive technologies, Figma parity and unexecuted browsers must remain UNVERIFIED until
-actual evidence is available. See the dated implementation verification report for this change.
+`npm run check` includes contract validation and the regular browser and bundler checks. Run the
+separate UI commands for screenshot comparisons and extended coverage. Keep unexecuted CI jobs, physical
+devices, assistive technologies, Figma parity, and untested browsers UNVERIFIED. For the original
+tooling results, see the [2026-11-27 verification record](ui-quality-verification.md).

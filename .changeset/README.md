@@ -1,11 +1,17 @@
-# Changesets
+# Add a release note
 
-Run `asdf exec npm run changeset` for user-facing package changes. Select only
-`@flaut-travel/react-md3e`. Documentation/tooling-only changes do not require a release.
+For each user-facing package change, run `npm run changeset` from the repository root.
+Select only `@flaut-travel/react-md3e`. Documentation, tests, and internal tooling alone need no changeset.
 
-Use `npm run version-packages`, not the raw version command: our wrapper starts each
-prerelease channel at `.1` and refreshes the npm lockfile. The initial major changeset
-and alpha prerelease state prepare the first release as `1.0.0-alpha.1`.
+| Change                                     | Version increment |
+| ------------------------------------------ | ----------------- |
+| Compatible fix                             | `patch`           |
+| New component or other compatible addition | `minor`           |
+| Breaking change                            | `major`           |
 
-See [release instructions](../docs/releases.md) for setup, alpha/beta/stable transitions,
-bootstrap publishing, and recovery. Never edit consumed prerelease files just to bump a version.
+Describe the effect on consumers and any required migration. Commit the generated
+`.changeset/<unique-name>.md` with the change. Keep pending notes here, not in `pre/`.
+Do not edit consumed notes or update package versions and changelogs by hand.
+
+The [release workflow](../docs/releases.md) runs `npm run version-packages` to keep the prerelease
+number, fixture dependency, and lockfile in sync. Use the channel wrappers in that guide for promotions.

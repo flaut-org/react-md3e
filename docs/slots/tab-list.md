@@ -61,7 +61,7 @@ existing client boundary remains necessary for Base UI behavior. CSS stays preco
 
 ## Material UI comparison and sources
 
-Reviewed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI Tabs API](https://mui.com/material-ui/api/tabs/), current page v9.6.0, names the root, scroller,
   list and indicator parts and separately lists pagination/scrollbar components.
@@ -69,7 +69,7 @@ Reviewed 2026-12-03:
   inspected its list/scroller/indicator useSlot calls and distinct DOM hierarchy. No source copied.
 - [MUI structural customization](https://mui.com/material-ui/customization/overriding-component-structure/)
   supplies the object/callback convention and default-element typing model.
-- [Base UI Tabs](https://base-ui.com/react/components/tabs) and installed 1.9.0 List/Indicator
+- [Base UI Tabs](https://base-ui.com/react/components/tabs) and version 1.9.0 List/Indicator
   types/source supply the actual native elements, ref registration and live geometry contract.
 
 MUI's outer Tabs owns its separate wrappers; this library exposes a public TabList and combines its
@@ -78,20 +78,6 @@ Scrollbar-size listeners, pagination buttons/icons, vertical tabs, MUI layout va
 manual update actions and runtime theme overrides are not added. MD3 primary/secondary presentation
 continues to belong to Tabs. See [the original design](../components/tabs.md) for dimensions,
 spring motion, source revisions, web adaptations and unverified Figma parity.
-
-## Verification boundaries
-
-Dated invariants and source evidence live under
-`test-results/ui-review/all-slots-2026-12-02/tab-list/`. Colocated type checks and seven source
-SSR/adapter tests cover exclusions, aliases, callbacks, child structure, semantics, native refs/events,
-registered roots, null selection, semantic class mounts, direct token forwarding and protected
-indicator metadata. The CSS rollout inventory and report live under
-`test-results/ui-review/css-customization/tab-list/`. Source runtime checks use previously emitted
-private class strings, not fresh CSS extraction. The two new browser contracts cover actual emitted
-CSS order, inherited/local token precedence and hydrated primitive selection, but remain unexecuted
-until parent integration. Actual DOM ref attachment, keyboard/touch/scroll/RTL behavior,
-geometry, viewed images, normal/reduced native intermediate motion, compiled CSS, production
-RSC/hydration and independent QA remain UNVERIFIED for parent integration.
 
 <!-- customization-contract:start -->
 

@@ -1,11 +1,5 @@
 # Divider slots
 
-Accessed 2026-12-03: [MUI Divider API](https://mui.com/material-ui/api/divider/),
-[Divider guidance](https://mui.com/material-ui/react-divider/),
-[general slot convention](https://mui.com/material-ui/customization/overriding-component-structure/),
-and [current Divider source](https://raw.githubusercontent.com/mui/material-ui/master/packages/mui-material/src/Divider/Divider.js).
-These are naming/composition references; no MUI implementation was copied.
-
 | Slot   | Default                    | Native-prop target                                                           |
 | ------ | -------------------------- | ---------------------------------------------------------------------------- |
 | `root` | `hr`, in both orientations | Separator attributes, id, dir, ARIA labels, className, style, events and ref |
@@ -48,18 +42,20 @@ The existing MD3 variants, logical 16px insets, one-pixel rule, forced colors an
 remain unchanged. The component adds no hooks or client boundary. Event handlers, callback refs
 and callback slot props must obey the consumer framework's server/client serialization rules.
 
-Focused source types and SSR/event/ref/bridge checks cover the slot contract. The retained pre-test
-inventory is `test-results/ui-review/all-slots-2026-12-02/divider/invariants.md`. Real-browser geometry,
-image inspection, hydration, package/RSC distribution and aggregate checks are UNVERIFIED until
-integration verification; this work does not claim Figma parity.
+## Sources and adaptations
+
+The 2026-12-03 review covered [MUI Divider API](https://mui.com/material-ui/api/divider/),
+[Divider guidance](https://mui.com/material-ui/react-divider/),
+[general slot convention](https://mui.com/material-ui/customization/overriding-component-structure/),
+and [current Divider source](https://raw.githubusercontent.com/mui/material-ui/master/packages/mui-material/src/Divider/Divider.js).
+These are naming/composition references; no MUI implementation was copied.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
 The [customization contract](../customization.md) defines the `md3e` layer, public component
-tokens and stable semantic classes. The following contract was recorded before the CSS changes on
-2026-12-05. Import `dividerClasses`, `DividerClassKey`, `dividerTokens` and `DividerTokenKey` from
+tokens and stable semantic classes. Import `dividerClasses`, `DividerClassKey`, `dividerTokens` and `DividerTokenKey` from
 the component's public entry or the package root. These are readonly literal maps and finite key types.
 
 Every class is attached to the actual root separator, alongside its private extracted style and any
@@ -103,10 +99,5 @@ Forced colors intentionally uses `CanvasText` instead of the color token; thickn
 />
 ```
 
-Browser/native state inputs remain internal CSS predicates. Compatibility data markers remain in
-markup, but library structural styling uses the exported classes. The component adds no client
-boundary, hooks, runtime styling or portal. The dated
-[pre-test inventory](../../test-results/ui-review/css-customization/divider/invariants-2026-12-05.md)
-and [verification report](../../test-results/ui-review/css-customization/divider/report.md) distinguish
-source checks from the coordinator's fresh-built browser, image and packaged RSC verification.
+Use the exported classes for structural styles. Data markers remain in the DOM for compatibility.
 <!-- customization-contract:end -->

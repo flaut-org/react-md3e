@@ -1,10 +1,9 @@
 # Accordion
 
-Design and API contract recorded 2026-12-08 before implementation.
-
-`Accordion`, `AccordionSummary`, `AccordionDetails` and `AccordionActions` provide a styled
-expansion panel, not a second name for the unstyled Collapsible utility. Import the family from
-the package root or `/accordion`. Parts also have individual subpath entries.
+An `Accordion` displays one expansion panel. Place `AccordionSummary` first, followed by
+`AccordionDetails` and optional `AccordionActions`. Import the family from the package root,
+`/accordion`, or the individual component subpaths. For an unstyled disclosure, use
+[Collapsible](collapsible.md). Supply your own disclosure icon, shown here as `ExpandMoreIcon`.
 
 ```tsx
 <Accordion defaultExpanded>
@@ -28,7 +27,7 @@ the package root or `/accordion`. Parts also have individual subpath entries.
 - [WAI-ARIA APG Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/),
   accessed 2026-12-08: heading containing a button, expanded/controls relationships, optional
   named region, Enter/Space and ordinary sequential Tab navigation.
-- User-supplied [M3E expansion panel](https://matraic.github.io/m3e/#/components/expansion-panel.html),
+- [M3E expansion panel](https://matraic.github.io/m3e/#/components/expansion-panel.html),
   accessed 2026-12-08. Readable examples and live component styles establish the visual reference:
   title-medium header, 48px collapsed / 64px expanded header, 24px inline padding, 24px indicator,
   and content padding of 0 24px 16px. These are a third-party web adaptation, not official Google
@@ -41,14 +40,16 @@ the package root or `/accordion`. Parts also have individual subpath entries.
 
 ## MUI compatibility
 
-One `Accordion` is one panel, as in MUI. Sibling panels are independently expandable; control their
-`expanded` props to coordinate single expansion. `onChange(event, expanded)` preserves MUI's event-first
-signature. `defaultExpanded`, `disabled`, `disableGutters`, `square`, `expandIcon` and
-`disableSpacing` retain their familiar meanings. Content stays mounted by default for SSR/SEO
-and local state preservation; `slotProps.transition.unmountOnExit` opts into unmounting.
+Sibling panels expand independently. Control each panel's `expanded` prop to keep only one panel open.
+For uncontrolled state, `defaultExpanded` defaults to `false`. `onChange(event, expanded)` receives a
+React synthetic event and the next state. `disabled` prevents expansion and collapse.
+Use `disableGutters` for compact spacing, `square` to remove corner rounding, `expandIcon` on the
+summary for a custom indicator, and `disableSpacing` on the actions to remove their gap.
 
-Inherited surface controls include `variant="elevation" | "outlined"` and `elevation={0..5}`,
-the existing Material 3 elevation scale (default 1), rather than MUI's MD2 0..24 range.
+By default, the content stays mounted for server rendering and to preserve local state.
+Set `slotProps.transition.unmountOnExit` to unmount it after collapse.
+The default `variant` is `elevation`. Use `outlined` for a border. `elevation` accepts Material 3
+levels 0 through 5 and defaults to 1. MUI's MD2 scale extends to 24.
 `classes` decorates the exported semantic class keys without relying on MUI class names.
 
 This family intentionally accepts native root attributes, events, `className`, `style` and `ref`
@@ -78,26 +79,23 @@ its heading, and following siblings track the root's actual block extent. Reduce
 finite transitions. All styling is precompiled in the `md3e` layer, with logical RTL geometry and
 forced-color focus/disabled treatment.
 
-### Connected-surface correction
+### Connected surface correction
 
-User feedback on 2026-12-08 supersedes the initial all-rounded sibling treatment. The supplied two
-screenshots and 5.986667s, 1418×962 screen recording were inspected; sampled native frames show
-collapsed-only hover feedback and positional outside corners around an independently rounded open
-panel. Live M3E accordion styles were also inspected on that date. Direct sibling runs now share
-outside corner ownership, with no artificial separator or overlapping elevation at closed joins.
-Outlined runs remove both shared horizontal borders. Standalone/square and token overrides remain
-supported. Shadow clipping is limited to settled closed joins; expanded bodies and their complete
-elevations remain unmasked, including while closing animation is still active.
+Adjacent collapsed panels share outside corners. Their joins have no separator or overlapping
+shadow. Outlined panels omit both borders at a shared horizontal edge. An expanded panel has its
+own rounded corners and full elevation. Standalone panels, `square`, and token overrides also work.
 
-Expanded Summary hover never adds background tint. Collapsed hover, visible keyboard focus and
-deliberate pressed ripple remain distinct interactions. Both motion schemes inherit the nearest
-default-spatial tokens for height/header/gutters/icon and fast-effects for state-layer opacity.
-System-token and component-tail overrides are verified separately; reduced motion remains authoritative.
+Only collapsed summaries gain a background tint on hover. Keyboard focus and press ripple remain
+distinct. Height, header spacing, gutters, and icon rotation use the nearest default spatial spring.
+State opacity uses the fast effects spring. Reduced motion overrides both.
 
-The later 14:19 user recording supersedes the full-shadow-until-hidden rule for shared edges:
-joining shadow/color fades on accepted close through inherited fast effects, independent of the
-height/hidden lifecycle. Outside contour remains continuously painted. See the
-[controlled-switch inventory](../testing/accordion-switch-invariants.md).
+When a panel starts closing, the shared edge's shadow and color fade with the fast effects spring,
+independently of panel height. The outside contour stays visible. Only settled closed joins clip
+shadows. See the [panel switching requirements](../testing/accordion-switch-invariants.md).
+
+The visual references from 2026-12-08 include two screenshots, sampled frames of a 5.986667s
+recording at 1418×962, and the live M3E accordion styles. The 14:19 recording clarified when
+the shared edge fades on close.
 
 <!-- customization-contract:start -->
 

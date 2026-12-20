@@ -1,16 +1,5 @@
 # Snackbar slots
 
-Updated 2026-12-03. References checked against the official Material UI v9.6.0 API and Base UI 1.9.0
-documentation; the installed Base UI 1.9.0 declarations confirm the native elements. No MUI source is copied.
-The API-linked [Snackbar source](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Snackbar/Snackbar.js)
-and [SnackbarContent source](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/SnackbarContent/SnackbarContent.js)
-were attempted but unavailable through the browsing tool; the accessible API tables establish this mapping.
-
-- [MUI Snackbar API](https://mui.com/material-ui/api/snackbar/)
-- [MUI SnackbarContent API](https://mui.com/material-ui/api/snackbar-content/)
-- [MUI component structure customization](https://mui.com/material-ui/customization/overriding-component-structure/)
-- [Base UI Toast](https://base-ui.com/react/components/toast)
-
 | Slot          | Default native node   | Relationship to MUI                                                                             |
 | ------------- | --------------------- | ----------------------------------------------------------------------------------------------- |
 | `root`        | `div`                 | MUI's positioning container; retains the actual Base UI Toast.Viewport region.                  |
@@ -48,14 +37,23 @@ component has no clickaway listener or React Transition Group component, so no i
 or `transition` slot is exposed. Message/action parts are additional direct slots rather than Paper props
 nested in MUI's content component. The existing bottom-center default, explicit close reason,
 remaining-time timer semantics and group/live-region accessibility remain intentional library behavior.
-Generic top-level native attributes are removed as explicitly requested; MUI retains those attributes.
+Use `slotProps` for native attributes. MUI also accepts them at the top level.
 
 The closeButton replacement composes through IconButton's actual Base UI Button render slot. It retains
 button keyboard semantics and focus behavior even when a forwarding custom component is selected.
 
-Initial discovery and scoped evidence are recorded under
-`test-results/ui-review/all-slots-2026-12-02/snackbar/`. Browser layout, images, intermediate normal/reduced
-motion, timer/focus behavior, hydration and independent QA require the parent's aggregate verification.
+## Sources and adaptations
+
+The 2026-12-03 review covered Material UI v9.6.0 and Base UI 1.9.0, including the native element declarations.
+No MUI code was copied. The references were:
+The API-linked [Snackbar source](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Snackbar/Snackbar.js)
+and [SnackbarContent source](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/SnackbarContent/SnackbarContent.js)
+were attempted but unavailable during the review; the accessible API tables establish this mapping.
+
+- [MUI Snackbar API](https://mui.com/material-ui/api/snackbar/)
+- [MUI SnackbarContent API](https://mui.com/material-ui/api/snackbar-content/)
+- [MUI component structure customization](https://mui.com/material-ui/customization/overriding-component-structure/)
+- [Base UI Toast](https://base-ui.com/react/components/toast)
 
 <!-- customization-contract:start -->
 
@@ -128,7 +126,7 @@ At the default 14px/20px regular typography, a short single-line message has a 4
 two-line message has a 68px surface. Larger/custom text can grow the surface; no fixed-height clipping
 is introduced. Consumer message classes/styles remain ordinary customization overrides.
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
+Use root tokens for shared values and `slotProps` classes for local overrides.
+State attributes are not public styling selectors.
 Toast transition attributes remain primitive-owned CSS inputs; no styling-only state or hooks are added.
 <!-- customization-contract:end -->

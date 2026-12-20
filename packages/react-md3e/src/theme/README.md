@@ -1,30 +1,27 @@
-# Theme
+# Theme modules
 
-`createTheme` and `themeToCss` are exported from the separate package `/theme` entry for
-server/build use. They return or export serializable MD3 roles and tokens using the official color
-algorithms. Do not import the generator into UI components.
+## Server and build utilities
 
-ThemeProvider is a context-free CSS scope. Its compiled styles contain default tokens; custom values
-can be applied with server-rendered style attributes or a generated stylesheet. CSS color-scheme and
-light-dark() select light/dark/system modes without JavaScript listeners. See `docs/theming.md`.
-The additional `inherit` scope scheme follows its parent, unlike independent `system` mode.
-The optional `/init-color-scheme-script` entry and its tiny document stylesheet restore preferences on the
-document before content paints; it is RSC-safe and creates no context or theme-generation work.
-Its public props are `children`, `theme`, `colorScheme`, `slots` and `slotProps`. Native scope props
-belong in `slotProps.root`; `slots.root` supports a forwarding replacement. The common types and
-prop composition are owned by `internal/slots` and introduce no client boundary.
+The [`/theme` entry](index.ts) exports `createTheme`, `themeToCss`, `defaultBreakpoints`, and
+`createBreakpointQueries`. Keep the generator and Material Color Utilities out of UI imports.
+See [theme options](../../../../docs/theming.md#options) for defaults and examples.
 
-Typography includes 15 baseline and 15 emphasized styles with separate canonical CSS tokens.
-createTypography resolves/validates shared font stacks and per-role overrides only in server/build
-code; TypeScaleRole stays the 15-role catalog and TypographyTokenRole covers all 30 theme keys.
+- [createTypography](create-typography.ts) validates font stacks and per-role overrides.
+  `TypeScaleRole` names the baseline roles. `TypographyTokenRole` also includes their emphasized counterparts.
+  The application [loads the fonts](../../../../docs/fonts.md).
+- [createMotion](create-motion.ts) converts [spring parameters](../../../../docs/motion.md) to CSS durations
+  and `linear()` curves. The motion scheme is independent of the palette.
+- [createBreakpoints](create-breakpoints.ts) validates widths against the [shared scale](../internal/breakpoints.ts).
+  CSS variables control dimensions. Use [literal media conditions](../../../../docs/breakpoints.md)
+  because `var()` cannot set a native media threshold.
 
-The shared default application breakpoint scale lives in internal/breakpoints.ts, independent of
-the generator, and is also used by picker capability queries. create-breakpoints.ts validates custom
-scales. createTheme serializes the selected scale into
---md-breakpoint-xs/sm/md/lg/xl tokens. createBreakpointQueries exports native up/down conditions
-only from /theme for build-time CSS authoring. Never put var() in media query conditions or install
-client-side style observers to imitate them. See docs/breakpoints.md.
+## Server-compatible UI
 
-MotionScheme selects standard/expressive independently of the color variant. create-motion.ts
-converts the six official springs to CSS linear() data only in server/build code. ThemeProvider
-inherits/resets the resulting CSS tokens without runtime physics or context. See docs/motion.md.
+[ThemeProvider](theme-provider/) renders a CSS scope without hooks or React context.
+Its props are `children`, `theme`, `colorScheme`, `slots`, and `slotProps`.
+Use [`slotProps.root`](../../../../docs/theming.md#themeprovider-slots) for native scope props.
+A replacement `slots.root` must forward props, children, and the ref.
+
+[InitColorSchemeScript](init-color-scheme-script/) restores a saved document preference before paint.
+Use `colorScheme="inherit"` to follow the document. The default, `system`, follows the operating system
+independently. See [preference initialization](../../../../docs/theming.md#restore-a-saved-preference-before-first-paint).

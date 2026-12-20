@@ -6,13 +6,13 @@ belong to the relevant slot.
 
 ## Parts and native targets
 
-| Name         | Replacement                | Default / target                                                    | Props                                               |
-| ------------ | -------------------------- | ------------------------------------------------------------------- | --------------------------------------------------- |
-| `root`       | `slots.root`               | Visible `span` / Base UI `Switch.Root`, the 52×48 switch hit target | Native span props or an owner-state callback        |
-| `switchBase` | `slots.switchBase`         | Moving `span` containing the ripple and thumb                       | Native span props or an owner-state callback        |
-| `track`      | `slots.track`              | Decorative track `span`                                             | Native span props or an owner-state callback        |
-| `thumb`      | `slots.thumb`              | Base UI `Switch.Thumb` rendered as a `span`                         | Native span props or an owner-state callback        |
-| `input`      | Unavailable in Base UI 1.9 | Base UI's visually hidden native checkbox, beside the visible root  | Restricted static `slotProps.input` described below |
+| Name         | Replacement        | Default / target                                                    | Props                                               |
+| ------------ | ------------------ | ------------------------------------------------------------------- | --------------------------------------------------- |
+| `root`       | `slots.root`       | Visible `span` / Base UI `Switch.Root`, the 52×48 switch hit target | Native span props or an owner-state callback        |
+| `switchBase` | `slots.switchBase` | Moving `span` containing the ripple and thumb                       | Native span props or an owner-state callback        |
+| `track`      | `slots.track`      | Decorative track `span`                                             | Native span props or an owner-state callback        |
+| `thumb`      | `slots.thumb`      | Base UI `Switch.Thumb` rendered as a `span`                         | Native span props or an owner-state callback        |
+| `input`      | No replacement     | Base UI's visually hidden native checkbox, beside the visible root  | Restricted static `slotProps.input` described below |
 
 The four visual replacements must forward span-compatible props, children and ref to a non-button
 element. The actual Base UI Root and Thumb primitives remain mounted. There is no additional wrapper.
@@ -59,7 +59,7 @@ input `id` to `slotProps.input.id`. Keep native `onChange(event, checked)` as an
 `event.preventDefault()` still vetoes a change. Consumer client boundaries are required for handlers,
 refs, callback slot props and custom component functions crossing an RSC boundary.
 
-## Official comparison and concrete gaps
+## Sources and compatibility limits
 
 Official sources accessed on 2026-12-03:
 
@@ -67,8 +67,7 @@ Official sources accessed on 2026-12-03:
 - [MUI Switch source, v9.6.0](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Switch/Switch.js)
   connects its outer root, moving SwitchBase, track and thumb; [SwitchBase source, v9.6.0](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/internal/SwitchBase.js)
   owns an independently replaceable input. No MUI implementation is copied.
-- [Base UI Switch documentation](https://base-ui.com/react/components/switch) and installed
-  `@base-ui/react` 1.9.0 `switch/root/SwitchRoot.js` show Root's supported native-input routes.
+- [Base UI Switch documentation](https://base-ui.com/react/components/switch) and `@base-ui/react@1.9.0` `switch/root/SwitchRoot.js` show Root's supported native-input routes.
   Its input is a sibling generated outside the root render callback, with no input render API.
 - [Switch design contract](../components/switch.md) retains the pinned AndroidX/Material numeric,
   motion, accessibility and web adaptation references.
@@ -86,11 +85,6 @@ than replacement thumb elements. Private ripple and icon wrappers are not additi
 This is semantic slot-name compatibility with documented architecture differences, not a promise
 of MUI internal DOM, MD2 geometry, styling-runtime, or drop-in compatibility. Figma parity is unverified.
 
-Focused source type and in-memory Chromium checks are colocated under `switch/tests`. The fixture
-uses existing extracted CSS without rebuilding package artifacts. Broader SSR/hydration, full motion
-recording, cross-browser, physical touch, independent QA and visual baseline review remain separate
-verification requirements.
-
 <!-- customization-contract:start -->
 
 ## CSS customization
@@ -98,8 +92,7 @@ verification requirements.
 The [customization contract](../customization.md) defines the `md3e` layer, public component
 tokens and stable semantic classes. Import `switchClasses`, `SwitchClassKey`, `switchTokens` and
 `SwitchTokenKey` from the component's public entry or the package root. These are readonly literal
-maps/types, without a styling runtime. The following contract was recorded before CSS changes on
-2026-12-05.
+maps/types, without a styling runtime.
 
 | Key          | Stable class             | Target and purpose                                                  |
 | ------------ | ------------------------ | ------------------------------------------------------------------- |
@@ -111,11 +104,9 @@ maps/types, without a styling runtime. The following contract was recorded befor
 | `icon`       | `md3e-Switch-icon`       | Existing native span around the current optional decorative icon    |
 
 `ripple` and `icon` are styling-only parts, not replaceable slots. The icon class exists only when
-the selected icon prop has actual content. There is no `input` class: Base UI owns the sibling input
-and exposes no class/render route. The prior rollout scaffold's speculative `input` key is removed
-rather than mounting another input or mutating React-managed DOM. Native input routing remains
-restricted exactly as documented above. No extra finite-state classes are needed: Base UI's current
-checked/disabled/readOnly state and browser hover/focus/active inputs stay CSS-driven.
+the selected icon prop has actual content. There is no `input` class. Base UI creates a sibling input without a class or replacement API.
+Use the restricted `slotProps.input` settings above. Styles for checked, disabled, and read-only states use
+Base UI attributes. Hover, focus, and press remain CSS states.
 
 ### Component tokens
 
@@ -166,8 +157,8 @@ size token: `use-switch-drag.hook.ts` currently uses a 20px travel/clamp and 10p
 that geometry requires coordinated gesture work. The fixed 16/24/28px handle states and 52×48px hit
 target remain unchanged. Corner, outline and icon controls do not redefine that travel contract.
 
-Browser/primitive state attributes remain internal inputs, not consumer structural selectors.
-Use root component tokens for coupled design changes and slot `className` for local overrides.
+Use root tokens for shared values and `slotProps` classes for local overrides.
+State attributes are not public styling selectors.
 Own structural selectors use class constants. The existing private ripple-ink presence predicate is
 retained as a transient animation-lifecycle input, not an exposed slot or consumer selector; the
 direct-child SVG rule only normalizes consumer-supplied icon content. Reduced motion and system

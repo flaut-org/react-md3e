@@ -1,11 +1,10 @@
 # SplitButton
 
-See the [slot contract](../slots/split-button.md) for all replacement parts, native prop routing,
-owner-state callbacks and Material UI composition compatibility.
-
-SplitButton pairs a primary Button with a trailing Button opening the existing Menu. Import it
-from the package root or `/split-button`, with automatic CSS loading. Its CSS closure includes Button, Menu, shared menu presentation and ripple; no separate
-Button or Menu stylesheet import is required.
+`SplitButton` pairs a primary [Button](button.md) with a second button that opens a
+[Menu](menu.md). Import it from the package root or `/split-button`. Both imports load the button,
+menu, and ripple styles. See [SplitButton slots](../slots/split-button.md) for native attributes
+and replacement parts. In this example, the application supplies `send`, `schedule`, and `saveDraft`
+as click handlers in a Client Component.
 
 ```tsx
 <SplitButton
@@ -22,8 +21,8 @@ Button or Menu stylesheet import is required.
 </SplitButton>
 ```
 
-The wrapper is passive server-compatible composition. Button and Menu keep their existing client
-boundaries. RSC can supply serializable labels and MenuItem children; callbacks belong in a client
+The wrapper renders on the server. Only Button and Menu require hydration. A Server Component
+can supply serializable labels and MenuItem children. Callbacks belong in a client
 consumer. SplitButton adds no state store, interaction primitive or theme provider.
 
 ## Contract
@@ -50,12 +49,13 @@ including variant, density, grouped layout, placement, container and finalFocus.
 is bottom-end, 4px from the trailing button, with Menu's normal collision handling. MenuGroup,
 checkbox/radio items, dividers and submenus compose without an alternative option API.
 
-Native div attributes/ref, className, style, direction and ARIA naming belong in `slotProps.root`
-and apply to the group. Use `slotProps.button` for native primary-action attributes and
-`slotProps.menuButton` for trailing-button attributes; these override ordinary legacy nested props
-while retaining composed classes, events and refs. Plain
-text children or the primary button's aria-label provide its default group name. Supply an explicit
-group name for complex labels if desired; an icon-only primary button needs buttonProps.aria-label.
+Use `slotProps.root` for group attributes, styles, direction, and the ref. Set native props on
+`slotProps.button` for the primary button or `slotProps.menuButton` for the trailing one.
+Slot props override ordinary legacy attributes and compose classes, handlers, and refs.
+
+Plain text children or the primary button's `aria-label` name the group by default.
+For a complex label, you can set a group name on `slotProps.root`. An icon-only primary button
+needs an `aria-label` in `slotProps.button`.
 Both buttons are separate Tab stops, in leading-then-trailing order in LTR and RTL. Enter/Space
 activate the focused button; ArrowDown/ArrowUp on the trailing button open Menu. Escape dismisses
 the active menu level and restores focus through the existing Menu behavior.
@@ -66,13 +66,13 @@ The two buttons share Button's colors, typography, disabled state, focus ring, r
 area. They have 2px spacing, full outer corners, and size-dependent inner corners. Both trailing
 width and primary-action geometry remain stable while the menu opens.
 
-| Size       | Height | Primary start / end inset | Trailing icon | Trailing inset | Inner resting / interactive | Closed icon offset, LTR |
-| ---------- | ------ | ------------------------- | ------------- | -------------- | --------------------------- | ----------------------- |
-| extraSmall | 32px   | 12 / 10px                 | 22px          | 13px           | 4 / 8px                     | -1px                    |
-| small      | 40px   | 16 / 12px                 | 22px          | 13px           | 4 / 12px                    | -1px                    |
-| medium     | 56px   | 24 / 24px                 | 26px          | 15px           | 4 / 12px                    | -2px                    |
-| large      | 96px   | 48 / 48px                 | 38px          | 29px           | 8 / 20px                    | -3px                    |
-| extraLarge | 136px  | 64 / 64px                 | 50px          | 43px           | 12 / 20px                   | -6px                    |
+| Size         | Height | Primary start / end inset | Trailing icon | Trailing inset | Inner resting / interactive | Closed icon offset, LTR |
+| ------------ | ------ | ------------------------- | ------------- | -------------- | --------------------------- | ----------------------- |
+| `extraSmall` | 32px   | 12 / 10px                 | 22px          | 13px           | 4 / 8px                     | -1px                    |
+| `small`      | 40px   | 16 / 12px                 | 22px          | 13px           | 4 / 12px                    | -1px                    |
+| `medium`     | 56px   | 24 / 24px                 | 26px          | 15px           | 4 / 12px                    | -2px                    |
+| `large`      | 96px   | 48 / 48px                 | 38px          | 29px           | 8 / 20px                    | -3px                    |
+| `extraLarge` | 136px  | 64 / 64px                 | 50px          | 43px           | 12 / 20px                   | -6px                    |
 
 Insets include the existing Button border in CSS box sizing. Theme shape roles can customize the
 inner corners. Hover, keyboard focus and press morph the inner corners; the outer corners remain
@@ -134,32 +134,32 @@ semantic API; edit authoritative slot guides and source maps, then run npm run d
 
 Export: `splitButtonClasses`. [Authoritative slot and class contract](../slots/split-button.md).
 
-| Key                | Stable class                        | Target, state or fallback                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| ------------------ | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `root`             | `md3e-SplitButton-root`             | Actual group div or root replacement.                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `button`           | `md3e-SplitButton-button`           | Primary native Button button/anchor or replacement.                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `menuButton`       | `md3e-SplitButton-menuButton`       | Trailing native Button/Menu trigger or replacement.                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `icon`             | `md3e-SplitButton-icon`             | Decorative chevron SVG or replacement.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `startIcon`        | `md3e-SplitButton-startIcon`        | Optional primary leading-icon span or replacement.                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `label`            | `md3e-SplitButton-label`            | Primary label span or replacement.                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `loadingIndicator` | `md3e-SplitButton-loadingIndicator` | Primary loading-indicator span or replacement, while loading.                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `portal`           | `md3e-SplitButton-portal`           | Menu's native portal div or replacement, when mounted.                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `backdrop`         | `md3e-SplitButton-backdrop`         | Optional configured native Menu backdrop or replacement.                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `positioner`       | `md3e-SplitButton-positioner`       | Native Menu collision positioner or replacement, when mounted.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `paper`            | `md3e-SplitButton-paper`            | Both classes on the same native Menu popup, including aliases/replacements.                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `list`             | `md3e-SplitButton-list`             | Both classes on the same native Menu popup, including aliases/replacements.                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `filled`           | `md3e-SplitButton-filled`           | Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are `md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state and Button classes; the group does not infer that both actions are unavailable from one action. |
-| `tonal`            | `md3e-SplitButton-tonal`            | Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are `md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state and Button classes; the group does not infer that both actions are unavailable from one action. |
-| `outlined`         | `md3e-SplitButton-outlined`         | Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are `md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state and Button classes; the group does not infer that both actions are unavailable from one action. |
-| `elevated`         | `md3e-SplitButton-elevated`         | Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are `md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state and Button classes; the group does not infer that both actions are unavailable from one action. |
-| `sizeExtraSmall`   | `md3e-SplitButton-sizeExtraSmall`   | Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are `md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state and Button classes; the group does not infer that both actions are unavailable from one action. |
-| `sizeSmall`        | `md3e-SplitButton-sizeSmall`        | Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are `md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state and Button classes; the group does not infer that both actions are unavailable from one action. |
-| `sizeMedium`       | `md3e-SplitButton-sizeMedium`       | Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are `md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state and Button classes; the group does not infer that both actions are unavailable from one action. |
-| `sizeLarge`        | `md3e-SplitButton-sizeLarge`        | Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are `md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state and Button classes; the group does not infer that both actions are unavailable from one action. |
-| `sizeExtraLarge`   | `md3e-SplitButton-sizeExtraLarge`   | Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are `md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state and Button classes; the group does not infer that both actions are unavailable from one action. |
-| `disabled`         | `md3e-SplitButton-disabled`         | Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are `md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state and Button classes; the group does not infer that both actions are unavailable from one action. |
-| `loading`          | `md3e-SplitButton-loading`          | Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are `md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state and Button classes; the group does not infer that both actions are unavailable from one action. |
-| `fullWidth`        | `md3e-SplitButton-fullWidth`        | Root state keys are `filled`, `tonal`, `outlined`, `elevated` for variant; `sizeExtraSmall`, `sizeSmall`, `sizeMedium`, `sizeLarge`, `sizeExtraLarge` for size; `disabled` when the whole pair is unavailable through disabled/loading; `loading` and `fullWidth` for those own props. Values are `md3e-SplitButton-<key>`. Per-action disabling remains visible on Button's native disabled/ARIA state and Button classes; the group does not infer that both actions are unavailable from one action. |
+| Key                | Stable class                        | Target, state or fallback                                                   |
+| ------------------ | ----------------------------------- | --------------------------------------------------------------------------- |
+| `root`             | `md3e-SplitButton-root`             | Actual group div or root replacement.                                       |
+| `button`           | `md3e-SplitButton-button`           | Primary native Button button/anchor or replacement.                         |
+| `menuButton`       | `md3e-SplitButton-menuButton`       | Trailing native Button/Menu trigger or replacement.                         |
+| `icon`             | `md3e-SplitButton-icon`             | Decorative chevron SVG or replacement.                                      |
+| `startIcon`        | `md3e-SplitButton-startIcon`        | Optional primary leading-icon span or replacement.                          |
+| `label`            | `md3e-SplitButton-label`            | Primary label span or replacement.                                          |
+| `loadingIndicator` | `md3e-SplitButton-loadingIndicator` | Primary loading-indicator span or replacement, while loading.               |
+| `portal`           | `md3e-SplitButton-portal`           | Menu's native portal div or replacement, when mounted.                      |
+| `backdrop`         | `md3e-SplitButton-backdrop`         | Optional configured native Menu backdrop or replacement.                    |
+| `positioner`       | `md3e-SplitButton-positioner`       | Native Menu collision positioner or replacement, when mounted.              |
+| `paper`            | `md3e-SplitButton-paper`            | Both classes on the same native Menu popup, including aliases/replacements. |
+| `list`             | `md3e-SplitButton-list`             | Both classes on the same native Menu popup, including aliases/replacements. |
+| `filled`           | `md3e-SplitButton-filled`           | Resolved `variant`. The default is `filled`.                                |
+| `tonal`            | `md3e-SplitButton-tonal`            | Resolved `variant`. The default is `filled`.                                |
+| `outlined`         | `md3e-SplitButton-outlined`         | Resolved `variant`. The default is `filled`.                                |
+| `elevated`         | `md3e-SplitButton-elevated`         | Resolved `variant`. The default is `filled`.                                |
+| `sizeExtraSmall`   | `md3e-SplitButton-sizeExtraSmall`   | Resolved `size`. The default is `small`.                                    |
+| `sizeSmall`        | `md3e-SplitButton-sizeSmall`        | Resolved `size`. The default is `small`.                                    |
+| `sizeMedium`       | `md3e-SplitButton-sizeMedium`       | Resolved `size`. The default is `small`.                                    |
+| `sizeLarge`        | `md3e-SplitButton-sizeLarge`        | Resolved `size`. The default is `small`.                                    |
+| `sizeExtraLarge`   | `md3e-SplitButton-sizeExtraLarge`   | Resolved `size`. The default is `small`.                                    |
+| `disabled`         | `md3e-SplitButton-disabled`         | The pair is unavailable because `disabled` or `loading` is true.            |
+| `loading`          | `md3e-SplitButton-loading`          | The primary action shows a loading indicator.                               |
+| `fullWidth`        | `md3e-SplitButton-fullWidth`        | The pair fills the available width.                                         |
 
 Export: `splitButtonTokens`.
 

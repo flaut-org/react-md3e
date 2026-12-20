@@ -1,14 +1,14 @@
 # Creating a Material 3 theme
 
-`createTheme` implements the token-based workflow described in Google's
-[Material Theme Builder article](https://m3.material.io/blog/material-theme-builder) and the
-[official builder repository](https://github.com/material-foundation/material-theme-builder).
-Components reference semantic roles instead of hard-coded palette values. One configuration produces
-light and dark schemes, tonal palettes, typography, shape tokens, and application breakpoints.
+`createTheme` generates light and dark schemes, tonal palettes, typography, shape, motion, and layout tokens.
+Components use semantic roles rather than palette indices. The color model follows Google's
+[Material Theme Builder](https://m3.material.io/blog/material-theme-builder) and
+[builder repository](https://github.com/material-foundation/material-theme-builder).
 
 ## Create and apply
 
-Call the generator in server code or a build script:
+Import the generator from `@flaut-travel/react-md3e/theme` in server code or a build script.
+Do not call it in client rendering. For example, in a React Server Component:
 
 ```tsx
 import { Button, ThemeProvider } from '@flaut-travel/react-md3e';
@@ -32,28 +32,31 @@ export default function Page() {
 }
 ```
 
-By default, `ThemeProvider` renders a div with a CSS scope. It has no hooks, context, client directive,
-effect, or style insertion registry. In an RSC it renders HTML and CSS-variable values with no
-provider hydration. Passing a different `theme` into a client-rendered scope updates ordinary React
-style properties, not CSS rules.
+`ThemeProvider` renders a `div` by default. It sets CSS variables without React context, hooks, or
+runtime rule insertion. In a Server Component the provider needs no hydration. Changing `theme`
+in a client-rendered scope updates inline style values.
 
-`colorScheme` accepts `light`, `dark`, `system` (default), or `inherit`. CSS `color-scheme` and `light-dark()`
-choose the corresponding values, including changes to the system preference. Nested providers reset
-the theme and select their own scheme. A provider without `theme` uses the compiled default Material
-theme. `inherit` follows the nearest ancestor's native `color-scheme`; unlike `system`, it does not
-reset an explicitly selected document or parent scheme back to the OS preference. The
-`ColorSchemePreference` type remains `light | dark | system` for stored user preferences;
-`ColorSchemeScope` additionally includes `inherit` for provider scopes.
+A provider without `theme` uses the compiled defaults. Nested providers establish complete token scopes.
+The `colorScheme` prop controls the native CSS `color-scheme` independently of those tokens:
+
+| Value              | Behavior                                                                     |
+| ------------------ | ---------------------------------------------------------------------------- |
+| `system` (default) | Follows the operating system even when an ancestor forces a different scheme |
+| `inherit`          | Follows the nearest ancestor's scheme, including a saved document preference |
+| `light` or `dark`  | Forces that scheme within the scope                                          |
+
+CSS `light-dark()` selects the corresponding role colors. `inherit` does not merge typography, shape,
+motion, or breakpoint values from the parent.
 
 ### Alpha migration: callback scheme types
 
-**Source-breaking change from alpha.5:** `ThemeProviderOwnerState.colorScheme` now has type
-`ColorSchemeScope`. This also affects existing `slotProps.root` callbacks whose providers only
-use `light`, `dark`, or `system`: the shared owner-state type includes the new `inherit` case.
-Change callback-local annotations and helper parameters from `ColorSchemePreference` to
-`ColorSchemeScope`, or explicitly narrow the scope before treating it as a stored preference:
+In [alpha.6](../packages/react-md3e/CHANGELOG.md#100-alpha6), `ThemeProviderOwnerState.colorScheme`
+changed to `ColorSchemeScope`. Even if your provider never uses `inherit`, the callback type includes it.
+Change scope-local annotations and helper parameters from `ColorSchemePreference` to `ColorSchemeScope`.
+Before storing a preference, exclude `inherit`:
 
 ```tsx
+import { ThemeProvider } from '@flaut-travel/react-md3e/theme-provider';
 import type { ColorSchemePreference, ColorSchemeScope } from '@flaut-travel/react-md3e/theme-provider';
 
 <ThemeProvider
@@ -68,25 +71,25 @@ import type { ColorSchemePreference, ColorSchemeScope } from '@flaut-travel/reac
 />;
 ```
 
-`inherit` is not a persisted user preference and is not an alias for `system`. Keep controller/storage
-values typed as `ColorSchemePreference`; resolve inherited choices through their actual ancestor or
-document controller when needed. There is no compatibility adapter that misreports an inherited scope.
+Only `light`, `dark`, and `system` are stored preferences. Resolve an inherited scheme through its
+ancestor or document controller. Do not map `inherit` to `system`.
 
 ## Restore a saved preference before first paint
 
-RSC cannot read browser localStorage. The optional `InitColorSchemeScript` writes the document's
-`data-color-scheme` attribute and native `style.colorScheme` before displayed content is parsed,
-independently of React hydration. Both palettes are already in the CSS; no rules or theme tokens
-are generated in the browser. Use it once in the persistent root layout, before content and outside
-deferred Suspense boundaries:
+Server code cannot read browser `localStorage`. Render `InitColorSchemeScript` once in the persistent
+root layout, before visible content and outside deferred Suspense boundaries. It sets the document's
+`data-color-scheme` attribute and `style.colorScheme` before React hydrates.
+
+Start `globals.css` with `@layer reset, md3e, app;` and import it first.
+The script entry also loads a stylesheet. A later layer declaration cannot reorder existing layers.
 
 ```tsx
-// Includes @layer reset, md3e, app; before any automatically loaded library CSS.
 import './globals.css';
+import type { ReactNode } from 'react';
 import { InitColorSchemeScript } from '@flaut-travel/react-md3e/init-color-scheme-script';
 import { ThemeProvider } from '@flaut-travel/react-md3e/theme-provider';
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
@@ -98,50 +101,37 @@ export default function RootLayout({ children }) {
 }
 ```
 
-The bootstrap is a server-compatible component, not a client provider. Its independent subpath
-automatically imports CSS, so the application layer-order prelude must load **before that import**,
-not only before visible components. In Next root layouts, import the stylesheet containing
-`@layer reset, md3e, app;` first as shown above. Declaring that order after a layer has already
-appeared cannot retroactively reorder it; a reset above `md3e` can mask component typography and
-the document's lowered light/dark compatibility flags.
+Use `inherit` for the application scope. Explicit `light`, `dark`, or `system` scopes can opt out.
+An inline `slotProps.root.style.colorScheme` also overrides the provider's scheme CSS.
 
-Its independent subpath
-loads a tiny compiled document stylesheet, never the theme generator. Props are `storageKey` (default `md3e-mode`),
-`defaultMode` (default `system`) and optional CSP `nonce`. Only saved `light`, `dark` and `system`
-values are accepted. Missing/invalid/blocked storage falls back to defaultMode. Configuration is
-serialized as data with HTML-sensitive characters escaped. Pass a per-response nonce from the
-application when CSP requires one; never reuse a hard-coded nonce in production.
+### Script options and content security policy
 
-Browsers [hide the nonce content attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce#accessing_nonces_and_nonce_hiding)
-while preserving the script's `nonce` property. Older
-supported React 19 releases can compare that hidden attribute during hydration. The bootstrap opts
-only its own nonced script into React's [local hydration escape hatch](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors);
-it adds no client boundary and does not
-suppress the document or sibling content. Without a nonce, configuration mismatches still produce
-normal hydration diagnostics. Keep the bootstrap's storage key and default mode consistent between
-server rendering and hydration in all cases.
+| Prop          | Meaning                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| `storageKey`  | String key in `localStorage`. Defaults to `md3e-mode`.                                            |
+| `defaultMode` | Fallback for absent, invalid, or blocked storage. Accepts `light`, `dark`, or `system` (default). |
+| `nonce`       | Optional per-response nonce for a content security policy (CSP) that restricts inline scripts.    |
 
-The global provider must use `inherit`: its existing default `system` deliberately establishes an
-independent OS-following scope. A nested `colorScheme="light"`, `"dark"` or `"system"` can still opt
-out of the document preference. Custom palette data is independent of this mode selection.
-Reserve the document's `data-color-scheme`, `style.colorScheme` and scheme CSS rules for the bootstrap/controller;
-do not separately control them with React state or a ThemeProvider rendered as the `html` element.
-The bootstrap supplies document scheme selectors as ordinary precompiled CSS. This matters when
-a consumer compiler lowers `light-dark()` into declarative compatibility variables: an inline
-native scheme alone cannot update those generated selectors. Keep generic resets below library
-styles (for example in a reset cascade layer), and remove duplicate document `color-scheme` rules
-when adopting this owner. The provider declares `system` only on its explicit system selector so
-an inheriting scope does not create local OS-driven compatibility variables. No private compiler
-variable names are part of this API.
-The document rules are gated by the bootstrap script's presence, so importing an aggregate stylesheet
-without rendering the bootstrap does not opt the document into global scheme management.
+The script escapes HTML-sensitive characters in its configuration. Use a fresh nonce for each response.
+Browsers [hide the nonce attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce#accessing_nonces_and_nonce_hiding)
+but retain the script's `nonce` property. Older React 19 versions can compare the hidden attribute
+during hydration. The component uses [`suppressHydrationWarning`](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors)
+only on its own script when a nonce is present. Without a nonce, configuration mismatches still
+produce diagnostics. Keep the server and client options identical.
 
-An explicit `slotProps.root.style.colorScheme` on a scope also overrides its scheme CSS and is
-therefore intentionally outside the inheritance recipe.
+The example applies a separate suppression to `html` because the script changes its attributes before
+hydration. Do not render a second owner for these attributes, such as a `ThemeProvider` with an `html` root.
 
-Keep preference interactions in a small consumer client component. Its initial state may be
-unknown during SSR/hydration; mounting should only read the initialized document, never write a
-temporary `system` value over it. On user input, update both document fields and storage:
+### Document styles and preference changes
+
+Keep document scheme rules under the script's control. A consumer compiler can translate `light-dark()`
+into compatibility variables. In that case, an inline native scheme alone cannot update the generated selectors.
+The [document stylesheet](../packages/react-md3e/src/theme/init-color-scheme-script/init-color-scheme-script.styles.ts)
+provides matching selectors only when the script element is present. Importing the aggregate stylesheet
+alone does not opt in. Place resets below `md3e` and remove competing document `color-scheme` rules.
+
+On mount, read the initialized document. Do not overwrite the saved choice with temporary client state.
+When the user selects a preference, update both document fields and storage in a Client Component:
 
 ```ts
 function setPreference(mode: 'light' | 'dark' | 'system') {
@@ -156,135 +146,107 @@ function setPreference(mode: 'light' | 'dark' | 'system') {
 }
 ```
 
-Use the same key/default in the bootstrap and controller. To retain a previous MUI preference,
-configure both with `mui-mode`. Updating only React state or only the data attribute does not update
-this native document scheme. `system` stays `light dark`, so CSS follows OS changes without a JS
-media-query subscription. With all JavaScript disabled or the bootstrap disallowed by CSP, stored
-localStorage is unavailable: server-specified/system CSS remains the intentional fallback. A
-cookie-based server strategy is an alternative, not a requirement of this protocol.
+Use the same key and default in both places. To retain a previous MUI preference, configure both with
+`mui-mode`. For `system`, `light dark` lets CSS track OS changes without a media query subscription.
+If JavaScript is disabled or CSP blocks the bootstrap, CSS or the server determines the initial scheme.
+A server-readable cookie is an alternative to browser storage.
 
-The fixture route `/theme-initialization` demonstrates the complete pattern with a server scope,
-consumer controls, independent nested scopes and delayed RSC content. Regression requirements and
-limits are recorded in [the initial invariant inventory](testing/theme-initialization-invariants.md).
+The [fixture](../apps/next-fixture/app/theme-initialization/) demonstrates nested scopes, controls, and streamed
+content. See the [initial requirements](testing/theme-initialization-invariants.md) for verification limits.
 
 ## ThemeProvider slots
 
-ThemeProvider exposes only `children`, `theme`, `colorScheme`, `slots` and `slotProps` at the top
-level. Pass native attributes, `className`, `style`, event handlers and `ref` through `slotProps.root`:
+The top-level props are `children`, `theme`, `colorScheme`, `slots`, and `slotProps`.
+Move native attributes, events, `className`, `style`, and `ref` to `slotProps.root`:
 
 ```tsx
-<ThemeProvider
-  theme={theme}
-  colorScheme="light"
-  slotProps={{ root: { id: 'app-theme', className: 'app-theme', dir: 'rtl' } }}
->
-  {children}
-</ThemeProvider>
+import { ThemeProvider } from '@flaut-travel/react-md3e/theme-provider';
+
+<ThemeProvider colorScheme="light" slotProps={{ root: { id: 'app-theme', className: 'app-theme', dir: 'rtl' } }}>
+  <p lang="ar">مرحبا</p>
+</ThemeProvider>;
 ```
 
-The default root is a `div`. `slots.root` can replace it with a compatible HTML element or a React
-component accepting div-compatible props. A custom component must forward its props, children and
-ref to the actual scope element. Slot props retain the default div types; replacement-specific props
-and automatic polymorphic ref inference are not supported. For example, `slots={{ root: 'section' }}`
-changes the wrapper without adding a client boundary.
+`slots.root` can replace the `div` with a compatible element or a component that forwards props, children,
+and the ref. For example, `slots={{ root: 'section' }}` changes the wrapper without adding a client boundary.
+The [slot types](slots/theme-provider.md) still describe a `div`. They do not infer replacement-specific props or refs.
 
-The compiled theme class is retained alongside `slotProps.root.className`. Generated theme variables
-merge with `slotProps.root.style`, whose values take precedence. The component owns `data-md3-theme`,
-`data-color-scheme` and children. Slot prop types exclude children and raw HTML. Static slot
-objects work in RSC; handlers and callback refs belong in consumer client components. No React context,
-hooks or runtime CSS insertion are added by slot composition.
+The root keeps the compiled class alongside your class. Your `slotProps.root.style` values override generated
+inline variables with the same names. The provider controls `data-md3-theme`, `data-color-scheme`, and children.
+Slot props exclude children and raw HTML. Use static objects across client boundaries and keep event handlers
+and callback refs in a Client Component.
 
-Migration: move existing top-level DOM props into `slotProps.root`, including `className`, `style`,
-`id`, `dir`, `aria-*`, `data-*` and `ref`. Top-level DOM props are no longer accepted or forwarded.
-The `ThemeProviderSlots` and `ThemeProviderSlotProps` types are exported from the package root and
-`/theme-provider` alongside `ThemeProviderProps`.
-
-The color generator is exported separately from `/theme`; importing Button or ThemeProvider does not
-import it. Do not call `createTheme` in a client render or on each button render. Storybook receives
-precomputed JSON themes rather than running color generation in the browser.
+The root entry and `/theme-provider` export `ThemeProviderProps`, `ThemeProviderSlots`,
+`ThemeProviderSlotProps`, and `ThemeProviderOwnerState`.
 
 ## Options
 
-| Option                          | Meaning                                                                                                               |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `sourceColor`                   | Opaque `#rrggbb` seed; default `#6750a4`                                                                              |
-| `variant`                       | Google's `tonalSpot` (default) or `expressive` palette algorithm                                                      |
-| `contrastLevel`                 | System-scheme contrast level from -1 to 1; default 0                                                                  |
-| `keyColors`                     | Optional primary, secondary, tertiary, neutral, neutralVariant, and error key colors                                  |
-| `schemes.light`, `schemes.dark` | Explicit overrides of recognized MD3 semantic color roles                                                             |
-| `customColors`                  | Named extra colors with optional harmonization, enabled by default                                                    |
-| `typography`                    | Brand/plain font stacks and per-role baseline/emphasized TypeStyle overrides                                          |
-| `shape`                         | MD3 extraSmall, small, medium, large, largeIncreased, extraLarge, extraLargeIncreased and extraExtraLarge radii in px |
+[`createTheme`](../packages/react-md3e/src/theme/create-theme.ts) accepts a [`ThemeOptions` object](../packages/react-md3e/src/theme/theme.types.ts).
+Use opaque, six-digit hexadecimal colors. The generator rejects invalid colors with `TypeError`.
 
-The `expressive` color algorithm is a palette choice; it is not what makes the Button an Expressive
-component. Button shape, size, selection, states, and motion are implemented separately.
+| Option                          | Meaning                                                                                              |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `sourceColor`                   | Seed color. Defaults to `#6750a4`.                                                                   |
+| `variant`                       | Palette algorithm: `tonalSpot` (default) or `expressive`.                                            |
+| `contrastLevel`                 | Finite number between -1 and 1 inclusive. Defaults to 0. Invalid values throw `RangeError`.          |
+| `keyColors`                     | Optional `primary`, `secondary`, `tertiary`, `neutral`, `neutralVariant`, and `error` palette seeds. |
+| `schemes.light`, `schemes.dark` | Exact overrides for known semantic color roles.                                                      |
+| `customColors`                  | Named colors with optional harmonization, enabled by default.                                        |
+| `typography`                    | Brand and plain font stacks plus per-role metrics.                                                   |
+| `shape`                         | Nonnegative finite corner radii in CSS pixels. The `full` radius is fixed.                           |
+| `motionScheme`                  | `expressive` (default) or `standard`, independent of the palette.                                    |
+| `breakpoints`                   | Partial overrides of the [layout scale](breakpoints.md).                                             |
 
 ```ts
+import { createTheme } from '@flaut-travel/react-md3e/theme';
+
 const theme = createTheme({
   sourceColor: '#6750a4',
   keyColors: { secondary: '#006c4c', tertiary: '#845400' },
   customColors: {
-    success: { value: '#008544', harmonize: true },
+    'success': { value: '#008544' },
+    'brand-fixed': { value: '#123456', harmonize: false },
   },
   shape: { medium: 18 },
 });
 ```
 
-Custom color names are lower-case kebab-case. For example:
+Use lowercase kebab-case for custom color names. Key colors generate tonal palettes, not exact role values.
+For an exact value, override the role in the relevant scheme and check the contrast of its foreground.
+The generator cannot guarantee contrast after manual overrides.
 
-```ts
-const theme = createTheme({
-  sourceColor: '#6750a4',
-  customColors: {
-    'success': { value: '#008544' },
-    'brand-fixed': { value: '#123456', harmonize: false },
-  },
-});
-```
-
-Key colors generate tonal palettes; they are not assigned directly to the primary/secondary role.
-For exact role values, use a scheme override and keep the matching foreground roles readable. Only
-generated, unmodified role pairs inherit the generator's contrast behavior.
-
-The generator uses Google's Material Color Utilities 0.4.0 and the 2025 color specification. It
-includes current tone-based surface containers and fixed accents. It does not recreate the older
-Surface 1–5 elevation overlay export from the 2021 article.
+The generator uses Material Color Utilities 0.4.0 and the 2025 color specification.
+It includes tone-based surface containers and fixed accents instead of the 2021 article's elevation overlays.
 
 ## Motion schemes
 
-`motionScheme: 'expressive' | 'standard'` selects the independent MD3 spring scheme; expressive is
-used by default. It does not follow the color `variant`. The theme includes `motion.fast/default/slow`
-spatial/effects springs and their precompiled CSS variables. Components inherit these through the
-normal CSS scope, including portals and nested themes. See [Motion](motion.md) for parameters,
-component mapping, reduced motion, and the limits of CSS spring approximations.
+The `variant` option affects colors, not motion. `theme.motion` has fast, default, and slow springs
+for spatial and visual effects. For example, `theme.motion.fast.spatial` controls fast geometry changes.
+See [motion](motion.md) for parameters, fixed-timing exceptions, and reduced motion.
 
 ## Layout breakpoints
 
-`createTheme({ breakpoints: { sm: 640, md: 1024 } })` configures the shared xs/sm/md/lg/xl scale.
-Apply it with `<ThemeProvider theme={theme}>` or export it using `themeToCss`. Every width has an
-inheritable `--md-breakpoint-<name>` CSS variable. Dialog reads these variables for named maxWidth
-values, including inside its portal. See [Breakpoints](breakpoints.md) for defaults, validation,
-CSS overrides, and build-time media queries. These are library layout conventions rather than Google MD3 tokens.
+`createTheme({ breakpoints: { sm: 640, md: 1024 } })` overrides two widths.
+Dialog reads `--md-breakpoint-<name>` for named `maxWidth` values, including inside its portal.
+See [breakpoints](breakpoints.md) for validation and build-time media queries.
 
 ## Returned tokens
 
-The result is an immutable, JSON-serializable object containing `schemes.light`, `schemes.dark`,
-`palettes`, `customColors`, `typography`, `shape`, `breakpoints`, `motionScheme`, `motion`, and `cssVariables`. Palettes expose standard tone
-samples; scheme roles are resolved independently for light and dark mode by Google's algorithm.
+The immutable, JSON-serializable result includes the source color, palette variant, contrast level,
+`schemes.light`, `schemes.dark`, `palettes`, `customColors`, `typography`, `shape`, `breakpoints`,
+`motionScheme`, `motion`, and `cssVariables`.
 
-Typography includes 15 baseline MD3 roles and 15 paired emphasized roles, such as bodyLarge and
-bodyLargeEmphasized. Brand fonts apply to display/headline/titleLarge; plain fonts apply to other
-roles in both sets. Each role can override fontFamily, fontSize, lineHeight, fontWeight and
-letterSpacing through options.typography. Baseline/emphasized overrides are independent. Dimensions
-are px in the object and emitted as rem tokens; emphasized CSS names use
---md-sys-typescale-emphasized-<role>-<property>. Font assets remain consumer-owned; variable-font axes
-are outside this implementation. See [Typography](components/typography.md) for examples, validation
-and source provenance.
+[Typography](components/typography.md) pairs 15 baseline roles with 15 emphasized roles.
+Brand fonts apply to display and headline roles and `titleLarge`. Plain fonts apply to the rest.
+Override `fontFamily`, `fontSize`, `lineHeight`, `fontWeight`, and `letterSpacing` independently
+for each role, including `bodyLarge` and `bodyLargeEmphasized`. The generator converts dimensions
+in CSS pixels to `rem` using a 16px reference. Emphasized variables use
+`--md-sys-typescale-emphasized-<role>-<property>`. The [application loads the fonts](fonts.md).
 
-See [font integration](fonts.md) for local WOFF2, Next.js, Fontsource, and system-font recipes.
-Font loading stays application-owned. Each ThemeProvider establishes a complete token scope rather
-than merging with its parent; `colorScheme="inherit"` does not inherit typography. Declare font aliases
-on the scope or an ancestor, and preserve the intended theme at custom portal destinations.
+[Surface](components/surface.md) and [Card](components/card.md) use the theme's corner scale.
+The defaults in CSS pixels are `extraSmall` 4, `small` 8, `medium` 12, `large` 16, `largeIncreased` 20,
+`extraLarge` 28, `extraLargeIncreased` 32, and `extraExtraLarge` 48. The generator sets `full` to 9999.
+[Shape](components/shape.md) uses fixed contours rather than these corner values.
 
 Example CSS references:
 
@@ -317,14 +279,18 @@ const theme = createTheme({ sourceColor: '#386a20' });
 await writeFile('app/brand.css', themeToCss(theme, { selector: '.brand' }));
 ```
 
-Import that CSS after the library stylesheet, then use
-`<ThemeProvider slotProps={{ root: { className: 'brand' } }} colorScheme="system">`. No theme object or color utility needs to
-reach the browser. The Next.js fixture exercises this path as well as a server-created inline theme.
+Import the generated file and apply the selector to the scope:
 
-Modern browsers with CSS `light-dark()`, `color-mix()`, and `linear()` support are required. Browser
-behavior is currently verified in Chromium; other engines need their own coverage.
+```tsx
+import './brand.css';
+import type { ReactNode } from 'react';
+import { ThemeProvider } from '@flaut-travel/react-md3e/theme-provider';
 
-Surface and Card use the corner scale directly. The Expressive additions largeIncreased (20px),
-extraLargeIncreased (32px) and extraExtraLarge (48px) can be overridden through createTheme alongside
-the existing radii. Shape's 35 decorative silhouettes use their fixed official geometry; they inherit
-theme colors rather than the container corner scale. See components/surface.md and components/shape.md.
+export function BrandScope({ children }: { children: ReactNode }) {
+  return <ThemeProvider slotProps={{ root: { className: 'brand' } }}>{children}</ThemeProvider>;
+}
+```
+
+Use unlayered CSS or the [application layer](customization.md#cascade-guarantee).
+Omit the inline `theme` prop so it does not override the stylesheet. No color utilities enter the browser bundle.
+The styles require modern CSS, including `light-dark()`, `color-mix()`, and `linear()`.

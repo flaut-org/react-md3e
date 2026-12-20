@@ -67,7 +67,7 @@ default CSS, motion duration or client directive is added by this API.
 
 ## MUI references and adaptations
 
-Reviewed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI SpeedDialAction API, Material UI 9.6.0](https://mui.com/material-ui/api/speed-dial-action/):
   `fab` maps to the actual menu action here. Tooltip/static-tooltip parts have no matching node in
@@ -90,21 +90,6 @@ Reviewed 2026-12-03:
 - [FAB family design sources](../components/fab.md), [MenuItem contract](menu-item.md) and
   [WAI-ARIA menu guidance](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) retain the actual
   MD3 styling and web-interaction requirements. Fresh Figma parity is not claimed.
-
-## Verification scope
-
-Focused source types and composition/SSR checks are colocated with this item. They verify static
-RSC-compatible configuration, callback state/counts, alias conflicts/precedence, ref cleanup,
-parent key/index preservation, marker/class routing and own navigation/cancellation forwarding.
-The SSR harness uses existing compiled class constants and does not establish fresh CSS extraction.
-Parent FabMenu's focused types and six source regressions are rerun after this migration. Evidence
-and the dated pre-test inventory live under
-`test-results/ui-review/all-slots-2026-12-02/fab-menu-item/`.
-
-Actual mounted role/name behavior, keyboard/pointer/focus/ref lifecycles, responsive/RTL geometry,
-normal/reduced intermediate motion, images, production CSS/RSC/hydration and independent QA remain
-UNVERIFIED in this implementation task; parent integration owns those checks. No baseline images
-are updated or approved.
 
 <!-- customization-contract:start -->
 

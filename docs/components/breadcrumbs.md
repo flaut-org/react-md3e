@@ -1,9 +1,8 @@
 # Breadcrumbs
 
-Breadcrumbs is a server-compatible native navigation landmark and ordered hierarchy. Use the
-library's actual Button components for ancestor navigation and actions. They have Material3
-button shapes, state layers and ripple without text underlines. A Button with href navigates;
-without href it is a native type=button for application actions. The current page may be static text.
+`Breadcrumbs` renders a navigation landmark with an ordered list of page ancestors.
+Use [Button](button.md) with `href` for destinations and without `href` for actions.
+The current page can be static text.
 
 ```tsx
 import { Breadcrumbs, Button } from '@flaut-travel/react-md3e';
@@ -19,55 +18,41 @@ import { Breadcrumbs, Button } from '@flaut-travel/react-md3e';
 </Breadcrumbs>;
 ```
 
-For an application-owned action, place onClick in Button's slotProps.root from a client consumer.
-Button defaults type to button, so an ancestor action does not accidentally submit a surrounding form.
-Button's href prop selects native anchor navigation, retaining Enter, modified/middle clicks,
-context menus and target/rel. Disabled href controls lose their destination and cannot navigate;
-disabled action buttons retain native disabled behavior. See [Button](button.md) for its complete
-interaction contract and source provenance. Breadcrumbs does not implement a second press/routing engine.
+For an action, add `onClick` to the Button's `slotProps.root` in a Client Component.
+Buttons default to `type="button"` and do not submit a surrounding form.
+With `href`, a Button renders an anchor and supports Enter, modified clicks, middle clicks,
+context menus, `target`, and `rel`. Disabling the link removes its destination.
+Disabling an action button uses native button behavior.
 
 ## API and composition
 
-| Prop              | Default             | Meaning                                                                       |
-| ----------------- | ------------------- | ----------------------------------------------------------------------------- |
-| children          | —                   | Button ancestors/actions followed by static or explicitly linked current page |
-| separator         | directional chevron | Decorative content; null omits separators                                     |
-| wrap              | true                | Wrap item groups and long button labels; false keeps a locally scrollable row |
-| slots / slotProps | —                   | root (nav), list (ol), item (li), separator (span)                            |
+Pass native attributes, events, and the ref through `slotProps.root`. The landmark defaults to
+the name `Breadcrumb`. Use `aria-label` to localize it or `aria-labelledby` to refer to visible text.
+Callbacks for `item` and `separator` also receive `index` and `last`.
+Use the Button's own `slotProps.root` for attributes on a control.
 
-Native root attributes, localized aria-label/aria-labelledby, className, style and ref belong in
-slotProps.root. The default name is Breadcrumb unless labelledby supplies the name; undefined
-optional name props retain that default. item/separator callbacks additionally receive index and
-last. Native props and event callbacks for a control belong to its Button slotProps.root.
-
-Fragments/arrays flatten in source order; null/boolean/whitespace-only children create no levels.
-An empty trail renders no landmark. Each separator is inert and aria-hidden inside its following li,
-so it cannot become a keyboard stop or an orphan at a line end. Icon-only Button children need an
-accessible name; use Button startIcon/endIcon for decorative icons. Current-page aria-current is
-consumer-owned; Breadcrumbs never coerces or disables arbitrary children or invents route state.
+Fragments and arrays flatten in source order. Null, boolean, and whitespace-only children add no
+levels. An empty trail renders no landmark. Each separator is inert and hidden from assistive
+technology. It stays with the following `li` when the trail wraps. Set `separator={null}` to omit
+separators. Give icon-only buttons an accessible name. Use `startIcon` or `endIcon` for decorative
+icons. Set `aria-current="page"` yourself. Breadcrumbs does not infer the current route.
 
 ## Appearance and layout
 
-Use Button variant=text, size=small, shape=round (the last two are Button defaults). Small controls
-are40px high with48px vertical touch targets,16px inline padding and labelLarge typography. Root
-reserves48px per item to contain the expanded hit area. Button owns color, typography, focus,
-hover/press layers, ripple, disabled states and motion. No state adds an underline. Other Button
-variants remain ordinary consumer composition choices. Breadcrumbs keeps its default static labels
-at labelLarge and separates them with onSurfaceVariant chevrons; the final static label uses onSurface.
+Use `variant="text"` on each Button for text without an underline. The default small, round Button
+is 40px high with a 48px vertical target, 16px inline padding, and `labelLarge` typography.
+Each item reserves at least 48px of height. Button controls its own colors, typography, focus,
+ripple, hover, press, disabled states, and motion. Static labels use `labelLarge`. The chevron
+uses `onSurfaceVariant`. The last static label uses `onSurface`.
 
-Wrapped button labels may grow the control beyond its minimum height. Their accessible text and
-content remain complete, including long unbroken words. With wrap=false, labels stay on one line
-inside a native horizontal scroller; no ancestor is removed. Physical list padding reserves6px
-for the focus outline;50% inline scroll padding gives native keyboard reveal a centred viewing
-region. Increase physical padding if custom Button focus width/offset needs more room.
-Logical layout and the bidi-mirrored chevron support RTL, independently of the document language.
-Custom separators retain their supplied orientation.
+Labels wrap by default, including long unbroken words. Set `wrap={false}` to keep all levels on a
+single horizontally scrollable line. The list reserves 6px of padding for the focus outline and
+50% inline scroll padding to center keyboard focus. Increase the padding for a wider focus outline
+or offset. The default chevron mirrors in RTL. Custom separators keep their orientation.
 
-Button owns the client boundary required by Base UI/ripple; styling adds no client wrapper to
-Breadcrumbs. Server-created Button JSX can pass through the Root unchanged, including deferred
-and streamed children. The root/subpath entries automatically load precompiled CSS, including the
-explicit Button/ripple CSS composition dependency. /breadcrumbs/styles.css remains available;
-styles.css is the optional aggregate. No runtime style insertion or mandatory client theme context.
+Breadcrumbs renders on the server and accepts deferred or streamed children. Only Button needs
+hydration for interaction. The root and subpath imports load the compiled styles for Breadcrumbs,
+Button, and ripple. Use `/breadcrumbs/styles.css` for explicit loading or `/styles.css` for all styles.
 
 ## Customization and provenance
 
@@ -77,17 +62,14 @@ Use ordinary classes on Button slotProps.root for local overrides. Breadcrumbs n
 public Button token defaults. Stable classes attach to root/list/li/separator parts; see the
 [slot contract](../slots/breadcrumbs.md) for exact keys and fallback scope.
 
-This web adaptation follows the explicit user request for button presentation with href navigation.
-Google has no native Breadcrumbs component. Conceptual hierarchy/separators/icons are informed by
+Material 3 has no native Breadcrumbs component. Conceptual hierarchy/separators/icons are informed by
 [M3E Breadcrumb](https://matraic.github.io/m3e/components/breadcrumb.html); native nav/list/current
 semantics follow [WAI APG](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/). Familiar children
 and separator composition follows [MUI Breadcrumbs](https://mui.com/material-ui/react-breadcrumbs/).
-Button's existing guide records official Material3/Base UI/versioned source provenance. No external
+See [Button sources](button.md#source-provenance) for Material 3 and Base UI references. No external
 implementation was copied for Breadcrumbs; no Figma or pixel parity is claimed.
 
-Original and superseded inventories remain in test-results/ui-review. The current pre-test
-inventory is breadcrumbs-buttons-implementation-2026-12-06; independent review uses a separate
-breadcrumbs-buttons-2026-12-06 directory. No visual baselines are created or approved.
+The 2026-12-06 implementation and independent reviews did not create or approve visual baselines.
 
 <!-- customization-contract:start -->
 
@@ -104,27 +86,27 @@ Export: `breadcrumbsClasses`. [Authoritative slot and class contract](../slots/b
 | Key                | Stable class                        | Target, state or fallback                                             |
 | ------------------ | ----------------------------------- | --------------------------------------------------------------------- |
 | `root`             | `md3e-Breadcrumbs-root`             | Native navigation root                                                |
-| `list`             | `md3e-Breadcrumbs-list`             | Ordered list and local horizontal scroll container                    |
-| `item`             | `md3e-Breadcrumbs-item`             | Destination li and its preceding separator; reserves48px touch height |
-| `lastItem`         | `md3e-Breadcrumbs-lastItem`         | Final li's static/inheriting text color; no generated ARIA state      |
+| `list`             | `md3e-Breadcrumbs-list`             | Ordered list. Scrolls horizontally when `wrap` is false.              |
+| `item`             | `md3e-Breadcrumbs-item`             | Destination `li` and its preceding separator. Minimum height is 48px. |
+| `lastItem`         | `md3e-Breadcrumbs-lastItem`         | Final `li` for inherited text color. Does not set `aria-current`.     |
 | `separator`        | `md3e-Breadcrumbs-separator`        | Decorative span preceding every level after the first                 |
 | `defaultSeparator` | `md3e-Breadcrumbs-defaultSeparator` | Span with built-in bidi-mirrored chevron                              |
-| `noWrap`           | `md3e-Breadcrumbs-noWrap`           | Root when wrap=false                                                  |
+| `noWrap`           | `md3e-Breadcrumbs-noWrap`           | Root when `wrap` is false                                             |
 
 Export: `breadcrumbsTokens`.
 
-| Key              | CSS custom property                     | Target, state or fallback                                            |
-| ---------------- | --------------------------------------- | -------------------------------------------------------------------- |
-| `color`          | `--md-comp-breadcrumbs-color`           | Static/inheriting root text: onSurfaceVariant; Button owns its color |
-| `currentColor`   | `--md-comp-breadcrumbs-current-color`   | Last static/inheriting label: general color, then onSurface          |
-| `fontFamily`     | `--md-comp-breadcrumbs-font-family`     | Root static/inheriting text: labelLarge font; Button owns its font   |
-| `fontSize`       | `--md-comp-breadcrumbs-font-size`       | Root static/inheriting text: labelLarge size                         |
-| `lineHeight`     | `--md-comp-breadcrumbs-line-height`     | Root static/inheriting text: labelLarge line height                  |
-| `fontWeight`     | `--md-comp-breadcrumbs-font-weight`     | Root static/inheriting text: labelLarge weight                       |
-| `letterSpacing`  | `--md-comp-breadcrumbs-letter-spacing`  | Root static/inheriting text: labelLarge tracking                     |
-| `gap`            | `--md-comp-breadcrumbs-gap`             | 8px between item groups and separator/following control              |
-| `rowGap`         | `--md-comp-breadcrumbs-row-gap`         | 4px between wrapped rows                                             |
-| `separatorColor` | `--md-comp-breadcrumbs-separator-color` | General color, then onSurfaceVariant                                 |
-| `separatorSize`  | `--md-comp-breadcrumbs-separator-size`  | 18px default chevron box/glyph; custom content intrinsic size        |
+| Key              | CSS custom property                     | Target, state or fallback                                     |
+| ---------------- | --------------------------------------- | ------------------------------------------------------------- |
+| `color`          | `--md-comp-breadcrumbs-color`           | Inherited root text: onSurfaceVariant; Button owns its color  |
+| `currentColor`   | `--md-comp-breadcrumbs-current-color`   | Last label: general color, then onSurface                     |
+| `fontFamily`     | `--md-comp-breadcrumbs-font-family`     | Root inherited text: labelLarge font; Button owns its font    |
+| `fontSize`       | `--md-comp-breadcrumbs-font-size`       | Root inherited text: labelLarge size                          |
+| `lineHeight`     | `--md-comp-breadcrumbs-line-height`     | Root inherited text: labelLarge line height                   |
+| `fontWeight`     | `--md-comp-breadcrumbs-font-weight`     | Root inherited text: labelLarge weight                        |
+| `letterSpacing`  | `--md-comp-breadcrumbs-letter-spacing`  | Root inherited text: labelLarge tracking                      |
+| `gap`            | `--md-comp-breadcrumbs-gap`             | 8px between item groups and separator/following control       |
+| `rowGap`         | `--md-comp-breadcrumbs-row-gap`         | 4px between wrapped rows                                      |
+| `separatorColor` | `--md-comp-breadcrumbs-separator-color` | General color, then onSurfaceVariant                          |
+| `separatorSize`  | `--md-comp-breadcrumbs-separator-size`  | 18px default chevron box/glyph; custom content intrinsic size |
 
 <!-- customization-contract:end -->

@@ -1,15 +1,13 @@
-# Internal
+# Internal helpers
 
-Private composition and interaction helpers belong here when needed by implemented components. Do
-not export them from the package without a deliberate public API decision. Keep pure/server-safe
-helpers independent of browser hooks and client-only primitives.
+Keep these modules out of public exports. Separate pure helpers from browser hooks so server components
+can import them without adding a client boundary.
 
-`slots/` owns shared slot types and server-safe prop composition for component implementations.
-The public component catalog uses this contract; see [the slot contract](slots/README.md).
+- [Slots](slots/README.md) define native prop types, merge props and refs, and adapt composed elements.
+- [Hooks](hooks/README.md) handle React state, browser subscriptions, and interaction.
+- [Breakpoints](breakpoints.ts) define default widths for both theme generation and picker capability queries.
+  Pickers can read the defaults without importing the generator.
+- [Indicators](indicators/) share range logic between LoadingIndicator and ProgressIndicator.
+- [Ripple](ripple/) and [selection controls](selection-control/) keep shared styles separate from hooks.
 
-`breakpoints.ts` owns the default application layout scale shared by theme generation and picker
-capability queries. It has no runtime dependency on the theme generator.
-
-React hooks live in `hooks/` with kebab-case `*.hook.ts` filenames, such as
-`hooks/use-ripple.hook.ts`. Hook function names use React conventions (`useRipple`). Component-specific
-extracted styles remain in their own directories, such as `ripple/ripple.styles.ts`.
+For shared React components, follow the [component ownership rules](../../../../docs/component-structure.md).

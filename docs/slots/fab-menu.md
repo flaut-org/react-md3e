@@ -1,14 +1,5 @@
 # FabMenu slots
 
-Reviewed 2026-12-03 against the official [MUI SpeedDial API](https://mui.com/material-ui/api/speed-dial/),
-[SpeedDialIcon API](https://mui.com/material-ui/api/speed-dial-icon/),
-[Fab API](https://mui.com/material-ui/api/fab/), [Menu API](https://mui.com/material-ui/api/menu/)
-and [structure guide](https://mui.com/material-ui/customization/overriding-component-structure/),
-reporting Material UI9.6.0. SpeedDial supplies the closest floating-action composition; Menu supplies
-this library's actual web interaction pattern. The API-linked
-[SpeedDial implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/SpeedDial/SpeedDial.js)
-was inaccessible, so exact source inspection remains UNVERIFIED. No MUI source was copied.
-
 | Slot                   | Default / actual target                                                       |
 | ---------------------- | ----------------------------------------------------------------------------- |
 | root                   | Existing outer div reserving the original FAB square                          |
@@ -59,7 +50,7 @@ callback per FabMenu render: children/icon/label, closeLabel (Close menu), color
 open=false. State does not mirror hover, focus or continuous animation progress and never becomes
 native attributes. Existing nested Menu callbacks still receive MenuOwnerState, not FabMenuOwnerState.
 
-Classes/styles combine and handlers compose consumer-first. Native refs retain both React19
+Classes/styles combine and handlers compose consumer-first. Native refs retain both React 19
 cleanups. New fab props take precedence over legacy fabProps, including disableRipple; native type,
 disabled, accessible labels, toggle relationships and non-toggle semantics remain owned. A configured
 fab.id is registered with Menu before its trigger association is created. New slotProps.fab.id wins;
@@ -88,18 +79,22 @@ rules. FabMenu remains a client entry for actual open state; styling adds no pro
 or runtime rule generation. [The family design contract](../components/fab.md) retains MD3 sources,
 default geometry, motion/RTL policy and documented web adaptations.
 
-Focused source types and SSR/composition checks are recorded under
-`test-results/ui-review/all-slots-2026-12-02/fab-menu/` with the dated pre-test inventory. SSR checks
-use existing compiled class constants and do not verify fresh CSS extraction. Popup presence,
-actual input/focus/ref lifecycles, forms/touch, normal/reduced intermediate geometry, production
-RSC/hydration, browser images, independent QA, Figma parity and unexecuted engines remain UNVERIFIED
-in this component task; the parent coordinates final integration.
+## Sources and adaptations
+
+The 2026-12-03 review covered the official [MUI SpeedDial API](https://mui.com/material-ui/api/speed-dial/),
+[SpeedDialIcon API](https://mui.com/material-ui/api/speed-dial-icon/),
+[Fab API](https://mui.com/material-ui/api/fab/), [Menu API](https://mui.com/material-ui/api/menu/)
+and [structure guide](https://mui.com/material-ui/customization/overriding-component-structure/),
+reporting Material UI v9.6.0. SpeedDial supplies the closest floating-action composition; Menu supplies
+this library's actual web interaction pattern. The API-linked
+[SpeedDial implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/SpeedDial/SpeedDial.js)
+was inaccessible, so exact source inspection remains UNVERIFIED. No MUI source was copied.
 
 <!-- customization-contract:start -->
 
 ## CSS customization
 
-Contract extended before CSS changes, 2026-12-05. The [customization contract](../customization.md)
+The [customization contract](../customization.md)
 defines the `md3e` layer, ordinary application-class priority and physical inheritance. Import
 `fabMenuClasses` / `FabMenuClassKey` and `fabMenuTokens` / `FabMenuTokenKey` from `/fab-menu`
 or the package root. Stable class values are `md3e-FabMenu-<key>`.
@@ -152,5 +147,5 @@ Tokens inherit through real DOM only. Toggle/root controls can be placed on root
 For portaled actionsGap/actionsFilter or item/Menu controls, use the native popup aliases or a shared
 theme/container ancestor; a trigger-root-local token is not copied to the portal. Consumer classes
 may override presentation with one ordinary class; keep broad resets in a lower `reset` layer.
-Default geometry, build-time 2–6 item stagger, RTL, reduced motion and forced colors remain intact.
+Default geometry, build-time stagger for two to six items, RTL, reduced motion and forced colors remain intact.
 <!-- customization-contract:end -->

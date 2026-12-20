@@ -1,18 +1,5 @@
 # PopoverClose slots
 
-Read 2026-12-03: the official [MUI Button API](https://mui.com/material-ui/api/button/),
-[MUI Popover API](https://mui.com/material-ui/api/popover/) and
-[structural slot guide](https://mui.com/material-ui/customization/overriding-component-structure/),
-reporting Material UI v9.6.0, plus [Base UI Popover Close](https://base-ui.com/react/components/popover#close)
-and installed Base UI 1.9.0 Close/useButton source. These MUI references list no separate
-PopoverClose component. This is the library's existing Button-based close composition, using
-Button's anatomy and MUI's general slot convention.
-
-The API-linked [v9.6.0 Button implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Button/Button.js)
-and [Popover implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Popover/Popover.js)
-were inaccessible through the documentation tool; inspection of those exact sources is UNVERIFIED.
-No MUI source was copied, and no MUI runtime/type dependency is added.
-
 | Slot             | Default            | Purpose                                                                   |
 | ---------------- | ------------------ | ------------------------------------------------------------------------- |
 | root             | button; a for href | Actual native close control, composed with Base UI Close and Button       |
@@ -66,13 +53,20 @@ transition slot, MUI classes/sx/theme registry, loadingPosition variants, MD2 co
 popup behavior is introduced. See [Button slots](button.md) and [Popover slots](popover.md) for the
 anatomy differences and supported parent slots.
 
-Focused source types and five SSR/adapter tests cover slot forwarding, exact callback counts,
-owned contents, unavailable/link/form semantics, consumer-first default-prevention and ref cleanup.
-Source SSR uses class stubs and establishes no CSS extraction or visual/motion claim. Actual browser
-activation, focus restoration, controlled parent behavior, normal/reduced intermediate motion,
-production hydration/RSC, CSS loading, accessibility scans, images and independent QA remain
-UNVERIFIED for parent integration. The dated invariant inventory and executed evidence are under
-`test-results/ui-review/all-slots-2026-12-02/popover-close/`.
+## Sources and adaptations
+
+The 2026-12-03 review covered the official [MUI Button API](https://mui.com/material-ui/api/button/),
+[MUI Popover API](https://mui.com/material-ui/api/popover/) and
+[structural slot guide](https://mui.com/material-ui/customization/overriding-component-structure/),
+reporting Material UI v9.6.0, plus [Base UI Popover Close](https://base-ui.com/react/components/popover#close)
+and Base UI 1.9.0 Close/useButton source. These MUI references list no separate
+PopoverClose component. This is the library's existing Button-based close composition, using
+Button's anatomy and MUI's general slot convention.
+
+The API-linked [v9.6.0 Button implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Button/Button.js)
+and [Popover implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Popover/Popover.js)
+were inaccessible during the review; inspection of those exact sources is UNVERIFIED.
+No MUI source was copied, and no MUI runtime/type dependency is added.
 
 <!-- customization-contract:start -->
 

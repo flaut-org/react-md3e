@@ -1,4 +1,4 @@
-# Dialog CI sampling — 2026-12-17
+# Dialog CI sampling, 2026-12-17
 
 ## Initial inventory v1 (before local browser execution)
 
@@ -29,22 +29,25 @@ paused animation, deleted frame or increased threshold is permitted.
 - [PR #191](https://github.com/flaut-org/react-md3e/pull/191) added this test and closed-backdrop CSS;
   [#189](https://github.com/flaut-org/react-md3e/pull/189) added nested scrims/focus protection.
   [#190](https://github.com/flaut-org/react-md3e/pull/190) changed ProgressIndicator, not Dialog or recorder.
-- Artifact `17158364867`, failing `exit-reopen.json`: 57 frames. The only >100ms gap is
-  1092.7 → 1272.6ms (179.9ms), frames 0→1, both paper opacity 1, identity transform,
-  no running animations. Animation first appears at frame 7 (1367.4ms); exit/reentry is sampled.
-  The trace places Cancel after recorder setup. The original cadence assertion correctly rejects
-  the entire recording; it does not demonstrate a Dialog motion defect. Root scheduler cause is
-  unconfirmed. Fix the recording boundary prospectively, never trim this failed evidence.
+- Artifact `17158364867` contained 57 frames in `exit-reopen.json`. The only interval above
+  100 ms was between frames 0 and 1. It lasted 179.9 ms, from 1092.7 ms to 1272.6 ms.
+  Both frames showed opacity 1, the identity transform, and no running animations.
+  Animation first appeared at frame 7, at 1367.4 ms. The recording included both exit and reentry.
+
+The trace placed **Cancel** after recorder setup. The cadence assertion correctly rejected the
+recording, but it did not establish a Dialog defect. The scheduling cause remained unconfirmed.
+The correction starts new recordings at the initiating input. It does not trim the failed recording.
 
 ## Verification
 
 - PASS: pinned Node 26.13.1, `npm ci`, package build, production Next/Turbopack and Storybook builds.
 - PASS: scoped ESLint, tooling TypeScript, changed-file Prettier, `git diff --check`,
   `npm run check:ui-contract` (164 requirements and eight validator tests).
-- PASS: `npm exec -- playwright test --config test-results/dialog-ci.config.ts`:
-  28 Chromium tests, one worker, zero retries: all 24 Dialog cases plus four recorder controls.
-  Both schemes and both close inputs pass unchanged containment/edge/cadence/intermediate-opacity
-  checks. Existing retained, nested, veto, RTL/reduced-motion, accessibility and streaming cases pass.
+- PASS: The local command `npm exec -- playwright test --config test-results/dialog-ci.config.ts`
+  used a temporary configuration outside the checkout's tracked files. All 24 Dialog tests and
+  four recorder controls passed with one Chromium worker and zero retries. Both schemes and both
+  close inputs passed the unchanged containment, edge, cadence, and intermediate-opacity checks.
+  The run included retention, nesting, veto, RTL, reduced motion, accessibility, and streaming.
 - PASS (harness boundary only): real pointer and key input retain pre-handler x=0 and post-handler
   x=100 after a 150ms idle task. A 150ms post-input block still reports sampling inadequate;
   stopping before input returns no evidence. No recorded frames are filtered.

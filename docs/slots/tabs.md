@@ -42,7 +42,7 @@ Owned children and raw HTML cannot be replaced through slot props.
 The existing client boundary remains necessary for Base UI interaction and inherited direction.
 CSS stays extracted and no provider or runtime styling engine is added. Respect React serialization:
 callbacks, events and refs belong in consumer client code; native tag strings are suitable across
-RSC boundaries. Production RSC/hydration validation is part of parent integration.
+RSC boundaries.
 
 ## Material UI comparison and sources
 
@@ -52,7 +52,7 @@ Reviewed 2026-12-03 against:
 - [MUI v9.6.0 Tabs implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Tabs/Tabs.js),
   inspected root/scroller/list/indicator useSlot calls and ownership. No implementation copied.
 - [MUI component structure guide](https://mui.com/material-ui/customization/overriding-component-structure/).
-- [Base UI Tabs](https://base-ui.com/react/components/tabs), installed 1.9.0 Root state/types/render helper.
+- [Base UI Tabs](https://base-ui.com/react/components/tabs), version 1.9.0 Root state/types/render helper.
 
 `root` matches MUI's semantic name. This library composes a public TabList separately, so list,
 indicator and scrolling anatomy belong to that component rather than inert slots on Tabs. MUI's
@@ -62,16 +62,6 @@ classes/sx and theme overrides are not added. Native top-level prop forwarding i
 removed throughout this package. The existing onChange callback keeps the native Event/boolean-veto
 contract; MUI uses a React synthetic event. Existing design dimensions, motion sources, adaptations
 and Figma limits remain in [the Tabs design document](../components/tabs.md).
-
-## Verification boundaries
-
-Dated discovery and source verification are under
-`test-results/ui-review/all-slots-2026-12-02/tabs/`. Colocated tests check public type exclusions,
-configuration, SSR composition, controlled null/initial selection, registered roots and native
-handler/ref forwarding to the primitive. The source SSR harness uses existing class strings, not
-new CSS extraction. Base UI omits merged DOM refs during server rendering, so actual attachment,
-cleanup, keyboard/focus, geometry, normal/reduced intermediate motion, viewed images, compiled CSS,
-production RSC/hydration and independent QA remain UNVERIFIED pending parent integration.
 
 <!-- customization-contract:start -->
 
@@ -124,9 +114,7 @@ TabList, Tab and TabPanel retain their separately documented native slots and vi
 </Tabs>
 ```
 
-Browser/primitive-owned state remains a native/ARIA/CSS input, not a new parent state class. Normal
-application classes override layered library rules without hash knowledge or selector repetition.
-Forced colors intentionally retains system selection/divider colors; reduced-motion behavior and
-the existing client/RSC boundaries are unchanged. Fresh emitted CSS/browser/independent QA evidence
-is owned by parent integration; scoped source checks do not establish those claims.
+Base UI and the browser provide state through native and ARIA attributes.
+Application classes override the library without repeated selectors.
+Forced colors use system selection and divider colors.
 <!-- customization-contract:end -->

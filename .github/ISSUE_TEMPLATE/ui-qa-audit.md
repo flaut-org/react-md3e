@@ -1,92 +1,92 @@
 ---
 name: UI QA audit finding
-about: Evidence-backed component defects, investigations, and improvement proposals
+about: Report a component defect, investigate an observation, or propose an improvement
 title: '[Component] '
 labels: 'status: needs triage'
 assignees: ''
 ---
 
 <!--
-Use English. One independently actionable problem per issue; search existing issues first.
-Use existing type/area/component/priority/status labels and the appropriate milestone.
-Never present an unconfirmed observation as a demonstrated defect.
+Search existing issues first. Write in English and report one actionable problem per issue.
+Use existing labels for type, area, component, priority, and status. Select the appropriate milestone.
 
-Required for all categories: Component, Category, Severity / Priority, Description,
-Environment (or applicable platform), Specification reference/rationale, Suggested solution,
-Acceptance criteria, and Regression testing recommendations.
+For every issue, identify the component, category, severity, priority, and environment.
+Describe the problem, cite a requirement or rationale, and suggest a solution.
+Include acceptance criteria and regression checks.
 
-Confirmed defects additionally require Steps to reproduce (or a captured transient), Expected
-behavior, Actual behavior, and evidence adequate to demonstrate the violation. Visual/motion
-findings require viewable GitHub-hosted images/frames, with raw recordings when useful.
-For proposals, missing features and nice-to-haves, reproduction/current behavior may be replaced
-by a concrete use case and API gap; explicitly mark inapplicable fields with a reason.
-For investigations, identify what is known, competing explanations, unresolved criteria, and
-the next discriminating check. Root cause is optional; write "Unknown" unless established.
-Do not use local paths, temporary artifact URLs or third-party public image hosting.
+For a confirmed defect, give steps to reproduce it or evidence of a captured transient.
+Include the expected and actual behavior and evidence of the violation.
+For a proposal, missing feature, or nice-to-have, a use case and API gap can replace reproduction
+steps and current behavior. Explain why any field does not apply.
+For an investigation, separate facts from competing explanations. Identify the unresolved
+criteria and the next check that could distinguish the explanations. Do not claim a defect
+until the evidence demonstrates a violation.
 -->
 
 ## Component
 
-<!-- Public component(s), affected variants/parts, audited commit. -->
+<!-- Name the public components, affected variants and parts, and audited commit. -->
 
 ## Category
 
-<!-- Bug | Visual defect | Specification deviation | Accessibility | API inconsistency |
-Performance | Improvement | Missing feature | Nice-to-have | Investigation. Include confidence. -->
+<!-- Choose Bug, Visual defect, Specification deviation, Accessibility, API inconsistency,
+Performance, Improvement, Missing feature, Nice-to-have, or Investigation. State your confidence. -->
 
 ## Severity / Priority
 
-<!-- Critical / High / Medium / Low; P0 / P1 / P2 / P3. Explain user impact. -->
+<!-- Choose Critical, High, Medium, or Low and P0, P1, P2, or P3. Explain the impact on users. -->
 
 ## Description
 
-<!-- Concrete problem/use case; separate observations from inferences. Link invariant IDs. -->
+<!-- Describe the problem or use case. Separate observations from inferences. Link invariant IDs. -->
 
 ## Steps to reproduce
 
-<!-- Defects: numbered, executable reproduction and fixture/code. Proposals: use case or N/A reason. -->
+<!-- Number the steps and include a runnable fixture or code. For proposals, describe the use case. -->
 
 ## Expected behavior
 
-<!-- Source-supported requirement or justified UI rationale, including permitted exceptions. -->
+<!-- Cite the requirement or explain the UI rationale. Include any allowed exceptions. -->
 
 ## Actual behavior
 
-<!-- Observed result and scope; proposals may state the demonstrated missing capability. -->
+<!-- Describe what you observed and under which conditions. For proposals, identify the missing capability. -->
 
 ## Screenshots / visual evidence
 
-<!-- Inline Markdown images with descriptive alt text; durable GitHub URLs. Link raw evidence,
-scripts and recordings where helpful. State which images/frames were actually inspected.
-Nonvisual proposals may explain why screenshots do not add evidence. -->
+<!-- For visual and motion findings, embed the inspected images or frames with descriptive alt text.
+Use durable GitHub URLs, not local paths, temporary links, or third-party image hosts.
+Identify the frames you inspected. Link raw recordings, scripts, and other evidence where useful.
+For nonvisual proposals, explain why images would not add evidence. -->
 
 ## Environment
 
-<!-- OS, browser/engine/version, viewport, theme, direction, motion/input mode, package/commit;
-identify emulation and untested platforms rather than claiming support. -->
+<!-- List the OS, browser, engine, versions, viewport, theme, direction, motion setting, input,
+and package version or commit. Identify emulated input and untested platforms. -->
 
 ## Specification reference
 
-<!-- Exact accessible official sources/revisions and public contract; explain web adaptations,
-derived requirements and unavailable references. Full Figma parity is not implied. -->
+<!-- Link the official sources and revisions you could access and the public contract.
+Explain web adaptations and derived requirements. Identify unavailable references.
+Do not infer full Figma parity. -->
 
 ## Root cause
 
-<!-- Optional established cause and source location; otherwise Unknown. -->
+<!-- If you verified the cause, identify the source location. Otherwise write "Unknown". -->
 
 ## Suggested solution
 
-<!-- Actionable direction; investigations should identify the next discriminating check. -->
+<!-- Suggest a concrete change. For investigations, describe the next check and what it could rule out. -->
 
 ## Acceptance criteria
 
-<!-- Checkable outcomes, including any evidence needed to resolve an investigation. -->
+<!-- List testable outcomes and the evidence needed to resolve an investigation. -->
 
 - [ ]
 
 ## Regression testing recommendations
 
-<!-- Reproduction contract, interaction/state/motion/browser matrix and invariant IDs. Do not
-weaken assertions, auto-approve baselines, or claim unexecuted checks as PASS. -->
+<!-- Specify the interactions, states, motion settings, browsers, and invariant IDs to check.
+Do not weaken assertions, approve baselines automatically, or mark unexecuted checks as PASS. -->
 
 -

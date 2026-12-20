@@ -1,12 +1,10 @@
 # Dialog
 
-Native DOM props now belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/dialog.md) for the current
-own-prop contract, native routing, replacement parts and documented adaptations.
+`Dialog` displays a controlled modal. Compose it with `DialogTitle`, `DialogContent`,
+`DialogContentText`, and `DialogActions`. Base UI Dialog handles focus and dismissal.
+Compiled styles inherit the nearest theme without React context.
 
-A controlled MD3 modal built on Base UI Dialog. Compose the familiar DialogTitle, DialogContent,
-DialogContentText, and DialogActions parts. The modal owns focus and dismissal behavior; its CSS is
-compiled at build time and inherits ThemeProvider tokens without client theme context.
+Use `slotProps.paper` for native panel attributes. See [Dialog slots](../slots/dialog.md) for the portal and backdrop.
 
 ```tsx
 'use client';
@@ -61,25 +59,26 @@ export function SaveCollection() {
 }
 ```
 
-All five components and their types are also available from `@flaut-travel/react-md3e/dialog`. Import
-the stylesheet once at the application root. Dialog uses consumer-provided action buttons rather
-than adding English text or an implicit close control.
+The `@flaut-travel/react-md3e/dialog` entry also exports all five components and their types.
+Component imports load the compiled styles automatically. Supply the action buttons, including
+a localized way to dismiss the dialog.
 
 ## API
 
-| Dialog prop                                                  | Contract                                                                                                        |
-| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `open`                                                       | Required controlled boolean                                                                                     |
-| `onClose(event, reason)`                                     | Request to close, with native Event and backdropClick / escapeKeyDown                                           |
-| `fullScreen`                                                 | Full viewport layout; default false; use for compact-screen tasks                                               |
-| `fullWidth`                                                  | Fill the available width up to the MD3 maximum; default false                                                   |
-| `scroll`                                                     | paper (default): content scrolls, title/actions remain pinned; body: portal viewport scrolls                    |
-| `keepMounted`                                                | Retain hidden DOM and form state after closing; default false                                                   |
-| `disableEscapeKeyDown`                                       | Suppress Escape close requests; default false                                                                   |
-| `initialFocus`, `finalFocus`                                 | Boolean or React ref to an HTMLElement; default Base UI focus behavior                                          |
-| `container`                                                  | Portal host HTMLElement or callback returning one; null selects the default scope                               |
-| `role`                                                       | alertdialog by default for basic prompts, dialog for full-screen tasks; explicitly choose dialog for rich forms |
-| `slotProps.paper` native attributes, events, class/style/ref | Apply to the popup surface                                                                                      |
+| Dialog prop                  | Contract                                                                                                         |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `open`                       | Required controlled boolean                                                                                      |
+| `onClose(event, reason)`     | Request to close, with native Event and backdropClick / escapeKeyDown                                            |
+| `fullScreen`                 | Full viewport layout; default false; use for compact-screen tasks                                                |
+| `fullWidth`                  | Stretch to the selected width cap. Defaults to `false`.                                                          |
+| `maxWidth`                   | [Width cap](#width-caps). Omit for 560px, choose a breakpoint, or set `false` to keep only the viewport gutters. |
+| `scroll`                     | paper (default): content scrolls, title/actions remain pinned; body: portal viewport scrolls                     |
+| `keepMounted`                | Retain hidden DOM and form state after closing; default false                                                    |
+| `disableEscapeKeyDown`       | Suppress Escape close requests; default false                                                                    |
+| `initialFocus`, `finalFocus` | Boolean or React ref to an HTMLElement; default Base UI focus behavior                                           |
+| `container`                  | Portal host HTMLElement or callback returning one; null selects the default scope                                |
+| `role`                       | alertdialog by default for basic prompts, dialog for full-screen tasks; explicitly choose dialog for rich forms  |
+| `slotProps.paper`            | Apply to the popup surface                                                                                       |
 
 `onClose` never changes `open` for the consumer. Ignore a request to veto it, or update application
 state to close. Explicit Cancel, Save, or close-icon actions update state themselves, as in MUI;
@@ -92,15 +91,15 @@ they do not synthesize a backdrop or Escape reason. The modal always has `aria-m
 | DialogContentText | Native p registered as the accessible description                                                                |
 | DialogActions     | Trailing actions, 8px gap; wrapped/stacked layouts place the confirming action visually above dismissive actions |
 
-Parts accept native DOM props, className/style, and React 19 refs through their `slotProps.root`. Render one DialogTitle and one
-short DialogContentText description per modal, or supply explicit aria-label / aria-labelledby /
-aria-describedby on Dialog. Use ordinary paragraphs and sections for additional or complex content
-so it is not announced as one long description. DialogTitle's icon is decorative, 24px, and uses
-secondary; with an icon the basic headline is centered.
+Pass native props and refs to each part through its `slotProps.root`. Render one `DialogTitle` and
+one short `DialogContentText` description. For custom content, set `aria-label` or `aria-labelledby`
+and, if needed, `aria-describedby` on `slotProps.paper`. Use ordinary paragraphs and sections for
+longer content so assistive technology does not announce it as one long description.
+The decorative 24px title icon uses `secondary` and centers the basic headline.
 
 Place dismissive actions before confirming actions in DOM order. Actions wrap onto reversed rows
-when space is insufficient; stacked forces that vertical layout for longer labels. There are no MUI maxWidth breakpoint aliases, transition components, runtime
-sx, non-modal mode, or gesture handling in this implementation.
+when space is limited. Set `stacked` to force vertical layout for long labels. Dialog does not
+support custom transition components, `sx`, nonmodal operation, or swipe gestures.
 
 ## Theme, portal, and server boundary
 
@@ -176,10 +175,10 @@ Read on 2026-11-15:
 - [AndroidX DialogTokens.kt at revision 89d9aa6a5b9fc6e4847002be42f3c6891b091c9e](https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/DialogTokens.kt),
   token version v0_210; ScrimTokens.kt v0_117 and AlertDialog.kt at the same revision. The current
   dialog token family retains its basic MD3 appearance; no new Expressive-only variant is invented.
-- [Base UI Dialog](https://base-ui.com/react/components/dialog) and installed version 1.9.0 source:
+- [Base UI Dialog](https://base-ui.com/react/components/dialog) and version 1.9.0 source:
   modal behavior, focus, portals, transition lifecycle, and nested dialog handling.
 
-Focus/nesting references additionally read on 2026-12-12:
+Focus and nesting references reviewed on 2026-12-12:
 
 - [ARIA modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/): return to the
   invoker, with removed-invoker and logical-workflow exceptions; contained modal keyboard focus.
@@ -201,14 +200,35 @@ content up to the selected cap; without it the dialog fits its content. `false` 
 while keeping the viewport gutters; `fullScreen` overrides every cap and gutter. All sizes remain
 bounded by the available viewport, even if custom breakpoint values are smaller than 280px.
 
+Set the width in the client component that controls the dialog:
+
 ```tsx
-<ThemeProvider theme={createTheme({ breakpoints: { md: 1040 } })}>
-  <Dialog open={open} onClose={close} maxWidth="md" fullWidth>
-    <DialogTitle>Choose language and currency</DialogTitle>
-    <DialogContent>{children}</DialogContent>
-  </Dialog>
-</ThemeProvider>
+'use client';
+
+import { useState } from 'react';
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@flaut-travel/react-md3e';
+
+export function LanguageDialog() {
+  const [isOpen, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button slotProps={{ root: { onClick: () => setOpen(true) } }}>Language settings</Button>
+      <Dialog open={isOpen} onClose={() => setOpen(false)} role="dialog" maxWidth="md" fullWidth>
+        <DialogTitle>Language settings</DialogTitle>
+        <DialogContent>Current language: English</DialogContent>
+        <DialogActions>
+          <Button variant="text" slotProps={{ root: { onClick: () => setOpen(false) } }}>
+            Close
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
+  );
+}
 ```
+
+To change the cap for this dialog to 1040px, set `breakpoints: { md: 1040 }` in the [server-created theme](../breakpoints.md#configure-a-theme).
 
 Defaults are xs=0, sm=600, md=900, lg=1200, xl=1536 CSS px. As in MUI, xs denotes the zero-width
 range, so Dialog uses `max(444px, var(--md-breakpoint-xs))` for that cap. Larger custom xs values are

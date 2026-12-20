@@ -1,10 +1,5 @@
 # ThemeProvider slots
 
-Reviewed 2026-12-03 against the official [MUI ThemeProvider API](https://mui.com/material-ui/customization/theming/#themeprovider),
-[MUI structural slot guidance](https://mui.com/material-ui/customization/overriding-component-structure/)
-and [MUI v9.6.0 ThemeProvider implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/styles/ThemeProvider.tsx).
-No MUI implementation source was copied.
-
 MUI ThemeProvider distributes a theme through React context and has no native root slot. This
 library's ThemeProvider is a CSS scope that renders a native element, so `root` is an explicit
 architecture adaptation of MUI's general slot pattern. It stays compatible with RSC and does not
@@ -62,11 +57,12 @@ MUI theme functions, context merging, `sx`, storage-based scheme controls and MU
 outside this API. Existing scope CSS, nested CSS inheritance and descendant motion retain their
 existing contract; this slot change does not claim Figma or DOM parity with MUI.
 
-Focused verification is recorded in
-`test-results/ui-review/all-slots-2026-12-02/theme-provider/`. Type and source runtime checks cover
-callbacks, forwarding, SSR and composition. Browser visual, hydration, automatic CSS extraction,
-independent QA and aggregate build checks require parent integration evidence and remain
-UNVERIFIED in this component task.
+## Sources and adaptations
+
+The 2026-12-03 review covered the official [MUI ThemeProvider API](https://mui.com/material-ui/customization/theming/#themeprovider),
+[MUI structural slot guidance](https://mui.com/material-ui/customization/overriding-component-structure/)
+and [MUI v9.6.0 ThemeProvider implementation](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/styles/ThemeProvider.tsx).
+No MUI implementation source was copied.
 
 <!-- customization-contract:start -->
 

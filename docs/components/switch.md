@@ -1,12 +1,10 @@
 # Switch
 
-Native DOM props now belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/switch.md) for the current
-own-prop contract, native routing, replacement parts and documented adaptations.
-
 Switch toggles an immediate, standalone setting. It composes Base UI Switch for checked state,
 keyboard activation, labels, native form participation and accessibility. Import it from the package
 root or `/switch`, with automatic CSS loading.
+
+Use `slotProps.root` for the visible control and `slotProps.input.id` for an external label. See [Switch slots](../slots/switch.md).
 
 ```tsx
 'use client';
@@ -38,34 +36,33 @@ options. The component does not own a label, supporting text or application side
 
 ## API
 
-| Prop                                                               | Contract                                                                            |
-| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| `checked` / `defaultChecked`                                       | Controlled or initial uncontrolled boolean state                                    |
-| `onChange(event, checked)`                                         | Native DOM Event and next boolean; event.preventDefault() vetoes the change         |
-| `disabled`                                                         | Prevent changes and keyboard focus; disabled Material colors                        |
-| `readOnly`                                                         | Prevent changes, retaining focus and the current appearance                         |
-| `required`, `name`, `value`, `form`                                | Native checkbox input validation, submission and external form association          |
-| `icon` / `checkedIcon`                                             | Optional decorative content inside the unselected/selected handle, sized to 16px    |
-| `disableRipple`                                                    | Suppress press ink while retaining state layers, handle feedback and keyboard focus |
-| `slotProps.root.ref` / `inputRef`                                  | Visible HTMLSpanElement / native HTMLInputElement                                   |
-| `slotProps.input.id`                                               | Applied to the native input for htmlFor label association                           |
-| slotProps.root native span attributes, events, className and style | Apply to the visible role=switch control                                            |
+| Prop                                | Contract                                                                            |
+| ----------------------------------- | ----------------------------------------------------------------------------------- |
+| `checked` / `defaultChecked`        | Controlled or initial uncontrolled boolean state                                    |
+| `onChange(event, checked)`          | Native DOM Event and next boolean; event.preventDefault() vetoes the change         |
+| `disabled`                          | Prevent changes and keyboard focus; disabled Material colors                        |
+| `readOnly`                          | Prevent changes, retaining focus and the current appearance                         |
+| `required`, `name`, `value`, `form` | Native checkbox input validation, submission and external form association          |
+| `icon` / `checkedIcon`              | Optional decorative content inside the unselected/selected handle, sized to 16px    |
+| `disableRipple`                     | Suppress press ink while retaining state layers, handle feedback and keyboard focus |
+| `slotProps.root.ref` / `inputRef`   | Visible HTMLSpanElement / native HTMLInputElement                                   |
+| `slotProps.input.id`                | Applied to the native input for htmlFor label association                           |
+| `slotProps.root`                    | Apply to the visible role=switch control                                            |
 
-Prop conventions follow Checkbox and familiar MUI names. onChange receives Base UI's native Event,
-not a fabricated React.ChangeEvent. Base UI event details and render primitives remain private.
-Material defines one track size; there are no MD2 size/color aliases, mixed state or error appearance.
-Use aria-invalid/aria-describedby to associate application validation feedback when necessary.
+Like [Checkbox](checkbox.md), `onChange` receives a native `Event`, not a `React.ChangeEvent`.
+Call `event.preventDefault()` to cancel the change. Base UI event details remain private.
+Material defines one track size. Switch has no MD2 size or color aliases, mixed state, or error
+appearance. Add `aria-invalid` and `aria-describedby` to `slotProps.root` for validation feedback.
 
-Use a wrapping label, htmlFor/id, aria-labelledby or aria-label. Base UI associates wrapping labels
-after hydration; supply an explicit aria-label or aria-labelledby if the switch needs its accessible
-name in server-only HTML. Icons are decorative and do not change that name. Prefer an unambiguous
-check/cross rather than text or an icon unrelated to the selected state. Supply only checkedIcon for
-the selected-icon configuration, or both props for icons in both states; neither is present by default.
+Wrap the switch in a `label` or match `htmlFor` to `slotProps.input.id`. Base UI resolves wrapping
+labels after hydration. To name the switch before hydration, set `aria-label` or `aria-labelledby`
+in `slotProps.root`. Icons are decorative. Supply `checkedIcon` for a checked-only icon or add
+`icon` for the unchecked state. Neither appears by default.
 
-Checked enabled inputs submit value (default `on`). Unchecked and disabled inputs are omitted;
-readOnly does not disable submission. required uses native checkbox validation. Application reset
-policy remains explicit: reset controlled state in the form's onReset, and remount uncontrolled
-controls if their initial values must be restored. There is no internal uncheckedValue or form library.
+A checked, enabled switch submits `value` (default `on`). Unchecked and disabled switches submit
+nothing. `readOnly` preserves submission, and `required` uses native checkbox validation.
+Reset controlled state in the form's `onReset`. To restore an uncontrolled switch to its initial
+state, remount it. There is no `uncheckedValue` prop.
 
 ## Material presentation and interactions
 
@@ -113,7 +110,7 @@ Read on 2026-11-19:
   at commit `009564af4f3f92df06e213711cb5327ceabc4e47`, for numeric measurements, state colors,
   optional icons and the fast spatial motion role. CSS, pointer handling and React code are independently
   authored; no AndroidX implementation is copied.
-- [Base UI Switch](https://base-ui.com/react/components/switch), installed 1.9.0 source and docs,
+- [Base UI Switch](https://base-ui.com/react/components/switch), version 1.9.0 source and docs,
   for labels, state, event cancellation and native input integration.
 - [MUI Switch API](https://mui.com/material-ui/api/switch/) for familiar public prop names only.
 

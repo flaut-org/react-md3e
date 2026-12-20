@@ -7,7 +7,7 @@ Move generic native attributes, DOM events, raw ARIA, `className`, `style` and v
 | Slot        | Default / target                                           | Supported configuration                                              |
 | ----------- | ---------------------------------------------------------- | -------------------------------------------------------------------- |
 | `root`      | Visible `span` with Base UI checkbox role/focus/activation | `slots.root`; native span props or live owner-state callback         |
-| `input`     | Base UI's registered hidden native checkbox beside root    | Restricted static `slotProps.input`; no replacement in Base UI 1.9   |
+| `input`     | Base UI's registered hidden native checkbox beside root    | Restricted static `slotProps.input`; no replacement                  |
 | `indicator` | Existing decorative box/check/mixed `span`                 | MD3 extension: `slots.indicator`; native span props or live callback |
 | `ripple`    | Existing decorative press-feedback `span`                  | MD3 extension: `slots.ripple`; native span props or live callback    |
 
@@ -59,14 +59,13 @@ client directive; styling remains extracted at build time.
 
 ## Official comparison and adaptations
 
-Sources accessed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI Checkbox API](https://mui.com/material-ui/api/checkbox/), reporting v9.6.0, supplies the
   `root`/`input` names and the object/callback convention.
 - [MUI Checkbox implementation, v9.6.0](https://raw.githubusercontent.com/mui/material-ui/v9.6.0/packages/mui-material/src/Checkbox/Checkbox.js)
   composes SwitchBase and an independently replaceable input. No implementation source was copied.
-- [Base UI Checkbox documentation](https://base-ui.com/react/components/checkbox) and installed
-  `@base-ui/react` 1.9.0 `checkbox/root/CheckboxRoot.mjs` establish the actual sibling-input anatomy
+- [Base UI Checkbox documentation](https://base-ui.com/react/components/checkbox) and `@base-ui/react@1.9.0` `checkbox/root/CheckboxRoot.mjs` establish the actual sibling-input anatomy
   and supported input-setting routes.
 - [Checkbox design contract](../components/checkbox.md) retains the pinned AndroidX/MD3 geometry,
   color, focus, reduced-motion and forced-color references.
@@ -79,18 +78,7 @@ the visible root owns the checkbox role, focus and naming.
 
 Indicator/ripple are MD3 extensions over existing anatomy. MUI icon/checkedIcon/indeterminateIcon,
 size/color aliases, ButtonBase inheritance, classes/sx, FormControlLabel integration, MD2 geometry
-and exact MUI DOM/CSS compatibility are outside this component's current contract. No new Figma
-parity, styled factory or full cross-browser behavior is claimed.
-
-## Verification
-
-Dated invariants and source-check evidence:
-`test-results/ui-review/all-slots-2026-12-02/checkbox/`. Colocated type and Node tests cover explicit
-own props, callback inference/state, default anatomy, native routing, protected semantics, supported
-input precedence and registered strict-root composition. Source SSR checks stub class modules and
-therefore do not prove CSS extraction or visual quality. Parent integration owns real browser input,
-ref lifecycles, normal/reduced-motion frames, images, Next hydration/RSC, built declarations and
-independent QA; those checks remain UNVERIFIED until their actual evidence is recorded.
+and exact MUI DOM/CSS compatibility are outside this component's current contract. Figma parity and full cross-browser behavior remain unverified.
 
 <!-- customization-contract:start -->
 
@@ -112,7 +100,7 @@ compiled skin and consumer slot classes on the actual native nodes, including re
 | `readOnly`      | `md3e-Checkbox-readOnly`      | Root when Base UI reports readOnly.                                    |
 | `error`         | `md3e-Checkbox-error`         | Root when the own `error` prop is true.                                |
 
-There is deliberately no `input` class key: Base UI 1.9 creates its hidden sibling input outside
+There is deliberately no `input` class key: Base UI renders its hidden sibling input outside
 the root render callback and provides no input class/render route. Native input settings, registered
 refs and form behavior remain supported through the existing API. No DOM mutation adds a class.
 Uncontrolled state classes come from Base UI's live render state, not the `checked` prop. Focus,

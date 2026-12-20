@@ -62,15 +62,6 @@ Top-level native inheritance is intentionally removed under this library's compo
 MD3 does not define a separate Skeleton catalog; tint/corners and decorative accessibility follow
 the existing [Skeleton web contract](../components/skeleton.md). No Figma parity is claimed.
 
-## Verification
-
-Pre-test inventory: `test-results/ui-review/all-slots-2026-12-02/skeleton/invariants-2026-12-03.md`.
-Colocated source type checks cover own props, default span slot typing and callbacks. Runtime tests
-cover SSR, structural semantics, all variants/animations, sizing and style merging, content,
-custom/registered roots, event forwarding and ref cleanup. Browser geometry, native intermediate
-motion, image inspection, hydration and built RSC/CSS validation require the parent's integration
-run and remain UNVERIFIED until that evidence exists. No visual baselines are changed or approved.
-
 <!-- customization-contract:start -->
 
 ## CSS customization
@@ -127,10 +118,7 @@ and GrayText boundary rather than promising an arbitrary tint override in that a
 />
 ```
 
-One ordinary consumer root class can override library skin through the documented `md3e` cascade
-layer; pseudo-element overrides can use `.trip-placeholder::after` or the exported wave class.
-Reduced motion, forced colors, inertness, hidden accessibility semantics and the server boundary
-remain unchanged. The independent CSS pre-test inventory and scoped execution report are retained
-under `test-results/ui-review/css-customization/skeleton/`; fresh-built browser/integration and
-independent QA remain the parent's responsibility, not a source-check claim.
+An application class can override the root through the [`md3e` layer](../customization.md).
+For the wave pseudo-element, use `.trip-placeholder::after` or the exported wave class.
+Reduced motion, forced colors, and the decorative state still apply.
 <!-- customization-contract:end -->

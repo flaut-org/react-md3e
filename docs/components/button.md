@@ -1,19 +1,10 @@
 # Button
 
-In forced-color mode, selected buttons use the paired `Highlight`/`HighlightText` system colors.
-Those controls preserve that palette through nested label spans without browser text backplates
-obscuring the glyphs. Disabled controls retain `GrayText`. The focused adjustment follows
-[CSS Color Adjustment](https://www.w3.org/TR/css-color-adjust-1/#forced-color-adjust-prop): automatic
-recoloring is disabled only where the component already supplies the user's system-color pair.
+`Button` renders an action, a toggle, or a link. It combines Base UI Button with Material 3
+Expressive shapes and a bounded press ripple. Server Components can render its HTML.
+Button hydrates for interaction. Neither styling nor ThemeProvider adds a client boundary.
 
-Native DOM props now belong in the relevant `slotProps` entry. See the
-[slot API and Material UI compatibility notes](../slots/button.md) for the current
-own-prop contract, native routing, replacement parts and documented adaptations.
-
-Button composes `@base-ui/react/button` and adds MD3 Expressive appearance, shape motion, and a
-bounded press ripple. It is a client component because Base UI and the ripple need interaction
-logic. Server Components may import it; HTML is server-rendered and the button then hydrates. The
-compiled styles and ThemeProvider do not introduce a client boundary.
+Pass native attributes, event handlers, and the ref through `slotProps.root`. See [Button slots](../slots/button.md).
 
 ```tsx
 import { Button } from '@flaut-travel/react-md3e';
@@ -23,8 +14,9 @@ import { Button } from '@flaut-travel/react-md3e';
 </Button>;
 ```
 
-Alternatively import Button from `@flaut-travel/react-md3e/button`. Its precompiled styles and dependencies load automatically. CSS-variable fallbacks provide the default appearance even without a
-ThemeProvider; use a provider for scoped or system-mode themes.
+You can also import Button from `@flaut-travel/react-md3e/button`. Both imports load the compiled CSS.
+Default styles work without a provider. Use [ThemeProvider](../theming.md) for scoped themes or
+system color schemes.
 
 ## API
 
@@ -43,7 +35,7 @@ ThemeProvider; use a provider for scoped or system-mode themes.
 There is no MD2 `contained` alias, runtime `sx` or component-specific theme override registry.
 Loading and link composition are documented below.
 
-Toggle state is owned by the consumer:
+For a toggle, store the selection in a Client Component:
 
 ```tsx
 'use client';
@@ -74,13 +66,13 @@ never adds that boundary.
 
 ## Token behavior
 
-| Size       | Visual height | Icon | Padding | Square corner     | Pressed corner |
-| ---------- | ------------- | ---- | ------- | ----------------- | -------------- |
-| extraSmall | 32px          | 20px | 16px    | medium / 12px     | small / 8px    |
-| small      | 40px          | 20px | 16px    | medium / 12px     | small / 8px    |
-| medium     | 56px          | 24px | 24px    | large / 16px      | medium / 12px  |
-| large      | 96px          | 32px | 48px    | extraLarge / 28px | large / 16px   |
-| extraLarge | 136px         | 40px | 64px    | extraLarge / 28px | large / 16px   |
+| Size         | Visual height | Icon | Padding | Square corner     | Pressed corner |
+| ------------ | ------------- | ---- | ------- | ----------------- | -------------- |
+| `extraSmall` | 32px          | 20px | 16px    | medium / 12px     | small / 8px    |
+| `small`      | 40px          | 20px | 16px    | medium / 12px     | small / 8px    |
+| `medium`     | 56px          | 24px | 24px    | large / 16px      | medium / 12px  |
+| `large`      | 96px          | 32px | 48px    | extraLarge / 28px | large / 16px   |
+| `extraLarge` | 136px         | 40px | 64px    | extraLarge / 28px | large / 16px   |
 
 Corner tokens, color roles, and typography follow the enclosing theme. Small visual buttons extend
 their pointer target to at least 48px vertically. Round buttons use the effective half-height radius
@@ -95,6 +87,11 @@ Shape motion uses the themed fast spatial CSS `linear()` approximation, sampled 
 scheme (expressive defaults: stiffness 800, damping 0.6). It has no animation JavaScript and does not model
 velocity-preserving spring retargeting. Reduced motion disables transitions; forced colors retain
 visible boundaries and focus.
+
+In forced colors, selected buttons use `Highlight` and `HighlightText`. The same colors apply
+inside label spans so browser backplates do not obscure the text. Disabled controls use `GrayText`.
+Following [CSS Color Adjustment](https://www.w3.org/TR/css-color-adjust-1/#forced-color-adjust-prop),
+Button disables automatic recoloring only where it supplies the system-color pair.
 
 ## Ripple
 
@@ -122,15 +119,15 @@ Read on 2026-11-15:
 
 - [Official button specification](https://m3.material.io/components/buttons/specs), rendered in a
   browser, including configuration, selected roles, measurements, and shape morphs.
-- [Base UI Button](https://base-ui.com/react/components/button) and installed 1.9.0 source: client
+- [Base UI Button](https://base-ui.com/react/components/button) and version 1.9.0 source: client
   boundary, native button semantics, disabled behavior, and ref/event composition.
 
-Read on 2026-11-24: ripple presentation/geometry now adapt
+The ripple geometry and appearance follow the 2026-11-24 review of
 [m3e RippleElement.ts](https://github.com/matraic/m3e/blob/7520f333699ceeaaf9eb7704a54fe28e14cf08af/packages/web/src/core/shared/primitives/RippleElement.ts)
 and its tokens at revision `7520f333699ceeaaf9eb7704a54fe28e14cf08af` (MIT, Copyright (c) 2025–2026
 matraic). The full license is included in the package. Seventeen synchronized source-rendered
 reference frames are compared in both schemes; input and accessibility adaptations are documented
-in [Motion](../motion.md). The previous Material Web growth/fade/minimum-press policy is superseded.
+in [Motion](../motion.md).
 
 Earlier interaction reference:
 
@@ -161,7 +158,7 @@ For non-link actions, an intrinsic `div` or `span` receives button semantics. Cu
 A forwarded `button` keeps native form behavior; other non-link hosts use the same Enter, Space and
 disabled behavior as an intrinsic non-button root. Prefer a native button for pre-hydration interaction.
 Disabled/loading links remove href, expose aria-disabled and leave the tab order. Import
-ButtonLinkProps for the native href shorthand, or ButtonProps<typeof Link> for a routing component.
+`ButtonLinkProps` for the native `href` shorthand, or `ButtonProps<typeof Link>` for a routing component.
 
 Current motion token mapping and web adaptation are documented in [Motion](../motion.md).
 
@@ -177,31 +174,31 @@ semantic API; edit authoritative slot guides and source maps, then run npm run d
 
 Export: `buttonClasses`. [Authoritative slot and class contract](../slots/button.md).
 
-| Key                | Stable class                   | Target, state or fallback                                                                                                                                                                             |
-| ------------------ | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `root`             | `md3e-Button-root`             | Native root props; custom button roots stay composed through Base UI. Existing guarded anchor behavior is retained.                                                                                   |
-| `startIcon`        | `md3e-Button-startIcon`        | Existing decorative startIcon wrapper; rendered only when startIcon is supplied.                                                                                                                      |
-| `endIcon`          | `md3e-Button-endIcon`          | Existing decorative endIcon wrapper; rendered only when endIcon is supplied.                                                                                                                          |
-| `label`            | `md3e-Button-label`            | Library-specific text wrapper preserving MD3 content layout.                                                                                                                                          |
-| `loadingIndicator` | `md3e-Button-loadingIndicator` | Existing centered loading wrapper; rendered while loading; retains spinner fallback.                                                                                                                  |
-| `loadingSpinner`   | `md3e-Button-loadingSpinner`   | `buttonClasses.loadingSpinner` (`md3e-Button-loadingSpinner`) identifies the built-in decorative spinner, present only when loading without a custom indicator. It is a styling part, not a new slot. |
-| `filled`           | `md3e-Button-filled`           | The resolved `variant`; exactly one is present.                                                                                                                                                       |
-| `tonal`            | `md3e-Button-tonal`            | The resolved `variant`; exactly one is present.                                                                                                                                                       |
-| `outlined`         | `md3e-Button-outlined`         | The resolved `variant`; exactly one is present.                                                                                                                                                       |
-| `text`             | `md3e-Button-text`             | The resolved `variant`; exactly one is present.                                                                                                                                                       |
-| `elevated`         | `md3e-Button-elevated`         | The resolved `variant`; exactly one is present.                                                                                                                                                       |
-| `sizeExtraSmall`   | `md3e-Button-sizeExtraSmall`   | The resolved `size`; exactly one is present.                                                                                                                                                          |
-| `sizeSmall`        | `md3e-Button-sizeSmall`        | The resolved `size`; exactly one is present.                                                                                                                                                          |
-| `sizeMedium`       | `md3e-Button-sizeMedium`       | The resolved `size`; exactly one is present.                                                                                                                                                          |
-| `sizeLarge`        | `md3e-Button-sizeLarge`        | The resolved `size`; exactly one is present.                                                                                                                                                          |
-| `sizeExtraLarge`   | `md3e-Button-sizeExtraLarge`   | The resolved `size`; exactly one is present.                                                                                                                                                          |
-| `round`            | `md3e-Button-round`            | The resolved `shape`; exactly one is present.                                                                                                                                                         |
-| `square`           | `md3e-Button-square`           | The resolved `shape`; exactly one is present.                                                                                                                                                         |
-| `selected`         | `md3e-Button-selected`         | `selected === true` / `selected === false`; neither on an ordinary button.                                                                                                                            |
-| `unselected`       | `md3e-Button-unselected`       | `selected === true` / `selected === false`; neither on an ordinary button.                                                                                                                            |
-| `disabled`         | `md3e-Button-disabled`         | Activation is unavailable through `disabled` or `loading`.                                                                                                                                            |
-| `loading`          | `md3e-Button-loading`          | `loading === true`.                                                                                                                                                                                   |
-| `fullWidth`        | `md3e-Button-fullWidth`        | `fullWidth === true`.                                                                                                                                                                                 |
+| Key                | Stable class                   | Target, state or fallback                                                                         |
+| ------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `root`             | `md3e-Button-root`             | Button or anchor, including a custom root.                                                        |
+| `startIcon`        | `md3e-Button-startIcon`        | Decorative wrapper when `startIcon` is set.                                                       |
+| `endIcon`          | `md3e-Button-endIcon`          | Decorative wrapper when `endIcon` is set.                                                         |
+| `label`            | `md3e-Button-label`            | Label wrapper.                                                                                    |
+| `loadingIndicator` | `md3e-Button-loadingIndicator` | Centered wrapper while loading.                                                                   |
+| `loadingSpinner`   | `md3e-Button-loadingSpinner`   | Built-in decorative spinner when no custom indicator is supplied. This is not a replacement slot. |
+| `filled`           | `md3e-Button-filled`           | The resolved `variant`; exactly one is present.                                                   |
+| `tonal`            | `md3e-Button-tonal`            | The resolved `variant`; exactly one is present.                                                   |
+| `outlined`         | `md3e-Button-outlined`         | The resolved `variant`; exactly one is present.                                                   |
+| `text`             | `md3e-Button-text`             | The resolved `variant`; exactly one is present.                                                   |
+| `elevated`         | `md3e-Button-elevated`         | The resolved `variant`; exactly one is present.                                                   |
+| `sizeExtraSmall`   | `md3e-Button-sizeExtraSmall`   | The resolved `size`; exactly one is present.                                                      |
+| `sizeSmall`        | `md3e-Button-sizeSmall`        | The resolved `size`; exactly one is present.                                                      |
+| `sizeMedium`       | `md3e-Button-sizeMedium`       | The resolved `size`; exactly one is present.                                                      |
+| `sizeLarge`        | `md3e-Button-sizeLarge`        | The resolved `size`; exactly one is present.                                                      |
+| `sizeExtraLarge`   | `md3e-Button-sizeExtraLarge`   | The resolved `size`; exactly one is present.                                                      |
+| `round`            | `md3e-Button-round`            | The resolved `shape`; exactly one is present.                                                     |
+| `square`           | `md3e-Button-square`           | The resolved `shape`; exactly one is present.                                                     |
+| `selected`         | `md3e-Button-selected`         | `selected === true` / `selected === false`; neither on an ordinary button.                        |
+| `unselected`       | `md3e-Button-unselected`       | `selected === true` / `selected === false`; neither on an ordinary button.                        |
+| `disabled`         | `md3e-Button-disabled`         | Activation is unavailable through `disabled` or `loading`.                                        |
+| `loading`          | `md3e-Button-loading`          | `loading === true`.                                                                               |
+| `fullWidth`        | `md3e-Button-fullWidth`        | `fullWidth === true`.                                                                             |
 
 Export: `buttonTokens`.
 

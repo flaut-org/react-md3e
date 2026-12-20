@@ -58,7 +58,7 @@ The [Chip design document](../components/chip.md) retains MD3 geometry, motion a
 
 ## Material UI comparison and sources
 
-Reviewed 2026-12-03:
+The 2026-12-03 review used these sources:
 
 - [MUI Chip API](https://mui.com/material-ui/api/chip/), current v9.6.0: individual Chip root/label
   slots and native decoration. MUI does not expose a standalone ChipSet in its component catalog.
@@ -67,7 +67,7 @@ Reviewed 2026-12-03:
   styling rules, not extra host nodes.
 - [MUI component structure guide](https://mui.com/material-ui/customization/overriding-component-structure/):
   root replacement, native slot props, default-host typing and forwarding responsibilities.
-- [Base UI Toolbar](https://base-ui.com/react/components/toolbar), installed 1.9.0: actual toolbar
+- [Base UI Toolbar](https://base-ui.com/react/components/toolbar), version 1.9.0: actual toolbar
   primitive, orientation, disabled state, render composition and loopFocus.
 - [WAI-ARIA toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/): named toolbar,
   roving tab sequence and orientation-specific navigation. The library keeps its documented
@@ -78,22 +78,6 @@ returned an access error in the web tool and was not inspected. The accessible o
 structure guide establish the comparison; no MUI source was copied. ChipSet's root slot extends
 that pattern rather than claiming a matching standalone MUI API. MD2 variants, MUI classes/sx,
 theme context, top-level native forwarding and inert child slots are not added.
-
-## Verification boundaries
-
-Dated initial invariants, retained first-run diagnostics, justified oracle amendments and scoped
-results live under `test-results/ui-review/all-slots-2026-12-02/chip-set/`. Strict local-source types
-and five source SSR/native-adapter checks cover named roots, default anatomy, individual chip
-composition, normalized callbacks, registered/native replacements, direction, handler veto and ref
-transport. The source harness stubs extracted class strings; it does not establish CSS extraction
-or geometry. Base UI intentionally omits forwarded-ref merging during SSR, so manual SSR-native ref
-attachment is not a browser lifecycle oracle. Actual native attachment/cleanup remains a browser
-check. No image was captured or inspected in this component task.
-
-Production declarations, final CSS/package builds, actual keyboard/focus/removal/refs, responsive/RTL
-geometry, normal/reduced intermediate motion, viewed images, hydration/RSC integration and independent
-QA remain UNVERIFIED pending parent integration. Figma parity, physical devices, assistive technology
-and unexecuted browser engines are not claimed.
 
 <!-- customization-contract:start -->
 
