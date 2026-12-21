@@ -398,6 +398,25 @@
     ]
   },
   {
+    "id": "CHK-001",
+    "component": "Checkbox",
+    "description": "Checking an empty box reveals the first leg of the mark before its tip while the fill changes. The mark stays inside the box and clears on interruption. Initial checked, mixed, reduced-motion and forced-color marks do not draw on entry.",
+    "source": "docs/components/checkbox.md#selection-motion",
+    "category": "motion",
+    "method": "Sample actual ink in browser screenshots during a native transition, reverse the selection, and record the target and indicator rectangles during a complete keyboard activation.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/checkbox/tests/checkbox-motion.browser.spec.ts",
+        "title": "[CHK-001] a checkbox draws the left stroke before the tip as the box fills"
+      },
+      {
+        "file": "packages/react-md3e/src/components/checkbox/tests/checkbox-motion.browser.spec.ts",
+        "title": "[CHK-001] keyboard activation keeps the box centered and respects static states"
+      }
+    ]
+  },
+  {
     "id": "FR-001",
     "component": "Checkbox/RadioGroup/Autocomplete",
     "description": "Uncanceled native reset restores initial uncontrolled defaults, checkedness, indicators, radio keyboard entry, validation and form values without recreating controls or emitting selection changes.",
