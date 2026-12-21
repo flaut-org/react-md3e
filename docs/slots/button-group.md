@@ -111,9 +111,14 @@ the parent introduces no grouped/first/middle/last wrapper or duplicate public c
 | `buttonFlexGrow`              | `--md-comp-button-group-button-flex-grow`               | General direct-child flex growth; resting `1`, active standard `1.3`, adjacent standard `0.7`. Unitless number. |
 | `activeButtonFlexGrow`        | `--md-comp-button-group-active-button-flex-grow`        | Enabled active standard child; `buttonFlexGrow`, then `1.3`. Unitless number.                                   |
 | `adjacentButtonFlexGrow`      | `--md-comp-button-group-adjacent-button-flex-grow`      | Standard sibling adjacent to enabled active child; `buttonFlexGrow`, then `0.7`. Unitless number.               |
-| `connectedCornerSize`         | `--md-comp-button-group-connected-corner-size`          | General connected corners; inner system small (`--md-sys-shape-corner-small`, `8px`), outer/selected `9999px`.  |
-| `connectedOuterCornerSize`    | `--md-comp-button-group-connected-outer-corner-size`    | First/last child's outer logical corners; `connectedCornerSize`, then `9999px`.                                 |
-| `connectedSelectedCornerSize` | `--md-comp-button-group-connected-selected-corner-size` | Selected connected child's corners; `connectedCornerSize`, then `9999px`.                                       |
+| `connectedCornerSize`         | `--md-comp-button-group-connected-corner-size`          | Inner corners use `--md-sys-shape-corner-small` (`8px`). Outer and selected corners use half the button height. |
+| `connectedOuterCornerSize`    | `--md-comp-button-group-connected-outer-corner-size`    | Outer corners of the first and last buttons. Falls back to `connectedCornerSize`, then half the button height.  |
+| `connectedSelectedCornerSize` | `--md-comp-button-group-connected-selected-corner-size` | Selected button corners. Falls back to `connectedCornerSize`, then half the button height.                      |
+
+The default pill radius follows each button's [visual height](../components/button.md#token-behavior),
+including an override through `buttonTokens.height`. For example, a 40px button uses a 20px radius.
+For [visible transitions](https://www.w3.org/TR/css-backgrounds-3/#corner-overlap), keep custom radii
+within the button's dimensions. Browsers scale overlapping corners together.
 
 Specific group tokens precede general group tokens, then the exact state fallback. The direct
 child minimum-size and connected-corner rules read Button's public `minWidth` or `containerShape`

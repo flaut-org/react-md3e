@@ -353,6 +353,25 @@
     ]
   },
   {
+    "id": "BGC-001",
+    "component": "ButtonGroup",
+    "description": "Connected selection interpolates through visible middle-button corner radii in both directions. The buttons and gaps remain stationary. Reduced motion applies the new shape immediately.",
+    "source": "docs/components/button-group.md#appearance-and-layout",
+    "category": "motion",
+    "method": "Measure visible corner radii and all button rectangles during pointer selection and deselection in both motion schemes. Sample the live transition except on Linux WebKit, where CSS values can stall between frames. There, step the native transition playhead. Check reduced motion, all five sizes and token precedence.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/button-group/tests/connected-corners.quality.spec.ts",
+        "title": "[BGC-001] connected selection visibly rounds and restores the middle button without moving its neighbors"
+      },
+      {
+        "file": "packages/react-md3e/src/components/button-group/tests/connected-corners.quality.spec.ts",
+        "title": "[BGC-001] connected corners follow button height and respect shape overrides"
+      }
+    ]
+  },
+  {
     "id": "DP-016",
     "component": "DatePicker",
     "description": "Rapid open/close/reopen input interrupts a docked popup entry without stale state, focus or value loss. Instant dismissal is permitted by Base UI.",
