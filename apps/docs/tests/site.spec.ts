@@ -1,0 +1,216 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { textFieldClasses } from '@flaut-travel/react-md3e/text-field';
+
+test('[DOCS-001] the header and progress value fit narrow and desktop layouts', async ({ page }) => {
+  await page.goto('./');
+  await page.evaluate(() => document.fonts.ready);
+
+  const progress = page.getByRole('progressbar', { name: 'Corner radius relative to maximum' });
+  const label = page.getByText('75% of 32px', { exact: true });
+
+  for (const width of [1440, 1180, 1061, 941, 390, 320]) {
+    await page.setViewportSize({ width, height: 850 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await expect(label).toBeVisible();
+
+    const row = await progress.locator('..').boundingBox();
+    const value = await label.boundingBox();
+
+    expect(value!.x + value!.width).toBeLessThanOrEqual(row!.x + row!.width + 0.5);
+  }
+
+  await page.goto('components/');
+
+  const filters = page.getByRole('group', { name: 'Filter by category' });
+  const rows = await filters
+    .getByRole('button')
+    .evaluateAll((buttons) => [...new Set(buttons.map((button) => button.getBoundingClientRect().top))]);
+
+  expect(rows.length).toBeGreaterThan(1);
+
+  for (const [i, top] of rows.entries()) {
+    if (i > 0) {
+      expect(top - rows[i - 1]!).toBeGreaterThanOrEqual(48);
+    }
+  }
+});
+
+test('[DOCS-002] saved scheme and individual example themes update visible colors independently', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('components/button/');
+
+  const preview = page.locator('#variants').getByRole('button', { name: 'Filled', exact: true });
+  const toggle = page.getByRole('button', { name: 'Toggle preview theme' }).first();
+  const header = page.getByRole('banner');
+
+  await expect(preview).toHaveCSS('background-color', 'rgb(101, 87, 137)');
+  await toggle.click();
+  await expect(preview).toHaveCSS('background-color', 'rgb(205, 192, 236)');
+  await expect(header).toHaveCSS('background-color', 'rgb(253, 247, 254)');
+  await toggle.click();
+  await page.getByRole('button', { name: 'Color scheme', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Dark' }).click();
+  await expect(header).toHaveCSS('background-color', 'rgb(15, 13, 18)');
+  await page.reload();
+  await expect(header).toHaveCSS('background-color', 'rgb(15, 13, 18)');
+  await expect(preview).toHaveCSS('background-color', 'rgb(205, 192, 236)');
+});
+
+test('[DOCS-003] keyboard search respects modal focus and reaches the selected API', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('components/button/');
+
+  for (const name of ['Open navigation', 'On this page']) {
+    const trigger = page.getByRole('button', { name, exact: true });
+
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Control+k');
+    await expect(page.locator('[aria-modal="true"]')).toHaveCount(1);
+    await expect(page.getByRole('combobox', { name: 'Search documentation' })).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  }
+
+  await page.keyboard.press('Control+k');
+
+  const search = page.getByRole('combobox', { name: 'Search documentation' });
+
+  await expect(search).toBeFocused();
+  await search.fill('Button.variant');
+  await expect(page.getByRole('option').first()).toContainText('Button.variant');
+  await search.press('Enter');
+  await expect(page).toHaveURL(/\/components\/button\/api\/#button-variant$/);
+  await expect(page.locator('#button-variant')).toBeInViewport();
+});
+
+test('[DOCS-004] end-of-page links keep their section selected', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto('components/button/#disabled');
+
+  const navigation = page.getByRole('navigation', { name: 'On this page' });
+
+  for (const name of ['Disabled', 'Toggle buttons', 'Loading']) {
+    const link = navigation.getByRole('link', { name, exact: true });
+
+    if (name !== 'Disabled') {
+      await link.click();
+    }
+
+    await expect(link).toHaveAttribute('aria-current', 'location');
+  }
+
+  const icons = page.getByRole('navigation', { name: 'Pagination' }).locator('.material-symbols-rounded');
+
+  await expect(icons.first()).toHaveCSS('font-family', /"?Material Symbols Rounded"?/);
+});
+
+test('[DOCS-005] documentation landmarks, labels, and dark search results are accessible', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('guides/theming/');
+  await page.evaluate(() => document.fonts.ready);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.getByRole('button', { name: /Search docs/ }).click();
+  await page.getByRole('combobox', { name: 'Search documentation' }).fill('button');
+  await expect(page.getByRole('option').first()).toContainText('Button');
+  await page.getByRole('dialog').evaluate(async (el) => {
+    await Promise.all(el.getAnimations().map((a) => a.finished));
+  });
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test("[DOCS-006] outlined and filled examples use the field's own focus indicator", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('components/text-field/');
+
+  const outlined = page.getByRole('textbox', { name: 'Your name' });
+  const filled = page.getByRole('textbox', { name: 'City' });
+  const notch = page.locator(`.${textFieldClasses.notchedOutline}`);
+  const container = page.locator(`.${textFieldClasses.filled} .${textFieldClasses.input}`);
+
+  await outlined.click();
+  await expect(outlined).toBeFocused();
+  await expect(outlined).toHaveCSS('outline-style', 'none');
+  await expect(notch).toHaveCSS('border-top-width', '2px');
+  await page.keyboard.press('Tab');
+  await expect(filled).toBeFocused();
+  await expect(filled).toHaveCSS('outline-style', 'none');
+  await expect(notch).toHaveCSS('border-top-width', '1px');
+  expect(await container.evaluate((el) => getComputedStyle(el, '::after').borderBottomWidth)).toBe('2px');
+  await filled.fill('Kyiv');
+  await page.keyboard.press('Shift+Tab');
+  await expect(outlined).toBeFocused();
+  await expect(filled).toHaveValue('Kyiv');
+  expect(await container.evaluate((el) => getComputedStyle(el, '::after').borderBottomWidth)).toBe('1px');
+
+  await page.goto('theming/');
+
+  const trip = page.getByRole('textbox', { name: 'Trip name' });
+
+  await trip.click();
+  await expect(trip).toBeFocused();
+  await expect(trip).toHaveCSS('outline-style', 'none');
+
+  const search = page.getByRole('button', { name: /Search docs/ });
+
+  await search.focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(search).toBeFocused();
+  await expect(search).toHaveCSS('outline-style', 'solid');
+});
+
+test('the component catalog, playground and copy action use the published API', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('components/');
+  await page.getByRole('searchbox').fill('Button');
+  await page.getByRole('link', { name: 'Button', exact: true }).click();
+
+  const demo = page.locator('#playground');
+
+  await demo.getByLabel('Variant').selectOption('tonal');
+  await demo.getByRole('radio', { name: 'square' }).check();
+  await demo.getByRole('checkbox', { name: 'Selected' }).click();
+  await expect(demo.getByRole('button', { name: 'Sent' })).toHaveAttribute('aria-pressed', 'true');
+  await demo.getByRole('button', { name: 'Copy' }).click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toContain('variant="tonal" size="medium" shape="square" selected');
+  await demo.getByLabel('Variant').selectOption('text');
+  await expect(demo.getByRole('checkbox', { name: 'Selected' })).toHaveAttribute('aria-disabled', 'true');
+});
+
+test('the theme builder exports the chosen seed and resets to the original palette', async ({ page }) => {
+  await page.goto('theming/');
+
+  const seed = page.getByRole('textbox', { name: 'Seed color hex' });
+
+  await seed.fill('#00775B');
+  await expect(page.locator('pre')).toContainText('#00775b');
+  await page.getByRole('button', { name: 'Preview dark mode' }).click();
+  await page.getByRole('button', { name: 'View itinerary' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'CSS', exact: true }).click(),
+  ]);
+
+  expect(download.suggestedFilename()).toBe('theme.css');
+  await page.getByRole('button', { name: 'Reset', exact: true }).click();
+  await expect(seed).toHaveValue('#6750A4');
+});
+
+test.describe('static HTML', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the exported reference remains readable without JavaScript', async ({ page }) => {
+    await page.goto('components/button/api/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button');
+    await expect(page.locator('#button-variant')).toContainText('tonal');
+  });
+});

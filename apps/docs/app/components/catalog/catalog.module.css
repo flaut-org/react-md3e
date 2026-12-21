@@ -1,0 +1,223 @@
+.catalog {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding: 64px 48px 96px;
+  color: var(--md-sys-color-on-surface);
+}
+
+.intro,
+.filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.intro h1 {
+  margin: 0;
+  font: 700 clamp(2.25rem, 4vw, 3.5625rem) / 1.12 var(--font-display);
+  letter-spacing: -0.5px;
+}
+
+.intro p {
+  margin: 16px 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.search {
+  width: min(100%, 360px);
+}
+
+.filters {
+  margin: 32px 0;
+  gap: 8px 24px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 8px;
+}
+
+.count {
+  font-size: 0.875rem;
+  color: var(--md-sys-color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: 28px;
+  transition: background-color 120ms ease-out;
+  container-type: inline-size;
+}
+
+.tile:is(:hover, :focus-within) {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.art {
+  height: 144px;
+  background: var(--md-sys-color-surface-container-lowest);
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 12px;
+  overflow: clip;
+}
+
+.art:is(
+  [data-family='split-button'],
+  [data-family='badge'],
+  [data-family='text-field'],
+  [data-family='bottom-sheet'],
+  [data-family='calendar'],
+  [data-family='surface'],
+  [data-family='progress-indicator']
+) {
+  background: color-mix(in srgb, var(--md-sys-color-primary-container) 40%, var(--md-sys-color-surface));
+}
+
+.art:is(
+  [data-family='switch'],
+  [data-family='icon-button'],
+  [data-family='slider'],
+  [data-family='card'],
+  [data-family='dialog'],
+  [data-family='typography'],
+  [data-family='loading-indicator']
+) {
+  background: color-mix(in srgb, var(--md-sys-color-tertiary-container) 36%, var(--md-sys-color-surface));
+}
+
+.art:is(
+  [data-family='chip'],
+  [data-family='segmented-button'],
+  [data-family='search'],
+  [data-family='side-sheet'],
+  [data-family='toolbar'],
+  [data-family='avatar'],
+  [data-family='accordion'],
+  [data-family='menu']
+) {
+  background: color-mix(in srgb, var(--md-sys-color-secondary-container) 50%, var(--md-sys-color-surface));
+}
+
+.caption h2,
+.empty h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.27;
+}
+
+.caption a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.caption a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  content: '';
+}
+
+.caption a:focus-visible {
+  outline: none;
+}
+
+.caption a:focus-visible::after {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 3px;
+}
+
+.caption a > :last-child {
+  flex-shrink: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  transition: transform 120ms ease-out;
+}
+
+.tile:is(:hover, :focus-within) .caption a > :last-child {
+  transform: translateX(3px);
+}
+
+.caption p,
+.empty p {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: 0.25px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.empty {
+  padding: 64px 16px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: 28px;
+}
+
+@media (max-width: 1099px) {
+  .catalog {
+    padding: 44px 24px 64px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 719px) {
+  .catalog {
+    padding: 32px 16px 56px;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .filters {
+    margin: 20px 0 24px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .tile {
+    gap: 16px;
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .caption a > :last-child {
+    transition: none;
+  }
+}

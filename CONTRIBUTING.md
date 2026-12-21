@@ -55,6 +55,34 @@ Start the Next.js fixture with `npm run dev` or Storybook with `npm run storyboo
 For UI edits, run `npm run dev:library` in another terminal. Run `npm run build` again after changing theme generation
 or public types.
 
+## Update the documentation site
+
+[The documentation app](apps/docs/) consumes the built package. Start it with `npm run dev:docs`
+and open [localhost:3001](http://localhost:3001). Restart after changing the package, declarations, or Markdown
+read by the server at build time.
+
+1. Edit the [component guide](docs/components/), [slot guide](docs/slots/), or relevant guide in [docs](docs/).
+   For class or token changes, run `npm run docs:customization`, then `npm run check:customization`.
+2. For a new family or guide, update the [catalog](apps/docs/lib/catalog.ts).
+   Add each public part to the [slot inventory](docs/slots/components.json).
+   Check [family ownership](apps/docs/lib/content.ts) when multiple entries share one guide.
+3. Update the [live previews](apps/docs/app/components/catalog/preview.tsx),
+   [accessibility guidance](apps/docs/ui/accessibility/), and any affected playgrounds.
+   The [API generator](apps/docs/scripts/generate-api.mjs) reads public declarations, documentation comments,
+   and literal defaults. Check [supplementary descriptions](apps/docs/ui/api-reference/descriptions.ts)
+   and document conditional defaults in the guide.
+4. From the repository root, run `npm run build`, then `npm run build:docs`.
+   The export checks component and slot coverage, local links, fragment IDs, and search targets.
+   Never edit the generated API JSON or `apps/docs/out/` by hand.
+5. Run `npm run test:docs` against the export. Use `npm run serve:docs` for manual review on port 3272.
+   Check keyboard navigation, focus after dismissal, search, and saved color preferences.
+   Verify that the header, progress labels, and section links fit at narrow and desktop widths.
+   Tables and code may scroll locally, not the whole page. Follow [UI quality](docs/testing/ui-quality.md)
+   for visual and interaction changes.
+
+To test the project URL locally, set `DOCS_BASE_PATH=/react-md3e` for both the build and browser tests.
+For a custom domain, leave the variable unset. See [GitHub Pages deployment](docs/tooling.md#github-pages-deployment).
+
 ## Check and submit your change
 
 1. For standalone lint, type, or unit checks, run `npm run build` first. Consumers resolve the built package.

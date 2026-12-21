@@ -14,6 +14,7 @@ The [version file](../.tool-versions) pins Node.js for local development and CI.
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
 | [packages/react-md3e](../packages/react-md3e/)               | The only publishable package, with React and React DOM 19 as peers                   |
 | [apps/next-fixture](../apps/next-fixture/)                   | Next.js App Router, React Server Components (RSC), hydration, and streaming          |
+| [apps/docs](../apps/docs/)                                   | Static Next.js documentation, live examples, search, and the theme builder           |
 | [stories](../stories/) and [.storybook](../.storybook/)      | Storybook examples and precomputed themes                                            |
 | [Vite consumer](../packages/react-md3e/tests/vite-consumer/) | Production CSS dependency, ordering, and size checks                                 |
 | [scripts](../scripts/)                                       | Build steps, package checks, documentation generation, UI verification, and releases |
@@ -22,6 +23,11 @@ The consumers import the built package through its public exports. A source alia
 conditional exports, CSS imports, client directives, and declarations that applications receive.
 Flaut's [homepage migration](migration/homepage.md) keeps routing, data fetching, search, prices,
 analytics, and locale state outside the library.
+
+The [documentation build](../CONTRIBUTING.md#update-the-documentation-site) renders repository Markdown
+and extracts public prop types from the built declarations. Only the theme builder loads Material Color Utilities
+in the browser for live color edits. The site's server code prepares motion curves and theme defaults.
+The UI package does not import the builder.
 
 ## Ownership and boundaries
 

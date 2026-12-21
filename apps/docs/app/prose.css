@@ -1,0 +1,143 @@
+.article {
+  max-width: 840px;
+  width: 100%;
+  padding: 56px 24px;
+  margin: auto;
+}
+.article a,
+.prose a {
+  color: var(--md-sys-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose {
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: 0.07px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.prose > * + * {
+  margin-block-start: 18px;
+}
+.prose :is(h2, h3, h4, h5, h6) {
+  line-height: 1.28;
+  font-family: var(--font-display);
+  text-wrap: pretty;
+  letter-spacing: -0.25px;
+}
+.prose h2 {
+  font-size: 28px;
+  font-weight: 600;
+}
+.prose h3 {
+  font-size: 22px;
+  font-weight: 560;
+}
+.prose h4 {
+  font-size: 18px;
+}
+.prose :is(h2, h3, h4, h5, h6):not(:first-child) {
+  margin-block-start: 36px;
+}
+.prose .permalink {
+  opacity: 0;
+  padding-left: 0.4em;
+  text-decoration: none;
+  font-size: 0.8em;
+}
+.prose :is(h2, h3, h4, h5, h6):hover .permalink,
+.prose .permalink:focus-visible {
+  opacity: 1;
+}
+.prose ul,
+.prose ol {
+  padding-inline-start: 24px;
+}
+.prose li {
+  padding-inline-start: 4px;
+}
+.prose li + li,
+.prose li > * + * {
+  margin-block-start: 10px;
+}
+.prose li::marker {
+  color: var(--md-sys-color-primary);
+  font-weight: 600;
+}
+.prose :not(pre) > code {
+  border-radius: 5px;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.875em;
+  padding: 0.1em 0.27em;
+  white-space: normal;
+}
+.prose a > code {
+  color: inherit;
+}
+.prose blockquote {
+  margin-inline: 0;
+  border-inline-start: 4px solid var(--md-sys-color-primary);
+  background: var(--md-sys-color-surface-container-low);
+  padding: 16px 24px;
+  border-radius: 0 20px 20px 0;
+}
+.table-scroll {
+  overflow: auto;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 18px;
+  scrollbar-width: thin;
+}
+.table-scroll table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: 0.1px;
+}
+.table-scroll :is(th, td) {
+  padding: 13px 16px;
+  vertical-align: top;
+  min-width: 120px;
+  overflow-wrap: break-word;
+}
+.table-scroll :is(th, td) code {
+  overflow-wrap: anywhere;
+}
+.table-scroll thead {
+  background: var(--md-sys-color-surface-container);
+}
+.table-scroll th {
+  font-weight: 500;
+}
+.table-scroll tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+.table-scroll tbody tr:target {
+  background: var(--md-sys-color-secondary-container);
+}
+.table-scroll tbody tr:hover {
+  background: var(--md-sys-color-surface-container-low);
+}
+.table-scroll:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+}
+@media (max-width: 640px) {
+  .prose {
+    font-size: 15px;
+  }
+  .prose h2 {
+    font-size: 24px;
+  }
+  .table-scroll :is(th, td) {
+    padding: 10px 12px;
+    min-width: 135px;
+  }
+  .table-scroll table {
+    font-size: 13px;
+  }
+}

@@ -1,7 +1,15 @@
-# react-md3e
+<p align="center">
+<svg width="128" height="128" viewBox="0 0 32 32" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" fill="#655789"></circle><path d="M17 8.5a6.5 6.5 0 1 1 13 0V15H17Z" fill="#f4bfe3"></path><path d="M2 17h13v6.5a6.5 6.5 0 1 1-13 0Z" fill="#e8def8"></path><rect x="17" y="17" width="13" height="13" rx="4" fill="#d4c3fd"></rect></svg>
+</p>
 
-[![CI](https://github.com/flaut-org/react-md3e/actions/workflows/ci.yml/badge.svg)](https://github.com/flaut-org/react-md3e/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/flaut-org/react-md3e)](LICENSE)
+<h1 align="center">react-md3e</h1>
+
+<div align="center">
+
+![GitHub License](https://img.shields.io/github/license/flaut-org/react-md3e?style=for-the-badge&color=%232196f3)
+![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/flaut-org/react-md3e/ci.yml?style=for-the-badge)
+
+</div>
 
 `@flaut-travel/react-md3e` provides [Material 3 Expressive](https://m3.material.io/) components for React 19.
 Components ship with precompiled CSS. You can render presentation components and `ThemeProvider` in React Server Components.
@@ -126,6 +134,12 @@ Other components and web adaptations:
   [Collapsible](docs/components/collapsible.md), [Link](docs/components/link.md), and [Popover](docs/components/popover.md).
 - Input: [Autocomplete](docs/components/autocomplete.md) and [Calendar](docs/components/calendar.md).
   Calendars and date pickers require `Temporal.PlainDate` and compatible `Intl` support on the server and in the browser.
+
+## Documentation site
+
+Run `npm run dev:docs` after [workspace setup](CONTRIBUTING.md#set-up-the-workspace).
+Open [the documentation site](http://localhost:3001) to try components, search the API, and export a theme.
+See [how to update and test the site](CONTRIBUTING.md#update-the-documentation-site).
 
 ## Local development
 

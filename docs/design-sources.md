@@ -105,6 +105,18 @@ The guide records outstanding Figma and assistive technology checks.
 [Button](components/button.md) uses a circular loading visual distinct from the standalone
 [LoadingIndicator](components/loading-indicator.md).
 
+## Documentation site
+
+The desktop home and Button layouts follow the [Stitch project](https://stitch.google.com/projects/1631036908458428029)
+reviewed on 2026-12-21. The site uses real component dimensions, a responsive drawer, and a mobile table of contents.
+Example code follows the public API rather than the static mockups.
+
+The [Material Symbols Rounded subset](../apps/docs/app/symbols.woff2) uses the Google Fonts
+[icon subset API](https://developers.google.com/fonts/docs/material_symbols), revision v392,
+under [Apache 2.0](../apps/docs/public/material-symbols-license.txt).
+To add an icon, extend the alphabetical `icon_names` list in the [font request](https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:FILL@0..1&icon_names=accessibility_new,account_tree,add,arrow_back,arrow_forward,auto_awesome,bookmark,bookmark_added,calendar_today,cancel,chat,check,chevron_right,close,code,code_blocks,content_copy,contrast,css,dark_mode,dashboard_customize,delete,description,devices,dns,download,edit,error,expand_less,expand_more,favorite,flight_takeoff,format_bold,format_italic,format_underlined,home,inbox,keyboard_arrow_down,keyboard_return,light_mode,link,mail,map,menu,menu_book,motion_mode,new_releases,notifications,open_in_full,open_in_new,palette,restart_alt,rocket_launch,search,search_off,settings_brightness,star,text_fields,toc,tune,widgets&display=block)
+and replace the WOFF2 with the file returned by that stylesheet. Check the rendered glyphs after the build.
+
 ## Google Design MCP
 
 The [published reference](https://developers.google.com/design-mcp/reference/mcp) for
