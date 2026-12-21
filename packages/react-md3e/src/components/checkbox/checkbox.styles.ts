@@ -1,6 +1,6 @@
 import { css } from '@linaria/core';
 import { componentValue } from '../../styles/component-value';
-import { color } from '../../styles/theme-tokens';
+import { color, motion, motionDuration, motionEasing } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { checkboxClasses } from './checkbox.classes';
 import { checkboxTokens } from './checkbox.tokens';
@@ -27,6 +27,20 @@ const rootStyles = {
     blockSize: componentValue([checkboxTokens.indicatorSize], '18px'),
     borderRadius: componentValue([checkboxTokens.indicatorBorderRadius], '2px'),
     borderWidth: componentValue([checkboxTokens.indicatorOutlineWidth], '2px'),
+  },
+  '@media (prefers-reduced-motion: no-preference) and (forced-colors: none)': {
+    [`&:not(.${checkboxClasses.checked}, .${checkboxClasses.indeterminate}) > .${checkboxClasses.indicator} > svg` as const]:
+      {
+        clipPath: 'inset(0 100% 0 0)',
+      },
+    [`&.${checkboxClasses.checked} > .${checkboxClasses.indicator}` as const]: {
+      'transitionDuration': motionDuration('effects', 'default'),
+      'transitionTimingFunction': motionEasing('effects', 'default'),
+      '& > svg': {
+        clipPath: 'inset(0)',
+        transition: `clip-path ${motion('spatial', 'default')}`,
+      },
+    },
   },
   // The shared indicator retains system-color behavior under forced colors.
   '@media (forced-colors: none)': {

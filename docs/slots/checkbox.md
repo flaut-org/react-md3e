@@ -141,6 +141,10 @@ Disabled indicator/mark tokens win over selected/error tokens when those states 
 disabled-specific token still falls back to its general token. ReadOnly keeps the current visual
 state but suppresses activation/ripple/hover. Forced colors deliberately retain system indicator
 and focus colors instead of component color overrides. Reduced motion keeps geometry and state
-semantics while disabling transitions/ripple. Existing shared SelectionIndicator drawing remains
-the visual implementation; Checkbox's own class selectors apply only its documented design controls.
+semantics while disabling transitions and ripple.
+
+The indicator stays centered while its fill changes. When an empty box becomes checked,
+the mark appears from left to right. A replacement indicator must forward its children so
+the box retains the [animated mark](../components/checkbox.md#selection-motion).
+The mixed bar, reduced motion, and forced colors do not use the reveal.
 <!-- customization-contract:end -->

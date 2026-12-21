@@ -67,9 +67,29 @@ fixture and Components/Checkbox stories cover mixed, checked, error, disabled, r
 examples. Colocated tests exercise labels, Space, event veto, refs, native required validation and
 FormData, themes, ripple, accessibility, streaming and pre-hydration HTML.
 
+## Selection motion
+
+When an empty box becomes checked, the checkmark appears from left to right as the box fills.
+The mark uses the theme's default spatial spring. The fill and outline use default effects on entry
+and fast effects on exit. Clearing the checkbox stops the draw and hides the mark immediately.
+The mixed bar and an initially checked box render in full. Reduced motion and forced colors
+show the mark without the draw transition.
+
+The draw follows the checkmark, not the layout direction. It does not delay the checked state,
+form submission, or another activation. `disableRipple` controls press feedback independently.
+
 ## References
 
-- [Material checkbox specifications](https://m3.material.io/components/checkbox/specs).
+- [Material checkbox specifications](https://m3.material.io/components/checkbox/specs) and
+  [guidelines](https://m3.material.io/components/checkbox/guidelines), read 2026-12-21.
+  They define dimensions and immediate selection feedback but do not specify a draw curve.
+- [AndroidX Checkbox.kt](https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Checkbox.kt#L530-L671)
+  animates the visible path length. The web implementation uses the same spring roles for the mark
+  and colors, with CSS clipping instead of a canvas path measurement.
+- [m3e CheckboxElement.ts](https://github.com/matraic/m3e/blob/10b8db2fcd0686e2b9c6753616194275fa50bdc8/packages/web/src/checkbox/CheckboxElement.ts#L212-L284)
+  reveals the checkmark horizontally while the background changes color and opacity.
+  This library uses a transition on the existing SVG instead of a keyframe animation on mount.
+  No upstream implementation code was copied.
 - [AndroidX CheckboxTokens.kt, revision 89d9aa6a5b9fc6e4847002be42f3c6891b091c9e](https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/CheckboxTokens.kt),
   version 14_1_0, read from the reference captured for List. Values are independently adapted to CSS;
   no AndroidX implementation code is copied.
