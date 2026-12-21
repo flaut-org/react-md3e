@@ -7,6 +7,8 @@ import { buttonTokens } from '../button/button.tokens';
 import { buttonGroupClasses } from './button-group.classes';
 import { buttonGroupTokens } from './button-group.tokens';
 
+const roundCorner = 'calc(var(--_height) / 2)';
+
 const styles = {
   'display': 'inline-flex',
   'maxInlineSize': componentValue([buttonGroupTokens.maxInlineSize], '100%'),
@@ -26,7 +28,7 @@ const styles = {
     ),
     '--_button-group-outer-corner': componentValue(
       [buttonTokens.containerShape, buttonGroupTokens.connectedOuterCornerSize, buttonGroupTokens.connectedCornerSize],
-      '9999px',
+      roundCorner,
     ),
     '--_button-group-selected-corner': componentValue(
       [
@@ -34,7 +36,7 @@ const styles = {
         buttonGroupTokens.connectedSelectedCornerSize,
         buttonGroupTokens.connectedCornerSize,
       ],
-      '9999px',
+      roundCorner,
     ),
     'borderRadius': 'var(--_button-group-inner-corner)',
   },
@@ -50,7 +52,7 @@ const styles = {
         buttonGroupTokens.connectedOuterCornerSize,
         buttonGroupTokens.connectedCornerSize,
       ],
-      '9999px',
+      roundCorner,
     ),
     '--_button-group-selected-corner': componentValue(
       [
@@ -59,7 +61,7 @@ const styles = {
         buttonGroupTokens.connectedSelectedCornerSize,
         buttonGroupTokens.connectedCornerSize,
       ],
-      '9999px',
+      roundCorner,
     ),
   },
   [`&.${buttonGroupClasses.connected}:where(.${buttonGroupClasses.horizontal}) > .${buttonClasses.root}:first-child` as const]:

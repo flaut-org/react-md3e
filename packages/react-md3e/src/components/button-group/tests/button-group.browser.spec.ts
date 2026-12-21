@@ -19,7 +19,7 @@ test('connected ButtonGroup selects once per pointer/keyboard activation and pre
   await light.press('Enter');
   await expect(page.getByTestId('selected-theme')).toHaveText('light');
   await expect(group.getByRole('button', { name: 'System', exact: true })).toBeDisabled();
-  await expect(light).toHaveCSS('border-top-right-radius', '9999px');
+  await expect(light).toHaveCSS('border-top-right-radius', '20px');
   await expect(dark).toHaveCSS('border-top-right-radius', '8px');
 });
 

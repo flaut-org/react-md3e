@@ -37,7 +37,10 @@ from application state.
 
 ## Appearance and layout
 
-`variant="connected"` (default) joins the corners with 2px gaps. Selected buttons become round.
+The default, `variant="connected"`, separates buttons by 2px. Selecting a button rounds its corners
+to half its visual height. When selection moves, the previous button returns to its resting shape.
+The [fast spatial spring](../motion.md#component-mapping) animates both changes without moving the buttons.
+
 `variant="standard"` uses independent shapes and 12px gaps. Pressing a button resizes it and its
 neighbors. Both variants respect reduced motion.
 
@@ -87,9 +90,9 @@ Export: `buttonGroupTokens`.
 | `buttonFlexGrow`              | `--md-comp-button-group-button-flex-grow`               | General direct-child flex growth; resting `1`, active standard `1.3`, adjacent standard `0.7`. Unitless number. |
 | `activeButtonFlexGrow`        | `--md-comp-button-group-active-button-flex-grow`        | Enabled active standard child; `buttonFlexGrow`, then `1.3`. Unitless number.                                   |
 | `adjacentButtonFlexGrow`      | `--md-comp-button-group-adjacent-button-flex-grow`      | Standard sibling adjacent to enabled active child; `buttonFlexGrow`, then `0.7`. Unitless number.               |
-| `connectedCornerSize`         | `--md-comp-button-group-connected-corner-size`          | General connected corners; inner system small (`--md-sys-shape-corner-small`, `8px`), outer/selected `9999px`.  |
-| `connectedOuterCornerSize`    | `--md-comp-button-group-connected-outer-corner-size`    | First/last child's outer logical corners; `connectedCornerSize`, then `9999px`.                                 |
-| `connectedSelectedCornerSize` | `--md-comp-button-group-connected-selected-corner-size` | Selected connected child's corners; `connectedCornerSize`, then `9999px`.                                       |
+| `connectedCornerSize`         | `--md-comp-button-group-connected-corner-size`          | Inner corners use `--md-sys-shape-corner-small` (`8px`). Outer and selected corners use half the button height. |
+| `connectedOuterCornerSize`    | `--md-comp-button-group-connected-outer-corner-size`    | Outer corners of the first and last buttons. Falls back to `connectedCornerSize`, then half the button height.  |
+| `connectedSelectedCornerSize` | `--md-comp-button-group-connected-selected-corner-size` | Selected button corners. Falls back to `connectedCornerSize`, then half the button height.                      |
 
 ### ButtonGroupButton
 

@@ -31,6 +31,36 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
+export const Alignment: Story = {
+  args: {
+    defaultValue: 'center',
+    slotProps: { root: { 'aria-label': 'Alignment' } },
+    children: (
+      <>
+        <ButtonGroupButton value="left">Left</ButtonGroupButton>
+        <ButtonGroupButton value="center">Center</ButtonGroupButton>
+        <ButtonGroupButton value="right">Right</ButtonGroupButton>
+      </>
+    ),
+  },
+};
+export const Sizes: Story = {
+  render: () => (
+    <div className="story-row">
+      {(['extraSmall', 'small', 'medium', 'large', 'extraLarge'] as const).map((size) => (
+        <ButtonGroup
+          key={size}
+          size={size}
+          defaultValue="light"
+          slotProps={{ root: { 'aria-label': `Appearance ${size}` } }}
+        >
+          <ButtonGroupButton value="light">Light</ButtonGroupButton>
+          <ButtonGroupButton value="dark">Dark</ButtonGroupButton>
+        </ButtonGroup>
+      ))}
+    </div>
+  ),
+};
 export const Standard: Story = { args: { variant: 'standard' } };
 export const Multiple: Story = { args: { selectionMode: 'multiple', defaultValue: ['light'] } };
 export const Disabled: Story = { args: { disabled: true } };
