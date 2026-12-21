@@ -1,6 +1,8 @@
 {
   "extends": "./tsconfig.tooling.json",
   "include": [
+    "apps/docs/**/*.ts",
+    "apps/docs/**/*.tsx",
     "packages/react-md3e/src/**/*.ts",
     "packages/react-md3e/src/**/*.tsx",
     "apps/next-fixture/app/**/*.ts",
@@ -19,5 +21,5 @@
     "packages/react-md3e/tests/vite-consumer/**/*.tsx",
     "packages/react-md3e/tests/browser/**/*.ts"
   ],
-  "exclude": ["node_modules", "**/dist/**", "**/.next/**"]
+  "exclude": ["node_modules", "**/dist/**", "**/.next/**", "apps/docs/out/**"]
 }

@@ -27,6 +27,7 @@ export default defineConfig(
       '**/node_modules/**',
       '**/dist/**',
       '**/.next/**',
+      'apps/docs/out/**',
       '**/next-env.d.ts',
       '**/coverage/**',
       '**/storybook-static/**',
@@ -194,6 +195,28 @@ export default defineConfig(
           ],
         },
       ],
+    },
+  },
+  {
+    name: 'react-md3e/docs',
+    files: ['apps/docs/**/*.{ts,tsx,mjs}'],
+    settings: helpers.getImportSettings({
+      javascript: true,
+      typescript: true,
+      typescriptResolver: { project: ['./apps/docs/tsconfig.json'], alwaysTryTypes: true },
+    }),
+    rules: {
+      'import-x/no-extraneous-dependencies': [
+        'error',
+        { packageDir: [`${workspaceRoot}apps/docs`, workspaceRoot], devDependencies: developmentFiles },
+      ],
+    },
+  },
+  {
+    name: 'react-md3e/docs-typescript-flags',
+    files: ['apps/docs/scripts/generate-api.mjs'],
+    rules: {
+      'no-bitwise': ['error', { allow: ['&', '|'] }],
     },
   },
   // Prettier owns formatting; the requested structural layout rules are applied afterward.

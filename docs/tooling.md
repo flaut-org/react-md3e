@@ -45,6 +45,9 @@ Keep exceptions local. Explain the constraint in the config and here rather than
 - ES2022 supports `for...of` without a polyfill. The config still rejects `for...in`, labels, and `with`.
 - Scripts and tests permit sequential awaits for server polling, stream reads, and ordered checks.
   The ripple hook can mutate its private `press` records. Other parameter mutation checks still apply.
+- The documentation app resolves `@/` through its own TypeScript config. Only its
+  [API generator](../apps/docs/scripts/generate-api.mjs) uses bitwise `&` and `|` to inspect TypeScript
+  symbol flags and combine type formatting options.
 - `label-has-associated-control` recognizes Checkbox, Radio, and Switch because they include label-associated inputs.
 - Airbnb's `anchor-is-valid` assumes a top-level `href` on Link. The [Link API](components/link.md)
   routes native attributes through `slotProps.root` and also permits other root elements.
@@ -108,13 +111,14 @@ See the [PR #170 investigation](testing/pr-170-ci.md).
 4. **Unit tests** runs `npm run test:unit` and `npm run test:release` after validation.
    HTTP tests need a production Next.js build and run later. Locally, `npm test` runs unit and HTTP tests.
 5. The build matrix runs `build:fixture`, `build:fixture:webpack`, `build:webpack-subpaths`,
-   `build:vite-fixture`, and `build:storybook` in parallel. Next.js archives include hidden output and links
+   `build:vite-fixture`, `build:storybook`, and `build:docs` in parallel. Next.js archives include hidden output and links
    but exclude the compiler cache. The [CSS checks](css-loading.md#verification) compare root and subpath imports.
 6. **HTTP integration** and **Playwright** test Turbopack and Webpack separately.
    Each bundler uses four Playwright shards, with one worker per shard, zero retries, and no focused tests.
    Each shard uses its Next.js build, the Vite cases, and the Storybook preview.
 7. **UI visual and interaction checks** uses the package and Storybook builds in the same pinned container.
-   It compares checked-in images without updating them. **UI Quality Gate** requires this job to pass.
+   It compares checked-in images without updating them. The job also runs `npm run test:docs` against
+   the static documentation artifact. **UI Quality Gate** requires this job to pass.
    [Baseline approval](testing/ui-quality.md#baseline-review) is a separate human review.
 8. **check** aggregates prerequisites. Failed, skipped, or cancelled prerequisites fail the aggregate check.
 
@@ -140,3 +144,19 @@ Then run `npm run build:vite-fixture` and `npm run build:storybook`.
 For the first shard, run `npm run test:browser -- --shard=1/4 --workers=1`.
 Replace `1` with `2`, `3`, or `4` for another shard. Omitting both flags runs the full suite with two
 local workers. See [Playwright sharding](https://playwright.dev/docs/test-sharding).
+
+## GitHub Pages deployment
+
+The [Documentation workflow](../.github/workflows/docs.yml) exports the Next.js site and publishes
+`apps/docs/out/`. It does not publish the npm package. After enabling **GitHub Actions** in
+**Settings → Pages → Build and deployment**, run **Actions → Documentation** on `main`.
+Subsequent pushes to `main` rebuild the site when Pages is enabled.
+
+The workflow takes the [base path](https://nextjs.org/docs/app/api-reference/config/next-config-js/basePath)
+from `actions/configure-pages`. The default project URL uses `/react-md3e`. A custom domain uses the root.
+Rebuild after changing domains because Next.js embeds the path at build time.
+
+To use `react-md3e.flaut.travel`, verify the domain and save it in **Settings → Pages** before editing DNS.
+Set the `react-md3e` CNAME to `flaut-org.github.io` without a repository path.
+Enable **Enforce HTTPS** when the certificate is ready. An Actions deployment needs no CNAME file.
+See [GitHub's custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).

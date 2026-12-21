@@ -6,6 +6,29 @@
 Use `slotProps.htmlInput` for native control attributes and `slotProps.root` for the wrapper.
 See [TextField slots](../slots/text-field.md) for replacements and callback state.
 
+## Variants
+
+The default `outlined` field has a border with a gap for its floating label.
+Set `variant="filled"` for a tinted background and a bottom indicator.
+Click either field or press Tab to see its focus indicator.
+
+```tsx
+import { TextField } from '@flaut-travel/react-md3e/text-field';
+
+export function TravelerDetails() {
+  return (
+    <>
+      <TextField label="Your name" defaultValue="Alex Morgan" />
+      <TextField variant="filled" label="City" defaultValue="Lisbon" />
+    </>
+  );
+}
+```
+
+## Controlled input
+
+Use `value` and `onChange` to keep the text in React state:
+
 ```tsx
 'use client';
 
@@ -27,6 +50,8 @@ export function Traveler() {
   );
 }
 ```
+
+## Props
 
 | Prop                                                                                       | Contract                                                                                        |
 | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |

@@ -7,7 +7,7 @@ Limit work to the user's request. Write public documentation and source identifi
 ## Find the owner
 
 - [packages/react-md3e](packages/react-md3e/) is the only publishable workspace.
-  [Next.js](apps/next-fixture/), [Storybook](stories/), and [Vite](packages/react-md3e/tests/vite-consumer/)
+  The [documentation site](apps/docs/), [Next.js fixture](apps/next-fixture/), [Storybook](stories/), and [Vite](packages/react-md3e/tests/vite-consumer/)
   consume built exports. Never alias them to library source.
 - Follow [component ownership and test placement](docs/component-structure.md).
   Nest private children and public composition parts under their owner. Move shared implementations to
@@ -24,6 +24,8 @@ Install Chromium with `npm exec -- playwright install chromium` before browser t
 | Task                                                     | Command                                                             |
 | -------------------------------------------------------- | ------------------------------------------------------------------- |
 | Build the package and generate example themes            | `npm run build`                                                     |
+| Run the documentation site on port 3001                  | `npm run dev:docs`                                                  |
+| Export and test the site after building the package      | `npm run build:docs`, then `npm run test:docs`                      |
 | Start the Next fixture or Storybook                      | `npm run dev` or `npm run storybook` (each builds first)            |
 | Watch UI source in a second terminal                     | `npm run dev:library`                                               |
 | Apply [lint and formatting rules](docs/tooling.md)       | `npm run lint:fix`, then `npm run format`                           |
@@ -32,6 +34,15 @@ Install Chromium with `npm exec -- playwright install chromium` before browser t
 
 Build before standalone lint, type, or unit checks. Rebuild after changes to theme generation or declarations.
 Keep exact dependency versions and update the root lockfile with dependency changes.
+
+## Keep the documentation site in sync
+
+Update the [documentation site](CONTRIBUTING.md#update-the-documentation-site) in the same change as
+the component or its documentation. Edit the source Markdown, not a copy of the article.
+Check affected live examples, props, defaults, accessibility notes, search results, and links.
+Register new families and guides in the [catalog](apps/docs/lib/catalog.ts).
+Rebuild the package and site, then verify the affected pages in the static export.
+Never commit generated API data or the exported site.
 
 ## Preserve package boundaries
 

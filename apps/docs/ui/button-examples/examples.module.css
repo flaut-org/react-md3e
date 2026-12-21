@@ -1,0 +1,359 @@
+.examples {
+  --frame-line: color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+  display: grid;
+  gap: 40px;
+  grid-template-columns: minmax(0, 1fr);
+  container-type: inline-size;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section h2 {
+  margin: 0;
+  font: 600 28px/36px var(--font-display);
+  letter-spacing: 0;
+}
+
+.heading,
+.codeBar,
+.toolbar,
+.card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.heading {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+.heading > span,
+.field,
+.shape,
+.controls > span,
+.toolbar,
+.card summary {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+}
+
+.heading > span {
+  color: var(--md-sys-color-primary);
+}
+
+.section > p {
+  max-inline-size: 65ch;
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+}
+
+.card {
+  min-inline-size: 0;
+  overflow: hidden;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--frame-line);
+  border-radius: 28px;
+}
+
+.playground {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+}
+
+.stage,
+.samples {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  padding: 32px;
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.stage {
+  min-block-size: 220px;
+}
+
+.samples {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px;
+  background: var(--md-sys-color-surface-container);
+  border-inline-start: 1px solid var(--frame-line);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field select {
+  min-block-size: 36px;
+  padding-inline: 12px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 8px;
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.shape {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shape legend {
+  padding: 0;
+  margin-block-end: 6px;
+}
+
+.shape label {
+  position: relative;
+  cursor: pointer;
+}
+
+.shape input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.shape span {
+  display: grid;
+  place-items: center;
+  min-block-size: 32px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 8px;
+}
+
+.shape input[value='round'] + span {
+  border-radius: 999px;
+}
+
+.shape input:checked + span {
+  border-color: transparent;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.shape input:focus-visible + span,
+.toolbar button:focus-visible,
+.card summary:focus-visible,
+.field select:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.toggles {
+  display: grid;
+  gap: 2px;
+  --md-comp-checkbox-touch-target-size: 28px;
+  --md-comp-checkbox-indicator-size: 16px;
+}
+
+.toggles label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.toggles label:has([aria-disabled='true']) {
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: not-allowed;
+}
+
+.codeBar {
+  padding: 14px 20px;
+  border-block-start: 1px solid var(--frame-line);
+  background: var(--md-sys-color-surface-container-highest);
+}
+
+.codeBar code {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font: 400 13px/20px var(--font-mono);
+  color: var(--md-sys-color-on-surface);
+}
+
+.codeBar button {
+  flex: none;
+  padding-inline: 12px;
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+}
+
+.toolbar {
+  padding: 10px 16px;
+  border-block-end: 1px solid var(--frame-line);
+}
+
+.toolbar > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbar button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+
+.toolbar button[aria-pressed='true'] {
+  color: var(--md-sys-color-on-secondary-container);
+  background: var(--md-sys-color-secondary-container);
+}
+
+.card details {
+  border-block-start: 1px solid var(--frame-line);
+}
+
+.card summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 10px 16px;
+  outline-offset: -4px;
+}
+
+.card summary:focus-visible {
+  outline-offset: -4px;
+}
+
+.card summary::-webkit-details-marker {
+  display: none;
+}
+
+.card details[open] summary > span {
+  transform: rotate(180deg);
+}
+
+.card pre {
+  overflow-x: auto;
+  padding: 16px;
+  margin: 0;
+  background: #211f27;
+  color: #ede6f4;
+  font: 400 13px/1.6 var(--font-mono);
+  tab-size: 2;
+}
+
+.expanded {
+  container-type: inline-size;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.expanded .samples {
+  min-block-size: min(45dvh, 520px);
+}
+
+@media (hover: hover) {
+  .toolbar button:hover,
+  .codeBar button:hover,
+  .card summary:hover {
+    background: var(--md-sys-color-surface-container-high);
+  }
+
+  .shape label:hover span {
+    border-color: var(--md-sys-color-primary);
+  }
+}
+
+@container (max-width: 635px) {
+  .playground {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .controls {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--frame-line);
+  }
+
+  .stage {
+    min-block-size: 180px;
+  }
+
+  .stage,
+  .samples {
+    padding: 24px 16px;
+  }
+}
+
+@container (max-width: 374px) {
+  .section h2 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .codeBar {
+    flex-wrap: wrap;
+  }
+
+  .codeBar code {
+    inline-size: 100%;
+  }
+
+  .codeBar button {
+    margin-inline-start: auto;
+  }
+
+  .samples,
+  .stage {
+    --md-comp-button-padding-inline: 16px;
+  }
+}
+
+@container (max-width: 290px) {
+  .samples,
+  .stage {
+    --md-comp-button-padding-inline: 8px;
+  }
+}
+
+@media (forced-colors: active) {
+  .shape input:checked + span {
+    border: 2px solid Highlight;
+    text-decoration: underline;
+  }
+}

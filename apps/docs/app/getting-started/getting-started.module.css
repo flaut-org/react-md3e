@@ -1,0 +1,58 @@
+.install {
+  --md-comp-tab-padding-inline: 6px;
+  --md-comp-tabs-container-color: var(--md-sys-color-surface-container-low);
+
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.command {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: #1e1b26;
+  color: #f5eff9;
+}
+
+.command pre {
+  white-space: pre-wrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: 13px/1.7 var(--font-mono);
+}
+
+.command button {
+  margin-inline-start: auto;
+}
+
+.example {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.example :global(.code-block) {
+  border-radius: 0;
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  min-height: 148px;
+  padding: 24px;
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+@media (max-width: 600px) {
+  .command {
+    padding: 12px 16px;
+  }
+
+  .command pre {
+    font-size: 12px;
+  }
+}

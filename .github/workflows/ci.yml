@@ -201,7 +201,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [fixture, 'fixture:webpack', webpack-subpaths, storybook, vite-fixture]
+        target: [fixture, 'fixture:webpack', webpack-subpaths, storybook, vite-fixture, docs]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -214,6 +214,14 @@ jobs:
         with:
           name: package-build
       - run: npm run build:${{ matrix.target }}
+      - uses: actions/upload-artifact@v7
+        if: matrix.target == 'docs'
+        with:
+          name: docs-build
+          path: apps/docs/out/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
       # Tar preserves hidden .next files, links and permissions without transporting its build cache.
       - name: Archive production fixture
         if: startsWith(matrix.target, 'fixture')
@@ -340,7 +348,12 @@ jobs:
         with:
           name: storybook-build
           path: storybook-static
+      - uses: actions/download-artifact@v7
+        with:
+          name: docs-build
+          path: apps/docs/out
       - run: npm run test:ui
+      - run: npm run test:docs
       - name: Upload UI evidence
         if: always()
         uses: actions/upload-artifact@v7
@@ -348,6 +361,7 @@ jobs:
           name: ui-quality-${{ github.run_attempt }}
           path: |
             test-results/ui/
+            test-results/docs/
             playwright-report/ui/
           if-no-files-found: warn
           retention-days: 14

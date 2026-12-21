@@ -2864,5 +2864,95 @@
         "title": "[PI-006] linear waves follow known value transitions but never animate from an unknown position"
       }
     ]
+  },
+  {
+    "id": "DOCS-001",
+    "component": "Documentation site",
+    "description": "The header and progress value fit the viewport. Wrapped catalog filters preserve the 48px chip touch targets.",
+    "source": "CONTRIBUTING.md#update-the-documentation-site",
+    "category": "layout",
+    "method": "Check page width and label bounds at desktop, intermediate, and narrow widths. Measure the distance between filter rows on mobile.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/docs/tests/site.spec.ts",
+        "title": "[DOCS-001] the header and progress value fit narrow and desktop layouts"
+      }
+    ]
+  },
+  {
+    "id": "DOCS-002",
+    "component": "Documentation site",
+    "description": "The site follows a saved color scheme. A preview can switch independently without overriding the rest of the document.",
+    "source": "CONTRIBUTING.md#update-the-documentation-site",
+    "category": "theme",
+    "method": "Measure rendered colors in both scopes before and after a page reload.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/docs/tests/site.spec.ts",
+        "title": "[DOCS-002] saved scheme and individual example themes update visible colors independently"
+      }
+    ]
+  },
+  {
+    "id": "DOCS-003",
+    "component": "Documentation site",
+    "description": "A shortcut cannot open search under a modal sheet. Cancelling returns focus to the trigger.",
+    "source": "CONTRIBUTING.md#update-the-documentation-site",
+    "category": "keyboard",
+    "method": "Open and dismiss both mobile sheets with keyboard input. Search from the page and follow a result to the property row.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/docs/tests/site.spec.ts",
+        "title": "[DOCS-003] keyboard search respects modal focus and reaches the selected API"
+      }
+    ]
+  },
+  {
+    "id": "DOCS-004",
+    "component": "Documentation site",
+    "description": "The table of contents identifies the selected destination even when the document cannot scroll it to the top.",
+    "source": "CONTRIBUTING.md#update-the-documentation-site",
+    "category": "integration",
+    "method": "Navigate to the last three anchors directly and by link. Inspect aria-current and the pagination icon font.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/docs/tests/site.spec.ts",
+        "title": "[DOCS-004] end-of-page links keep their section selected"
+      }
+    ]
+  },
+  {
+    "id": "DOCS-005",
+    "component": "Documentation site",
+    "description": "Visible labels match accessible names, navigation landmarks remain distinct, scrolling code accepts keyboard focus, and search matches have sufficient contrast.",
+    "source": "CONTRIBUTING.md#update-the-documentation-site",
+    "category": "accessibility",
+    "method": "Run axe on a dark documentation page and on the opened search dialog with a highlighted result.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/docs/tests/site.spec.ts",
+        "title": "[DOCS-005] documentation landmarks, labels, and dark search results are accessible"
+      }
+    ]
+  },
+  {
+    "id": "DOCS-006",
+    "component": "Documentation site",
+    "description": "TextField previews show only their own focus indicator. Native site controls retain visible keyboard focus.",
+    "source": "docs/components/text-field.md#variants",
+    "category": "integration",
+    "method": "Click the outlined field, tab into the filled field and check focus styles in standalone and composed examples. Check the site search shortcut separately.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/docs/tests/site.spec.ts",
+        "title": "[DOCS-006] outlined and filled examples use the field's own focus indicator"
+      }
+    ]
   }
 ]
