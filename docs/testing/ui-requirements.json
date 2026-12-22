@@ -981,6 +981,21 @@
     ]
   },
   {
+    "id": "FMI-048",
+    "component": "FabMenuItem",
+    "description": "At 200% text size, rounded corners leave the complete wrapped label visible in a 320px viewport.",
+    "source": "docs/components/fab.md#fab-menu",
+    "category": "visual",
+    "method": "Compare each fully visible action with the same action at identical bounds without overflow clipping in both directions.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/fab-menu/fab-menu-item/tests/wrapped-label.browser.spec.ts",
+        "title": "[FMI-048] wrapped labels paint every glyph inside rounded FAB menu items"
+      }
+    ]
+  },
+  {
     "id": "FDS-003",
     "component": "Search",
     "description": "The disabled source fieldset prevents opening an editable query or continuing to edit through a portal; controlled values still update.",
