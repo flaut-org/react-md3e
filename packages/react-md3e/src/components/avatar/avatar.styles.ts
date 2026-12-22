@@ -13,7 +13,6 @@ const iconStyles = {
 } satisfies StyleObject;
 
 const rootStyles = {
-  ...nativeHidden,
   'fontFamily': `var(${avatarTokens.fontFamily}, ${titleTypography.fontFamily})`,
   'fontSize': `var(${avatarTokens.fontSize}, ${titleTypography.fontSize})`,
   'lineHeight': `var(${avatarTokens.lineHeight}, ${titleTypography.lineHeight})`,
@@ -21,6 +20,7 @@ const rootStyles = {
   'letterSpacing': `var(${avatarTokens.letterSpacing}, ${titleTypography.letterSpacing})`,
   'position': 'relative',
   'display': 'inline-flex',
+  ...nativeHidden,
   'alignItems': 'center',
   'justifyContent': 'center',
   'boxSizing': 'border-box',
