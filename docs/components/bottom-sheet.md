@@ -44,8 +44,12 @@ Supply `header`, `children`, and `actions`. The close button appears by default.
 `showCloseButton={false}` to hide it or `closeText` to localize it. Use `keepMounted` to preserve
 form state. `initialFocus` and `finalFocus` accept booleans or refs to an `HTMLElement`.
 
-`showDragHandle` defaults true. The decorative handle is 32×4px in a 48px region. The panel uses
-28px top corners, full compact width, a 72px top clearance, and 56px margins above 640px.
+`showDragHandle` defaults true. The decorative handle is 32×4px in a 48px region. The modal panel
+has 28px top corners. On compact screens it fills the viewport width and leaves at least 72px above it.
+At viewport widths of 641px and above, the panel stays centered and grows to at most 640px.
+It leaves at least 56px above it and on each side. Set `bottomSheetTokens.width` on the paper or a
+portal ancestor to override the default width.
+
 Its content scrolls independently. The modal `viewport` clips without scrolling so initial focus
 cannot move the entering panel away from the bottom edge. Keep scrolling on `content`, not on
 `viewport`, when customizing slots. Base UI keyboard handling is scoped inside the Drawer root.
@@ -103,7 +107,7 @@ Export: `bottomSheetTokens`.
 | --------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
 | `zIndex`                          | `--md-comp-bottom-sheet-z-index`                             | Modal portal stacking level; `1400`.                                                               |
 | `backdropColor`                   | `--md-comp-bottom-sheet-backdrop-color`                      | Modal scrim; `color-mix(in srgb, scrim 32%, transparent)` using the system scrim role.             |
-| `width`                           | `--md-comp-bottom-sheet-width`                               | Paper inline size; `100%`, or `calc(100% - 112px)` for modal viewports at least 641px wide.        |
+| `width`                           | `--md-comp-bottom-sheet-width`                               | Paper inline size: `100%`. For modals at 641px and wider: `min(640px, 100% - 112px)`.              |
 | `maxHeight`                       | `--md-comp-bottom-sheet-max-height`                          | Paper block-size cap; `calc(100dvh - 72px)`, desktop modal `calc(100dvh - 56px)`, standard `none`. |
 | `borderRadius`                    | `--md-comp-bottom-sheet-border-radius`                       | Modal top corners; system extra-large corner (`28px`); general standard shape override.            |
 | `standardBorderRadius`            | `--md-comp-bottom-sheet-standard-border-radius`              | Standard paper corners; general `borderRadius`, then system large corner (`16px`).                 |
