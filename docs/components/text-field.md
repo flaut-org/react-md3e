@@ -57,7 +57,7 @@ export function Traveler() {
 | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
 | `variant`                                                                                  | outlined (default) or filled; no standard/MD2 alias                                             |
 | `label`                                                                                    | Visible floating label; without one, supply aria-label or aria-labelledby                       |
-| `helperText`, `error`                                                                      | Supporting text linked by aria-describedby; error applies error roles and aria-invalid          |
+| `helperText`, `error`                                                                      | Linked helper text. Errors mark the input `aria-invalid` and the helper as an alert.            |
 | `value`, `defaultValue`, `onChange`                                                        | Standard controlled/uncontrolled native input behavior; onChange is a React change event        |
 | `disabled`, `readOnly`, `required`                                                         | Native control restrictions/validation; only disabled omits the field from submission           |
 | `name`, `form`, `type`, `autoComplete`, `slotProps.htmlInput`                              | Passed to the actual control; native constraints such as email, pattern and maxLength apply     |
@@ -94,6 +94,15 @@ Single-line fields use Base UI Input. Multiline fields use a native `textarea`. 
 browser validation and normal form submission. Supply `error` and `helperText` for validation
 feedback. An empty required field does not show an error automatically. Reset controlled state
 in the form's `onReset` handler. Uncontrolled fields follow native reset behavior.
+
+When `error` is true, the helper has `role="alert"`, including in the initial HTML.
+To report a validation failure, replace the hint with the error message and set `error` together.
+The message stays linked to the control without moving focus. Clearing `error` removes the default
+alert role. Screen readers can differ in how they announce errors already present on page load.
+
+Choose when to validate. Changing an alert on each keystroke can interrupt typing.
+If your form already announces errors, set `slotProps.formHelperText['aria-live']` to `'off'`.
+An explicit helper `role` or `aria-live` replaces the default alert behavior.
 
 ## Appearance and server boundaries
 

@@ -31,7 +31,7 @@ const guidance: Record<string, string[]> = {
   ],
   'text-field': [
     'Prefer a visible `label`. If you omit it, put `aria-label` or `aria-labelledby` on `slotProps.htmlInput`, not the outer wrapper.',
-    'For invalid input, set `error` and use `helperText` to explain how to correct the value. The field associates the message with the input.',
+    'Set `error` and replace `helperText` with a correction. The helper becomes an alert and stays linked to the input. Avoid changing it on every keystroke.',
   ],
   'autocomplete': [
     'Label the field and use `getOptionLabel` to provide readable text for object options. Keep option labels distinct.',

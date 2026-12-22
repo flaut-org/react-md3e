@@ -22,6 +22,7 @@ const cities = [
 
 export function FieldsDemo() {
   const [text, setText] = useState('');
+  const [travelerError, setTravelerError] = useState(false);
   const [city, setCity] = useState<(typeof cities)[number] | null>(cities[0]!);
   const [selected, setSelected] = useState<string[]>(['Paris']);
   const [query, setQuery] = useState('');
@@ -46,7 +47,8 @@ export function FieldsDemo() {
             inputRef={inputRef}
             value={text}
             onChange={(event) => setText(event.target.value)}
-            helperText="Enter your full name"
+            error={travelerError}
+            helperText={travelerError ? 'Add your surname' : 'Enter your full name'}
             inputProps={{ maxLength: 30 }}
             slotProps={{
               root: {
@@ -105,6 +107,13 @@ export function FieldsDemo() {
         >
           Check field refs
         </Button>
+        <button
+          type="button"
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => setTravelerError((current) => !current)}
+        >
+          Toggle traveler error
+        </button>
       </section>
       <section>
         <h2>Native form</h2>

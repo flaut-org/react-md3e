@@ -38,6 +38,46 @@ test('floating labels and outline notches follow focus, values and native label/
   await expect(page.getByRole('textbox', { name: 'Server name' })).toHaveValue('Alex');
 });
 
+test('[TF-002] external validation exposes the focused field error as an alert', async ({ page }) => {
+  await page.goto('/fields');
+
+  const input = page.getByRole('textbox', { name: 'Traveler', exact: true });
+  const toggle = page.getByRole('button', { name: 'Toggle traveler error' });
+  const alerts = page.getByRole('main').getByRole('alert');
+  const helper = page.getByText('Enter your full name', { exact: true });
+
+  await expect(alerts).toHaveText(['Use the name on your passport']);
+  await input.fill('Alex');
+  await expect(helper).not.toHaveAttribute('role');
+  await expect(helper).not.toHaveAttribute('aria-live');
+
+  const id = await helper.evaluate((node) => node.id);
+
+  expect(id).toBeTruthy();
+  await toggle.click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue('Alex');
+  await expect(input).toHaveAttribute('aria-invalid', 'true');
+  await expect(input).toHaveAccessibleDescription('Add your surname');
+  await expect(helper).toHaveCount(0);
+
+  const alert = alerts.filter({ hasText: 'Add your surname' });
+
+  await expect(alerts).toHaveCount(2);
+  await expect(alert).toHaveAttribute('id', id);
+  await expect(input).toHaveAttribute('aria-describedby', id);
+  await page.keyboard.type(' Morgan');
+  await expect(alert).toHaveText('Add your surname');
+  await toggle.click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue('Alex Morgan');
+  await expect(input).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(input).toHaveAccessibleDescription('Enter your full name');
+  await expect(helper).toHaveAttribute('id', id);
+  await expect(helper).not.toHaveAttribute('role');
+  await expect(alerts).toHaveText(['Use the name on your passport']);
+});
+
 test('filled label moves continuously on focus, blur and reversal during an active transition', async ({ page }) => {
   await page.goto('/fields');
 
