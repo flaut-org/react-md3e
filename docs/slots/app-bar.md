@@ -14,6 +14,10 @@ configuration adds no wrappers. Navigation/action slots decorate their wrapper; 
 interactive child itself through that child's own API. Title/subtitle slots do not replace their
 content, and title appearance does not automatically create a heading role.
 
+The `row` class targets the grid that holds navigation and actions. Its minimum height comes
+from `appBarTokens.containerHeight` (64px by default). Taller controls increase the row height.
+In a collapsing flexible bar, a wrapped title increases the header height without moving this row.
+
 ```tsx
 <AppBar
   title="Library"

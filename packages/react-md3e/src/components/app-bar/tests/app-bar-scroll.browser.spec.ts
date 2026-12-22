@@ -1,5 +1,71 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { recordMotion } from '../../../../tests/browser/ui-quality/motion';
+import { expectSpatialConstraints } from '../../../../tests/browser/ui-quality/spatial';
+
+test('[ABT-003] wrapped compact labels leave the control row reachable', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/app-bar-scroll/wrapped');
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '32px';
+  });
+
+  const panel = page.getByTestId('journeys');
+  const bar = panel.locator('header');
+  const heading = bar.getByRole('heading');
+  const names = ['Back', 'Save', 'Share'];
+  const controls = Object.fromEntries(names.map((name) => [name, `header button[aria-label="${name}"]`]));
+
+  await expect(bar).toHaveAttribute('data-scroll-ready', 'true');
+  await expect(heading).toHaveCSS('font-size', '72px');
+  await heading.evaluate((node) => node.setAttribute('data-original', 'true'));
+  await panel.hover();
+
+  const motion = await recordMotion(page, { panel: '[data-testid="journeys"]', ...controls });
+
+  await page.mouse.wheel(0, 500);
+  await expect(bar).toHaveAttribute('data-scrolled', 'true');
+  await expect(bar).toHaveAttribute('data-collapsed', 'true');
+  await expect(heading).toHaveCSS('font-size', '44px');
+
+  const recording = await motion.stop(testInfo);
+
+  expectSpatialConstraints(
+    recording,
+    names.map((target) => ({
+      id: `ABT-003-${target}`,
+      kind: 'containment' as const,
+      target,
+      boundary: 'panel',
+    })),
+  );
+
+  for (const name of names) {
+    const button = bar.getByRole('button', { name });
+
+    expect(
+      await button.evaluate((node) => {
+        const rect = node.getBoundingClientRect();
+
+        return node.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+      }),
+    ).toBe(true);
+  }
+
+  for (const name of names) {
+    await bar.getByRole('button', { name }).click();
+    await expect(page.locator('output')).toHaveText(name);
+  }
+
+  await bar.getByRole('button', { name: 'Back' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(bar.getByRole('button', { name: 'Save' })).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.mouse.wheel(0, -800);
+  await expect(bar).toHaveAttribute('data-scrolled', 'false');
+  await expect(heading).toHaveAttribute('data-original', 'true');
+  await expect(page.locator('output')).toHaveText('Share');
+});
 
 test('flexible app bars collapse inside their nearest scroller, preserve one title and expand at the start', async ({
   page,

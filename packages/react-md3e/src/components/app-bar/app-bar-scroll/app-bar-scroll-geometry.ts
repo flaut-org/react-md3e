@@ -84,8 +84,6 @@ export function measureAppBar(header: HTMLElement, frame: HTMLElement) {
 
   frame.style.setProperty('--_app-bar-expanded-height', `${expandedHeight}px`);
   frame.style.setProperty('--_app-bar-compact-height', `${rowHeight + borderHeight}px`);
-  frame.style.setProperty('--_app-bar-row-height', `${rowHeight}px`);
-  frame.style.setProperty('--_app-bar-border-height', `${borderHeight}px`);
   frame.style.setProperty('--_app-bar-label-start', `${start}px`);
   frame.style.setProperty('--_app-bar-label-end', `${end}px`);
   frame.style.setProperty('--_app-bar-label-padding', labelPadding);

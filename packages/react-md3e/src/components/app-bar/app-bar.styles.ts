@@ -179,9 +179,6 @@ const rootStyles = {
     minBlockSize: 'var(--_app-bar-compact-height)',
     transform: 'translateY(calc(-1 * var(--_app-bar-hidden-offset, 0px)))',
     [contentSelector]: { minBlockSize: 0, blockSize: '100%' },
-    [rowSelector]: {
-      minBlockSize: `calc((1 - ${collapse}) * var(--_app-bar-row-height) + ${collapse} * (var(--_app-bar-compact-height) - var(--_app-bar-border-height)))`,
-    },
     [`&:is(.${appBarClasses.mediumFlexible}, .${appBarClasses.largeFlexible}):not(.${appBarClasses.scrollPinned})` as const]:
       {
         [labelSelector]: {
@@ -201,13 +198,11 @@ const rootStyles = {
   "&[data-settling='true']": {
     transition: `block-size ${motion('spatial', 'default')}, transform ${motion('spatial', 'default')}, ${surfaceTransition}`,
     [labelSelector]: { transition: labelTransition },
-    [rowSelector]: { transition: `min-block-size ${motion('spatial', 'default')}` },
     [typeSelector]: { transition: typeTransition },
   },
   '&[data-scroll-measuring]': {
     transition: 'none',
     [labelSelector]: { transition: 'none' },
-    [rowSelector]: { transition: 'none' },
     [typeSelector]: { transition: 'none' },
   },
   '@media (prefers-reduced-motion: reduce)': {
@@ -215,7 +210,6 @@ const rootStyles = {
     "&[data-scroll-ready='true']": {
       transition: 'none',
       [labelSelector]: { transition: 'none' },
-      [rowSelector]: { transition: 'none' },
       [typeSelector]: { transition: 'none' },
     },
   },

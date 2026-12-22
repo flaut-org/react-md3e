@@ -76,6 +76,21 @@
     ]
   },
   {
+    "id": "ABT-003",
+    "component": "AppBar",
+    "description": "A wrapping compact label must not move navigation and actions outside the scroll panel when the control row fits.",
+    "source": "docs/components/app-bar.md#scroll-and-positioning",
+    "category": "layout",
+    "method": "Scroll a narrow RTL panel with an enlarged title. Check control bounds, hit targets, activation, focus and label identity through collapse, resize and return.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/app-bar/tests/app-bar-scroll.browser.spec.ts",
+        "title": "[ABT-003] wrapped compact labels leave the control row reachable"
+      }
+    ]
+  },
+  {
     "id": "DP-001",
     "component": "DatePicker",
     "description": "Date entry selects sections and advances after numeric entry without manually typed separators; deleting a section preserves other sections.",
