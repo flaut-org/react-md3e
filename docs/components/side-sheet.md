@@ -44,7 +44,9 @@ Supply `header`, `children`, and `actions`. The close button appears by default.
 `showCloseButton={false}` to hide it or `closeText` to localize it. Use `keepMounted` to preserve
 form state. `initialFocus` and `finalFocus` accept booleans or refs to an `HTMLElement`.
 
-`anchor` is logical `end` (default) or `start`. Explicit or inherited RTL chooses the physical edge.
+`anchor` is logical `end` (default) or `start`. If an ancestor's HTML `dir` changes while the sheet is closed,
+the next opening uses the new direction for the panel and its physical edge.
+An [explicit slot direction](../slots/side-sheet.md#logical-placement-and-adaptations) takes precedence.
 Modal panels have 16px inward corners, 360px default width, a 400px maximum and a viewport-safe
 width on narrow screens. The modal `viewport` clips without scrolling so initial focus cannot move
 the entering panel away from its logical edge. Keep scrolling on `content`, not on `viewport`,

@@ -92,8 +92,9 @@ application's selected filters when needed.
 ChipSet is a wrapping Base UI Toolbar with one roving tab stop and a required nonempty aria-label
 or aria-labelledby in `slotProps.root`. Its [slot contract](../slots/chip-set.md) describes root
 replacement and native props. Arrow keys navigate without selecting; Home/End reach the first/last control.
-Disabled chips are skipped. Horizontal sets follow explicit or inherited RTL; orientation="vertical"
-uses Up/Down. loopFocus defaults to true. disabled disables the entire set.
+Disabled chips are skipped. Horizontal arrows follow changes to the inherited HTML `dir` unless
+you set `slotProps.root.dir` on ChipSet. Vertical sets use Up and Down in either direction.
+`loopFocus` defaults to true. `disabled` disables the entire set.
 
 Each primary/remove action is its own native button; buttons are never nested. Enter/Space invoke
 the focused action once. Filter/selectable input buttons expose aria-pressed. Remove buttons have

@@ -82,6 +82,20 @@ const listTag = (html) => html.match(/<(?:div|section)\b[^>]*data-md3-tab-list="
 const indicatorTag = (html) => html.match(/<span\b[^>]*data-md3-tab-indicator=""[^>]*>/)?.[0];
 const classNames = (tag) => new Set(tag.match(/class="([^"]+)"/)[1].split(/\s+/));
 
+function renderListTree(props) {
+  let tree;
+
+  function Probe() {
+    tree = TabList(props);
+
+    return null;
+  }
+
+  renderToStaticMarkup(createElement(Probe));
+
+  return tree;
+}
+
 test('TL-G1/L1 default list retains direct tab order and one initially hidden measured indicator', () => {
   const html = render();
 
@@ -225,7 +239,7 @@ test('TL-I1/X1 alias handlers compose consumer-first and all native refs keep Re
 
     return () => detached.push(name);
   };
-  const tree = TabList({
+  const tree = renderListTree({
     scrollable: true,
     selectionFollowsFocus: true,
     loopFocus: false,
@@ -261,7 +275,7 @@ test('TL-M1/V1 measured indicator state refs and geometry survive customization 
     return () => cleanup.push(name);
   };
   let received;
-  const tree = TabList({
+  const tree = renderListTree({
     slotProps: {
       root: { 'aria-label': 'Travel views' },
       indicator: (state) => {

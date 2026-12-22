@@ -1994,6 +1994,51 @@
     ]
   },
   {
+    "id": "DIR-001",
+    "component": "Tabs",
+    "description": "Automatic tab activation follows the current HTML direction without resetting the selected panel.",
+    "source": "docs/components/tabs.md#presentation-and-rendering",
+    "category": "keyboard",
+    "method": "Change the ancestor and document dir, check physical order, indicator alignment, focus and selection, and toggle an explicit override.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/internal/hooks/tests/use-inherited-direction.browser.spec.ts",
+        "title": "[DIR-001] Tabs follow live HTML direction without losing selection or remounting"
+      }
+    ]
+  },
+  {
+    "id": "DIR-002",
+    "component": "ChipSet",
+    "description": "Horizontal arrows follow changes to HTML direction, skip disabled chips and preserve selection. Vertical navigation stays independent of direction.",
+    "source": "docs/components/chip.md#grouping-removal-and-accessibility",
+    "category": "keyboard",
+    "method": "Compare native and chip order, press arrow keys and check focus and callback counts with inherited and explicit directions.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/internal/hooks/tests/use-inherited-direction.browser.spec.ts",
+        "title": "[DIR-002] ChipSet arrows follow live direction and skip disabled chips without selecting"
+      }
+    ]
+  },
+  {
+    "id": "DIR-003",
+    "component": "SideSheet",
+    "description": "The default end edge and panel direction reflect the current inherited or explicit HTML direction on each opening.",
+    "source": "docs/components/side-sheet.md#content-and-layout",
+    "category": "rtl",
+    "method": "Reopen after direction changes and compare the computed panel direction and physical bounds with the viewport.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/internal/hooks/tests/use-inherited-direction.browser.spec.ts",
+        "title": "[DIR-003] SideSheet opens at the current logical end after direction changes"
+      }
+    ]
+  },
+  {
     "id": "TPI-004",
     "component": "ThemeProvider",
     "description": "Consumer preference controls do not overwrite bootstrap during hydration and preserve native interaction, persistence and layout.",
