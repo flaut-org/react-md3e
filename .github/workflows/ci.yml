@@ -352,7 +352,7 @@ jobs:
         with:
           name: docs-build
           path: apps/docs/out
-      - run: npm run test:ui
+      - run: npm run test:ui -- --workers=1
       - run: npm run test:docs
       - name: Upload UI evidence
         if: always()
