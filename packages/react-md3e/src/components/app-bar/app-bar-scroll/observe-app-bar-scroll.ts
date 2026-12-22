@@ -207,15 +207,7 @@ export function observeAppBarScroll(
     bar.style.removeProperty('--_app-bar-collapse');
     bar.style.removeProperty('--_app-bar-hidden-offset');
 
-    for (const key of [
-      'expanded-height',
-      'compact-height',
-      'row-height',
-      'border-height',
-      'label-start',
-      'label-end',
-      'label-padding',
-    ]) {
+    for (const key of ['expanded-height', 'compact-height', 'label-start', 'label-end', 'label-padding']) {
       frame.style.removeProperty(`--_app-bar-${key}`);
     }
   };

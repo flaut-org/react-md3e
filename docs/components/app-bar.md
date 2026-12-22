@@ -128,7 +128,8 @@ JavaScript animation loop, velocity-based fling simulation, generated stylesheet
 The title, subtitle and custom children each render once. The same label moves into the compact
 navigation row; heading IDs, input values and child state survive collapse. The expanded height is
 measured from natural contents. Compact height grows for wrapping text, larger typography and tall
-controls, rather than clipping them. Resizing, content changes and theme/font changes remeasure the
+controls, rather than clipping them. In a flexible bar, the controls stay in the top row even
+when the compact label is taller than the scroll panel. Resizing, content changes and theme/font changes remeasure the
 same label. Centered labels reserve balanced side widths, and logical insets support RTL.
 A focused action or input keeps the bar visible; keyboard focus entering a hidden bar reveals it
 immediately. Search continues to own its dialog and focus restoration.
