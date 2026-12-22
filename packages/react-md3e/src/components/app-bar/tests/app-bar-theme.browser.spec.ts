@@ -6,7 +6,14 @@ import { readBackgroundColor } from './read-background-color.helper';
 
 async function recordThemeColors(scope: Locator) {
   return scope.evaluateHandle((root) => {
-    const frames: { time: number; scheme: string; background: string; reference: string; image: string }[] = [];
+    const frames: {
+      time: number;
+      scheme: string;
+      scrolled: boolean;
+      background: string;
+      reference: string;
+      image: string;
+    }[] = [];
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d')!;
 
@@ -30,6 +37,7 @@ async function recordThemeColors(scope: Locator) {
       frames.push({
         time: performance.now(),
         scheme: getComputedStyle(root).colorScheme,
+        scrolled: bar.dataset.scrolled === 'true',
         background: normalize(style.backgroundColor),
         reference: normalize(getComputedStyle(reference).backgroundColor),
         image: style.backgroundImage,
@@ -97,7 +105,10 @@ async function checkThemeChanges(
 
       await page.getByRole('button', { name: 'Switch theme' }).click();
       await expect(scope).toHaveAttribute('data-color-scheme', nextScheme);
-      await page.waitForFunction((state) => state.frames.length >= 18, colors);
+      await page.waitForFunction(
+        ({ state, target }) => state.frames.filter((frame) => frame.scheme === target).length >= 18,
+        { state: colors, target: nextScheme },
+      );
 
       const frames = await colors.evaluate((state) => state.stop());
       const geometry = await motion.stop(testInfo, `${scrolled}-${nextScheme}-geometry`);
@@ -149,7 +160,10 @@ async function checkScrollSurface(page: Page, testInfo: TestInfo, scheme: 'expre
 
     await page.getByRole('button', { name: 'Toggle scroll surface' }).click();
     await expect(bar).toHaveAttribute('data-scrolled', String(scrolled));
-    await page.waitForFunction((state) => state.frames.length >= 18, colors);
+    await page.waitForFunction(
+      ({ state, target }) => state.frames.filter((frame) => frame.scrolled === target).length >= 18,
+      { state: colors, target: scrolled },
+    );
 
     const frames = await colors.evaluate((state) => state.stop());
     const geometry = await motion.stop(testInfo, `scroll-${scrolled}`);
