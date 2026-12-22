@@ -31,8 +31,8 @@ const floatingLabelTypography = {
 const inputFocus = `:has(:where(.${classes.htmlInput}):focus)` as const;
 const floating =
   `&:not(.${classes.notShrink}):is(${inputFocus}, :has(.${classes.htmlInput}:not(:placeholder-shown)), :has(.${classes.htmlInput}:autofill), .${classes.shrink})` as const;
-const multilineFloating =
-  `&.${classes.multiline}:not(.${classes.notShrink}):is(${inputFocus}, :has(.${classes.htmlInput}:not(:placeholder-shown)), .${classes.shrink})` as const;
+const fieldGap = token('gap', '12px');
+const withPrefix = 'fit-content(50%) minmax(min(3ch, 25%), 1fr)';
 const disabledForeground = `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`;
 const rootStyles = {
   '--_field-outline': token('outlineColor', color('outline')),
@@ -44,7 +44,8 @@ const rootStyles = {
   '--_field-placeholder-opacity': '0',
   '--_field-placeholder-color': token('placeholderColor', color('onSurfaceVariant')),
   '--_field-column': '1',
-  '--_field-leading': '0px',
+  '--_field-label-rest': '50%',
+  '--_field-label-float': '0px',
   'display': 'inline-flex',
   'flexDirection': 'column',
   'verticalAlign': 'top',
@@ -67,23 +68,32 @@ const rootStyles = {
   [floating]: {
     '--_field-placeholder-opacity': '1',
     [`& .${classes.inputLabel}` as const]: {
-      insetBlockStart: token('floatingLabelInsetBlockStart', '0px'),
-      insetInlineStart: 0,
-      maxInlineSize: '100%',
+      '--md3e-text-field-float': '1',
       ...floatingLabelTypography,
     },
     [`& .${classes.notch}` as const]: { maxInlineSize: '100%', paddingInline: 4 },
   },
   [`&.${classes.hasStartAdornment}` as const]: {
     '--_field-column': '2',
-    '--_field-leading': '36px',
-    [`& .${classes.input}` as const]: { gridTemplateColumns: 'auto minmax(0, 1fr)' },
+    [`& .${classes.input}` as const]: { gridTemplateColumns: withPrefix },
+    [`&.${classes.outlined} .${classes.inputLabel}` as const]: {
+      '@supports (inset-inline-start: anchor-size(inline))': {
+        '--_field-prefix': `calc(anchor-size(--md3e-field-prefix inline, 0px) + ${fieldGap})`,
+        '--_field-shift': 'calc(var(--_field-prefix) * pow(clamp(0, var(--md3e-text-field-float), 1), 3))',
+        'insetInlineStart': 'calc(-1 * var(--_field-shift))',
+        'maxInlineSize': 'calc(100% + var(--_field-shift))',
+      },
+    },
+    [`${floating}.${classes.outlined} .${classes.inputLabel}` as const]: {
+      '@supports not (inset-inline-start: anchor-size(inline))': { gridColumn: '1 / span 2' },
+    },
   },
   [`&.${classes.hasEndAdornment} .${classes.input}` as const]: { gridTemplateColumns: 'minmax(0, 1fr) auto' },
   [`&.${classes.hasStartAdornment}.${classes.hasEndAdornment} .${classes.input}` as const]: {
-    gridTemplateColumns: 'auto minmax(0, 1fr) auto',
+    gridTemplateColumns: `${withPrefix} auto`,
   },
   [`&.${classes.filled}` as const]: {
+    '--_field-label-float': '8px',
     '--_field-outline': token('outlineColor', color('onSurfaceVariant')),
     [`& .${classes.input}` as const]: {
       backgroundColor: token('containerColor', color('surfaceContainerHighest')),
@@ -101,9 +111,6 @@ const rootStyles = {
     [`&.${classes.hasLabel} .${classes.htmlInput}` as const]: { paddingBlock: '24px 8px' },
     [floating]: {
       [`& .${classes.inputLabel}` as const]: {
-        insetBlockStart: token('floatingLabelInsetBlockStart', '8px'),
-        insetInlineStart: 'var(--_field-leading)',
-        maxInlineSize: 'calc(100% - var(--_field-leading))',
         transform: 'none',
       },
     },
@@ -118,13 +125,7 @@ const rootStyles = {
   [`&:not(.${classes.hasLabel}) .${classes.notch}` as const]: { display: 'none' },
   [`&:not(.${classes.hasLabel})` as const]: { '--_field-placeholder-opacity': '1' },
   [`&.${classes.multiline} .${classes.input}` as const]: { alignItems: 'flex-start' },
-  [`&.${classes.multiline} .${classes.inputLabel}` as const]: { insetBlockStart: 28 },
-  [`${multilineFloating} .${classes.inputLabel}` as const]: {
-    insetBlockStart: token('floatingLabelInsetBlockStart', '0px'),
-  },
-  [`${multilineFloating}.${classes.filled} .${classes.inputLabel}` as const]: {
-    insetBlockStart: token('floatingLabelInsetBlockStart', '8px'),
-  },
+  [`&.${classes.multiline}` as const]: { '--_field-label-rest': '28px' },
   '@media (hover: hover)': {
     [`&:hover:not(.${classes.disabled}):not(${inputFocus})` as const]: {
       '--_field-outline': stateToken('hoveredOutlineColor', 'outlineColor', color('onSurface')),
@@ -195,7 +196,8 @@ const containerStyles = {
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr)',
   alignItems: 'center',
-  gap: token('gap', '12px'),
+  gap: fieldGap,
+  anchorScope: '--md3e-field-prefix',
   minBlockSize: token('minHeight', '56px'),
   boxSizing: 'border-box',
   paddingInline: token('paddingInline', '16px'),
@@ -243,20 +245,21 @@ export const textFieldInput = css`
 const labelSpatialMotion = 'var(--_field-label-spatial-motion)';
 const labelMotionStyles = { '--_field-label-spatial-motion': motion('spatial') } satisfies StyleObject;
 const labelStyles = {
+  '@property --md3e-text-field-float': { syntax: '"<number>"', inherits: 'false', initialValue: 0 },
   ...labelTypography,
   ...labelMotionStyles,
-  position: 'absolute',
-  gridColumn: '1 / span var(--_field-column)',
-  gridRow: 1,
-  insetInlineStart: 'var(--_field-leading)',
-  insetBlockStart: '50%',
-  transform: 'translateY(-50%)',
-  maxInlineSize: 'calc(100% - var(--_field-leading))',
-  overflow: 'hidden',
-  whiteSpace: 'nowrap',
-  textOverflow: 'ellipsis',
-  pointerEvents: 'none',
-  transition: `inset-block-start ${labelSpatialMotion}, inset-inline-start ${labelSpatialMotion}, transform ${labelSpatialMotion}, font-size ${labelSpatialMotion}, line-height ${labelSpatialMotion}, letter-spacing ${labelSpatialMotion}, color ${motion('effects')}`,
+  'position': 'absolute',
+  'gridColumn': 'var(--_field-column) / span 1',
+  'gridRow': 1,
+  'insetInlineStart': 0,
+  'insetBlockStart': `calc(var(--_field-label-rest) * (1 - var(--md3e-text-field-float)) + ${token('floatingLabelInsetBlockStart', 'var(--_field-label-float)')} * var(--md3e-text-field-float))`,
+  'transform': 'translateY(-50%)',
+  'maxInlineSize': '100%',
+  'overflow': 'hidden',
+  'whiteSpace': 'nowrap',
+  'textOverflow': 'ellipsis',
+  'pointerEvents': 'none',
+  'transition': `--md3e-text-field-float ${labelSpatialMotion}, transform ${labelSpatialMotion}, font-size ${labelSpatialMotion}, line-height ${labelSpatialMotion}, letter-spacing ${labelSpatialMotion}, color ${motion('effects')}`,
 } satisfies StyleObject;
 
 export const textFieldLabel = css`
@@ -296,7 +299,13 @@ const adornmentStyles = {
   'gap': 4,
   'flexShrink': 0,
   'gridRow': 1,
-  [`&.${classes.startAdornment}` as const]: { gridColumn: 1 },
+  [`&.${classes.startAdornment}` as const]: {
+    gridColumn: 1,
+    anchorName: '--md3e-field-prefix',
+    minInlineSize: 0,
+    overflowWrap: 'anywhere',
+    marginBlock: 16,
+  },
   [`&.${classes.endAdornment}` as const]: { gridColumn: '-2 / -1' },
   'color': color('onSurfaceVariant'),
   '& > svg': { inlineSize: 24, blockSize: 24, fill: 'currentColor' },

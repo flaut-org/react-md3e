@@ -447,6 +447,21 @@
     ]
   },
   {
+    "id": "TFP-001",
+    "component": "TextField",
+    "description": "Resting labels align with the editable input after text and icon prefixes without overlapping either adornment.",
+    "source": "docs/components/text-field.md#props",
+    "category": "layout",
+    "method": "Compare the label, control and prefix rectangles in narrow LTR and RTL fields at normal and enlarged text sizes.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/text-field/tests/text-field-prefix.browser.spec.ts",
+        "title": "[TFP-001] resting labels share the input column between adornments"
+      }
+    ]
+  },
+  {
     "id": "CHK-001",
     "component": "Checkbox",
     "description": "Checking an empty box reveals the first leg of the mark before its tip while the fill changes. The mark stays inside the box and clears on interruption. Initial checked, mixed, reduced-motion and forced-color marks do not draw on entry.",

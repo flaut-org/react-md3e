@@ -72,8 +72,13 @@ standalone input-component API, nested InputBase slot API, `notchedOutline` slot
 MD2 `standard` variant, minRows/maxRows autosizing or MUI theme/context contract. Slot prop types follow
 the default native parts rather than automatically inferring replacement-specific required props.
 
-Default DOM layout, extracted CSS, label motion, forced colors and existing client boundary are
-preserved. No styling runtime, observer, context or additional client entry is introduced. The
+The resting `inputLabel` shares the `htmlInput` column. The leading `startAdornment` span reserves
+its own width plus the field's `gap` token (12px by default). Long prefixes can wrap within half
+the available content width. The filled label stays in the input column. The outlined label moves
+to the notch when it floats.
+
+The default DOM layout, extracted CSS, forced colors and existing client boundary are preserved.
+No styling runtime, observer, context or additional client entry is introduced. The
 `Components/TextField slots` stories exercise all five replacements, callback owner state, legacy
 alias precedence, event counts, native constraints, refs/unmount cleanup, multiline and RTL.
 
