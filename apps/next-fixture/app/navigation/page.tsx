@@ -120,6 +120,9 @@ export default function NavigationPage() {
               },
             }}
           >
+            <NavigationItem value="travel" icon="◇">
+              International journeys and travel reservations across the entire world
+            </NavigationItem>
             <NavigationItem value="inbox" icon="▣" badge="24">
               Inbox
             </NavigationItem>

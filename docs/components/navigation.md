@@ -210,7 +210,10 @@ focus trap. Both use 360px width, 16px logical end corners, 12px outer row inset
 indicators at the default width, 16px internal insets, 24px icons, 12px icon-label gaps and labelLarge.
 Header typography is titleSmall; the 56px minimum header slot, 12px block padding and optional footer
 are explicit web composition defaults. Standard surfaces use surface; modal surfaces use
-surfaceContainerLow and level-1 elevation. Short trailing badge labels align after the item label.
+surfaceContainerLow and level-1 elevation. Both variants follow the
+[Material drawer guidelines](https://m3.material.io/components/navigation-drawer/guidelines):
+destination labels stay on one line and show an ellipsis when they do not fit. The accessible name
+keeps the full text. Short trailing badge labels align after the item label.
 Use sections, headings, and dividers as children. Component imports load their styles automatically.
 
 Modal drawer/rail use Base UI Drawer for portals, focus containment/restoration, scroll locking,

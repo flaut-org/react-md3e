@@ -601,6 +601,25 @@
     ]
   },
   {
+    "id": "ND-003",
+    "component": "NavigationDrawer",
+    "description": "Standard and modal drawers truncate long destination labels on one line without shortening the accessible name.",
+    "source": "docs/components/navigation.md#navigationdrawer-and-modal-contract",
+    "category": "layout",
+    "method": "Compare rendered label and line heights, overflow, accessible names and keyboard selection at the default width and in a compact RTL drawer with enlarged text.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/navigation-drawer/tests/navigation-drawer.browser.spec.ts",
+        "title": "[ND-003] standard and modal drawers truncate long labels without shortening accessible names"
+      },
+      {
+        "file": "packages/react-md3e/src/components/navigation-drawer/tests/navigation-drawer.browser.spec.ts",
+        "title": "[ND-003] compact RTL drawers keep enlarged labels on one line next to a badge"
+      }
+    ]
+  },
+  {
     "id": "NR-001",
     "component": "NavigationRail",
     "description": "Canceled modal rail swipes preserve the anchoring viewport edge while retaining the rail width spring, both directions and motion schemes.",
