@@ -241,3 +241,59 @@ test('TNS-001 collapsed narrow forwarding toolbar retains its independent FAB ac
     JSON.stringify({ Undo: 0, Save: 0, Publish: 0, Preview: 0, Add: 1 }),
   );
 });
+
+test('[TNS-002] vertical toolbars reveal focused actions inside short panes', async ({ page }) => {
+  await openFixture(page);
+
+  const pane = page.getByTestId('short-toolbar-pane');
+  const surface = pane.locator('[data-md3-toolbar-surface]');
+  const first = pane.getByRole('button', { name: 'Undo' });
+  const last = pane.getByRole('button', { name: 'Preview' });
+  let activations = 0;
+
+  for (const overflow of ['visible', 'hidden']) {
+    for (const height of [260, 160]) {
+      await pane.evaluate(
+        (element, size) => {
+          element.style.setProperty('overflow', size.overflow);
+          element.style.setProperty('height', `${size.height}px`);
+        },
+        { overflow, height },
+      );
+      await pane.scrollIntoViewIfNeeded();
+
+      const bounds = await pane.boundingBox();
+      const panel = await surface.boundingBox();
+
+      expect(panel!.y - bounds!.y).toBeGreaterThanOrEqual(23.5);
+      expect(bounds!.y + bounds!.height - panel!.y - panel!.height).toBeGreaterThanOrEqual(23.5);
+      expect(await surface.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+
+      await first.focus();
+
+      const scrollY = await page.evaluate(() => window.scrollY);
+
+      await page.keyboard.press('End');
+      await expect(last).toBeFocused();
+      await expect.poll(async () => (await revealedTarget(last)).visible48pxTarget).toBe(true);
+      expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
+      await page.keyboard.press('Home');
+      await expect(first).toBeFocused();
+      await page.keyboard.press('ArrowDown');
+      await expect(pane.getByRole('button', { name: 'Publish' })).toBeFocused();
+      await page.keyboard.press('ArrowDown');
+      await expect(last).toBeFocused();
+      await expect.poll(async () => (await revealedTarget(last)).visible48pxTarget).toBe(true);
+      expect(await surface.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+      expect(await pane.evaluate((element) => element.scrollTop)).toBe(0);
+      expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
+
+      const target = await revealedTarget(last);
+
+      await page.mouse.click(target.x, target.y);
+      activations += 1;
+      await expect(page.getByTestId('narrow-toolbar-counts')).toContainText(`"Preview":${activations}`);
+      await last.press('Home');
+    }
+  }
+});

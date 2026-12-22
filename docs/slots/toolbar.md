@@ -61,6 +61,9 @@ local scroll area when all actions cannot fit, including an expanded primary act
 FAB; focusing an offscreen command reveals its own native target in LTR and RTL. Transparent
 forwarding replacements retain that behavior through the existing classes and markers. An existing
 ToolbarOverflow host remains capped to the surface width for its automatic menu measurement.
+For an absolute vertical toolbar, the `root` reserves 24px at each end of the pane by default.
+The `controls` slot fits inside that frame. The `surface` scrolls vertically without shrinking the actions.
+Vertical toolbars hide the scrollbar so it cannot intercept the edge of a button.
 
 Own props are children, variant, color, orientation, position, placement, leading, trailing,
 primaryAction, align, keyboardNavigation, loopFocus, scrollTarget, scrollThreshold, fullWidth,

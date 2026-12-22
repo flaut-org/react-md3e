@@ -89,6 +89,7 @@ const rootStyles = {
   [`&.${toolbarClasses.withFab}.${toolbarClasses.vertical}` as const]: { minInlineSize: '80px' },
   [`&.${toolbarClasses.floating}.${toolbarClasses.vertical}` as const]: {
     '--_toolbar-margin': `var(${toolbarTokens.verticalExternalMargin}, var(${toolbarTokens.externalMargin}, 24px))`,
+    '&:not([hidden])': { display: 'flex' },
   },
   [`&.${toolbarClasses.elevation0}` as const]: { '--_toolbar-shadow': `var(${toolbarTokens.containerShadow}, none)` },
   [`&.${toolbarClasses.elevation1}` as const]: {
@@ -174,7 +175,6 @@ const controlsStyles = {
   'transition': `translate ${motion('spatial')}, opacity ${motion('effects')}, gap ${motion('spatial')}`,
   [`&:where(.${toolbarClasses.root}.${toolbarClasses.vertical} > .${toolbarClasses.controls})` as const]: {
     flexDirection: 'column',
-    maxBlockSize: 'inherit',
   },
   [`&:where(.${toolbarClasses.root}.${toolbarClasses.fabPositionStart} > .${toolbarClasses.controls})` as const]: {
     flexDirection: 'row-reverse',
@@ -270,12 +270,11 @@ const surfaceStyles = {
       flexDirection: 'column',
       minInlineSize: 'var(--_toolbar-size)',
       minBlockSize: 0,
-      maxBlockSize: 'inherit',
       paddingBlock: 'var(--_toolbar-padding)',
       paddingInline: 'var(--_toolbar-padding)',
       overflowY: 'auto',
       overscrollBehavior: 'contain',
-      scrollbarWidth: 'thin',
+      scrollbarWidth: 'none',
     },
   [`&:where(.${toolbarClasses.withFab} > .${toolbarClasses.controls}[data-expanded="false"] > *).${toolbarClasses.surface}` as const]:
     {

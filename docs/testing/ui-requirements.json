@@ -710,6 +710,21 @@
     ]
   },
   {
+    "id": "TNS-002",
+    "component": "Toolbar",
+    "description": "An absolute vertical toolbar in a short pane preserves its margins and scrolls locally to reveal focused actions.",
+    "source": "docs/components/toolbar.md#api-and-composition",
+    "category": "keyboard",
+    "method": "Resize an ordinary or clipped pane, compare surface and pane bounds, and check focus, hit targets, activation and scroll offsets after keyboard navigation.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/toolbar/tests/toolbar-narrow.browser.spec.ts",
+        "title": "[TNS-002] vertical toolbars reveal focused actions inside short panes"
+      }
+    ]
+  },
+  {
     "id": "TPS-002",
     "component": "ThemeProvider",
     "description": "Client root slots forward callback refs with unmount cleanup and preserve once-only pointer and keyboard activation without hydration errors.",
