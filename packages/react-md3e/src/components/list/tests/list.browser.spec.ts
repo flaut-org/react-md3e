@@ -49,6 +49,47 @@ test('single-selection listbox enters the selected option and supports arrows, H
   await expect(list.getByRole('option', { name: 'Deutsch' })).toBeDisabled();
 });
 
+test('[LST-066] a mouse-first choice leaves one tab stop and Tab exits the list', async ({ page }) => {
+  await page.setContent('<input><button tabindex="0">Native</button><button tabindex="0">After</button>');
+
+  const native = page.getByRole('button', { name: 'Native' });
+
+  await native.click();
+  await page.keyboard.press('Shift+Tab');
+
+  const reverseStaysOnButton = await native.evaluate((button) => document.activeElement === button);
+
+  for (const reverse of [false, true]) {
+    await page.goto('/lists');
+
+    const list = page.getByTestId('currency-list');
+    const after = page.getByRole('button', { name: 'Select USD from code' });
+    const before = page.getByLabel('Filter currency');
+    const stops = list.locator('[role="option"][tabindex="0"]');
+    const choice = list.getByRole('option', { name: reverse ? 'Ukrainian hryvnia UAH' : 'Euro EUR' });
+
+    await after.click();
+    await expect(stops).toHaveAccessibleName('US dollar USD');
+    await choice.click();
+    await expect(choice).toBeFocused();
+    await expect(choice).toHaveAttribute('aria-selected', 'true');
+    await expect(stops).toHaveCount(1);
+    await expect(choice).toHaveAttribute('tabindex', '0');
+    await page.keyboard.press(reverse ? 'Shift+Tab' : 'Tab');
+
+    const exitsBackward = reverse && !reverseStaysOnButton;
+
+    if (reverse && reverseStaysOnButton) {
+      await expect(choice).toBeFocused();
+      await page.keyboard.press('Tab');
+    }
+
+    await expect(exitsBackward ? before : after).toBeFocused();
+    await page.keyboard.press(exitsBackward ? 'Tab' : 'Shift+Tab');
+    await expect(choice).toBeFocused();
+  }
+});
+
 test('multiple selection toggles checkbox visuals independently with one roving tab stop', async ({ page }) => {
   await page.goto('/lists');
 

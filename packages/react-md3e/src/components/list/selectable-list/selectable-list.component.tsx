@@ -42,7 +42,7 @@ export function SelectableList({
   };
   const resolvedRootProps = resolveSlotProps(slotProps?.root, ownerState);
   const typeahead = useListTypeahead();
-  const { ref: entryRef, onBlur: handleBlur } = useListEntryFocus(undefined);
+  const { ref: entryRef, onFocus: handleFocus, onBlur: handleBlur } = useListEntryFocus(undefined);
   const { ref: rootRef, ...rootProps } = mergeSlotProps<'ul'>(
     {
       className: [
@@ -61,6 +61,7 @@ export function SelectableList({
         .filter(Boolean)
         .join(' '),
       onKeyDown: typeahead,
+      onFocus: handleFocus,
       onBlur: handleBlur,
     },
     resolvedRootProps,

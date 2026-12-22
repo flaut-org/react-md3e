@@ -188,8 +188,19 @@ test('LS-SLOT-05 controlled and unavailable values survive native slots', async 
   await expect(readOnly.getByRole('option', { name: 'English', exact: true })).toHaveAttribute('aria-selected', 'true');
   await expect(disabled).toHaveAttribute('aria-disabled', 'true');
   await expect(disabled.getByRole('option', { name: 'Français', exact: true })).toBeDisabled();
-  await fixed.getByRole('option', { name: 'Français', exact: true }).click();
-  await expect(fixed.getByRole('option', { name: 'English', exact: true })).toHaveAttribute('aria-selected', 'true');
+
+  const french = fixed.getByRole('option', { name: 'Français', exact: true });
+  const english = fixed.getByRole('option', { name: 'English', exact: true });
+
+  await french.click();
+  await expect(english).toHaveAttribute('aria-selected', 'true');
+  await expect(french).toBeFocused();
+  await expect(french).toHaveAttribute('tabindex', '0');
+  await expect(english).toHaveAttribute('tabindex', '-1');
+  await page.keyboard.press('Tab');
+  await expect(english).toHaveAttribute('tabindex', '0');
+  await page.keyboard.press('Shift+Tab');
+  await expect(english).toBeFocused();
   expect(
     await page.evaluate(() => window.listSlotEvidence.events.filter((value) => /^(readonly|disabled):/.test(value))),
   ).toEqual([]);
