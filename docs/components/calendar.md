@@ -175,6 +175,8 @@ a 1px primary today outline. Month/year choices use 72×36px visual capsules ins
 targets. The day view reserves six weeks of space so month transitions do not resize the surface;
 month/year choices reserve the same 336px as the day grid and weekday header combined.
 fixedWeekNumber controls the actual rendered rows. It omits the modal-only title, headline, elevation and action areas.
+When you select a day or move a range endpoint, the numeral and circle change color together
+so the date stays readable. Hover and press feedback still animates unless you prefer reduced motion.
 Range bands are 40px high and join through each week; month columns are a web adaptation of the
 native range calendar's layout. Month selection is an additional MUI-style web view.
 

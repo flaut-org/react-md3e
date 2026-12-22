@@ -296,7 +296,7 @@ const dayStyles = {
   },
   '&::before': {
     backgroundColor: `var(${calendarDayTokens.containerColor}, transparent)`,
-    transition: `background-color ${motion('effects')}, border-color ${motion('effects')}`,
+    transition: `border-color ${motion('effects')}`,
   },
   '&::after': {
     backgroundColor: `var(${calendarDayTokens.stateLayerColor}, currentColor)`,
