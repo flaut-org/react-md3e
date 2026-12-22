@@ -1,12 +1,24 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import type { ElementType, ReactNode } from 'react';
 import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { createSlotElement } from '../../../internal/slots/render-slot-element';
 import type { SlotProps } from '../../../internal/slots/slots.types';
 import { calendarTransition } from '../calendar.styles';
 import { calendarClasses } from '../calendar.classes';
+
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+
+function subscribeToMotionPreference(notify: () => void) {
+  const media = window.matchMedia(reducedMotionQuery);
+
+  media.addEventListener('change', notify);
+
+  return () => media.removeEventListener('change', notify);
+}
+
+const prefersReducedMotion = () => window.matchMedia(reducedMotionQuery).matches;
 
 interface CalendarTransitionProps {
   readonly transitionKey: string;
@@ -28,6 +40,8 @@ export function CalendarTransition({
   rootProps,
   children,
 }: CalendarTransitionProps) {
+  const reduced =
+    useSyncExternalStore(subscribeToMotionPreference, prefersReducedMotion, () => false) || reduceAnimations;
   const [frame, setFrame] = useState({
     key: transitionKey,
     order,
@@ -37,16 +51,17 @@ export function CalendarTransition({
     direction: 'forward',
   });
 
-  if (frame.key !== transitionKey || frame.children !== children) {
+  if (frame.key !== transitionKey || frame.children !== children || (frame.active && reduced)) {
     const changed = frame.key !== transitionKey;
+    const previous = changed ? frame.children : frame.previous;
     const direction = order < frame.order ? 'backward' : 'forward';
 
     setFrame({
       key: transitionKey,
       order,
       children,
-      previous: changed ? frame.children : frame.previous,
-      active: changed || frame.active,
+      previous: reduced ? null : previous,
+      active: !reduced && (changed || frame.active),
       direction: changed ? direction : frame.direction,
     });
   }

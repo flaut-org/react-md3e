@@ -1971,12 +1971,27 @@
     "description": "Reduced-motion month paging never starts native paging animations and retains stable view geometry.",
     "source": "docs/slots/calendar.md",
     "category": "motion",
-    "method": "Repeated real next/previous/next input with native animationstart recording, current animation:none, hidden outgoing frame and <=0.5px height change.",
+    "method": "Repeated real next/previous/next input with native animationstart recording, current animation:none, no outgoing frame and <=0.5px height change.",
     "status": "UNVERIFIED",
     "tests": [
       {
         "file": "packages/react-md3e/src/components/calendar/tests/calendar.browser.spec.ts",
         "title": "[CSS-013] reduced-motion month navigation never starts native paging animations"
+      }
+    ]
+  },
+  {
+    "id": "CAL-053",
+    "component": "Calendar, RangeCalendar",
+    "description": "Enabling motion after reduced-motion navigation leaves the current month grids stationary and does not restore outgoing dates.",
+    "source": "docs/components/calendar.md#material-appearance-motion-and-accessibility",
+    "category": "motion",
+    "method": "Change the media preference or reduceAnimations after paging. Sample current and outgoing frames and check month and selection callbacks.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/calendar/calendar-transition/tests/calendar-motion.browser.spec.ts",
+        "title": "[CAL-053] enabling motion cannot replay settled calendar pages"
       }
     ]
   },

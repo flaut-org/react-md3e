@@ -201,9 +201,10 @@ CSS logical positioning preserves inherited RTL even when consumer tooling lower
 to language selectors. No animation engine or rule generation runs in the browser.
 One outgoing frame is absolutely positioned, inert, aria-hidden and removed after the slide;
 it does not contribute height when switching year/month/day views. Rapid navigation replaces it. The incoming
-frame alone accepts focus and interaction. Reduced motion and reduceAnimations hide the outgoing
-frame and remove transitions. Hover/press state layers use compiled CSS. Interrupted motion does
-not preserve physical velocity, consistent with the existing motion contract.
+frame alone accepts focus and interaction. The system reduced-motion preference and `reduceAnimations` both
+discard the outgoing frame, even during a slide. Enabling motion again affects only future navigation.
+Hover/press state layers use compiled CSS. Interrupted motion does not preserve physical velocity,
+consistent with the existing motion contract.
 
 The calendar grid follows APG navigation: arrows move days/weeks (horizontal direction mirrors in
 RTL), Home/End move to the locale week's boundaries, PageUp/Down move months, Shift+PageUp/Down move
