@@ -163,6 +163,65 @@ test('selection callbacks and primary click handlers can veto state changes', as
   await expect(page.getByTestId('chip-actions')).toHaveText('1');
 });
 
+test.describe('Chip touch targets', () => {
+  test.use({ hasTouch: true, viewport: { width: 320, height: 640 } });
+
+  test('[CHT-001] wrapped input chips keep separate 48px primary and remove targets', async ({ page }) => {
+    await page.goto('/chips');
+
+    const set = page.getByRole('toolbar', { name: 'Compact inputs' });
+    const events: string[] = [];
+
+    for (const direction of ['ltr', 'rtl']) {
+      await set.evaluate((element, dir) => element.setAttribute('dir', dir), direction);
+      await set.scrollIntoViewIfNeeded();
+
+      const targets = await set.getByRole('button').evaluateAll((buttons) =>
+        buttons.map((button) => {
+          const { left, right, top, height } = button.getBoundingClientRect();
+          const y = top + height / 2;
+          const hits = (x: number, dy: number) => button.contains(document.elementFromPoint(x, y + dy));
+          const span = (start: number, end: number, owns: (point: number) => boolean) => {
+            let length = 0;
+
+            for (let point = start; point < end; point += 0.5) {
+              if (owns(point)) {
+                length += 0.5;
+              }
+            }
+
+            return length;
+          };
+          const widths = [-23, 0, 23].map((dy) => span(left - 2, right + 2, (x) => hits(x, dy)));
+          const reach = span(-26, 26, (dy) => hits((left + right) / 2, dy));
+
+          return { left, right, y, widths, reach };
+        }),
+      );
+
+      expect(targets).toHaveLength(5);
+
+      for (const target of targets) {
+        expect(Math.min(...target.widths)).toBeGreaterThanOrEqual(48);
+        expect(target.reach).toBeGreaterThanOrEqual(48);
+      }
+
+      const remove = targets[1]!;
+      const rtl = direction === 'rtl';
+      const boundary = rtl ? remove.right : remove.left;
+      const step = rtl ? -2 : 2;
+
+      await page.mouse.click(boundary - step, remove.y);
+      await page.mouse.click(boundary + step, remove.y);
+      await page.touchscreen.tap(boundary - step, remove.y - 21);
+      await page.touchscreen.tap(boundary + step, remove.y + 21);
+      await page.touchscreen.tap(targets[4]!.left + 23, targets[4]!.y - 21);
+      events.push('A', 'remove A', 'A', 'remove A', 'remove Passive');
+      await expect(page.getByTestId('chip-target-events')).toHaveText(events.join(', '));
+    }
+  });
+});
+
 test('input removal uses independent buttons and restores focus past disabled neighbors', async ({ page }) => {
   await page.goto('/chips');
 
@@ -319,8 +378,8 @@ test('Input Chip delete actions use a 24px circle around the 18px icon, away fro
       iconHeight: 18,
       centerX: 0,
       centerY: 0,
-      labelGap: 5,
-      edgeGap: 5,
+      labelGap: expect.closeTo(12, 3),
+      edgeGap: expect.closeTo(12, 3),
       targetHeight: 48,
     });
     await expect(surface).toHaveCSS('border-radius', '50%');

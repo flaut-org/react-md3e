@@ -15,6 +15,21 @@
     ]
   },
   {
+    "id": "CHT-001",
+    "component": "Chip",
+    "description": "Each primary and remove button has its own 48 by 48 CSS pixel hit target, including on short and wrapped input chips.",
+    "source": "docs/components/chip.md#grouping-removal-and-accessibility",
+    "category": "touch",
+    "method": "Sample hit ownership across each target in both directions, then activate opposite sides of the shared boundary by mouse and touch.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/chip/tests/chip.browser.spec.ts",
+        "title": "[CHT-001] wrapped input chips keep separate 48px primary and remove targets"
+      }
+    ]
+  },
+  {
     "id": "ABT-002",
     "component": "AppBar",
     "description": "Scroll-state surface changes retain visible interpolation in both motion schemes without changing header geometry, and native root background overrides remain visible.",

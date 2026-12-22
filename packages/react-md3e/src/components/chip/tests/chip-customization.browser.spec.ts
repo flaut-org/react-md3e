@@ -117,7 +117,7 @@ test('CHIP-CSS-02/03/07 ancestor and local tokens couple geometry while disabled
   await expect(filter).toHaveCSS('background-color', 'rgb(34, 51, 68)');
   await expect(filter).toHaveCSS('color', 'rgb(238, 238, 238)');
   await expect(filter.locator(`.${chipClasses.action}`)).toHaveCSS('padding-inline-start', '12px');
-  await expect(filter.locator(`.${chipClasses.deleteButton}`)).toHaveCSS('width', '42px');
+  await expect(filter.locator(`.${chipClasses.deleteButton}`)).toHaveCSS('width', '54px');
   await expect(filter.locator('[data-md3-chip-delete-surface]')).toHaveCSS('width', '26px');
   await expect(filter.locator(`.${chipClasses.deleteIcon}`)).toHaveCSS('width', '22px');
   await expect(filter.locator(`.${chipClasses.label}`)).toHaveCSS('font-size', '16px');
