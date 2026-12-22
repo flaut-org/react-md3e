@@ -2,7 +2,7 @@
 
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
-import { createElement, useId } from 'react';
+import { createElement, useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import { usePortalContainer } from '../../../internal/hooks/use-portal-container.hook';
 import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
@@ -57,7 +57,8 @@ export function NavigationPanel({
   slotProps,
   ...name
 }: Props) {
-  const { anchorRef, host, direction } = usePortalContainer(container);
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
+  const { anchorRef, host, direction } = usePortalContainer(container, open ?? uncontrolledOpen, keepMounted);
   const generatedId = useId();
   const resolvedDirection = navigationPanelDirection(dir, slotProps, direction);
   const edge = resolvedDirection === 'rtl' ? 'right' : 'left';
@@ -88,6 +89,10 @@ export function NavigationPanel({
             ) {
               details.cancel();
             }
+          }
+
+          if (!details.isCanceled && open === undefined) {
+            setUncontrolledOpen(next);
           }
         }}
       >

@@ -1936,6 +1936,33 @@
     ]
   },
   {
+    "id": "PH-047",
+    "component": "Portals",
+    "description": "Overlays use the current committed host and its inherited theme when opening, even if a stable callback previously returned null.",
+    "source": "docs/theming.md#portal-containers",
+    "category": "integration",
+    "method": "Open overlays with a later sibling host and reopen with a replacement host. Check DOM ancestry, color scheme, dismissal and fallback placement.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/portal-hosts/tests/portal-hosts.browser.spec.ts",
+        "title": "[PH-047] menus follow a stable container callback on each opening"
+      },
+      {
+        "file": "apps/next-fixture/app/portal-hosts/tests/portal-hosts.browser.spec.ts",
+        "title": "[PH-047] dialogs and sheets resolve the current portal host on each opening"
+      },
+      {
+        "file": "apps/next-fixture/app/portal-hosts/tests/portal-hosts.browser.spec.ts",
+        "title": "[PH-047] fields and notifications inherit their current portal theme"
+      },
+      {
+        "file": "apps/next-fixture/app/portal-hosts/tests/portal-hosts.browser.spec.ts",
+        "title": "[PH-047] a null host falls back to the theme and a default-open menu sees its later sibling"
+      }
+    ]
+  },
+  {
     "id": "TPI-007",
     "component": "ThemeProvider",
     "description": "Bootstrap document CSS is inert when imported alone, including through an aggregate stylesheet, and only manages schemes while its script marker exists.",

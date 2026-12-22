@@ -74,6 +74,17 @@ import type { ColorSchemePreference, ColorSchemeScope } from '@flaut-travel/reac
 Only `light`, `dark`, and `system` are stored preferences. Resolve an inherited scheme through its
 ancestor or document controller. Do not map `inherit` to `system`.
 
+## Portal containers
+
+Overlays inherit CSS variables and the color scheme from their portal host. By default, the host
+is the nearest theme scope or parent portal, or the document body if neither exists.
+
+Pass an element to `container` to choose a different host. If the host uses a ref, pass
+`container={() => hostRef.current}`. Return an existing element or `null` for the default host.
+Don't create a new element in the callback. The overlay checks the host after refs attach
+and again when it opens. Retained overlays can also check the host while closed, before
+focus moves into the popup. You can reuse the same callback if the host changes between openings.
+
 ## Restore a saved preference before first paint
 
 Server code cannot read browser `localStorage`. Render `InitColorSchemeScript` once in the persistent

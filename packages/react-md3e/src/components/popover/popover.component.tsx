@@ -64,7 +64,7 @@ export function Popover(inProps: PopoverProps) {
   const paperSlotProps = resolveSlotProps(slotProps.paper, ownerState);
   const dismissSlotProps = resolveSlotProps(slotProps.dismiss, ownerState);
   const triggerId = triggerProps?.id ?? getSlotElementId(trigger) ?? generatedId;
-  const { anchorRef, host, direction } = usePortalContainer(container, ownerState.open);
+  const { anchorRef, host, direction } = usePortalContainer(container, ownerState.open, keepMounted);
   const { side, align } = getPopoverPlacement(placement);
   const resolvedDirection =
     paperSlotProps?.dir ?? positionerSlotProps?.dir ?? rootSlotProps?.dir ?? triggerProps?.dir ?? direction;

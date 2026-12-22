@@ -20,6 +20,7 @@ const densityClasses = {
 } satisfies Record<MenuDensity, string>;
 
 interface MenuPopupProps extends MenuSurfaceProps {
+  readonly open: boolean;
   readonly labelledBy: string;
   readonly side: 'top' | 'bottom' | 'left' | 'right' | 'inline-end';
   readonly align: 'start' | 'end' | 'center';
@@ -31,6 +32,7 @@ interface MenuPopupProps extends MenuSurfaceProps {
 }
 
 export function MenuPopup({
+  open,
   labelledBy,
   side,
   align,
@@ -50,7 +52,7 @@ export function MenuPopup({
   slotProps,
   children,
 }: MenuPopupProps) {
-  const { anchorRef, host, direction: inheritedDirection } = usePortalContainer(container);
+  const { anchorRef, host, direction: inheritedDirection } = usePortalContainer(container, open, keepMounted);
   const Surface = slots?.list ?? slots?.paper;
   const combinedSurfaceProps = mergeSlotProps<'div'>(slotProps?.paper ?? {}, slotProps?.list);
   const surfaceRef = mergeSlotRefs(slotProps?.paper?.ref, slotProps?.list?.ref);

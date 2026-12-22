@@ -45,7 +45,6 @@ export function Sheet({
   slotProps,
   classNames,
 }: SheetInternalProps) {
-  const { anchorRef, host, direction } = usePortalContainer(container);
   const generatedId = useId();
   const [inlineHost, setInlineHost] = useState<HTMLDivElement | null>(null);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
@@ -65,6 +64,7 @@ export function Sheet({
     actions,
     children,
   };
+  const { anchorRef, host, direction } = usePortalContainer(container, initialOwnerState.open, keepMounted);
   const resolved = resolveSheetSlotProps(slotProps, initialOwnerState);
   const Root = sheetRootSlot(slots, modal);
   const {

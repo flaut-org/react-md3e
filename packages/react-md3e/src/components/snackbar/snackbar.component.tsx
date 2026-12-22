@@ -29,7 +29,7 @@ export function Snackbar({
 }: SnackbarProps) {
   const [localOpen, setLocalOpen] = useState(defaultOpen);
   const shown = open ?? localOpen;
-  const { anchorRef, host, direction } = usePortalContainer(container);
+  const { anchorRef, host, direction } = usePortalContainer(container, shown);
   const close = (event: Event | null, reason: SnackbarCloseReason) => {
     const prevented = event?.defaultPrevented ?? false;
     const cancelled = onClose?.(event, reason) === false;

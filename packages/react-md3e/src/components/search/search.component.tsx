@@ -61,7 +61,7 @@ export function Search(inProps: SearchProps) {
   const generatedId = useId();
   const [localOpen, setLocalOpen] = useState(defaultOpen);
   const isOpen = (open ?? localOpen) && !disabled && !readOnly;
-  const { anchorRef: portalAnchor, host, direction } = usePortalContainer(container);
+  const { anchorRef: portalAnchor, host, direction } = usePortalContainer(container, isOpen, keepMounted);
   const barRef = useRef<HTMLDivElement>(null);
   const barInputRef = useRef<HTMLInputElement>(null);
   const viewFieldRef = useRef<HTMLInputElement>(null);

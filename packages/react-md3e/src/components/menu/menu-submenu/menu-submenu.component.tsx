@@ -157,6 +157,7 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
       <SubmenuContextProvider variant={effectiveVariant} density={effectiveDensity} disabled={isDisabled}>
         <MenuPopup
           {...popupProps}
+          open={ownerState.open}
           direction={direction}
           variant={effectiveVariant}
           density={effectiveDensity}
