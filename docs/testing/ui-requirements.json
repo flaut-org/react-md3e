@@ -1098,6 +1098,29 @@
     ]
   },
   {
+    "id": "HDS-002",
+    "component": "Native slots",
+    "description": "Ordinary hidden removes styled native hosts and their descendants from layout and interaction without unmounting them. Application display overrides and until-found retain separate semantics.",
+    "source": "docs/slots/README.md#hide-a-native-element",
+    "category": "accessibility",
+    "method": "Production Next consumer with native controls, client rectangles, keyboard and pointer interaction, mounted state, portal children and a caller-supplied display rule.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/native-hidden/tests/native-hidden.browser.spec.ts",
+        "title": "[HDS-002] ordinary hidden removes native slots from layout and interaction without unmounting"
+      },
+      {
+        "file": "apps/next-fixture/app/native-hidden/tests/native-hidden.browser.spec.ts",
+        "title": "[HDS-002] ordinary hidden still applies inside open dialogs, menus and popovers"
+      },
+      {
+        "file": "apps/next-fixture/app/native-hidden/tests/native-hidden.browser.spec.ts",
+        "title": "[HDS-002] application display overrides and until-found remain distinct from boolean hidden"
+      }
+    ]
+  },
+  {
     "id": "TAS-001",
     "component": "TabList",
     "description": "A compatible custom indicator remains decorative, absent from sequential focus and the tablist accessibility tree, without causing aria-required-children violations.",

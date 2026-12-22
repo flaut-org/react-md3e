@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { componentValue } from '../../styles/component-value';
 import { motion } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
@@ -10,6 +11,7 @@ import { buttonGroupTokens } from './button-group.tokens';
 const roundCorner = 'calc(var(--_height) / 2)';
 
 const styles = {
+  ...nativeHidden,
   'display': 'inline-flex',
   'maxInlineSize': componentValue([buttonGroupTokens.maxInlineSize], '100%'),
   'gap': componentValue([buttonGroupTokens.connectedGap, buttonGroupTokens.gap], '2px'),

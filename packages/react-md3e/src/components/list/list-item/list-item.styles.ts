@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../../styles/native-hidden';
 import { color, motion } from '../../../styles/theme-tokens';
 import type { StyleObject } from '../../../styles/style-object.types';
 import { componentValue } from '../../../styles/component-value';
@@ -6,6 +7,7 @@ import { listItemClasses } from './list-item.classes';
 import { listItemTokens } from './list-item.tokens';
 
 const itemStyles = {
+  ...nativeHidden,
   '--_outline-width': '0px',
   '--_list-label': `var(${listItemTokens.labelColor}, ${color('onSurface')})`,
   '--_list-supporting': `var(${listItemTokens.supportingColor}, ${color('onSurfaceVariant')})`,

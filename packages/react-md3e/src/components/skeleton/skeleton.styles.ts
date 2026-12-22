@@ -1,10 +1,12 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { color } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { skeletonClasses } from './skeleton.classes';
 import { skeletonTokens } from './skeleton.tokens';
 
 const styles = {
+  ...nativeHidden,
   '--_skeleton-radius': '0px',
   'position': 'relative',
   'display': 'block',

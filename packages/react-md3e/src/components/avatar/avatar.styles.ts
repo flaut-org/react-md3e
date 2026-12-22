@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { color, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { avatarClasses } from './avatar.classes';
@@ -12,6 +13,7 @@ const iconStyles = {
 } satisfies StyleObject;
 
 const rootStyles = {
+  ...nativeHidden,
   'fontFamily': `var(${avatarTokens.fontFamily}, ${titleTypography.fontFamily})`,
   'fontSize': `var(${avatarTokens.fontSize}, ${titleTypography.fontSize})`,
   'lineHeight': `var(${avatarTokens.lineHeight}, ${titleTypography.lineHeight})`,

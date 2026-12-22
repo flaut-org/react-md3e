@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { color, motion, typography } from '../../styles/theme-tokens';
 import { componentValue } from '../../styles/component-value';
 import type { StyleObject } from '../../styles/style-object.types';
@@ -249,6 +250,7 @@ const daySelectedContainerColor = componentValue(
 const dayFocusRingWidth = componentValue([calendarDayTokens.focusRingWidth, calendarTokens.focusRingWidth], '3px', []);
 
 const dayStyles = {
+  ...nativeHidden,
   '--_calendar-day-effective-target-size': componentValue(
     [calendarDayTokens.targetSize, calendarTokens.cellSize],
     targetSize,

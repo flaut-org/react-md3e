@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { motion, breakpoint, color, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { dialogClasses } from './dialog.classes';
@@ -109,6 +110,7 @@ const popupStyles = {
     boxShadow: `var(${dialogTokens.fullScreenBoxShadow}, var(${dialogTokens.boxShadow}, none))`,
   },
   [`&.${dialogClasses.fullScreen} > .${dialogTitleClasses.root}` as const]: {
+    ...nativeHidden,
     '--_md3e-context-dialog-title-font-family': fullScreenTitleTypography.fontFamily,
     '--_md3e-context-dialog-title-font-size': fullScreenTitleTypography.fontSize,
     '--_md3e-context-dialog-title-line-height': fullScreenTitleTypography.lineHeight,

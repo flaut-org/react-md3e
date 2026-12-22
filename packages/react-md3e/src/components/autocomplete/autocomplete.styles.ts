@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { color, motion, typography } from '../../styles/theme-tokens';
 import { elevationShadow } from '../../styles/elevation';
 import type { StyleObject } from '../../styles/style-object.types';
@@ -9,6 +10,7 @@ import { autocompleteClasses as classes } from './autocomplete.classes';
 import { autocompleteTokens as tokens } from './autocomplete.tokens';
 
 const rootStyles = {
+  ...nativeHidden,
   display: 'inline-flex',
   flexDirection: 'column',
   inlineSize: `var(${tokens.width}, 280px)`,

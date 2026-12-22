@@ -1,10 +1,12 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../../styles/native-hidden';
 import { motion, color } from '../../../styles/theme-tokens';
 import type { StyleObject } from '../../../styles/style-object.types';
 import { cardMediaClasses } from '../card-media/card-media.classes';
 import { cardActionAreaTokens } from './card-action-area.tokens';
 
 const areaStyles = {
+  ...nativeHidden,
   '--_outline-width': '0px',
   'position': 'relative',
   'display': 'block',

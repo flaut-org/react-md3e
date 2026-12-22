@@ -1,10 +1,12 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { color, motion } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { progressIndicatorClasses } from './progress-indicator.classes';
 import { progressIndicatorTokens } from './progress-indicator.tokens';
 
 const root = {
+  ...nativeHidden,
   '--_progress-thickness': '4px',
   '--_progress-track-color': `var(${progressIndicatorTokens.trackColor}, var(--md-progress-track-color, ${color('secondaryContainer')}))`,
   'display': 'inline-block',

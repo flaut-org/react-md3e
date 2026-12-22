@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { componentValue } from '../../styles/component-value';
 import { color, motion } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
@@ -27,6 +28,7 @@ function iconButtonValue(names: readonly `--md-comp-${string}`[], fallback: stri
 }
 
 const rootStyles = {
+  ...nativeHidden,
   '--_height': '40px',
   '--_icon': '24px',
   '--_narrow-padding': '4px',

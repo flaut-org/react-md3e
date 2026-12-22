@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { componentValue } from '../../styles/component-value';
 import { color } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
@@ -8,6 +9,7 @@ import { listClasses } from './list.classes';
 import { listTokens } from './list.tokens';
 
 const rootStyles = {
+  ...nativeHidden,
   '--_list-inner': `var(${listTokens.innerCornerRadius}, var(--md-sys-shape-corner-extra-small, 4px))`,
   '--_list-outer': `var(${listTokens.outerCornerRadius}, var(--md-sys-shape-corner-large, 16px))`,
   '--_list-top': 'var(--_list-inner)',

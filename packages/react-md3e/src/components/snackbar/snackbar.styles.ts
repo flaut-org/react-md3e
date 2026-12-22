@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { color, typography, motion } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { buttonClasses } from '../button/button.classes';
@@ -13,6 +14,7 @@ const portal = {
   isolation: 'isolate',
 } satisfies StyleObject;
 const viewport = {
+  ...nativeHidden,
   position: 'fixed',
   insetInline: `var(${snackbarTokens.viewportGutter}, 16px)`,
   insetBlockEnd: `calc(var(${snackbarTokens.viewportOffset}, 16px) + env(safe-area-inset-bottom, 0px))`,
@@ -28,6 +30,7 @@ const viewport = {
   [`&.${snackbarClasses.anchorRight}` as const]: { justifyContent: 'flex-end' },
 } satisfies StyleObject;
 const root = {
+  ...nativeHidden,
   'fontFamily': `var(${snackbarTokens.fontFamily}, ${bodyMedium.fontFamily})`,
   'fontSize': `var(${snackbarTokens.fontSize}, ${bodyMedium.fontSize})`,
   'lineHeight': `var(${snackbarTokens.lineHeight}, ${bodyMedium.lineHeight})`,

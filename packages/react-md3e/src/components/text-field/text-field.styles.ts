@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { motion, color, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { textFieldClasses as classes } from './text-field.classes';
@@ -35,6 +36,7 @@ const multilineFloating =
   `&.${classes.multiline}:not(.${classes.notShrink}):is(${inputFocus}, :has(.${classes.htmlInput}:not(:placeholder-shown)), .${classes.shrink})` as const;
 const disabledForeground = `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`;
 const rootStyles = {
+  ...nativeHidden,
   '--_field-outline': token('outlineColor', color('outline')),
   '--_field-label': token('labelColor', color('onSurfaceVariant')),
   '--_field-text': token('inputColor', color('onSurface')),
@@ -191,6 +193,7 @@ export const textFieldRoot = css`
 `;
 
 const containerStyles = {
+  ...nativeHidden,
   position: 'relative',
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr)',
@@ -210,6 +213,7 @@ export const textFieldContainer = css`
 `;
 
 const inputStyles = {
+  ...nativeHidden,
   ...typography('bodyLarge'),
   'display': 'block',
   'gridColumn': 'var(--_field-column)',

@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { color, motion } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { switchClasses } from './switch.classes';
@@ -8,6 +9,7 @@ const interactionThumb = `var(${switchTokens.interactionThumbColor}, var(${switc
 const checkedInteractionThumb = `var(${switchTokens.checkedInteractionThumbColor}, var(${switchTokens.interactionThumbColor}, var(${switchTokens.checkedThumbColor}, var(${switchTokens.thumbColor}, ${color('primaryContainer')}))))`;
 
 const rootStyles = {
+  ...nativeHidden,
   '--_switch-track': `var(${switchTokens.trackColor}, ${color('surfaceContainerHighest')})`,
   '--_switch-outline': `var(${switchTokens.trackOutlineColor}, ${color('outline')})`,
   '--_switch-handle': `var(${switchTokens.thumbColor}, ${color('outline')})`,

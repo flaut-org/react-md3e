@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { componentValue } from '../../styles/component-value';
 import { color, motion, typography } from '../../styles/theme-tokens';
 import { shadowColors } from '../../styles/elevation';
@@ -87,6 +88,7 @@ const groupedGroup =
   `&:is(.${menuClasses.paper}.${menuClasses.layoutGrouped} > :is(.${menuGroupClasses.root}, .${menuRadioGroupClasses.root}))` as const;
 
 const groupStyles = {
+  ...nativeHidden,
   'display': 'flex',
   'flexDirection': 'column',
   'gap': `var(${menuGroupTokens.gap}, 2px)`,

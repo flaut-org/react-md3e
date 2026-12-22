@@ -1,9 +1,11 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../../styles/native-hidden';
 import type { StyleObject } from '../../../styles/style-object.types';
 import { toolbarOverflowClasses } from './toolbar-overflow.classes';
 import { toolbarOverflowTokens } from './toolbar-overflow.tokens';
 
 const rootStyles = {
+  ...nativeHidden,
   position: 'relative',
   display: 'flex',
   alignItems: 'center',

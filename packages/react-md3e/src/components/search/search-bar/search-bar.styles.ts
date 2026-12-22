@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../../styles/native-hidden';
 import { motion, color, typography } from '../../../styles/theme-tokens';
 import type { StyleObject } from '../../../styles/style-object.types';
 import { searchBarClasses } from './search-bar.classes';
@@ -20,6 +21,7 @@ const fullWidthSelector = `&.${searchBarClasses.fullWidth}` as const;
 const hoverSelector = `&:hover:not(.${searchBarClasses.disabled}):not(:focus-within)` as const;
 
 const barStyles = {
+  ...nativeHidden,
   ...barTypography,
   'display': 'flex',
   'alignItems': 'center',

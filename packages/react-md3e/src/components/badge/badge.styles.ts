@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { color, motion, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { badgeClasses } from './badge.classes';
@@ -8,6 +9,7 @@ const anchoredBadge = `&.${badgeClasses.anchored} > .${badgeClasses.badge}` as c
 const anchoredSmallBadge = `&.${badgeClasses.anchored} > .${badgeClasses.badge}.${badgeClasses.small}` as const;
 
 const rootStyles = {
+  ...nativeHidden,
   position: 'relative',
   display: 'inline-flex',
   alignItems: 'center',
@@ -34,6 +36,7 @@ const smallBadge = `&.${badgeClasses.small}` as const;
 const invisibleBadge = `&.${badgeClasses.invisible}` as const;
 
 const indicatorStyles = {
+  ...nativeHidden,
   'fontFamily': `var(${badgeTokens.labelFontFamily}, ${labelTypography.fontFamily})`,
   'fontSize': `var(${badgeTokens.labelFontSize}, ${labelTypography.fontSize})`,
   'lineHeight': `var(${badgeTokens.labelLineHeight}, ${labelTypography.lineHeight})`,

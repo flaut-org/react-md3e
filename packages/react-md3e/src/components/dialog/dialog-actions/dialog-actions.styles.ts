@@ -1,10 +1,12 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../../styles/native-hidden';
 import { componentValue } from '../../../styles/component-value';
 import type { StyleObject } from '../../../styles/style-object.types';
 import { dialogActionsClasses } from './dialog-actions.classes';
 import { dialogActionsTokens } from './dialog-actions.tokens';
 
 const actionsStyles = {
+  ...nativeHidden,
   '--_dialog-actions-effective-min-height': componentValue([dialogActionsTokens.minHeight], 'auto'),
   '--_dialog-actions-effective-padding-block-start': componentValue(
     [dialogActionsTokens.paddingBlockStart, dialogActionsTokens.paddingBlock],
