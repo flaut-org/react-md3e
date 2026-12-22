@@ -60,6 +60,8 @@ const controlStyles = {
     insetInline: 0,
     insetBlock: 'calc(min(0px, var(--_chip-height) - var(--_chip-touch-target)) / 2 - var(--_outline-width))',
   },
+  '&:first-child::after': { insetInlineStart: 'calc(-1 * var(--_outline-width))' },
+  '&:last-child::after': { insetInlineEnd: 'calc(-1 * var(--_outline-width))' },
   '&:focus-visible': { outline: 'none' },
   "&:disabled, &[aria-disabled='true']": { cursor: 'default' },
   '@media (hover: hover)': {
@@ -262,8 +264,8 @@ const rootStyles = {
     [],
   ),
   '--_chip-delete-end': componentValue([chipTokens.paddingInlineEnd, chipTokens.paddingInline], '8px', []),
-  '--_chip-delete-width':
-    'calc(var(--_chip-icon-size) + var(--_chip-gap) + var(--_chip-delete-end) - var(--_outline-width))',
+  '--_chip-delete-content': 'calc(var(--_chip-icon-size) + var(--_chip-gap) + var(--_chip-delete-end))',
+  '--_chip-delete-width': 'calc(max(var(--_chip-touch-target), var(--_chip-delete-content)) - var(--_outline-width))',
   '--_chip-bg': `var(${chipTokens.containerColor}, transparent)`,
   '--_chip-fg': `var(${chipTokens.labelColor}, ${color('onSurfaceVariant')})`,
   '--_chip-icon': `var(${chipTokens.iconColor}, ${color('primary')})`,
@@ -324,7 +326,16 @@ const rootStyles = {
     '--_chip-end': '8px',
     '--_chip-label-end': 'var(--_chip-gap)',
   },
-  [`&:where(.${chipClasses.removable})` as const]: { '--_chip-end': '0px', '--_chip-label-end': 'var(--_chip-gap)' },
+  [`&:where(.${chipClasses.removable})` as const]: {
+    '--_chip-end': '0px',
+    '--_chip-label-end':
+      'calc(var(--_chip-gap) + max(0px, var(--_chip-touch-target) - var(--_chip-delete-content)) / 2)',
+    '--_chip-primary-width': 'var(--_chip-touch-target)',
+    'minInlineSize': `max(var(${chipTokens.minWidth}, 48px), var(--_chip-primary-width) + var(--_chip-delete-width) + var(--_outline-width))`,
+    [`&:where(:has(> .${chipClasses.passive}))` as const]: {
+      '--_chip-primary-width': 'calc(24px + var(--_outline-width))',
+    },
+  },
   [`&:where(.${chipClasses.selected})` as const]: {
     '--_chip-bg': componentValue(
       [chipTokens.selectedContainerColor, chipTokens.containerColor],

@@ -102,11 +102,11 @@ application removes it synchronously, focus moves to the next enabled chip, the 
 chip or the empty ChipSet. A callback that prevents the event and retains the token leaves focus
 and content intact. Keep asynchronous removal focus management in the application.
 
-The visual container is 32px high. Interactive controls extend their hit area vertically to 48px;
-ChipSet reserves 8px above/below rows and 16px between wrapped rows to avoid overlapping rows. Its
-inline gap is 8px. Compound remove buttons retain distinct targets inside the chip. Supply equivalent
-spacing when laying out individual Chip instances yourself. Long labels ellipsize inside an explicit
-max-width while preserving their complete accessible text.
+The chip is 32px high. Each button has a separate hit area of at least 48×48px by default.
+Allow at least 96px of width for a chip with both a primary and a remove button. A passive label
+does not reserve a primary target. Long labels truncate with an ellipsis and keep their accessible text.
+ChipSet reserves 8px above and below the set, 16px between rows, and 8px between chips in a row.
+Use equivalent spacing when you lay out individual chips.
 
 Filter chips reserve the leading check's space even without an icon. With fixed content, spacing and
 available width, selecting or clearing a filter never changes the chip's width or rewraps its neighbors.
@@ -116,9 +116,8 @@ for both states, so fewer unselected filters may fit on a row than without the r
 
 The trailing remove control is a compact icon button: its state layer, ripple clip and focus-ring
 surface are **24×24px circles**, centered around the **18×18px** icon. The invisible button/touch
-target keeps its 48px vertical reach; it does not paint a rectangular hover segment. The 8px
-label-to-icon and icon-to-edge spacing leaves 5px between the 24px circle and both text and edge.
-Logical padding preserves these distances in RTL. Hover/press affects only this circle. Focus
+target centers the circle between the primary action and the outer edge, with 12px on each side.
+Hover and press affect only this circle. Focus
 adds the circular secondary ring and the whole chip's focus state layer. The primary action's
 hover/ripple and focus indicator span the complete chip, including its trailing-icon region.
 
@@ -147,8 +146,9 @@ use the Next RSC checks for the dispatcher and keep native checks for pure prese
 ## Design sources and adaptations
 
 - Official [MD3 overview](https://m3.material.io/components/chips/overview),
-  [specifications](https://m3.material.io/components/chips/specs) and
-  [guidelines](https://m3.material.io/components/chips/guidelines).
+  [specifications](https://m3.material.io/components/chips/specs),
+  [guidelines](https://m3.material.io/components/chips/guidelines), and
+  [accessibility guidance](https://m3.material.io/components/chips/accessibility).
 - AndroidX Material 3 [Chip.kt](https://github.com/androidx/androidx/blob/4d63fdedaa182525b5db9d25976cfd638d2ec35b/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Chip.kt),
   revision `4d63fdedaa182525b5db9d25976cfd638d2ec35b`, including the Expressive ChipShapes overloads.
   Stable defaults remain small corners; Expressive medium/full/small state shapes are explicit opt-in here.
@@ -167,7 +167,8 @@ use the Next RSC checks for the dispatcher and keep native checks for pure prese
 Measurements are CSS pixels corresponding to MD3 dp: height 32, icons 18, avatar 24, labelLarge
 14/20/500, 16px outer text padding for assist/filter/suggestion, 12px for input, 8px icon-side padding
 and icon gaps, 4px avatar-side padding. Current MD3 measurement tables supply the 16px values;
-the Input Chip measurement diagram supplies 12px. The chip-specific 24px circular trailing-action
+the Input Chip measurement diagram supplies 12px. For an independent remove action, the 48px
+target takes precedence over the compact icon spacing. The chip-specific 24px circular trailing-action
 surface follows Material Web; its standalone IconButton has a different size scale.
 Selected filter/input containers use secondaryContainer/onSecondaryContainer. Assist labels use
 onSurface; other labels use onSurfaceVariant. Elevated chips use surfaceContainerLow with elevation
@@ -253,9 +254,9 @@ Export: `chipTokens`.
 
 | Key                      | CSS custom property                       | Target, state or fallback                                                                                                                                                                                                                                                 |
 | ------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `height`                 | `--md-comp-chip-height`                   | `height` 32px, `min-width` 48px, `touch-target-size` 48px. Height and outline width couple content, hit expansion and selected expressive rounding.                                                                                                                       |
-| `minWidth`               | `--md-comp-chip-min-width`                | `height` 32px, `min-width` 48px, `touch-target-size` 48px. Height and outline width couple content, hit expansion and selected expressive rounding.                                                                                                                       |
-| `touchTargetSize`        | `--md-comp-chip-touch-target-size`        | `height` 32px, `min-width` 48px, `touch-target-size` 48px. Height and outline width couple content, hit expansion and selected expressive rounding.                                                                                                                       |
+| `height`                 | `--md-comp-chip-height`                   | `height` 32px, `min-width` 48px, `touch-target-size` 48px. Each button has its own target. A removable chip reserves room for both actions or for a passive label and the remove target.                                                                                  |
+| `minWidth`               | `--md-comp-chip-min-width`                | `height` 32px, `min-width` 48px, `touch-target-size` 48px. Each button has its own target. A removable chip reserves room for both actions or for a passive label and the remove target.                                                                                  |
+| `touchTargetSize`        | `--md-comp-chip-touch-target-size`        | `height` 32px, `min-width` 48px, `touch-target-size` 48px. Each button has its own target. A removable chip reserves room for both actions or for a passive label and the remove target.                                                                                  |
 | `containerShape`         | `--md-comp-chip-container-shape`          | `container-shape` small/8px; `expressive-shape` medium/12px; `selected-shape` small normally, min(full, half height) when expressive; `pressed-shape` small/8px. Specific shapes fall back to containerShape.                                                             |
 | `expressiveShape`        | `--md-comp-chip-expressive-shape`         | `container-shape` small/8px; `expressive-shape` medium/12px; `selected-shape` small normally, min(full, half height) when expressive; `pressed-shape` small/8px. Specific shapes fall back to containerShape.                                                             |
 | `selectedShape`          | `--md-comp-chip-selected-shape`           | `container-shape` small/8px; `expressive-shape` medium/12px; `selected-shape` small normally, min(full, half height) when expressive; `pressed-shape` small/8px. Specific shapes fall back to containerShape.                                                             |
@@ -264,9 +265,9 @@ Export: `chipTokens`.
 | `paddingInlineStart`     | `--md-comp-chip-padding-inline-start`     | `padding-inline`, `padding-inline-start`, `padding-inline-end`, `content-gap` (8px). General padding is one length; logical edge tokens precede it. Defaults preserve kind/adornment-aware 16/12/8/4px edge padding. End padding also controls the trailing removal edge. |
 | `paddingInlineEnd`       | `--md-comp-chip-padding-inline-end`       | `padding-inline`, `padding-inline-start`, `padding-inline-end`, `content-gap` (8px). General padding is one length; logical edge tokens precede it. Defaults preserve kind/adornment-aware 16/12/8/4px edge padding. End padding also controls the trailing removal edge. |
 | `contentGap`             | `--md-comp-chip-content-gap`              | `padding-inline`, `padding-inline-start`, `padding-inline-end`, `content-gap` (8px). General padding is one length; logical edge tokens precede it. Defaults preserve kind/adornment-aware 16/12/8/4px edge padding. End padding also controls the trailing removal edge. |
-| `iconSize`               | `--md-comp-chip-icon-size`                | `icon-size` 18px; `avatar-size` 24px; `delete-surface-size` 24px. Icon/gap/end-padding jointly size the independent remove button and primary highlight extension; the circle remains centered.                                                                           |
-| `avatarSize`             | `--md-comp-chip-avatar-size`              | `icon-size` 18px; `avatar-size` 24px; `delete-surface-size` 24px. Icon/gap/end-padding jointly size the independent remove button and primary highlight extension; the circle remains centered.                                                                           |
-| `deleteSurfaceSize`      | `--md-comp-chip-delete-surface-size`      | `icon-size` 18px; `avatar-size` 24px; `delete-surface-size` 24px. Icon/gap/end-padding jointly size the independent remove button and primary highlight extension; the circle remains centered.                                                                           |
+| `iconSize`               | `--md-comp-chip-icon-size`                | `icon-size` 18px; `avatar-size` 24px; `delete-surface-size` 24px. The remove target spans at least `touchTargetSize` or the icon plus its gap and end padding, whichever is larger. The highlight covers the whole chip.                                                  |
+| `avatarSize`             | `--md-comp-chip-avatar-size`              | `icon-size` 18px; `avatar-size` 24px; `delete-surface-size` 24px. The remove target spans at least `touchTargetSize` or the icon plus its gap and end padding, whichever is larger. The highlight covers the whole chip.                                                  |
+| `deleteSurfaceSize`      | `--md-comp-chip-delete-surface-size`      | `icon-size` 18px; `avatar-size` 24px; `delete-surface-size` 24px. The remove target spans at least `touchTargetSize` or the icon plus its gap and end padding, whichever is larger. The highlight covers the whole chip.                                                  |
 | `labelFontFamily`        | `--md-comp-chip-label-font-family`        | `label-font-family`, `label-font-size`, `label-line-height`, `label-font-weight`, `label-letter-spacing`; existing labelLarge system values (14/20/500 defaults).                                                                                                         |
 | `labelFontSize`          | `--md-comp-chip-label-font-size`          | `label-font-family`, `label-font-size`, `label-line-height`, `label-font-weight`, `label-letter-spacing`; existing labelLarge system values (14/20/500 defaults).                                                                                                         |
 | `labelLineHeight`        | `--md-comp-chip-label-line-height`        | `label-font-family`, `label-font-size`, `label-line-height`, `label-font-weight`, `label-letter-spacing`; existing labelLarge system values (14/20/500 defaults).                                                                                                         |

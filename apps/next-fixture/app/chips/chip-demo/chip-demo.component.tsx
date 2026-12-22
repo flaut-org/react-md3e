@@ -21,6 +21,7 @@ export function ChipDemo() {
   const [actions, setActions] = useState(0);
   const [recipients, setRecipients] = useState(['Alex', 'Disabled recipient', 'Sam', 'Robin']);
   const [filters, setFilters] = useState(['Nonstop', 'Baggage']);
+  const [targetEvents, setTargetEvents] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState('');
   const [refs, setRefs] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -133,6 +134,23 @@ export function ChipDemo() {
       </section>
       <section>
         <h2>Removable input and filter chips</h2>
+        <ChipSet slotProps={{ root: { 'aria-label': 'Compact inputs', 'style': { width: 120 } } }}>
+          {['A', 'Long recipient name'].map((label) => (
+            <Chip
+              key={label}
+              kind="input"
+              label={label}
+              onDelete={() => setTargetEvents((events) => [...events, `remove ${label}`])}
+              slotProps={{ action: { onClick: () => setTargetEvents((events) => [...events, label]) } }}
+            />
+          ))}
+          <Chip
+            kind="input"
+            label="Passive"
+            onDelete={() => setTargetEvents((events) => [...events, 'remove Passive'])}
+          />
+        </ChipSet>
+        <output data-testid="chip-target-events">{targetEvents.join(', ')}</output>
         <ChipSet
           slotProps={{
             root: {
