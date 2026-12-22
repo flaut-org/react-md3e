@@ -177,7 +177,8 @@ elevation, including custom/light/dark/dynamic palettes. Rich uses a 4px headlin
 body/action separation and a 36px minimum action row. CSS gaps adapt AndroidX baseline distances to
 browser line boxes; custom child typography changes those baselines. Actions wrap when needed for
 narrow viewports or zoom. Use slots for the prescribed layout; arbitrary JSX retains its own styles.
-Body overflow scrolls when viewport space is exhausted.
+When a rich tooltip cannot fit beside its trigger, the headline, body, and actions scroll together.
+The caret stays in place. Tab moves focus to each action and brings it into view.
 
 ### Baseline Google kit versus the dynamic theme
 
@@ -300,6 +301,7 @@ Export: `tooltipClasses`. [Authoritative slot and class contract](../slots/toolt
 | `root`           | `md3e-Tooltip-root`           | Actual portal wrapper; mounts with Base UI presence.                                                             |
 | `popper`         | `md3e-Tooltip-popper`         | Actual fixed Base UI positioner; retains collision/anchor tracking.                                              |
 | `tooltip`        | `md3e-Tooltip-tooltip`        | Actual Base UI popup, compiled surface/motion and plain/rich semantics.                                          |
+| `scrollport`     | `md3e-Tooltip-scrollport`     | Rich tooltip content. The headline, body, and actions scroll together when space is limited.                     |
 | `arrow`          | `md3e-Tooltip-arrow`          | Base UI positioned Material caret, rendered only when arrow is true.                                             |
 | `headline`       | `md3e-Tooltip-headline`       | Rich-only nonempty headline, used as the default dialog name.                                                    |
 | `body`           | `md3e-Tooltip-body`           | title content in both variants.                                                                                  |

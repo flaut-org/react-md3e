@@ -1066,6 +1066,25 @@
     ]
   },
   {
+    "id": "TT-104",
+    "component": "Tooltip",
+    "description": "A short rich tooltip keeps its description and both actions reachable without intercepting clicks on the trigger.",
+    "source": "docs/components/tooltip.md#appearance-and-positioning",
+    "category": "responsive",
+    "method": "At 320 by 180 CSS pixels, check content and hit targets before and after wheel scrolling. Click the exposed trigger and reach both actions by keyboard.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/tooltip/tests/tooltip-short.browser.spec.ts",
+        "title": "[TT-104] short rich tooltips keep explanations and actions reachable without intercepting the trigger"
+      },
+      {
+        "file": "packages/react-md3e/src/components/tooltip/tests/tooltip-short.browser.spec.ts",
+        "title": "[TT-104] keyboard focus reveals both actions in a short rich tooltip"
+      }
+    ]
+  },
+  {
     "id": "TBS-001",
     "component": "Toolbar",
     "description": "A registered controls replacement preserves the actual Base UI toolbar role, explicit orientation, children and native event/ref transport without undefined slot fields erasing primitive semantics.",

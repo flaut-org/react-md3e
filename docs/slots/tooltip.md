@@ -84,7 +84,11 @@ presence belong to Base UI Popup and extracted CSS, with shared theme motion and
 rules. There is no separate transition DOM/lifecycle to replace, so `slots.transition` and
 `slotProps.transition` are intentionally unsupported; they are rejected rather than accepted inertly.
 Native transition events/styles can be supplied to `slotProps.tooltip`; MUI `in`, `timeout`,
-`onEnter` and `onExited` lifecycle props are not implemented. No extra wrapper is added.
+`onEnter` and `onExited` lifecycle props are not implemented.
+
+Rich tooltips group the headline, body, and actions in one scrollable area. The optional caret
+stays outside that area so it remains attached to the popup. The `scrollport` class targets the
+scrollable area. It is not a replacement slot.
 
 `root` names the actual portal, not Base UI's non-DOM state root. `headline`, `body` and `actions`
 expose existing MD3 rich-content wrappers beyond MUI's anatomy. Supplying their slots does not
@@ -109,6 +113,7 @@ registered-library slot replacements. Classes supplied by the child and `slotPro
 | `root`           | `md3e-Tooltip-root`                       | Actual portal wrapper; mounts with Base UI presence.                                                             |
 | `popper`         | `md3e-Tooltip-popper`                     | Actual fixed Base UI positioner; retains collision/anchor tracking.                                              |
 | `tooltip`        | `md3e-Tooltip-tooltip`                    | Actual Base UI popup, compiled surface/motion and plain/rich semantics.                                          |
+| `scrollport`     | `md3e-Tooltip-scrollport`                 | Rich tooltip content. The headline, body, and actions scroll together when space is limited.                     |
 | `arrow`          | `md3e-Tooltip-arrow`                      | Base UI positioned Material caret, rendered only when arrow is true.                                             |
 | `headline`       | `md3e-Tooltip-headline`                   | Rich-only nonempty headline, used as the default dialog name.                                                    |
 | `body`           | `md3e-Tooltip-body`                       | title content in both variants.                                                                                  |

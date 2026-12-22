@@ -45,8 +45,13 @@ const popup = {
   'transformOrigin': 'var(--transform-origin)',
   'transition': `opacity ${motion('effects')}, transform ${motion('spatial')}`,
   '&[data-starting-style], &[data-ending-style]': { opacity: 0, transform: 'scale(0.8)' },
+  [`&.${tooltipClasses.plain} > .${tooltipClasses.body}` as const]: {
+    overflowY: 'auto',
+    overscrollBehavior: 'contain',
+  },
   [`&.${tooltipClasses.rich}` as const]: {
     ...shadowColors,
+    gridTemplateRows: 'minmax(0, 1fr)',
     fontFamily: `var(${tooltipTokens.fontFamily}, ${bodyMedium.fontFamily})`,
     fontSize: `var(${tooltipTokens.fontSize}, ${bodyMedium.fontSize})`,
     lineHeight: `var(${tooltipTokens.lineHeight}, ${bodyMedium.lineHeight})`,
@@ -75,6 +80,16 @@ export const tooltipPopup = css`
   ${popup}
 `;
 
+const actionFocusOutset = '6px';
+const scrollport = {
+  display: 'grid',
+  gridTemplateRows: 'repeat(3, max-content)',
+  overflowY: 'auto',
+  overscrollBehavior: 'contain',
+  margin: `-${actionFocusOutset}`,
+  padding: actionFocusOutset,
+  scrollPadding: actionFocusOutset,
+} satisfies StyleObject;
 const headline = {
   fontFamily: `var(${tooltipTokens.headlineFontFamily}, ${titleSmall.fontFamily})`,
   fontSize: `var(${tooltipTokens.headlineFontSize}, ${titleSmall.fontSize})`,
@@ -88,8 +103,6 @@ const body = {
   'minInlineSize': 0,
   'minBlockSize': 0,
   'gridRow': 2,
-  'overflowY': 'auto',
-  'overscrollBehavior': 'contain',
   '& a': { color: `var(${tooltipTokens.linkColor}, ${color('primary')})` },
 } satisfies StyleObject;
 const actions = {
@@ -123,6 +136,9 @@ const arrow = {
   '@media (forced-colors: active)': { backgroundColor: 'CanvasText' },
 } satisfies StyleObject;
 
+export const tooltipScrollport = css`
+  ${scrollport}
+`;
 export const tooltipHeadline = css`
   ${headline}
 `;
