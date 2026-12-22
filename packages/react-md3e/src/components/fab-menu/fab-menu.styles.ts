@@ -139,6 +139,18 @@ export const fabMenuIcons = css`
   ${iconStyles}
 `;
 
+const positionerStyles = {
+  '&:not([hidden])': {
+    display: 'flex',
+    justifyContent: 'flex-end',
+    inlineSize: 'var(--_fab-menu-content-width, 0px)',
+  },
+} satisfies StyleObject;
+
+export const fabMenuPositioner = css`
+  ${positionerStyles}
+`;
+
 const popupStyles = {
   [`&.${fabMenuClasses.actions}` as const]: {
     ...shadowColors,
@@ -151,6 +163,7 @@ const popupStyles = {
     '--_menu-icon': color('onPrimaryContainer'),
     '--_menu-state': color('onPrimaryContainer'),
     'alignItems': 'flex-end',
+    'flexShrink': 0,
     'gap': componentValue([fabMenuTokens.actionsGap], '4px'),
     'minInlineSize': 0,
     'inlineSize': 'max-content',

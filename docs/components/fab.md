@@ -91,8 +91,9 @@ Disabled items remain discoverable by keyboard and cannot activate, following Me
 ## Motion and boundaries
 
 Button size/shape and icon changes use fast spatial springs; color/opacity use fast effects.
-Each menu item's intrinsic width expands from its trailing edge; the content is clipped rather
-than scaled, so glyphs retain their dimensions. Stagger thresholds are computed **at build time**
+The positioner reserves the width of the widest action's content. The popup and items expand
+from its trailing edge without moving the anchor. The reveal clips content instead of scaling
+it, so glyphs retain their dimensions. Stagger thresholds are computed **at build time**
 from the AndroidX slow-effects visibility counter and emitted for the finite 2–6 item cases. They
 reference the shared slow-effects duration. Opening reveals bottom to top; closing reverses this
 order. Popup visibility retains the DOM through the last item exit because Base UI observes the

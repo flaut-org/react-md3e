@@ -949,6 +949,25 @@
     ]
   },
   {
+    "id": "FMS-002",
+    "component": "FabMenu",
+    "description": "The popup and action pills stay aligned with the toggle's trailing edge during entry and exit when the menu fits the viewport.",
+    "source": "docs/components/fab.md#motion-and-boundaries",
+    "category": "motion",
+    "method": "Record actual keyboard and pointer transitions and compare popup, action and toggle bounds against the reserved square and viewport.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/fab-menu/tests/fab-menu-reveal.browser.spec.ts",
+        "title": "[FMS-002] the popup and revealing actions stay attached to the trailing edge"
+      },
+      {
+        "file": "packages/react-md3e/src/components/fab-menu/tests/fab-menu-reveal.browser.spec.ts",
+        "title": "[FMS-002] collision detection follows the widest action when its label changes"
+      }
+    ]
+  },
+  {
     "id": "CLS-001",
     "component": "Collapsible",
     "description": "A legacy custom panelProps.id already matches the trigger aria-controls in server HTML before Base UI layout-effect ID registration.",
