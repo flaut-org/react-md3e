@@ -38,7 +38,7 @@ export function Dialog(inProps: DialogProps) {
     slots,
     slotProps,
   } = inProps;
-  const { anchorRef, host, direction } = usePortalContainer(container);
+  const { anchorRef, host, direction } = usePortalContainer(container, open, keepMounted);
   const scrollMode = fullScreen ? 'paper' : scroll;
   const layoutClasses = [
     fullScreen && dialogClasses.fullScreen,

@@ -175,6 +175,7 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
       >
         <MenuPopup
           {...popupProps}
+          open={ownerState.open}
           direction={direction}
           variant={effectiveVariant}
           density={effectiveDensity}

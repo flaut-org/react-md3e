@@ -1,17 +1,18 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /** Resolve after hydration; reopening can refresh a custom host whose sibling ref attached later. */
 export function usePortalContainer(
   container: HTMLElement | null | (() => HTMLElement | null) | undefined,
-  open?: boolean,
+  open: boolean,
+  keepMounted = false,
 ) {
   const anchorRef = useRef<HTMLSpanElement>(null);
   const [host, setHost] = useState<HTMLElement | null>(null);
+  const previousHost = useRef<HTMLElement | null>(null);
   const [direction, setDirection] = useState<string | undefined>();
-
-  useLayoutEffect(() => {
+  const resolve = useCallback(() => {
     const node = anchorRef.current;
 
     if (node) {
@@ -22,7 +23,25 @@ export function usePortalContainer(
       setHost(supplied ?? scope ?? node.ownerDocument.body);
       setDirection(inheritedDirection);
     }
-  }, [container, open]);
+  }, [container]);
+
+  useLayoutEffect(() => {
+    if (open || typeof container !== 'function') {
+      resolve();
+    }
+  }, [container, open, resolve]);
+
+  useEffect(() => {
+    const hostChanged = previousHost.current !== host;
+
+    previousHost.current = host;
+
+    // A later sibling's ref can still be null in our layout effect. Moving retained items during opening
+    // loses Base UI's initial focus.
+    if (typeof container === 'function' && (!host || (keepMounted && !open && !hostChanged))) {
+      resolve();
+    }
+  });
 
   return { anchorRef, host, direction };
 }

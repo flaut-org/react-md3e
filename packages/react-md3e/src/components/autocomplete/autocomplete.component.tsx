@@ -95,7 +95,6 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
   const anchor = useRef<HTMLDivElement>(null);
   const containerRef = useMergedRefs(anchor, undefined);
   const nativeInputRef = useMergedRefs(inputRef, undefined);
-  const { anchorRef, host, direction } = usePortalContainer(container);
   const formInput = useRef<HTMLInputElement>(null);
   const [initialValue] = useState<AutocompleteValue<T, Multiple>>(
     () => defaultValue ?? ((multiple ? [] : null) as AutocompleteValue<T, Multiple>),
@@ -138,6 +137,7 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
   const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
   const [keyboardHighlight, setKeyboardHighlight] = useState(false);
   const currentOpen = !disabled && !readOnly && (open ?? internalOpen);
+  const { anchorRef, host, direction } = usePortalContainer(container, currentOpen);
   const ownerState: AutocompleteOwnerState<T, Multiple> = {
     ...ownProps,
     multiple: Boolean(multiple),

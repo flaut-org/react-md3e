@@ -117,6 +117,7 @@ export function Menu(inProps: MenuProps) {
           />
           <MenuPopup
             {...surfaceProps}
+            open={ownerState.open}
             direction={direction}
             variant={variant}
             density={density}
