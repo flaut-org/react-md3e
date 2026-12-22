@@ -1,5 +1,7 @@
 <p align="center">
-<svg width="128" height="128" viewBox="0 0 32 32" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" fill="#655789"></circle><path d="M17 8.5a6.5 6.5 0 1 1 13 0V15H17Z" fill="#f4bfe3"></path><path d="M2 17h13v6.5a6.5 6.5 0 1 1-13 0Z" fill="#e8def8"></path><rect x="17" y="17" width="13" height="13" rx="4" fill="#d4c3fd"></rect></svg>
+  <a href="https://react-md3e.flaut.travel" target="_blank">
+    <img width="128" height="128" src="https://raw.githubusercontent.com/flaut-org/react-md3e/refs/heads/main/logo.svg" alt="Material UI logo">
+  </a>
 </p>
 
 <h1 align="center">react-md3e</h1>
