@@ -1,5 +1,56 @@
 # @flaut-travel/react-md3e
 
+## 1.0.0-beta.3
+
+### Patch Changes
+
+- 1df5f3a: Keep navigation and actions reachable when an enlarged title wraps as a flexible AppBar collapses.
+- 9d09a3f: Keep keyboard focus in Calendar after selecting a month or year in the final view. You can move to another choice with the arrow keys without tabbing back into the calendar.
+- 9ac91f0: Keep dates readable when selection changes in CalendarDay, Calendar, and RangeCalendar.
+  The day number and circle now change color together.
+- 1b2843b: Calendar and RangeCalendar no longer replay a completed month change when you turn off reduced motion or set `reduceAnimations` to `false`.
+- d1d5a34: Keep `MenuSubmenu` closed when `onOpenChange` calls `preventDefault()` on a hover event that requests opening twice.
+- 6646680: Draw the Checkbox checkmark from left to right as the box fills. Show the complete mark immediately
+  on initial render, with reduced motion, or in forced colors.
+- 545f359: Give Chip buttons separate 48×48px hit targets by default. Chips with both a primary and a remove
+  button now need at least 96px of width. The chip stays 32px high.
+- cab3bb3: Keep LoadingIndicator and circular ProgressIndicator square when a percentage sets their size in a rectangular container.
+- cb8de74: Keep two-letter Avatar initials on one line and within the mask when the root font size increases, including in ListItem.
+- 7e098db: Fix connected ButtonGroup corners snapping during selection changes. The default pill radius now follows each button's height, so the previous button returns to its resting shape without flashing square.
+- 62394d3: Keep button labels and icons inside their actions when space is limited or users enlarge text. Buttons can grow taller to fit wrapped labels.
+- 149d405: Preserve date and date range edits, validation errors, and submitted values when a form reset is canceled.
+- e65548b: Keep long NavigationDrawer labels on one line with an ellipsis. The accessible name still includes the full label.
+- 27d5121: Keep FabMenu actions aligned with the toggle as they open and close, so the reveal no longer pushes labels past the viewport edge.
+- 56f7996: Keep the first and last lines of wrapped FabMenuItem labels visible inside the rounded corners at enlarged text sizes.
+- 6635b67: Keep text icons centered in Fab buttons when users enlarge the page text.
+- fe8b327: Fix a stale tab stop in selectable lists. After you click an option, Tab no longer returns to the previous selection.
+- c4133fd: Keep arrow navigation and popup placement in sync when an ancestor's HTML `dir` changes.
+  Tabs and ChipSet follow the new direction without losing selection. SideSheet opens at the correct logical edge.
+- 1f73229: Wrap long words in MenuGroup and MenuRadioGroup captions so narrow menus don't scroll sideways.
+- 691da84: Keep keyboard focus visible in menus after pointer use in Firefox. Use the row text color for the focus ring on checked, selected, and vibrant items.
+- 7e9e601: Keep keyboard focus in Menu when `onClose` or `onOpenChange` returns `false` for an outside press.
+  The same press no longer requests dismissal twice.
+- 6b2eda2: Keep menu labels and descriptions readable when enlarged shortcuts no longer fit beside them.
+- 9e561cf: Limit the default width of modal BottomSheet panels to 640px. Custom widths still take precedence.
+- a0ee5dc: Respect the native `hidden` attribute on styled controls, containers, and field slots. Hidden elements no longer occupy space or expose interactive children to keyboard and pointer input.
+- ea332c6: Keep headings and actions reachable in Dialog and modal BottomSheet when enlarged text or a short viewport leaves too little room for the body.
+- 4781062: Resolve portal container callbacks after sibling refs attach and on each opening so overlays inherit the current host's theme.
+- 7a881a0: Return keyboard focus to the checked radio when you re-enter a RadioGroup after visiting a read-only option.
+- 4720c4e: Make the entire destination row clickable and tappable in expanded navigation rails, regardless of the indicator width.
+- 796782f: Keep the Search query editable in WebKit while the view closes after Escape. Typing, Enter, or ArrowDown reopens the view without submitting the form.
+- cd7a8ef: Keep edited Search and SearchBar queries when a native reset listener or React `onReset` cancels a form reset.
+- 9c04a08: Keep BottomSheet and SideSheet against the screen edge when you reverse a swipe past its starting point.
+- 393f0b3: Keep rich Tooltip descriptions and actions reachable in short viewports. Scrolling reveals the actions without blocking clicks on the trigger.
+- 5b404b6: Skeleton now hides plain text and numbers and reserves the full height of wrapped content.
+- cd1d535: Keep enlarged Snackbar messages and actions reachable in short viewports. Actions wrap below
+  the message, and the notification scrolls when its content exceeds the available height.
+- cc8f967: Keep Snackbar open while you hover over it or focus an action, even when the app changes the timeout or window blur setting.
+- 948e01a: Shift+Tab now closes the entire menu tree from a submenu and returns focus to the root trigger by default.
+- c41a55b: Keep Switch from toggling when you release the pointer after losing focus during a drag.
+- c634e0a: TextField now gives error messages `role="alert"` without moving focus. Set `role` or `aria-live` on the `formHelperText` slot to override this behavior.
+- 6e3c62b: Keep TextField and DateField labels clear of text prefixes in both writing directions.
+- f7f3d41: Vertical floating toolbars now scroll within short panes to keep focused actions visible.
+
 ## 1.0.0-beta.2
 
 ### Patch Changes
