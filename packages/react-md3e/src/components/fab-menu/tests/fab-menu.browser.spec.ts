@@ -101,7 +101,7 @@ test('large toggle keeps its top trailing anchor while shrinking and items retai
 
   for (const item of await items.all()) {
     await expect(item).toHaveCSS('height', '56px');
-    await expect(item).toHaveCSS('border-radius', '9999px');
+    await expect(item).toHaveCSS('border-radius', '28px');
     await expect(item.locator('[data-md3-menu-item-body]')).toHaveCSS('padding-inline-start', '24px');
     await expect(item.locator('[data-md3-menu-item-body]')).toHaveCSS('gap', '8px');
     await expect(item.locator('svg')).toHaveCSS('width', '24px');

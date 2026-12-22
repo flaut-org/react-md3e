@@ -68,8 +68,9 @@ button with the tone role and 20px close icon. The close button shares the origi
 trailing corner**, including for larger sizes. The layout reserves the original button's size.
 
 Items hug their content, with 56px minimum height, 24px leading/trailing insets, 24px icons,
-titleMedium labels, 8px icon gaps, full corners and 4px between items. The button/item gap is 8px.
-RTL mirrors alignment and icon placement. Long labels can wrap rather than truncate. The viewport
+titleMedium labels, 8px icon gaps and 4px between items. The button/item gap is 8px.
+RTL mirrors alignment and icon placement. Long labels wrap rather than truncate. The default corner
+radius stops at 28px, so a 56px item has full corners and taller items keep every line visible. The viewport
 constrains and scrolls the popup; the close button stays outside its scrolling area.
 
 This API intentionally adapts native floating-pill presentation to the web. Official web guidance
@@ -298,7 +299,7 @@ Export: `fabMenuItemTokens`.
 | `paddingBlock`           | `--md-comp-fab-menu-item-padding-block`            | Content block insets: 16px.                                                                                              |
 | `paddingInline`          | `--md-comp-fab-menu-item-padding-inline`           | Content leading/trailing insets: 24px.                                                                                   |
 | `contentGap`             | `--md-comp-fab-menu-item-content-gap`              | Content icon/label gap: 8px.                                                                                             |
-| `containerShape`         | `--md-comp-fab-menu-item-container-shape`          | All action corners, including first/last items: system full corner (9999px).                                             |
+| `containerShape`         | `--md-comp-fab-menu-item-container-shape`          | All action corners: system full corner capped at half the action's minimum height (28px by default).                     |
 | `containerColor`         | `--md-comp-fab-menu-item-container-color`          | Action background: parent primary/secondary/tertiary container role; disabled falls back to onSurface 10% / transparent. |
 | `disabledContainerColor` | `--md-comp-fab-menu-item-disabled-container-color` | Disabled background before `containerColor`; original onSurface 10% / transparent.                                       |
 | `iconSize`               | `--md-comp-fab-menu-item-icon-size`                | Leading icon's width, height and font size: 24px.                                                                        |

@@ -217,15 +217,16 @@ export const fabMenuPopup = css`
 
 const itemStyles = {
   [`&.${fabMenuItemClasses.root}` as const]: {
+    '--_fab-menu-item-min-height': componentValue([fabMenuItemTokens.minHeight], '56px'),
     '--_fab-menu-item-shape': componentValue(
       [fabMenuItemTokens.containerShape],
-      'var(--md-sys-shape-corner-full, 9999px)',
+      'min(var(--md-sys-shape-corner-full, 9999px), calc(var(--_fab-menu-item-min-height) / 2))',
     ),
     '--_menu-item-start-radius': 'var(--_fab-menu-item-shape)',
     '--_menu-item-end-radius': 'var(--_fab-menu-item-shape)',
     'inlineSize': 'max-content',
     'maxInlineSize': '100%',
-    'minBlockSize': componentValue([fabMenuItemTokens.minHeight], '56px'),
+    'minBlockSize': 'var(--_fab-menu-item-min-height)',
     'padding': 0,
     'borderRadius': 'var(--_fab-menu-item-shape)',
     'backgroundColor': componentValue([fabMenuItemTokens.containerColor], 'var(--_fab-menu-item-bg)'),

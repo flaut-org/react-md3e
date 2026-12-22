@@ -248,7 +248,7 @@ Export: `fabMenuItemTokens`.
 | `paddingBlock`           | `--md-comp-fab-menu-item-padding-block`            | Content block insets: 16px.                                                                                              |
 | `paddingInline`          | `--md-comp-fab-menu-item-padding-inline`           | Content leading/trailing insets: 24px.                                                                                   |
 | `contentGap`             | `--md-comp-fab-menu-item-content-gap`              | Content icon/label gap: 8px.                                                                                             |
-| `containerShape`         | `--md-comp-fab-menu-item-container-shape`          | All action corners, including first/last items: system full corner (9999px).                                             |
+| `containerShape`         | `--md-comp-fab-menu-item-container-shape`          | All action corners: system full corner capped at half the action's minimum height (28px by default).                     |
 | `containerColor`         | `--md-comp-fab-menu-item-container-color`          | Action background: parent primary/secondary/tertiary container role; disabled falls back to onSurface 10% / transparent. |
 | `disabledContainerColor` | `--md-comp-fab-menu-item-disabled-container-color` | Disabled background before `containerColor`; original onSurface 10% / transparent.                                       |
 | `iconSize`               | `--md-comp-fab-menu-item-icon-size`                | Leading icon's width, height and font size: 24px.                                                                        |
