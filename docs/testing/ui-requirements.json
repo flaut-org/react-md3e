@@ -106,6 +106,21 @@
     ]
   },
   {
+    "id": "DFR-001",
+    "component": "DateField/DateRangeField/DatePicker/DateRangePicker",
+    "description": "Canceled form resets preserve draft text, validation and submitted dates. Uncanceled resets restore uncontrolled defaults without change or accept callbacks.",
+    "source": "docs/components/date-pickers.md#drafts-confirmation-and-forms",
+    "category": "integration",
+    "method": "Click a native reset button with capture, bubble and React cancellation. Compare a native input, controlled and external fields, validity, FormData and callback counts.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/date-pickers/reset/tests/date-reset.browser.spec.ts",
+        "title": "[DFR-001] canceled resets preserve date edits, errors and submitted values"
+      }
+    ]
+  },
+  {
     "id": "DP-002",
     "component": "DatePicker",
     "description": "Clicking the calendar icon must never transiently focus the empty input or move its label.",
