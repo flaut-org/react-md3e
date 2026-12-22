@@ -200,9 +200,12 @@ velocity-preserving physical springs and pixel-perfect video reproduction are no
 Base UI Menu handles focus, typeahead, dismissal, pointer and touch input, and submenu safe areas.
 Enter/Space and Up/Down open the menu. Up/Down move focus, Home/End visit endpoints and text keys
 perform typeahead. Disabled commands can receive focus but cannot activate, following official
-Material accessibility guidance. Enter/Space select a command, Escape closes the active level and
-returns focus appropriately, and Tab dismisses the menu. Commands within a submenu close the whole
-tree. Horizontal arrows open/close submenus and reverse in RTL. Hover can open submenus; the root
+Material accessibility guidance. Enter/Space select a command. Escape closes the active level and
+returns focus to its trigger. Tab and Shift+Tab dismiss the entire menu tree. Tab moves to the next
+control. Shift+Tab returns to the root trigger by default. Each level receives the same Shift+Tab
+event with the `tabKeyDown` close reason, starting at the active submenu. A veto stops dismissal at
+that level. Commands within a submenu close the whole tree.
+Horizontal arrows open/close submenus and reverse in RTL. Hover can open submenus; the root
 opens through its button. Outside press/focus dismiss subject to the controlled/cancellation contract.
 
 The default modal menu blocks outside pointer actions and locks desktop page scrolling while open.

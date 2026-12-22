@@ -881,6 +881,21 @@
     ]
   },
   {
+    "id": "MST-001",
+    "component": "MenuSubmenu",
+    "description": "One Shift+Tab from a submenu closes the open menu tree and returns focus to the root trigger.",
+    "source": "docs/components/menu.md",
+    "category": "keyboard",
+    "method": "Use real keyboard and pointer entry, including a second nested level and RTL. Check focus and dismissal after one key press.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/menu/tests/menu.browser.spec.ts",
+        "title": "[MST-001] Shift+Tab leaves the entire menu tree from a submenu"
+      }
+    ]
+  },
+  {
     "id": "RCS-002",
     "component": "Public component catalog",
     "description": "Cached native slot adapters preserve renderer-owned element keys without reading React reserved props.key, leaking key into native props or emitting reserved-prop warnings.",

@@ -194,6 +194,43 @@ test('submenus open with arrows, close one level with Escape, and commands close
   await expect(page.getByRole('button', { name: 'Nested menu', exact: true })).toBeFocused();
 });
 
+test('[MST-001] Shift+Tab leaves the entire menu tree from a submenu', async ({ page }) => {
+  for (const entry of ['keyboard', 'pointer', 'deep', 'rtl']) {
+    await page.mouse.move(0, 0);
+    await page.goto('/menus');
+
+    const rtl = entry === 'rtl';
+    const trigger = page.getByRole('button', { name: rtl ? 'RTL menu' : 'Nested menu', exact: true });
+    const item = (name: string) => page.getByRole('menuitem', { name, exact: true });
+
+    if (entry === 'pointer') {
+      await trigger.click();
+      await item('Share').hover();
+      await expect(item('Copy link')).toBeVisible();
+      await item('Share').press('ArrowRight');
+    } else {
+      await trigger.press('ArrowDown');
+      await expect(item(rtl ? 'خيارات' : 'Share')).toBeFocused();
+      await page.keyboard.press(rtl ? 'ArrowLeft' : 'ArrowRight');
+    }
+
+    await expect(item(rtl ? 'نسخ' : 'Copy link')).toBeFocused();
+
+    if (entry === 'deep') {
+      await page.keyboard.press('ArrowDown');
+      await expect(item('Export')).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      await expect(item('PDF document')).toBeFocused();
+    }
+
+    await page.keyboard.press('Shift+Tab');
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(page.getByTestId('menu-action')).toHaveText('none');
+  }
+});
+
 test('pointer navigation enters a submenu across its gap and inactive parent corners become smaller', async ({
   page,
 }) => {
