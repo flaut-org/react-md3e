@@ -481,6 +481,21 @@
     ]
   },
   {
+    "id": "SFR-001",
+    "component": "SearchBar/Search",
+    "description": "Canceling a native form reset preserves the query, clear action and submitted value. Only an accepted reset restores an uncontrolled query.",
+    "source": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form",
+    "category": "integration",
+    "method": "Edit the bar and expanded search, cancel a real reset button click in React and native listeners, then allow it. Compare visible values, clear actions, callbacks and FormData with native and controlled inputs.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/search/reset/tests/search-reset.browser.spec.ts",
+        "title": "[SFR-001] canceled form resets preserve search queries and clear actions"
+      }
+    ]
+  },
+  {
     "id": "FR-003",
     "component": "Autocomplete",
     "description": "Uncontrolled explicit query defaults and initially empty multiple selections return on native reset.",
