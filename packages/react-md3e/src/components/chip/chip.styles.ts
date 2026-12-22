@@ -15,6 +15,8 @@ const elevation2 = '0 1px 2px var(--_shadow-key), 0 2px 6px var(--_shadow-ambien
 const elevation4 = '0 4px 4px var(--_shadow-key), 0 6px 10px 4px var(--_shadow-ambient)';
 const labelTypography = typography('labelLarge');
 const controls = `:where(.${chipClasses.action}:not(.${chipClasses.passive}), .${chipClasses.deleteButton})` as const;
+const disabled =
+  `&:is(.${chipClasses.disabled}, :has(> ${controls}:disabled)), &:is(.${chipSetClasses.root}[data-disabled] .${chipClasses.root})` as const;
 
 /** Build-time private hashes need a selector-only key type; declarations remain fully checked. */
 function privatePart<Rules extends StyleObject>(
@@ -440,33 +442,32 @@ const rootStyles = {
     },
   // Keep unavailable colors stronger than nonessential type/selection predicates, including
   // input selected-leading color and a disabled ChipSet containing passive tokens.
-  [`&.${chipClasses.disabled}, &:has(> ${controls}:disabled), &:is(.${chipSetClasses.root}[data-disabled] .${chipClasses.root})` as const]:
-    {
-      '--_chip-bg': componentValue([chipTokens.disabledContainerColor, chipTokens.containerColor], 'transparent', []),
-      '--_chip-fg': componentValue(
-        [chipTokens.disabledLabelColor, chipTokens.labelColor],
-        `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
-        [],
-      ),
-      '--_chip-icon': componentValue([chipTokens.disabledIconColor, chipTokens.iconColor], 'var(--_chip-fg)', []),
-      '--_chip-leading-icon': 'var(--_chip-icon)',
-      '--_chip-border': componentValue(
-        [chipTokens.disabledOutlineColor, chipTokens.outlineColor],
+  [disabled]: {
+    '--_chip-bg': componentValue([chipTokens.disabledContainerColor, chipTokens.containerColor], 'transparent', []),
+    '--_chip-fg': componentValue(
+      [chipTokens.disabledLabelColor, chipTokens.labelColor],
+      `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
+      [],
+    ),
+    '--_chip-icon': componentValue([chipTokens.disabledIconColor, chipTokens.iconColor], 'var(--_chip-fg)', []),
+    '--_chip-leading-icon': 'var(--_chip-icon)',
+    '--_chip-border': componentValue(
+      [chipTokens.disabledOutlineColor, chipTokens.outlineColor],
+      `color-mix(in srgb, ${color('onSurface')} 12%, transparent)`,
+      [],
+    ),
+    '--_chip-elevation': 'none',
+    [`&:where(.${chipClasses.elevated}, .${chipClasses.selected})` as const]: {
+      '--_chip-bg': componentValue(
+        [chipTokens.disabledContainerColor, chipTokens.containerColor],
         `color-mix(in srgb, ${color('onSurface')} 12%, transparent)`,
         [],
       ),
-      '--_chip-elevation': 'none',
-      [`&:where(.${chipClasses.elevated}), &:where(.${chipClasses.selected})` as const]: {
-        '--_chip-bg': componentValue(
-          [chipTokens.disabledContainerColor, chipTokens.containerColor],
-          `color-mix(in srgb, ${color('onSurface')} 12%, transparent)`,
-          [],
-        ),
-        '--_chip-border': componentValue([chipTokens.disabledOutlineColor, chipTokens.outlineColor], 'transparent', []),
-      },
-      [`& .${chipClasses.avatar}` as const]: { opacity: 0.38 },
-      '&::before, &::after': { display: 'none' },
+      '--_chip-border': componentValue([chipTokens.disabledOutlineColor, chipTokens.outlineColor], 'transparent', []),
     },
+    [`& .${chipClasses.avatar}` as const]: { opacity: 0.38 },
+    '&::before, &::after': { display: 'none' },
+  },
   [`&:where(.${chipClasses.kindFilter}) .${chipClasses.icon}` as const]: { opacity: 1 },
   [`& .${chipClasses.selectedIcon}` as const]: { position: 'absolute', inset: 0, opacity: 0 },
   [`&:where(.${chipClasses.kindFilter}.${chipClasses.selected}) .${chipClasses.icon}` as const]: { opacity: 0 },
@@ -499,14 +500,13 @@ const rootStyles = {
       '--_chip-icon': 'HighlightText',
       '--_chip-leading-icon': 'HighlightText',
     },
-    [`&.${chipClasses.disabled}, &:has(> ${controls}:disabled), &:is(.${chipSetClasses.root}[data-disabled] .${chipClasses.root})` as const]:
-      {
-        '--_chip-bg': 'Canvas',
-        '--_chip-fg': 'GrayText',
-        '--_chip-icon': 'GrayText',
-        '--_chip-leading-icon': 'GrayText',
-        '--_chip-border': 'GrayText',
-      },
+    [disabled]: {
+      '--_chip-bg': 'Canvas',
+      '--_chip-fg': 'GrayText',
+      '--_chip-icon': 'GrayText',
+      '--_chip-leading-icon': 'GrayText',
+      '--_chip-border': 'GrayText',
+    },
     [`&:focus-visible, &:has(> .${chipClasses.action}:not(.${chipClasses.passive}):focus-visible)` as const]: {
       outlineColor: 'Highlight',
     },
