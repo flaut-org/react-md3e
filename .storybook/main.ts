@@ -7,7 +7,10 @@ const config: StorybookConfig = {
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   core: { disableTelemetry: true },
   viteFinal(viteConfig) {
-    return mergeConfig(viteConfig, { esbuild: { jsx: 'automatic' } });
+    return mergeConfig(viteConfig, {
+      esbuild: { jsx: 'automatic' },
+      build: { sourcemap: process.env.MD3E_E2E_COVERAGE === '1' ? 'hidden' : false },
+    });
   },
 };
 

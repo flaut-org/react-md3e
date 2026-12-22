@@ -75,5 +75,10 @@ document.getElementById('root').textContent = buttonClasses.root + ' ' + textFie
       },
     },
   ],
-  build: { outDir: `dist/${example}`, emptyOutDir: true, manifest: true },
+  build: {
+    outDir: `dist/${example}`,
+    emptyOutDir: true,
+    manifest: true,
+    sourcemap: process.env.MD3E_E2E_COVERAGE === '1' ? 'hidden' : false,
+  },
 });

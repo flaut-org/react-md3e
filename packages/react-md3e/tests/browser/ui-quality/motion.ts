@@ -1,6 +1,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import type { Page, TestInfo } from '@playwright/test';
 
+export const stopCoverageBeforeMotion = new WeakMap<Page, () => Promise<void>>();
+
 /** Arm before the action: records real intermediate frames without pausing or finishing animations. */
 export async function recordMotion(
   page: Page,
@@ -8,6 +10,12 @@ export async function recordMotion(
   maxFrames = 360,
   startOn?: 'pointerdown' | 'keydown',
 ) {
+  const stopCoverage = stopCoverageBeforeMotion.get(page);
+
+  if (stopCoverage) {
+    await stopCoverage();
+  }
+
   const recorder = await page.evaluateHandle(
     ({ selectors, limit, startEvent }) => {
       const identify = (node: EventTarget | null) => {

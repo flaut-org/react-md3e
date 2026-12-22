@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@playwright/test": ["../../packages/react-md3e/tests/browser/coverage-fixtures.ts"],
+      "vite": ["./vite-fixtures.mjs"]
+    }
+  }
+}

@@ -8,7 +8,7 @@ const packageFiles = {
 };
 
 export default {
-  outputDir: 'coverage',
+  outputDir: 'coverage/unit',
   reports: ['lcovonly', 'text-summary'],
   entryFilter: {
     '**/packages/react-md3e/dist/**/*.js': true,

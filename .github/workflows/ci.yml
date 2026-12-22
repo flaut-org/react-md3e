@@ -199,15 +199,21 @@ jobs:
         if: ${{ !inputs.ref }}
         with:
           name: unit-coverage
-          path: coverage/lcov.info
+          path: coverage/unit/lcov.info
           if-no-files-found: error
           overwrite: true
           retention-days: 1
 
   codecov:
-    name: Upload unit coverage to Codecov
-    if: github.repository == 'flaut-org/react-md3e' && !inputs.ref
-    needs: unit
+    name: Upload ${{ matrix.suite }} coverage to Codecov
+    if: >-
+      !cancelled() && github.repository == 'flaut-org/react-md3e' && !inputs.ref &&
+      needs.unit.result == 'success'
+    needs: [unit, e2e-report]
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(needs.e2e-report.result == 'success' && '["unit","e2e"]' || '["unit"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -220,11 +226,12 @@ jobs:
           ref: ${{ inputs.ref || github.sha }}
       - uses: actions/download-artifact@v7
         with:
-          name: unit-coverage
+          name: ${{ matrix.suite }}-coverage
           path: coverage
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
+          flags: ${{ matrix.suite }}
           files: coverage/lcov.info
           disable_search: true
           fail_ci_if_error: true
@@ -250,6 +257,8 @@ jobs:
         with:
           name: package-build
       - run: npm run build:${{ matrix.target }}
+        env:
+          MD3E_E2E_COVERAGE: ${{ !inputs.ref && matrix.target != 'fixture:webpack' && '1' || '0' }}
       - uses: actions/upload-artifact@v7
         if: matrix.target == 'docs'
         with:
@@ -360,6 +369,67 @@ jobs:
             playwright-report/
           if-no-files-found: ignore
           retention-days: 7
+
+  e2e-coverage:
+    name: Chromium coverage shard ${{ matrix.shard }}
+    if: ${{ !inputs.ref }}
+    needs: [install-playwright, build-apps]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble@sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f
+      options: --ipc=host
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: ./.github/actions/restore-dependencies
+        with:
+          cache-key: ${{ needs.install-playwright.outputs.cache-key }}
+      - uses: ./.github/actions/restore-coverage-builds
+      - run: npm run test:coverage:shard -- --shard=${{ matrix.shard }}/4
+      - uses: actions/upload-artifact@v7
+        with:
+          name: browser-counters-${{ matrix.shard }}
+          path: |
+            test-results/e2e-coverage/worker-*.json
+            test-results/e2e-coverage/inline/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+
+  e2e-report:
+    name: Merge Chromium coverage
+    needs: [install, e2e-coverage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: ./.github/actions/restore-dependencies
+        with:
+          cache-key: ${{ needs.install.outputs.cache-key }}
+      - uses: ./.github/actions/restore-coverage-builds
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: browser-counters-*
+          path: test-results/e2e-coverage
+          merge-multiple: true
+      - run: npm run coverage:report:e2e -- --shards=4
+      - uses: actions/upload-artifact@v7
+        with:
+          name: e2e-coverage
+          path: coverage/e2e/lcov.info
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
 
   ui-quality:
     name: UI visual and interaction checks

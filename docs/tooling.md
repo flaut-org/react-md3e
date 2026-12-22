@@ -117,6 +117,7 @@ See the [PR #170 investigation](testing/pr-170-ci.md).
 6. **HTTP integration** and **Playwright** test Turbopack and Webpack separately.
    Each bundler uses four Playwright shards, with one worker per shard, zero retries, and no focused tests.
    Each shard uses its Next.js build, the Vite cases, and the Storybook preview.
+   A separate [coverage run](#test-coverage) profiles Chromium without enabling the profiler in either test matrix.
 7. **UI visual and interaction checks** uses the package and Storybook builds in the same pinned container.
    It compares checked-in images without updating them. The job also runs `npm run test:docs` against
    the static documentation artifact. **UI Quality Gate** requires this job to pass.
@@ -138,18 +139,34 @@ Each runner still pulls the image independently. See [Playwright containers](htt
 PR events with the `ui-extended` label. It checks Chromium, Firefox, WebKit, reduced motion, Chromium touch
 input, and isolated mutations.
 
-### Unit test coverage
+### Test coverage
 
-Run `npm run build`, then `npm run test:coverage`. [Monocart](../mcr.config.mjs) runs the same tests as
-`npm run test:unit` and writes `coverage/lcov.info`. Source maps link the built package and temporary
-Vite bundles to the original TypeScript files. The coverage command rebuilds the theme generator with a source map.
+Run `npm run build` first. For unit coverage, run `npm run test:coverage`. The command rebuilds the theme
+generator with a source map, runs `npm run test:unit`, and writes `coverage/unit/lcov.info`.
 
-The report includes untested files in [the package source](../packages/react-md3e/src/). It excludes tests,
-type declarations, re-export indexes, generated files, and extracted styles. HTTP and browser tests run separately.
+For E2E coverage, build the browser fixtures with source maps and run the [Chromium profile](../playwright.coverage.config.ts):
+
+```sh
+MD3E_E2E_COVERAGE=1 npm run build:fixture
+MD3E_E2E_COVERAGE=1 npm run build:storybook
+MD3E_E2E_COVERAGE=1 npm run build:vite-fixture
+npm run test:coverage:e2e
+```
+
+CI splits the same browser suite across four shards. The [report script](../scripts/e2e-coverage/browser-report.mjs)
+merges the V8 counters and maps Turbopack, Storybook, Vite, and inline scripts back to TypeScript.
+It writes `coverage/e2e/lcov.info`. This report measures client JavaScript, not server rendering or HTTP tests.
+On each page, profiling stops before [the motion recorder](../packages/react-md3e/tests/browser/ui-quality/motion.ts)
+starts sampling frames. The report excludes interactions after that point.
+
+Both reports use the same [Monocart filters](../mcr.config.mjs). They include untested files in
+[the package source](../packages/react-md3e/src/) and exclude tests, type declarations, re-export indexes,
+generated files, and extracted styles.
 
 For initial setup, grant the [Codecov GitHub App](https://github.com/apps/codecov) access to `flaut-org/react-md3e`.
-A separate CI job uploads the report to [Codecov](https://app.codecov.io/gh/flaut-org/react-md3e)
-on pushes to `main`, pull requests, and manual runs. The job uses GitHub OIDC instead of a stored token.
+CI uploads the reports to [Codecov](https://app.codecov.io/gh/flaut-org/react-md3e) on pushes to `main`,
+pull requests, and manual runs. Use the `unit` and `e2e` flags to inspect each suite. The README badge shows
+combined coverage. Uploads use GitHub OIDC instead of a stored token.
 Codecov accepts tokenless uploads for pull requests from public forks.
 [Project and patch coverage](../codecov.yml) are informational and do not block the `check` job.
 
