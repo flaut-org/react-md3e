@@ -2112,7 +2112,7 @@ Export: `bottomSheetTokens`.
 | --------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
 | `zIndex`                          | `--md-comp-bottom-sheet-z-index`                             | Modal portal stacking level; `1400`.                                                               |
 | `backdropColor`                   | `--md-comp-bottom-sheet-backdrop-color`                      | Modal scrim; `color-mix(in srgb, scrim 32%, transparent)` using the system scrim role.             |
-| `width`                           | `--md-comp-bottom-sheet-width`                               | Paper inline size; `100%`, or `calc(100% - 112px)` for modal viewports at least 641px wide.        |
+| `width`                           | `--md-comp-bottom-sheet-width`                               | Paper inline size: `100%`. For modals at 641px and wider: `min(640px, 100% - 112px)`.              |
 | `maxHeight`                       | `--md-comp-bottom-sheet-max-height`                          | Paper block-size cap; `calc(100dvh - 72px)`, desktop modal `calc(100dvh - 56px)`, standard `none`. |
 | `borderRadius`                    | `--md-comp-bottom-sheet-border-radius`                       | Modal top corners; system extra-large corner (`28px`); general standard shape override.            |
 | `standardBorderRadius`            | `--md-comp-bottom-sheet-standard-border-radius`              | Standard paper corners; general `borderRadius`, then system large corner (`16px`).                 |

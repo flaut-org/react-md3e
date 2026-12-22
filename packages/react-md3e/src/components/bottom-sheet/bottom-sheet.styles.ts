@@ -71,7 +71,7 @@ const skin = {
   },
   '@media (min-width: 641px)': {
     [`&.${bottomSheetClasses.paper}.${bottomSheetClasses.modal}` as const]: {
-      inlineSize: `var(${bottomSheetTokens.width}, calc(100% - 112px))`,
+      inlineSize: `var(${bottomSheetTokens.width}, min(640px, 100% - 112px))`,
       maxBlockSize: `var(${bottomSheetTokens.maxHeight}, calc(100dvh - 56px))`,
     },
   },

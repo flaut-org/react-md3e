@@ -1584,6 +1584,21 @@
     ]
   },
   {
+    "id": "BSW-001",
+    "component": "BottomSheet",
+    "description": "Default modal sheets fill compact viewports. From 641px, they stay centered with at least 56px on each side and a maximum width of 640px.",
+    "source": "https://m3.material.io/components/bottom-sheets/specs",
+    "category": "responsive",
+    "method": "Resize an open modal across the compact and maximum width boundaries. Measure the panel and check a width token override above 640px.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/bottom-sheet/tests/bottom-sheet.browser.spec.ts",
+        "title": "[BSW-001] modal BottomSheet stays centered at the bottom and caps its default width at 640px"
+      }
+    ]
+  },
+  {
     "id": "SHS-001",
     "component": "BottomSheet/SideSheet",
     "description": "Modal sheets can travel outward past their viewport edge during spring entry/exit, but cannot detach inward and expose a strip at the anchoring edge, including interrupted entry.",

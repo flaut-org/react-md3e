@@ -155,7 +155,9 @@ test('a drag on the BottomSheet handle dismisses with the swipe reason', async (
   await expect(page.getByTestId('sheet-reason')).toHaveText('swipe');
 });
 
-test('BS-CSS-01 default compact and desktop geometry stays attached to the bottom edge', async ({ page }) => {
+test('[BSW-001] modal BottomSheet stays centered at the bottom and caps its default width at 640px', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/essentials');
   await page.getByRole('button', { name: 'Open passengers', exact: true }).click();
@@ -176,14 +178,28 @@ test('BS-CSS-01 default compact and desktop geometry stays attached to the botto
 
   expect(Math.abs(compact.x)).toBeLessThanOrEqual(0.5);
   expect(Math.abs(compact.y + compact.height - 844)).toBeLessThanOrEqual(0.5);
-  await page.setViewportSize({ width: 800, height: 900 });
-  await expect(paper).toHaveCSS('width', '688px');
-  await expect(paper).toHaveCSS('max-height', '844px');
 
-  const desktop = (await paper.boundingBox())!;
+  for (const [width, expectedWidth] of [
+    [640, 640],
+    [641, 529],
+    [751, 639],
+    [752, 640],
+    [753, 640],
+    [800, 640],
+    [1200, 640],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(paper).toHaveCSS('width', `${expectedWidth}px`);
+    await expect(paper).toHaveCSS('max-height', width === 640 ? '828px' : '844px');
 
-  expect(Math.abs(desktop.x - 56)).toBeLessThanOrEqual(0.5);
-  expect(Math.abs(desktop.y + desktop.height - 900)).toBeLessThanOrEqual(0.5);
+    const box = (await paper.boundingBox())!;
+
+    expect(Math.abs(box.x - (width - expectedWidth) / 2)).toBeLessThanOrEqual(0.5);
+    expect(Math.abs(box.y + box.height - 900)).toBeLessThanOrEqual(0.5);
+  }
+
+  await paper.evaluate((node, token) => node.style.setProperty(token, '800px'), bottomSheetTokens.width);
+  await expect(paper).toHaveCSS('width', '800px');
 });
 
 test('BS-CSS-04/07 native hooks and ancestor tokens preserve physical portal scope', async ({ page }, testInfo) => {
