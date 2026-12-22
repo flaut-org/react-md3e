@@ -87,6 +87,10 @@ including for registered replacements. Base UI retains the role, focus, state at
 The [browser regression](../../packages/react-md3e/src/components/menu/menu-radio-item/tests/menu-radio-item-slots.browser.spec.ts)
 checks that selection, typeahead, Escape, and accessible references still work.
 
+The `content` row keeps the label and description together in the `text` wrapper. If a shortcut
+leaves too little room for that text, `trailingContainer` moves to the next line at the inline end.
+The `gap` token controls both gaps and defaults to 12px.
+
 <!-- customization-contract:start -->
 
 ## CSS customization

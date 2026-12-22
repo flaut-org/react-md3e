@@ -104,6 +104,10 @@ and rejects other violations. The scan does not establish accessibility conforma
 composition as MenuItem. Their slot callbacks also receive checked state.
 The shared content layout does not expose the private MenuItemContent or ListItemContent adapters.
 
+The `content` row keeps the label and description together in the `text` wrapper. If a shortcut
+leaves too little room for that text, `trailingContainer` moves to the next line at the inline end.
+The `gap` token controls both gaps and defaults to 12px.
+
 <!-- customization-contract:start -->
 
 ## CSS customization

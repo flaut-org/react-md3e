@@ -148,6 +148,9 @@ Default item targets are at least 48px, a web accessibility adaptation of the 44
 available viewport; scrollable popups are capped at 480px and available height, with a thin scrollbar
 and keyboard scrolling. CSS style can override sizing within the collision constraints.
 
+In command, checkbox, and radio items, a long shortcut can wrap below the label and description.
+The shortcut stays at the inline end. Text keeps its configured size.
+
 Menus unfold vertically from the positioning anchor. Surface height and row spacing change while
 text and icons retain their dimensions: each item body applies the inverse of the surface's vertical
 scale. Group captions use the same compensation. A registered inherited CSS number keeps these

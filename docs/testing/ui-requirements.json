@@ -866,6 +866,21 @@
     ]
   },
   {
+    "id": "MIR-001",
+    "component": "Menu",
+    "description": "Command, checkbox and radio items keep their labels, descriptions and shortcuts readable at 200% text size in a 320px viewport.",
+    "source": "docs/components/menu.md#expressive-appearance-and-motion",
+    "category": "layout",
+    "method": "Measure text and shortcut bounds, font sizes and horizontal overflow in a default-width menu. Check keyboard focus and selection in both directions.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/menu/tests/menu-shortcuts.browser.spec.ts",
+        "title": "[MIR-001] Menu shortcuts leave room for labels and descriptions"
+      }
+    ]
+  },
+  {
     "id": "MCS-001",
     "component": "MenuCheckboxItem",
     "description": "A live root-slot callback can choose the checkbox menu item native ID without losing primitive focus registration, checked semantics or generated name/description associations.",
