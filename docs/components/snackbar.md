@@ -37,8 +37,10 @@ for the initial state. `onClose(event, reason)` reports `timeout`, `escapeKeyDow
 preventing a previously unprevented event. For controlled visibility, update `open` to close the message.
 
 `autoHideDuration` accepts a nonnegative duration in milliseconds or `null` (default) for a persistent
-message. Hover, focus within the message, and window blur pause the timer. Set
-`disableWindowBlurListener` to keep the timer running when the window loses focus.
+message. Hover, focus within the message, and window blur pause the timer. The countdown
+resumes only after all pauses end. Changing `autoHideDuration` starts a fresh interval but
+keeps any active pauses. Set `disableWindowBlurListener` to ignore window blur without
+resetting the remaining time or cancelling hover and focus pauses.
 
 ## Actions and accessibility
 
