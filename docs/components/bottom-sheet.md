@@ -47,8 +47,11 @@ form state. `initialFocus` and `finalFocus` accept booleans or refs to an `HTMLE
 `showDragHandle` defaults true. The decorative handle is 32×4px in a 48px region. The panel uses
 28px top corners, full compact width, a 72px top clearance, and 56px margins above 640px.
 Its content scrolls independently. The modal `viewport` clips without scrolling so initial focus
-cannot move the entering panel away from the bottom edge. Keep scrolling on `content`, not on
-`viewport`, when customizing slots. Base UI keyboard handling is scoped inside the Drawer root.
+cannot move the entering panel away from the bottom edge. Keep the positioning `viewport`
+non-scrollable when you customize the slots. Base UI handles keyboard input inside the Drawer root.
+
+If the handle, header, actions and one line of text cannot fit together, the modal `paper` also
+scrolls. Scroll over the header or press End with the close button focused to reach the last action.
 
 ## Portals and motion
 

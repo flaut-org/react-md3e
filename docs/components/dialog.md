@@ -72,7 +72,7 @@ a localized way to dismiss the dialog.
 | `fullScreen`                 | Full viewport layout; default false; use for compact-screen tasks                                                |
 | `fullWidth`                  | Stretch to the selected width cap. Defaults to `false`.                                                          |
 | `maxWidth`                   | [Width cap](#width-caps). Omit for 560px, choose a breakpoint, or set `false` to keep only the viewport gutters. |
-| `scroll`                     | paper (default): content scrolls, title/actions remain pinned; body: portal viewport scrolls                     |
+| `scroll`                     | paper (default): content scrolls with pinned title and actions when space allows. body: portal viewport scrolls  |
 | `keepMounted`                | Retain hidden DOM and form state after closing; default false                                                    |
 | `disableEscapeKeyDown`       | Suppress Escape close requests; default false                                                                    |
 | `initialFocus`, `finalFocus` | Boolean or React ref to an HTMLElement; default Base UI focus behavior                                           |
@@ -157,7 +157,9 @@ gaps are 16px. Compact viewport margins are 24px; margins grow from 24px to 56px
 Full-screen layout has no corners or shadow, occupies the viewport, and uses a 56px title row and
 bottom action row. Supply a leading close IconButton in DialogTitle, as shown in Storybook. The
 consumer selects the variant at its breakpoint; no JavaScript media observer is installed.
-Full-screen layout always scrolls its body internally and keeps title/actions available.
+Full-screen dialogs use the same scrolling behavior as paper dialogs. If the title, actions and
+one line of body text cannot fit together, the paper also scrolls. Use the wheel over the heading
+or actions, or press Home or End with an action focused, to reach either end of the dialog.
 
 Opacity and a small scale/translation transition use compiled theme motion: fast effects for
 opacity and default spatial for transforms. These are web adaptations of the documented enter/exit pattern, not container-transform

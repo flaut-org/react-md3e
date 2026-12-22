@@ -39,6 +39,15 @@ const skin = {
       '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '0px', 'transform': 'none' },
     },
   },
+  [`&.${bottomSheetClasses.paper}.${bottomSheetClasses.modal}` as const]: {
+    overflowY: 'auto',
+    overscrollBehavior: 'contain',
+  },
+  [`&.${bottomSheetClasses.paper}.${bottomSheetClasses.modal} > .${bottomSheetClasses.content}:not(:empty)` as const]: {
+    boxSizing: 'content-box',
+    minBlockSize: '1lh',
+    overscrollBehaviorY: 'auto',
+  },
   [`&.${bottomSheetClasses.dragHandle}` as const]: {
     blockSize: `var(${bottomSheetTokens.dragHandleHeight}, 48px)`,
   },

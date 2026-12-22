@@ -68,7 +68,7 @@ for (const fullScreen of [false, true]) {
       await expect(content).toHaveCSS('padding-inline-start', '24px');
       await expect(content).toHaveCSS('padding-inline-end', '24px');
       await expect(content).toHaveCSS('overflow-y', 'auto');
-      await expect(content).toHaveCSS('min-height', '0px');
+      await expect(content).toHaveCSS('min-height', '20px');
       await expect(content).toHaveCSS('border-block-start-width', dividers ? '1px' : '0px');
       await expect(content).toHaveCSS('border-block-end-width', dividers ? '1px' : '0px');
       await expect(actions).toHaveCSS('padding-block-start', fullScreen ? '4px' : basicActionsStart);
@@ -104,6 +104,7 @@ for (const fullScreen of [false, true]) {
       await expect(content).toHaveCSS('font-family', 'Georgia, serif');
       await expect(content).toHaveCSS('font-size', '18px');
       await expect(content).toHaveCSS('line-height', '28px');
+      await expect(content).toHaveCSS('min-height', '28px');
       await expect(content).toHaveCSS('font-weight', '600');
       await expect(content).toHaveCSS('letter-spacing', '1.1px');
       await expect(content).toHaveCSS('color', 'rgb(31, 41, 51)');
