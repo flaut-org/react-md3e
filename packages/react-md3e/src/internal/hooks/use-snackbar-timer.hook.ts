@@ -10,6 +10,7 @@ export function useSnackbarTimer(
   onTimeout: () => void,
 ) {
   const callback = useRef(onTimeout);
+  const pauseReasons = useRef(new Set<string>());
   const controls = useRef<{ pause: (reason: string) => void; resume: (reason: string) => void }>({
     pause: () => {},
     resume: () => {},
@@ -19,18 +20,19 @@ export function useSnackbarTimer(
     callback.current = onTimeout;
   }, [onTimeout]);
   useEffect(() => {
-    if (open && duration !== null) {
+    const paused = pauseReasons.current;
+
+    if (open) {
       let remaining = duration;
       let started = 0;
       let timer: ReturnType<typeof setTimeout> | undefined;
-      const paused = new Set<string>();
       const start = () => {
-        if (paused.size === 0 && timer === undefined) {
+        if (remaining !== null && paused.size === 0 && timer === undefined) {
           started = performance.now();
           timer = setTimeout(
             () => {
               timer = undefined;
-              remaining = 0;
+              remaining = null;
               callback.current();
             },
             Math.max(0, remaining),
@@ -40,7 +42,7 @@ export function useSnackbarTimer(
       const pause = (reason: string) => {
         paused.add(reason);
 
-        if (timer !== undefined) {
+        if (timer !== undefined && remaining !== null) {
           clearTimeout(timer);
           timer = undefined;
           remaining = Math.max(0, remaining - (performance.now() - started));
@@ -50,27 +52,42 @@ export function useSnackbarTimer(
         paused.delete(reason);
         start();
       };
-      const blur = () => pause('window');
-      const focus = () => resume('window');
 
       controls.current = { pause, resume };
       start();
 
-      if (!ignoreWindowBlur) {
-        window.addEventListener('blur', blur);
-        window.addEventListener('focus', focus);
-      }
-
       return () => {
         clearTimeout(timer);
         controls.current = { pause: () => {}, resume: () => {} };
-        window.removeEventListener('blur', blur);
-        window.removeEventListener('focus', focus);
       };
     }
 
+    paused.clear();
+
     return undefined;
-  }, [open, duration, ignoreWindowBlur]);
+  }, [open, duration]);
+  useEffect(() => {
+    if (!open || ignoreWindowBlur) {
+      controls.current.resume('window');
+
+      return undefined;
+    }
+
+    const blur = () => controls.current.pause('window');
+    const focus = () => controls.current.resume('window');
+
+    if (!document.hasFocus()) {
+      blur();
+    }
+
+    window.addEventListener('blur', blur);
+    window.addEventListener('focus', focus);
+
+    return () => {
+      window.removeEventListener('blur', blur);
+      window.removeEventListener('focus', focus);
+    };
+  }, [open, ignoreWindowBlur]);
 
   return {
     pause: (reason: string) => controls.current.pause(reason),

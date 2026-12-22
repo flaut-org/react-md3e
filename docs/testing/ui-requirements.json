@@ -1049,6 +1049,29 @@
     ]
   },
   {
+    "id": "SBT-001",
+    "component": "Snackbar",
+    "description": "Changing the timeout preserves active pauses. Reopening starts a fresh timer, and ignoring window blur releases only the window pause.",
+    "source": "docs/components/snackbar.md#visibility-and-timing",
+    "category": "behavioral",
+    "method": "Use real hover and focus, synthetic window blur, and a controlled browser clock to check the timeout boundary and callback sequence.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/snackbar/tests/snackbar-timer.browser.spec.ts",
+        "title": "[SBT-001] Snackbar preserves hover and focus across timing changes"
+      },
+      {
+        "file": "packages/react-md3e/src/components/snackbar/tests/snackbar-timer.browser.spec.ts",
+        "title": "[SBT-001] Snackbar keeps focus pauses through persistent mode and resets on reopen"
+      },
+      {
+        "file": "packages/react-md3e/src/components/snackbar/tests/snackbar-timer.browser.spec.ts",
+        "title": "[SBT-001] Snackbar replaces the duration but preserves remaining time on window blur opt-out"
+      }
+    ]
+  },
+  {
     "id": "TIS-001",
     "component": "Shared slots",
     "description": "Composed popup and expansion triggers preserve a static registered child native-slot ID, use an explicit parent trigger-slot ID coherently, and never evaluate child owner-state callbacks to inspect identities.",
