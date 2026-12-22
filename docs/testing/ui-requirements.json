@@ -889,6 +889,21 @@
     ]
   },
   {
+    "id": "SKL-001",
+    "component": "Skeleton",
+    "description": "Text, numbers and fragments supply intrinsic dimensions without painting glyphs. Explicit sizes take precedence.",
+    "source": "docs/components/skeleton.md",
+    "category": "layout",
+    "method": "Compare the height of multiline placeholders with visible text and their pixels with hidden controls at normal and enlarged text sizes.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/skeleton/tests/skeleton.browser.spec.ts",
+        "title": "[SKL-001] Skeleton conceals text nodes and reserves their wrapped height"
+      }
+    ]
+  },
+  {
     "id": "CDS-001",
     "component": "CalendarDay",
     "description": "A registered CalendarDay replacement preserves Calendar-owned roving tabIndex and current-date ARIA while composing native day handlers and refs with its root slot callback.",
