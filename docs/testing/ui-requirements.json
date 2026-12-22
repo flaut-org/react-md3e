@@ -170,6 +170,21 @@
     ]
   },
   {
+    "id": "CDP-001",
+    "component": "CalendarDay, Calendar, RangeCalendar",
+    "description": "When selection moves, each enabled date changes its numeral and circle colors together without moving the day target.",
+    "source": "docs/components/calendar.md#material-appearance-motion-and-accessibility",
+    "category": "motion",
+    "method": "Sample the previous and next day colors and rectangles on native animation frames during date and range endpoint selection with normal and reduced motion.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/calendar/tests/calendar-selection-paint.browser.spec.ts",
+        "title": "[CDP-001] date numerals change color with their selection circles"
+      }
+    ]
+  },
+  {
     "id": "DP-006",
     "component": "DatePicker",
     "description": "Each viewport edge and overflow-hidden parent permits a usable overlay; resizing to a short viewport exposes input mode instead of a clipped calendar.",

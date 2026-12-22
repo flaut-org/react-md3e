@@ -41,6 +41,10 @@ day. Use Calendar validation predicates for availability so keyboard searches al
 The default 48px hit target, 40px circle/range bands, keyboard focus styling and range geometry are
 unchanged.
 
+When you select an enabled day, its number and circle switch together to `selectedColor` and
+`selectedContainerColor` (onPrimary and primary by default). On deselection, both return to the
+colors for the current day state. The hover and press layer changes opacity independently.
+
 ## Calendar integration and forwarding wrappers
 
 `CalendarDayProps` contains only `CalendarDayState`, `children`, `slots` and `slotProps`. Required
