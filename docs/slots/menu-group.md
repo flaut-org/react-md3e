@@ -34,6 +34,9 @@ styles merge with defaults; the group role, structural marker, caption ownership
 an explicit `aria-label` suppresses the inferred caption association. Base UI owns the implicit
 client-side caption ID association. The caption remains mounted only when `label != null`.
 
+The `label` slot wraps long words with `overflow-wrap: anywhere`. This also applies to
+`MenuRadioGroup` captions. Use `slotProps.label.style` to override the wrapping rule.
+
 The existing client boundary is retained because Base UI owns group/label registration. No provider,
 CSS runtime, extra animation, observer or generated rule is introduced by slots. Static configuration
 can cross RSC boundaries; callback slots, handlers and refs belong in consumer client code.
