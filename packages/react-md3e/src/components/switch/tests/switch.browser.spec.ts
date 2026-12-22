@@ -29,7 +29,7 @@ async function expectSettledHandleOffset(root: Locator, expected: number) {
   expect(offset).toBeCloseTo(expected);
 }
 
-async function drag(page: Page, root: Locator, dx: number) {
+async function beginDrag(page: Page, root: Locator, dx: number) {
   await root.scrollIntoViewIfNeeded();
 
   const box = (await root.boundingBox())!;
@@ -39,6 +39,10 @@ async function drag(page: Page, root: Locator, dx: number) {
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(x + dx, y, { steps: 5 });
+}
+
+async function drag(page: Page, root: Locator, dx: number) {
+  await beginDrag(page, root, dx);
   await page.mouse.up();
 }
 
@@ -133,6 +137,47 @@ test('dragging commits once at release, settles without toggling twice and mirro
   await expect(handle(rtl)).toHaveCSS('width', '16px');
   await expectSettledHandleOffset(rtl, 28);
   expect(await page.locator('style').count()).toBe(styleCount);
+});
+
+test('[SWS-010] blur cancels the entire drag without swallowing later activations', async ({ page }) => {
+  await page.goto('/switches');
+
+  const root = page.getByTestId('controlled-switch');
+  const input = page.locator('input[name="notifications"]');
+  const next = page.getByRole('switch', { name: 'Automatic updates' });
+  const state = page.getByTestId('switch-state');
+  const label = page.getByText('Notifications', { exact: true });
+
+  await drag(page, root, 4);
+  await expect(state).toHaveText('false / 0');
+  await beginDrag(page, root, 4);
+  await expect(root).toHaveAttribute('data-dragging', '');
+  await page.keyboard.press('Tab');
+  await expect(next).toBeFocused();
+  await expect(root).not.toHaveAttribute('data-dragging');
+  await page.mouse.up();
+  await expect(next).toBeFocused();
+  await expect(root).not.toBeChecked();
+  await expect(input).not.toBeChecked();
+  await expect(state).toHaveText('false / 0');
+
+  await label.click();
+  await expect(state).toHaveText('true / 1');
+  await beginDrag(page, root, -12);
+  await expect(root).toHaveAttribute('data-dragging', '');
+  await next.focus();
+  await expect(root).not.toHaveAttribute('data-dragging');
+  await label.hover();
+  await page.mouse.up();
+  await expect(next).toBeFocused();
+  await expect(root).toBeChecked();
+  await expect(input).toBeChecked();
+  await expect(state).toHaveText('true / 1');
+
+  await root.press('Space');
+  await expect(state).toHaveText('false / 2');
+  await root.click();
+  await expect(state).toHaveText('true / 3');
 });
 
 test('touch dragging commits once, cancellation restores the handle and later tap/keyboard activation works', async ({

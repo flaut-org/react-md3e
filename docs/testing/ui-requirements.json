@@ -740,6 +740,21 @@
     ]
   },
   {
+    "id": "SWS-010",
+    "component": "Switch",
+    "description": "Losing focus during a drag cancels the gesture, including the release click, without blocking independent activations.",
+    "source": "docs/components/switch.md#material-presentation-and-interactions",
+    "category": "behavioral",
+    "method": "Move focus by Tab and application code while the mouse is down. Check both initial states, the native input, focus, callback count, release over a wrapping label and subsequent activations.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/switch/tests/switch.browser.spec.ts",
+        "title": "[SWS-010] blur cancels the entire drag without swallowing later activations"
+      }
+    ]
+  },
+  {
     "id": "FDS-001",
     "component": "Checkbox, Switch, Radio, RadioGroup, Slider",
     "description": "Disabled fieldsets block pointer and keyboard changes on visible proxies without disabling first-legend controls and unrelated links.",

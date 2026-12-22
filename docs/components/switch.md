@@ -80,7 +80,8 @@ control. Color variables inherit light/dark/nested themes without a React theme 
 Tab focuses the switch, Space/Enter toggles it, and clicking the associated label activates it.
 Horizontal pointer dragging follows the handle directly, then commits at release using the track
 midpoint. Small drags can retain the current value. Pointer cancellation or blur restores the current
-state. A completed drag suppresses its following click, so one gesture cannot toggle twice. RTL is
+state. If the switch loses focus during a drag, releasing the pointer does not toggle the switch or
+call `onChange`. A completed drag suppresses its following click, so one gesture cannot toggle twice. RTL is
 inherited through logical CSS and checked when a drag starts. Vertical touch movement is left to
 scrolling through touch-action: pan-y. The gesture helper sets only a geometry variable; it does not
 own checked state or generate style rules. Native input activation goes through Base UI and onChange,
