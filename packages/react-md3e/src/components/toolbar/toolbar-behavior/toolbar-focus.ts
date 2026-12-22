@@ -25,8 +25,12 @@ function revealToolbarControl(root: HTMLElement, control: HTMLElement) {
     const item = visual.getBoundingClientRect();
     const leftOverflow = Math.min(0, item.left - bounds.left);
     const rightOverflow = Math.max(0, item.right - bounds.right);
-    const topOverflow = Math.min(0, item.top - bounds.top);
-    const bottomOverflow = Math.max(0, item.bottom - bounds.bottom);
+    const surface =
+      parent.hasAttribute('data-md3-toolbar-surface') && parent.scrollHeight > parent.clientHeight
+        ? getComputedStyle(parent)
+        : null;
+    const topOverflow = Math.min(0, item.top - bounds.top - (surface ? parseFloat(surface.paddingTop) : 0));
+    const bottomOverflow = Math.max(0, item.bottom - bounds.bottom + (surface ? parseFloat(surface.paddingBottom) : 0));
 
     if (parent.scrollWidth > parent.clientWidth || parent.scrollHeight > parent.clientHeight) {
       parent.scrollBy({ left: leftOverflow + rightOverflow, top: topOverflow + bottomOverflow });

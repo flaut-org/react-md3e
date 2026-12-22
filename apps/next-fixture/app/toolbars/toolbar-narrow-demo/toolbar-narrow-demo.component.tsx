@@ -33,6 +33,26 @@ export function ToolbarNarrowDemo() {
 
   return (
     <section>
+      <h2>Short vertical toolbar</h2>
+      <div data-testid="short-toolbar-pane" style={{ position: 'relative', width: 180, height: 260 }}>
+        <Toolbar
+          variant="floating"
+          orientation="vertical"
+          position="absolute"
+          placement="end"
+          slotProps={{ root: { 'aria-label': 'Vertical document actions' } }}
+        >
+          {(['Undo', 'Save', 'Publish', 'Preview'] as const).map((action) => (
+            <IconButton
+              key={action}
+              disabled={action === 'Save'}
+              slotProps={{ root: { 'aria-label': action, 'onClick': activate(action) } }}
+            >
+              {action.charAt(0)}
+            </IconButton>
+          ))}
+        </Toolbar>
+      </div>
       <h2>Narrow floating toolbar</h2>
       <label>
         Native hosts
