@@ -137,6 +137,7 @@ the fixed-position containing block through transforms/containment.
   edit reopens the expanded view; Enter/ArrowDown reopens it without executing a search.
 - The exiting query remains available for immediate reactivation: clicking its header, typing,
   Enter/ArrowDown or committing IME input reverses the exit without waiting for the closing motion.
+  After Escape, the closing query accepts keystrokes until the persistent field takes over.
 - Tab/Shift+Tab visit native controls within the modal.
 - ArrowDown/ArrowUp from the query enter the first/last enabled result action. Native buttons/links
   in results support Up/Down/Home/End; Up at the first returns to the query. Nested widgets handling

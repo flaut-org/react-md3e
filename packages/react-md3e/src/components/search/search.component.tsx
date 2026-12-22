@@ -1,6 +1,6 @@
 'use client';
 
-import { createElement, useId, useRef, useState } from 'react';
+import { createElement, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { CompositionEventHandler, FocusEventHandler, KeyboardEventHandler, PointerEventHandler } from 'react';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { useFieldsetDisabled } from '../../internal/hooks/use-fieldset-disabled.hook';
@@ -68,6 +68,7 @@ export function Search(inProps: SearchProps) {
   const valueRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
   const suppressFocusOpen = useRef(false);
+  const closingQuery = useRef<HTMLInputElement | null>(null);
   const forwardedInput = useMergedRefs(barInputRef, inputRef);
   const sourceRef = useMergedRefs(valueRef, fieldsetRef);
   const { query, changeValue } = useSearchValue(value, defaultValue, valueRef, onChange);
@@ -137,6 +138,25 @@ export function Search(inProps: SearchProps) {
     setViewPresent(true);
   }
 
+  useLayoutEffect(() => {
+    const input = closingQuery.current;
+
+    if (!expanded && input) {
+      // Base UI blurs WebKit inputs on close to avoid scrolling at unmount. Restore focus during the
+      // interactive exit and blur again before unmount.
+      queueMicrotask(() => {
+        const popup = input.closest('[data-md3-search-view][data-ending-style]');
+        const doc = input.ownerDocument;
+
+        if (doc.activeElement === doc.body && popup?.getAnimations().length) {
+          input.focus({ preventScroll: true });
+        } else {
+          closingQuery.current = null;
+        }
+      });
+    }
+  }, [expanded]);
+
   const requestOpen = (next: boolean, event: Event, closeReason = 'programmatic') => {
     const wasPrevented = event.defaultPrevented;
     const blocked = (next && (disabled || readOnly)) || (!next && disableEscapeKeyDown && closeReason === 'escape-key');
@@ -150,6 +170,10 @@ export function Search(inProps: SearchProps) {
 
         if (!changeCancelled && (wasPrevented || !event.defaultPrevented)) {
           suppressFocusOpen.current = !next;
+          closingQuery.current =
+            !next && event instanceof KeyboardEvent && event.target === viewFieldRef.current
+              ? viewFieldRef.current
+              : null;
           setRetainedFocus(
             !next &&
               (event instanceof KeyboardEvent ||
@@ -275,6 +299,8 @@ export function Search(inProps: SearchProps) {
       open={expanded}
       onOpenChangeComplete={(next) => {
         if (!next) {
+          closingQuery.current?.blur();
+          closingQuery.current = null;
           setViewPresent(false);
         }
       }}
