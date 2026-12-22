@@ -836,6 +836,25 @@
     ]
   },
   {
+    "id": "LST-066",
+    "component": "List",
+    "description": "A pointer-selected option owns the only listbox tab stop. Tab follows native traversal and reentry focuses the selection.",
+    "source": "docs/components/list.md#appearance-and-interaction",
+    "category": "keyboard",
+    "method": "Click an option before or after the initial selection on fresh pages. Compare exit and reentry with native button traversal.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/list/tests/list.browser.spec.ts",
+        "title": "[LST-066] a mouse-first choice leaves one tab stop and Tab exits the list"
+      },
+      {
+        "file": "packages/react-md3e/src/components/list/tests/list-slots.browser.spec.ts",
+        "title": "LS-SLOT-05 controlled and unavailable values survive native slots"
+      }
+    ]
+  },
+  {
     "id": "LIS-001",
     "component": "ListItem",
     "description": "Reduced-motion radio selection indicators immediately agree with selected state in both selection directions, without the more specific radio pseudo-element rule restoring an opacity transition.",

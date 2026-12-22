@@ -36,10 +36,10 @@ their native roles and keyboard behavior differ from this web listbox pattern. S
 popup/positioner context, and Combobox uses input-based virtual focus. Neither is used as a fake
 inline list. No Base UI internals are imported.
 
-A small entry-focus adapter keeps one external tab stop on the first enabled selected option,
-including after filtering or programmatic value changes. Base UI retains focus navigation while
-inside the group. The adapter observes option state/tab-stop attributes, disconnects on unmount,
-and neither reads styles nor uses private Base UI attributes/imports.
+The focused option is the listbox's only tab stop, even when you first select it with the mouse.
+Base UI handles navigation within the group. When focus leaves, the first enabled selected option
+becomes the tab stop again. If no selected option is available, Tab enters the first enabled option.
+This entry rule also applies after filtering or a programmatic value change.
 
 ## Selection
 
