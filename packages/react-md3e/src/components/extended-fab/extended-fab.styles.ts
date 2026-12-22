@@ -20,6 +20,7 @@ const styles = {
     },
     [`& .${extendedFabClasses.label}` as const]: {
       display: 'block',
+      whiteSpace: 'nowrap',
       fontFamily: componentValue([extendedFabTokens.labelFontFamily], 'inherit'),
       fontSize: componentValue([extendedFabTokens.labelFontSize], 'inherit'),
       lineHeight: componentValue([extendedFabTokens.labelLineHeight], 'inherit'),

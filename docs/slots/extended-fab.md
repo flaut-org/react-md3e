@@ -39,8 +39,8 @@ extended (true), lowered/disabled/disableRipple (false). Icon callbacks are not 
 startIcon. This state does not mirror focus, hover, DOM measurement or animation progress and never
 becomes a DOM attribute.
 
-The default label markup, icon wrapper and extracted styles remain unchanged. Label replacement
-preserves the actual label marker used by the existing transition. Root classes/styles merge with
+The label stays on one line as the button collapses and expands. A replacement label retains
+the marker used by the transition. Root classes/styles merge with
 Button/FAB/ExtendedFab presentation; native handlers compose consumer-first and refs preserve both
 React 19 cleanups. Component-owned size/color/lowered/extended/disabled identities and button/link
 semantics remain protected. Icon content and label children/raw HTML cannot be replaced through
