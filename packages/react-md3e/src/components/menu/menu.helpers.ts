@@ -42,6 +42,14 @@ export function changeMenuOpen(
       details.cancel();
     }
   }
+
+  if (
+    details.isCanceled &&
+    details.reason === 'outside-press' &&
+    (details.event.type === 'pointerdown' || details.event.type === 'mousedown')
+  ) {
+    details.event.preventDefault();
+  }
 }
 
 /** Keep Base UI event helpers private while accepting ordinary React click callbacks. */

@@ -204,6 +204,8 @@ Material accessibility guidance. Enter/Space select a command, Escape closes the
 returns focus appropriately, and Tab dismisses the menu. Commands within a submenu close the whole
 tree. Horizontal arrows open/close submenus and reverse in RTL. Hover can open submenus; the root
 opens through its button. Outside press/focus dismiss subject to the controlled/cancellation contract.
+If `onClose` or `onOpenChange` returns `false` for an outside press, the press keeps focus in
+the menu. You can continue with the arrow keys without reopening the menu.
 
 The default modal menu blocks outside pointer actions and locks desktop page scrolling while open.
 `modal={false}` permits normal outside interaction. Nested menus and menus inside dialogs retain
