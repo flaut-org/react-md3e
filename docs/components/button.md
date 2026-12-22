@@ -93,6 +93,21 @@ inside label spans so browser backplates do not obscure the text. Disabled contr
 Following [CSS Color Adjustment](https://www.w3.org/TR/css-color-adjust-1/#forced-color-adjust-prop),
 Button disables automatic recoloring only where it supplies the system-color pair.
 
+## Constrained labels
+
+[Material 3](https://m3.material.io/components/buttons/guidelines) recommends short labels on one line.
+Give each action enough space for its translated label and icons. In a narrow row, let the row wrap
+or use [ToolbarOverflow](toolbar.md#overflow) to move secondary actions into a menu.
+
+When the label cannot fit on one line, Button wraps it and grows taller instead of clipping or
+reducing the text. This web adaptation keeps the action readable when users
+[enlarge text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html).
+The size table and the `height` token set minimum heights. A long word can break across lines.
+Leave room for the icons and avoid a fixed height on the parent.
+
+The same behavior applies to PopoverClose, ButtonGroupButton and the primary action of SplitButton.
+Horizontal groups and split actions keep a common height.
+
 ## Ripple
 
 Pressing starts a bounded ripple from the pointer position; keyboard and assistive activations start

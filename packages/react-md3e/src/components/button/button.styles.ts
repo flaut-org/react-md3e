@@ -65,8 +65,9 @@ const buttonRootStyles = {
   'verticalAlign': 'middle',
   'isolation': 'isolate',
   'minInlineSize': buttonValue([buttonTokens.minWidth], '48px'),
-  'blockSize': 'var(--_height)',
-  'paddingBlock': 0,
+  'minBlockSize': 'var(--_height)',
+  'blockSize': 'fit-content',
+  'paddingBlock': '4px',
   'paddingInline': 'var(--_padding)',
   'gap': 'var(--_gap)',
   'border': 'var(--_outline-width) solid var(--_border)',
@@ -82,12 +83,16 @@ const buttonRootStyles = {
   'letterSpacing': 'var(--_tracking)',
   'textAlign': 'center',
   'textDecoration': 'none',
-  'whiteSpace': 'nowrap',
+  'whiteSpace': 'normal',
   'cursor': 'pointer',
   'touchAction': 'manipulation',
   'WebkitTapHighlightColor': 'transparent',
   'transition': `border-radius ${motion('spatial')}, box-shadow ${motion('effects')}`,
   [`&.${buttonClasses.fullWidth}` as const]: { inlineSize: '100%' },
+  [`&:not(:has(> .${buttonClasses.startIcon}, > .${buttonClasses.endIcon})) > .${buttonClasses.label}` as const]: {
+    flexShrink: 0,
+    maxInlineSize: 'max(100%, min(5em, 100% + var(--_padding)))',
+  },
   [`&.${buttonClasses.loading} > .${buttonClasses.startIcon}, &.${buttonClasses.loading} > .${buttonClasses.endIcon}, &.${buttonClasses.loading} > .${buttonClasses.label}` as const]:
     { opacity: 0 },
   '&::before': {
@@ -334,6 +339,8 @@ export const buttonIcon = css`
 const buttonLabelStyles = {
   position: 'relative',
   pointerEvents: 'none',
+  overflowWrap: 'anywhere',
+  textWrap: 'balance',
 } satisfies StyleObject;
 
 export const buttonLabel = css`

@@ -20,6 +20,10 @@ The root ref supports React 19 cleanup.
 `slots.root` overrides `component` without changing the inferred prop types.
 Custom roots must forward the native props, children, and ref.
 
+The root uses the size's standard height as a minimum. The label wraps when the action cannot
+fit on one line. Keep the label in the flex layout so the root can grow with its content.
+See [constrained labels](../components/button.md#constrained-labels).
+
 ```tsx
 <Button
   startIcon={<AddIcon />}

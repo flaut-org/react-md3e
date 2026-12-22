@@ -353,6 +353,21 @@
     ]
   },
   {
+    "id": "BTN-003",
+    "component": "Button",
+    "description": "Constrained actions keep their full labels and icons inside the painted surface. SplitButton retains separate primary and menu actions when text grows.",
+    "source": "docs/components/button.md#constrained-labels",
+    "category": "layout",
+    "method": "Measure text ranges and icons in full-width, split, grouped, toolbar and popup buttons at normal and enlarged sizes. Exercise both split actions and close the popup.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/button-reflow/tests/button-reflow.browser.spec.ts",
+        "title": "[BTN-003] constrained labels and icons reflow inside their actions at enlarged text sizes"
+      }
+    ]
+  },
+  {
     "id": "BGC-001",
     "component": "ButtonGroup",
     "description": "Connected selection interpolates through visible middle-button corner radii in both directions. The buttons and gaps remain stationary. Reduced motion applies the new shape immediately.",

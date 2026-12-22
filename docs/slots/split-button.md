@@ -20,6 +20,9 @@ positioner adapt the Base UI implementation. Paper and list reuse MUI Menu's nam
 combined popup element; a separate Paper/MenuList DOM structure is not promised. There is no inert
 transition slot: existing extracted CSS and Base UI presence retain the lifecycle.
 
+When the [primary label wraps](../components/button.md#constrained-labels), the menu button matches
+the primary button's height. Its width still follows the icon and padding tokens.
+
 Own props are children, menu, menuButtonLabel, variant, size, startIcon, disabled, loading, fullWidth,
 disableRipple, onClick, buttonProps, menuButtonProps, menuProps, open, defaultOpen, onOpenChange,
 onClose, slots and slotProps. The explicit onClick activates only the primary action. Generic group
