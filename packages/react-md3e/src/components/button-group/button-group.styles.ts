@@ -20,6 +20,7 @@ const styles = {
   [`&.${buttonGroupClasses.fullWidth}` as const]: { display: 'flex', inlineSize: '100%' },
   [`& > .${buttonClasses.root}` as const]: {
     flex: `${componentValue([buttonGroupTokens.buttonFlexGrow], '1')} 1 0`,
+    blockSize: 'auto',
     minInlineSize: componentValue([buttonTokens.minWidth, buttonGroupTokens.buttonMinInlineSize], '48px'),
     transition: `border-radius ${motion('spatial')}, flex-grow ${motion('spatial')}`,
   },
@@ -77,6 +78,7 @@ const styles = {
       borderEndEndRadius: 'var(--_button-group-outer-corner)',
     },
   [`&.${buttonGroupClasses.vertical}` as const]: { flexDirection: 'column' },
+  [`&.${buttonGroupClasses.vertical} > .${buttonClasses.root}` as const]: { flexBasis: 'auto' },
   [`&.${buttonGroupClasses.connected}:where(.${buttonGroupClasses.vertical}) > .${buttonClasses.root}:first-child` as const]:
     {
       borderStartStartRadius: 'var(--_button-group-outer-corner)',

@@ -17,6 +17,9 @@ These are configuration values: Base UI exclusively owns accepted uncontrolled s
 No duplicate selection state, event callback or effect is added to compute slot styling. Inherited
 Base UI toolbar disabled state is retained by the primitive, but is not a live owner-state field.
 
+In a horizontal group, buttons stretch to the tallest [label](../components/button.md#constrained-labels).
+In a vertical group, each button can grow with its own label.
+
 ```tsx
 <ButtonGroup
   defaultValue="light"
