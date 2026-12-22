@@ -7,6 +7,7 @@ export function ControlsDemo() {
   const [checked, setChecked] = useState(false);
   const [mixed, setMixed] = useState(true);
   const [choice, setChoice] = useState('economy');
+  const [radioChanges, setRadioChanges] = useState(0);
   const [submitted, setSubmitted] = useState('');
   const [source, setSource] = useState('/missing-avatar.png');
   const [imageEvent, setImageEvent] = useState('');
@@ -162,6 +163,30 @@ export function ControlsDemo() {
       </section>
       <section>
         <h2>Radio restrictions and direction</h2>
+        <form aria-label="Meal preference">
+          <input aria-label="Before meals" />
+          <RadioGroup
+            name="meal"
+            defaultValue="standard"
+            onChange={() => setRadioChanges((count) => count + 1)}
+            slotProps={{ root: { 'aria-label': 'Meal' } }}
+          >
+            <label>
+              <Radio value="standard" /> Standard
+            </label>
+            <label>
+              <Radio value="vegetarian" /> Vegetarian
+            </label>
+            <label>
+              <Radio value="special" readOnly /> Special
+            </label>
+            <label>
+              <Radio value="unavailable" disabled /> Unavailable
+            </label>
+          </RadioGroup>
+          <input aria-label="After meals" />
+          <output aria-label="Meal changes">{radioChanges}</output>
+        </form>
         <RadioGroup
           disabled
           defaultValue="a"

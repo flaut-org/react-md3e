@@ -49,3 +49,59 @@ test('radio controls arrive in server/streaming HTML and Storybook provides work
   await page.goto('http://127.0.0.1:6106/iframe.html?id=components-radio--playground&viewMode=story');
   await expect(page.getByRole('radio', { name: 'Economy' })).toBeChecked();
 });
+
+test('[RAS-002] both Tab directions return to the checked radio after visiting a read-only option', async ({
+  page,
+}) => {
+  for (const pointerFirst of [false, true]) {
+    await page.goto('/selection-controls');
+
+    const form = page.getByRole('form', { name: 'Meal preference' });
+    const before = form.getByRole('textbox', { name: 'Before meals' });
+    const after = form.getByRole('textbox', { name: 'After meals' });
+    const standard = form.getByRole('radio', { name: 'Standard' });
+    const vegetarian = form.getByRole('radio', { name: 'Vegetarian' });
+    const special = form.getByRole('radio', { name: 'Special' });
+
+    if (pointerFirst) {
+      await vegetarian.click();
+    } else {
+      await before.click();
+      await page.keyboard.press('Tab');
+      await expect(standard).toBeFocused();
+      await page.keyboard.press('ArrowDown');
+    }
+
+    await expect(vegetarian).toBeFocused();
+    await expect(vegetarian).toBeChecked();
+
+    for (const reverse of [false, true]) {
+      await page.keyboard.press('ArrowDown');
+      await expect(special).toBeFocused();
+      await page.keyboard.press('Space');
+      await expect(special).not.toBeChecked();
+      await page.keyboard.press(reverse ? 'Shift+Tab' : 'Tab');
+      await expect(reverse ? before : after).toBeFocused();
+
+      if (pointerFirst) {
+        await special.click();
+        await expect(special).toBeFocused();
+        await page.keyboard.press(reverse ? 'Shift+Tab' : 'Tab');
+        await expect(reverse ? before : after).toBeFocused();
+      }
+
+      await page.keyboard.press(reverse ? 'Tab' : 'Shift+Tab');
+      await expect(vegetarian).toBeFocused();
+      await expect(vegetarian).toBeChecked();
+      await expect(form.locator('[role="radio"][tabindex="0"]')).toHaveCount(1);
+      await expect(form.getByRole('status', { name: 'Meal changes' })).toHaveText('1');
+      expect(await form.evaluate((node: HTMLFormElement) => new FormData(node).get('meal'))).toBe('vegetarian');
+    }
+
+    await page.keyboard.press('ArrowDown');
+    await expect(special).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(standard).toBeFocused();
+    await expect(standard).toBeChecked();
+  }
+});
