@@ -268,7 +268,7 @@ test('calendars honor reduced motion, forced colors, accessible grids and compil
 
   await calendar.getByRole('button', { name: 'Next month' }).click();
   await expect(calendar.locator('[data-calendar-current]')).toHaveCSS('animation-name', 'none');
-  await expect(calendar.locator('[data-calendar-previous]')).toHaveCSS('display', 'none');
+  await expect(calendar.locator('[data-calendar-previous]')).toHaveCount(0);
 
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
 
@@ -319,7 +319,7 @@ test('[CSS-013] reduced-motion month navigation never starts native paging anima
       await calendar.getByRole('button', { name: button, exact: true }).click();
       await expect(calendar.getByRole('grid', { name: month, exact: true })).toBeVisible();
       await expect(calendar.locator('[data-calendar-current]')).toHaveCSS('animation-name', 'none');
-      await expect(calendar.locator('[data-calendar-previous]')).toHaveCSS('display', 'none');
+      await expect(calendar.locator('[data-calendar-previous]')).toHaveCount(0);
       await calendar.evaluate(
         () =>
           new Promise<void>((resolve) => {
