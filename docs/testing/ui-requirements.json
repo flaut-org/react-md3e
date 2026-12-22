@@ -417,6 +417,21 @@
     ]
   },
   {
+    "id": "TF-002",
+    "component": "TextField",
+    "description": "An error helper exposes an alert without moving focus or losing the field description. Ordinary helper text is not an alert.",
+    "source": "docs/components/text-field.md",
+    "category": "accessibility",
+    "method": "Toggle validation while editing and check the helper role, description, invalid state, focus and value.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/text-field/tests/text-field.browser.spec.ts",
+        "title": "[TF-002] external validation exposes the focused field error as an alert"
+      }
+    ]
+  },
+  {
     "id": "AC-001",
     "component": "Autocomplete",
     "description": "Multiple selection preserves wrapping tags and floated label geometry when composed with TextField.",

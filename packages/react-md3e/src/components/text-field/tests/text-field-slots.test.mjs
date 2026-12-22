@@ -34,3 +34,32 @@ test('TF-SLOT-ROOT registered root and input-container replacements retain nativ
   assert.match(html, /Choose a destination/);
   assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
 });
+
+test('error helpers preserve explicit notification semantics and description IDs in server HTML', () => {
+  const render = (formHelperText) =>
+    renderToStaticMarkup(
+      createElement(TextField, {
+        label: 'Destination',
+        error: true,
+        helperText: 'Select a city',
+        slotProps: {
+          htmlInput: { 'aria-describedby': 'hint' },
+          formHelperText: { id: 'error', ...formHelperText },
+        },
+      }),
+    );
+
+  const initial = render();
+
+  assert.match(initial, /aria-describedby="hint error"/);
+  assert.match(initial, /<p[^>]*role="alert"[^>]*>Select a city<\/p>/);
+  assert.doesNotMatch(initial, /aria-live=/);
+  assert.match(render({ role: 'status' }), /role="status"/);
+
+  for (const live of ['off', 'polite']) {
+    const custom = render({ 'aria-live': live });
+
+    assert.ok(custom.includes(`aria-live="${live}"`));
+    assert.doesNotMatch(custom, /role="alert"/);
+  }
+});

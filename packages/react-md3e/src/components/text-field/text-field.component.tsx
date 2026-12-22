@@ -215,7 +215,10 @@ export function TextField({
           Helper,
           {
             ...mergeSlotProps<'p'>(
-              { className: `${textFieldHelper} ${textFieldClasses.formHelperText}` },
+              {
+                className: `${textFieldHelper} ${textFieldClasses.formHelperText}`,
+                role: error && !helperSlotProps?.['aria-live'] ? 'alert' : undefined,
+              },
               helperSlotProps,
             ),
             id: helperId,

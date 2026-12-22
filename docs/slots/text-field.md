@@ -14,6 +14,10 @@ fullWidth, disabled, required, readOnly, multiline and rows. Callbacks are resol
 with the field's public state; ownerState is never spread to DOM. Actual focus remains CSS-driven;
 no JavaScript focused-state contract is added.
 
+When `error` is true, `formHelperText` defaults to `role="alert"`. Supply a `role` or `aria-live`
+on this slot to choose how assistive technology receives the message. For example, use
+`aria-live="off"` if a form summary already reports the error.
+
 ```tsx
 <TextField
   label="Traveler"
