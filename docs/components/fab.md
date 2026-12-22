@@ -37,6 +37,9 @@ The example uses icon components supplied by the application.
 | medium                          | 80px      | 28px | 20px   | titleLarge    | 26px / 12px               |
 | large                           | 96px      | 36px | 28px   | headlineSmall | 28px / 16px               |
 
+Fab centers text and SVG icons in the same fixed-size box. Increasing the root font size
+does not enlarge the icon or shift it within the button.
+
 Fab defaults to `regular`. ExtendedFab defaults to `small`. Both are 56px high.
 For new designs, prefer `regular`, `medium`, or `large` to the legacy 40px Fab.
 A small ExtendedFab uses `titleMedium`, not the earlier `labelLarge` role. Large icons follow

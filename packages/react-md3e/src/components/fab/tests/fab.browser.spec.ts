@@ -73,6 +73,43 @@ test('FAB follows current size, icon, shape and explicit MD3 color roles', async
   expect(await small.evaluate((element) => getComputedStyle(element, '::after').top)).toBe('-4px');
 });
 
+test('[FAB-042] text and SVG icons stay centered when root text doubles', async ({ page }) => {
+  await page.goto('/fabs');
+
+  for (const scale of ['100%', '200%']) {
+    await page.evaluate((fontSize) => {
+      document.documentElement.style.fontSize = fontSize;
+    }, scale);
+
+    for (const { size, height, icon } of [{ size: 'small', height: 40, icon: '24px' }, ...sizes]) {
+      const row = page.getByTestId(`fab-icons-${size}`);
+      const buttons = row.getByRole('button');
+
+      await expect(buttons).toHaveCount(3);
+      await expect(row.locator('svg')).toHaveCSS('width', icon);
+      await expect(row.locator('svg')).toHaveCSS('height', icon);
+
+      for (const button of await buttons.all()) {
+        await expect(button).toHaveCSS('width', `${height}px`);
+        await expect(button).toHaveCSS('height', `${height}px`);
+
+        const offset = await button.locator('.md3e-Fab-icon').evaluate((wrapper) => {
+          const range = document.createRange();
+
+          range.selectNodeContents(wrapper);
+
+          const content = range.getBoundingClientRect();
+          const box = wrapper.getBoundingClientRect();
+
+          return Math.abs(content.top + content.height / 2 - (box.top + box.height / 2));
+        });
+
+        expect(offset).toBeLessThanOrEqual(1);
+      }
+    }
+  }
+});
+
 test('native submit buttons, links, disabled links and forwarded refs retain Button behavior', async ({ page }) => {
   await page.goto('/fabs');
   await page.getByRole('button', { name: 'Submit floating action', exact: true }).click();
