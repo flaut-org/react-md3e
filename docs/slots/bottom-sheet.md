@@ -135,9 +135,10 @@ mirrored open class or new state observer. Compatibility data markers remain ava
 not the structural customization API. Close button sizing, hit target, ripple and focus presentation
 remain owned by IconButton; the close icon is the existing decorative SVG.
 
-During a modal swipe, the `paper` slot follows the pointer directly. On accepted release it
-transitions from that position to the dismissal edge, even when Base UI briefly reports both
-swiping and ending states. Reduced motion still skips the transition.
+During a modal swipe, `paper` follows the pointer toward the dismissal edge. If you reverse
+the swipe, the panel stops at its resting position so the scrim stays behind it.
+On accepted release, the panel slides offscreen from the release position, even when Base UI briefly
+reports both swiping and ending states. Reduced motion skips the transition.
 
 ### Component tokens and scope
 

@@ -1969,6 +1969,21 @@
     ]
   },
   {
+    "id": "SHS-006",
+    "component": "BottomSheet/SideSheet",
+    "description": "A reversed modal swipe cannot pull the panel past its resting position and expose the scrim along the attached edge.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/120",
+    "category": "motion",
+    "method": "Drag each sheet outward and back past the starting point with initial focus disabled. Check attachment, content alignment and viewport scroll through release with normal and reduced motion.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/sheet/tests/sheet-contracts.browser.spec.ts",
+        "title": "[SHS-006] reversing a swipe past the resting position keeps the sheet attached"
+      }
+    ]
+  },
+  {
     "id": "LINK-001",
     "component": "Link",
     "description": "Native anchors preserve pointer and keyboard navigation with exactly one activation.",

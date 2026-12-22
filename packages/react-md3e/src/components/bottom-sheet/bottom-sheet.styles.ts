@@ -30,6 +30,7 @@ const skin = {
     'borderStartEndRadius': `var(${bottomSheetTokens.borderRadius}, var(--md-sys-shape-corner-extra-large, 28px))`,
     '--md3e-sheet-offset': 'var(--drawer-swipe-movement-y, 0px)',
     'transform': 'translateY(clamp(0px, var(--md3e-sheet-offset), 100%))',
+    '&[data-swiping]': { translate: '0 max(0px, -1 * var(--drawer-swipe-movement-y, 0px))' },
     'paddingBlockEnd': 'env(safe-area-inset-bottom, 0px)',
     '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '100%' },
     [`&.${bottomSheetClasses.standard}` as const]: {

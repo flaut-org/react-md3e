@@ -64,8 +64,8 @@ The server renders the trigger. The panel mounts after hydration and uses the th
 Use `container` to supply a host element or a function that returns one. A standard sheet uses its
 own inline host.
 
-The panel follows the swipe offset and uses the shared spring on release. Its transform limits
-inward travel to keep the anchoring edge covered during entry and exit. Reduced motion disables
+The panel follows the swipe and uses the shared spring on release. It stays attached to the screen
+edge during entry, exit, and a swipe that reverses past its starting point. Reduced motion disables
 transitions. Forced colors preserve contrast. When a nested panel or Autocomplete is open, the first
 Escape closes the nested control without closing the parent.
 

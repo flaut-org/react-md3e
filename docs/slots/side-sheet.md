@@ -138,9 +138,10 @@ reflect resolved native direction after callbacks, not merely the logical anchor
 focus or dragging class is synthesized: native hidden/ARIA, browser focus and Base UI lifecycle/
 gesture states remain CSS inputs. Existing diagnostic attributes remain compatible.
 
-During a modal swipe, the `paper` slot follows the pointer directly. On accepted release it
-transitions from that position to the dismissal edge, even when Base UI briefly reports both
-swiping and ending states. Reduced motion still skips the transition.
+During a modal swipe, `paper` follows the pointer toward the dismissal edge. If you reverse
+the swipe, the panel stops at its resting position so the scrim stays behind it.
+On accepted release, the panel slides offscreen from the release position, even when Base UI briefly
+reports both swiping and ending states. Reduced motion skips the transition.
 
 ### Tokens and fallbacks
 
