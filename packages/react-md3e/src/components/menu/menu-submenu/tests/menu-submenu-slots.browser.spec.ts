@@ -320,6 +320,26 @@ test('MS-S1/I1 accepted open callbacks follow keyboard entry/exit and cancelled 
   await expect(page.getByTestId('submenu-popup')).not.toBeVisible();
 });
 
+test('[MS-149] one canceled hover stays closed and a later keyboard request can open', async ({ page }) => {
+  await page.clock.install();
+  await mount(page, 'ltr', 'cancel-hover');
+  await page.getByRole('button', { name: 'Submenu commands', exact: true }).click();
+
+  const trigger = page.getByRole('menuitem', { name: 'Export', exact: true });
+  const log = page.locator('output');
+  const hover = 'mousemove #0 trusted=true prevented=false->true';
+
+  await trigger.hover();
+  await page.clock.runFor(500);
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByTestId('submenu-popup')).not.toBeVisible();
+  await expect(log).toHaveText(hover);
+
+  await trigger.press('ArrowRight');
+  await expect(page.getByRole('menuitem', { name: 'PDF document' })).toBeFocused();
+  await expect(log).toHaveText(`${hover} keydown #1 trusted=true prevented=true->true`);
+});
+
 test('MS-X1 inherited RTL direction retains matching arrow direction, keyboard entry and focus return', async ({
   page,
 }) => {
