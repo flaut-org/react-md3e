@@ -2160,6 +2160,21 @@
     ]
   },
   {
+    "id": "MNU-135",
+    "component": "Menu",
+    "description": "Canceling an outside press keeps keyboard focus in the menu and requests dismissal once per gesture.",
+    "source": "docs/components/menu.md#interaction-and-accessibility",
+    "category": "behavioral",
+    "method": "Open with Enter, click outside, check callback and action counts, then use ArrowDown and Escape with normal and reduced motion.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/menus/outside/tests/menu-outside.browser.spec.ts",
+        "title": "[MNU-135] a canceled outside press retains menu focus and requests dismissal once"
+      }
+    ]
+  },
+  {
     "id": "BC-001",
     "component": "Breadcrumbs",
     "description": "A labelled navigation landmark contains an ordered hierarchy with only real destinations as list items and decorative separators excluded from the accessibility tree.",

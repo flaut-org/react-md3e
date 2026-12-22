@@ -210,6 +210,8 @@ event with the `tabKeyDown` close reason, starting at the active submenu. A veto
 that level. Commands within a submenu close the whole tree.
 Horizontal arrows open/close submenus and reverse in RTL. Hover can open submenus; the root
 opens through its button. Outside press/focus dismiss subject to the controlled/cancellation contract.
+If `onClose` or `onOpenChange` returns `false` for an outside press, the press keeps focus in
+the menu. You can continue with the arrow keys without reopening the menu.
 
 The default modal menu blocks outside pointer actions and locks desktop page scrolling while open.
 `modal={false}` permits normal outside interaction. Nested menus and menus inside dialogs retain
