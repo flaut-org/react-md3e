@@ -1411,6 +1411,21 @@
     ]
   },
   {
+    "id": "SRCH-095",
+    "component": "Search",
+    "description": "After Escape, the closing query accepts the first edit, Enter, or ArrowDown without submitting. A completed keyboard dismissal restores focus to the persistent query.",
+    "source": "docs/components/search.md#keyboard-and-forms",
+    "category": "keyboard",
+    "method": "Press real keys while the exiting input remains hit-testable, or after focus returns with reduced motion. Check the native event target, open state, value, and submission feedback.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/search/tests/search-exit-keyboard.quality.spec.ts",
+        "title": "[SRCH-095] the closing query accepts edits and activation keys without submitting"
+      }
+    ]
+  },
+  {
     "id": "CTS-001",
     "component": "Calendar/RangeCalendar",
     "description": "Constrained calendars retain 48px day targets within their minimum 360px footprint (408px with week numbers), reveal roving focus through native horizontal scrolling and wrap range panels without overlap.",
