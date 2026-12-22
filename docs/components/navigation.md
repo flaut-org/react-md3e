@@ -151,12 +151,11 @@ intentional line break when needed.
 
 Collapsed rows have a 64px minimum height and 4px between items, 56×32px indicators, 24px icons,
 labelMedium, 4px indicator-label gap and secondary selected labels. Expanded rows have a 56px
-minimum height, labelLarge, 8px icon-label gap, onSecondaryContainer selected labels and 20px outer
-item insets; icons start at 36px. `indicator="content"` (default) hugs icon/label/status;
-`fullWidth` fills the width inside those insets. Collapsed targets span the rail; expanded content
-targets hug their pills, so the unused row space neither highlights nor activates a destination.
-The same expansion progress moves the outer inset from target padding to margin, keeping icons
-and stacked labels anchored. Shared navigation defaults use zero-specificity selectors so loading
+minimum height, labelLarge, an 8px icon-label gap and onSecondaryContainer selected labels.
+Each destination spans the full row, including the 20px insets on both sides of the indicator.
+The default `indicator="content"` fits the icon, label and status. The `fullWidth` indicator fills
+the space between the insets. Icons stay 36px from the leading edge as the rail expands.
+Shared navigation defaults use zero-specificity selectors so loading
 another family's CSS later cannot reset those insets or alignment. Badges move
 from the upper icon corner to after the inline label, with an 8px web spacing adaptation.
 
@@ -458,7 +457,7 @@ Export: `navigationRailTokens`.
 | `itemMinHeight`                   | `--md-comp-navigation-rail-item-min-height`                     | Destination contextual minimum height, `64px` collapsed or `56px` expanded/baseline; the native 48px interaction floor remains.                         |
 | `itemPaddingBlockStart`           | `--md-comp-navigation-rail-item-padding-block-start`            | Contextual row padding, `6px` / `6px` collapsed, `0px` / `0px` expanded, `0px` / `4px` baseline.                                                        |
 | `itemPaddingBlockEnd`             | `--md-comp-navigation-rail-item-padding-block-end`              | Contextual row padding, `6px` / `6px` collapsed, `0px` / `0px` expanded, `0px` / `4px` baseline.                                                        |
-| `itemInset`                       | `--md-comp-navigation-rail-item-inset`                          | Coupled outer inset, `20px` expressive or `12px` baseline. Expressive expansion transfers it from target padding to margin, preserving the icon anchor. |
+| `itemInset`                       | `--md-comp-navigation-rail-item-inset`                          | Inline padding on the full-row destination target: `20px` expressive or `12px` baseline. The indicator starts inside this padding.                      |
 | `indicatorMinWidth`               | `--md-comp-navigation-rail-indicator-min-width`                 | Contextual pill size/padding, `56px`, `32px` (`56px` expanded), `16px`. Stacked-label width shares the minimum pill width.                              |
 | `indicatorHeight`                 | `--md-comp-navigation-rail-indicator-height`                    | Contextual pill size/padding, `56px`, `32px` (`56px` expanded), `16px`. Stacked-label width shares the minimum pill width.                              |
 | `indicatorPaddingInline`          | `--md-comp-navigation-rail-indicator-padding-inline`            | Contextual pill size/padding, `56px`, `32px` (`56px` expanded), `16px`. Stacked-label width shares the minimum pill width.                              |
