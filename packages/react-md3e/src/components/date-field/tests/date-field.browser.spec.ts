@@ -47,6 +47,9 @@ test('section arrows edit valid dates and native paste/replacement remains avail
   const field = page.getByLabel('Leap date', { exact: true });
 
   await field.focus();
+  await expect
+    .poll(() => field.evaluate((node: HTMLInputElement) => [node.selectionStart, node.selectionEnd]))
+    .toEqual([0, 2]);
   await field.evaluate((node: HTMLInputElement) => node.setSelectionRange(3, 5));
   await field.press('ArrowUp');
   await expect(field).toHaveValue('02/30/2024');

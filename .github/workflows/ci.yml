@@ -258,7 +258,7 @@ jobs:
           name: package-build
       - run: npm run build:${{ matrix.target }}
         env:
-          MD3E_E2E_COVERAGE: ${{ !inputs.ref && matrix.target != 'fixture:webpack' && '1' || '0' }}
+          MD3E_E2E_COVERAGE: ${{ !inputs.ref && (matrix.target == 'storybook' || matrix.target == 'vite-fixture') && '1' || '0' }}
       - uses: actions/upload-artifact@v7
         if: matrix.target == 'docs'
         with:
@@ -276,6 +276,21 @@ jobs:
         with:
           name: ${{ matrix.target == 'fixture' && 'fixture-build' || 'fixture-webpack-build' }}
           path: fixture-build.tar
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+      - name: Build a separate Turbopack fixture with browser source maps
+        if: matrix.target == 'fixture' && !inputs.ref
+        env:
+          MD3E_E2E_COVERAGE: '1'
+        run: |
+          npm run build:fixture
+          tar --exclude='.next/cache' -cf fixture-coverage.tar -C apps/next-fixture .next
+      - uses: actions/upload-artifact@v7
+        if: matrix.target == 'fixture' && !inputs.ref
+        with:
+          name: fixture-coverage
+          path: fixture-coverage.tar
           if-no-files-found: error
           overwrite: true
           retention-days: 1
@@ -393,6 +408,16 @@ jobs:
           cache-key: ${{ needs.install-playwright.outputs.cache-key }}
       - uses: ./.github/actions/restore-coverage-builds
       - run: npm run test:coverage:shard -- --shard=${{ matrix.shard }}/4
+      - name: Upload coverage test failures
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-diagnostics-${{ matrix.shard }}-${{ github.run_attempt }}
+          path: |
+            test-results/e2e-coverage/*/
+            !test-results/e2e-coverage/inline/
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@v7
         with:
           name: browser-counters-${{ matrix.shard }}

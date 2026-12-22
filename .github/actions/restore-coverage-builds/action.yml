@@ -9,9 +9,9 @@ runs:
         name: package-build
     - uses: actions/download-artifact@v7
       with:
-        name: fixture-build
+        name: fixture-coverage
     - shell: bash
-      run: tar -xf fixture-build.tar -C apps/next-fixture .next
+      run: tar -xf fixture-coverage.tar -C apps/next-fixture .next
     - uses: actions/download-artifact@v7
       with:
         name: storybook-build

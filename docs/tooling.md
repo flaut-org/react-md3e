@@ -153,6 +153,9 @@ MD3E_E2E_COVERAGE=1 npm run build:vite-fixture
 npm run test:coverage:e2e
 ```
 
+Before running HTTP tests again, run `npm run build:fixture` without the coverage variable.
+Turbopack adds source map references to CSS, which changes the byte counts. CI keeps the two builds separate.
+
 CI splits the same browser suite across four shards. The [report script](../scripts/e2e-coverage/browser-report.mjs)
 merges the V8 counters and maps Turbopack, Storybook, Vite, and inline scripts back to TypeScript.
 It writes `coverage/e2e/lcov.info`. This report measures client JavaScript, not server rendering or HTTP tests.

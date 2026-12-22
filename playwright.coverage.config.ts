@@ -6,5 +6,4 @@ export default defineConfig(browser, {
   outputDir: 'test-results/e2e-coverage',
   reporter: 'list',
   workers: 1,
-  use: { trace: 'off', video: 'off' },
 });
