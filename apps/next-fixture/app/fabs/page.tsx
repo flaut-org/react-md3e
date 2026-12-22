@@ -268,6 +268,22 @@ export default function FabsPage() {
             </FabMenu>
           </div>
         </section>
+        <section>
+          <h2>Text and SVG icons</h2>
+          {(['small', ...sizes] as const).map((size) => (
+            <div key={size} className="fixture-row" data-testid={`fab-icons-${size}`}>
+              <Fab size={size} slotProps={{ root: { 'aria-label': `Add with ${size} text icon` } }}>
+                +
+              </Fab>
+              <Fab size={size} slotProps={{ root: { 'aria-label': `Add with ${size} wrapped icon` } }}>
+                <span>+</span>
+              </Fab>
+              <Fab size={size} slotProps={{ root: { 'aria-label': `Add with ${size} SVG icon` } }}>
+                {add}
+              </Fab>
+            </div>
+          ))}
+        </section>
         <a href="/">Back to the package consumer</a>
       </ThemeProvider>
     </main>

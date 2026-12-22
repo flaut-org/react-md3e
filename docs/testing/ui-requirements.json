@@ -1483,6 +1483,21 @@
     ]
   },
   {
+    "id": "FAB-042",
+    "component": "Fab",
+    "description": "Text and SVG icons stay centered without clipping at 100% and 200% root text size. The button and icon keep their size-specific dimensions.",
+    "source": "docs/components/fab.md#buttons",
+    "category": "visual",
+    "method": "Compare bare and wrapped text ranges with their icon boxes in all four sizes. Check button and SVG dimensions and inspect the rendered glyphs.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/fab/tests/fab.browser.spec.ts",
+        "title": "[FAB-042] text and SVG icons stay centered when root text doubles"
+      }
+    ]
+  },
+  {
     "id": "SHS-003",
     "component": "BottomSheet/SideSheet",
     "description": "Autofocus does not scroll the positioning viewport or cancel the actual sheet entry translation; normal entry has genuine interior travel distinct from endpoint jitter while edges and final bounds remain anchored.",

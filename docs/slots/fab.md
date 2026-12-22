@@ -35,6 +35,9 @@ and remains the navigation destination. There is no separate component prop; use
 </Fab>
 ```
 
+The `icon` slot uses `line-height: 1` so a text icon fits the box set by `fabTokens.iconSize`,
+even when you enlarge the page text.
+
 Icon-only actions require a nonempty `aria-label` or `aria-labelledby` on the root. `slotProps` and
 its root entry are required in the public type; both static and callback roots retain that naming
 requirement. `FabRootSlotProps`, `FabSlotProps`, `FabSlots` and `FabOwnerState` describe the API.

@@ -92,6 +92,7 @@ const styles = {
       inlineSize: 'var(--_icon)',
       blockSize: 'var(--_icon)',
       fontSize: 'var(--_icon)',
+      lineHeight: 1,
     },
     // SVG is consumer-owned content: it intentionally does not require a library structural class.
     [`& .${fabButtonClasses.icon} > svg` as const]: {
