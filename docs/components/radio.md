@@ -69,7 +69,9 @@ Label each Radio and name the group separately. Wrap each control in a `label`, 
 to `slotProps.input.id`, or set `aria-label` or `aria-labelledby` on the root slot. Base UI resolves
 wrapping labels during hydration. For a name in the initial server HTML, use an explicit ARIA label.
 
-Tab stops once per group. Arrow keys move focus and select the next enabled item. Space selects
+The group has one Tab stop. Tab and Shift+Tab enter at the checked, enabled radio. Arrow keys select
+and focus the next enabled option. A read-only radio can receive focus without changing the selection.
+When you leave and return, focus goes back to the checked radio. Space selects an editable option
 without clearing the current choice. In contrast, List arrows only move focus. Base UI's hidden
 radio inputs provide native validation. `FormData` includes the selected enabled value under the
 group name.

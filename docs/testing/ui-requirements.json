@@ -1574,6 +1574,21 @@
     ]
   },
   {
+    "id": "RAS-002",
+    "component": "RadioGroup",
+    "description": "After focus visits an unchecked read-only radio, Tab and Shift+Tab re-enter the group on the checked radio without changing its selection.",
+    "source": "docs/components/radio.md",
+    "category": "keyboard",
+    "method": "Enter a production group by keyboard or pointer. Check both exit and return directions, native form data, change count and disabled-item skipping.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/radio-group/tests/radio-group.browser.spec.ts",
+        "title": "[RAS-002] both Tab directions return to the checked radio after visiting a read-only option"
+      }
+    ]
+  },
+  {
     "id": "ACS-001",
     "component": "Autocomplete",
     "description": "The owned popup indicator glyph remains visibly stroked with complete 24px geometry when a compatible native-root replacement introduces inner wrappers; popup opening and selection retain accessible names and input focus.",

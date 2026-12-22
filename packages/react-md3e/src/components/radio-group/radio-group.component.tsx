@@ -14,11 +14,16 @@ import { radioGroupClasses } from './radio-group.classes';
 import { radioGroup } from './radio-group.styles';
 import type { RadioGroupOwnerState, RadioGroupProps } from './radio-group.types';
 
-function syncTabStop(group: HTMLDivElement) {
+function syncTabStop(group: HTMLDivElement, focused?: HTMLElement) {
   const radios = [...group.querySelectorAll<HTMLElement>('[role="radio"]:not([aria-disabled="true"])')].filter(
     (radio) => radio.closest('[role="radiogroup"]') === group,
   );
-  const entry = radios.find((radio) => radio.getAttribute('aria-checked') === 'true') ?? radios[0];
+
+  if (focused && !radios.includes(focused)) {
+    return;
+  }
+
+  const entry = focused ?? radios.find((radio) => radio.getAttribute('aria-checked') === 'true') ?? radios[0];
 
   for (const radio of radios) {
     radio.tabIndex = radio === entry ? 0 : -1;
@@ -109,6 +114,29 @@ export function RadioGroup({
       role="radiogroup"
       data-md3-radio-group=""
       data-row={row}
+      onBlur={(event) => {
+        rootProps.onBlur?.(event);
+
+        const { currentTarget, relatedTarget, target } = event;
+
+        if (
+          selected !== null &&
+          target.matches('[data-md3-radio][data-readonly][aria-checked="false"]') &&
+          !currentTarget.contains(relatedTarget) &&
+          target.closest('[role="radiogroup"]') === currentTarget
+        ) {
+          restoreEntry.current = true;
+          syncTabStop(currentTarget);
+        }
+      }}
+      onFocus={(event) => {
+        rootProps.onFocus?.(event);
+
+        if (restoreEntry.current && event.target.matches('[data-md3-radio]')) {
+          syncTabStop(event.currentTarget, event.target);
+          restoreEntry.current = false;
+        }
+      }}
       onValueChange={(next: string | null, details) => {
         if (next !== null) {
           onChange?.(details.event, next);
