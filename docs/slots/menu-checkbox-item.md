@@ -102,6 +102,10 @@ Checkable items resolve callbacks inside the Base UI render lifecycle using acce
 effective disabled state. Explicit callback-chosen root IDs reach the native element while primitive
 focus registration, roles, tab order and checked semantics remain intact.
 
+The `content` row keeps the label and description together in the `text` wrapper. If a shortcut
+leaves too little room for that text, `trailingContainer` moves to the next line at the inline end.
+The `gap` token controls both gaps and defaults to 12px.
+
 <!-- customization-contract:start -->
 
 ## CSS customization

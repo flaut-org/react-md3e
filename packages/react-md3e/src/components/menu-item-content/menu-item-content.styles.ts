@@ -2,7 +2,7 @@ import { css } from '@linaria/core';
 import { color, motion, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { listPrimary, listSecondary } from '../list-item-content/list-item-content.styles';
-import { menuItemRoots } from './menu-item-selectors';
+import { menuItemRoots, menuItemRows, menuItemText, menuItemTrailing } from './menu-item-selectors';
 
 const itemStyles = {
   ...typography('labelLarge'),
@@ -114,6 +114,9 @@ const itemBodyStyles = {
   position: 'relative',
   transform: 'scaleY(calc(1 / clamp(0.001, var(--md3e-menu-scale), 1.05)))',
   transformOrigin: 'center',
+  [`&${menuItemRows}` as const]: { flexWrap: 'wrap' },
+  [`& > ${menuItemText}` as const]: { flexBasis: 'min(3em, 50%)' },
+  [`& > ${menuItemTrailing}` as const]: { marginInlineStart: 'auto', maxInlineSize: '100%' },
 } satisfies StyleObject;
 
 export const menuItemBody = css`
