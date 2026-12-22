@@ -1119,7 +1119,7 @@ Export: `avatarTokens`.
 | `containerColor` | `--md-comp-avatar-container-color`  | System `primary-container` on the root, with the existing generated light/dark fallback.                                             |
 | `contentColor`   | `--md-comp-avatar-content-color`    | System `on-primary-container` on the root, inherited by text and default icon.                                                       |
 | `fontFamily`     | `--md-comp-avatar-font-family`      | System `title-medium-font`, then the generated default font family.                                                                  |
-| `fontSize`       | `--md-comp-avatar-font-size`        | System `title-medium-size`, then `1rem`.                                                                                             |
+| `fontSize`       | `--md-comp-avatar-font-size`        | System `title-medium-size`, then `1rem`, capped at half the preset size: `16px` small, `20px` medium, `28px` large.                  |
 | `lineHeight`     | `--md-comp-avatar-line-height`      | System `title-medium-line-height`, then `1.5rem`.                                                                                    |
 | `fontWeight`     | `--md-comp-avatar-font-weight`      | System `title-medium-weight`, then `500`.                                                                                            |
 | `letterSpacing`  | `--md-comp-avatar-letter-spacing`   | System `title-medium-tracking`, then `0.0125rem`.                                                                                    |

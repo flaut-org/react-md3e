@@ -12,11 +12,13 @@ const iconStyles = {
 } satisfies StyleObject;
 
 const rootStyles = {
+  '--_avatar-size': '40px',
   'fontFamily': `var(${avatarTokens.fontFamily}, ${titleTypography.fontFamily})`,
-  'fontSize': `var(${avatarTokens.fontSize}, ${titleTypography.fontSize})`,
+  'fontSize': `var(${avatarTokens.fontSize}, min(${titleTypography.fontSize}, var(--_avatar-size) / 2))`,
   'lineHeight': `var(${avatarTokens.lineHeight}, ${titleTypography.lineHeight})`,
   'fontWeight': `var(${avatarTokens.fontWeight}, ${titleTypography.fontWeight})`,
   'letterSpacing': `var(${avatarTokens.letterSpacing}, ${titleTypography.letterSpacing})`,
+  'whiteSpace': 'nowrap',
   'position': 'relative',
   'display': 'inline-flex',
   'alignItems': 'center',
@@ -24,20 +26,14 @@ const rootStyles = {
   'boxSizing': 'border-box',
   'verticalAlign': 'middle',
   'flexShrink': 0,
-  'inlineSize': `var(${avatarTokens.containerSize}, 40px)`,
-  'blockSize': `var(${avatarTokens.containerSize}, 40px)`,
+  'inlineSize': `var(${avatarTokens.containerSize}, var(--_avatar-size))`,
+  'blockSize': `var(${avatarTokens.containerSize}, var(--_avatar-size))`,
   'borderRadius': `var(${avatarTokens.containerShape}, var(--md-sys-shape-corner-full, 9999px))`,
   'backgroundColor': `var(${avatarTokens.containerColor}, ${color('primaryContainer')})`,
   'color': `var(${avatarTokens.contentColor}, ${color('onPrimaryContainer')})`,
   'overflow': 'hidden',
-  [`&.${avatarClasses.sizeSmall}` as const]: {
-    inlineSize: `var(${avatarTokens.containerSize}, 32px)`,
-    blockSize: `var(${avatarTokens.containerSize}, 32px)`,
-  },
-  [`&.${avatarClasses.sizeLarge}` as const]: {
-    inlineSize: `var(${avatarTokens.containerSize}, 56px)`,
-    blockSize: `var(${avatarTokens.containerSize}, 56px)`,
-  },
+  [`&.${avatarClasses.sizeSmall}` as const]: { '--_avatar-size': '32px' },
+  [`&.${avatarClasses.sizeLarge}` as const]: { '--_avatar-size': '56px' },
   [`&.${avatarClasses.rounded}` as const]: {
     borderRadius: `var(${avatarTokens.containerShape}, var(--md-sys-shape-corner-small, 8px))`,
   },

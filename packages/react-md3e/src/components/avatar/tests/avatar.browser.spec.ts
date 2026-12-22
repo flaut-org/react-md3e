@@ -1,6 +1,83 @@
+import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { Avatar, avatarClasses } from '@flaut-travel/react-md3e/avatar';
+import { List, ListItem } from '@flaut-travel/react-md3e/list';
 import { createTheme } from '@flaut-travel/react-md3e/theme';
+import { readCss } from '../../../../tests/browser/css-assets';
+
+test('[AV-077] enlarged initials fit standalone and ListItem avatars on one line', async ({ page }) => {
+  const font = readFileSync(new URL(import.meta.resolve('@fontsource/roboto/files/roboto-latin-500-normal.woff2')));
+  const css = readCss(new URL('../../../../dist/list.css', import.meta.url));
+  const avatars = (['small', 'medium', 'large'] as const).flatMap((size) =>
+    ['AB', createElement('span', null, 'AB')].map((initials) => createElement(Avatar, { size }, initials)),
+  );
+  const rows = avatars.map((leading) =>
+    createElement(ListItem, { primary: 'Alex Brown', leadingKind: 'avatar', leading }),
+  );
+  const html = renderToStaticMarkup(createElement('main', null, ...avatars, createElement(List, null, ...rows)));
+
+  await page.setContent(`<!doctype html><style>
+    @font-face { font-family: Roboto; font-weight: 500; src: url(data:font/woff2;base64,${font.toString('base64')}); }
+    ${css}
+  </style>${html}`);
+  await page.evaluate(() => document.fonts.ready);
+
+  for (const [root, wrapper] of [
+    [100, 100],
+    [100, 200],
+    [200, 100],
+  ] as const) {
+    await page.evaluate(
+      ([rootSize, wrapperSize]) => {
+        document.documentElement.style.fontSize = `${rootSize}%`;
+        document.body.style.fontSize = `${wrapperSize}%`;
+      },
+      [root, wrapper],
+    );
+    await expect(page.locator('html')).toHaveCSS('font-size', root === 200 ? '32px' : '16px');
+
+    const metrics = await page.locator(`.${avatarClasses.root}`).evaluateAll((elements) =>
+      elements.map((element) => {
+        const mask = element.getBoundingClientRect();
+        const range = document.createRange();
+        const content = element.firstElementChild ?? element;
+
+        range.selectNodeContents(content);
+
+        const text = range.getBoundingClientRect();
+
+        return {
+          lines: range.getClientRects().length,
+          font: getComputedStyle(content).fontSize,
+          width: mask.width,
+          height: mask.height,
+          textWidth: text.width,
+          inset: Math.min(
+            text.left - mask.left,
+            mask.right - text.right,
+            text.top - mask.top,
+            mask.bottom - text.bottom,
+          ),
+        };
+      }),
+    );
+
+    const diameters = [32, 32, 40, 40, 56, 56];
+
+    expect(metrics.map((metric) => metric.width)).toEqual([...diameters, ...diameters]);
+
+    for (const metric of metrics) {
+      expect(metric.lines).toBe(1);
+      expect(metric.font).toBe(`${root === 200 ? metric.width / 2 : 16}px`);
+      expect(metric.height).toBe(metric.width);
+      expect(metric.textWidth).toBeGreaterThan(0);
+      expect(metric.inset).toBeGreaterThanOrEqual(-0.5);
+    }
+  }
+});
 
 test('avatar sizes, shapes, accessible initials and real img markup render before JavaScript and in streams', async ({
   browser,
