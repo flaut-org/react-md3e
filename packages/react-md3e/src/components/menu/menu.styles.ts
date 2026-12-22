@@ -59,6 +59,8 @@ export const menuPositioner = css`
 `;
 
 const popupStyles = {
+  '--_menu-focus-color': color('secondary'),
+  '&[data-variant="vibrant"]': { '--_menu-focus-color': 'currentColor' },
   [`&:has(.${menuSubmenuClasses.trigger}[data-popup-open]):not(:focus-within):not(:hover)` as const]: {
     '--_menu-radius': 'var(--md-sys-shape-corner-small, 8px)',
     '--_menu-effective-radius': componentValue(

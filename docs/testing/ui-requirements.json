@@ -857,6 +857,25 @@
     ]
   },
   {
+    "id": "MKF-001",
+    "component": "Menu",
+    "description": "Keyboard navigation after pointer use shows a focus indicator with at least 3:1 contrast against the active menu row.",
+    "source": "docs/components/menu.md#interaction-and-accessibility",
+    "category": "accessibility",
+    "method": "Switch from real pointer selection to keyboard navigation. Check focus, checked state, and contrasting pixels in the rendered ring and fill.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/menu/tests/menu-keyboard-focus.browser.spec.ts",
+        "title": "[MKF-001] keyboard focus contrasts with checked and unchecked rows after pointer selection"
+      },
+      {
+        "file": "packages/react-md3e/src/components/menu/tests/menu-keyboard-focus.browser.spec.ts",
+        "title": "[MKF-001] pointer-opened SplitButton shows focus on commands and submenu triggers"
+      }
+    ]
+  },
+  {
     "id": "TPS-001",
     "component": "ThemeProvider",
     "description": "Native and forwarding root slots retain generated CSS scope classes, token/style overrides, protected theme attributes and nested scopes in server HTML before hydration.",
