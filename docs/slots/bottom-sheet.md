@@ -48,6 +48,10 @@ In this controlled example, `isOpen` is a boolean and `setOpen` updates it when 
 | `content`             | Base UI Content div                             | Scrollable sheet body with component-owned children.                 |
 | `actions`             | Actions div                                     | Present when `actions` exists.                                       |
 
+In modal sheets, the `content` slot reserves one line for a nonempty body. If the header,
+actions and that line cannot fit together, `paper` scrolls vertically. The positioning
+`viewport` never scrolls.
+
 All of these names support replacement through `slots` and native props through `slotProps`.
 `closeButton` selects IconButton's actual native root. The IconButton primitive, hit target,
 focus/ripple hosts and glyph sizing remain in place for an intrinsic or forwarding replacement;

@@ -95,6 +95,12 @@ const popupStyles = {
   [`&.${dialogClasses.maxWidthXl}` as const]: { '--_dialog-max-width': breakpoint('xl') },
   [`&.${dialogClasses.maxWidthFalse}` as const]: { '--_dialog-max-width': '100%' },
   [`&.${dialogClasses.fullWidth}` as const]: { inlineSize: `var(${dialogTokens.width}, 100%)` },
+  [`&.${dialogClasses.scrollPaper}` as const]: { overflowY: 'auto', overscrollBehavior: 'contain' },
+  [`&.${dialogClasses.scrollPaper} > .${dialogContentClasses.root}:not(:empty)` as const]: {
+    boxSizing: 'content-box',
+    minBlockSize: '1lh',
+    overscrollBehaviorY: 'auto',
+  },
   [`&.${dialogClasses.scrollBody}` as const]: {
     maxBlockSize: `var(${dialogTokens.maxHeight}, none)`,
     marginBlock: 'auto',

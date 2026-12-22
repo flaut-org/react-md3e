@@ -3175,6 +3175,25 @@
     ]
   },
   {
+    "id": "OVR-062",
+    "component": "Dialog, BottomSheet",
+    "description": "When enlarged headings and actions exceed the available height, both ends of the panel remain reachable without moving the page.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/62",
+    "category": "responsive",
+    "method": "Use native keyboard and wheel input in a short viewport and with a translated heading at 200% text size. Check title bounds, action hit targets, focus and activation.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/next-fixture/app/overlay-reflow/tests/overlay-reflow.browser.spec.ts",
+        "title": "[OVR-062] enlarged and translated dialog titles remain reachable above the actions"
+      },
+      {
+        "file": "apps/next-fixture/app/overlay-reflow/tests/overlay-reflow.browser.spec.ts",
+        "title": "[OVR-062] a short bottom sheet scrolls between the header and footer without moving the viewport"
+      }
+    ]
+  },
+  {
     "id": "PI-001",
     "component": "ProgressIndicator",
     "description": "Flat circular unknown progress follows continuous clockwise m3e head/tail trajectories through every sweep, winding and carrier boundary without theme-spring reversal or a dash reset jump.",

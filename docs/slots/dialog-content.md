@@ -40,8 +40,9 @@ provider or runtime CSS insertion is added. It does not add roles or manage focu
 In paper and full-screen mode the owning Dialog adds a Tab stop to the overflowing body after
 initial focus selection. It removes that stop when the body fits, preserving existing keyboard
 focus until the user moves on. An explicit `slotProps.root.tabIndex`
-always takes precedence. In body-scroll mode the viewport scrolls instead. The existing
-body/scroll and divider CSS remains unchanged. Native event callbacks and refs must follow React's
+always takes precedence. In body-scroll mode the viewport scrolls instead. In paper mode, a
+nonempty body reserves at least one line of text. Scrolling can continue on the dialog paper
+at the edge of the body. Native event callbacks and refs must follow React's
 server/client rules, and function-valued configuration cannot cross an RSC-to-client serialization
 boundary as ordinary data.
 

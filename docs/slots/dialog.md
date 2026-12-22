@@ -46,6 +46,10 @@ The component owns modal role, aria-modal, layout state and required MD3 data ma
 inherits to the popup unless overridden by container/paper direction. Consumer callbacks never
 replace the controlled open state or the Base UI focus/dismissal implementation.
 
+In paper and full-screen layouts, `paper` scrolls vertically when the title, actions and
+one line of body text cannot fit together. Keep the default height cap and vertical overflow
+on this slot to preserve keyboard and pointer access to both ends of the dialog.
+
 ## Compatibility limits
 
 MUI exposes a `transition` component with a React Transition Group lifecycle. Here Base UI owns
