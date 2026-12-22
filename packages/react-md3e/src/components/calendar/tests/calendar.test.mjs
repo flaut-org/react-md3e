@@ -40,6 +40,12 @@ test('month grids handle leap years, locale week starts and fixed row counts', (
   assert.equal(weekInfo('en-US').firstDay, 7);
   assert.equal(weekInfo('uk-UA').firstDay, 1);
   assert.equal(weekInfo('en-US', 1).firstDay, 1);
+  assert.equal(weekInfo('uk-UA', 7).firstDay, 7);
+
+  for (const invalid of [0, 8, 2.5, NaN]) {
+    assert.throws(() => weekInfo('en-US', invalid), { name: 'RangeError', message: /weekStartsOn/ });
+  }
+
   assert.equal(calendarWeeks(date('2024-02-01'), 1)[0][0].toString(), '2024-01-29');
   assert.equal(calendarWeeks(date('2024-02-01'), 1, 6).length, 6);
 
@@ -67,12 +73,18 @@ test('month grids handle leap years, locale week starts and fixed row counts', (
 test('keyboard date math constrains leap days, moves by weeks and mirrors horizontal arrows', () => {
   const leap = date('2024-02-29');
 
+  assert.equal(keyboardDate(leap, 'PageUp', true, false, 1).toString(), '2023-02-28');
+  assert.equal(keyboardDate(date('2024-03-31'), 'PageUp', false, false, 1).toString(), '2024-02-29');
   assert.equal(keyboardDate(leap, 'PageDown', true, false, 1).toString(), '2025-02-28');
   assert.equal(keyboardDate(date('2024-01-31'), 'PageDown', false, false, 1).toString(), '2024-02-29');
+  assert.equal(keyboardDate(date('2024-01-01'), 'ArrowUp', false, false, 1).toString(), '2023-12-25');
   assert.equal(keyboardDate(leap, 'ArrowDown', false, false, 1).toString(), '2024-03-07');
   assert.equal(keyboardDate(leap, 'Home', false, false, 1).toString(), '2024-02-26');
   assert.equal(keyboardDate(leap, 'End', false, false, 1).toString(), '2024-03-03');
+  assert.equal(keyboardDate(leap, 'ArrowLeft', false, false, 1).toString(), '2024-02-28');
+  assert.equal(keyboardDate(leap, 'ArrowRight', false, false, 1).toString(), '2024-03-01');
   assert.equal(keyboardDate(leap, 'ArrowLeft', false, true, 1).toString(), '2024-03-01');
+  assert.equal(keyboardDate(leap, 'ArrowRight', false, true, 1).toString(), '2024-02-28');
   assert.equal(keyboardDate(leap, 'Escape', false, false, 1), null);
 });
 
@@ -82,6 +94,8 @@ test('bounds and enabled-day searches respect disabled days and wholly disabled 
   const bounds = calendarBounds({ today: '2024-02-15', minDate: min, maxDate: max, disablePast: true });
 
   assert.equal(bounds.min.toString(), '2024-02-15');
+  assert.equal(findEnabledDate(date('2024-02-01'), 1, min, max, () => false).toString(), '2024-02-05');
+  assert.equal(findEnabledDate(date('2024-03-01'), -1, min, max, () => false).toString(), '2024-02-29');
   assert.equal(findEnabledDate(date('2024-02-14'), 1, min, max, (day) => day.day === 14).day, 15);
   assert.equal(findEnabledDate(date('2024-02-14'), -1, min, max, (day) => day.day === 14).day, 13);
   assert.equal(

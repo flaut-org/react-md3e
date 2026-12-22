@@ -153,18 +153,23 @@ MD3E_E2E_COVERAGE=1 npm run build:vite-fixture
 npm run test:coverage:e2e
 ```
 
+The [Turbopack coverage build](../apps/next-fixture/next.config.ts) disables client minification and scope hoisting
+to preserve each module's line mappings. With those optimizations, some hooks mapped to a single TypeScript line.
+
 Before running HTTP tests again, run `npm run build:fixture` without the coverage variable.
 Turbopack adds source map references to CSS, which changes the byte counts. CI keeps the two builds separate.
 
 CI splits the same browser suite across four shards. The [report script](../scripts/e2e-coverage/browser-report.mjs)
-merges the V8 counters and maps Turbopack, Storybook, Vite, and inline scripts back to TypeScript.
+merges the V8 counters. It uses indexed and flat source maps to trace Turbopack, Storybook, Vite,
+and inline scripts back to TypeScript.
 It writes `coverage/e2e/lcov.info`. This report measures client JavaScript, not server rendering or HTTP tests.
 On each page, profiling stops before [the motion recorder](../packages/react-md3e/tests/browser/ui-quality/motion.ts)
 starts sampling frames. The report excludes interactions after that point.
 
-Both reports use the same [Monocart filters](../mcr.config.mjs). They include untested files in
-[the package source](../packages/react-md3e/src/) and exclude tests, type declarations, re-export indexes,
-generated files, and extracted styles.
+Both reports use the same [Monocart filters](../mcr.config.mjs) and count untested files in
+[the package source](../packages/react-md3e/src/). The filters exclude tests, type declarations,
+re-export indexes, generated files, and configuration files. They also exclude static styles, CSS selectors,
+class maps, and token maps. Both reports still count theme generation, motion calculations, and geometry helpers.
 
 For initial setup, grant the [Codecov GitHub App](https://github.com/apps/codecov) access to `flaut-org/react-md3e`.
 CI uploads the reports to [Codecov](https://app.codecov.io/gh/flaut-org/react-md3e) on pushes to `main`,

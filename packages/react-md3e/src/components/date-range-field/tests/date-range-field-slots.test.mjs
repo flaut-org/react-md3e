@@ -58,6 +58,22 @@ test('DRF-S01/S05 single and multi fields retain masked text and two canonical f
   assertPartClasses(multi, 2, true);
 });
 
+test('DateRangeField requires exactly two endpoints but allows a missing start date', () => {
+  for (const prop of ['value', 'defaultValue']) {
+    for (const range of [[], ['2024-02-29'], [null, '2024-02-29', null]]) {
+      assert.throws(() => render({ [prop]: range }), {
+        name: 'TypeError',
+        message: /DateRangeField.*exactly two endpoints/,
+      });
+    }
+
+    const html = render({ name: 'trip', [prop]: [null, '2024-02-29'] });
+
+    assert.match(html, /name="trip\.start"[^>]*value=""/);
+    assert.match(html, /name="trip\.end"[^>]*value="2024-02-29"/);
+  }
+});
+
 test('DRF-S06 position-specific textField callback labels name both native range inputs', () => {
   const positions = [];
   const html = render({

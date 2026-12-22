@@ -11,6 +11,36 @@ const { isInRange, selectRangeDate, toDateRange } = await import(
 const date = (value) => Temporal.PlainDate.from(value);
 const strings = (value) => value.map((day) => day?.toString() ?? null);
 
+test('range values require an array of exactly two endpoints', () => {
+  for (const value of [{ length: 2 }, [null], [null, null, null]]) {
+    assert.throws(() => toDateRange(value), { name: 'TypeError', message: /exactly two endpoints/ });
+  }
+});
+
+test('partial ranges preserve the missing endpoint and contain no days', () => {
+  const startOnly = toDateRange(['2024-02-29', null]);
+  const endOnly = toDateRange([null, '2024-02-29']);
+
+  assert.equal(startOnly[1], null);
+  assert.equal(endOnly[0], null);
+  assert.equal(startOnly[0].toString(), '2024-02-29');
+  assert.equal(endOnly[1].toString(), '2024-02-29');
+  assert.equal(isInRange(startOnly[0], startOnly), false);
+  assert.equal(isInRange(endOnly[1], endOnly), false);
+});
+
+test('range ordering uses calendar dates in the requested time zone', () => {
+  const endpoints = ['2024-03-01', '2024-03-01T01:30Z'];
+  const range = toDateRange(endpoints, 'UTC');
+
+  assert.deepEqual(strings(range), ['2024-03-01', '2024-03-01']);
+  assert.equal(isInRange(date('2024-03-01'), range), true);
+  assert.throws(() => toDateRange(endpoints, 'America/Los_Angeles'), {
+    name: 'RangeError',
+    message: /start must be on or before end/,
+  });
+});
+
 test('range arithmetic handles partial ranges, endpoint edits, same-day ranges and reversed clicks', () => {
   const range = toDateRange(['2024-02-27', '2024-03-04']);
 

@@ -107,6 +107,35 @@ test('flexible app bars collapse inside their nearest scroller, preserve one tit
   }
 });
 
+test('pageshow restores flexible and pinned app bars before the next scroll event', async ({ page }) => {
+  await page.goto('/app-bar-scroll');
+
+  for (const [panelId, expanded, restored] of [
+    ['scroll-largeFlexible', 152, 64],
+    ['scroll-pinned', 112, 112],
+  ] as const) {
+    const panel = page.getByTestId(panelId);
+
+    await expect(panel.locator('header')).toHaveAttribute('data-scroll-ready', 'true');
+
+    const states = await panel.evaluate((node) => {
+      const bar = node.querySelector('header')!;
+
+      return [240, 0].map((top) => {
+        node.scrollTo({ top });
+        window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+
+        return { scrolled: bar.dataset.scrolled, height: bar.getBoundingClientRect().height };
+      });
+    });
+
+    expect(states).toEqual([
+      { scrolled: 'true', height: restored },
+      { scrolled: 'false', height: expanded },
+    ]);
+  }
+});
+
 test('scroll progress directly drives geometry and partial gestures settle with the theme spring', async ({ page }) => {
   await page.goto('/app-bar-scroll');
 

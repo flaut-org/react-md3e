@@ -110,6 +110,47 @@ test('long content scrolls internally with pinned title/actions while the page i
   expect(await viewport.evaluate((node) => node.scrollHeight > node.clientHeight)).toBe(true);
 });
 
+test('[DLG-107] replacing dialog content transfers the automatic Tab stop and preserves overrides', async ({
+  page,
+}) => {
+  await page.goto('/dialog');
+  await page.getByRole('button', { name: 'Open long dialog', exact: true }).press('Enter');
+
+  const dialog = page.getByTestId('fixture-dialog');
+  const content = dialog.locator('[data-md3-dialog-content]');
+  const cancel = dialog.getByRole('button', { name: 'Cancel dialog' });
+
+  await expect(cancel).toBeFocused();
+  await expect(content).toHaveAttribute('tabindex', '0');
+
+  const original = await content.evaluateHandle((node: HTMLElement) => {
+    const replacement = node.cloneNode(true) as HTMLElement;
+
+    replacement.removeAttribute('tabindex');
+    node.replaceWith(replacement);
+
+    return node;
+  });
+
+  await expect(content).toHaveAttribute('tabindex', '0');
+  expect(await original.getAttribute('tabindex')).toBeNull();
+  expect(await content.evaluate((node) => node.scrollHeight > node.clientHeight)).toBe(true);
+  await page.keyboard.press('Shift+Tab');
+  await expect(content).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(cancel).toBeFocused();
+  await content.evaluate((node) => node.setAttribute('tabindex', '-1'));
+
+  const overridden = await content.evaluateHandle((node: HTMLElement, previous) => {
+    node.replaceWith(previous);
+
+    return node;
+  }, original);
+
+  await expect(content).toHaveAttribute('tabindex', '0');
+  expect(await overridden.getAttribute('tabindex')).toBe('-1');
+});
+
 test('full-screen and nested dialogs keep focus and scroll locking on the active layer', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/dialog');

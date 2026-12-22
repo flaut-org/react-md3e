@@ -49,8 +49,29 @@ test('section masks insert locale separators and advance independently without r
   const range = createDateMask(format, true);
   const wrapped = createDateMask(createDateFormat('en-US', '[MM]/[dd]/[yyyy]'), false);
 
+  assert.equal(range.canRead('02/29/2024 — 03/01/2024'), true);
+  assert.equal(range.canRead('02/29/2024 — not a date'), false);
   assert.equal(range.canRead('02/29/2024 – 03/01/2024 – 03/02/2024'), false);
   assert.deepEqual(wrapped.read('[02]/[29]/[2024]'), ['02', '29', '2024']);
+});
+
+test('year-first masks split compact localized digits and restore them for display', () => {
+  const mask = createDateMask(createDateFormat('ar-EG-u-nu-arab', 'yyyy-MM-dd'), false);
+  const values = mask.read('٢٠٢٤٠٢٢٩');
+
+  assert.deepEqual(values, ['2024', '02', '29']);
+  assert.equal(mask.serialize(values), '٢٠٢٤-٠٢-٢٩');
+});
+
+test('range masks locate sections across the separator after a partial start date', () => {
+  const mask = createDateMask(createDateFormat('en-US'), true);
+  const { value, sections } = mask.render(mask.read('02/29/20 - 03/01/2024'));
+
+  assert.equal(value, '02/29/20 – 03/01/2024');
+  assert.equal(mask.locate(sections, 8), 2);
+  assert.equal(mask.locate(sections, 9), 3);
+  assert.equal(value.slice(sections[3].start, sections[3].end), '03');
+  assert.equal(mask.locate(sections, value.length), 5);
 });
 
 test('localized numeric entry round-trips leap and DST dates without a Date bridge', () => {

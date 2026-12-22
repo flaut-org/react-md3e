@@ -361,6 +361,23 @@ test('NI-S02/03 native link handlers retain cancellation and modified/external n
   assert.deepEqual(calls, []);
 });
 
+test('NI-S02/03 middle-click reaches only enabled links and never selects a destination', () => {
+  const { Root, props } = captureRoot();
+  const context = { value: 'home', select: () => assert.fail('Middle-click must not change selection.') };
+
+  for (const disabled of [false, true]) {
+    const calls = [];
+    const slotProps = { root: { onAuxClick: (event) => calls.push(event) } };
+    const click = nativeEvent({ button: 1, nativeEvent: new Event('auxclick', { cancelable: true }) });
+
+    render({ slots: { root: Root }, href: '/saved', value: 'saved', disabled, slotProps }, context);
+    props().onAuxClick(click);
+
+    assert.deepEqual(calls, disabled ? [] : [click]);
+    assert.equal(click.defaultPrevented, disabled);
+  }
+});
+
 test('NI-S03/08 native button handlers and anchor-root/ripple cleanup refs retain native composition', () => {
   const events = [];
   const refs = [];

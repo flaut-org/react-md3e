@@ -15,6 +15,13 @@ function panel(props = {}) {
   );
 }
 
+test('AccordionSummary rejects rendering outside an Accordion', () => {
+  assert.throws(
+    () => renderToStaticMarkup(createElement(AccordionSummary, null, 'Panel title')),
+    /AccordionSummary must be rendered inside Accordion/,
+  );
+});
+
 test('Accordion server markup preserves heading and MUI-provided panel relationships while closed', () => {
   const html = renderToStaticMarkup(panel());
 

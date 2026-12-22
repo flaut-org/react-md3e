@@ -139,6 +139,51 @@ test('dragging commits once at release, settles without toggling twice and mirro
   expect(await page.locator('style').count()).toBe(styleCount);
 });
 
+test('a vertical start cannot turn into a switch drag when the pointer changes direction', async ({ page }) => {
+  await page.goto('/switches');
+
+  const root = page.getByRole('switch', { name: 'Notifications', exact: true });
+  const state = page.getByTestId('switch-state');
+
+  await root.hover();
+
+  const box = (await root.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+
+  await page.mouse.down();
+  await page.mouse.move(x, y + 12);
+  await page.mouse.move(x + 20, y + 12);
+  await expect(root).not.toHaveAttribute('data-dragging');
+  await page.mouse.move(x + 20, box.y - 8);
+  await page.mouse.up();
+  await expect(root).not.toBeChecked();
+  await expect(page.locator('input[name="notifications"]')).not.toBeChecked();
+  await expect(state).toHaveText('false / 0');
+
+  await drag(page, root, 20);
+  await expect(state).toHaveText('true / 1');
+});
+
+test('preventing pointerup cancels a switch drag and its release click', async ({ page }) => {
+  await page.goto('/switches');
+
+  const root = page.getByRole('switch', { name: 'Notifications', exact: true });
+  const state = page.getByTestId('switch-state');
+
+  await beginDrag(page, root, 20);
+  await expect(root).toHaveAttribute('data-dragging', '');
+  await root.evaluate((node) => node.addEventListener('pointerup', (event) => event.preventDefault(), { once: true }));
+  await page.mouse.up();
+  await expect(root).not.toHaveAttribute('data-dragging');
+  await expect(root).not.toBeChecked();
+  await expect(page.locator('input[name="notifications"]')).not.toBeChecked();
+  await expect(state).toHaveText('false / 0');
+
+  await drag(page, root, 20);
+  await expect(state).toHaveText('true / 1');
+});
+
 test('[SWS-010] blur cancels the entire drag without swallowing later activations', async ({ page }) => {
   await page.goto('/switches');
 

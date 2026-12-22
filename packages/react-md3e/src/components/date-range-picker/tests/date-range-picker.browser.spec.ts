@@ -84,6 +84,32 @@ test('compact modal range fills the viewport with scrollable months and persiste
   await expect(modal).toBeHidden();
 });
 
+test('modal range keeps the start date when paging across a year boundary', async ({ page }) => {
+  await page.goto('/date-pickers');
+
+  const input = page.getByLabel('Modal range', { exact: true });
+  const modal = page.getByRole('dialog');
+  const months = modal.getByRole('grid');
+  const confirm = modal.getByRole('button', { name: 'OK', exact: true });
+
+  await input.press('Alt+ArrowDown');
+  await expect(modal.getByRole('button', { name: /February 27, 2024/ })).toBeFocused();
+  await page.keyboard.press('Shift+PageDown');
+  await expect(modal.getByRole('button', { name: /February 27, 2025/ })).toBeFocused();
+  await expect(months.first()).toHaveAccessibleName('December 2024');
+
+  await modal.getByRole('button', { name: /December 31, 2024/ }).click();
+  await modal.getByRole('button', { name: 'Next months', exact: true }).click();
+  await expect(months.first()).toHaveAccessibleName('March 2025');
+  await expect(months.last()).toHaveAccessibleName('May 2025');
+  await expect(confirm).toBeDisabled();
+  await modal.getByRole('button', { name: /March 1, 2025/ }).click();
+  await expect(page.getByTestId('range-accepted')).toBeEmpty();
+  await confirm.click();
+  await expect(input).toHaveValue('12/31/2024 – 03/01/2025');
+  await expect(page.getByTestId('range-accepted')).toHaveText('2024-12-31/2025-03-01');
+});
+
 test('modal month windows clamp out-of-bounds references and report actual navigation', async ({ page }) => {
   await page.goto('/date-pickers');
   await page
