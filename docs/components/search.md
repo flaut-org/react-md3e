@@ -145,9 +145,11 @@ the fixed-position containing block through transforms/containment.
   so the query remains visible without retaining editing focus. Return false/preventDefault cancels
   submission and focus transfer. An IME confirmation Enter does not execute search.
 - Search serializes exactly one named hidden input. Its two visible query inputs are unnamed;
-  form/reset apply to one shared value even though the popup is portaled. Uncontrolled reset restores
-  defaultValue; controlled reset is application-owned. SearchBar uses its ordinary named native input
-  and native form submission. SearchBar does not itself move focus after submission.
+  the form uses one shared value even though the popup is portaled. SearchBar uses its ordinary
+  named native input and does not move focus after submission.
+- Both components restore an uncontrolled query to `defaultValue` after the form resets.
+  Calling `preventDefault()` in a native reset listener or React `onReset` preserves the edited query.
+  Reset does not call `onChange`. The application owns controlled values.
 
 Use standard Lists with native actions for suggestions or selectable Lists for selection workflows.
 Autocomplete has a different selected-item/combobox contract; it remains a separate component.
