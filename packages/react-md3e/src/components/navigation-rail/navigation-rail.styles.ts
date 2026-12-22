@@ -18,8 +18,7 @@ const root = {
   '--md3e-navigation-rail-expansion': '0',
   '--_nav-rail-bottom-alpha': 'max(0, calc(1 - 2 * var(--md3e-navigation-rail-expansion)))',
   '--_nav-rail-inline-alpha': 'max(0, calc(2 * var(--md3e-navigation-rail-expansion) - 1))',
-  '--_nav-rail-item-inset': `var(${navigationRailTokens.itemInset}, 20px)`,
-  '--_nav-item-inset': 'calc(var(--_nav-rail-item-inset) * (1 - var(--md3e-navigation-rail-expansion)))',
+  '--_nav-item-inset': `var(${navigationRailTokens.itemInset}, 20px)`,
   '--_nav-item-align': 'flex-start',
   '--_nav-item-height': `var(${navigationRailTokens.itemMinHeight}, 64px)`,
   '--_nav-item-top': `var(${navigationRailTokens.itemPaddingBlockStart}, 6px)`,
@@ -71,14 +70,8 @@ const root = {
     gap: `var(${navigationRailTokens.itemsGap}, 4px)`,
   },
   [`& > .${navigationRailClasses.items} > .${navigationItemClasses.root}` as const]: {
-    alignSelf: 'flex-start',
-    inlineSize: 'fit-content',
-    maxInlineSize: 'calc(100% - 2 * var(--_nav-rail-item-inset) * var(--md3e-navigation-rail-expansion))',
-    marginInline: 'calc(var(--_nav-rail-item-inset) * var(--md3e-navigation-rail-expansion))',
     transition: `min-block-size ${motion('spatial', 'default')}, color ${motion('effects')}`,
   },
-  [`&.${navigationRailClasses.indicatorFullWidth} > .${navigationRailClasses.items} > .${navigationItemClasses.root}` as const]:
-    { inlineSize: 'calc(100% - 2 * var(--_nav-rail-item-inset) * var(--md3e-navigation-rail-expansion))' },
   [`& > .${navigationRailClasses.header}` as const]: {
     '--_md3e-context-fab-elevation': `var(${navigationRailTokens.headerFabElevation}, none)`,
     '--_md3e-context-fab-hover-elevation': `var(${navigationRailTokens.headerFabHoverElevation}, ${elevationShadow(1)})`,
@@ -153,8 +146,7 @@ const root = {
   },
   [`&.${navigationRailClasses.collapsed}.${navigationRailClasses.hideWhenCollapsed}` as const]: { display: 'none' },
   [`&.${navigationRailClasses.baseline}` as const]: {
-    '--_nav-rail-item-inset': `var(${navigationRailTokens.itemInset}, 12px)`,
-    '--_nav-item-inset': 'var(--_nav-rail-item-inset)',
+    '--_nav-item-inset': `var(${navigationRailTokens.itemInset}, 12px)`,
     '--_nav-item-height': `var(${navigationRailTokens.itemMinHeight}, 56px)`,
     '--_nav-item-top': `var(${navigationRailTokens.itemPaddingBlockStart}, 0px)`,
     '--_nav-item-bottom': `var(${navigationRailTokens.itemPaddingBlockEnd}, 4px)`,

@@ -650,6 +650,29 @@
     ]
   },
   {
+    "id": "NR-002",
+    "component": "NavigationRail",
+    "description": "Expanded destinations accept pointer and touch input across the full row, independent of the indicator width and insets.",
+    "source": "https://m3.material.io/components/navigation-rail/accessibility",
+    "category": "accessibility",
+    "method": "Compare target and pill bounds, hit-test unused row space and both insets, then click and tap to check the current destination.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/navigation-rail/tests/navigation-rail.browser.spec.ts",
+        "title": "[NR-002] expanded rows accept clicks outside the content indicator"
+      },
+      {
+        "file": "packages/react-md3e/src/components/navigation-rail/tests/navigation-rail.browser.spec.ts",
+        "title": "[NR-002] full-width indicators leave both insets interactive"
+      },
+      {
+        "file": "packages/react-md3e/src/components/navigation-rail/tests/navigation-rail.browser.spec.ts",
+        "title": "[NR-002] modal destinations accept taps beyond the pill"
+      }
+    ]
+  },
+  {
     "id": "NB-001",
     "component": "NavigationBar",
     "description": "Inline overflow remains reachable through native scrolling, keyboard focus and pointer input from both logical edges, including at 200% text size.",

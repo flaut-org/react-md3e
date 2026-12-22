@@ -30,9 +30,7 @@ test('rail arrows and Home/End move focus without selecting, skip disabled items
   await expect(saved).toBeFocused();
 });
 
-test('collapsed/expanded rail geometry preserves selection, pill-sized expanded targets and unscaled icons', async ({
-  page,
-}) => {
+test('collapsed/expanded rail geometry preserves selection, full-row targets and unscaled icons', async ({ page }) => {
   await page.goto('/navigation');
 
   const root = page.getByTestId('expandable-rail');
@@ -61,8 +59,8 @@ test('collapsed/expanded rail geometry preserves selection, pill-sized expanded 
   const targetWidth = (await home.boundingBox())!.width;
   const indicatorWidth = (await home.locator('[data-md3-navigation-surface]').boundingBox())!.width;
 
-  expect(targetWidth).toBeCloseTo(indicatorWidth, 1);
-  expect(targetWidth).toBeLessThan(expandedWidth);
+  expect(targetWidth).toBeCloseTo(expandedWidth, 1);
+  expect(indicatorWidth).toBeLessThan(expandedWidth - 40);
   await expect(home).toHaveCSS('height', '56px');
   await expect(home.locator('[data-md3-navigation-surface]')).toHaveCSS('height', '56px');
   await expect(home.locator('[data-md3-navigation-inline-label]')).toHaveCSS('font-size', '14px');
@@ -168,51 +166,59 @@ for (const colorScheme of ['light', 'dark']) {
 }
 
 for (const story of ['expanded', 'modal', 'right-to-left']) {
-  test(`${story} content-sized targets ignore the unused row space`, async ({ page }) => {
-    await page.goto(`http://127.0.0.1:6106/iframe.html?id=components-navigationrail--${story}&viewMode=story`);
+  test.describe(story, () => {
+    test('[NR-002] expanded rows accept clicks outside the content indicator', async ({ page }) => {
+      await page.goto(`http://127.0.0.1:6106/iframe.html?id=components-navigationrail--${story}&viewMode=story`);
 
-    if (story === 'modal') {
-      await page.getByRole('button', { name: 'Open navigation rail', exact: true }).click();
-    } else if (story === 'right-to-left') {
-      await page.getByRole('button', { name: 'Toggle navigation', exact: true }).click();
-    }
+      if (story === 'modal') {
+        await page.getByRole('button', { name: 'Open navigation rail', exact: true }).click();
+        await expect(page.getByRole('dialog')).toHaveCSS('width', '220px');
+      } else if (story === 'right-to-left') {
+        await page.getByRole('button', { name: 'Toggle navigation', exact: true }).click();
+      }
 
-    const rail = page.getByRole('navigation');
-    const home = rail.getByRole('button', { name: 'Home', exact: true });
-    const explore = rail.getByRole('button', { name: 'Explore', exact: true });
-    const surface = explore.locator('[data-md3-navigation-surface]');
+      const rail = page.getByRole('navigation');
+      const home = rail.getByRole('button', { name: 'Home', exact: true });
+      const explore = rail.getByRole('button', { name: 'Explore', exact: true });
+      const surface = explore.locator('[data-md3-navigation-surface]');
 
-    await expect(rail).toHaveCSS('width', '220px');
+      await expect(rail).toHaveCSS('width', '220px');
 
-    const target = (await explore.boundingBox())!;
-    const pill = (await surface.boundingBox())!;
-    const bounds = (await rail.boundingBox())!;
+      const target = (await explore.boundingBox())!;
+      const pill = (await surface.boundingBox())!;
+      const bounds = (await rail.boundingBox())!;
 
-    expect(target.x).toBeCloseTo(pill.x, 1);
-    expect(target.width).toBeCloseTo(pill.width, 1);
-    expect(target.width).toBeLessThan(bounds.width - 40);
-    await explore.hover();
-    await expect.poll(() => surface.evaluate((node) => getComputedStyle(node, '::before').opacity)).toBe('0.08');
+      const rtl = story === 'right-to-left';
 
-    const x = story === 'right-to-left' ? bounds.x + 8 : bounds.x + bounds.width - 8;
-    const y = target.y + target.height / 2;
+      expect(target.x).toBeCloseTo(bounds.x, 1);
+      expect(target.width).toBeCloseTo(bounds.width, 1);
+      expect(pill.width).toBeLessThan(bounds.width - 40);
+      expect(rtl ? bounds.x + bounds.width - pill.x - pill.width : pill.x - bounds.x).toBeCloseTo(20, 1);
 
-    await page.mouse.move(x, y);
-    await expect.poll(() => surface.evaluate((node) => getComputedStyle(node, '::before').opacity)).toBe('0');
-    await page.mouse.click(x, y);
-    await expect(home).toHaveAttribute('aria-current', 'page');
-    await expect(explore).not.toHaveAttribute('aria-current');
+      const x = rtl ? bounds.x + 8 : bounds.x + bounds.width - 8;
+      const y = target.y + target.height / 2;
 
-    if (story === 'modal') {
-      await expect(page.getByRole('dialog')).toBeVisible();
-    }
+      expect(
+        await explore.evaluate((node, point) => node.contains(document.elementFromPoint(point.x, point.y)), { x, y }),
+      ).toBe(true);
+      await page.mouse.move(x, y);
+      await expect.poll(() => surface.evaluate((node) => getComputedStyle(node, '::before').opacity)).toBe('0.08');
+      await page.mouse.click(x, y);
+      await expect(home).not.toHaveAttribute('aria-current');
+      await expect(explore).toHaveAttribute('aria-current', 'page');
+      expect((await surface.boundingBox())!.width).toBeCloseTo(pill.width, 1);
 
-    await explore.click();
-    await expect(explore).toHaveAttribute('aria-current', 'page');
+      if (story === 'modal') {
+        await expect(page.getByRole('dialog')).toBeVisible();
+      }
+
+      await home.click();
+      await expect(home).toHaveAttribute('aria-current', 'page');
+    });
   });
 }
 
-test('full-width targets include the unused row space inside the indicator', async ({ page }) => {
+test('[NR-002] full-width indicators leave both insets interactive', async ({ page }) => {
   await page.goto(
     'http://127.0.0.1:6106/iframe.html?id=components-navigationrail--full-width-indicator&viewMode=story',
   );
@@ -223,16 +229,38 @@ test('full-width targets include the unused row space inside the indicator', asy
   const bounds = (await explore.boundingBox())!;
   const pill = (await surface.boundingBox())!;
 
-  expect(bounds.width).toBeCloseTo(180, 1);
-  expect(bounds.x).toBeCloseTo(pill.x, 1);
-  expect(bounds.width).toBeCloseTo(pill.width, 1);
-  await expect(explore).toHaveCSS('width', '180px');
-  await expect(surface).toHaveCSS('width', '180px');
+  expect(bounds.width).toBeCloseTo(220, 1);
+  expect(pill.x - bounds.x).toBeCloseTo(20, 1);
+  expect(pill.width).toBeCloseTo(180, 1);
 
-  await page.mouse.move(bounds.x + bounds.width - 8, bounds.y + bounds.height / 2);
+  const y = bounds.y + bounds.height / 2;
+
+  await page.mouse.move(bounds.x + 8, y);
   await expect.poll(() => surface.evaluate((node) => getComputedStyle(node, '::before').opacity)).toBe('0.08');
-  await page.mouse.click(bounds.x + bounds.width - 8, bounds.y + bounds.height / 2);
+  await page.mouse.click(bounds.x + bounds.width - 8, y);
   await expect(explore).toHaveAttribute('aria-current', 'page');
+});
+
+test.describe('touch', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 700 } });
+
+  test('[NR-002] modal destinations accept taps beyond the pill', async ({ page }) => {
+    await page.goto('/navigation');
+    await page.getByRole('button', { name: 'Open modal rail' }).tap();
+
+    const dialog = page.getByRole('dialog', { name: 'Modal rail destinations' });
+    const saved = dialog.getByRole('button', { name: 'Saved' });
+
+    await expect(dialog).toHaveCSS('width', '220px');
+
+    const rail = (await dialog.getByRole('navigation').boundingBox())!;
+    const pill = (await saved.locator('[data-md3-navigation-surface]').boundingBox())!;
+    const x = rail.x + rail.width - 28;
+
+    expect(x).toBeGreaterThan(pill.x + pill.width);
+    await page.touchscreen.tap(x, pill.y + pill.height / 2);
+    await expect(saved).toHaveAttribute('aria-current', 'page');
+  });
 });
 
 test('Storybook rail captures synchronized expansion frames for both motion schemes', async ({ page }, testInfo) => {
