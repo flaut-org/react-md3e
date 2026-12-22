@@ -156,7 +156,7 @@ MenuSubmenu tokens own the independent trigger/arrow skin, not a duplicate popup
 | `openStateLayerOpacity`    | `--md-comp-menu-submenu-open-state-layer-opacity`    | Open gradient opacity, a percentage value; 8%.                                                                                               |
 | `hoverStateLayerOpacity`   | `--md-comp-menu-submenu-hover-state-layer-opacity`   | Highlight/hover pseudo-layer opacity, number 0.08. Disabled suppresses it.                                                                   |
 | `pressedStateLayerOpacity` | `--md-comp-menu-submenu-pressed-state-layer-opacity` | Pressed pseudo-layer opacity, number 0.1; existing ripple-ink suppression retained.                                                          |
-| `focusRingColor`           | `--md-comp-menu-submenu-focus-ring-color`            | Focus outline color, secondary; Highlight in forced colors.                                                                                  |
+| `focusRingColor`           | `--md-comp-menu-submenu-focus-ring-color`            | Focus outline color. Defaults to secondary, or the row text color in vibrant and forced-color menus.                                         |
 | `focusRingWidth`           | `--md-comp-menu-submenu-focus-ring-width`            | Focus outline width, 3px.                                                                                                                    |
 | `focusRingOffset`          | `--md-comp-menu-submenu-focus-ring-offset`           | Focus outline inset, -3px.                                                                                                                   |
 

@@ -1,7 +1,7 @@
 import { css } from '@linaria/core';
 import { color, motion, typography } from '../../../styles/theme-tokens';
 import type { StyleObject } from '../../../styles/style-object.types';
-import { menuItemRoots } from '../../menu-item-content/menu-item-selectors';
+import { menuItemFocus, menuItemRoots } from '../../menu-item-content/menu-item-selectors';
 import { menuCheckboxItemClasses as classes } from './menu-checkbox-item.classes';
 import { menuCheckboxItemTokens as tokens } from './menu-checkbox-item.tokens';
 
@@ -74,6 +74,7 @@ const itemStyles = {
     '--_list-icon': `var(${tokens.checkedIconColor}, var(${tokens.iconColor}, var(--_menu-on-selected)))`,
     '--_list-supporting': `var(${tokens.checkedSupportingTextColor}, var(${tokens.supportingTextColor}, var(--_menu-on-selected)))`,
     '--_menu-item-trailing': `var(${tokens.checkedTrailingColor}, var(${tokens.trailingColor}, var(--_menu-on-selected)))`,
+    '--_menu-focus-color': 'currentColor',
     '--_menu-item-highlight-background': `var(${tokens.checkedContainerColor}, var(${tokens.containerColor}, Highlight))`,
     'backgroundColor': `var(${tokens.checkedContainerColor}, var(${tokens.containerColor}, var(--_menu-selected)))`,
     'borderRadius': `var(${tokens.checkedContainerShape}, var(${tokens.containerShape}, var(--md-sys-shape-corner-medium, 12px)))`,
@@ -95,8 +96,8 @@ const itemStyles = {
   '&:active:not(:has([data-md3-ripple-ink])):not([data-disabled])::before': {
     opacity: `var(${tokens.pressedStateLayerOpacity}, 0.1)`,
   },
-  '&:focus-visible, &[data-focus-visible]': {
-    outline: `var(${tokens.focusRingWidth}, 3px) solid var(${tokens.focusRingColor}, ${color('secondary')})`,
+  [menuItemFocus]: {
+    outline: `var(${tokens.focusRingWidth}, 3px) solid var(${tokens.focusRingColor}, var(--_menu-focus-color, ${color('secondary')}))`,
     outlineOffset: `var(${tokens.focusRingOffset}, -3px)`,
   },
   [`&.${classes.disabled}` as const]: {
@@ -131,7 +132,7 @@ const itemStyles = {
         'backgroundColor': 'var(--_menu-item-highlight-background)',
       },
     },
-    '&:focus-visible, &[data-focus-visible]': { outlineColor: `var(${tokens.focusRingColor}, Highlight)` },
+    [menuItemFocus]: { outlineColor: `var(${tokens.focusRingColor}, currentColor)` },
     [`&.${classes.disabled}` as const]: {
       '--_list-label': `var(${tokens.disabledLabelColor}, var(${tokens.labelColor}, GrayText))`,
       '--_list-icon': `var(${tokens.disabledIconColor}, var(${tokens.iconColor}, GrayText))`,

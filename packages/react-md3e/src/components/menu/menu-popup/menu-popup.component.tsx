@@ -1,6 +1,6 @@
 'use client';
 
-import { createElement } from 'react';
+import { createElement, useState } from 'react';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
 import { slotRender } from '../../../internal/slots/render-slot-element';
 import { usePortalContainer } from '../../../internal/hooks/use-portal-container.hook';
@@ -54,6 +54,7 @@ export function MenuPopup({
   const Surface = slots?.list ?? slots?.paper;
   const combinedSurfaceProps = mergeSlotProps<'div'>(slotProps?.paper ?? {}, slotProps?.list);
   const surfaceRef = mergeSlotRefs(slotProps?.paper?.ref, slotProps?.list?.ref);
+  const [keyboardNavigation, setKeyboardNavigation] = useState(false);
   const resolvedDirection =
     combinedSurfaceProps.dir ?? slotProps?.positioner?.dir ?? slotProps?.root?.dir ?? direction ?? inheritedDirection;
   const presentationClasses = [
@@ -71,6 +72,9 @@ export function MenuPopup({
   );
   const surfaceProps = mergeSlotProps<'div'>(
     {
+      onKeyDownCapture: () => setKeyboardNavigation(true),
+      onPointerDownCapture: () => setKeyboardNavigation(false),
+      onPointerMoveCapture: () => setKeyboardNavigation(false),
       className: [
         Surface ? menuSurface : undefined,
         menuPopup,
@@ -136,6 +140,7 @@ export function MenuPopup({
               tabIndex={-1}
               aria-labelledby={surfaceProps['aria-labelledby'] ?? (surfaceProps['aria-label'] ? undefined : labelledBy)}
               data-md3-menu=""
+              data-md3-menu-keyboard={keyboardNavigation ? '' : undefined}
               data-nested={nested}
               data-md3-menu-surface=""
               data-variant={variant}

@@ -197,6 +197,10 @@ velocity-preserving physical springs and pixel-perfect video reproduction are no
 
 ## Interaction and accessibility
 
+Keyboard navigation shows a focus ring even after pointer selection. The ring uses the row text
+color on checked, selected, and vibrant items so it contrasts with the fill. Other rows use secondary.
+Each row's `focusRingColor` token overrides the default.
+
 Base UI Menu handles focus, typeahead, dismissal, pointer and touch input, and submenu safe areas.
 Enter/Space and Up/Down open the menu. Up/Down move focus, Home/End visit endpoints and text keys
 perform typeahead. Disabled commands can receive focus but cannot activate, following official
@@ -353,9 +357,9 @@ Export: `menuItemTokens`.
 | `iconSize`                    | `--md-comp-menu-item-icon-size`                      | Leading wrapper width/height/font-size, 20px. Consumer SVG/image content keeps existing fill/fit behavior.                                                        |
 | `hoverStateLayerOpacity`      | `--md-comp-menu-item-hover-state-layer-opacity`      | Highlight/hover and pressed layers, 0.08 / 0.1. Native disabled actions suppress these layers.                                                                    |
 | `pressedStateLayerOpacity`    | `--md-comp-menu-item-pressed-state-layer-opacity`    | Highlight/hover and pressed layers, 0.08 / 0.1. Native disabled actions suppress these layers.                                                                    |
-| `focusRingColor`              | `--md-comp-menu-item-focus-ring-color`               | Keyboard focus outline, secondary / 3px / -3px.                                                                                                                   |
-| `focusRingWidth`              | `--md-comp-menu-item-focus-ring-width`               | Keyboard focus outline, secondary / 3px / -3px.                                                                                                                   |
-| `focusRingOffset`             | `--md-comp-menu-item-focus-ring-offset`              | Keyboard focus outline, secondary / 3px / -3px.                                                                                                                   |
+| `focusRingColor`              | `--md-comp-menu-item-focus-ring-color`               | Keyboard outline: 3px wide, inset 3px. Defaults to secondary, or the row text color for selected, checked, vibrant, and forced-color rows.                        |
+| `focusRingWidth`              | `--md-comp-menu-item-focus-ring-width`               | Keyboard outline: 3px wide, inset 3px. Defaults to secondary, or the row text color for selected, checked, vibrant, and forced-color rows.                        |
+| `focusRingOffset`             | `--md-comp-menu-item-focus-ring-offset`              | Keyboard outline: 3px wide, inset 3px. Defaults to secondary, or the row text color for selected, checked, vibrant, and forced-color rows.                        |
 
 ### MenuCheckboxItem
 
@@ -414,9 +418,9 @@ Export: `menuCheckboxItemTokens`.
 | `iconSize`                    | `--md-comp-menu-checkbox-item-icon-size`                      | Leading wrapper width/height/font-size, 20px; consumer SVG/image fit behavior is retained. The private checked mark retains its intrinsic 20px geometry.                 |
 | `hoverStateLayerOpacity`      | `--md-comp-menu-checkbox-item-hover-state-layer-opacity`      | Highlight/hover and pressed layers, 0.08 / 0.1; disabled suppresses both.                                                                                                |
 | `pressedStateLayerOpacity`    | `--md-comp-menu-checkbox-item-pressed-state-layer-opacity`    | Highlight/hover and pressed layers, 0.08 / 0.1; disabled suppresses both.                                                                                                |
-| `focusRingColor`              | `--md-comp-menu-checkbox-item-focus-ring-color`               | Focus outline, secondary / 3px / -3px.                                                                                                                                   |
-| `focusRingWidth`              | `--md-comp-menu-checkbox-item-focus-ring-width`               | Focus outline, secondary / 3px / -3px.                                                                                                                                   |
-| `focusRingOffset`             | `--md-comp-menu-checkbox-item-focus-ring-offset`              | Focus outline, secondary / 3px / -3px.                                                                                                                                   |
+| `focusRingColor`              | `--md-comp-menu-checkbox-item-focus-ring-color`               | Keyboard outline: 3px wide, inset 3px. Defaults to secondary, or the row text color for selected, checked, vibrant, and forced-color rows.                               |
+| `focusRingWidth`              | `--md-comp-menu-checkbox-item-focus-ring-width`               | Keyboard outline: 3px wide, inset 3px. Defaults to secondary, or the row text color for selected, checked, vibrant, and forced-color rows.                               |
+| `focusRingOffset`             | `--md-comp-menu-checkbox-item-focus-ring-offset`              | Keyboard outline: 3px wide, inset 3px. Defaults to secondary, or the row text color for selected, checked, vibrant, and forced-color rows.                               |
 
 ### MenuRadioItem
 
@@ -475,9 +479,9 @@ Export: `menuRadioItemTokens`.
 | `iconSize`                    | `--md-comp-menu-radio-item-icon-size`                      | Leading wrapper width/height/font-size, 20px; consumer SVG/image fit behavior is retained. The private checked mark retains its intrinsic 20px geometry.                 |
 | `hoverStateLayerOpacity`      | `--md-comp-menu-radio-item-hover-state-layer-opacity`      | Highlight/hover and pressed layers, 0.08 / 0.1; disabled suppresses both.                                                                                                |
 | `pressedStateLayerOpacity`    | `--md-comp-menu-radio-item-pressed-state-layer-opacity`    | Highlight/hover and pressed layers, 0.08 / 0.1; disabled suppresses both.                                                                                                |
-| `focusRingColor`              | `--md-comp-menu-radio-item-focus-ring-color`               | Focus outline, secondary / 3px / -3px.                                                                                                                                   |
-| `focusRingWidth`              | `--md-comp-menu-radio-item-focus-ring-width`               | Focus outline, secondary / 3px / -3px.                                                                                                                                   |
-| `focusRingOffset`             | `--md-comp-menu-radio-item-focus-ring-offset`              | Focus outline, secondary / 3px / -3px.                                                                                                                                   |
+| `focusRingColor`              | `--md-comp-menu-radio-item-focus-ring-color`               | Keyboard outline: 3px wide, inset 3px. Defaults to secondary, or the row text color for selected, checked, vibrant, and forced-color rows.                               |
+| `focusRingWidth`              | `--md-comp-menu-radio-item-focus-ring-width`               | Keyboard outline: 3px wide, inset 3px. Defaults to secondary, or the row text color for selected, checked, vibrant, and forced-color rows.                               |
+| `focusRingOffset`             | `--md-comp-menu-radio-item-focus-ring-offset`              | Keyboard outline: 3px wide, inset 3px. Defaults to secondary, or the row text color for selected, checked, vibrant, and forced-color rows.                               |
 
 ### MenuRadioGroup
 
@@ -583,7 +587,7 @@ Export: `menuSubmenuTokens`.
 | `openStateLayerOpacity`    | `--md-comp-menu-submenu-open-state-layer-opacity`    | Open gradient opacity, a percentage value; 8%.                                                                                               |
 | `hoverStateLayerOpacity`   | `--md-comp-menu-submenu-hover-state-layer-opacity`   | Highlight/hover pseudo-layer opacity, number 0.08. Disabled suppresses it.                                                                   |
 | `pressedStateLayerOpacity` | `--md-comp-menu-submenu-pressed-state-layer-opacity` | Pressed pseudo-layer opacity, number 0.1; existing ripple-ink suppression retained.                                                          |
-| `focusRingColor`           | `--md-comp-menu-submenu-focus-ring-color`            | Focus outline color, secondary; Highlight in forced colors.                                                                                  |
+| `focusRingColor`           | `--md-comp-menu-submenu-focus-ring-color`            | Focus outline color. Defaults to secondary, or the row text color in vibrant and forced-color menus.                                         |
 | `focusRingWidth`           | `--md-comp-menu-submenu-focus-ring-width`            | Focus outline width, 3px.                                                                                                                    |
 | `focusRingOffset`          | `--md-comp-menu-submenu-focus-ring-offset`           | Focus outline inset, -3px.                                                                                                                   |
 
