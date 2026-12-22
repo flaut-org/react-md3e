@@ -191,7 +191,43 @@ jobs:
         with:
           name: package-build
       - run: npm run test:unit
+        if: inputs.ref
+      - run: npm run test:coverage
+        if: ${{ !inputs.ref }}
       - run: npm run test:release
+      - uses: actions/upload-artifact@v7
+        if: ${{ !inputs.ref }}
+        with:
+          name: unit-coverage
+          path: coverage/lcov.info
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+
+  codecov:
+    name: Upload unit coverage to Codecov
+    if: github.repository == 'flaut-org/react-md3e' && !inputs.ref
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/download-artifact@v7
+        with:
+          name: unit-coverage
+          path: coverage
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
+          files: coverage/lcov.info
+          disable_search: true
+          fail_ci_if_error: true
 
   build-apps:
     name: Build ${{ matrix.target }}

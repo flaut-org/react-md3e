@@ -10,6 +10,7 @@
 
 ![GitHub License](https://img.shields.io/github/license/flaut-org/react-md3e?style=for-the-badge&color=%232196f3)
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/flaut-org/react-md3e/ci.yml?style=for-the-badge)
+[![Codecov](https://img.shields.io/codecov/c/github/flaut-org/react-md3e?style=for-the-badge)](https://app.codecov.io/gh/flaut-org/react-md3e)
 
 </div>
 

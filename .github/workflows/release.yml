@@ -52,6 +52,8 @@ jobs:
     needs: plan
     permissions:
       contents: read
+      # The reusable workflow cannot request more permissions for Codecov than its caller grants.
+      id-token: write
     uses: ./.github/workflows/ci.yml
     with:
       ref: ${{ needs.plan.outputs.verify-sha }}

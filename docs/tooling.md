@@ -108,7 +108,8 @@ See the [PR #170 investigation](testing/pr-170-ci.md).
    not native modules from the host runner. The image includes browsers, FFmpeg, and system libraries.
 3. **TypeScript**, **Lint**, **Prettier**, **Customization reference**, **Package validation**, and
    **UI contract** run in parallel against the package build. One failure does not cancel the other checks.
-4. **Unit tests** runs `npm run test:unit` and `npm run test:release` after validation.
+4. **Unit tests** runs `npm run test:coverage` and `npm run test:release` after validation.
+   Release verification runs `npm run test:unit` instead of collecting coverage again.
    HTTP tests need a production Next.js build and run later. Locally, `npm test` runs unit and HTTP tests.
 5. The build matrix runs `build:fixture`, `build:fixture:webpack`, `build:webpack-subpaths`,
    `build:vite-fixture`, `build:storybook`, and `build:docs` in parallel. Next.js archives include hidden output and links
@@ -136,6 +137,21 @@ Each runner still pulls the image independently. See [Playwright containers](htt
 [Extended UI quality](../.github/workflows/ui-quality-extended.yml) runs manually, weekly, and on selected
 PR events with the `ui-extended` label. It checks Chromium, Firefox, WebKit, reduced motion, Chromium touch
 input, and isolated mutations.
+
+### Unit test coverage
+
+Run `npm run build`, then `npm run test:coverage`. [Monocart](../mcr.config.mjs) runs the same tests as
+`npm run test:unit` and writes `coverage/lcov.info`. Source maps link the built package and temporary
+Vite bundles to the original TypeScript files. The coverage command rebuilds the theme generator with a source map.
+
+The report includes untested files in [the package source](../packages/react-md3e/src/). It excludes tests,
+type declarations, re-export indexes, generated files, and extracted styles. HTTP and browser tests run separately.
+
+For initial setup, grant the [Codecov GitHub App](https://github.com/apps/codecov) access to `flaut-org/react-md3e`.
+A separate CI job uploads the report to [Codecov](https://app.codecov.io/gh/flaut-org/react-md3e)
+on pushes to `main`, pull requests, and manual runs. The job uses GitHub OIDC instead of a stored token.
+Codecov accepts tokenless uploads for pull requests from public forks.
+[Project and patch coverage](../codecov.yml) are informational and do not block the `check` job.
 
 ### Reproduce a browser shard
 

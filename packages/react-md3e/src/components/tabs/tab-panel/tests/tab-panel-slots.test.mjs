@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -35,6 +35,8 @@ const runtime = await build({
   ],
   build: {
     ssr: fileURLToPath(new URL('./tab-panel-slots.runtime.ts', import.meta.url)),
+    outDir: realpathSync(temporaryDirectory),
+    sourcemap: 'inline',
     write: false,
     minify: false,
     rollupOptions: { external: [/^react(?:-dom)?(?:\/.*)?$/, /^@base-ui\/react(?:\/.*)?$/] },

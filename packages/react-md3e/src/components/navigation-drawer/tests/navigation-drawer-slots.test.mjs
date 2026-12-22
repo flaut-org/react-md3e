@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -41,6 +41,8 @@ const runtime = await build({
   ],
   build: {
     ssr: fileURLToPath(new URL('./navigation-drawer-slots.runtime.ts', import.meta.url)),
+    outDir: realpathSync(temporaryDirectory),
+    sourcemap: 'inline',
     write: false,
     minify: false,
     rollupOptions: { external: [/^react(?:-dom)?(?:\/.*)?$/, /^@base-ui\/react(?:\/.*)?$/] },
