@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { shapePaths } from '../../tokens/shape-paths.generated';
 import { createShapePolygon } from '../../styles/shape-morph';
 import { color } from '../../styles/theme-tokens';
@@ -20,6 +21,7 @@ const frames = Object.fromEntries(
   ]),
 ) as Record<`${number}%`, { clipPath: string; transform: string }>;
 const root = {
+  ...nativeHidden,
   'display': 'inline-grid',
   'placeItems': 'center',
   'inlineSize': `var(${loadingIndicatorTokens.size}, var(--md-loading-indicator-size, 48px))`,

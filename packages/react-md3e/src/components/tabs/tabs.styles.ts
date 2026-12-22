@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { componentValue } from '../../styles/component-value';
 import { color, motion, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
@@ -38,6 +39,7 @@ export const tabsRoot = css`
 `;
 
 const listStyles = {
+  ...nativeHidden,
   'position': 'relative',
   'display': 'flex',
   'alignItems': 'stretch',
@@ -75,6 +77,7 @@ export const tabList = css`
 
 const tabTypography = typography('titleSmall');
 const tabStyles = {
+  ...nativeHidden,
   'fontFamily': `var(${tabTokens.labelFontFamily}, ${tabTypography.fontFamily})`,
   'fontSize': `var(${tabTokens.labelFontSize}, ${tabTypography.fontSize})`,
   'lineHeight': `var(${tabTokens.labelLineHeight}, ${tabTypography.lineHeight})`,

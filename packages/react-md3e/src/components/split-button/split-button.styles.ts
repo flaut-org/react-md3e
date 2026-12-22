@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { componentValue } from '../../styles/component-value';
 import { motion } from '../../styles/theme-tokens';
 import { createMotion } from '../../theme/create-motion';
@@ -43,7 +44,7 @@ const rootStyles = {
   'verticalAlign': 'middle',
   'maxInlineSize': '100%',
   'gap': componentValue([splitButtonTokens.gap], '2px'),
-  '&[hidden]': { display: 'none' },
+  ...nativeHidden,
   '&:dir(rtl)': { '--_split-icon-direction': '-1', '--_split-expanded-angle': '-180deg' },
   [`&.${splitButtonClasses.fullWidth}` as const]: { display: 'flex', inlineSize: '100%' },
   [`&.${splitButtonClasses.sizeExtraSmall}` as const]: {

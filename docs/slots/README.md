@@ -14,6 +14,17 @@ The [Accordion](accordion.md) and [Timeline](timeline.md) families also accept n
 In both families, `slotProps.root` takes precedence for ordinary attributes. Accordion combines the two refs.
 For Timeline, use one ref. A ref in `slotProps.root` replaces the top-level ref.
 
+## Hide a native element
+
+Pass `hidden: true` to the slot that owns the element. For example, `slotProps.root.hidden` hides a
+[TextField](text-field.md) and its label. `slotProps.htmlInput.hidden` hides only the input or textarea.
+The element stays mounted, but neither it nor its descendants take up space or receive focus.
+Pass `false` or remove the attribute to restore the component's layout.
+
+You don't need a theme provider, extra class, or token. An explicit `display` override can make a
+hidden element visible. The browser handles the separate `hidden="until-found"` state where supported.
+Use the component's visibility API for popups. Hiding a trigger does not close a popup in a separate portal.
+
 ## Replacement components
 
 A replacement must forward the default element's native props, children, and ref to a compatible DOM node.

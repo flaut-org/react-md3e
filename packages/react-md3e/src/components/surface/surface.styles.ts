@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { color, typography } from '../../styles/theme-tokens';
 import { surfaceColorStyles } from '../../styles/surface-colors';
 import { elevationShadow, shadowColors } from '../../styles/elevation';
@@ -40,7 +41,7 @@ const rootStyles = {
   'color': `var(${surfaceTokens.color}, var(--_surface-color))`,
   'boxShadow': `var(${surfaceTokens.elevation0Shadow}, var(${surfaceTokens.boxShadow}, none))`,
   ...colors,
-  '&[hidden]:not([hidden="until-found"])': { display: 'none' },
+  ...nativeHidden,
   [`&.${surfaceClasses.shapeNone}` as const]: { '--_surface-radius': '0px' },
   [`&.${surfaceClasses.shapeExtraSmall}` as const]: {
     '--_surface-radius': 'var(--md-sys-shape-corner-extra-small, 4px)',

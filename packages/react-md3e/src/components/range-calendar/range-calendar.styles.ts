@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { calendarClasses } from '../calendar/calendar.classes';
 import { calendarTokens } from '../calendar/calendar.tokens';
 import { calendarDayTokens } from '../calendar/calendar-day/calendar-day.tokens';
@@ -9,6 +10,7 @@ import type { StyleObject } from '../../styles/style-object.types';
 const headerControlSize = `var(${rangeCalendarTokens.headerControlSize}, var(${calendarDayTokens.targetSize}, var(${calendarTokens.cellSize}, var(--_calendar-target-size, 48px))))`;
 
 const rootStyles = {
+  ...nativeHidden,
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'flex-start',

@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { color, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { avatarClasses } from './avatar.classes';
@@ -21,6 +22,7 @@ const rootStyles = {
   'whiteSpace': 'nowrap',
   'position': 'relative',
   'display': 'inline-flex',
+  ...nativeHidden,
   'alignItems': 'center',
   'justifyContent': 'center',
   'boxSizing': 'border-box',

@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { componentValue } from '../../styles/component-value';
 import type { StyleObject } from '../../styles/style-object.types';
 
@@ -58,7 +59,7 @@ const buttonRootStyles = {
   '--_elevation': buttonValue([buttonTokens.elevation], 'none'),
   'position': 'relative',
   'display': 'inline-flex',
-  '&[hidden]:not([hidden="until-found"])': { display: 'none' },
+  ...nativeHidden,
   'alignItems': 'center',
   'justifyContent': 'center',
   'boxSizing': 'border-box',

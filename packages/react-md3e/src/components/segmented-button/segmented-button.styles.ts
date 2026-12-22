@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { color, motion, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { buttonSegmentClasses } from './button-segment/button-segment.classes';
@@ -7,6 +8,7 @@ import { segmentedButtonClasses } from './segmented-button.classes';
 import { segmentedButtonTokens } from './segmented-button.tokens';
 
 const rootStyles = {
+  ...nativeHidden,
   'display': 'inline-grid',
   'gridAutoFlow': 'column',
   'gridAutoColumns': `minmax(var(${segmentedButtonTokens.segmentMinInlineSize}, 48px), 1fr)`,
@@ -42,6 +44,7 @@ export const segmentedButtonRoot = css`
 const labelTypography = typography('labelLarge');
 
 const segmentStyles = {
+  ...nativeHidden,
   'fontFamily': `var(${buttonSegmentTokens.labelFontFamily}, ${labelTypography.fontFamily})`,
   'fontSize': `var(${buttonSegmentTokens.labelFontSize}, ${labelTypography.fontSize})`,
   'lineHeight': `var(${buttonSegmentTokens.labelLineHeight}, ${labelTypography.lineHeight})`,

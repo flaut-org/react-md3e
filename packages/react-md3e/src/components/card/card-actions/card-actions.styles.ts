@@ -1,9 +1,11 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../../styles/native-hidden';
 import type { StyleObject } from '../../../styles/style-object.types';
 import { cardActionsClasses } from './card-actions.classes';
 import { cardActionsTokens } from './card-actions.tokens';
 
 const actionsStyles = {
+  ...nativeHidden,
   display: 'flex',
   alignItems: `var(${cardActionsTokens.alignItems}, center)`,
   justifyContent: `var(${cardActionsTokens.justifyContent}, flex-end)`,

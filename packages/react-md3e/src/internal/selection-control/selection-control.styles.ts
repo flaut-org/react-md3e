@@ -1,8 +1,10 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { motion, color } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 
 const styles = {
+  ...nativeHidden,
   '--_control-state': `var(--_selection-control-state-color, ${color('onSurface')})`,
   'position': 'relative',
   'display': 'inline-flex',

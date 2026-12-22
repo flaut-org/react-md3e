@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { rippleSurface } from '../../internal/ripple/ripple.styles';
 import { componentValue } from '../../styles/component-value';
 import { color, motion, typography } from '../../styles/theme-tokens';
@@ -242,6 +243,7 @@ export const chipTrailing = css`
 `;
 
 const rootStyles = {
+  ...nativeHidden,
   ...shadowColors,
   'fontFamily': `var(${chipTokens.labelFontFamily}, ${labelTypography.fontFamily})`,
   'fontSize': `var(${chipTokens.labelFontSize}, ${labelTypography.fontSize})`,
@@ -518,6 +520,7 @@ export const chipRoot = css`
 `;
 
 const setStyles = {
+  ...nativeHidden,
   'display': 'flex',
   'alignItems': 'center',
   'flexWrap': 'wrap',

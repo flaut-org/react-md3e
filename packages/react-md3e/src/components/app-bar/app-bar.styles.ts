@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { motion, color, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { searchClasses } from '../search/search.classes';
@@ -102,6 +103,7 @@ function expandedType(
 }
 
 const rootStyles = {
+  ...nativeHidden,
   ...positionedStyles,
   '@property --md3e-app-bar-surface-progress': { syntax: '"<number>"', inherits: 'false', initialValue: 0 },
   '--md3e-app-bar-surface-progress': '0',

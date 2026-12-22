@@ -1,4 +1,5 @@
 import { css } from '@linaria/core';
+import { nativeHidden } from '../../styles/native-hidden';
 import { color, motionDuration, motionEasing } from '../../styles/theme-tokens';
 import { surfaceColorStyles } from '../../styles/surface-colors';
 import { shapePaths } from '../../tokens/shape-paths.generated';
@@ -45,6 +46,7 @@ const colors = Object.fromEntries(
   }),
 ) as Record<`&.${ColorClass}`, { backgroundColor: string; color: string }>;
 const rootStyles = {
+  ...nativeHidden,
   ...colors,
   ...masks,
   'display': 'inline-grid',
