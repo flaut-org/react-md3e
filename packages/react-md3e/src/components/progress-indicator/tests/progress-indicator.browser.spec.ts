@@ -38,6 +38,31 @@ test('flat/wavy linear and circular indicators expose real values and their MD3 
   }
 });
 
+test('[IND-001] percentage circular progress keeps its full diameter in rectangular parents', async ({ page }) => {
+  await page.goto('/indicators');
+
+  const frame = page.getByRole('progressbar', { name: 'Responsive progress' });
+
+  for (const height of [120, 300, 240]) {
+    const dimensions = await frame.evaluate((node, pixels) => {
+      const parent = node.parentElement!;
+
+      parent.style.height = `${pixels}px`;
+      parent.style.display = pixels === 240 ? 'flex' : 'block';
+
+      const { width, height: blockSize } = node.getBoundingClientRect();
+      const svg = node.querySelector('svg')!;
+      const scale = svg.getScreenCTM()!;
+
+      return { width, blockSize, diameter: Math.hypot(scale.a, scale.b) * svg.viewBox.baseVal.width };
+    }, height);
+
+    expect(dimensions.width).toBeCloseTo(150, 0);
+    expect(dimensions.blockSize).toBeCloseTo(150, 0);
+    expect(dimensions.diameter).toBeCloseTo(150, 0);
+  }
+});
+
 test('controlled values update visible dash ranges and completion without generated rules', async ({ page }) => {
   await page.goto('/indicators');
 

@@ -115,6 +115,8 @@ theme. Use `progressIndicatorTokens.activeColor`, `trackColor`, `size`, and `sto
 override the defaults. The older `--md-progress-active-color`, `--md-progress-track-color`, and
 `--md-progress-size` properties remain fallbacks. The legacy size property applies only to
 circular indicators. The `size` prop and `slotProps.root.style` override CSS sizing.
+For a circular indicator, `size="50%"` in a 300px wide parent gives a 150px diameter
+even if the parent is shorter than 150px.
 Value changes transition linear widths and circular dash ranges through the theme's fast effects curve.
 
 Linear waves use precompiled tiled SVG masks moved by native CSS. Circular waves are sampled

@@ -2836,6 +2836,25 @@
     ]
   },
   {
+    "id": "IND-001",
+    "component": "LoadingIndicator, ProgressIndicator",
+    "description": "Circular indicators resolve a percentage diameter against the parent width. A height change alone does not distort the frame or scale down the artwork.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/131",
+    "category": "layout",
+    "method": "Compare the root bounds, loading carrier position and SVG scale in rectangular and square parents, including a stretching flex row.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/loading-indicator/tests/loading-indicator.browser.spec.ts",
+        "title": "[IND-001] percentage loading frames keep the carrier centered in rectangular parents"
+      },
+      {
+        "file": "packages/react-md3e/src/components/progress-indicator/tests/progress-indicator.browser.spec.ts",
+        "title": "[IND-001] percentage circular progress keeps its full diameter in rectangular parents"
+      }
+    ]
+  },
+  {
     "id": "PI-005",
     "component": "ProgressIndicator",
     "description": "Wavy linear active segments paint as waves, not filled rectangles, and leave transparent gaps before the flat track, including in WebKit.",

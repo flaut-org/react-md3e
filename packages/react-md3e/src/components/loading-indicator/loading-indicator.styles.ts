@@ -23,7 +23,7 @@ const root = {
   'display': 'inline-grid',
   'placeItems': 'center',
   'inlineSize': `var(${loadingIndicatorTokens.size}, var(--md-loading-indicator-size, 48px))`,
-  'blockSize': `var(${loadingIndicatorTokens.size}, var(--md-loading-indicator-size, 48px))`,
+  'blockSize': 'max-content',
   'aspectRatio': '1',
   'boxSizing': 'border-box',
   'flexShrink': 0,

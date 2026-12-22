@@ -77,7 +77,11 @@ export function ProgressIndicator({
       ]
         .filter(Boolean)
         .join(' '),
-      style: { ...variables, inlineSize: size, ...(type === 'circular' ? { blockSize: size } : {}) },
+      style: {
+        ...variables,
+        inlineSize: size,
+        blockSize: type === 'circular' && typeof size === 'number' ? size : undefined,
+      },
     },
     resolveSlotProps(slotProps?.root, ownerState),
   );

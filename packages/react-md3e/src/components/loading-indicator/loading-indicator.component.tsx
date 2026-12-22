@@ -46,7 +46,7 @@ export function LoadingIndicator({
         colorClasses[color],
         state.indeterminate ? loadingIndicatorClasses.indeterminate : loadingIndicatorClasses.determinate,
       ].join(' '),
-      style: { ...variables, inlineSize: size, blockSize: size },
+      style: { ...variables, inlineSize: size, blockSize: typeof size === 'number' ? size : undefined },
     },
     resolveSlotProps(slotProps?.root, ownerState),
   );

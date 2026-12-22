@@ -30,11 +30,11 @@ const root = {
   },
   [`&.${progressIndicatorClasses.circular}` as const]: {
     inlineSize: `var(${progressIndicatorTokens.size}, var(--md-progress-size, 40px))`,
-    blockSize: `var(${progressIndicatorTokens.size}, var(--md-progress-size, 40px))`,
+    blockSize: 'max-content',
+    aspectRatio: '1',
   },
   [`&.${progressIndicatorClasses.circular}.${progressIndicatorClasses.wavy}` as const]: {
     inlineSize: `var(${progressIndicatorTokens.size}, var(--md-progress-size, 48px))`,
-    blockSize: `var(${progressIndicatorTokens.size}, var(--md-progress-size, 48px))`,
   },
   [`& .${progressIndicatorClasses.track}` as const]: {
     stroke: 'var(--_progress-track-color)',
