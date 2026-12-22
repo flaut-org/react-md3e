@@ -80,10 +80,11 @@ Custom container and control components must forward refs and native props. Set 
 `InputLabelProps`, and `inputProps` map to `slotProps.input`, `slotProps.inputLabel`, and
 `slotProps.htmlInput`, respectively.
 
-Resting labels use a CSS grid area that truncates before trailing adornments, including
-multiple icon buttons, narrow RTL layouts and larger typography. This uses native layout without
-measuring text or inserting styles at runtime. The existing 36px floating-label shift for a 24px
-leading icon plus its 12px gap remains animated.
+Resting labels align with the input after a prefix such as `https://` and truncate before trailing
+actions. Long prefixes can wrap to leave room for the input. The filled label stays aligned with
+the input when it floats. The outlined label moves to the notch. Browsers with CSS anchor sizing
+animate the horizontal shift using the prefix width and the gap (36px for a 24px icon and the
+default 12px gap). No JavaScript measures the text.
 
 The label has an explicit htmlFor/input id link and aria-labelledby reference; helper text IDs are
 also connected in server HTML. Explicit input aria-label/aria-labelledby is respected. The label
