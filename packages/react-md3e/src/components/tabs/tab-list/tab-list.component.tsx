@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@base-ui/react/direction-provider';
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { mergeSlotRefs } from '../../../internal/slots/merge-slot-refs';
@@ -17,6 +18,9 @@ export function TabList({
   slots,
   slotProps,
 }: TabListProps) {
+  // Mirroring moves tabs without triggering Base UI's resize observer. Subscribe so the indicator remeasures.
+  useDirection();
+
   const ownerState: TabListOwnerState = {
     children,
     scrollable,

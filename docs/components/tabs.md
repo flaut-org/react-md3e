@@ -89,8 +89,8 @@ border. Its outer edges align with the tab; a selected tab reserves its indicato
 below the frame (4px primary, 3px secondary). A single 500ms ease pulse thickens the border to 6px
 and settles back to 3px without moving content. This recording-calibrated focus pulse is independent
 of theme indicator springs and is disabled for reduced motion. Forced colors use Highlight for the
-frame and preserve selection and disabled text. RTL uses
-logical spacing and inherited/explicit HTML direction for Base UI's arrows and local scrolling.
+frame and preserve selection and disabled text. Arrow navigation and local scrolling follow
+changes to the inherited HTML `dir`. Set `slotProps.root.dir` on Tabs to override that direction.
 
 ## Focus frame verification
 
