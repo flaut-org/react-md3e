@@ -3,6 +3,10 @@ import type { Menu as BaseMenu } from '@base-ui/react/menu';
 import type { MenuCloseReason, MenuItemBaseProps, MenuProps } from './menu.types';
 
 function closeReason(reason: string, event: Event): MenuCloseReason {
+  if ('key' in event && event.key === 'Tab') {
+    return 'tabKeyDown';
+  }
+
   switch (reason) {
     case 'escape-key':
       return 'escapeKeyDown';
@@ -14,31 +18,33 @@ function closeReason(reason: string, event: Event): MenuCloseReason {
       return 'focusOut';
     case 'item-press':
       return 'itemClick';
-    case 'list-navigation':
-      return 'key' in event && event.key === 'Tab' ? 'tabKeyDown' : 'programmatic';
     default:
       return 'programmatic';
   }
 }
 
-export function changeMenuOpen(
+export interface MenuOpenHandlers {
+  readonly disabled: boolean;
+  readonly onClose: MenuProps['onClose'];
+  readonly onOpenChange: MenuProps['onOpenChange'];
+}
+
+export function requestMenuOpenChange(
   next: boolean,
   details: BaseMenu.Root.ChangeEventDetails,
-  {
-    disabled,
-    onClose,
-    onOpenChange,
-  }: { disabled: boolean; onClose: MenuProps['onClose']; onOpenChange: MenuProps['onOpenChange'] },
+  { disabled, onClose, onOpenChange }: MenuOpenHandlers,
+  tabEvent: KeyboardEvent | null,
 ) {
-  const prevented = details.event.defaultPrevented;
-  const closeCancelled = !next && onClose?.(details.event, closeReason(details.reason, details.event)) === false;
+  const event = tabEvent ?? details.event;
+  const prevented = event.defaultPrevented;
+  const closeCancelled = !next && onClose?.(event, closeReason(details.reason, event)) === false;
 
-  if ((next && disabled) || closeCancelled || (!prevented && details.event.defaultPrevented)) {
+  if ((next && disabled) || closeCancelled || (!prevented && event.defaultPrevented)) {
     details.cancel();
   } else {
-    const changeCancelled = onOpenChange?.(next, details.event) === false;
+    const changeCancelled = onOpenChange?.(next, event) === false;
 
-    if (changeCancelled || (!prevented && details.event.defaultPrevented)) {
+    if (changeCancelled || (!prevented && event.defaultPrevented)) {
       details.cancel();
     }
   }

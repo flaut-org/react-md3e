@@ -4,13 +4,13 @@ import { useId, useMemo, useState } from 'react';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { useInheritedDirection } from '../../internal/hooks/use-inherited-direction.hook';
+import { useMenuTabExit } from '../../internal/hooks/use-menu-tab-exit.hook';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { getSlotElementId, renderSlotElement, resolveSlotElement } from '../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { MenuContext } from './contexts/menu.context';
 import { MenuPopup } from './menu-popup/menu-popup.component';
 import { menuClasses } from './menu.classes';
-import { changeMenuOpen } from './menu.helpers';
 import { menuTrigger } from './menu.styles';
 import type { MenuOwnerState, MenuProps } from './menu.types';
 
@@ -76,7 +76,11 @@ export function Menu(inProps: MenuProps) {
       triggerProps.dir,
   );
   const [side, align = 'center'] = placement.split('-');
-  const context = useMemo(() => ({ variant, density, disabled: isDisabled }), [variant, density, isDisabled]);
+  const { actionsRef, closeOnTab, changeMenuOpen } = useMenuTabExit();
+  const context = useMemo(
+    () => ({ variant, density, disabled: isDisabled, closeOnTab }),
+    [variant, density, isDisabled, closeOnTab],
+  );
 
   if (typeof trigger.type === 'string' && trigger.type !== 'button') {
     throw new TypeError('Menu trigger must be a native button or a component rendering one.');
@@ -86,6 +90,7 @@ export function Menu(inProps: MenuProps) {
     <DirectionProvider direction={direction === 'rtl' ? 'rtl' : 'ltr'}>
       <MenuContext.Provider value={context}>
         <BaseMenu.Root
+          actionsRef={actionsRef}
           open={open}
           defaultOpen={defaultOpen}
           triggerId={triggerId}

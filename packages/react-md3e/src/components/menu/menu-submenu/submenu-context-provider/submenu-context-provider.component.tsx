@@ -10,11 +10,18 @@ interface SubmenuContextProviderProps {
   readonly variant: MenuVariant;
   readonly density: MenuDensity;
   readonly disabled: boolean;
+  readonly closeOnTab: (event: KeyboardEvent) => void;
 }
 
 /** Keep inherited menu configuration stable independently of consumer slot callbacks. */
-export function SubmenuContextProvider({ children, variant, density, disabled }: SubmenuContextProviderProps) {
-  const value = useMemo(() => ({ variant, density, disabled }), [variant, density, disabled]);
+export function SubmenuContextProvider({
+  children,
+  variant,
+  density,
+  disabled,
+  closeOnTab,
+}: SubmenuContextProviderProps) {
+  const value = useMemo(() => ({ variant, density, disabled, closeOnTab }), [variant, density, disabled, closeOnTab]);
 
   return <MenuContext.Provider value={value}>{children}</MenuContext.Provider>;
 }

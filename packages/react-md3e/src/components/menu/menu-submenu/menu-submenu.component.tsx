@@ -3,6 +3,7 @@
 import { createElement, useContext, useId, useRef, useState } from 'react';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
+import { useMenuTabExit } from '../../../internal/hooks/use-menu-tab-exit.hook';
 import { useRipple } from '../../../internal/hooks/use-ripple.hook';
 import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { createSlotElement, registerSlotComponent, slotRender } from '../../../internal/slots/render-slot-element';
@@ -10,7 +11,7 @@ import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
 import { MenuContext } from '../contexts/menu.context';
 import { menuItemPresentation } from '../menu-item-control/menu-item-presentation';
 import { MenuPopup } from '../menu-popup/menu-popup.component';
-import { changeMenuOpen, menuTextValue } from '../menu.helpers';
+import { menuTextValue } from '../menu.helpers';
 import { menuArrow } from '../menu.styles';
 import type { MenuSubmenuOwnerState, MenuSubmenuProps } from '../menu.types';
 import { nativeSubmenuTriggerProps } from './menu-submenu.helpers';
@@ -40,6 +41,7 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
     ...popupProps
   } = ownProps;
   const parent = useContext(MenuContext);
+  const { actionsRef, closeOnTab, changeMenuOpen } = useMenuTabExit(parent.closeOnTab);
   const id = useId();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
   const canceledOpenEvents = useRef<WeakSet<Event> | null>(null);
@@ -128,6 +130,7 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
     triggerProps.dir;
   const submenu = (
     <BaseMenu.SubmenuRoot
+      actionsRef={actionsRef}
       open={open}
       defaultOpen={defaultOpen}
       disabled={isDisabled}
@@ -164,7 +167,12 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
       >
         {presentation.content()}
       </BaseMenu.SubmenuTrigger>
-      <SubmenuContextProvider variant={effectiveVariant} density={effectiveDensity} disabled={isDisabled}>
+      <SubmenuContextProvider
+        variant={effectiveVariant}
+        density={effectiveDensity}
+        disabled={isDisabled}
+        closeOnTab={closeOnTab}
+      >
         <MenuPopup
           {...popupProps}
           direction={direction}

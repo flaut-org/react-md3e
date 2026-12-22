@@ -7,4 +7,5 @@ export const MenuContext = createContext<{
   readonly variant: MenuVariant;
   readonly density: MenuDensity;
   readonly disabled: boolean;
+  readonly closeOnTab?: (event: KeyboardEvent) => void;
 }>({ variant: 'standard', density: 0, disabled: false });
