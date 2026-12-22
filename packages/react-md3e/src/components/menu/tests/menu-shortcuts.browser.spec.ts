@@ -33,6 +33,7 @@ test('[MIR-001] Menu shortcuts leave room for labels and descriptions', async ({
       const menu = page.getByRole('menu');
 
       await expect(menu).toBeVisible();
+      await expect(menu).not.toHaveAttribute('data-starting-style', '');
       expect(await menu.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
 
       for (const { classes, name, description } of items) {
