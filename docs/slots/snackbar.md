@@ -42,6 +42,12 @@ Use `slotProps` for native attributes. MUI also accepts them at the top level.
 The closeButton replacement composes through IconButton's actual Base UI Button render slot. It retains
 button keyboard semantics and focus behavior even when a forwarding custom component is selected.
 
+The `content` slot reserves the viewport offset on both edges, plus the top and bottom safe areas.
+It scrolls vertically when the message and controls exceed the available height. The `action` slot
+moves below the message when they do not fit side by side. A text Button can grow taller to fit
+a wrapped label. The text Button and close control draw their default focus rings inside the
+scroll area. Their own focus color and offset tokens still take precedence.
+
 ## Sources and adaptations
 
 The 2026-12-03 review covered Material UI v9.6.0 and Base UI 1.9.0, including the native element declarations.

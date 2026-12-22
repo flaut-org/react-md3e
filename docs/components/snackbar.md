@@ -66,6 +66,9 @@ Supporting text uses the active `bodyMedium` typography, without browser heading
 the registered message element defaults to `h2`. Standard text is 14px/20px, regular weight; single-line
 and two-line surfaces are 48px and 68px at that scale. Custom/larger typography can increase the height.
 
+When space is limited, the actions move below the message. If the notification still exceeds the
+available height, scroll inside it to reach the remaining text or controls.
+
 Sizing was checked against the [Material kit Snackbar examples](https://www.figma.com/design/ynHnytFp5SVgnzDU69WuoR/?node-id=53977-34279)
 (design context, rendered examples and hover/press prototype data accessed 2026-12-12) and AndroidX
 [Snackbar tokens, revision `160825094a81825468a95b115bfb1b541e549856`, v0_103](https://github.com/androidx/androidx/blob/160825094a81825468a95b115bfb1b541e549856/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/SnackbarTokens.kt).
