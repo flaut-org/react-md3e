@@ -30,6 +30,7 @@ const skin = {
   [`&.${sideSheetClasses.paper}.${sideSheetClasses.left}` as const]: {
     '--md3e-sheet-offset': 'calc(-1 * var(--drawer-swipe-movement-x, 0px))',
     'transform': 'translateX(calc(-1 * clamp(0px, var(--md3e-sheet-offset), 100%)))',
+    '&[data-swiping]': { translate: 'min(0px, -1 * var(--drawer-swipe-movement-x, 0px))' },
     'borderTopRightRadius': `var(${sideSheetTokens.borderRadius}, var(--md-sys-shape-corner-large, 16px))`,
     'borderBottomRightRadius': `var(${sideSheetTokens.borderRadius}, var(--md-sys-shape-corner-large, 16px))`,
     '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '100%' },
@@ -37,6 +38,7 @@ const skin = {
   [`&.${sideSheetClasses.paper}.${sideSheetClasses.right}` as const]: {
     '--md3e-sheet-offset': 'var(--drawer-swipe-movement-x, 0px)',
     'transform': 'translateX(clamp(0px, var(--md3e-sheet-offset), 100%))',
+    '&[data-swiping]': { translate: 'max(0px, -1 * var(--drawer-swipe-movement-x, 0px))' },
     'borderTopLeftRadius': `var(${sideSheetTokens.borderRadius}, var(--md-sys-shape-corner-large, 16px))`,
     'borderBottomLeftRadius': `var(${sideSheetTokens.borderRadius}, var(--md-sys-shape-corner-large, 16px))`,
     '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '100%' },

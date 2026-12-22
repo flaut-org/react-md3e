@@ -23,6 +23,7 @@ locally and one per CI shard. Use `--workers=1` to match CI scheduling.
 | `SHS-003` | Autofocus does not scroll the positioning viewport or cancel visible travel.                                                           |
 | `SHS-004` | After an accepted swipe, the sheet moves from the release position to the screen edge without jumping back.                            |
 | `SHS-005` | Keyboard focus scrolls the content, not the positioning viewport, on bottom, start, and end sheets.                                    |
+| `SHS-006` | Reversing a swipe keeps the panel against its edge during the drag and after release, including with reduced motion.                   |
 
 ## Why the checks measure the panel
 

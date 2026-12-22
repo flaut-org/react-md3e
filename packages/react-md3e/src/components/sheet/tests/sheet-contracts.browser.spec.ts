@@ -372,6 +372,19 @@ test('[SHS-003] autofocus preserves genuine interior sheet entry poses without s
   }
 });
 
+const focusTargets = {
+  viewport: '[data-testid="viewport"]',
+  paper: '[data-testid="paper"]',
+  scrim: '[data-testid="scrim"]',
+  header: '[data-testid="header"]',
+  content: '[data-testid="content"]',
+};
+const focusCases = [
+  ['bottom', 'bottom'],
+  ['start', 'left'],
+  ['end', 'right'],
+] as const;
+
 function focusEnvelope(
   family: (typeof families)[number],
   size: { width: number; height: number },
@@ -428,19 +441,8 @@ test('[SHS-005] keyboard focus scrolls only the content of bottom, start and end
   test.setTimeout(60000);
 
   const paper = page.getByRole('dialog', { name: 'Trip details' });
-  const targets = {
-    viewport: '[data-testid="viewport"]',
-    paper: '[data-testid="paper"]',
-    scrim: '[data-testid="scrim"]',
-    header: '[data-testid="header"]',
-    content: '[data-testid="content"]',
-  };
 
-  for (const [edge, family] of [
-    ['bottom', 'bottom'],
-    ['start', 'left'],
-    ['end', 'right'],
-  ] as const) {
+  for (const [edge, family] of focusCases) {
     const size = edge === 'bottom' ? { width: 390, height: 700 } : { width: 1280, height: 800 };
     const trigger = page.getByRole('button', { name: `Focus ${edge}` });
 
@@ -453,7 +455,7 @@ test('[SHS-005] keyboard focus scrolls only the content of bottom, start and end
         await page.getByLabel('Disable initial focus').setChecked(skipFocus);
         await trigger.focus();
 
-        const recorder = await recordMotion(page, targets, 180, 'keydown');
+        const recorder = await recordMotion(page, focusTargets, 180, 'keydown');
 
         await page.keyboard.press('Enter');
         await expect(paper).toBeVisible();
@@ -542,5 +544,65 @@ test('[SHS-004] accepted swipes slide from the release position to the screen ed
     expectInteriorTravel(recording, family);
     expect(Math.max(...offsets)).toBeGreaterThanOrEqual(extent - 0.5);
     await expect(trigger).toBeFocused();
+  }
+});
+
+test('[SHS-006] reversing a swipe past the resting position keeps the sheet attached', async ({ page }, testInfo) => {
+  const size = { width: 390, height: 700 };
+  const paper = page.getByTestId('paper');
+
+  await page.setViewportSize(size);
+  await page.getByLabel('Disable initial focus').check();
+
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion });
+
+    for (const [edge, family] of focusCases) {
+      await page.getByRole('button', { name: `Focus ${edge}` }).click();
+      await expect(paper).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+      await expect.poll(() => paper.evaluate((node) => node.getAnimations().length)).toBe(0);
+
+      const box = (await paper.boundingBox())!;
+      const bottom = family === 'bottom';
+      const sign = family === 'left' ? -1 : 1;
+      const x = box.x + box.width / 2;
+      const y = box.y + 24;
+      const move = (distance: number) =>
+        page.mouse.move(x + (bottom ? 0 : sign * distance), y + (bottom ? distance : 0), { steps: 8 });
+
+      await page.mouse.move(x, y);
+
+      const recorder = await recordMotion(page, focusTargets, 180, 'pointerdown');
+
+      await page.mouse.down();
+      await move(90);
+      await nextFrames(page, 3);
+
+      const dragged = (await paper.boundingBox())!;
+
+      expect(bottom ? dragged.y - box.y : sign * (dragged.x - box.x)).toBeGreaterThan(40);
+      await move(-40);
+      await nextFrames(page, 4);
+      await page.mouse.up();
+      await page.waitForTimeout((await transitionDuration(paper)) + 100);
+
+      const recording = await recorder.stop(testInfo, `${family}-reverse-${reducedMotion}`);
+
+      expectSpatialConstraints(recording, focusEnvelope(family, size), {
+        tolerancePx: 0.5,
+        maxFrameGapMs: 50,
+        minSamples: 3,
+      });
+      expect(
+        recording.frames.every(({ elements: { viewport } }) => viewport?.scrollTop === 0 && viewport.scrollLeft === 0),
+      ).toBe(true);
+      await expect(paper).toBeVisible();
+
+      const resting = (await paper.boundingBox())!;
+
+      expect(Math.abs(bottom ? resting.y - box.y : resting.x - box.x)).toBeLessThanOrEqual(0.5);
+      await page.keyboard.press('Escape');
+      await expect(paper).not.toBeVisible();
+    }
   }
 });
