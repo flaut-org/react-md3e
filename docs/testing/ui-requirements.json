@@ -106,6 +106,21 @@
     ]
   },
   {
+    "id": "CAL-050",
+    "component": "Calendar",
+    "description": "Selecting a month or year in the final view keeps keyboard focus in the current chooser. The next arrow key moves focus without changing the selection.",
+    "source": "docs/components/calendar.md#calendar-api",
+    "category": "keyboard",
+    "method": "Select a different month with Enter and a different year with Space. Check the active radio, final callback and next arrow movement with normal motion, reduced motion and reduceAnimations.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/calendar/tests/calendar.browser.spec.ts",
+        "title": "[CAL-050] final month and year selections keep focus in the active chooser"
+      }
+    ]
+  },
+  {
     "id": "DP-004",
     "component": "DatePicker",
     "description": "A docked calendar in a parent Dialog exposes the complete grid without clipping or a grid scrollbar, and the last date remains clickable.",

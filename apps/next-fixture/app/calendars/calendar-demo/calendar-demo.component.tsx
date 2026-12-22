@@ -52,6 +52,9 @@ export function CalendarDemo() {
   const [single, setSingle] = useState<string | null>('2024-02-28');
   const [selection, setSelection] = useState('');
   const [viewSelection, setViewSelection] = useState('');
+  const [yearDate, setYearDate] = useState<string | null>('2024-02-29');
+  const [reduceAnimations, setReduceAnimations] = useState(false);
+  const [choices, setChoices] = useState<string[]>([]);
   const [range, setRange] = useState<RangeCalendarValue<'iso'>>(['2024-02-27', '2024-03-04']);
   const [position, setPosition] = useState<RangePosition>('start');
   const [rangeSelection, setRangeSelection] = useState('');
@@ -127,6 +130,39 @@ export function CalendarDemo() {
           }}
         />
         <output data-testid="view-selection">{viewSelection}</output>
+      </section>
+      <section>
+        <h2>Final month and year views</h2>
+        <label>
+          <input
+            type="checkbox"
+            checked={reduceAnimations}
+            onChange={(event) => setReduceAnimations(event.target.checked)}
+          />
+          Reduce chooser animations
+        </label>
+        {(['month', 'year'] as const).map((view) => (
+          <Calendar
+            key={view}
+            views={[view]}
+            openTo={view}
+            reduceAnimations={reduceAnimations}
+            today="2024-02-29"
+            minDate="2023-01-01"
+            maxDate="2026-12-31"
+            valueFormat="iso"
+            {...(view === 'year' ? { value: yearDate } : { defaultValue: '2024-02-29' })}
+            onChange={(date, state, selectedView) => {
+              if (view === 'year') {
+                setYearDate(date);
+              }
+
+              setChoices((previous) => [...previous, `${date}/${state}/${selectedView}`]);
+            }}
+            slotProps={{ root: { 'aria-label': `Final ${view}` } }}
+          />
+        ))}
+        <output data-testid="final-choices">{choices.join(', ')}</output>
       </section>
       <section>
         <h2>Validation and loading</h2>

@@ -308,7 +308,7 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
     onFocusedDateChange?.(day);
     changeMonth(day);
   };
-  const selectDate = (day: Temporal.PlainDate) => {
+  const selectDate = (day: Temporal.PlainDate, choice?: HTMLElement) => {
     if (disabled || readOnly || isDisabled(day)) {
       return;
     }
@@ -330,6 +330,8 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
 
     if (nextView) {
       changeView(nextView);
+    } else if (choice?.matches(':focus')) {
+      setPendingFocus(true);
     }
   };
   const Day = slots?.day ?? CalendarDay;
@@ -739,7 +741,7 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
             ownerState={ownerState}
             buttonSlot={view === 'month' ? slots?.monthButton : slots?.yearButton}
             buttonProps={view === 'month' ? slotProps?.monthButton : slotProps?.yearButton}
-            onSelect={(date) => {
+            onSelect={(date, choice) => {
               // A year/month choice retains the day where possible and respects boundary dates.
               const day = clampDate(
                 date.with({ day: Math.min((selected ?? focused).day, date.daysInMonth) }),
@@ -754,7 +756,7 @@ export function Calendar<Format extends CalendarValueFormat = 'temporal'>({
                 findEnabledDate(day, 1, lower, upper, isDisabled) ?? findEnabledDate(day, -1, lower, upper, isDisabled);
 
               if (enabled) {
-                selectDate(enabled);
+                selectDate(enabled, choice);
               }
             }}
           />

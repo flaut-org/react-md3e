@@ -24,7 +24,7 @@ interface CalendarChoicesProps {
   readonly label: string;
   readonly active: number;
   readonly readOnly: boolean;
-  readonly onSelect: (date: Temporal.PlainDate) => void;
+  readonly onSelect: (date: Temporal.PlainDate, choice: HTMLElement) => void;
   readonly ownerState: CalendarOwnerState;
   readonly buttonSlot?: ElementType | undefined;
   readonly buttonProps?: SlotPropsValue<SlotProps<'button'>, CalendarChoiceState> | undefined;
@@ -92,7 +92,7 @@ export function CalendarChoices({
               },
               onClick: (event) => {
                 if (!event.defaultPrevented) {
-                  onSelect(item.date);
+                  onSelect(item.date, event.currentTarget);
                 }
               },
               onKeyDown: (event) => {

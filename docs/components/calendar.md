@@ -110,8 +110,10 @@ Use `dir="rtl"` or an inherited RTL direction for layout and keyboard mirroring.
 
 Selecting a year/month retains the selected day where possible (February 29 becomes February 28
 in a common year), finds a valid date within that choice, emits `partial`, and advances to the next
-enabled finer view. The final configured view emits `finish`. Navigating or focusing a day never
-changes the value. Disabled-day predicates may be called repeatedly for rendering and focus searches;
+enabled finer view. The final configured view emits `finish`. If the final view is a month or year
+chooser, keyboard focus stays in that chooser after selection. Arrow keys move focus without
+changing the selected value. Navigating or focusing a day never changes the value.
+Disabled-day predicates may be called repeatedly for rendering and focus searches;
 keep them inexpensive and use month/year predicates for coarse restrictions.
 
 A custom day receives the normalized day, selection, current date, outside-month state, disabled

@@ -79,6 +79,41 @@ test('year and month views preserve constrained dates and emit partial/finish se
   await expect(page.getByTestId('view-selection')).toHaveText('2025-04-30/finish/day');
 });
 
+test('[CAL-050] final month and year selections keep focus in the active chooser', async ({ page }) => {
+  for (const motion of ['normal', 'reduce', 'prop']) {
+    await page.emulateMedia({ reducedMotion: motion === 'reduce' ? 'reduce' : 'no-preference' });
+    await page.goto('/calendars');
+    await page.getByLabel('Reduce chooser animations').setChecked(motion === 'prop');
+
+    const changes: string[] = [];
+
+    for (const [view, initial, next, key, date] of [
+      ['month', 'Feb', 'Mar', 'Enter', '2024-03-29'],
+      ['year', '2024', '2025', 'Space', '2025-02-28'],
+    ] as const) {
+      const calendar = page.getByRole('group', { name: `Final ${view}`, exact: true });
+      const first = calendar.getByRole('radio', { name: initial, exact: true });
+      const choice = calendar.getByRole('radio', { name: next, exact: true });
+
+      await first.focus();
+      await page.keyboard.press('ArrowRight');
+      await expect(choice).toBeFocused();
+      await page.keyboard.press(key);
+      changes.push(`${date}/finish/${view}`);
+      await expect(page.getByTestId('final-choices')).toHaveText(changes.join(', '));
+      await expect(choice).toBeChecked();
+      await expect(choice).toBeFocused();
+      await calendar.evaluate(async (root) => {
+        await Promise.all(root.getAnimations({ subtree: true }).map((animation) => animation.finished.catch(() => {})));
+      });
+      await expect(choice).toBeFocused();
+      await page.keyboard.press('ArrowLeft');
+      await expect(first).toBeFocused();
+      await expect(choice).toBeChecked();
+    }
+  }
+});
+
 test('validation skips disabled dates and enforces bounds, today, readOnly and disabled state', async ({ page }) => {
   await page.goto('/calendars');
 
