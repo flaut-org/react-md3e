@@ -4,6 +4,7 @@ import { posix } from 'node:path';
 import { parseArgs } from 'node:util';
 import { mergeProcessCovs } from '@bcoe/v8-coverage';
 import remapping from '@jridgewell/remapping';
+import { decodedMap, FlattenMap } from '@jridgewell/trace-mapping';
 import { CoverageReport } from 'monocart-coverage-reports';
 
 const builds = [
@@ -34,7 +35,8 @@ const report = new CoverageReport({ outputDir: 'coverage/e2e', entryFilter: () =
 await report.loadConfig('mcr.config.mjs');
 
 function packageSourceMap(file) {
-  const map = JSON.parse(readFileSync(file, 'utf8'));
+  const input = JSON.parse(readFileSync(file, 'utf8'));
+  const map = input.sections ? decodedMap(new FlattenMap(input)) : input;
   const sources = map.sources.map((name) =>
     name.startsWith('turbopack:///[project]/')
       ? name.slice('turbopack:///[project]/'.length)

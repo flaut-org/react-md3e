@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { after, test } from 'node:test';
-import { createElement } from 'react';
+import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { build } from 'vite';
 
@@ -247,6 +247,24 @@ test('FM-S02/07 popup aliases retain legacy Menu state and compose refs, handler
   assert.equal(calls.filter((call) => Array.isArray(call) && call[1] === node).length, 4);
   assert.equal(calls.filter((call) => Array.isArray(call) && call[1] === 'cleanup').length, 4);
   assert.throws(() => resolveFabMenuSlots({ actions: 'section', paper: 'div' }, {}, state(), {}), /share one popup/);
+});
+
+test('FabMenu enforces the six-action limit and rejects text and numbers in nested fragments', () => {
+  const actions = ['Form', 'Drawing', 'Spreadsheet', 'Presentation'].map((label) =>
+    createElement(FabMenuItem, { key: label }, label),
+  );
+  const renderMenu = (extra) =>
+    render({
+      children: createElement(Fragment, null, children(), createElement(Fragment, null, false, actions, null, extra)),
+      slotProps: { root: ({ itemCount }) => ({ 'data-count': itemCount }) },
+    });
+
+  assert.match(renderMenu(), /data-count="6"/);
+  assert.throws(() => renderMenu(createElement(FabMenuItem, null, 'Note')), RangeError);
+
+  for (const invalid of ['Note', 0]) {
+    assert.throws(() => renderMenu(invalid), { name: 'TypeError', message: /FabMenuItem elements/ });
+  }
 });
 
 test('FM-S03/07 fragment action indices stay native, ordered, keyed and component-owned', () => {

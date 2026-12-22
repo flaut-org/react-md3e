@@ -6,6 +6,17 @@ import { Button } from '@flaut-travel/react-md3e/button';
 
 const render = (props = {}) => renderToStaticMarkup(createElement(Button, props, 'Continue'));
 
+test('Button text variant omits aria-pressed and rejects both toggle states', () => {
+  assert.doesNotMatch(render({ variant: 'text' }), /aria-pressed=/);
+
+  for (const selected of [true, false]) {
+    assert.throws(() => render({ variant: 'text', selected }), {
+      name: 'TypeError',
+      message: /text buttons do not support toggle selection/,
+    });
+  }
+});
+
 test('Button native root and interior slot props preserve default classes and protected semantics', () => {
   const html = render({
     variant: 'tonal',

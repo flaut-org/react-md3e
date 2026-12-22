@@ -52,6 +52,18 @@ test('SN-S1/S4/S8 SSR resolves native callbacks once with accepted visibility an
   assert.doesNotMatch(html, /unsupported-top-id|unsupported-top-class|Preferences saved|slotProps=|ownerState=|slots=/);
 });
 
+test('Snackbar accepts zero and null but rejects negative or non-finite autoHideDuration values', () => {
+  const render = (autoHideDuration) =>
+    renderToStaticMarkup(createElement(Snackbar, { open: true, message: 'Saved', autoHideDuration }));
+
+  assert.doesNotThrow(() => render(0));
+  assert.doesNotThrow(() => render(null));
+
+  for (const duration of [-1, NaN, Infinity, -Infinity]) {
+    assert.throws(() => render(duration), { name: 'TypeError', message: /autoHideDuration/ }, String(duration));
+  }
+});
+
 test('SN-S1/S4 each actual slot accepts native props or one current owner callback', () => {
   const seen = [];
   const keys = ['portal', 'root', 'content', 'message', 'action', 'closeButton', 'closeIcon'];

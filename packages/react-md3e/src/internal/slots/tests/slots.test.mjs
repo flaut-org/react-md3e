@@ -11,9 +11,14 @@ const { mergeSlotRefs } = await import(
 const { resolveSlotProps } = await import(
   new URL('../../../../dist/node/internal/slots/resolve-slot-props.js', import.meta.url)
 );
-const { renderSlotElement, registerSlotComponent, slotComponent, createSlotElement, getSlotElementId } = await import(
-  new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url)
-);
+const {
+  renderSlotElement,
+  registerSlotComponent,
+  slotComponent,
+  createSlotElement,
+  getSlotElementId,
+  resolveSlotElement,
+} = await import(new URL('../../../../dist/node/internal/slots/render-slot-element.js', import.meta.url));
 
 test('slot props preserve default styles/classes and accept native overrides without mutating inputs', () => {
   const defaults = Object.freeze({
@@ -112,6 +117,76 @@ test('legacy callback refs receive null on cleanup and duplicate refs are not in
   assert.deepEqual(secondCalls, [node, null]);
   mergeSlotRefs(first, first)(node);
   assert.deepEqual(firstCalls, [node, null, node]);
+});
+
+test('explicit null detaches both a legacy callback and an object ref without returning another cleanup', () => {
+  const calls = [];
+  const node = {};
+  const objectRef = { current: null };
+  const ref = mergeSlotRefs((value) => {
+    calls.push(value);
+  }, objectRef);
+
+  ref(node);
+  assert.equal(objectRef.current, node);
+  assert.equal(ref(null), undefined);
+  assert.equal(objectRef.current, null);
+  assert.deepEqual(calls, [node, null]);
+});
+
+test('cleaning up a previous slot ref pair leaves the replacement node attached', () => {
+  const objectRef = { current: null };
+  const detached = [];
+  const previous = mergeSlotRefs(objectRef, () => () => detached.push('previous'));
+  const replacement = mergeSlotRefs(objectRef, () => () => detached.push('replacement'));
+  const replacementNode = {};
+  const detachPrevious = previous({});
+  const detachReplacement = replacement(replacementNode);
+
+  detachPrevious();
+  assert.equal(objectRef.current, replacementNode);
+  assert.deepEqual(detached, ['previous']);
+  detachReplacement();
+  assert.equal(objectRef.current, null);
+  assert.deepEqual(detached, ['previous', 'replacement']);
+});
+
+test('reversing a slot ref pair preserves the requested order for React 19 and legacy callbacks', () => {
+  const calls = [];
+  const node = {};
+  const legacy = (value) => {
+    calls.push(['legacy', value]);
+  };
+  const modern = (value) => {
+    calls.push(['modern', value]);
+
+    return () => calls.push(['cleanup', value]);
+  };
+  const forward = mergeSlotRefs(legacy, modern);
+  const reversed = mergeSlotRefs(modern, legacy);
+
+  assert.notEqual(forward, reversed);
+  reversed(node)();
+  assert.deepEqual(calls, [
+    ['modern', node],
+    ['legacy', node],
+    ['cleanup', node],
+    ['legacy', null],
+  ]);
+});
+
+test('slot traversal preserves the original trigger element and its key', () => {
+  const trigger = createElement('button', { key: 'open' });
+  const resolved = resolveSlotElement([[trigger]]);
+
+  assert.equal(resolved, trigger);
+  assert.equal(resolved.key, 'open');
+});
+
+test('slot traversal rejects empty, non-element and multiple children', () => {
+  assert.throws(() => resolveSlotElement([]), TypeError);
+  assert.throws(() => resolveSlotElement('Open'), TypeError);
+  assert.throws(() => resolveSlotElement([createElement('button'), createElement('button')]), TypeError);
 });
 
 test('primitive render props reach own-prop components through their native slot and preserve both behaviors', () => {

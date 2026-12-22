@@ -60,16 +60,38 @@ test('key colors, custom-color harmonization, typography, shape, and exact role 
   assert.notEqual(createTheme({ variant: 'expressive' }).schemes.light.primary, createTheme().schemes.light.primary);
 });
 
-test('theme export produces scoped static CSS and rejects malformed configuration', () => {
-  const css = themeToCss(createTheme(), { selector: '.brand' });
+test('theme generation rejects malformed options and unknown color roles', () => {
+  assert.throws(() => createTheme({ sourceColor: 'red' }), /hex color/);
+  assert.throws(() => createTheme({ variant: 'standard' }), /Unknown theme variant/);
+  assert.throws(() => createTheme({ schemes: { dark: { accent: '#123456' } } }), /Unknown MD3 color role: accent/);
+
+  for (const contrastLevel of [-1.1, 1.1, NaN]) {
+    assert.throws(() => createTheme({ contrastLevel }), { name: 'RangeError', message: /contrastLevel/ });
+  }
+
+  assert.throws(() => createTheme({ shape: { small: -1 } }), /radius/);
+  assert.throws(() => createTheme({ customColors: { 'not valid': { value: '#123456' } } }), /kebab-case/);
+});
+
+test('theme export trims the scope and rejects empty or malformed selectors', () => {
+  const theme = createTheme();
+  const css = themeToCss(theme, { selector: ' .brand ' });
 
   assert.match(css, /^\.brand \{/);
   assert.match(css, /--md-sys-color-primary: light-dark\(/);
-  assert.throws(() => createTheme({ sourceColor: 'red' }), /hex color/);
-  assert.throws(() => createTheme({ contrastLevel: 2 }), /contrastLevel/);
-  assert.throws(() => createTheme({ shape: { small: -1 } }), /radius/);
-  assert.throws(() => createTheme({ customColors: { 'not valid': { value: '#123456' } } }), /kebab-case/);
-  assert.throws(() => themeToCss(createTheme(), { selector: 'x{}' }), /selector/);
+  assert.throws(() => themeToCss(theme, { selector: ' ' }), /selector/);
+  assert.throws(() => themeToCss(theme, { selector: 'x{}' }), /selector/);
+});
+
+test('theme export rejects extra declarations and control characters in font names', () => {
+  for (const fontFamily of ['Arial; color: red', 'Arial\nsans-serif']) {
+    const theme = createTheme({ typography: { bodyLarge: { fontFamily } } });
+
+    assert.throws(
+      () => themeToCss(theme, { selector: '.brand' }),
+      /Invalid CSS token value: --md-sys-typescale-body-large-font/,
+    );
+  }
 });
 
 test('Expressive typography provides paired metrics, independent overrides, and canonical CSS tokens', () => {
@@ -101,6 +123,7 @@ test('Expressive typography provides paired metrics, independent overrides, and 
 });
 
 test('typography rejects invalid roles, metrics and font-family overrides', () => {
+  assert.throws(() => createTheme({ typography: { brandFontFamily: ' ' } }), /Font families/);
   assert.throws(() => createTheme({ typography: { heading: {} } }), /Unknown typography role/);
   assert.throws(() => createTheme({ typography: { bodyLarge: null } }), /style object/);
   assert.throws(() => createTheme({ typography: { bodyLarge: [] } }), /style object/);

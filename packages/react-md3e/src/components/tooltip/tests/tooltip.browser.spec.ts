@@ -481,6 +481,44 @@ test.describe('Tooltip touch input', () => {
     await expect(page.locator('[data-md3-tooltip]')).toHaveCount(0);
   });
 
+  test('cancelling a stationary press preserves the next tap, and a long press suppresses only its own click', async ({
+    page,
+  }) => {
+    await page.goto('/tooltips');
+
+    const trigger = page.getByRole('button', { name: 'Touch plain', exact: true });
+    const count = page.getByTestId('tooltip-count');
+    const tip = page.getByRole('tooltip');
+
+    await trigger.scrollIntoViewIfNeeded();
+    await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
+    await page.clock.pauseAt(new Date('2026-01-01T12:01:00Z'));
+
+    const box = (await trigger.boundingBox())!;
+    const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    const session = await page.context().newCDPSession(page);
+
+    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [center] });
+    await page.clock.fastForward(99);
+    await session.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+    await page.clock.fastForward(100);
+    await expect(tip).toHaveCount(0);
+    await expect(count).toHaveText('0');
+    await page.touchscreen.tap(center.x, center.y);
+    await expect(count).toHaveText('1');
+    await page.clock.fastForward(100);
+    await expect(tip).toHaveCount(0);
+
+    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [center] });
+    await page.clock.fastForward(100);
+    await page.clock.resume();
+    await expect(tip).toHaveText('Touch description');
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect(count).toHaveText('1');
+    await trigger.press('Enter');
+    await expect(count).toHaveText('2');
+  });
+
   test('a cancelled rich long press does not block subsequent keyboard focus', async ({ page }) => {
     await page.goto('/tooltips');
 

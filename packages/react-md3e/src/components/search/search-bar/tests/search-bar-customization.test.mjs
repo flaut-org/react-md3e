@@ -73,6 +73,19 @@ const render = (props = {}) => renderToStaticMarkup(createElement(SearchBar, { l
 const tag = (html, marker) => html.match(new RegExp(`<[^>]*${marker}[^>]*>`))?.[0] ?? '';
 const classesOf = (element) => element.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
 
+test('SearchBar requires a non-blank label even when a placeholder is supplied', () => {
+  const placeholder = 'City or airport';
+
+  for (const label of ['', ' \t\n ']) {
+    assert.throws(() => render({ label, placeholder }), { name: 'TypeError', message: /non-empty label/ });
+  }
+
+  const input = tag(render({ label: 'Find a destination', placeholder }), 'role="searchbox"');
+
+  assert.match(input, /aria-label="Find a destination"/);
+  assert.match(input, /placeholder="City or airport"/);
+});
+
 test('SB-CSS-02/11: stable classes reach default and replacement native targets without changing semantics', () => {
   for (const slots of [undefined, { root: Surface, input: 'input', clearButton: Button }]) {
     const slotProps = Object.fromEntries(

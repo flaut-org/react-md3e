@@ -186,18 +186,69 @@ test('arrow keys enter result actions, skip disabled controls, and return to the
   await page.getByRole('searchbox', { name: searchName, exact: true }).click();
 
   const view = page.getByRole('dialog', { name: searchName, exact: true });
+  const first = view.getByRole('button', { name: 'Paris', exact: true });
+  const toggle = view.getByRole('button', { name: 'Toggle loading' });
 
   await view.getByRole('searchbox').press('ArrowDown');
-  await expect(view.getByRole('button', { name: 'Paris', exact: true })).toBeFocused();
+  await expect(first).toBeFocused();
   await page.keyboard.press('ArrowUp');
   await expect(view.getByRole('searchbox')).toBeFocused();
   await page.keyboard.press('ArrowUp');
   await expect(view.getByRole('button', { name: 'Check search refs' })).toBeFocused();
   await page.keyboard.press('Home');
+  await expect(first).toBeFocused();
   await page.keyboard.press('ArrowDown');
   await expect(view.getByRole('button', { name: 'Porto', exact: true })).toBeFocused();
   await page.keyboard.press('End');
   await expect(view.getByRole('button', { name: 'Check search refs' })).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(toggle).toBeFocused();
+  await toggle.evaluate((button) =>
+    button.addEventListener('keydown', (event) => event.preventDefault(), { once: true }),
+  );
+  await page.keyboard.press('ArrowUp');
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(view.getByRole('button', { name: 'Tokyo', exact: true })).toBeFocused();
+});
+
+test('without result actions, arrows focus the region and nested fields keep their editing keys', async ({ page }) => {
+  await page.goto('/search');
+  await page.getByRole('searchbox', { name: 'Retained search', exact: true }).click();
+
+  const view = page.getByRole('dialog', { name: 'Retained search', exact: true });
+  const query = view.getByRole('searchbox');
+  const note = view.getByRole('textbox', { name: 'Retained note' });
+
+  await expect(query).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(view.getByRole('region', { name: 'Search results' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(note).toBeFocused();
+
+  const navigationKeys = ['Home', 'End', 'ArrowUp', 'ArrowDown'];
+  const keydowns = await note.evaluateHandle((input: HTMLInputElement) => {
+    const events: KeyboardEvent[] = [];
+
+    input.addEventListener('keydown', (event) => events.push(event));
+
+    return events;
+  });
+
+  for (const key of navigationKeys) {
+    await page.keyboard.press(key);
+    await expect(note).toBeFocused();
+  }
+
+  expect(
+    await keydowns.evaluate((events) => events.filter((event) => !event.defaultPrevented).map((event) => event.key)),
+  ).toEqual(navigationKeys);
+  await note.selectText();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.type('ic');
+  await expect(note).toHaveValue('My notice');
+  await expect(query).toHaveValue('Initial');
 });
 
 test('loading, result announcements, empty results, retained state and native form reset work', async ({ page }) => {

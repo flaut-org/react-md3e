@@ -3,7 +3,12 @@ import { transformWithEsbuild } from 'vite';
 const source = 'packages/react-md3e/src';
 const packageFiles = {
   '**/tests/**': false,
-  '**/{index,*.types,*.styles,*.generated,*.d}.ts': false,
+  '**/{index,*.config,*.types,*.generated,*.d}.ts': false,
+  '**/*.{classes,constants,styles,tokens}.ts': false,
+  [`${source}/components/menu-item-content/menu-item-selectors.ts`]: false,
+  [`${source}/internal/breakpoints.ts`]: false,
+  [`${source}/styles/{elevation,indicator-colors,native-hidden,surface-colors}.ts`]: false,
+  [`${source}/tokens/shape-variants.ts`]: false,
   [`${source}/**/*.{ts,tsx}`]: true,
 };
 

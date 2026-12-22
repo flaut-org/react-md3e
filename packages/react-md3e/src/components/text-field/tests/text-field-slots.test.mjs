@@ -35,6 +35,18 @@ test('TF-SLOT-ROOT registered root and input-container replacements retain nativ
   assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
 });
 
+test('TextField requires an accessible name even when it has a placeholder', () => {
+  const render = (htmlInput) =>
+    renderToStaticMarkup(createElement(TextField, { label: '', placeholder: 'Lisbon', slotProps: { htmlInput } }));
+
+  for (const htmlInput of [undefined, { 'aria-label': ' ', 'aria-labelledby': '\t' }]) {
+    assert.throws(() => render(htmlInput), /TextField requires a label, aria-label, or aria-labelledby/);
+  }
+
+  assert.match(render({ 'aria-label': 'City' }), /<input\b[^>]*aria-label="City"/);
+  assert.match(render({ 'aria-labelledby': 'city-label' }), /<input\b[^>]*aria-labelledby="city-label"/);
+});
+
 test('error helpers preserve explicit notification semantics and description IDs in server HTML', () => {
   const render = (formHelperText) =>
     renderToStaticMarkup(

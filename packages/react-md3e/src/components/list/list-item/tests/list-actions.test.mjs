@@ -6,6 +6,25 @@ import { IconButton, List, ListItem } from '@flaut-travel/react-md3e';
 
 const render = (props) => renderToStaticMarkup(createElement(List, null, createElement(ListItem, props)));
 
+function renderActionLink({ action, ...props }) {
+  let link;
+
+  render({
+    primary: 'Visit trip',
+    action: { href: '/journeys', ...action },
+    slots: {
+      action(nativeProps) {
+        link = nativeProps;
+
+        return createElement('a', nativeProps);
+      },
+    },
+    ...props,
+  });
+
+  return link;
+}
+
 test('action rows render list, listitem and native action semantics without selection', () => {
   const button = render({
     primary: 'Open trip',
@@ -73,6 +92,64 @@ test('disabled actions keep their announced role and cannot retain a navigation 
   assert.match(button, /<button[^>]*disabled=""/);
   assert.match(link, /role="link" aria-disabled="true" tabindex="-1"/);
   assert.doesNotMatch(link, /href=/);
+});
+test('link actions forward primary and auxiliary clicks to both handlers unless disabled', () => {
+  for (const disabled of [false, true]) {
+    const calls = [];
+    const link = renderActionLink({
+      disabled,
+      action: { onClick: () => calls.push('click'), onAuxClick: () => calls.push('auxclick') },
+      slotProps: {
+        action: { onClick: () => calls.push('slot click'), onAuxClick: () => calls.push('slot auxclick') },
+      },
+    });
+    const click = new Event('click', { cancelable: true });
+    const auxiliary = new Event('auxclick', { cancelable: true });
+
+    link.onClick(click);
+    link.onAuxClick(auxiliary);
+    assert.equal(click.defaultPrevented, disabled);
+    assert.equal(auxiliary.defaultPrevented, disabled);
+    assert.deepEqual(calls, disabled ? [] : ['slot click', 'click', 'slot auxclick', 'auxclick']);
+  }
+});
+test('link actions synthesize a click only on uncanceled Space release', (t) => {
+  for (const disabled of [false, true]) {
+    const link = renderActionLink({
+      disabled,
+      slotProps: {
+        action: {
+          onKeyUp(event) {
+            if (event.shiftKey) {
+              event.preventDefault();
+            }
+          },
+        },
+      },
+    });
+    const target = new EventTarget();
+
+    target.click = t.mock.fn();
+    target.addEventListener('keydown', link.onKeyDown);
+    target.addEventListener('keyup', link.onKeyUp);
+
+    const send = (type, key, shiftKey = false) => {
+      const event = Object.assign(new Event(type, { cancelable: true }), { key, shiftKey });
+
+      target.dispatchEvent(event);
+
+      return event;
+    };
+
+    assert.equal(send('keydown', 'Enter').defaultPrevented, false);
+    assert.equal(send('keyup', 'Enter').defaultPrevented, false);
+    send('keydown', ' ', true);
+    assert.equal(send('keyup', ' ', true).defaultPrevented, true);
+    assert.equal(send('keydown', ' ').defaultPrevented, !disabled);
+    assert.equal(target.click.mock.callCount(), 0);
+    assert.equal(send('keyup', ' ').defaultPrevented, !disabled);
+    assert.equal(target.click.mock.callCount(), disabled ? 0 : 1);
+  }
 });
 test('expansion has deterministic server IDs, controlled precedence and hidden kept content', () => {
   const content = createElement('button', { type: 'button' }, 'Nested action');

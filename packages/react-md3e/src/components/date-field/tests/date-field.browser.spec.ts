@@ -4,6 +4,36 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/date-pickers');
 });
 
+test('date entry clear respects cancellation and returns focus for a replacement date', async ({ page }) => {
+  const example = page.getByRole('region', { name: 'Docked example' });
+  const field = example.getByRole('textbox');
+  const clear = example.getByRole('button', { name: 'Clear', exact: true });
+  const source = example.getByTestId('date-source');
+  const draft = example.getByTestId('draft-date');
+  const canonical = example.locator(':scope > input[type="hidden"]');
+
+  await clear.evaluate((button) => button.addEventListener('click', (event) => event.preventDefault(), { once: true }));
+  await clear.click();
+  await expect(field).toHaveValue('02/28/2024');
+  await expect(source).toBeEmpty();
+  await expect(draft).toHaveText('2024-02-28');
+  await expect(canonical).toHaveValue('2024-02-28');
+
+  await clear.press('Enter');
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue('mm/dd/yyyy');
+  await expect(source).toHaveText('clear');
+  await expect(draft).toBeEmpty();
+  await expect(canonical).toHaveValue('');
+  await expect(example.getByTestId('accepted-date')).toBeEmpty();
+
+  await page.keyboard.type('02292024');
+  await expect(field).toHaveValue('02/29/2024');
+  await expect(source).toHaveText('field');
+  await expect(draft).toHaveText('2024-02-29');
+  await expect(canonical).toHaveValue('2024-02-29');
+});
+
 test('invalid and incomplete raw entry survives controlled synchronization and deletion', async ({ page }) => {
   const field = page.getByRole('textbox', { name: 'Leap date', exact: true });
 
