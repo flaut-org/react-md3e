@@ -49,6 +49,9 @@ hooks or client directive and works in RSC and streamed Suspense fallbacks befor
 | `size`       | CSS width, default 48px                         | Scales the 48px frame and nominal 38px rotor proportionally                            |
 | `color`      | primary (default), secondary, tertiary, inherit | Theme role or inherited ink; contained secondary/tertiary use matching container pairs |
 
+A percentage sets the square frame's width relative to its parent. For example, `size="50%"`
+in a 200px wide parent produces a 100px square regardless of the parent's height.
+
 Finite values are clamped to the range. NaN, infinities, invalid ranges and overflowing ranges are
 rejected. `ref`, `className`, `style`, DOM attributes and events belong in `slotProps.root` and
 forward to the root span. A numeric
@@ -191,7 +194,7 @@ Export: `loadingIndicatorTokens`.
 
 | Key              | CSS custom property                           | Target, state or fallback                                                                                                                                                                                                                                                                                           |
 | ---------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `size`           | `--md-comp-loading-indicator-size`            | Root inline/block size → legacy `--md-loading-indicator-size` → `48px`; centered carrier keeps its existing 38/48 proportion. Explicit `size` or slot inline/block size retains precedence.                                                                                                                         |
+| `size`           | `--md-comp-loading-indicator-size`            | Square frame width, then legacy `--md-loading-indicator-size`, then `48px`. Percentages resolve against the parent width. The centered carrier spans 38/48 of the frame. Explicit `size` or root slot dimensions take precedence.                                                                                   |
 | `color`          | `--md-comp-loading-indicator-color`           | Root ink in **every** color/variant; contour uses `currentColor`. Primary uncontained → legacy `--md-loading-indicator-color` → system primary; contained primary → that legacy control → system onPrimaryContainer; secondary/tertiary → matching system role or contained on-container role; inherit → `inherit`. |
 | `containerColor` | `--md-comp-loading-indicator-container-color` | Contained root background in **every** color; primary/inherit → legacy `--md-loading-indicator-container-color` → system primaryContainer; secondary/tertiary → matching system container. No surface is introduced in the uncontained variant.                                                                     |
 | `borderRadius`   | `--md-comp-loading-indicator-border-radius`   | Root corners → `--md-sys-shape-corner-full` → `9999px`; controls the optional contained surface, not the morph contour.                                                                                                                                                                                             |

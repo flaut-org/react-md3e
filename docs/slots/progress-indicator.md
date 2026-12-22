@@ -150,8 +150,9 @@ geometry. Switching between known and unknown progress replaces the linear graph
 marker (not the progressbar root), so a moving pass does not interpolate into a measured value.
 No public classes, tokens, host element types or slot props change.
 
-The explicit `size` prop supplies its existing inline width/diameter; root slot style remains the
-final inline override. Flat linear heights remain 4/8px and wavy heights 10/14px. Thickness,
+The `size` prop overrides the size token. For circular indicators, a percentage sets the diameter
+relative to the parent width. Explicit root slot dimensions take precedence.
+Flat linear heights remain 4/8px and wavy heights 10/14px. Thickness,
 gap/cap geometry, precompiled wave masks and paths, dash normalization, linear pass timing and
 circular choreography remain coupled to the existing props/build-time geometry, not generic CSS tokens.
 Flat circular unknown progress hides the mounted track slot (including under reduced motion); wavy

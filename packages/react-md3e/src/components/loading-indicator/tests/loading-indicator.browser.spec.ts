@@ -42,6 +42,33 @@ test('LoadingIndicator has named server-rendered progress semantics, 48/38 geome
   }
 });
 
+test('[IND-001] percentage loading frames keep the carrier centered in rectangular parents', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/indicators');
+
+  const frame = page.getByRole('progressbar', { name: 'Responsive loading' });
+  const rotor = frame.locator('[data-md3-loading-rotor]');
+
+  for (const height of [120, 200, 240]) {
+    await frame.evaluate((node, pixels) => {
+      const parent = node.parentElement!;
+
+      parent.style.height = `${pixels}px`;
+      parent.style.display = pixels === 240 ? 'flex' : 'block';
+    }, height);
+
+    const outer = (await frame.boundingBox())!;
+    const inner = (await rotor.boundingBox())!;
+
+    expect(outer.width).toBeCloseTo(100, 0);
+    expect(outer.height).toBeCloseTo(100, 0);
+    expect(inner.width).toBeCloseTo((100 * 38) / 48, 0);
+    expect(inner.height).toBeCloseTo(inner.width, 0);
+    expect(inner.x + inner.width / 2).toBeCloseTo(outer.x + 50, 0);
+    expect(inner.y + inner.height / 2).toBeCloseTo(outer.y + 50, 0);
+  }
+});
+
 test('the indeterminate loader morphs different precompiled silhouettes while CSS owns the timeline', async ({
   page,
 }) => {

@@ -103,6 +103,24 @@ export default function IndicatorsPage() {
             </div>
           ))}
         </section>
+        <section>
+          <h2>Percentage diameters</h2>
+          <div style={{ width: 200, height: 120 }}>
+            <LoadingIndicator
+              variant="contained"
+              size="50%"
+              slotProps={{ root: { 'aria-label': 'Responsive loading' } }}
+            />
+          </div>
+          <div style={{ width: 300, height: 120, marginBlockEnd: 32 }}>
+            <ProgressIndicator
+              type="circular"
+              size="50%"
+              value={100}
+              slotProps={{ root: { 'aria-label': 'Responsive progress' } }}
+            />
+          </div>
+        </section>
         <IndicatorDemo />
         <ThemeProvider theme={theme} colorScheme="dark" slotProps={{ root: { 'data-testid': 'dark-indicator-theme' } }}>
           <h2>Dark theme and RTL</h2>
