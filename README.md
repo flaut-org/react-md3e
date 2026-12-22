@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://react-md3e.flaut.travel" target="_blank">
-    <img width="128" height="128" src="./logo.svg" alt="Material UI logo">
+    <img width="128" height="128" src="https://raw.githubusercontent.com/flaut-org/react-md3e/refs/heads/chore/add-logo/logo.svg" alt="Material UI logo">
   </a>
 </p>
 
