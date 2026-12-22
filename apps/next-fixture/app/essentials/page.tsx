@@ -4,6 +4,7 @@ import { EssentialsDemo } from './essentials-demo/essentials-demo.component';
 import { DisclosureControls } from './disclosure-controls/disclosure-controls.component';
 
 const forest = createTheme({ sourceColor: '#386a20', typography: { plainFontFamily: 'Arial, sans-serif' } });
+const itinerary = 'Select a ✈️ flight from Київ to القاهرة and a return date.';
 
 export default function EssentialsPage() {
   return (
@@ -50,6 +51,26 @@ export default function EssentialsPage() {
         </div>
         <EssentialsDemo />
         <DisclosureControls trigger={<span>Server span</span>} />
+        <div style={{ width: 180, lineHeight: 1.5 }}>
+          <div data-testid="itinerary">{itinerary}</div>
+          <div data-testid="skeleton-content">
+            <Skeleton variant="rectangular" animation={false}>
+              {itinerary}
+            </Skeleton>
+            <Skeleton animation={false}>
+              <span>{itinerary}</span>
+            </Skeleton>
+            <Skeleton variant="rounded" animation={false}>
+              <>
+                {itinerary.slice(0, 9)}
+                {itinerary.slice(9)}
+              </>
+            </Skeleton>
+            <Skeleton variant="circular" width={48} height={48} animation={false}>
+              {0}
+            </Skeleton>
+          </div>
+        </div>
       </main>
     </ThemeProvider>
   );

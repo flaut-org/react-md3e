@@ -145,10 +145,10 @@ test('SK-SLOT-01/02/05 native root decorations merge while Skeleton owns content
   assert.match(html, /data-md3-skeleton=""/);
   assert.match(html, /data-variant="rounded"/);
   assert.match(html, /data-animation="false"/);
-  assert.match(html, /<button type="button">Sizing child<\/button><\/span>$/);
+  assert.match(html, /<span><button type="button">Sizing child<\/button><\/span><\/span>$/);
   assert.doesNotMatch(html, /wrong|ownerState=|slotProps=|slots=/);
 
-  assert.match(render({ width: 0, height: 0, children: 0 }), /style="width:0;height:0"[^>]*>0<\/span>$/);
+  assert.match(render({ width: 0, height: 0, children: 0 }), /style="width:0;height:0"[^>]*><span>0<\/span><\/span>$/);
 });
 
 test('SK-SLOT-02/05 callbacks resolve once and replacement roots preserve current state and children', () => {
@@ -178,7 +178,7 @@ test('SK-SLOT-02/05 callbacks resolve once and replacement roots preserve curren
   assert.ok(classesOf(html).includes(skeletonClasses.circular));
   assert.ok(classesOf(html).includes(skeletonClasses.wave));
   assert.ok(classesOf(html).includes(skeletonClasses.withChildren));
-  assert.match(html, /<span>Avatar<\/span><\/div>$/);
+  assert.match(html, /<span><span>Avatar<\/span><\/span><\/div>$/);
   assert.doesNotMatch(html, /ownerState=|slotProps=|slots=/);
 
   const defaultStates = [];
@@ -247,14 +247,18 @@ test('SK-SLOT-02/07 registered own-prop-only roots receive decorations and Skele
   assert.match(html, /aria-hidden="true"/);
   assert.match(html, /inert=""/);
   assert.match(html, /data-md3-skeleton=""/);
-  assert.match(html, /<span>Sizing content<\/span><\/div>$/);
+  assert.match(html, /<span><span>Sizing content<\/span><\/span><\/div>$/);
   assert.match(composed, /id="outer-root"/);
   assert.match(composed, /data-outer="placeholder"/);
-  assert.match(composed, />Outer content<\/span>$/);
+  assert.match(composed, /><span>Outer content<\/span><\/span>$/);
   assert.ok(classesOf(composed).includes(skeletonClasses.root));
 });
 
 test('SK-CSS-02/08 owner-state child class preserves Boolean(children), not native element inference', () => {
+  for (const children of ['', null, false, true]) {
+    assert.match(render({ children }), /^<span [^>]*><\/span>$/);
+  }
+
   for (const children of [0, '', null, false, 'Sizing text', createElement('span', undefined, 'Sizing child')]) {
     assert.equal(classesOf(render({ children })).includes(skeletonClasses.withChildren), Boolean(children));
   }

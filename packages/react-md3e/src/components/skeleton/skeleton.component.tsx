@@ -43,7 +43,7 @@ export function Skeleton({
       'data-variant': variant,
       'data-animation': animation,
     },
-    children,
+    children == null || typeof children === 'boolean' || children === '' ? null : <span>{children}</span>,
   );
 }
 

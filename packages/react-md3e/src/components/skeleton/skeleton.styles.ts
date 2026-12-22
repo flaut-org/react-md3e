@@ -30,8 +30,11 @@ const styles = {
     background: `linear-gradient(90deg, transparent, var(${skeletonTokens.waveColor}, color-mix(in srgb, ${color('onSurface')} 8%, transparent)), transparent)`,
     animation: `md3-skeleton-wave var(${skeletonTokens.animationDuration}, 1.8s) linear infinite`,
   },
-  '& > *': { visibility: 'hidden' },
-  '&:has(> *)': { blockSize: `var(${skeletonTokens.blockSize}, auto)`, transform: 'none' },
+  '& > span': { display: 'contents', visibility: 'hidden' },
+  '&:has(> span:not(:empty))': {
+    blockSize: `var(${skeletonTokens.blockSize}, auto)`,
+    transform: 'none',
+  },
   '@keyframes md3-skeleton-pulse': { '0%': { opacity: 1 }, '50%': { opacity: 0.4 }, '100%': { opacity: 1 } },
   '@keyframes md3-skeleton-wave': { from: { transform: 'translateX(-100%)' }, to: { transform: 'translateX(100%)' } },
   '@media (prefers-reduced-motion: reduce)': {

@@ -2,6 +2,57 @@ import { expect, test } from '@playwright/test';
 import { skeletonClasses } from '../skeleton.classes';
 import { skeletonTokens } from '../skeleton.tokens';
 
+test('[SKL-001] Skeleton conceals text nodes and reserves their wrapped height', async ({ page }) => {
+  for (const enlarged of [false, true]) {
+    await page.emulateMedia({
+      reducedMotion: enlarged ? 'reduce' : 'no-preference',
+      forcedColors: enlarged ? 'active' : 'none',
+    });
+    await page.goto('/essentials');
+    await page.evaluate((large) => {
+      document.documentElement.dir = large ? 'rtl' : 'ltr';
+      document.documentElement.style.fontSize = large ? '32px' : '16px';
+    }, enlarged);
+
+    const content = page.getByTestId('skeleton-content');
+    const reference = await page.getByTestId('itinerary').evaluate((node) => node.getBoundingClientRect().height);
+    const roots = content.locator('[data-md3-skeleton]');
+
+    expect(reference).toBeGreaterThan(enlarged ? 48 : 24);
+    expect(await roots.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height))).toEqual([
+      reference,
+      reference,
+      reference,
+      48,
+    ]);
+    await expect(roots.last()).toHaveCSS('width', '48px');
+    await expect(roots.last()).toHaveText('0');
+
+    for (const root of await roots.all()) {
+      const visibility = await root.evaluate((node) => {
+        const text = document.createTreeWalker(node, NodeFilter.SHOW_TEXT).nextNode();
+
+        return text?.parentElement && getComputedStyle(text.parentElement).visibility;
+      });
+
+      expect(visibility).toBe('hidden');
+    }
+
+    const original = await content.screenshot();
+
+    await roots.evaluateAll((nodes) => {
+      for (const node of nodes) {
+        const hidden = document.createElement('span');
+
+        hidden.style.visibility = 'hidden';
+        hidden.append(...node.childNodes);
+        node.append(hidden);
+      }
+    });
+    expect((await content.screenshot()).equals(original)).toBe(true);
+  }
+});
+
 test('placeholders are decorative, size preserving and remove descendants from focus', async ({ page }) => {
   await page.goto('/essentials');
 
