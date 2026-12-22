@@ -60,6 +60,9 @@ replace owner-rendered children or inject raw HTML. Native classes/styles and ha
 refs retain cleanup and their exact target. Ordinary consumer native attributes override defaults;
 required roles, identities and structural selectors remain owned by the component.
 
+In both drawer variants, the `NavigationItem` label slot keeps the full destination text.
+Its inner span shows an ellipsis when the text exceeds one line. This leaves room for a trailing badge.
+
 Each applicable part's callback resolves once in the passive family wrapper with the same
 configuration object: supplied content/selection/modal props, variant=modal by default, and
 keepMounted/disableEscapeKeyDown/disableSwipe=false by default. Modal parts resolve for the modal

@@ -311,6 +311,9 @@ export function NavigationDemo() {
           <NavigationItem value="saved" icon={<SampleIcon />}>
             Saved mail
           </NavigationItem>
+          <NavigationItem value="travel" icon={<SampleIcon />}>
+            International journeys and travel reservations across the entire world
+          </NavigationItem>
           <NavigationItem value="disabled" disabled icon={<SampleIcon />}>
             Disabled destination
           </NavigationItem>
@@ -348,6 +351,9 @@ export function NavigationDemo() {
             </NavigationItem>
             <NavigationItem value="second" icon={<SampleIcon />}>
               שמורים
+            </NavigationItem>
+            <NavigationItem value="travel" icon={<SampleIcon />} badge="24">
+              נסיעות בינלאומיות והזמנות של טיסות ומלונות ברחבי העולם
             </NavigationItem>
           </NavigationDrawer>
         </div>

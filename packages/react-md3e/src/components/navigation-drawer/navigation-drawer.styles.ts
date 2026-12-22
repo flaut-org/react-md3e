@@ -68,8 +68,7 @@ const root = {
     'letterSpacing': `var(--_navigation-item-effective-label-letter-spacing, ${labelLarge.letterSpacing})`,
   },
   [`& .${navigationItemClasses.label} > .${navigationAnatomyClasses.itemLabelContent}` as const]: {
-    whiteSpace: 'normal',
-    overflowWrap: 'anywhere',
+    textOverflow: 'ellipsis',
   },
   [`& .${navigationItemClasses.root}[data-selected="true"]` as const]: {
     '--_nav-state-color': `var(${navigationDrawerTokens.selectedStateLayerColor}, var(${navigationDrawerTokens.stateLayerColor}, ${color('onSecondaryContainer')}))`,

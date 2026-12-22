@@ -1,5 +1,61 @@
 import { expect, test } from '@playwright/test';
+import type { Locator } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+
+async function expectTruncatedLabel(item: Locator, lineHeight: number) {
+  const label = item.locator('[data-md3-navigation-inline-label] > span');
+
+  await expect(label).toHaveCSS('line-height', `${lineHeight}px`);
+
+  const geometry = await label.evaluate((element) => ({
+    height: element.getBoundingClientRect().height,
+    width: element.clientWidth,
+    contentWidth: element.scrollWidth,
+  }));
+
+  expect(geometry.height).toBeCloseTo(lineHeight, 0);
+  expect(geometry.width).toBeGreaterThan(0);
+  expect(geometry.contentWidth).toBeGreaterThan(geometry.width);
+  await expect(label).toHaveCSS('text-overflow', 'ellipsis');
+  await expect(label).toHaveCSS('overflow', 'hidden');
+  await item.press('Enter');
+  await expect(item).toHaveAttribute('aria-current', 'page');
+}
+
+test('[ND-003] standard and modal drawers truncate long labels without shortening accessible names', async ({
+  page,
+}) => {
+  const name = 'International journeys and travel reservations across the entire world';
+
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto('/navigation');
+
+  const standard = page.getByTestId('server-drawer');
+
+  await expect(standard).toHaveCSS('width', '360px');
+  await expectTruncatedLabel(standard.getByRole('button', { name, exact: true }), 20);
+  await page.getByRole('button', { name: 'Open navigation drawer', exact: true }).click();
+
+  const dialog = page.getByRole('dialog', { name: 'Modal destinations', exact: true });
+
+  await expect(dialog).toHaveCSS('width', '360px');
+  await expectTruncatedLabel(dialog.getByRole('button', { name, exact: true }), 20);
+});
+
+test('[ND-003] compact RTL drawers keep enlarged labels on one line next to a badge', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/navigation');
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  await page.getByRole('button', { name: 'Open RTL navigation', exact: true }).click();
+
+  const dialog = page.getByRole('dialog', { name: 'RTL modal destinations', exact: true });
+  const name = 'נסיעות בינלאומיות והזמנות של טיסות ומלונות ברחבי העולם 24';
+
+  await expect(dialog).toHaveCSS('width', '264px');
+  await expect(dialog).toHaveCSS('direction', 'rtl');
+  await expectTruncatedLabel(dialog.getByRole('button', { name, exact: true }), 40);
+  await expect(dialog.getByText('24', { exact: true })).toBeInViewport({ ratio: 1 });
+});
 
 test('standard drawer stays inline without a dialog or focus trap and supports arrow navigation', async ({ page }) => {
   await page.goto('/navigation');
