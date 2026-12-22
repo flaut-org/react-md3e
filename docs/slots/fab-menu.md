@@ -71,6 +71,10 @@ fragments/conditionals and still require two-six actions in reading order. Nativ
 reaches each registered action's root slot, retaining keys, callback state and user decoration.
 FabMenuItem is a separate public component with its own slot contract.
 
+The positioner reserves the width of the widest action content for collision detection.
+The popup and pills reveal from its trailing edge. Forward the positioner ref and keep the
+content class on each action's unscaled inner element so the menu can measure it.
+
 Replacements must forward native props, children and ref to semantically compatible actual elements.
 Default slot prop/ref types remain tied to their native targets; custom required props and automatic
 polymorphic ref inference are not supplied. Consumer styles may deliberately change presentation.

@@ -5,6 +5,8 @@ import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import type { SlotProps } from '../../internal/slots/slots.types';
 import type { MenuOwnerState, MenuProps } from '../menu/menu.types';
 import { fabMenuClasses } from './fab-menu.classes';
+import { fabMenuItemClasses } from './fab-menu-item/fab-menu-item.classes';
+import { fabMenuPositioner } from './fab-menu.styles';
 import type {
   FabMenuButtonProps,
   FabMenuOwnerState,
@@ -61,8 +63,30 @@ export function resolveFabMenuSlots(
     { className: fabMenuClasses.backdrop },
     resolveSlotProps(slotProps?.backdrop, ownerState),
   );
-  const positioner = mergeSlotProps<'div'>(
-    { className: fabMenuClasses.positioner },
+  const positioner = mergeFabMenuPopupProps(
+    {
+      className: `${fabMenuPositioner} ${fabMenuClasses.positioner}`,
+      ref(node) {
+        if (!node) {
+          return undefined;
+        }
+
+        const contents = Array.from(node.querySelectorAll<HTMLElement>(`.${fabMenuItemClasses.content}`));
+        const measure = () => {
+          const width = Math.max(...contents.map((element) => element.offsetWidth));
+
+          if (width > 0) {
+            node.style.setProperty('--_fab-menu-content-width', `${width}px`);
+          }
+        };
+        const observer = new ResizeObserver(measure);
+
+        measure();
+        contents.forEach((element) => observer.observe(element, { box: 'border-box' }));
+
+        return () => observer.disconnect();
+      },
+    },
     resolveSlotProps(slotProps?.positioner, ownerState),
   );
   const actions = resolveSlotProps(slotProps?.actions, ownerState);
