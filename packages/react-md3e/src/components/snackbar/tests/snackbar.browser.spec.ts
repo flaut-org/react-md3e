@@ -49,6 +49,45 @@ test('[SB-101] Snackbar supporting text uses BodyMedium without native heading e
   await expect(notice).not.toBeVisible();
 });
 
+test('[SB-102] Enlarged Snackbar text and actions stay reachable in short viewports', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 256 });
+  await page.goto('/essentials');
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+
+  const trigger = page.getByRole('button', { name: 'Show notification', exact: true });
+  const notice = page.locator(`.${snackbarClasses.content}`).filter({ hasText: 'Travel preferences saved' });
+  const message = notice.locator(`.${snackbarClasses.message}`);
+  const undo = notice.getByRole('button', { name: 'Undo' });
+  const close = notice.getByRole('button', { name: 'Close notification' });
+
+  await trigger.click();
+  await expect(message).toHaveCSS('font-size', '28px');
+  await expect(message).toHaveCSS('line-height', '40px');
+  await expect(notice).toBeInViewport({ ratio: 1 });
+  await expect(message).toBeInViewport({ ratio: 1 });
+  await expect(undo).toBeInViewport({ ratio: 1 });
+  await undo.click();
+  await expect(notice).not.toBeVisible();
+  await trigger.click();
+  await expect(notice).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 144 });
+  await expect(notice).toBeInViewport({ ratio: 1 });
+  expect(await message.evaluate((element) => element.getBoundingClientRect().top)).toBeGreaterThanOrEqual(16);
+
+  const scroll = await page.evaluate(() => window.scrollY);
+
+  await page.mouse.move(160, 72);
+  await page.mouse.wheel(0, 300);
+  await expect.poll(() => notice.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  await expect(undo).toBeInViewport({ ratio: 1 });
+  await expect(close).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(scroll);
+  await close.click();
+  await expect(notice).not.toBeVisible();
+  await expect(page.getByTestId('notice-reason')).toHaveText('closeButtonClick');
+});
+
 test('Snackbar announces without taking focus, supports actions and close reasons', async ({ page }) => {
   await page.goto('/essentials');
 

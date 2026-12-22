@@ -2,7 +2,9 @@ import { css } from '@linaria/core';
 import { color, typography, motion } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { buttonClasses } from '../button/button.classes';
+import { buttonTokens } from '../button/button.tokens';
 import { iconButtonClasses } from '../icon-button/icon-button.classes';
+import { iconButtonTokens } from '../icon-button/icon-button.tokens';
 import { snackbarClasses } from './snackbar.classes';
 import { snackbarTokens } from './snackbar.tokens';
 
@@ -35,13 +37,18 @@ const root = {
   'letterSpacing': `var(${snackbarTokens.letterSpacing}, ${bodyMedium.letterSpacing})`,
   'position': 'relative',
   'display': 'flex',
+  'flexWrap': 'wrap',
   'alignItems': 'center',
   'gap': `var(${snackbarTokens.gap}, 8px)`,
   'boxSizing': 'border-box',
   'pointerEvents': 'auto',
   'minInlineSize': `min(var(${snackbarTokens.minWidth}, 344px), calc(100vw - var(${snackbarTokens.viewportGutter}, 16px) * 2))`,
   'maxInlineSize': `min(var(${snackbarTokens.maxWidth}, 560px), calc(100vw - var(${snackbarTokens.viewportGutter}, 16px) * 2))`,
-  'minBlockSize': `var(${snackbarTokens.minHeight}, 48px)`,
+  '--_snackbar-available-height': `calc(100dvh - 2 * var(${snackbarTokens.viewportOffset}, 16px) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))`,
+  'minBlockSize': `min(var(${snackbarTokens.minHeight}, 48px), var(--_snackbar-available-height))`,
+  'maxBlockSize': 'var(--_snackbar-available-height)',
+  'overflowY': 'auto',
+  'overscrollBehavior': 'contain',
   'padding': `var(${snackbarTokens.padding}, 0 8px 0 16px)`,
   'borderRadius': `var(${snackbarTokens.borderRadius}, var(--md-sys-shape-corner-extra-small, 4px))`,
   'color': `var(${snackbarTokens.color}, ${color('inverseOnSurface')})`,
@@ -74,14 +81,30 @@ const message = {
 } satisfies StyleObject;
 const actions = {
   'display': 'flex',
+  'flexWrap': 'wrap',
+  'justifyContent': 'flex-end',
+  'marginInlineStart': 'auto',
+  'maxInlineSize': '100%',
   'alignItems': 'center',
   'gap': `var(${snackbarTokens.actionGap}, 8px)`,
   'flex': '0 0 auto',
   [`& > .${buttonClasses.text}` as const]: {
+    'whiteSpace': 'normal',
+    'overflowWrap': 'anywhere',
+    'blockSize': 'auto',
+    'minBlockSize': 'var(--_height)',
     '--_md3e-context-button-text-color': `var(${snackbarTokens.actionColor}, ${color('inversePrimary')})`,
     '--_md3e-context-button-disabled-label-color': `var(${snackbarTokens.actionColor}, ${color('inversePrimary')})`,
   },
   [`& > .${iconButtonClasses.root}` as const]: { '--_md3e-context-icon-button-icon-color': 'currentColor' },
+  [`& > .${buttonClasses.text}:focus-visible` as const]: {
+    outlineColor: `var(${buttonTokens.focusIndicatorColor}, ${color('inversePrimary')})`,
+    outlineOffset: `var(${buttonTokens.focusIndicatorOffset}, -3px)`,
+  },
+  [`& > .${iconButtonClasses.root}:focus-visible > .${iconButtonClasses.container}` as const]: {
+    outlineColor: `var(${iconButtonTokens.focusRingColor}, ${color('inversePrimary')})`,
+    outlineOffset: `var(${iconButtonTokens.focusRingOffset}, 0px)`,
+  },
   '@media (forced-colors: active)': {
     [`& > .${buttonClasses.text}` as const]: { color: 'LinkText' },
     [`& > .${iconButtonClasses.root}` as const]: { color: 'inherit' },

@@ -2685,6 +2685,21 @@
     ]
   },
   {
+    "id": "SB-102",
+    "component": "Snackbar",
+    "description": "Enlarged text and both actions remain reachable in a short viewport without scrolling the page.",
+    "source": "docs/components/snackbar.md#placement-and-appearance",
+    "category": "responsive",
+    "method": "Measure the notification and its text at 200%, shrink the viewport, scroll with the wheel and activate the controls.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/snackbar/tests/snackbar.browser.spec.ts",
+        "title": "[SB-102] Enlarged Snackbar text and actions stay reachable in short viewports"
+      }
+    ]
+  },
+  {
     "id": "DLG-103",
     "component": "Dialog",
     "description": "Accepted Dialog closure releases backdrop hit testing while native paper exit remains active; a raw pointer click immediately reopens the same mounted paper.",
