@@ -1,6 +1,6 @@
 'use client';
 
-import { createElement, useContext, useId, useState } from 'react';
+import { createElement, useContext, useId, useRef, useState } from 'react';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { useRipple } from '../../../internal/hooks/use-ripple.hook';
@@ -42,6 +42,7 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
   const parent = useContext(MenuContext);
   const id = useId();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
+  const canceledOpenEvents = useRef<WeakSet<Event> | null>(null);
   const effectiveVariant = variant ?? parent.variant;
   const effectiveDensity = density ?? parent.density;
   const isDisabled = disabled || parent.disabled;
@@ -132,10 +133,19 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
       disabled={isDisabled}
       loopFocus={loopFocus}
       onOpenChange={(next, details) => {
+        if (next && canceledOpenEvents.current?.has(details.event)) {
+          details.cancel();
+
+          return;
+        }
+
         changeMenuOpen(next, details, { disabled: isDisabled, onOpenChange, onClose });
 
         if (!details.isCanceled) {
           setUncontrolledOpen(next);
+        } else if (next) {
+          canceledOpenEvents.current ??= new WeakSet();
+          canceledOpenEvents.current.add(details.event);
         }
       }}
     >

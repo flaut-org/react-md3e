@@ -68,7 +68,9 @@ Hidden retained content is excluded from keyboard navigation and the accessibili
   is a nonfocusable semantic separator. Use dividers within a continuous surface, or `layout="grouped"`
   with direct MenuGroup/MenuRadioGroup children for separate surfaces with a transparent gap.
 - MenuSubmenu accepts label, optional leading/textValue, disabled, controlled/uncontrolled open
-  state and the same open/close callbacks. It inherits variant/density and can override them.
+  state and the same open/close callbacks. If you cancel an open request, the same native event
+  cannot reopen that submenu. Return `false` to veto a keyboard event that was already prevented
+  before your callback ran. The submenu inherits variant/density and can override them.
   Its popup accepts native div props/ref through `slotProps.paper` and the shared container/position/focus options. Submenus
   open at inline-end with collision handling; their arrow follows direction.
 

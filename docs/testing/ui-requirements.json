@@ -1881,6 +1881,21 @@
     ]
   },
   {
+    "id": "MS-149",
+    "component": "MenuSubmenu",
+    "description": "A canceled hover cannot reopen the submenu through the same native event. A new keyboard request can still open it.",
+    "source": "docs/components/menu.md#public-api",
+    "category": "behavioral",
+    "method": "Hover once, record event identity and cancellation, then open with ArrowRight and check focus.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/menu/menu-submenu/tests/menu-submenu-slots.browser.spec.ts",
+        "title": "[MS-149] one canceled hover stays closed and a later keyboard request can open"
+      }
+    ]
+  },
+  {
     "id": "TPI-001",
     "component": "ThemeProvider",
     "description": "Saved explicit document preferences are visible before hydration, even when the OS uses the opposite scheme.",

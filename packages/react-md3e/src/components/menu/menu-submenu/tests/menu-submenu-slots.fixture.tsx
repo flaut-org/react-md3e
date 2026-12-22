@@ -1,4 +1,4 @@
-import { createElement, useState } from 'react';
+import { createElement, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Menu } from '../../menu.component';
@@ -58,6 +58,8 @@ function DisabledNativeRoots() {
 
 function Fixture() {
   const [veto, setVeto] = useState(false);
+  const openEvents = useRef<Event[]>([]);
+  const log = useRef<HTMLOutputElement>(null);
   const slotProps: MenuSubmenuSlotProps = {
     root: (state) => ({ 'data-testid': 'submenu-root', 'data-open': state.open }),
     positioner: (state) => ({ 'data-testid': 'submenu-positioner', 'data-open': state.open }),
@@ -96,6 +98,7 @@ function Fixture() {
 
   return (
     <main>
+      <output hidden ref={log} />
       <label>
         <input type="checkbox" checked={veto} onChange={(event) => setVeto(event.target.checked)} />
         Veto submenu opening
@@ -117,7 +120,20 @@ function Fixture() {
             arrow: 'svg',
           }}
           slotProps={slotProps}
-          onOpenChange={(next) => !(next && veto)}
+          onOpenChange={(next, event) => {
+            if (next && document.body.dataset.submenuCase === 'cancel-hover') {
+              const before = event.defaultPrevented;
+
+              event.preventDefault();
+              openEvents.current.push(event);
+
+              const id = openEvents.current.indexOf(event);
+
+              log.current!.value += `${event.type} #${id} trusted=${event.isTrusted} prevented=${before}->${event.defaultPrevented}\n`;
+            }
+
+            return !(next && veto);
+          }}
         >
           <MenuItem>PDF document</MenuItem>
           <MenuItem>Text document</MenuItem>
