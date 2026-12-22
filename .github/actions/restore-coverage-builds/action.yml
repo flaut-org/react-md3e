@@ -1,0 +1,22 @@
+name: Restore coverage builds
+description: Restore the exact browser scripts and source maps for Chromium coverage
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v7
+      with:
+        name: package-build
+    - uses: actions/download-artifact@v7
+      with:
+        name: fixture-coverage
+    - shell: bash
+      run: tar -xf fixture-coverage.tar -C apps/next-fixture .next
+    - uses: actions/download-artifact@v7
+      with:
+        name: storybook-build
+        path: storybook-static
+    - uses: actions/download-artifact@v7
+      with:
+        name: vite-fixture-build
+        path: packages/react-md3e/tests/vite-consumer/dist

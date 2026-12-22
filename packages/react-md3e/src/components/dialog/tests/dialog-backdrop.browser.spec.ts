@@ -84,10 +84,15 @@ for (const scheme of ['expressive', 'standard']) {
           await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
         }
 
-        // Synchronize only with controlled closure, never disappearance/actionability.
         await page.waitForFunction((node) => node.hasAttribute('data-closed'), paper);
 
-        if (dismissal === 'Cancel') {
+        if (dismissal === 'Escape') {
+          await page.waitForFunction((node) => {
+            const opacity = Number(getComputedStyle(node).opacity);
+
+            return opacity > 0 && opacity < 1;
+          }, paper);
+        } else {
           // Reproduce the invisible-scrim window, not just the beginning of the fade.
           await page.waitForFunction(
             (classes) => getComputedStyle(document.querySelector(`.${classes.backdrop}`)!).opacity === '0',
