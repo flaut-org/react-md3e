@@ -1895,6 +1895,7 @@ Export: `tooltipClasses`. [Authoritative slot and class contract](slots/tooltip.
 | `root`           | `md3e-Tooltip-root`           | Actual portal wrapper; mounts with Base UI presence.                                                             |
 | `popper`         | `md3e-Tooltip-popper`         | Actual fixed Base UI positioner; retains collision/anchor tracking.                                              |
 | `tooltip`        | `md3e-Tooltip-tooltip`        | Actual Base UI popup, compiled surface/motion and plain/rich semantics.                                          |
+| `scrollport`     | `md3e-Tooltip-scrollport`     | Rich tooltip content. The headline, body, and actions scroll together when space is limited.                     |
 | `arrow`          | `md3e-Tooltip-arrow`          | Base UI positioned Material caret, rendered only when arrow is true.                                             |
 | `headline`       | `md3e-Tooltip-headline`       | Rich-only nonempty headline, used as the default dialog name.                                                    |
 | `body`           | `md3e-Tooltip-body`           | title content in both variants.                                                                                  |

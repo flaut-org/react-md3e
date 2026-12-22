@@ -3,6 +3,7 @@ export const tooltipClasses = {
   root: 'md3e-Tooltip-root',
   popper: 'md3e-Tooltip-popper',
   tooltip: 'md3e-Tooltip-tooltip',
+  scrollport: 'md3e-Tooltip-scrollport',
   arrow: 'md3e-Tooltip-arrow',
   headline: 'md3e-Tooltip-headline',
   body: 'md3e-Tooltip-body',

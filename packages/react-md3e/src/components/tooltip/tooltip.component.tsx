@@ -22,6 +22,7 @@ import {
   tooltipPortal,
   tooltipPositioner,
   tooltipPopup,
+  tooltipScrollport,
   tooltipHeadline,
   tooltipBody,
   tooltipActions,
@@ -255,7 +256,7 @@ export function Tooltip(inProps: TooltipProps) {
                     render={slotRender(slots?.arrow ? createElement(slots.arrow) : undefined)}
                   />
                 )}
-                {content}
+                <div className={`${tooltipScrollport} ${tooltipClasses.scrollport}`}>{content}</div>
               </BasePopover.Popup>
             </BasePopover.Positioner>
           </BasePopover.Portal>
