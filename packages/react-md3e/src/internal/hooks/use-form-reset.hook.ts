@@ -3,7 +3,10 @@
 import { useLayoutEffect, useRef } from 'react';
 
 /** Follow native form ownership, including controls associated through the form attribute. */
-export function useFormReset(getInput: () => HTMLInputElement | null | undefined, reset: () => void) {
+export function useFormReset(
+  getInput: () => HTMLInputElement | HTMLTextAreaElement | null | undefined,
+  reset: () => void,
+) {
   const resetRef = useRef(reset);
 
   useLayoutEffect(() => {

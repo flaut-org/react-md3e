@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
+import { useFormReset } from '../../internal/hooks/use-form-reset.hook';
 import { mergeSlotProps } from '../../internal/slots/merge-slot-props';
 import { resolveSlotProps } from '../../internal/slots/resolve-slot-props';
 import { SlotElement } from '../../internal/slots/slot-element.component';
@@ -143,17 +144,13 @@ export function DateEntry({
     secondInput.current?.setCustomValidity(message);
   }, [validationError, message, onValidation]);
 
-  useEffect(() => {
-    const form = firstInput.current?.form;
-    const reset = () => {
+  useFormReset(
+    () => firstInput.current,
+    () => {
       setEditing((previous) => ({ ...previous, raw: display(), errors: [] }));
       onReset?.();
-    };
-
-    form?.addEventListener('reset', reset);
-
-    return () => form?.removeEventListener('reset', reset);
-  });
+    },
+  );
 
   const update = (raw: string[], source: DateChangeContext['source'] = 'field') => {
     let pieces = raw;

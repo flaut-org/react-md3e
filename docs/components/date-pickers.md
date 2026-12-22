@@ -142,8 +142,9 @@ ranges use `name.start` and `name.end`, independently overridable by `startName`
 fields submit their current canonical value. Pickers submit their saved value while editing an
 uncontrolled overlay; on acceptance it updates. A controlled parent's echoed value is authoritative
 for form serialization. Native custom validity blocks invalid, incomplete or required empty entry.
-Uncontrolled fields/pickers restore defaultValue on native form reset; controlled values stay owned
-by the caller. No synthetic change/accept callback is fired by reset.
+A native form reset restores `defaultValue` for uncontrolled fields and pickers. Controlled values
+stay with the caller. If you call `preventDefault()` on the reset event, fields and pickers keep
+their edits, validation errors, and submitted values. Reset never calls `onChange` or `onAccept`.
 
 ## Presentation and accessibility
 
