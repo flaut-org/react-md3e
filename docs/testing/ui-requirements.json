@@ -953,6 +953,21 @@
     ]
   },
   {
+    "id": "AV-077",
+    "component": "Avatar",
+    "description": "Two-letter initials stay on one line inside the avatar, both standalone and in a ListItem, when the document font size doubles.",
+    "source": "docs/components/avatar.md#accessible-names-and-fallback-content",
+    "category": "layout",
+    "method": "Measure the computed font, text range and avatar bounds for direct and nested initials at normal, wrapper-only and doubled root font sizes.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/avatar/tests/avatar.browser.spec.ts",
+        "title": "[AV-077] enlarged initials fit standalone and ListItem avatars on one line"
+      }
+    ]
+  },
+  {
     "id": "LIS-002",
     "component": "ListItem",
     "description": "Leading and trailing text inputs stay reachable through action-list navigation, retain native editing and share one external Tab stop. Authored negative tab stops and hidden checkbox inputs remain excluded.",

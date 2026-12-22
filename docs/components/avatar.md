@@ -46,6 +46,11 @@ The default 40px circle fits the Material List avatar slot. The other sizes and 
 extensions. Avatars use `primaryContainer`, `onPrimaryContainer`, and `titleMedium` from the nearest
 theme. Forced colors preserve a visible boundary.
 
+Initials stay on one line, both in a list and on their own. As the document font grows, the
+initials scale up to half the preset avatar size: 16px for small, 20px for medium, and 28px for
+large. This keeps short initials inside the fixed shape while the adjacent name can grow and wrap.
+Use `avatarTokens.fontSize` to override the cap, for example with a custom `avatarTokens.containerSize`.
+
 ## Image loading
 
 Avatars without an image need no hydration. For images, the server renders an `img` with
@@ -104,7 +109,7 @@ Export: `avatarTokens`.
 | `containerColor` | `--md-comp-avatar-container-color`  | System `primary-container` on the root, with the existing generated light/dark fallback.                                             |
 | `contentColor`   | `--md-comp-avatar-content-color`    | System `on-primary-container` on the root, inherited by text and default icon.                                                       |
 | `fontFamily`     | `--md-comp-avatar-font-family`      | System `title-medium-font`, then the generated default font family.                                                                  |
-| `fontSize`       | `--md-comp-avatar-font-size`        | System `title-medium-size`, then `1rem`.                                                                                             |
+| `fontSize`       | `--md-comp-avatar-font-size`        | System `title-medium-size`, then `1rem`, capped at half the preset size: `16px` small, `20px` medium, `28px` large.                  |
 | `lineHeight`     | `--md-comp-avatar-line-height`      | System `title-medium-line-height`, then `1.5rem`.                                                                                    |
 | `fontWeight`     | `--md-comp-avatar-font-weight`      | System `title-medium-weight`, then `500`.                                                                                            |
 | `letterSpacing`  | `--md-comp-avatar-letter-spacing`   | System `title-medium-tracking`, then `0.0125rem`.                                                                                    |

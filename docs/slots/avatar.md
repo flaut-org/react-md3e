@@ -129,7 +129,7 @@ on descendants. Image/fallback inherit physically from the same root; Avatar own
 | `containerColor` | `--md-comp-avatar-container-color`  | System `primary-container` on the root, with the existing generated light/dark fallback.                                             |
 | `contentColor`   | `--md-comp-avatar-content-color`    | System `on-primary-container` on the root, inherited by text and default icon.                                                       |
 | `fontFamily`     | `--md-comp-avatar-font-family`      | System `title-medium-font`, then the generated default font family.                                                                  |
-| `fontSize`       | `--md-comp-avatar-font-size`        | System `title-medium-size`, then `1rem`.                                                                                             |
+| `fontSize`       | `--md-comp-avatar-font-size`        | System `title-medium-size`, then `1rem`, capped at half the preset size: `16px` small, `20px` medium, `28px` large.                  |
 | `lineHeight`     | `--md-comp-avatar-line-height`      | System `title-medium-line-height`, then `1.5rem`.                                                                                    |
 | `fontWeight`     | `--md-comp-avatar-font-weight`      | System `title-medium-weight`, then `500`.                                                                                            |
 | `letterSpacing`  | `--md-comp-avatar-letter-spacing`   | System `title-medium-tracking`, then `0.0125rem`.                                                                                    |
@@ -137,6 +137,8 @@ on descendants. Image/fallback inherit physically from the same root; Avatar own
 | `imageObjectFit` | `--md-comp-avatar-image-object-fit` | `cover` on the actual native image.                                                                                                  |
 
 Typography is consumed once on the root and inherited by the fallback, including its Base UI branch.
+Initials stay on one line. The size cap applies only to the default font size. If you change
+`containerSize`, set `fontSize` separately to suit the new dimensions.
 Forced colors deliberately retain Canvas/CanvasText colors and the `1px` visible boundary rather
 than custom colors. Consumer slot CSS can override individual parts, but root tokens are the coupled
 way to change the whole avatar. For example:
