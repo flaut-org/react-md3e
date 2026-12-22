@@ -1,5 +1,14 @@
 import { expect, test } from '@playwright/test';
-import type { Locator } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
+
+async function openFitPicker(page: Page, id: string, modal = true) {
+  const trigger = page.getByTestId(`open-fit-${id}`);
+
+  await expect(trigger).toHaveAttribute('data-fit-trigger', modal ? 'modal' : 'docked');
+  await trigger.click();
+
+  return trigger;
+}
 
 async function settledPaper(paper: Locator) {
   await expect(paper).toBeVisible();
@@ -72,7 +81,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       for (const scenario of scenarios) {
         await page.setViewportSize({ width: scenario.width, height: scenario.height });
         await page.goto('/date-pickers');
-        await page.getByTestId(`open-fit-${scenario.id}`).click();
+        await openFitPicker(page, scenario.id);
 
         const paper = page.getByTestId(`fit-${scenario.id}-paper`);
 
@@ -110,7 +119,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       for (const scenario of scenarios) {
         await page.setViewportSize({ width: scenario.width, height: 900 });
         await page.goto('/date-pickers');
-        await page.getByTestId('open-fit-range-week').click();
+        await openFitPicker(page, 'range-week', scenario.modal);
 
         const paper = page.getByTestId('fit-range-week-paper');
 
@@ -150,9 +159,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       await page.setViewportSize({ width: 390, height: 900 });
       await page.goto('/date-pickers');
 
-      const trigger = page.getByTestId('open-fit-single-week');
-
-      await trigger.click();
+      const trigger = await openFitPicker(page, 'single-week');
 
       const paper = page.getByTestId('fit-single-week-paper');
       const input = paper.getByRole('textbox');
@@ -198,7 +205,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
           'fullscreen-range-week',
           'fullscreen-range-forwarding-week',
         ]) {
-          await page.getByTestId(`open-fit-${id}`).click();
+          await openFitPicker(page, id);
 
           const paper = page.getByTestId(`fit-${id}-paper`);
 

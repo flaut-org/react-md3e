@@ -3,6 +3,14 @@
 import { useState } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { DatePicker, DateRangePicker } from '@flaut-travel/react-md3e';
+import type { DatePickerOwnerState } from '@flaut-travel/react-md3e';
+
+function fitTrigger(id: string) {
+  return ({ modal }: DatePickerOwnerState) => ({
+    'data-testid': `open-fit-${id}`,
+    'ref': (button: HTMLButtonElement | null) => button?.setAttribute('data-fit-trigger', modal ? 'modal' : 'docked'),
+  });
+}
 
 function ForwardingPaper(props: ComponentPropsWithRef<'section'>) {
   return <section {...props} />;
@@ -23,7 +31,7 @@ export function PickerFitDemo() {
         today="2024-02-29"
         onChange={() => setChanges((count) => count + 1)}
         slotProps={{
-          openPickerButton: { 'data-testid': 'open-fit-single-week' },
+          openPickerButton: fitTrigger('single-week'),
           layout: { 'data-testid': 'fit-single-week-paper' },
         }}
       />
@@ -35,7 +43,7 @@ export function PickerFitDemo() {
         defaultValue="2024-02-29"
         today="2024-02-29"
         slotProps={{
-          openPickerButton: { 'data-testid': 'open-fit-constrained-week' },
+          openPickerButton: fitTrigger('constrained-week'),
           layout: { 'data-testid': 'fit-constrained-week-paper' },
         }}
       />
@@ -47,7 +55,7 @@ export function PickerFitDemo() {
         defaultValue="2024-02-29"
         today="2024-02-29"
         slotProps={{
-          openPickerButton: { 'data-testid': 'open-fit-fullscreen-week' },
+          openPickerButton: fitTrigger('fullscreen-week'),
           layout: { 'data-testid': 'fit-fullscreen-week-paper' },
         }}
       />
@@ -57,7 +65,7 @@ export function PickerFitDemo() {
         defaultValue="2024-02-29"
         today="2024-02-29"
         slotProps={{
-          openPickerButton: { 'data-testid': 'open-fit-single-ordinary' },
+          openPickerButton: fitTrigger('single-ordinary'),
           layout: { 'data-testid': 'fit-single-ordinary-paper' },
         }}
       />
@@ -70,7 +78,7 @@ export function PickerFitDemo() {
         today="2024-02-29"
         slots={{ layout: ForwardingPaper }}
         slotProps={{
-          openPickerButton: { 'data-testid': 'open-fit-fullscreen-forwarding-week' },
+          openPickerButton: fitTrigger('fullscreen-forwarding-week'),
           layout: { 'data-testid': 'fit-fullscreen-forwarding-week-paper' },
         }}
       />
@@ -88,7 +96,7 @@ export function PickerFitDemo() {
             today="2024-02-29"
             slots={forwarding ? { layout: ForwardingPaper } : {}}
             slotProps={{
-              openPickerButton: { 'data-testid': `open-fit-${id}` },
+              openPickerButton: fitTrigger(id),
               layout: { 'data-testid': `fit-${id}-paper` },
             }}
           />
@@ -102,7 +110,7 @@ export function PickerFitDemo() {
         defaultValue={['2024-02-29', '2024-03-04']}
         today="2024-02-29"
         slotProps={{
-          openPickerButton: { 'data-testid': 'open-fit-range-week' },
+          openPickerButton: fitTrigger('range-week'),
           layout: { 'data-testid': 'fit-range-week-paper' },
         }}
       />
