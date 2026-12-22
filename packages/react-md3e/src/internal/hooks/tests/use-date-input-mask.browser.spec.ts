@@ -1,6 +1,23 @@
 import { expect, test } from '@playwright/test';
 import type { Locator } from '@playwright/test';
 
+async function expectSelection(field: Locator, start: number, end: number) {
+  await expect
+    .poll(() => field.evaluate((input: HTMLInputElement) => [input.selectionStart, input.selectionEnd]))
+    .toEqual([start, end]);
+}
+
+async function focusMonth(field: Locator) {
+  await field.focus();
+  await expectSelection(field, 0, 2);
+}
+
+async function selectWholeDate(field: Locator) {
+  await focusMonth(field);
+  await field.press('ControlOrMeta+a');
+  await expectSelection(field, 0, (await field.inputValue()).length);
+}
+
 async function cut(field: Locator) {
   return field.evaluate((input) => {
     const clipboardData = new DataTransfer();
@@ -28,8 +45,9 @@ test('cutting and replacing a day keeps the form value in sync without changing 
   const field = page.getByRole('textbox', { name: 'Form field', exact: true });
   const birthday = page.locator('input[name="birthday"]');
 
-  await field.press('Home');
+  await focusMonth(field);
   await field.press('ArrowRight');
+  await expectSelection(field, 3, 5);
   expect(await cut(field), 'Only the selected day belongs on the clipboard').toBe('29');
   await expect(field).toHaveValue('02/dd/2024');
   await expect(field).toHaveAttribute('aria-invalid', 'true');
@@ -50,14 +68,14 @@ test('canceled and read-only edits cannot cut or replace the date', async ({ pag
   });
 
   for (const field of [editable, readOnly]) {
-    await field.press('ControlOrMeta+a');
+    await selectWholeDate(field);
     expect(await cut(field), 'A blocked cut must not overwrite the clipboard').toBe('');
     await expect(field).toHaveValue('02/29/2024');
     await paste(field, '01012025');
     await expect(field).toHaveValue('02/29/2024');
   }
 
-  await editable.focus();
+  await selectWholeDate(editable);
   await paste(editable, '01012025');
   await expect(editable, 'Canceling one paste must not suppress the next paste').toHaveValue('01/01/2025');
 });
@@ -65,7 +83,7 @@ test('canceled and read-only edits cannot cut or replace the date', async ({ pag
 test('a separator completes a short section and Backspace moves past an empty year', async ({ page }) => {
   const field = page.getByRole('textbox', { name: 'Leap date', exact: true });
 
-  await field.press('Home');
+  await focusMonth(field);
   await field.pressSequentially('1/2/');
   await expect(field).toHaveValue('01/02/2024');
   await field.press('Backspace');
@@ -82,7 +100,9 @@ test('pasting a whole range replaces both dates while a year edit only affects t
 }) => {
   const field = page.getByRole('textbox', { name: 'Form range', exact: true });
 
+  await focusMonth(field);
   await field.press('End');
+  await expectSelection(field, 19, 23);
   await paste(field, '1231202401012025');
   await expect(field).toHaveValue('12/31/2024 – 01/01/2025');
   await expect(page.locator('input[name="trip.start"]')).toHaveValue('2024-12-31');
@@ -100,7 +120,7 @@ test('IME candidates stay unformatted until commit, then section editing resumes
   const field = page.getByRole('textbox', { name: 'Form field', exact: true });
   const ime = await context.newCDPSession(page);
 
-  await field.press('ControlOrMeta+a');
+  await selectWholeDate(field);
   await ime.send('Input.imeSetComposition', { text: '0315', selectionStart: 4, selectionEnd: 4 });
   await expect(field, 'The mask must not insert separators into an IME candidate').toHaveValue('0315');
   await expect(page.locator('input[name="birthday"]')).toHaveValue('');
