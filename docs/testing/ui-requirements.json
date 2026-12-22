@@ -1735,6 +1735,21 @@
     ]
   },
   {
+    "id": "MGR-001",
+    "component": "MenuGroup",
+    "description": "At 320 CSS px, long words in menu captions wrap without horizontal scrolling or overlap, including in RTL at 200% text size.",
+    "source": "docs/components/menu.md#public-api",
+    "category": "layout",
+    "method": "Measure caption line rectangles, group spacing and scroll extents in a short viewport. Check accessible names and keyboard access to the last command.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/menu/menu-group/tests/menu-group-reflow.browser.spec.ts",
+        "title": "[MGR-001] long menu captions wrap without introducing horizontal scrolling"
+      }
+    ]
+  },
+  {
     "id": "CSS-003",
     "component": "Button",
     "description": "Explicit disabled tokens outrank ordinary variant and selected/unselected colors for unavailable toggles.",

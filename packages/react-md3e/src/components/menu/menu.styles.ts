@@ -133,6 +133,7 @@ const groupLabelStyles = {
   lineHeight: `var(${menuGroupTokens.labelLineHeight}, ${groupLabelTypography.lineHeight})`,
   fontWeight: `var(${menuGroupTokens.labelFontWeight}, ${groupLabelTypography.fontWeight})`,
   letterSpacing: `var(${menuGroupTokens.labelLetterSpacing}, ${groupLabelTypography.letterSpacing})`,
+  overflowWrap: 'anywhere',
   paddingBlock: `var(${menuGroupTokens.labelPaddingBlock}, 8px)`,
   paddingInline: `var(${menuGroupTokens.labelPaddingInline}, 16px)`,
   color: `var(${menuGroupTokens.labelColor}, var(--_menu-supporting))`,

@@ -64,6 +64,7 @@ Hidden retained content is excluded from keyboard navigation and the accessibili
   JSX labels. Icons are decorative; supporting text is an accessible description and shortcuts do
   not replace or extend the primary accessible name. Content may wrap and grow.
 - MenuGroup and MenuRadioGroup accept a visible label or an accessible name in `slotProps.root`.
+  Long words in a group caption wrap so the menu can scroll vertically without scrolling sideways.
   MenuDivider
   is a nonfocusable semantic separator. Use dividers within a continuous surface, or `layout="grouped"`
   with direct MenuGroup/MenuRadioGroup children for separate surfaces with a transparent gap.
