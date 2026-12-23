@@ -326,3 +326,91 @@ test('[SRCH-098] the full-screen portal does not shift the flight search bar', a
   await expect(input).toBeFocused();
   expect(await bar.boundingBox()).toEqual(origin);
 });
+
+test('[DOCS-009] Fab and ExtendedFab examples respond to controls and scrolling', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('components/fab/');
+  await page.evaluate(() => document.fonts.ready);
+
+  const sizes = page.locator('#fab-sizes');
+  const colors = page.locator('#fab-colors');
+  const bookmark = colors.getByRole('button', { name: 'Bookmark (primary)' });
+
+  await sizes.getByRole('button', { name: 'Add a page (large)' }).click();
+  await expect(sizes.getByRole('status').filter({ hasText: 'Pages added' })).toHaveText('Pages added: 1');
+  await colors.getByRole('checkbox', { name: 'Container' }).click();
+  await expect(colors.getByText('primary', { exact: true }).first()).toBeVisible();
+
+  const shadow = await bookmark.evaluate((node) => getComputedStyle(node).boxShadow);
+
+  await colors.getByRole('checkbox', { name: 'Lowered' }).click();
+  await expect(bookmark).not.toHaveCSS('box-shadow', shadow);
+  await colors.getByRole('checkbox', { name: 'Disabled' }).click();
+  await expect(bookmark).toBeDisabled();
+
+  const extended = page.locator('#extended-sizes');
+  const labels = extended.getByRole('switch', { name: 'Show labels' });
+
+  await labels.evaluate((node) => node.scrollIntoView({ block: 'center' }));
+
+  const origin = await labels.boundingBox();
+
+  await labels.click();
+
+  for (const [size, width] of [
+    ['small', 56],
+    ['medium', 80],
+    ['large', 96],
+  ] as const) {
+    await expect(extended.getByRole('button', { name: `Draft (${size})` })).toHaveCSS('width', `${width}px`);
+  }
+
+  expect(await labels.boundingBox()).toEqual(origin);
+
+  const scroll = page.locator('#scroll-to-top');
+  const destinations = scroll.getByRole('list', { name: 'Destinations' });
+  const back = scroll.getByRole('button', { name: 'Back to top' });
+
+  await destinations.hover();
+  await page.mouse.wheel(0, 150);
+  await expect(back).toHaveCSS('width', '56px');
+  await back.click();
+  await expect.poll(() => destinations.evaluate((node) => node.scrollTop)).toBe(0);
+  await expect(back).not.toHaveCSS('width', '56px');
+  await scroll.getByRole('button', { name: 'Copy code' }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('export function ScrollToTop()');
+});
+
+test('[DOCS-010] FabMenu examples support keyboard dismissal, creation and undo in RTL', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.goto('components/fab/');
+
+  const trip = page.getByRole('button', { name: 'Add to trip' });
+
+  await trip.press('Enter');
+  await expect(page.getByRole('menuitem', { name: 'Hotel' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(trip).toBeFocused();
+
+  const example = page.locator('#create-menu');
+  const create = example.getByRole('button', { name: 'Create', exact: true });
+  const menu = page.getByRole('menu', { name: 'Create' });
+  const undo = menu.getByRole('menuitem', { name: 'Undo' });
+  const result = example.locator('output');
+
+  await example.getByRole('switch', { name: 'Right to left' }).click();
+  await create.click();
+  await expect(menu).toHaveCSS('direction', 'rtl');
+  await expect(undo).toBeDisabled();
+  await expect(menu).toHaveCSS('height', '176px');
+  expect((await menu.boundingBox())!.y).toBeGreaterThan(
+    (await result.boundingBox())!.y + (await result.boundingBox())!.height,
+  );
+  await menu.getByRole('menuitem', { name: 'New folder' }).click();
+  await expect(result).toHaveText('Last created: Folder · Total: 1');
+  await create.click();
+  await undo.click();
+  await expect(result).toHaveText('No files or folders yet');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});

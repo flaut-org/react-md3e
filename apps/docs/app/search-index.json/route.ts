@@ -1,5 +1,6 @@
 import { components, guides } from '@/lib/catalog';
 import { searchExamples } from '@/lib/search-examples';
+import { fabExamples } from '@/lib/fab-examples';
 import { guideFile, ownerOf, pageSource, parts, splitGuide } from '@/lib/content';
 import { propData } from '@/ui/api-reference/data';
 import type { SearchEntry } from '@/ui/docs-search/results';
@@ -43,8 +44,10 @@ export function GET() {
     });
   }
 
-  for (const { id, title, description } of searchExamples) {
-    entries.push({ group: 'Examples', title, href: `/components/search/#${id}`, text: description });
+  for (const [slug, examples] of Object.entries({ search: searchExamples, fab: fabExamples })) {
+    for (const { id, title, description } of examples) {
+      entries.push({ group: 'Examples', title, href: `/components/${slug}/#${id}`, text: description });
+    }
   }
 
   for (const guide of guides) {

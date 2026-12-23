@@ -174,7 +174,7 @@ function Sample({ slug, compact }: PreviewProps) {
     case 'icon-button':
     case 'toolbar':
     case 'fab':
-      return <ActionPreview slug={slug} />;
+      return <ActionPreview slug={slug} compact={compact ?? false} />;
     case 'accordion':
       return (
         <div className={styles.control}>
