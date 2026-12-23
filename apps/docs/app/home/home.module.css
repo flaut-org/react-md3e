@@ -33,7 +33,15 @@
   font-family: Roboto, sans-serif;
 }
 
+@font-face {
+  font-family: 'Roboto Flex Heading Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 700;
+  size-adjust: 95.75%;
+}
+
 .home h1 {
+  font-family: 'Roboto Flex Variable', 'Roboto Flex Heading Fallback', sans-serif;
   font-size: clamp(2rem, 4.55vw, 3.5625rem);
   line-height: 1.125;
   font-weight: 700;
@@ -98,6 +106,7 @@
 
 .lead > p,
 .galleryHeader p {
+  font-family: Roboto, Arial, sans-serif;
   max-width: 65ch;
 }
 

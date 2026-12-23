@@ -110,11 +110,14 @@ different timing. Keep state changes, drag input, and continuous cycles distinct
   Handle thickness and value labels use fast spatial timing. Colors use fast effects.
   Labels grow from the handle-facing edge with scale between 0 and 1. They hide after the closing animation.
   Interrupting the animation reverses the same `CSSAnimation` at its current position.
-- Dialog transforms, Collapsible height, sheet movement, and docked Search use default spatial timing.
+- Dialog transforms, Collapsible height, and sheet movement use default spatial timing.
   Sheet scrims use default effects. [Shape](components/shape.md) uses default spatial timing unless overridden.
   `shapeTokens.morphDuration` and `shapeTokens.morphEasing` take precedence over the compatibility variables
   `--md3e-shape-morph-duration` and `--md3e-shape-morph-easing`.
-- [Search](components/search.md) uses slow spatial timing for full-screen geometry. The header stays opaque
+- [Search](components/search.md) uses fast spatial timing for docked horizontal expansion and results
+  scaling and default spatial timing for docked vertical movement and dismissal. Full-screen geometry
+  uses the slow spatial duration with the slow effects curve. The curve prevents the panel
+  from shrinking past the bar or expanding past the viewport. The header stays opaque
   while results and scrims fade. Input offsets and icon slots share bounded default effects timing (200ms)
   to avoid clipping. Leading icons rotate and crossfade. Trailing adornments fade and scale.
   The source bar returns after exit with text and icons aligned. Keyboard dismissal retains the focus

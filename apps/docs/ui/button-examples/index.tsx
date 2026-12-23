@@ -1,12 +1,9 @@
-import type { ReactNode } from 'react';
 import { Button } from '@flaut-travel/react-md3e';
-import { Highlight } from '@/ui/code-block';
-import { Icon } from '@/ui/icon';
-import { CodeArea } from '../scroll-area';
+import { Example } from '../example';
 import { Playground } from './playground';
-import { ButtonStates, Preview } from './preview';
+import { ButtonStates } from './preview';
 import { iconSource, paths, sizes, variants } from './samples';
-import styles from './examples.module.css';
+import styles from '../examples.module.css';
 
 function exampleCode(name: string, rows: readonly string[]) {
   return `import { Button } from '@flaut-travel/react-md3e';
@@ -60,42 +57,12 @@ export function ButtonStates() {
   );
 }`;
 
-interface ExampleProps {
-  id: string;
-  title: string;
-  description: ReactNode;
-  code: string;
-  children: ReactNode;
-}
-
-function Example({ id, title, description, code, children }: ExampleProps) {
-  return (
-    <section id={id} className={styles.section} aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`}>{title}</h2>
-      <p>{description}</p>
-      <div className={styles.card}>
-        <Preview title={title} code={code}>
-          {children}
-        </Preview>
-        <details open={id === 'variants'}>
-          <summary>
-            TSX code
-            <Icon name="keyboard_arrow_down" size={18} />
-          </summary>
-          <CodeArea>
-            <Highlight code={code} />
-          </CodeArea>
-        </details>
-      </div>
-    </section>
-  );
-}
-
 export function ButtonExamples() {
   return (
     <div className={styles.examples}>
       <Playground />
       <Example
+        showCode
         id="variants"
         title="Variants"
         description="Use filled buttons for primary actions. Choose tonal, elevated, outlined, or text buttons for actions that need less emphasis."

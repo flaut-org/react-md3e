@@ -214,3 +214,115 @@ test.describe('static HTML', () => {
     await expect(page.locator('#button-variant')).toContainText('tonal');
   });
 });
+
+test('[DOCS-007] icon names reserve one glyph before the symbol font loads', async ({ page }) => {
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+
+  await page.route(/\.woff2$/, async (route) => {
+    await pending;
+    await route.continue();
+  });
+
+  const requested = page.waitForRequest(/\/symbols\..*\.woff2$/);
+
+  await page.goto('./', { waitUntil: 'domcontentloaded' });
+  await requested;
+
+  const icons = page.locator('.material-symbols-rounded:visible');
+  const sizes = () =>
+    icons.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const { width, height } = node.getBoundingClientRect();
+
+        return [width, height, parseFloat(getComputedStyle(node).fontSize)];
+      }),
+    );
+  const before = await sizes();
+  const heroPositions = async () => {
+    const positions = [];
+
+    for (const width of [320, 1061, 1728]) {
+      await page.setViewportSize({ width, height: 900 });
+      positions.push(
+        await page
+          .locator('main h1, main h1 + p, main a')
+          .evaluateAll((nodes) => nodes.slice(0, 3).map((node) => node.getBoundingClientRect().top)),
+      );
+    }
+
+    return positions;
+  };
+  const positions = await heroPositions();
+
+  release();
+  await page.evaluate(() => document.fonts.ready);
+  expect(await heroPositions()).toEqual(positions);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  expect(before.length).toBeGreaterThan(0);
+  expect(before).toEqual(await sizes());
+
+  for (const [width, height, size] of before) {
+    expect(width).toBe(size);
+    expect(height).toBe(size);
+  }
+});
+
+test('[DOCS-008] Search examples filter flights, load stations and submit inline', async ({ page }) => {
+  await page.goto('components/search/');
+
+  const flights = page.getByRole('searchbox', { name: 'Search flights' });
+  const dialog = page.getByRole('dialog');
+
+  await expect(
+    page.locator('#filter-flights, #station-search').getByRole('button', { name: 'Expand preview' }),
+  ).toHaveCount(0);
+  await flights.click();
+  await expect(dialog).toHaveCSS('left', '0px');
+  await expect(dialog).toHaveCSS('top', '0px');
+  await dialog.getByRole('button', { name: 'Nonstop', exact: true }).click();
+  await expect(dialog.getByText('Lisbon · 1 stop')).toHaveCount(0);
+  await dialog.getByText('Madrid · Nonstop').click();
+  await expect(dialog).toHaveCount(0);
+  await expect(flights).toHaveValue('Madrid');
+  await page.getByRole('searchbox', { name: 'Search stations' }).click();
+  await dialog.getByRole('searchbox').fill('London');
+  await expect(dialog.getByRole('progressbar')).toBeVisible();
+  await expect(dialog.getByRole('listitem')).toHaveCount(2);
+  await dialog.getByRole('searchbox').fill('Paris');
+  await expect(dialog.getByText('No matching stations')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+
+  const trips = page.getByRole('searchbox', { name: 'Search trips' });
+
+  await trips.fill('Rome');
+  await trips.press('Enter');
+  await expect(page.getByText('Last search: Rome')).toBeVisible();
+  await expect(dialog).toHaveCount(0);
+});
+
+test('[SRCH-098] the full-screen portal does not shift the flight search bar', async ({ page }) => {
+  await page.setViewportSize({ width: 1728, height: 858 });
+  await page.goto('components/search/');
+  await page.evaluate(() => document.fonts.ready);
+
+  const bar = page.locator('#filter-flights [data-md3-search-anchor]');
+  const input = bar.getByRole('searchbox');
+  const dialog = page.getByRole('dialog');
+
+  await bar.evaluate((node) => node.scrollIntoView({ block: 'center' }));
+
+  const origin = await bar.boundingBox();
+
+  await input.click();
+  await expect(dialog.getByRole('searchbox')).toBeFocused();
+  await expect(dialog).toHaveCSS('width', '1728px');
+  expect(await bar.boundingBox()).toEqual(origin);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(input).toBeFocused();
+  expect(await bar.boundingBox()).toEqual(origin);
+});
