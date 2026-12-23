@@ -1,4 +1,5 @@
 import { components, guides } from '@/lib/catalog';
+import { searchExamples } from '@/lib/search-examples';
 import { guideFile, ownerOf, pageSource, parts, splitGuide } from '@/lib/content';
 import { propData } from '@/ui/api-reference/data';
 import type { SearchEntry } from '@/ui/docs-search/results';
@@ -40,6 +41,10 @@ export function GET() {
       href: `/components/${item.slug}/`,
       text: searchable(`${item.description} ${body}`),
     });
+  }
+
+  for (const { id, title, description } of searchExamples) {
+    entries.push({ group: 'Examples', title, href: `/components/search/#${id}`, text: description });
   }
 
   for (const guide of guides) {

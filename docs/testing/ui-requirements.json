@@ -3622,5 +3622,84 @@
         "title": "[DOCS-006] outlined and filled examples use the field's own focus indicator"
       }
     ]
+  },
+  {
+    "id": "SRCH-096",
+    "component": "Search",
+    "description": "The expressive opening overshoots horizontally without moving the docked center or scaling input text.",
+    "source": "docs/components/search.md#motion-and-adaptation",
+    "category": "motion",
+    "method": "Sample docked popup and results rectangles through the CSS transition after a real click.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/search/tests/search-spring.browser.spec.ts",
+        "title": "[SRCH-096] docked Search springs past its open width and settles around the bar center"
+      }
+    ]
+  },
+  {
+    "id": "SRCH-097",
+    "component": "Search",
+    "description": "Moving the source bar during exit must not leave the fixed header over unrelated content.",
+    "source": "docs/components/search.md#motion-and-adaptation",
+    "category": "motion",
+    "method": "Pause the exit after outside dismissal and check the first frame after wheel scrolling.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/search/tests/search-spring.browser.spec.ts",
+        "title": "[SRCH-097] scrolling during dismissal returns the input to its moving anchor"
+      }
+    ]
+  },
+  {
+    "id": "SRCH-098",
+    "component": "Search",
+    "description": "Full-screen Search keeps the input inside the transitioning surface and returns to the exact bar position without shifting its flex host.",
+    "source": "docs/components/search.md#motion-and-adaptation",
+    "category": "motion",
+    "method": "Sample native transitions after a click and Escape on desktop and compact screens. Compare source positions in the live full-screen example before, during and after the portal mounts.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/search/tests/search-spring.browser.spec.ts",
+        "title": "[SRCH-098] full-screen Search stays between the source bar and the viewport throughout both transitions"
+      },
+      {
+        "file": "apps/docs/tests/site.spec.ts",
+        "title": "[SRCH-098] the full-screen portal does not shift the flight search bar"
+      }
+    ]
+  },
+  {
+    "id": "DOCS-007",
+    "component": "Documentation site",
+    "description": "Material Symbols must not displace surrounding content on cold loads.",
+    "source": "docs/testing/ui-quality.md",
+    "category": "integration",
+    "method": "Delay fonts and compare icon boxes and homepage heading, paragraph and action positions before and after loading.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/docs/tests/site.spec.ts",
+        "title": "[DOCS-007] icon names reserve one glyph before the symbol font loads"
+      }
+    ]
+  },
+  {
+    "id": "DOCS-008",
+    "component": "Documentation site",
+    "description": "The live examples demonstrate full-screen filtering, docked status changes and standalone submission.",
+    "source": "docs/components/search.md",
+    "category": "integration",
+    "method": "Use the exported examples to filter and choose a flight, edit the station query and submit with Enter.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/docs/tests/site.spec.ts",
+        "title": "[DOCS-008] Search examples filter flights, load stations and submit inline"
+      }
+    ]
   }
 ]

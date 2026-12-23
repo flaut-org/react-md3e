@@ -8,7 +8,7 @@
 | `input`                       | `input`  | Persistent Base UI Input's actual searchbox                              |
 | `leading`, `trailing`         | `span`   | Persistent adornment wrappers, when their content is present             |
 | `clearButton`                 | `button` | Persistent clear IconButton's native root, when clearable                |
-| `portal`                      | `div`    | Actual Base UI Dialog portal root                                        |
+| `portal`                      | `div`    | Fixed Base UI Dialog portal root, outside the host's layout              |
 | `backdrop`                    | `div`    | Actual Base UI Dialog backdrop                                           |
 | `paper`                       | `div`    | Actual Base UI Dialog popup, including header/results/status             |
 | `header`                      | `div`    | Expanded header containing its live bar and private inert source picture |
@@ -29,7 +29,11 @@ behavior. Custom parts must forward native props and refs to equivalent native e
 must yield an `HTMLInputElement`. Registered library components such as Surface and Button receive
 injected DOM props through their own nested native slots. Replacements add no wrapper DOM. The
 hidden theme anchor, single named form-value input and inert copied adornment picture are private.
-There is no `transition` slot: native CSS coordinates the shared geometry/text/adornment lifecycle.
+There is no `transition` slot. The `paper` and `results` slots use the fast spatial spring for docked
+expansion. Docked results can extend past the bottom of `paper` during the spring. The full-screen
+panel uses a non-overshooting spring so it never shrinks past the source bar during dismissal.
+The `viewInput` text offset uses the bounded default effects spring. If scrolling moves
+the anchor during exit, Search immediately restores the persistent bar.
 
 `slotProps` accepts native props or `(ownerState) => nativeProps` for each part. Callbacks resolve
 once per Search render, including currently unmounted parts, and see the shared current query as

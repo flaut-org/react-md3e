@@ -5,7 +5,7 @@ import { Button, Checkbox } from '@flaut-travel/react-md3e';
 import type { ButtonShape, ButtonSize, ButtonVariant } from '@flaut-travel/react-md3e';
 import { CopyButton } from '@/ui/copy-button';
 import { iconSource, paths, sizes, variants } from './samples';
-import styles from './examples.module.css';
+import styles from '../examples.module.css';
 
 export function Playground() {
   const shapeName = useId();

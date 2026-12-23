@@ -30,7 +30,9 @@ export const searchAnchor = css`
 `;
 
 const portalStyles = {
-  position: 'relative',
+  position: 'fixed',
+  top: 0,
+  left: 0,
   zIndex: `var(${searchTokens.zIndex}, 1400)`,
   isolation: 'isolate',
 } satisfies StyleObject;

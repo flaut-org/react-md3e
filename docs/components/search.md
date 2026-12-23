@@ -169,13 +169,16 @@ source and expanded rectangles are identical. Static box edges supply the input 
 per-frame rounding noise or transition retargeting. Back and the source leading icon
 crossfade with rotation; persistent trailing adornments fade and scale into their original positions.
 On close, the header returns to
-the original rectangle and surface color before the persistent bar becomes visible again; Base UI
-transition completion coordinates the handoff, including keepMounted and controlled closes. It caps width at 720px and results height
+the original rectangle and surface color before the persistent bar becomes visible again. If scrolling
+moves the bar during dismissal, Search ends the transition immediately and shows the bar at its new
+position. This also applies to controlled closes and `keepMounted`. Search caps width at 720px and results height
 so the combined view uses at most two-thirds of the viewport, or available space near an edge.
 Results scroll internally. Compact/fullScreen mode morphs the measured bar rectangle to the viewport,
-with a 72px header and contained round bar/results. Opening and closing use themed MD3 spring tokens
-like the other components: slow spatial for full-screen geometry, default spatial for docked geometry,
-and effects tokens for opacity.
+with a 72px header and contained round bar/results. The fast spatial spring expands the docked bar
+horizontally and scales the results. Docked vertical movement and the return to the bar use the
+default spatial spring. Full-screen geometry uses the slow spatial duration with the slow effects
+curve. This keeps the panel between the bar and viewport bounds in both directions. The portal
+stays out of the layout so it cannot move the bar in a flex or grid container. Opacity uses effects tokens.
 CSS handles breakpoint changes without replacing the input or losing its query/focus.
 
 A private hook captures anchor coordinates, dimensions and the originating surface color into

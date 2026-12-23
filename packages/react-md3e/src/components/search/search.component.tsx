@@ -1,6 +1,7 @@
 'use client';
 
 import { createElement, useId, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { CompositionEventHandler, FocusEventHandler, KeyboardEventHandler, PointerEventHandler } from 'react';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { useFieldsetDisabled } from '../../internal/hooks/use-fieldset-disabled.hook';
@@ -62,6 +63,7 @@ export function Search(inProps: SearchProps) {
   const [localOpen, setLocalOpen] = useState(defaultOpen);
   const isOpen = (open ?? localOpen) && !disabled && !readOnly;
   const { anchorRef: portalAnchor, host, direction } = usePortalContainer(container, isOpen, keepMounted);
+  const dialogActions = useRef<BaseDialog.Root.Actions>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const barInputRef = useRef<HTMLInputElement>(null);
   const viewFieldRef = useRef<HTMLInputElement>(null);
@@ -137,6 +139,28 @@ export function Search(inProps: SearchProps) {
   if (expanded && !viewPresent) {
     setViewPresent(true);
   }
+
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+
+    if (isOpen || !viewPresent || !bar) {
+      return undefined;
+    }
+
+    const origin = bar.getBoundingClientRect();
+    const finishExit = () => {
+      const current = bar.getBoundingClientRect();
+
+      if (current.top !== origin.top || current.left !== origin.left) {
+        flushSync(() => dialogActions.current?.unmount());
+      }
+    };
+    const doc = bar.ownerDocument;
+
+    doc.addEventListener('scroll', finishExit, true);
+
+    return () => doc.removeEventListener('scroll', finishExit, true);
+  }, [isOpen, viewPresent]);
 
   useLayoutEffect(() => {
     const input = closingQuery.current;
@@ -296,6 +320,7 @@ export function Search(inProps: SearchProps) {
       'data-full-width': fullWidth,
     },
     <BaseDialog.Root
+      actionsRef={dialogActions}
       open={expanded}
       onOpenChangeComplete={(next) => {
         if (!next) {

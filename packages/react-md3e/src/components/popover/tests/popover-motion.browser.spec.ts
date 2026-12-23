@@ -65,13 +65,18 @@ async function settle(paper: Locator) {
   });
 }
 
-function arm(page: Page) {
-  return recordMotion(page, {
-    paper: '#motion-paper',
-    positioner: '#motion-positioner',
-    trigger: '#motion-trigger',
-    heading: '#motion-heading',
-  });
+function arm(page: Page, startOn?: 'keydown') {
+  return recordMotion(
+    page,
+    {
+      paper: '#motion-paper',
+      positioner: '#motion-positioner',
+      trigger: '#motion-trigger',
+      heading: '#motion-heading',
+    },
+    360,
+    startOn,
+  );
 }
 
 type Recording = Awaited<ReturnType<Awaited<ReturnType<typeof arm>>['stop']>>;
@@ -224,7 +229,7 @@ for (const motion of ['expressive', 'standard'] as const) {
         const trigger = page.getByRole('button', { name: 'Motion popover', exact: true });
         const paper = page.getByRole('dialog', { name: 'Motion options', exact: true });
         const expected = createTheme({ motionScheme: motion }).motion.fast;
-        const entry = await arm(page);
+        const entry = await arm(page, 'keydown');
 
         await trigger.press('Enter');
         await expect
@@ -251,6 +256,8 @@ for (const motion of ['expressive', 'standard'] as const) {
         const box = (await paper.boundingBox())!;
         const recording = await entry.stop(testInfo, 'keyboard-entry');
 
+        expect(recording.frames[0]?.activeElement).toBe('motion-trigger');
+        expect(recording.frames[0]?.elements.paper).toBeUndefined();
         expect(native).toEqual(
           expect.arrayContaining([
             { property: 'opacity', duration: expected.effects.duration, easing: easing.effects },

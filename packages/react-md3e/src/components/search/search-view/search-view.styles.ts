@@ -1,5 +1,5 @@
 import { css } from '@linaria/core';
-import { color, typography, motion } from '../../../styles/theme-tokens';
+import { color, typography, motion, motionDuration, motionEasing } from '../../../styles/theme-tokens';
 import type { StyleObject } from '../../../styles/style-object.types';
 import { searchClasses } from '../search.classes';
 import { searchTokens } from '../search.tokens';
@@ -19,16 +19,18 @@ const barHeight = `var(${searchBarTokens.containerHeight}, 56px)`;
 const barGap = `var(${searchBarTokens.contentGap}, 4px)`;
 const barFocusWidth = `var(${searchBarTokens.focusWidth}, 2px)`;
 
+const fullScreenMotion = `${motionDuration('spatial', 'slow')} ${motionEasing('effects', 'slow')}`;
 const fullScreen = {
   left: 0,
   top: 0,
   inlineSize: '100dvw',
   blockSize: '100dvh',
   maxBlockSize: '100dvh',
+  overflow: 'hidden',
   padding: 0,
   borderRadius: 0,
   backgroundColor: `var(${searchTokens.fullScreenContainerColor}, ${color('surfaceContainerLow')})`,
-  transition: `left ${motion('spatial', 'slow')}, top ${motion('spatial', 'slow')}, inline-size ${motion('spatial', 'slow')}, block-size ${motion('spatial', 'slow')}, border-radius ${motion('spatial', 'slow')}, ${headerMotion}`,
+  transition: `left ${fullScreenMotion}, top ${fullScreenMotion}, inline-size ${fullScreenMotion}, block-size ${fullScreenMotion}, border-radius ${fullScreenMotion}, ${headerMotion}`,
   [`&[data-starting-style]${layoutState}, &[data-ending-style]${layoutState}` as const]: {
     left: 'var(--_search-anchor-left, 24px)',
     top: 'var(--_search-anchor-top, 24px)',
@@ -38,8 +40,11 @@ const fullScreen = {
     opacity: 1,
   },
   [`& > .${searchClasses.header}` as const]: {
-    padding: `var(${searchTokens.fullScreenHeaderPadding}, 8px 12px)`,
-    minBlockSize: `var(${searchTokens.fullScreenHeaderMinHeight}, 72px)`,
+    'padding': `var(${searchTokens.fullScreenHeaderPadding}, 8px 12px)`,
+    'minBlockSize': `var(${searchTokens.fullScreenHeaderMinHeight}, 72px)`,
+    '@media (prefers-reduced-motion: no-preference)': {
+      transition: `padding ${fullScreenMotion}, min-block-size ${fullScreenMotion}`,
+    },
   },
   [`&[data-starting-style]${layoutState} > .${searchClasses.header}, &[data-ending-style]${layoutState} > .${searchClasses.header}` as const]:
     {
@@ -52,6 +57,7 @@ const fullScreen = {
     minBlockSize: 0,
     maxBlockSize: 'none',
     margin: `0 ${viewMargin} ${viewMargin}`,
+    transitionTimingFunction: `${motionEasing('effects', 'slow')}, ${motionEasing('effects')}`,
   },
 } satisfies StyleObject;
 const popupStyles = {
@@ -79,9 +85,12 @@ const popupStyles = {
   'outline': 'none',
   'backgroundColor': 'transparent',
   'color': `var(${searchTokens.viewContentColor}, ${color('onSurface')})`,
-  'overflow': 'hidden',
+  'overflow': 'visible',
   'opacity': 1,
-  'transition': `left ${motion('spatial', 'default')}, top ${motion('spatial', 'default')}, inline-size ${motion('spatial', 'default')}, ${headerMotion}`,
+  'transition': `left ${motion('spatial')}, top ${motion('spatial', 'default')}, inline-size ${motion('spatial')}, ${headerMotion}`,
+  '&:where([data-ending-style])': {
+    transition: `left ${motion('spatial', 'default')}, top ${motion('spatial', 'default')}, inline-size ${motion('spatial', 'default')}, ${headerMotion}`,
+  },
   '&[hidden]': { display: 'none' },
   [`&[data-starting-style]${layoutState}, &[data-ending-style]${layoutState}` as const]: {
     '--md3e-search-header-progress': '0',
@@ -182,7 +191,7 @@ const resultStyles = {
   'transformOrigin': 'top',
   'transform': 'translateY(0) scaleY(1)',
   'opacity': 1,
-  'transition': `transform ${motion('spatial', 'default')}, opacity ${motion('effects')}`,
+  'transition': `transform ${motion('spatial')}, opacity ${motion('effects')}`,
   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
   '@media (forced-colors: active)': { border: '1px solid CanvasText', backgroundColor: 'Canvas', color: 'CanvasText' },
 } satisfies StyleObject;
