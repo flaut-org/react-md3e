@@ -296,6 +296,8 @@ export function Autocomplete<T, Multiple extends boolean = false>(props: Autocom
             }
           }
         },
+        'onMouseDown': selectionHandlers.onMouseDown,
+        'onMouseMove': selectionHandlers.onMouseMove,
         'onMouseUp': selectionHandlers.onMouseUp,
         'onBlur': () => {
           selectionHandlers.onBlur();

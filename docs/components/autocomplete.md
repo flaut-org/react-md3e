@@ -219,7 +219,10 @@ official Autocomplete token.
 
 ## Focus and Escape migration options
 
-`selectOnFocus` selects the entire query on focus and keeps it selected through pointer release.
+With `selectOnFocus`, a click that focuses the input selects the entire query on mouse release,
+even if the pointer moves slightly. Drag across the text to select a range instead. Keyboard focus
+selects the query immediately.
+
 `clearOnEscape` clears the selection and query only when the listbox is closed. Both default to
 `false`. The first Escape closes an open listbox. `disableClearable` prevents Escape from clearing
 the value. When clearing is disabled and the listbox is closed, Escape can reach a parent Dialog,

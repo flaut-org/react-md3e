@@ -691,6 +691,25 @@
     ]
   },
   {
+    "id": "ACP-006",
+    "component": "Autocomplete",
+    "description": "With selectOnFocus, a click with slight mouse movement selects the entire query. Dragging selects a range and later clicks place the caret.",
+    "source": "docs/components/autocomplete.md#focus-and-escape-migration-options",
+    "category": "behavioral",
+    "method": "Check native selection ranges after pointer movement, keyboard focus and repeated clicks in the Next.js fixture.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-migration.browser.spec.ts",
+        "title": "[ACP-006] selectOnFocus keeps the whole query selected after slight mouse movement"
+      },
+      {
+        "file": "packages/react-md3e/src/components/autocomplete/tests/autocomplete-migration.browser.spec.ts",
+        "title": "[ACP-006] selectOnFocus preserves a deliberate drag and later caret placement"
+      }
+    ]
+  },
+  {
     "id": "DP-017",
     "component": "DatePicker",
     "description": "A fully opaque settled modal exposes accessible content without automated axe violations.",
