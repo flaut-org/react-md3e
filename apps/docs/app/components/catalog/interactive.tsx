@@ -13,6 +13,8 @@ import {
   DialogTitle,
   ExtendedFab,
   Fab,
+  FabMenu,
+  FabMenuItem,
   IconButton,
   Menu,
   MenuItem,
@@ -119,7 +121,7 @@ function ToggleIcon({
   );
 }
 
-export function ActionPreview({ slug }: { slug: string }) {
+export function ActionPreview({ slug, compact = false }: { slug: string; compact?: boolean }) {
   const [message, setMessage] = useState('');
 
   if (slug === 'toolbar') {
@@ -158,6 +160,18 @@ export function ActionPreview({ slug }: { slug: string }) {
           >
             Compose
           </ExtendedFab>
+          {!compact && (
+            <FabMenu
+              label="Add to trip"
+              closeLabel="Close trip menu"
+              color="secondary"
+              icon={<Icon name="map" size={24} />}
+            >
+              <FabMenuItem onClick={() => setMessage('Flight added')}>Flight</FabMenuItem>
+              <FabMenuItem onClick={() => setMessage('Hotel added')}>Hotel</FabMenuItem>
+              <FabMenuItem onClick={() => setMessage('Activity added')}>Activity</FabMenuItem>
+            </FabMenu>
+          )}
         </>
       ) : (
         <SplitButton

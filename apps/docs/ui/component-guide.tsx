@@ -3,12 +3,14 @@ import type { ComponentInfo } from '@/lib/catalog';
 import { components, repo } from '@/lib/catalog';
 import { getParts, sections, splitGuide } from '@/lib/content';
 import { searchExamples } from '@/lib/search-examples';
+import { fabExamples } from '@/lib/fab-examples';
 import { Preview } from '@/app/components/catalog/preview';
 import { DocumentLayout } from './document-layout';
 import { MarkdownArticle } from './markdown';
 import { ApiReference } from './api-reference';
 import { ButtonExamples } from './button-examples';
 import { SearchExamples } from './search-examples';
+import { FabExamples } from './fab-examples';
 import { Icon } from './icon';
 import { Customization } from './customization';
 import { Accessibility } from './accessibility';
@@ -77,6 +79,7 @@ function contents(slug: string, tab: string, body: string, customization: string
     ? buttonHeadings
     : [
         { id: 'live-preview', title: 'Live preview' },
+        ...(slug === 'fab' ? fabExamples.map(({ id, title }) => ({ id, title })) : []),
         ...(slug === 'search' ? searchExamples.map(({ id, title }) => ({ id, title })) : []),
         ...sections(body).filter((h) => h.depth === 2),
       ];
@@ -149,6 +152,7 @@ export function ComponentGuide({ item, tab }: { item: ComponentInfo; tab: string
                 <Preview slug={slug} />
               </div>
             </section>
+            {slug === 'fab' && <FabExamples />}
             {slug === 'search' && <SearchExamples />}
             <MarkdownArticle file={file} source={body} />
           </>

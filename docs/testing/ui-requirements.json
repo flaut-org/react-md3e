@@ -3701,5 +3701,35 @@
         "title": "[DOCS-008] Search examples filter flights, load stations and submit inline"
       }
     ]
+  },
+  {
+    "id": "DOCS-009",
+    "component": "Documentation site",
+    "description": "Fab and ExtendedFab examples demonstrate size, color, elevation, disabled state and collapse without shifting the label toggle.",
+    "source": "docs/components/fab.md#buttons",
+    "category": "integration",
+    "method": "Activate the examples in the static export, change controls, scroll the destination list, return to the top and copy its source.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/docs/tests/site.spec.ts",
+        "title": "[DOCS-009] Fab and ExtendedFab examples respond to controls and scrolling"
+      }
+    ]
+  },
+  {
+    "id": "DOCS-010",
+    "component": "Documentation site",
+    "description": "Both FabMenu examples support dismissal and the controlled example keeps actions clear of its output on narrow screens.",
+    "source": "docs/components/fab.md#fab-menu",
+    "category": "integration",
+    "method": "Open the trip menu with Enter, dismiss with Escape, then create and undo a folder in right-to-left mode at 320 px.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "apps/docs/tests/site.spec.ts",
+        "title": "[DOCS-010] FabMenu examples support keyboard dismissal, creation and undo in RTL"
+      }
+    ]
   }
 ]
