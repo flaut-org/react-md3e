@@ -509,6 +509,7 @@ test('scrolling the results does not measure the stationary search bar', async (
         return rect.call(node);
       },
     });
+
     const measure = (target: EventTarget) => {
       count = 0;
       target.dispatchEvent(new Event('scroll'));
