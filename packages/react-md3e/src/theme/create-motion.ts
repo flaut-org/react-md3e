@@ -1,3 +1,4 @@
+import { boundSpring } from './bound-spring';
 import { createSpringEasing } from './create-spring-easing';
 import type { MotionKind, MotionScheme, MotionSpeed, MotionSpring, MotionTokens } from './theme.types';
 
@@ -36,6 +37,15 @@ export function createMotion(scheme: MotionScheme = 'expressive') {
       cssVariables[`${prefix}-stiffness`] = String(stiffness);
       cssVariables[`${prefix}-duration`] = `${spring.duration}ms`;
       cssVariables[`${prefix}-easing`] = spring.easing;
+
+      if (kind === 'effects' && speed === 'fast') {
+        cssVariables['--_md3e-fast-effects-reference'] = spring.easing;
+      }
+
+      if (kind === 'spatial' && speed !== 'slow') {
+        cssVariables[`--_md3e-${speed}-spatial-reference`] = spring.easing;
+        cssVariables[`--_md3e-${speed}-spatial-bounded`] = boundSpring(spring.easing);
+      }
     }
   }
 

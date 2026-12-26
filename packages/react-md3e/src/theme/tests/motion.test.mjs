@@ -115,3 +115,25 @@ test('all motion CSS tokens export as static CSS and malformed scheme choices ar
     assert.throws(() => createTheme({ motionScheme }), /motionScheme/);
   }
 });
+
+test('bounded spatial curves preserve the sampled spring up to each crossing of the target', () => {
+  for (const motionScheme of ['expressive', 'standard']) {
+    const theme = createTheme({ motionScheme });
+
+    for (const speed of ['default', 'fast']) {
+      const spring = theme.motion[speed].spatial;
+      const prefix = `--_md3e-${speed}-spatial`;
+      const bounded = { ...spring, easing: theme.cssVariables[`${prefix}-bounded`] };
+
+      assert.equal(theme.cssVariables[`${prefix}-reference`], spring.easing);
+      assert.equal(values(bounded).at(-1), 1);
+
+      for (let ms = 0; ms < spring.duration; ms += 1) {
+        const actual = atTime(bounded, ms / 1000);
+        const expected = Math.min(1, atTime(spring, ms / 1000));
+
+        assert.ok(actual >= 0 && actual <= 1 && Math.abs(actual - expected) < 1e-6, `${motionScheme} ${speed} ${ms}ms`);
+      }
+    }
+  }
+});

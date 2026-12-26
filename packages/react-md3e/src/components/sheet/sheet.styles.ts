@@ -1,5 +1,6 @@
 import { css } from '@linaria/core';
-import { color, typography, motion, motionDuration, motionEasing } from '../../styles/theme-tokens';
+import { conditionalMotion, panelDuration, panelTransition } from '../../styles/bounded-motion';
+import { color, typography, motion, motionEasing } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { bottomSheetClasses } from '../bottom-sheet/bottom-sheet.classes';
 
@@ -25,6 +26,7 @@ const viewport = {
   'boxSizing': 'border-box',
   '&[hidden]': { display: 'none' },
 } satisfies StyleObject;
+const offsetTransition = `--md3e-sheet-offset ${panelDuration} ${motionEasing('spatial', 'default')}`;
 const popup = {
   ...typography('bodyLarge'),
   '@property --md3e-sheet-offset': { syntax: '"<length-percentage>"', inherits: 'false', initialValue: '0px' },
@@ -40,7 +42,8 @@ const popup = {
   'backgroundColor': color('surfaceContainerLow'),
   'overflow': 'hidden',
   'maxBlockSize': '100dvh',
-  'transition': `--md3e-sheet-offset calc(${motionDuration('spatial', 'default')} * var(--drawer-swipe-strength, 1)) ${motionEasing('spatial', 'default')}`,
+  'transition': offsetTransition,
+  [conditionalMotion]: { transition: panelTransition(offsetTransition) },
   '&[hidden]': { display: 'none' },
   // Base UI starts dismissal and measures the popup before clearing data-swiping.
   // Keep the exit transition enabled during that overlap, not just after the next render.

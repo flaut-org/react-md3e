@@ -144,6 +144,16 @@ different timing. Keep state changes, drag input, and continuous cycles distinct
 
 Reduced motion disables finite transitions and loading animations in either scheme.
 
+## Bounded motion
+
+Sheets, navigation drawers and Slider value labels stop at their travel limits. For the built-in
+springs, the theme generator inserts stops where the sampled curve crosses 1. It retains the part
+of the curve below 1, including any return from overshoot. The public easing tokens remain unchanged.
+
+Browsers with CSS `if()` style queries can animate the transform directly. A custom easing or a browser
+without this support uses the registered property and clamps the result on each frame. During a
+reversed swipe, the panel's translation cancels the inward drag until both transforms settle.
+
 ## Web adaptation and limits
 
 Spring timing does not define the permitted geometry. For example, a drawer can travel offscreen

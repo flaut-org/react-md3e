@@ -606,3 +606,27 @@ test('[SHS-006] reversing a swipe past the resting position keeps the sheet atta
     }
   }
 });
+
+test('[SHS-001] built-in sheet springs transition the transform and preserve custom easing bounds', async ({
+  page,
+}) => {
+  for (const family of families) {
+    const id = `${family}-default`;
+    const panel = page.getByTestId(`paper-${id}`);
+
+    await page.getByRole('button', { name: `Open ${id}`, exact: true }).click();
+    await expect(panel).toHaveCSS('transition-property', 'transform, translate');
+    await page.keyboard.press('Escape');
+    await expect(panel).not.toBeVisible();
+  }
+
+  await page.addStyleTag({
+    content: '[data-md3-sheet] { --md-sys-motion-spring-default-spatial-easing: cubic-bezier(.4,0,.6,1.5); }',
+  });
+  await page.getByRole('button', { name: 'Open bottom-default', exact: true }).click();
+
+  const panel = page.getByTestId('paper-bottom-default');
+
+  await expect(panel).toHaveCSS('transition-property', '--md3e-sheet-offset');
+  await expect(panel).toHaveCSS('transition-timing-function', 'cubic-bezier(0.4, 0, 0.6, 1.5)');
+});

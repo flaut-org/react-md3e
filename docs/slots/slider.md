@@ -189,3 +189,7 @@ label's reservation, and remain the application's responsibility. Forced colors 
 contrast instead of ordinary color overrides. Size/icon container-query thresholds and animation
 samples stay implementation details, not independent geometry tokens.
 <!-- customization-contract:end -->
+
+## Motion bounds
+
+The value label scales from 0 to 1 with the fast spatial spring. Custom easing still respects these bounds.
