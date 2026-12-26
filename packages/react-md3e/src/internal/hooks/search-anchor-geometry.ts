@@ -37,10 +37,9 @@ export function readSearchAnchor(bar: HTMLDivElement) {
   const borderEnd = parseFloat(rtl ? inputStyle.borderLeftWidth : inputStyle.borderRightWidth);
   // Native text inputs expose an editing-area clientWidth; use the border box once, without double-subtracting padding.
   const contentWidth = inputRect.width - borderStart - borderEnd - paddingStart - paddingEnd;
-  const textWidth = inputTextWidth(input, inputStyle);
-  const space = Math.max(0, contentWidth - textWidth);
   const align = inputStyle.textAlign;
   const endAligned = align === 'end' || (rtl ? align === 'left' : align === 'right');
+  const space = align === 'center' || endAligned ? Math.max(0, contentWidth - inputTextWidth(input, inputStyle)) : 0;
   let alignmentOffset = 0;
 
   if (align === 'center') {

@@ -409,6 +409,30 @@ do not establish full Figma parity.
 - DP-016: Rapid close and reopen during docked entry must not lose focus, the value, or the current open
   state. Instant dismissal is allowed.
 
+## Profile motion in Chromium
+
+After `npm run build`, run the production benchmark separately from the browser tests:
+
+```sh
+REPEATS=3 npm run --silent benchmark:motion -- empty text form list > motion.jsonl
+```
+
+Omit the scenario names to include `side`, `drawer`, `slider`, `calendar`, `dialog`, `menu`, and `collapse`.
+Each repeat starts a new page. The benchmark uses desktop and touch viewports at 1× and 4× CPU throttling.
+The four BottomSheet scenarios run with and without `keepMounted`. Each line records one interaction.
+
+- Times are in milliseconds from pointer or key down. `clickToRAF` starts at click instead.
+  `firstDrawAfterStart` is the first Chromium draw after the motion event, not a pixel comparison.
+- `intervals` lists the median, 95th percentile and maximum time between frame callbacks.
+  `missed` estimates missed 60 Hz intervals. Compare it with Chromium's separate `DroppedFrame` events.
+- `total` covers the input and observation window. `travel` starts with the first matching motion event.
+  If `motionEnd` is null, the recording cannot establish completion.
+  Trace entries pair a count with accumulated duration. `UpdateLayoutTree` includes style recalculation.
+  A zero count can mean the browser did not emit that event.
+- `commits` records React root commit times. `heap` reports used JavaScript heap in bytes, not graphics memory.
+
+Compare the same browser build and machine under similar load. These measurements are not CI thresholds.
+
 ## CI and verification limits
 
 [CI](../../.github/workflows/ci.yml) reuses the package and Storybook builds for **UI visual and interaction checks**.

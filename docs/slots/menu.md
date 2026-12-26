@@ -154,3 +154,6 @@ and deliberate action-surface geometry. Child item, group, divider and arrow con
 those public components, not invented on the Menu root. Forced-color and reduced-motion defaults,
 portal lifecycles, native semantics and cancelable interactions remain unchanged.
 <!-- customization-contract:end -->
+
+Menu applies the inverse unfolding scale to each row's content. Its children keep their natural size
+and do not inherit the changing scale.

@@ -166,6 +166,7 @@ test('Storybook modal movement and scrim are sampled together, reduced motion re
   const dialog = page.getByRole('dialog');
 
   await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveCSS('transition-property', 'transform, translate');
   await dialog.evaluate((node) => {
     for (const animation of node.getAnimations()) {
       animation.pause();

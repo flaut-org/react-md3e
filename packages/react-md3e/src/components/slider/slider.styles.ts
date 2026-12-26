@@ -1,6 +1,7 @@
 import { css } from '@linaria/core';
+import { boundedEasing, builtInMotion, conditionalMotion } from '../../styles/bounded-motion';
 import { componentValue } from '../../styles/component-value';
-import { color, motion, typography } from '../../styles/theme-tokens';
+import { color, motion, motionDuration, typography } from '../../styles/theme-tokens';
 import type { StyleObject } from '../../styles/style-object.types';
 import { sliderClasses } from './slider.classes';
 import { sliderTokens } from './slider.tokens';
@@ -337,10 +338,23 @@ const valueStyles = {
   'transform': 'scale(clamp(0, var(--md3e-slider-value-scale), 1))',
   'transformOrigin': 'var(--_value-origin)',
   'pointerEvents': 'none',
-  "&[data-auto='true']": { animation: `md3e-slider-value-grow ${motion('spatial')} both paused` },
+  "&[data-auto='true']": {
+    animation: `md3e-slider-value-grow ${motion('spatial')} both paused`,
+    [conditionalMotion]: {
+      animation: builtInMotion(
+        'fast-spatial',
+        `md3e-slider-value-transform ${motionDuration('spatial')} ${boundedEasing('fast')} both paused`,
+        `md3e-slider-value-grow ${motion('spatial')} both paused`,
+      ),
+    },
+  },
+  '@keyframes :global(md3e-slider-value-transform)': {
+    from: { transform: 'scale(0)' },
+    to: { transform: 'scale(1)' },
+  },
   "&[data-open='true']": { '--md3e-slider-value-scale': '1', 'opacity': 1, 'visibility': 'visible' },
   "&[data-present='true']": { opacity: 1, visibility: 'visible' },
-  '@keyframes md3e-slider-value-grow': {
+  '@keyframes :global(md3e-slider-value-grow)': {
     from: { '--md3e-slider-value-scale': '0' },
     to: { '--md3e-slider-value-scale': '1' },
   },

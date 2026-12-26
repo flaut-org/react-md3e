@@ -485,3 +485,87 @@ test('defaultOpen and cancellation preserve modal focus without executing a quer
   await expect(field).toBeFocused();
   await expect(field).toHaveValue('Paris');
 });
+
+test('scrolling the results does not measure the stationary search bar', async ({ page }) => {
+  await page.goto('/search');
+
+  const input = page.getByTestId('controlled-search').locator('[data-md3-search-input]');
+
+  await input.click();
+
+  const results = page.getByRole('region', { name: 'Search results' });
+
+  await expect(results).toBeVisible();
+
+  const reads = await input.evaluate((node) => {
+    const rect = node.getBoundingClientRect;
+    let count = 0;
+
+    Object.defineProperty(node, 'getBoundingClientRect', {
+      configurable: true,
+      value() {
+        count += 1;
+
+        return rect.call(node);
+      },
+    });
+
+    const measure = (target: EventTarget) => {
+      count = 0;
+      target.dispatchEvent(new Event('scroll'));
+
+      return count;
+    };
+
+    try {
+      return {
+        results: measure(document.querySelector('[data-md3-search-view][data-open] [role=region]')!),
+        input: measure(node),
+        viewport: measure(window),
+      };
+    } finally {
+      Reflect.deleteProperty(node, 'getBoundingClientRect');
+    }
+  });
+
+  expect(reads.results).toBe(0);
+  expect(reads.input).toBe(1);
+  expect(reads.viewport).toBe(1);
+});
+
+test('a docked search tracks its anchor when an ancestor scrolls', async ({ page }) => {
+  await page.goto('http://127.0.0.1:6106/iframe.html?id=components-search--destinations&viewMode=story');
+
+  const bar = page.locator('[data-md3-search-anchor] [data-md3-search-bar]');
+  const input = page.getByRole('searchbox', { name: searchName, exact: true });
+
+  await input.evaluate((node) => {
+    const scroller = node.closest<HTMLElement>('[data-md3-search]')!.parentElement!;
+
+    scroller.style.cssText = 'height: 240px; overflow: auto;';
+
+    const spacer = document.createElement('div');
+
+    spacer.style.height = '120px';
+    scroller.prepend(spacer);
+    scroller.append(spacer.cloneNode());
+  });
+  await input.click();
+
+  const view = page.getByRole('dialog');
+
+  await expect(view).toBeVisible();
+
+  const before = (await bar.boundingBox())!.y;
+
+  await bar.evaluate((node) =>
+    node.closest('[data-md3-search]')!.parentElement!.scrollBy({ top: 40, behavior: 'instant' }),
+  );
+
+  const after = (await bar.boundingBox())!.y;
+
+  expect(before - after).toBeCloseTo(40);
+  await expect(view).toHaveCSS('--_search-anchor-top', `${after}px`);
+  await view.getByRole('region').dispatchEvent('scroll');
+  await expect(view).toHaveCSS('--_search-anchor-top', `${after}px`);
+});

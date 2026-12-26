@@ -106,14 +106,15 @@ export const menuItem = css`
 `;
 
 const itemBodyStyles = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: 12,
-  inlineSize: '100%',
-  minInlineSize: 0,
-  position: 'relative',
-  transform: 'scaleY(calc(1 / clamp(0.001, var(--md3e-menu-scale), 1.05)))',
-  transformOrigin: 'center',
+  'display': 'flex',
+  'alignItems': 'center',
+  'gap': 12,
+  'inlineSize': '100%',
+  'minInlineSize': 0,
+  'position': 'relative',
+  'transform': 'scaleY(calc(1 / clamp(0.001, var(--md3e-menu-scale), 1.05)))',
+  'transformOrigin': 'center',
+  '& > *': { '--md3e-menu-scale': '1' },
   [`&${menuItemRows}` as const]: { flexWrap: 'wrap' },
   [`& > ${menuItemText}` as const]: { flexBasis: 'min(3em, 50%)' },
   [`& > ${menuItemTrailing}` as const]: { marginInlineStart: 'auto', maxInlineSize: '100%' },

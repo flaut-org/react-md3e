@@ -82,9 +82,21 @@ export function observeAppBarScroll(
       return;
     }
 
+    if (behavior === 'pinned') {
+      previousTop = top;
+
+      const scrolled = String(controlledScrolled ?? top > 0);
+
+      if (bar.dataset.scrolled !== scrolled) {
+        bar.dataset.scrolled = scrolled;
+      }
+
+      return;
+    }
+
     stopSettling();
 
-    if (behavior !== 'pinned' && !bar.contains(bar.ownerDocument.activeElement)) {
+    if (!bar.contains(bar.ownerDocument.activeElement)) {
       if (behavior === 'enterAlways') {
         offset = Math.max(0, Math.min(geometry.expanded, offset + delta));
       } else if (delta > 0) {
@@ -138,12 +150,15 @@ export function observeAppBarScroll(
     }
   };
   const resize = new ResizeObserver(() => {
+    const navigationRect = navigation.getBoundingClientRect();
+    const actionsRect = actions.getBoundingClientRect();
+
     if (
       Math.abs(frame.getBoundingClientRect().width - geometry.width) > 0.5 ||
-      Math.abs(navigation.getBoundingClientRect().width - geometry.navigationWidth) > 0.5 ||
-      Math.abs(actions.getBoundingClientRect().width - geometry.actionsWidth) > 0.5 ||
-      Math.abs(navigation.getBoundingClientRect().height - geometry.navigationHeight) > 0.5 ||
-      Math.abs(actions.getBoundingClientRect().height - geometry.actionsHeight) > 0.5 ||
+      Math.abs(navigationRect.width - geometry.navigationWidth) > 0.5 ||
+      Math.abs(actionsRect.width - geometry.actionsWidth) > 0.5 ||
+      Math.abs(navigationRect.height - geometry.navigationHeight) > 0.5 ||
+      Math.abs(actionsRect.height - geometry.actionsHeight) > 0.5 ||
       appBarTypographySignature(bar) !== typography
     ) {
       requestMeasure();

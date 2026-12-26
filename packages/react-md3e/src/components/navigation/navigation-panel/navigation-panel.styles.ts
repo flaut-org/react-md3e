@@ -1,5 +1,6 @@
 import { css } from '@linaria/core';
-import { color, motion, motionDuration, motionEasing } from '../../../styles/theme-tokens';
+import { builtInMotion, conditionalMotion, panelDuration, panelTransition } from '../../../styles/bounded-motion';
+import { color, motion, motionEasing } from '../../../styles/theme-tokens';
 import type { StyleObject } from '../../../styles/style-object.types';
 import { navigationAnatomyClasses } from '../navigation-anatomy.classes';
 
@@ -30,6 +31,9 @@ const viewport = {
   '&[data-edge="right"]': { justifyContent: 'flex-end' },
   '&[hidden]': { display: 'none' },
 } satisfies StyleObject;
+const drawerTiming = `${panelDuration} ${motionEasing('spatial', 'default')}`;
+const drawerTransition = `--md3e-navigation-drawer-reveal ${drawerTiming}, --md3e-navigation-panel-swipe ${drawerTiming}`;
+const drawerExit = `--md3e-navigation-drawer-reveal ${motion('effects')}, --md3e-navigation-panel-swipe ${motion('effects')}`;
 const popup = {
   '@property --md3e-navigation-drawer-reveal': { syntax: '"<number>"', inherits: 'false', initialValue: '1' },
   '@property --md3e-navigation-panel-swipe': { syntax: '"<length>"', inherits: 'false', initialValue: '0px' },
@@ -45,7 +49,7 @@ const popup = {
   'backgroundColor': `var(--_navigation-panel-container-color, ${color('surfaceContainerLow')})`,
   'color': `var(--_navigation-panel-color, ${color('onSurface')})`,
   'transform': 'translateX(var(--drawer-swipe-movement-x, 0px))',
-  'transition': `transform calc(${motionDuration('spatial', 'default')} * var(--drawer-swipe-strength, 1)) ${motionEasing('spatial', 'default')}`,
+  'transition': `transform ${drawerTiming}`,
   'boxShadow': `var(--_navigation-panel-elevation, 0 1px 2px color-mix(in srgb, ${color('shadow')} 30%, transparent), 0 1px 3px color-mix(in srgb, ${color('shadow')} 15%, transparent))`,
   [`& > .${navigationAnatomyClasses.content}` as const]: { blockSize: '100%' },
   [`& > .${navigationAnatomyClasses.content} > .${navigationAnatomyClasses.root}` as const]: {
@@ -92,18 +96,22 @@ const popup = {
   [`&.${navigationAnatomyClasses.drawerPaper}` as const]: {
     // Keep the spatial spring, but project its pose onto this edge-attached surface's legal travel.
     '--md3e-navigation-drawer-reveal': '1',
-    'transition': `--md3e-navigation-drawer-reveal calc(${motionDuration('spatial', 'default')} * var(--drawer-swipe-strength, 1)) ${motionEasing('spatial', 'default')}, --md3e-navigation-panel-swipe calc(${motionDuration('spatial', 'default')} * var(--drawer-swipe-strength, 1)) ${motionEasing('spatial', 'default')}`,
+    'transition': drawerTransition,
+    [conditionalMotion]: { transition: panelTransition(drawerTransition) },
     '&[data-edge="left"]': {
-      transform:
+      '&[data-swiping]': { translate: 'min(0px, -1 * var(--drawer-swipe-movement-x, 0px))' },
+      'transform':
         'translateX(clamp(-100%, calc((clamp(0, var(--md3e-navigation-drawer-reveal), 1) - 1) * 100% + var(--md3e-navigation-panel-swipe)), 0px))',
     },
     '&[data-edge="right"]': {
-      transform:
+      '&[data-swiping]': { translate: 'max(0px, -1 * var(--drawer-swipe-movement-x, 0px))' },
+      'transform':
         'translateX(clamp(0px, calc((1 - clamp(0, var(--md3e-navigation-drawer-reveal), 1)) * 100% + var(--md3e-navigation-panel-swipe)), 100%))',
     },
     '&[data-starting-style], &[data-ending-style]': { '--md3e-navigation-drawer-reveal': '0' },
     '&[data-ending-style]': {
-      transition: `--md3e-navigation-drawer-reveal ${motion('effects')}, --md3e-navigation-panel-swipe ${motion('effects')}`,
+      transition: drawerExit,
+      [conditionalMotion]: { transition: builtInMotion('fast-effects', `transform ${motion('effects')}`, drawerExit) },
     },
   },
   '&[data-swiping]': { transition: 'none', userSelect: 'none' },

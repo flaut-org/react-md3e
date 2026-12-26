@@ -201,8 +201,8 @@ viewport. Weekday headings and navigation remain stationary. Timing matches MUI'
 duration with cubic-bezier(0.35, 0.8, 0.4, 1), rather than a short fade or an overshooting spring.
 This paging behavior is an exception to the generic theme spring mapping.
 Override `--md-calendar-slide-duration` and `--md-calendar-slide-easing` together for custom timing.
-CSS logical positioning preserves inherited RTL even when consumer tooling lowers direction selectors
-to language selectors. No animation engine or rule generation runs in the browser.
+The slide reads the viewport direction at the start of each page change. This preserves inherited RTL
+even if a bundler rewrites direction selectors as language selectors. No animation engine or rule generation runs in the browser.
 One outgoing frame is absolutely positioned, inert, aria-hidden and removed after the slide;
 it does not contribute height when switching year/month/day views. Rapid navigation replaces it. The incoming
 frame alone accepts focus and interaction. The system reduced-motion preference and `reduceAnimations` both

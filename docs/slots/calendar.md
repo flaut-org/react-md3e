@@ -169,3 +169,6 @@ compatibility markers remain intact; stable class constants, not markers or gene
 identify structural CSS targets. Ordinary application classes in `app` or unlayered CSS override
 library rules with either stylesheet order. RangeCalendar owns its multi-panel arrangement.
 <!-- customization-contract:end -->
+
+The current and previous views slide by one viewport width using horizontal transforms.
+The transition reads the viewport's direction when paging starts. Keep both views the same width.

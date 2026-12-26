@@ -20,6 +20,20 @@ function subscribeToMotionPreference(notify: () => void) {
 
 const prefersReducedMotion = () => window.matchMedia(reducedMotionQuery).matches;
 
+function resolveSlideDirection(previous: HTMLDivElement | null) {
+  const viewport = previous?.parentElement;
+
+  if (viewport && getComputedStyle(viewport).direction === 'rtl') {
+    viewport.dataset.slideRtl = '';
+
+    return () => {
+      delete viewport.dataset.slideRtl;
+    };
+  }
+
+  return undefined;
+}
+
 interface CalendarTransitionProps {
   readonly transitionKey: string;
   readonly order: number;
@@ -94,6 +108,7 @@ export function CalendarTransition({
       <div
         key={`previous-${frame.key}`}
         className={calendarClasses.previousView}
+        ref={resolveSlideDirection}
         data-calendar-previous=""
         inert
         aria-hidden="true"

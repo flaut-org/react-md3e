@@ -204,3 +204,7 @@ viewport clipping, scrolling, focus, gesture dismissal, RTL and forced-color saf
 owned by the existing component and primitive; meaningful design tokens do not expose their
 private animation/measurement variables.
 <!-- customization-contract:end -->
+
+## Motion bounds
+
+The modal paper uses the default spatial spring. Its translation stops at the viewport edge even when the spring overshoots.

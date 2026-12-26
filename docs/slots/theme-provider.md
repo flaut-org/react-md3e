@@ -120,3 +120,6 @@ overrides in `app` or leave them unlayered; no repeated selector or `!important`
 physical DOM inheritance: a portal outside this native scope needs its own scope/ancestor styles.
 No hooks, context, client boundary, wrappers or runtime CSS are introduced by this customization API.
 <!-- customization-contract:end -->
+
+The default scope supplies the fast and default spatial easing tokens through private spring references.
+Override the public easing tokens, not the private references.

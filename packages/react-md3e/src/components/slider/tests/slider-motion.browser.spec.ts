@@ -51,6 +51,10 @@ async function sampleMotion(indicator: Locator, elapsed?: number) {
       transform: style.transform,
       origin: style.transformOrigin,
       animations: animations.length,
+      transforms: animations.some(
+        ({ effect }) =>
+          effect instanceof KeyframeEffect && effect.getKeyframes().some((frame) => frame.transform !== undefined),
+      ),
       playhead: Number(animations[0]?.currentTime ?? 0),
     };
   }, elapsed);
@@ -150,6 +154,7 @@ test('value labels grow from a point below their bottom center and remain visibl
   const growing = await sampleMotion(label(root), 30);
 
   expect(growing.animations).toBeGreaterThan(0);
+  expect(growing.transforms).toBe(true);
   expect(growing.visibility).toBe('visible');
   await finishMotion(label(root));
 

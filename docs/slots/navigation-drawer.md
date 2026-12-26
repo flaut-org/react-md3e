@@ -163,3 +163,7 @@ shadows. Reduced motion, logical-start RTL, native focus/dismissal/swipe and sel
 Use root tokens for shared values and `slotProps` classes for local overrides.
 State attributes are not public styling selectors.
 <!-- customization-contract:end -->
+
+## Motion bounds
+
+The modal paper uses the default spatial spring for entry and fast effects for exit. Its translation stops at the viewport edge.

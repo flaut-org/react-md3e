@@ -186,3 +186,7 @@ Forced colors continues to use Canvas/CanvasText rather than custom surface colo
 the private clamped swipe offset, safe-area padding, focus management and standard no-transform
 layout are unchanged. Standard mode has no backdrop or independent z-index styling target.
 <!-- customization-contract:end -->
+
+## Motion bounds
+
+The modal paper uses the default spatial spring. Its translation stops at the viewport edge even when the spring overshoots.
