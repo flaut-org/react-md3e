@@ -165,6 +165,8 @@ async function sampleMonthSlide(calendar: Locator, fraction: number) {
       width: viewport.width,
       incoming: current.getBoundingClientRect().left - viewport.left,
       outgoing: previous.getBoundingClientRect().left - viewport.left,
+      incomingTransform: currentStyle.transform,
+      outgoingTransform: previousStyle.transform,
       incomingOpacity: currentStyle.opacity,
       outgoingOpacity: previousStyle.opacity,
       duration: currentStyle.animationDuration,
@@ -201,6 +203,8 @@ test('month paging keeps opaque grids adjacent across the full width with fixed 
 
   for (const [index, sample] of samples.entries()) {
     expect(sample.incoming - sample.outgoing).toBeCloseTo(sample.width, 0);
+    expect(sample.incomingTransform).not.toBe('none');
+    expect(sample.outgoingTransform).not.toBe('none');
     expect(sample.incomingOpacity).toBe('1');
     expect(sample.outgoingOpacity).toBe('1');
     expect(sample.incoming).toBeGreaterThanOrEqual(0);

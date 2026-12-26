@@ -464,8 +464,9 @@ const transitionStyles = {
   'display': 'grid',
   'position': 'relative',
   'overflow': 'clip',
-  [`&.${calendarClasses.transitionBackward}` as const]: { '--_calendar-travel': '-100%' },
-  [`&.${calendarClasses.transitionForward}` as const]: { '--_calendar-travel': '100%' },
+  '--_calendar-travel': '100%',
+  [`&.${calendarClasses.transitionBackward}:not([data-slide-rtl]), &.${calendarClasses.transitionForward}[data-slide-rtl]` as const]:
+    { '--_calendar-travel': '-100%' },
   [`& > .${calendarClasses.currentView}, & > .${calendarClasses.previousView}` as const]: {
     position: 'relative',
     gridArea: '1 / 1',
@@ -490,12 +491,12 @@ const transitionStyles = {
     [`& > .${calendarClasses.previousView}` as const]: { display: 'none' },
   },
   '@keyframes md3-calendar-enter': {
-    from: { insetInlineStart: 'var(--_calendar-travel)' },
-    to: { insetInlineStart: '0px' },
+    from: { transform: 'translateX(var(--_calendar-travel))' },
+    to: { transform: 'translateX(0)' },
   },
   '@keyframes md3-calendar-exit': {
-    from: { insetInlineStart: '0px' },
-    to: { insetInlineStart: 'calc(var(--_calendar-travel) * -1)' },
+    from: { transform: 'translateX(0)' },
+    to: { transform: 'translateX(calc(var(--_calendar-travel) * -1))' },
   },
 } satisfies StyleObject;
 
