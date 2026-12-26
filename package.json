@@ -28,6 +28,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present && tsc --project tsconfig.tooling.json && tsc --project packages/react-md3e/tests/types-consumer/tsconfig.nodenext.json && tsc --project packages/react-md3e/tests/types-consumer/tsconfig.bundler.json",
     "check:package": "node scripts/check-package.mjs",
     "test": "npm run test:unit && npm run test:http",
+    "benchmark:motion": "node scripts/motion/benchmark.mjs",
     "test:unit": "node scripts/run-unit-tests.mjs",
     "pretest:coverage": "vite build --config vite.theme.config.ts --sourcemap",
     "test:coverage": "mcr npm run test:unit",
