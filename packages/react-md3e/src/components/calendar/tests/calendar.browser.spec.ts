@@ -455,3 +455,22 @@ test('calendars have no implicit background, border radius, shadow or Surface wr
     'rgba(0, 0, 0, 0)',
   );
 });
+
+test('month paging releases the previous RTL direction when the slide finishes', async ({ page }) => {
+  await page.goto('http://127.0.0.1:6106/iframe.html?id=components-calendar--playground&viewMode=story');
+
+  const calendar = page.getByRole('group', { name: 'Choose a date' });
+  const viewport = calendar.locator('[data-md3-calendar-transition]');
+
+  for (const dir of ['rtl', 'ltr']) {
+    await calendar.evaluate((node, direction) => node.parentElement!.setAttribute('dir', direction), dir);
+    await calendar.getByRole('button', { name: 'Next month' }).click();
+
+    const slide = await sampleMonthSlide(calendar, 0.25);
+
+    expect(Math.sign(slide.incoming)).toBe(dir === 'rtl' ? -1 : 1);
+    await viewport.evaluate((node) => node.getAnimations({ subtree: true }).forEach((animation) => animation.finish()));
+    await expect(calendar.locator('[data-calendar-previous]')).toHaveCount(0);
+    await expect(viewport).not.toHaveAttribute('data-slide-rtl');
+  }
+});

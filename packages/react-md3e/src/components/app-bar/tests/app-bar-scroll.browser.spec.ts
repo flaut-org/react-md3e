@@ -397,3 +397,26 @@ test('steady pinned scrolling does not rewrite the bar state', async ({ page }) 
   await panel.evaluate((node) => node.scrollTo({ top: 0 }));
   await expect(bar).toHaveAttribute('data-scrolled', 'false');
 });
+
+test('a pinned Storybook bar keeps its surface while scrolling away from the top and resets on return', async ({
+  page,
+}) => {
+  await page.goto('http://127.0.0.1:6106/iframe.html?id=components-appbar--pinned&viewMode=story');
+
+  const bar = page.locator('[data-md3-app-bar]');
+
+  await expect(bar).toHaveAttribute('data-scroll-ready', 'true');
+
+  for (const top of [80, 160, 0]) {
+    await page.locator('.story-scroll').evaluate(
+      (node, y) =>
+        new Promise<void>((resolve) => {
+          node.addEventListener('scroll', () => resolve(), { once: true });
+          node.scrollTo({ top: y, behavior: 'instant' });
+        }),
+      top,
+    );
+    await expect(bar).toHaveAttribute('data-scrolled', String(top > 0));
+    await expect(bar).toHaveAttribute('data-hidden', 'false');
+  }
+});
