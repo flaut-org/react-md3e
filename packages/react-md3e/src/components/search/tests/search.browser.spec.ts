@@ -485,3 +485,35 @@ test('defaultOpen and cancellation preserve modal focus without executing a quer
   await expect(field).toBeFocused();
   await expect(field).toHaveValue('Paris');
 });
+
+test('scrolling the results does not measure the stationary search bar', async ({ page }) => {
+  await page.goto('/search');
+
+  const input = page.getByTestId('controlled-search').locator('[data-md3-search-input]');
+
+  await input.click();
+
+  const results = page.getByRole('region', { name: 'Search results' });
+
+  await expect(results).toBeVisible();
+
+  const reads = await input.evaluate((node) => {
+    const rect = node.getBoundingClientRect;
+    let count = 0;
+
+    Object.defineProperty(node, 'getBoundingClientRect', {
+      configurable: true,
+      value() {
+        count += 1;
+
+        return rect.call(node);
+      },
+    });
+    document.querySelector('[data-md3-search-view][data-open] [role=region]')!.dispatchEvent(new Event('scroll'));
+    Reflect.deleteProperty(node, 'getBoundingClientRect');
+
+    return count;
+  });
+
+  expect(reads).toBe(0);
+});

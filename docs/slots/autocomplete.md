@@ -236,3 +236,6 @@ radius when supplied. Shared Menu/Chip implementations are not changed by Autoco
 ```
 
 <!-- customization-contract:end -->
+
+Option and status bodies compensate for the popup's unfolding scale. Their children keep their
+natural size and do not inherit the changing scale.

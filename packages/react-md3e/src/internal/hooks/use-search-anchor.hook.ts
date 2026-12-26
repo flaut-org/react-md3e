@@ -39,14 +39,22 @@ export function useSearchAnchor(anchorRef: RefObject<HTMLDivElement | null>, ope
           observer.observe(child);
         }
 
+        const handleScroll = (event: Event) => {
+          const { target } = event;
+
+          if (!(target instanceof Element) || target.contains(anchor) || anchor.contains(target)) {
+            update();
+          }
+        };
+
         window.addEventListener('resize', update);
-        window.addEventListener('scroll', update, true);
+        window.addEventListener('scroll', handleScroll, true);
         window.visualViewport?.addEventListener('resize', update);
 
         return () => {
           observer.disconnect();
           window.removeEventListener('resize', update);
-          window.removeEventListener('scroll', update, true);
+          window.removeEventListener('scroll', handleScroll, true);
           window.visualViewport?.removeEventListener('resize', update);
         };
       }

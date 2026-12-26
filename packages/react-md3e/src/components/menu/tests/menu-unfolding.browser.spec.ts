@@ -109,6 +109,9 @@ test('standard and grouped menus unfold their surfaces and row spacing without s
     await expect(menu.getByRole('menuitem').first()).toBeFocused();
 
     const opening = await geometry(menu, 500);
+
+    await expect(menu.locator('[data-md3-menu-item-body] > *').first()).toHaveCSS('--md3e-menu-scale', '1');
+
     // Seek the point corresponding to 100ms of the original spring, independent of CI frame rate.
     const nearOpen = await geometry(menu, (100 / duration) * 5000);
 

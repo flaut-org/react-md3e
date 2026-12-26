@@ -361,3 +361,39 @@ test('scrolling AppBar renders expanded server HTML without JavaScript and Story
   });
   await expect(page.locator('[data-md3-app-bar]')).toHaveCSS('height', '64px');
 });
+
+test('steady pinned scrolling does not rewrite the bar state', async ({ page }) => {
+  await page.goto('/app-bar-scroll');
+
+  const panel = page.getByTestId('scroll-pinned');
+  const bar = panel.locator('header');
+
+  await expect(bar).toHaveAttribute('data-scroll-ready', 'true');
+  await panel.evaluate((node) => node.scrollTo({ top: 40 }));
+  await expect(bar).toHaveAttribute('data-scrolled', 'true');
+
+  const changes = await panel.evaluate(async (node) => {
+    const attributes: string[] = [];
+    const observer = new MutationObserver((records) =>
+      attributes.push(...records.map((record) => record.attributeName!)),
+    );
+
+    observer.observe(node.querySelector('header')!, {
+      attributeFilter: ['data-collapsed', 'data-scrolled', 'data-hidden'],
+    });
+
+    const moved = new Promise<void>((resolve) => {
+      node.addEventListener('scroll', () => resolve(), { once: true });
+    });
+
+    node.scrollTo({ top: 80 });
+    await moved;
+    observer.disconnect();
+
+    return attributes;
+  });
+
+  expect(changes).toEqual([]);
+  await panel.evaluate((node) => node.scrollTo({ top: 0 }));
+  await expect(bar).toHaveAttribute('data-scrolled', 'false');
+});
