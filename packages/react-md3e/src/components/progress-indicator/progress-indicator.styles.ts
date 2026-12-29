@@ -77,6 +77,8 @@ const root = {
     {
       transition: 'none',
     },
+  [`&.${progressIndicatorClasses.linear}.${progressIndicatorClasses.empty} .${progressIndicatorClasses.svg}` as const]:
+    { '--_linear-active-width': '0%' },
   [`&.${progressIndicatorClasses.linear}.${progressIndicatorClasses.empty} .${progressIndicatorClasses.track}` as const]:
     {
       x: '0',

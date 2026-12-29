@@ -380,6 +380,10 @@ export const toolbarRegion = css`
 `;
 
 const fabStyles = {
+  [`&:where(.${toolbarClasses.horizontal} > .${toolbarClasses.controls} > .${toolbarClasses.fab}):has(.${fabButtonClasses.sizeRegular})` as const]:
+    { blockSize: '80px' },
+  [`&:where(.${toolbarClasses.vertical} > .${toolbarClasses.controls} > .${toolbarClasses.fab}):has(.${fabButtonClasses.sizeRegular})` as const]:
+    { inlineSize: '80px' },
   display: 'flex',
   flexShrink: 0,
   alignItems: 'center',

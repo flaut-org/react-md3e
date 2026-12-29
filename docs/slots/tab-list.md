@@ -1,5 +1,7 @@
 # TabList slots
 
+Fixed rows clip horizontal indicator overshoot. Scrollable rows keep their own scroll area.
+
 TabList exposes own `children`, `scrollable`, `selectionFollowsFocus`, `loopFocus`, `slots` and
 `slotProps`. Native attributes, ARIA/data attributes, `id`, `dir`, events, className, style and ref
 belong to the corresponding slot. Default behavior remains a horizontal Base UI list and its

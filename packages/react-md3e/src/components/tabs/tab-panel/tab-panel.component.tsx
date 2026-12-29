@@ -1,6 +1,8 @@
 'use client';
 
+import { useContext, useLayoutEffect } from 'react';
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
+import { RegisterPanelContext } from '../panel-ids.context';
 import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { mergeSlotRefs } from '../../../internal/slots/merge-slot-refs';
 import { createSlotElement, registerSlotComponent } from '../../../internal/slots/render-slot-element';
@@ -11,6 +13,12 @@ import type { TabPanelOwnerState, TabPanelProps } from '../tabs.types';
 import { tabPanelClasses } from './tab-panel.classes';
 
 export function TabPanel({ value, children, keepMounted = false, slots, slotProps }: TabPanelProps) {
+  const register = useContext(RegisterPanelContext);
+  const root = slotProps?.root;
+  const id = typeof root === 'function' ? undefined : root?.id;
+
+  useLayoutEffect(() => (id ? register?.(value, id) : undefined), [register, value, id]);
+
   return (
     <BaseTabs.Panel
       value={value}
@@ -29,9 +37,9 @@ export function TabPanel({ value, children, keepMounted = false, slots, slotProp
         };
         const rootProps = resolveSlotProps(slotProps?.root, ownerState);
 
-        if (rootProps?.id !== undefined) {
+        if (typeof root === 'function' && rootProps?.id !== undefined) {
           throw new TypeError(
-            'TabPanel owns its generated root ID for tab association. Use data-testid, ref, or an ID on a child element.',
+            'TabPanel root callback cannot set id. Supply a static slotProps.root object to register an id.',
           );
         }
 
@@ -40,7 +48,7 @@ export function TabPanel({ value, children, keepMounted = false, slots, slotProp
           {
             ...mergeSlotProps<'div'>(attributes, rootProps),
             'ref': mergeSlotRefs(attributes.ref, rootProps?.ref),
-            'id': attributes.id,
+            'id': id || attributes.id,
             'role': attributes.role,
             'hidden': attributes.hidden,
             'inert': attributes.inert,

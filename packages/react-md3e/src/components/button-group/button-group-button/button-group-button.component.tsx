@@ -1,7 +1,8 @@
 'use client';
 
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { Toggle } from '@base-ui/react/toggle';
+import type { SlotProps } from '../../../internal/slots/slots.types';
 import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { registerSlotComponent, renderSlotElement } from '../../../internal/slots/render-slot-element';
 import { resolveSlotProps } from '../../../internal/slots/resolve-slot-props';
@@ -18,6 +19,7 @@ import { buttonGroupButtonClasses } from './button-group-button.classes';
 function resolveButtonSlots(
   slotProps: ButtonGroupButtonSlotProps | undefined,
   ownerState: ButtonGroupButtonOwnerState,
+  keyHandlers: SlotProps<'button'>,
 ): ButtonSlotProps {
   const root = resolveSlotProps(slotProps?.root, ownerState);
   const startIcon = resolveSlotProps(slotProps?.startIcon, ownerState);
@@ -26,7 +28,10 @@ function resolveButtonSlots(
   const loadingIndicator = resolveSlotProps(slotProps?.loadingIndicator, ownerState);
 
   return {
-    root: mergeSlotProps<'button'>({ className: buttonGroupButtonClasses.root }, root),
+    root: mergeSlotProps<'button'>(
+      { ...keyHandlers, className: buttonGroupButtonClasses.root, value: ownerState.value },
+      root,
+    ),
     startIcon: mergeSlotProps<'span'>({ className: buttonGroupButtonClasses.startIcon }, startIcon),
     endIcon: mergeSlotProps<'span'>({ className: buttonGroupButtonClasses.endIcon }, endIcon),
     label: mergeSlotProps<'span'>({ className: buttonGroupButtonClasses.label }, label),
@@ -52,6 +57,23 @@ export function ButtonGroupButton({
   slotProps,
 }: ButtonGroupButtonProps) {
   const group = useContext(ButtonGroupContext);
+  const [heldKey, setHeldKey] = useState<string>();
+  const keyHandlers: SlotProps<'button'> = {
+    'data-key-held': heldKey ? '' : undefined,
+    'onKeyDownCapture': (event) => {
+      if (!event.defaultPrevented && !event.repeat && (event.key === ' ' || event.key === 'Enter')) {
+        setHeldKey(event.key);
+      }
+    },
+    'onKeyUpCapture': (event) => {
+      if (event.key === heldKey) {
+        setHeldKey(undefined);
+      }
+    },
+    'onBlurCapture': () => {
+      setHeldKey(undefined);
+    },
+  };
 
   if (!group) {
     throw new TypeError('ButtonGroupButton must be inside ButtonGroup.');
@@ -85,7 +107,13 @@ export function ButtonGroupButton({
   };
 
   if (group.selectionMode === 'none') {
-    return <Button {...buttonProps} disabled={unavailable} slotProps={resolveButtonSlots(slotProps, ownerState)} />;
+    return (
+      <Button
+        {...buttonProps}
+        disabled={unavailable}
+        slotProps={resolveButtonSlots(slotProps, ownerState, keyHandlers)}
+      />
+    );
   }
 
   return (
@@ -98,11 +126,15 @@ export function ButtonGroupButton({
             {...buttonProps}
             disabled={state.disabled}
             selected={state.pressed}
-            slotProps={resolveButtonSlots(slotProps, {
-              ...ownerState,
-              disabled: state.disabled,
-              selected: state.pressed,
-            })}
+            slotProps={resolveButtonSlots(
+              slotProps,
+              {
+                ...ownerState,
+                disabled: state.disabled,
+                selected: state.pressed,
+              },
+              keyHandlers,
+            )}
           />,
           nativeProps,
         )

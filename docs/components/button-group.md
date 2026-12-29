@@ -33,7 +33,7 @@ In selection modes, use `value` for controlled state or `defaultValue` for initi
 In `onChange(event, value)`, return `false` or call `preventDefault()` on an unprevented event to cancel.
 [Base UI ToggleGroup](https://base-ui.com/react/components/toggle-group) manages roving focus,
 arrow keys, Enter, Space, and pressed state. The group has no hidden field. Submit the selection
-from application state.
+from application state. A named submit button sends its own `value` unless you override `slotProps.root.value`.
 
 ## Appearance and layout
 
@@ -41,8 +41,21 @@ The default, `variant="connected"`, separates buttons by 2px. Selecting a button
 to half its visual height. When selection moves, the previous button returns to its resting shape.
 The [fast spatial spring](../motion.md#component-mapping) animates both changes without moving the buttons.
 
-`variant="standard"` uses independent shapes and 12px gaps. Pressing a button resizes it and its
-neighbors. Both variants respect reduced motion.
+A standard group resizes the pressed button and its immediate neighbors. Both variants respect reduced motion.
+The [Material measurements](https://m3.material.io/components/button-groups/specs) use these defaults:
+
+| Size        | Standard gap | Connected inner and square outer corners |
+| ----------- | ------------ | ---------------------------------------- |
+| Extra small | 18px         | 4px                                      |
+| Small       | 12px         | 8px                                      |
+| Medium      | 8px          | 8px                                      |
+| Large       | 8px          | 16px                                     |
+| Extra large | 8px          | 20px                                     |
+
+Round end caps use half the button height. Pressed inner corners use the
+[small group's 4px radius](https://github.com/androidx/androidx/blob/160825094a81825468a95b115bfb1b541e549856/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ConnectedButtonGroupSmallTokens.kt)
+across sizes on the web. The 12px standard gap applies only to small buttons by default.
+Set `buttonGroupTokens.standardGap` to `12px` to keep the previous spacing at other sizes.
 
 Set `buttonVariant` to `tonal` (default), `filled`, `outlined`, or `elevated`. Text buttons lack the
 visible containers needed by the group. The group accepts all five [Button sizes](button.md#token-behavior)
@@ -80,19 +93,19 @@ Export: `buttonGroupClasses`. [Authoritative slot and class contract](../slots/b
 
 Export: `buttonGroupTokens`.
 
-| Key                           | CSS custom property                                     | Target, state or fallback                                                                                       |
-| ----------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `maxInlineSize`               | `--md-comp-button-group-max-inline-size`                | Root maximum inline size; `100%`.                                                                               |
-| `gap`                         | `--md-comp-button-group-gap`                            | General gap; connected `2px`, standard `12px`.                                                                  |
-| `connectedGap`                | `--md-comp-button-group-connected-gap`                  | Connected gap; `gap`, then `2px`.                                                                               |
-| `standardGap`                 | `--md-comp-button-group-standard-gap`                   | Standard gap; `gap`, then `12px`.                                                                               |
-| `buttonMinInlineSize`         | `--md-comp-button-group-button-min-inline-size`         | Direct Button-family child minimum inline size; `48px`.                                                         |
-| `buttonFlexGrow`              | `--md-comp-button-group-button-flex-grow`               | General direct-child flex growth; resting `1`, active standard `1.3`, adjacent standard `0.7`. Unitless number. |
-| `activeButtonFlexGrow`        | `--md-comp-button-group-active-button-flex-grow`        | Enabled active standard child; `buttonFlexGrow`, then `1.3`. Unitless number.                                   |
-| `adjacentButtonFlexGrow`      | `--md-comp-button-group-adjacent-button-flex-grow`      | Standard sibling adjacent to enabled active child; `buttonFlexGrow`, then `0.7`. Unitless number.               |
-| `connectedCornerSize`         | `--md-comp-button-group-connected-corner-size`          | Inner corners use `--md-sys-shape-corner-small` (`8px`). Outer and selected corners use half the button height. |
-| `connectedOuterCornerSize`    | `--md-comp-button-group-connected-outer-corner-size`    | Outer corners of the first and last buttons. Falls back to `connectedCornerSize`, then half the button height.  |
-| `connectedSelectedCornerSize` | `--md-comp-button-group-connected-selected-corner-size` | Selected button corners. Falls back to `connectedCornerSize`, then half the button height.                      |
+| Key                           | CSS custom property                                     | Target, state or fallback                                                                                                                                                |
+| ----------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `maxInlineSize`               | `--md-comp-button-group-max-inline-size`                | Root maximum inline size; `100%`.                                                                                                                                        |
+| `gap`                         | `--md-comp-button-group-gap`                            | General gap; connected `2px`, standard `18px`, `12px`, `8px`, `8px`, `8px` by size.                                                                                      |
+| `connectedGap`                | `--md-comp-button-group-connected-gap`                  | Connected gap; `gap`, then `2px`.                                                                                                                                        |
+| `standardGap`                 | `--md-comp-button-group-standard-gap`                   | Standard gap; `gap`, then 18/12/8/8/8px from extra small to extra large.                                                                                                 |
+| `buttonMinInlineSize`         | `--md-comp-button-group-button-min-inline-size`         | Direct Button-family child minimum inline size; `48px`.                                                                                                                  |
+| `buttonFlexGrow`              | `--md-comp-button-group-button-flex-grow`               | General direct-child flex growth; resting `1`, active standard `1.3`, adjacent standard `0.7` at an edge or `0.85` for an interior press. Unitless number.               |
+| `activeButtonFlexGrow`        | `--md-comp-button-group-active-button-flex-grow`        | Enabled active standard child; `buttonFlexGrow`, then `1.3`. Unitless number.                                                                                            |
+| `adjacentButtonFlexGrow`      | `--md-comp-button-group-adjacent-button-flex-grow`      | Standard sibling adjacent to enabled active child; `buttonFlexGrow`, then `0.7` for one neighbor or `0.85` each for two. Unitless number.                                |
+| `connectedCornerSize`         | `--md-comp-button-group-connected-corner-size`          | Unselected inner and square outer corners use 4/8/8/16/20px by size. Pressed inner corners use 4px.                                                                      |
+| `connectedOuterCornerSize`    | `--md-comp-button-group-connected-outer-corner-size`    | Outer corners of the first and last buttons. Falls back to `connectedCornerSize`, then half the height for round buttons or the size-specific radius for square buttons. |
+| `connectedSelectedCornerSize` | `--md-comp-button-group-connected-selected-corner-size` | Selected button corners. Falls back to `connectedCornerSize`, then half the button height.                                                                               |
 
 ### ButtonGroupButton
 

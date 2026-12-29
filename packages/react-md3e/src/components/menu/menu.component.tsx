@@ -76,7 +76,11 @@ export function Menu(inProps: MenuProps) {
       triggerProps.dir,
   );
   const [side, align = 'center'] = placement.split('-');
-  const { actionsRef, closeOnTab, changeMenuOpen } = useMenuTabExit();
+  const { actionsRef, closeOnTab, changeMenuOpen, rememberTab } = useMenuTabExit({
+    disabled: isDisabled,
+    onOpenChange,
+    onClose,
+  });
   const context = useMemo(
     () => ({ variant, density, disabled: isDisabled, closeOnTab }),
     [variant, density, isDisabled, closeOnTab],
@@ -99,7 +103,7 @@ export function Menu(inProps: MenuProps) {
           disabled={isDisabled}
           loopFocus={loopFocus}
           onOpenChange={(next, details) => {
-            changeMenuOpen(next, details, { disabled: isDisabled, onOpenChange, onClose });
+            changeMenuOpen(next, details);
 
             if (!details.isCanceled) {
               setUncontrolledOpen(next);
@@ -116,6 +120,8 @@ export function Menu(inProps: MenuProps) {
             render={(primitiveProps) => renderSlotElement(trigger, primitiveProps)}
           />
           <MenuPopup
+            rememberTab={rememberTab}
+            onFocusExit={closeOnTab}
             {...surfaceProps}
             open={ownerState.open}
             direction={direction}

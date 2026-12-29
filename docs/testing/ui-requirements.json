@@ -1,5 +1,429 @@
 [
   {
+    "id": "BUG-043",
+    "component": "Fab",
+    "description": "A held FAB uses resting elevation instead of hover.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/43",
+    "category": "visual",
+    "method": "Compare settled shadows at rest, hover, pointer hold and release for regular and lowered Fab and ExtendedFab.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/fab/tests/fab-contracts.quality.spec.ts",
+        "title": "[BUG-043] #43 a held FAB uses resting elevation instead of hover"
+      }
+    ]
+  },
+  {
+    "id": "BUG-044",
+    "component": "Fab",
+    "description": "Fieldset disablement prevents FAB ink without blocking the legend or links.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/44",
+    "category": "behavioral",
+    "method": "Hold the pointer over native buttons and a link in a disabled fieldset. Count ripple nodes and click callbacks, including the first legend.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/fab/tests/fab-contracts.quality.spec.ts",
+        "title": "[BUG-044] #44 fieldset disablement prevents FAB ink without blocking the legend or links"
+      }
+    ]
+  },
+  {
+    "id": "BUG-054",
+    "component": "Calendar",
+    "description": "Week numbers preserve date hit ownership at every edge.",
+    "category": "touch",
+    "method": "Activate each edge with a mouse and touch in single and range calendars.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/54",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/calendar/tests/calendar-targets.browser.spec.ts",
+        "title": "[BUG-054] #54 week numbers preserve date hit ownership at every edge"
+      }
+    ]
+  },
+  {
+    "id": "BUG-056",
+    "component": "Calendar",
+    "description": "CalendarDay only supports non-submitting buttons.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/56",
+    "category": "functional",
+    "method": "Check native form behavior and the accepted slot types.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/calendar/tests/calendar-contracts.quality.spec.ts",
+        "title": "[BUG-056] #56 CalendarDay does not submit its form"
+      }
+    ]
+  },
+  {
+    "id": "BUG-067",
+    "component": "Radio",
+    "description": "Radio dots fade only when motion is enabled.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/67",
+    "category": "motion",
+    "method": "Sample computed ::after opacity on animation frames during both selection directions with both motion schemes. Check reduced-motion duration.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/radio/tests/radio-contracts.quality.spec.ts",
+        "title": "[BUG-067] #67 radio dots fade only when motion is enabled"
+      }
+    ]
+  },
+  {
+    "id": "BUG-070",
+    "component": "Checkbox",
+    "description": "Forced colors use the same system palette for invalid and valid checkboxes.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/70",
+    "category": "accessibility",
+    "method": "Compare computed borders, backgrounds and mark colors with valid controls for unchecked, checked, mixed and disabled states. Inspect invalid and description attributes.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/checkbox/tests/checkbox-contracts.quality.spec.ts",
+        "title": "[BUG-070] #70 forced colors use the same system palette for invalid and valid checkboxes"
+      }
+    ]
+  },
+  {
+    "id": "BUG-084",
+    "component": "TextField",
+    "description": "Invalid fields retain error ink as focus and validation change.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/84",
+    "category": "visual",
+    "method": "Compare labels, outlines and filled indicators with the error caret across field types, variants and color schemes. Toggle validation while focused.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/text-field/tests/text-field-contracts.quality.spec.ts",
+        "title": "[BUG-084] #84 invalid fields retain error ink as focus and validation change"
+      }
+    ]
+  },
+  {
+    "id": "BUG-089",
+    "component": "Popover",
+    "description": "Prevented close actions leave the popover usable.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/89",
+    "category": "behavioral",
+    "method": "Prevent the close click by mouse, Enter and Space, then close normally. Check the event log and trigger focus.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/popover/tests/popover-contracts.quality.spec.ts",
+        "title": "[BUG-089] #89 prevented close actions leave the popover usable"
+      }
+    ]
+  },
+  {
+    "id": "BUG-093",
+    "component": "Card",
+    "description": "Press overrides hover on all card variants.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/93",
+    "category": "visual",
+    "method": "Compare shadows before hover, during a held primary action and after release on filled, elevated and outlined cards.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/card/tests/card-contracts.quality.spec.ts",
+        "title": "[BUG-093] #93 press overrides hover on all card variants"
+      }
+    ]
+  },
+  {
+    "id": "BUG-102",
+    "component": "Divider",
+    "description": "Vertical dividers fit compact icon rows at enlarged text sizes.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/102",
+    "category": "layout",
+    "method": "Measure vertical rule height and thickness in 24px rows with 16px and 32px inherited text, with and without flex stretching.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/divider/tests/divider-contracts.quality.spec.ts",
+        "title": "[BUG-102] #102 vertical dividers fit compact icon rows at enlarged text sizes"
+      }
+    ]
+  },
+  {
+    "id": "BUG-103",
+    "component": "Divider",
+    "description": "Vertical margins fit within the parent content height.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/103",
+    "category": "layout",
+    "method": "Measure both logical margins in padded 64px flow roots for inset and middle dividers.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/divider/tests/divider-contracts.quality.spec.ts",
+        "title": "[BUG-103] #103 vertical margins fit within the parent content height"
+      }
+    ]
+  },
+  {
+    "id": "BUG-108",
+    "component": "Collapsible",
+    "description": "The region follows the supplied trigger ID on remount.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/108",
+    "category": "accessibility",
+    "method": "Open with Enter and Space. Check the accessible name and both ID references before closing and remounting.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/collapsible/tests/collapsible-contracts.quality.spec.ts",
+        "title": "[BUG-108] #108 the region follows the supplied trigger ID on remount"
+      }
+    ]
+  },
+  {
+    "id": "BUG-109",
+    "component": "ButtonGroup",
+    "description": "A standard press borrows width only from immediate neighbors.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/109",
+    "category": "motion",
+    "method": "Record four buttons during edge, interior and alternating interrupted presses. Bound nonadjacent widths, containment and gaps with the spatial recorder.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/button-group/tests/button-group-contracts.quality.spec.ts",
+        "title": "[BUG-109] #109 a standard press borrows width only from immediate neighbors"
+      }
+    ]
+  },
+  {
+    "id": "BUG-110",
+    "component": "ButtonGroup",
+    "description": "Gaps and connected inner radii follow group size.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/110",
+    "category": "layout",
+    "method": "Compare standard and connected gaps, inner corner radii and selected shapes for all sizes and both orientations.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/button-group/tests/button-group-contracts.quality.spec.ts",
+        "title": "[BUG-110] #110 gaps and connected inner radii follow group size"
+      }
+    ]
+  },
+  {
+    "id": "BUG-113",
+    "component": "ButtonGroup",
+    "description": "Connected end caps respect square and round shapes.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/113",
+    "category": "visual",
+    "method": "Inspect logical end radii in both directions and orientations, with selected controls as a reference.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/button-group/tests/button-group-contracts.quality.spec.ts",
+        "title": "[BUG-113] #113 connected end caps respect square and round shapes"
+      }
+    ]
+  },
+  {
+    "id": "BUG-114",
+    "component": "ButtonGroup",
+    "description": "Only the pressed connected button changes shape during a hold.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/114",
+    "category": "motion",
+    "method": "Hold the middle button by mouse and Space. Compare the pressed radius, adjacent radius, gap and released selection.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/button-group/tests/button-group-contracts.quality.spec.ts",
+        "title": "[BUG-114] #114 only the pressed connected button changes shape during a hold"
+      }
+    ]
+  },
+  {
+    "id": "BUG-115",
+    "component": "ButtonGroup",
+    "description": "Named submitters keep their values in all selection modes.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/115",
+    "category": "functional",
+    "method": "Submit a real form in each selection mode. Check the native value attribute, property, submitted entry and selected state.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/button-group/tests/button-group-contracts.quality.spec.ts",
+        "title": "[BUG-115] #115 named submitters keep their values in all selection modes"
+      }
+    ]
+  },
+  {
+    "id": "BUG-121",
+    "component": "BottomSheet",
+    "description": "Standard and modal sheets share top corners.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/121",
+    "category": "visual",
+    "method": "Check both computed top radii on the inline sheet and an opened modal.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/bottom-sheet/tests/bottom-sheet-contracts.quality.spec.ts",
+        "title": "[BUG-121] #121 standard and modal sheets share top corners"
+      }
+    ]
+  },
+  {
+    "id": "BUG-122",
+    "component": "BottomSheet",
+    "description": "The drag handle contrasts with the sheet in forced colors.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/122",
+    "category": "accessibility",
+    "method": "Emulate forced colors and compare the 32 by 4px handle with its panel. Open a second sheet with no handle.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/bottom-sheet/tests/bottom-sheet-contracts.quality.spec.ts",
+        "title": "[BUG-122] #122 the drag handle contrasts with the sheet in forced colors"
+      }
+    ]
+  },
+  {
+    "id": "BUG-132",
+    "component": "LoadingIndicator",
+    "description": "Ink and container overrides apply to every color role.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/132",
+    "category": "theme",
+    "method": "Apply legacy ink and background variables to all six role and containment combinations. Inspect resolved styles.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/loading-indicator/tests/loading-indicator-contracts.quality.spec.ts",
+        "title": "[BUG-132] #132 ink and container overrides apply to every color role"
+      }
+    ]
+  },
+  {
+    "id": "BUG-133",
+    "component": "ProgressIndicator",
+    "description": "A low positive value paints a full dot and preserves the track gap.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/133",
+    "category": "visual",
+    "method": "Measure visible SVG bars and track gaps for both thicknesses, appearances and directions at zero, small and nearly complete values.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/progress-indicator/tests/progress-indicator-contracts.quality.spec.ts",
+        "title": "[BUG-133] #133 a low positive value paints a full dot and preserves the track gap"
+      }
+    ]
+  },
+  {
+    "id": "BUG-136",
+    "component": "Menu",
+    "description": "Tab dismissal reports the key and honors a veto.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/136",
+    "category": "keyboard",
+    "method": "Move focus with Tab and Shift+Tab, veto by reason and transfer focus directly. Check event logs and focus destinations, including a submenu.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/menu/tests/menu-contracts.quality.spec.ts",
+        "title": "[BUG-136] #136 Tab dismissal reports the key and honors a veto"
+      }
+    ]
+  },
+  {
+    "id": "BUG-151",
+    "component": "Tabs",
+    "description": "Fixed secondary ink stays clipped to the row during extreme selections.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/151",
+    "category": "motion",
+    "method": "Record extreme selections and rapid reversals. Check the row clip, baseline, interpolation and final alignment after resizing.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/tabs/tests/tabs-contracts.quality.spec.ts",
+        "title": "[BUG-151] #151 fixed secondary ink stays clipped to the row during extreme selections"
+      }
+    ]
+  },
+  {
+    "id": "BUG-153",
+    "component": "Tabs",
+    "description": "Fieldset-disabled tabs suppress ink and state layers except in the first legend.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/153",
+    "category": "accessibility",
+    "method": "Compare inherited and explicit disabled colors, state layers and ink during real pointer holds. Activate a first-legend control.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/tabs/tests/tabs-contracts.quality.spec.ts",
+        "title": "[BUG-153] #153 fieldset-disabled tabs suppress ink and state layers except in the first legend"
+      }
+    ]
+  },
+  {
+    "id": "BUG-154",
+    "component": "Tabs",
+    "description": "Hydrated tabs link to custom panel IDs.",
+    "category": "ssr-hydration",
+    "method": "Check both ID references after hydration and keyboard selection. Repeat with nested retained panels and omitted IDs.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/154",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/tabs/tests/tabs.browser.spec.ts",
+        "title": "[BUG-154] #154 hydrated tabs link to custom panel IDs"
+      },
+      {
+        "file": "packages/react-md3e/src/components/tabs/tests/tabs-contracts.quality.spec.ts",
+        "title": "[BUG-154] #154 nested retained panels preserve unique reciprocal IDs"
+      }
+    ]
+  },
+  {
+    "id": "BUG-160",
+    "component": "Toolbar",
+    "description": "The floating FAB changes size without pushing following content.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/160",
+    "category": "motion",
+    "method": "Record the FAB, frame and following element through collapse, expansion and reversal. Verify intermediate sizes and the following element’s vertical position.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/toolbar/tests/toolbar-contracts.quality.spec.ts",
+        "title": "[BUG-160] #160 the floating FAB changes size without pushing following content"
+      }
+    ]
+  },
+  {
+    "id": "BUG-162",
+    "component": "Menu",
+    "description": "Menu and overflow items bubble once per activation.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/162",
+    "category": "integration",
+    "method": "Record React item, overflow and outer click callbacks for pointer and keyboard activation. Compare with a portal in the same theme.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/menu/tests/menu-contracts.quality.spec.ts",
+        "title": "[BUG-162] #162 menu and overflow items bubble once per activation"
+      }
+    ]
+  },
+  {
+    "id": "BUG-166",
+    "component": "DatePicker",
+    "description": "Compact touch pickers switch modes without shrinking days.",
+    "category": "responsive",
+    "method": "Resize open touch dialogs at 320, 360, 375 and 390px and select dates.",
+    "source": "https://github.com/flaut-org/react-md3e/issues/166",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/components/date-picker/tests/picker-calendar-fit.browser.spec.ts",
+        "title": "[BUG-166] #166 compact touch pickers switch modes without shrinking days"
+      }
+    ]
+  },
+  {
     "id": "FCW-001",
     "component": "Chip",
     "description": "With fixed content and available space, toggling an iconless filter must not resize the chip or move adjacent chips between rows. Its idle label remains centered.",

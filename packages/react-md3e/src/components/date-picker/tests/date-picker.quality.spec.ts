@@ -93,12 +93,7 @@ test('[DP-003] year/day height is stable on intermediate native animation frames
 
   const reduced = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  if (reduced) {
-    await expect(calendar.locator('[data-calendar-previous]')).toBeHidden();
-    await expect(calendar.locator('[data-calendar-previous]')).toHaveAttribute('inert', '');
-  } else {
-    await expect(calendar.locator('[data-calendar-previous]')).toHaveCount(0);
-  }
+  await expect(calendar.locator('[data-calendar-previous]')).toHaveCount(0);
 
   const data = await probe.stop(testInfo);
   const samples = data.frames.flatMap((frame) => (frame.elements.calendar ? [frame.elements.calendar] : []));
@@ -118,6 +113,7 @@ test('[DP-003] year/day height is stable on intermediate native animation frames
     ).toBe(true);
   } else {
     expect(data.frames.every((frame) => !frame.elements.incoming?.animations)).toBe(true);
+    expect(data.frames.every((frame) => !frame.elements.outgoing)).toBe(true);
   }
 });
 

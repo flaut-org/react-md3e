@@ -1,5 +1,7 @@
 # ProgressIndicator slots
 
+For positive determinate linear values, the active bar is at least one stroke thickness wide. The gap starts after that cap.
+
 ProgressIndicator declares only `type`, `variant`, `value`, `appearance`, `color`, `thickness`,
 `size`, `min`, `max`, `slots` and `slotProps`. Native attributes, generic DOM events, id, dir,
 className, style, ARIA/data and React 19 ref belong to the relevant slot. `slotProps` is required:

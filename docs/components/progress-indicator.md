@@ -89,7 +89,8 @@ indeterminate progress. Circular strokes, wavelengths, and gaps scale with the d
 
 Round caps, separate remaining tracks and gaps follow MD3 anatomy. Linear determinate progress has
 a 4px stop marker, hidden at completion and during indeterminate operation. At zero, the active
-path is hidden; at completion, the full active path remains and the track is hidden. Tiny remaining
+path is hidden. Small positive values draw a dot as wide as the stroke without changing the reported value.
+At completion, the full active path remains and the track is hidden. Tiny remaining
 tracks are hidden when a valid gap cannot fit. Linear geometry mirrors in RTL; circular motion
 keeps its clockwise orientation. Wave motion is suppressed near the start/end of determinate
 progress to retain a stable empty/complete state.

@@ -121,7 +121,16 @@ test('DIV-CSS-01/02/03: built native rules retain default geometry, semantics an
         await expect(vertical).toHaveAttribute('aria-orientation', 'vertical');
         await expect(vertical).toHaveCSS('inline-size', '1px');
         await expect(vertical).toHaveCSS('block-size', `${80 - startInset - endInset}px`);
-        await expect(vertical).toHaveCSS('min-block-size', '16px');
+        await expect(vertical).toHaveCSS('min-block-size', 'auto');
+
+        const edges = await vertical.evaluate((rule) => {
+          const bounds = rule.getBoundingClientRect();
+          const row = rule.parentElement!.getBoundingClientRect();
+
+          return [bounds.top - row.top, row.bottom - bounds.bottom];
+        });
+
+        expect(edges).toEqual([startInset, endInset]);
         await expect(vertical).toHaveCSS('margin-block-start', `${startInset}px`);
         await expect(vertical).toHaveCSS('margin-block-end', `${endInset}px`);
       }

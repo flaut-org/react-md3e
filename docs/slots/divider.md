@@ -84,7 +84,7 @@ inline or redeclared on descendants. The closest token declaration wins through 
 native slot styles/classes can also override presentation directly. Dimension token values require
 CSS units. A horizontal inset is logical inline-start; middle uses both inline ends. A vertical
 inset is block-start; middle uses both block ends. RTL therefore mirrors horizontal start insets.
-The vertical `min-block-size: 1em`, definite-height requirement and flexItem stretching are unchanged.
+Vertical rules use the available height minus their block margins. Use a definite parent height or `flexItem` in a flex row. The inherited font size does not set a minimum height.
 Forced colors intentionally uses `CanvasText` instead of the color token; thickness/insets remain effective.
 
 ```tsx

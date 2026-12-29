@@ -14,6 +14,7 @@ import { tabPanelTokens } from './tab-panel/tab-panel.tokens';
 const rootStyles = {
   '--_md3-tab-active-color': `var(${tabsTokens.activeColor}, ${color('primary')})`,
   '--_md3-tab-direction': 'column',
+  '--_md3-tab-overflow': 'visible',
   '--_md3-tab-stack-height': '64px',
   '--_md3-tab-indicator-color': `var(${tabsTokens.indicatorColor}, ${color('primary')})`,
   '--_md3-tab-indicator-height': `var(${tabsTokens.indicatorHeight}, 3px)`,
@@ -25,6 +26,7 @@ const rootStyles = {
   [`&.${tabsClasses.secondary}` as const]: {
     '--_md3-tab-active-color': `var(${tabsTokens.activeColor}, ${color('onSurface')})`,
     '--_md3-tab-direction': 'row',
+    '--_md3-tab-overflow': 'clip',
     '--_md3-tab-stack-height': '48px',
     '--_md3-tab-indicator-height': `var(${tabsTokens.indicatorHeight}, 2px)`,
     '--_md3-tab-indicator-radius': `var(${tabsTokens.indicatorShape}, 0px)`,
@@ -45,6 +47,7 @@ const listStyles = {
   'alignItems': 'stretch',
   'boxSizing': 'border-box',
   'isolation': 'isolate',
+  'overflowX': 'var(--_md3-tab-overflow)' as NonNullable<StyleObject['overflowX']>,
   'minBlockSize': 48,
   'maxInlineSize': '100%',
   'backgroundColor': componentValue([tabListTokens.containerColor, tabsTokens.containerColor], color('surface'), []),
@@ -133,19 +136,19 @@ const tabStyles = {
   [`&[aria-selected="true"] > .${tabClasses.focusRing}` as const]: {
     insetBlockEnd: 'calc(var(--_md3-tab-indicator-height) + 1px)',
   },
-  '&:focus-visible:not([aria-disabled="true"])::before, &:active:not(:has([data-md3-ripple-ink])):not([aria-disabled="true"])::before':
+  '&:focus-visible:not(:disabled, [aria-disabled="true"])::before, &:active:not(:has([data-md3-ripple-ink])):not(:disabled, [aria-disabled="true"])::before':
     { opacity: 0.1 },
-  '&:not([aria-selected="true"]):is(:focus-visible, :active):not([aria-disabled="true"])': {
+  '&:not([aria-selected="true"]):is(:focus-visible, :active):not(:disabled, [aria-disabled="true"])': {
     color: `var(${tabTokens.color}, ${color('onSurface')})`,
   },
   '@media (hover: hover)': {
-    '&:hover:not([aria-disabled="true"])::before': { opacity: 0.08 },
-    '&:hover:active:not(:has([data-md3-ripple-ink])):not([aria-disabled="true"])::before': { opacity: 0.1 },
-    '&:hover:not([aria-selected="true"]):not([aria-disabled="true"])': {
+    '&:hover:not(:disabled, [aria-disabled="true"])::before': { opacity: 0.08 },
+    '&:hover:active:not(:has([data-md3-ripple-ink])):not(:disabled, [aria-disabled="true"])::before': { opacity: 0.1 },
+    '&:hover:not([aria-selected="true"]):not(:disabled, [aria-disabled="true"])': {
       color: `var(${tabTokens.color}, ${color('onSurface')})`,
     },
   },
-  "&[aria-disabled='true']": {
+  "&:disabled, &[aria-disabled='true']": {
     color: componentValue(
       [tabTokens.disabledColor, tabTokens.color],
       `color-mix(in srgb, ${color('onSurface')} 38%, transparent)`,
@@ -167,10 +170,10 @@ const tabStyles = {
     'color': 'ButtonText',
     'forcedColorAdjust': 'none',
     "&[aria-selected='true']": { color: 'Highlight' },
-    "&[aria-disabled='true']": { color: 'GrayText' },
+    "&:disabled, &[aria-disabled='true']": { color: 'GrayText' },
     '&::before': { display: 'none' },
     "&[aria-selected='true']::after": { backgroundColor: 'Highlight' },
-    '&:not([aria-selected="true"]):is(:hover, :focus-visible, :active):not([aria-disabled="true"])': {
+    '&:not([aria-selected="true"]):is(:hover, :focus-visible, :active):not(:disabled, [aria-disabled="true"])': {
       color: 'ButtonText',
     },
   },

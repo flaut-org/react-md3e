@@ -90,3 +90,38 @@ export async function interruptOpenClose(page: Page, trigger: Locator, overlay: 
     await expect(overlay).toBeHidden();
   }
 }
+
+export async function waitForControlMotion(target: Locator) {
+  await target.evaluate(async (n) => {
+    await new Promise(requestAnimationFrame);
+    await Promise.all(
+      n
+        .getAnimations({ subtree: true })
+        .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+        .map((a) => a.finished.catch(() => {})),
+    );
+    await new Promise(requestAnimationFrame);
+  });
+}
+
+export async function expectRestingPressElevation(page: Page, target: Locator, surface: Locator) {
+  await page.mouse.move(0, 0);
+
+  const shadow = () => surface.evaluate((n) => getComputedStyle(n).boxShadow);
+  const rest = await shadow();
+
+  await target.hover();
+  await waitForControlMotion(surface);
+  await expect.poll(shadow).not.toBe(rest);
+  await page.mouse.down();
+
+  try {
+    await waitForControlMotion(surface);
+    await expect.poll(shadow).toBe(rest);
+    expect(await target.evaluate((n) => n.matches(':active'))).toBe(true);
+  } finally {
+    await page.mouse.up();
+  }
+
+  await expect.poll(shadow).not.toBe(rest);
+}

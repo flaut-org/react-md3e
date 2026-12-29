@@ -56,10 +56,9 @@ export const oldDirection: TabPanelProps = { value: 'one', dir: 'rtl' };
 export const oldName: TabPanelProps = { 'value': 'one', 'aria-label': 'Old' };
 // @ts-expect-error No component-wide native data index is exposed.
 export const oldData: TabPanelProps = { 'value': 'one', 'data-testid': 'old' };
-// @ts-expect-error Panel IDs remain primitive-owned to preserve registration.
+// @ts-expect-error Panel IDs belong to slotProps.root.
 export const oldId: TabPanelProps = { value: 'one', id: 'old' };
-// @ts-expect-error Installed Base UI does not register arbitrary panel root IDs.
-export const staticIdentity: TabPanelSlotProps = { root: { id: 'wrong' } };
+export const staticIdentity: TabPanelSlotProps = { root: { id: 'flights-panel' } };
 // @ts-expect-error A live callback cannot replace primitive registration identity.
 export const callbackIdentity: TabPanelSlotProps = { root: () => ({ id: 'wrong' }) };
 // @ts-expect-error Additional native fields cannot smuggle an ID through structural typing.

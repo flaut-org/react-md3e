@@ -41,13 +41,16 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
     ...popupProps
   } = ownProps;
   const parent = useContext(MenuContext);
-  const { actionsRef, closeOnTab, changeMenuOpen } = useMenuTabExit(parent.closeOnTab);
   const id = useId();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
   const canceledOpenEvents = useRef<WeakSet<Event> | null>(null);
   const effectiveVariant = variant ?? parent.variant;
   const effectiveDensity = density ?? parent.density;
   const isDisabled = disabled || parent.disabled;
+  const { actionsRef, closeOnTab, changeMenuOpen, rememberTab, approveForwardTab } = useMenuTabExit(
+    { disabled: isDisabled, onOpenChange, onClose },
+    parent.closeOnTab,
+  );
   const ownerState: MenuSubmenuOwnerState = {
     ...ownProps,
     variant: effectiveVariant,
@@ -142,7 +145,7 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
           return;
         }
 
-        changeMenuOpen(next, details, { disabled: isDisabled, onOpenChange, onClose });
+        changeMenuOpen(next, details);
 
         if (!details.isCanceled) {
           setUncontrolledOpen(next);
@@ -174,6 +177,8 @@ export function MenuSubmenu(inProps: MenuSubmenuProps) {
         closeOnTab={closeOnTab}
       >
         <MenuPopup
+          rememberTab={rememberTab}
+          onForwardTab={approveForwardTab}
           {...popupProps}
           open={ownerState.open}
           direction={direction}

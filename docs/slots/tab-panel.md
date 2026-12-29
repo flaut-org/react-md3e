@@ -28,7 +28,7 @@ offer children or raw HTML replacement. Root callback results never leak `ownerS
 
 The actual Base UI Panel remains the rendered interaction primitive. It exclusively owns
 selection, mounting, hidden/inert state, role, tab order, registration refs and lifecycle metadata.
-No wrapper, mirrored selected state, context or new client boundary is introduced.
+A context scoped to each Tabs root maps registered panels to custom IDs.
 `TabPanel` retains its existing client directive because the primitive manages interactions.
 
 The callback receives `value`, `children`, `keepMounted` and the primitive's actual `hidden`,
@@ -38,17 +38,11 @@ substitute for a `selected` field. The default tab family remains horizontal.
 
 ## Generated IDs and explicit naming
 
-`slotProps.root.id` is intentionally unsupported, both in objects and callbacks, and supplying
-a defined ID from JavaScript throws a `TypeError`. Base UI generates the panel ID with
-`useBaseUiId()` without an external-ID argument. Its layout effect registers that generated ID
-for the matching tab's `aria-controls`. A native/render override changes only the DOM ID; the
-effect continues registering the generated value on subsequent value/mount registrations.
-Passing an ID before rendering the primitive therefore cannot resolve this mismatch.
+Set `slotProps.root.id` in a static object to give the panel a unique ID. Omit it or pass
+`undefined` to use the generated ID. As with Tab, a callback cannot supply an ID.
+After registration, the matching Tab uses the panel's actual ID for `aria-controls`.
 
-The supported automatic association keeps the generated ID on the actual native root, including
-when an untyped callback returns `id: undefined`. Use `data-testid` or a ref to find the panel;
-put an anchor ID on an owned child when navigation needs a stable application ID. Explicit
-`slotProps.root['aria-labelledby']` can refer to an existing heading or a statically identified
+Explicit `slotProps.root['aria-labelledby']` can refer to an existing heading or a statically identified
 Tab, providing a supported SSR accessible name without replacing the panel identity. Explicit
 `aria-label` suppresses inferred labeling; an explicit `aria-labelledby` takes precedence.
 

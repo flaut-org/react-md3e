@@ -1,5 +1,7 @@
 # Toolbar slots
 
+The regular floating FAB reserves 80px across the toolbar. Its size can overshoot without moving the next row.
+
 Use `slotProps` for `id`, `dir`, `className`, `style`, native events, and refs.
 The same slots apply to docked and floating toolbars.
 

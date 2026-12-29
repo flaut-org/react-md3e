@@ -270,3 +270,28 @@ test('TAS-001 a compatible custom indicator stays decorative in the tablist acce
 
   expect(results.violations).toEqual([]);
 });
+
+test('[BUG-154] #154 hydrated tabs link to custom panel IDs', async ({ page }) => {
+  await page.goto('/tabs');
+
+  const root = page.getByTestId('server-tabs');
+  const tabs = root.getByRole('tab');
+  const panel = root.getByRole('tabpanel');
+
+  for (const index of [0, 1, 0]) {
+    const tab = tabs.nth(index);
+
+    if (index === 1) {
+      await tab.click();
+    } else {
+      await tab.press('Enter');
+    }
+
+    const id = index === 1 ? 'hotel-results' : 'flight-results';
+
+    await expect(tab).toHaveAttribute('aria-controls', id);
+    await expect(panel).toHaveAttribute('id', id);
+    await expect(panel).toHaveAttribute('aria-labelledby', (await tab.getAttribute('id'))!);
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
+  }
+});

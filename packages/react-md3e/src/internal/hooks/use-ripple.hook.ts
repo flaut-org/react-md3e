@@ -138,7 +138,12 @@ export function useRipple(disabled: boolean) {
 
   const handlers: HTMLAttributes<HTMLElement> = {
     onPointerDown(event) {
-      const canStart = !disabled && !event.defaultPrevented && event.isPrimary && event.button === 0;
+      const canStart =
+        !disabled &&
+        !event.defaultPrevented &&
+        event.isPrimary &&
+        event.button === 0 &&
+        !event.currentTarget.matches(':disabled');
 
       if (canStart) {
         cancel();

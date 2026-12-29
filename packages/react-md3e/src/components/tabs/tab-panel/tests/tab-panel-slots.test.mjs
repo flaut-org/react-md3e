@@ -80,6 +80,21 @@ const render = (props = {}, selected = 'flights') =>
       createElement(TabPanel, { value: 'flights', children: 'Flight panel', ...props }),
     ),
   );
+
+function capturePanel(props) {
+  let primitive;
+
+  function Probe() {
+    primitive = TabPanel(props);
+
+    return null;
+  }
+
+  renderToStaticMarkup(createElement(Probe));
+
+  return primitive;
+}
+
 const rootTag = (html) => html.match(/<div\b[^>]*role="tabpanel"[^>]*>/)?.[0];
 const state = {
   hidden: false,
@@ -127,7 +142,7 @@ test('TP-S1 inactive and null selection preserve primitive unmount and keepMount
 
 test('TP-S1/M1 root callbacks use actual primitive lifecycle and cannot replace primitive semantics', () => {
   const seen = [];
-  const primitive = TabPanel({
+  const primitive = capturePanel({
     value: 'flights',
     children: 'Flight panel',
     keepMounted: true,
@@ -273,7 +288,7 @@ test('TP-I1 consumer events compose once and both registration and consumer refs
 
     return () => calls.push([`${label}-cleanup`]);
   };
-  const primitive = TabPanel({
+  const primitive = capturePanel({
     value: 'flights',
     slotProps: {
       root: {
@@ -309,12 +324,14 @@ test('TP-I1 consumer events compose once and both registration and consumer refs
   ]);
 });
 
-test('TP-X1 unsupported root IDs fail clearly, including live callback overrides', () => {
-  for (const root of [{ id: 'custom-panel' }, () => ({ id: 'custom-panel', className: 'consumer' })]) {
-    assert.throws(() => render({ slotProps: { root } }), /generated root ID for tab association/);
-  }
+test('TP-X1 #154 static panel IDs work but live callbacks cannot replace registration', () => {
+  assert.match(rootTag(render({ slotProps: { root: { id: 'custom-panel' } } })), /id="custom-panel"/);
+  assert.throws(
+    () => render({ slotProps: { root: () => ({ id: 'custom-panel', className: 'consumer' }) } }),
+    /callback cannot set id/,
+  );
 
-  const primitive = TabPanel({
+  const primitive = capturePanel({
     value: 'flights',
     keepMounted: true,
     slotProps: { root: () => ({ id: undefined }) },
@@ -330,8 +347,8 @@ test('TP-X1 unsupported root IDs fail clearly, including live callback overrides
 
 test('TP-X1 explicit ARIA names remain supported without divergent panel identity', () => {
   const attributes = { 'id': 'registered-panel', 'aria-labelledby': 'automatic-tab' };
-  const named = TabPanel({ value: 'flights', slotProps: { root: { 'aria-label': 'Flight results' } } });
-  const labelled = TabPanel({
+  const named = capturePanel({ value: 'flights', slotProps: { root: { 'aria-label': 'Flight results' } } });
+  const labelled = capturePanel({
     value: 'flights',
     slotProps: { root: { 'aria-label': 'Flight results', 'aria-labelledby': 'explicit-tab' } },
   });
