@@ -1984,19 +1984,19 @@ Export: `buttonGroupClasses`. [Authoritative slot and class contract](slots/butt
 
 Export: `buttonGroupTokens`.
 
-| Key                           | CSS custom property                                     | Target, state or fallback                                                                                       |
-| ----------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `maxInlineSize`               | `--md-comp-button-group-max-inline-size`                | Root maximum inline size; `100%`.                                                                               |
-| `gap`                         | `--md-comp-button-group-gap`                            | General gap; connected `2px`, standard `12px`.                                                                  |
-| `connectedGap`                | `--md-comp-button-group-connected-gap`                  | Connected gap; `gap`, then `2px`.                                                                               |
-| `standardGap`                 | `--md-comp-button-group-standard-gap`                   | Standard gap; `gap`, then `12px`.                                                                               |
-| `buttonMinInlineSize`         | `--md-comp-button-group-button-min-inline-size`         | Direct Button-family child minimum inline size; `48px`.                                                         |
-| `buttonFlexGrow`              | `--md-comp-button-group-button-flex-grow`               | General direct-child flex growth; resting `1`, active standard `1.3`, adjacent standard `0.7`. Unitless number. |
-| `activeButtonFlexGrow`        | `--md-comp-button-group-active-button-flex-grow`        | Enabled active standard child; `buttonFlexGrow`, then `1.3`. Unitless number.                                   |
-| `adjacentButtonFlexGrow`      | `--md-comp-button-group-adjacent-button-flex-grow`      | Standard sibling adjacent to enabled active child; `buttonFlexGrow`, then `0.7`. Unitless number.               |
-| `connectedCornerSize`         | `--md-comp-button-group-connected-corner-size`          | Inner corners use `--md-sys-shape-corner-small` (`8px`). Outer and selected corners use half the button height. |
-| `connectedOuterCornerSize`    | `--md-comp-button-group-connected-outer-corner-size`    | Outer corners of the first and last buttons. Falls back to `connectedCornerSize`, then half the button height.  |
-| `connectedSelectedCornerSize` | `--md-comp-button-group-connected-selected-corner-size` | Selected button corners. Falls back to `connectedCornerSize`, then half the button height.                      |
+| Key                           | CSS custom property                                     | Target, state or fallback                                                                                                                                                |
+| ----------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `maxInlineSize`               | `--md-comp-button-group-max-inline-size`                | Root maximum inline size; `100%`.                                                                                                                                        |
+| `gap`                         | `--md-comp-button-group-gap`                            | General gap; connected `2px`, standard `18px`, `12px`, `8px`, `8px`, `8px` by size.                                                                                      |
+| `connectedGap`                | `--md-comp-button-group-connected-gap`                  | Connected gap; `gap`, then `2px`.                                                                                                                                        |
+| `standardGap`                 | `--md-comp-button-group-standard-gap`                   | Standard gap; `gap`, then 18/12/8/8/8px from extra small to extra large.                                                                                                 |
+| `buttonMinInlineSize`         | `--md-comp-button-group-button-min-inline-size`         | Direct Button-family child minimum inline size; `48px`.                                                                                                                  |
+| `buttonFlexGrow`              | `--md-comp-button-group-button-flex-grow`               | General direct-child flex growth; resting `1`, active standard `1.3`, adjacent standard `0.7` at an edge or `0.85` for an interior press. Unitless number.               |
+| `activeButtonFlexGrow`        | `--md-comp-button-group-active-button-flex-grow`        | Enabled active standard child; `buttonFlexGrow`, then `1.3`. Unitless number.                                                                                            |
+| `adjacentButtonFlexGrow`      | `--md-comp-button-group-adjacent-button-flex-grow`      | Standard sibling adjacent to enabled active child; `buttonFlexGrow`, then `0.7` for one neighbor or `0.85` each for two. Unitless number.                                |
+| `connectedCornerSize`         | `--md-comp-button-group-connected-corner-size`          | Unselected inner and square outer corners use 4/8/8/16/20px by size. Pressed inner corners use 4px.                                                                      |
+| `connectedOuterCornerSize`    | `--md-comp-button-group-connected-outer-corner-size`    | Outer corners of the first and last buttons. Falls back to `connectedCornerSize`, then half the height for round buttons or the size-specific radius for square buttons. |
+| `connectedSelectedCornerSize` | `--md-comp-button-group-connected-selected-corner-size` | Selected button corners. Falls back to `connectedCornerSize`, then half the button height.                                                                               |
 
 ## ButtonGroupButton
 
@@ -2108,32 +2108,32 @@ Export: `bottomSheetClasses`. [Authoritative slot and class contract](slots/bott
 
 Export: `bottomSheetTokens`.
 
-| Key                               | CSS custom property                                          | Target, state or fallback                                                                          |
-| --------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| `zIndex`                          | `--md-comp-bottom-sheet-z-index`                             | Modal portal stacking level; `1400`.                                                               |
-| `backdropColor`                   | `--md-comp-bottom-sheet-backdrop-color`                      | Modal scrim; `color-mix(in srgb, scrim 32%, transparent)` using the system scrim role.             |
-| `width`                           | `--md-comp-bottom-sheet-width`                               | Paper inline size: `100%`. For modals at 641px and wider: `min(640px, 100% - 112px)`.              |
-| `maxHeight`                       | `--md-comp-bottom-sheet-max-height`                          | Paper block-size cap; `calc(100dvh - 72px)`, desktop modal `calc(100dvh - 56px)`, standard `none`. |
-| `borderRadius`                    | `--md-comp-bottom-sheet-border-radius`                       | Modal top corners; system extra-large corner (`28px`); general standard shape override.            |
-| `standardBorderRadius`            | `--md-comp-bottom-sheet-standard-border-radius`              | Standard paper corners; general `borderRadius`, then system large corner (`16px`).                 |
-| `containerColor`                  | `--md-comp-bottom-sheet-container-color`                     | Paper fill; system `surfaceContainerLow`.                                                          |
-| `color`                           | `--md-comp-bottom-sheet-color`                               | Inherited paper foreground; system `onSurface`.                                                    |
-| `fontFamily`                      | `--md-comp-bottom-sheet-font-family`                         | Paper typography; system `bodyLarge` font family.                                                  |
-| `fontSize`                        | `--md-comp-bottom-sheet-font-size`                           | Paper typography; system `bodyLarge` size.                                                         |
-| `lineHeight`                      | `--md-comp-bottom-sheet-line-height`                         | Paper typography; system `bodyLarge` line height.                                                  |
-| `fontWeight`                      | `--md-comp-bottom-sheet-font-weight`                         | Paper typography; system `bodyLarge` weight.                                                       |
-| `letterSpacing`                   | `--md-comp-bottom-sheet-letter-spacing`                      | Paper typography; system `bodyLarge` tracking.                                                     |
-| `dragHandleHeight`                | `--md-comp-bottom-sheet-drag-handle-height`                  | Decorative handle region height; `48px`.                                                           |
-| `dragHandleIndicatorWidth`        | `--md-comp-bottom-sheet-drag-handle-indicator-width`         | Indicator inline size; `32px`.                                                                     |
-| `dragHandleIndicatorHeight`       | `--md-comp-bottom-sheet-drag-handle-indicator-height`        | Indicator block size; `4px`.                                                                       |
-| `dragHandleIndicatorBorderRadius` | `--md-comp-bottom-sheet-drag-handle-indicator-border-radius` | Indicator corners; `2px`.                                                                          |
-| `dragHandleIndicatorColor`        | `--md-comp-bottom-sheet-drag-handle-indicator-color`         | Indicator fill; system `onSurfaceVariant`.                                                         |
-| `dragHandleIndicatorOpacity`      | `--md-comp-bottom-sheet-drag-handle-indicator-opacity`       | Indicator opacity; `0.4`.                                                                          |
-| `headerGap`                       | `--md-comp-bottom-sheet-header-gap`                          | Header row spacing; `12px`.                                                                        |
-| `headerPadding`                   | `--md-comp-bottom-sheet-header-padding`                      | Header padding; `16px 24px 0`.                                                                     |
-| `contentPadding`                  | `--md-comp-bottom-sheet-content-padding`                     | Scrollable body padding; `24px`.                                                                   |
-| `actionsGap`                      | `--md-comp-bottom-sheet-actions-gap`                         | Action spacing; `8px`.                                                                             |
-| `actionsPadding`                  | `--md-comp-bottom-sheet-actions-padding`                     | Action padding; `16px 24px 24px`.                                                                  |
+| Key                               | CSS custom property                                          | Target, state or fallback                                                                            |
+| --------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `zIndex`                          | `--md-comp-bottom-sheet-z-index`                             | Modal portal stacking level; `1400`.                                                                 |
+| `backdropColor`                   | `--md-comp-bottom-sheet-backdrop-color`                      | Modal scrim; `color-mix(in srgb, scrim 32%, transparent)` using the system scrim role.               |
+| `width`                           | `--md-comp-bottom-sheet-width`                               | Paper inline size: `100%`. For modals at 641px and wider: `min(640px, 100% - 112px)`.                |
+| `maxHeight`                       | `--md-comp-bottom-sheet-max-height`                          | Paper block-size cap; `calc(100dvh - 72px)`, desktop modal `calc(100dvh - 56px)`, standard `none`.   |
+| `borderRadius`                    | `--md-comp-bottom-sheet-border-radius`                       | Modal top corners; system extra-large corner (`28px`); general standard shape override.              |
+| `standardBorderRadius`            | `--md-comp-bottom-sheet-standard-border-radius`              | Standard paper corners. Falls back to `borderRadius`, then 28px at the top and 16px at the bottom.   |
+| `containerColor`                  | `--md-comp-bottom-sheet-container-color`                     | Paper fill; system `surfaceContainerLow`.                                                            |
+| `color`                           | `--md-comp-bottom-sheet-color`                               | Inherited paper foreground; system `onSurface`.                                                      |
+| `fontFamily`                      | `--md-comp-bottom-sheet-font-family`                         | Paper typography; system `bodyLarge` font family.                                                    |
+| `fontSize`                        | `--md-comp-bottom-sheet-font-size`                           | Paper typography; system `bodyLarge` size.                                                           |
+| `lineHeight`                      | `--md-comp-bottom-sheet-line-height`                         | Paper typography; system `bodyLarge` line height.                                                    |
+| `fontWeight`                      | `--md-comp-bottom-sheet-font-weight`                         | Paper typography; system `bodyLarge` weight.                                                         |
+| `letterSpacing`                   | `--md-comp-bottom-sheet-letter-spacing`                      | Paper typography; system `bodyLarge` tracking.                                                       |
+| `dragHandleHeight`                | `--md-comp-bottom-sheet-drag-handle-height`                  | Decorative handle region height; `48px`.                                                             |
+| `dragHandleIndicatorWidth`        | `--md-comp-bottom-sheet-drag-handle-indicator-width`         | Indicator inline size; `32px`.                                                                       |
+| `dragHandleIndicatorHeight`       | `--md-comp-bottom-sheet-drag-handle-indicator-height`        | Indicator block size; `4px`.                                                                         |
+| `dragHandleIndicatorBorderRadius` | `--md-comp-bottom-sheet-drag-handle-indicator-border-radius` | Indicator corners; `2px`.                                                                            |
+| `dragHandleIndicatorColor`        | `--md-comp-bottom-sheet-drag-handle-indicator-color`         | Indicator fill; system `onSurfaceVariant`. In forced colors, the indicator uses opaque `CanvasText`. |
+| `dragHandleIndicatorOpacity`      | `--md-comp-bottom-sheet-drag-handle-indicator-opacity`       | Indicator opacity; `0.4`.                                                                            |
+| `headerGap`                       | `--md-comp-bottom-sheet-header-gap`                          | Header row spacing; `12px`.                                                                          |
+| `headerPadding`                   | `--md-comp-bottom-sheet-header-padding`                      | Header padding; `16px 24px 0`.                                                                       |
+| `contentPadding`                  | `--md-comp-bottom-sheet-content-padding`                     | Scrollable body padding; `24px`.                                                                     |
+| `actionsGap`                      | `--md-comp-bottom-sheet-actions-gap`                         | Action spacing; `8px`.                                                                               |
+| `actionsPadding`                  | `--md-comp-bottom-sheet-actions-padding`                     | Action padding; `16px 24px 24px`.                                                                    |
 
 ## SideSheet
 
@@ -2251,12 +2251,12 @@ Export: `loadingIndicatorClasses`. [Authoritative slot and class contract](slots
 
 Export: `loadingIndicatorTokens`.
 
-| Key              | CSS custom property                           | Target, state or fallback                                                                                                                                                                                                                                                                                           |
-| ---------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `size`           | `--md-comp-loading-indicator-size`            | Square frame width, then legacy `--md-loading-indicator-size`, then `48px`. Percentages resolve against the parent width. The centered carrier spans 38/48 of the frame. Explicit `size` or root slot dimensions take precedence.                                                                                   |
-| `color`          | `--md-comp-loading-indicator-color`           | Root ink in **every** color/variant; contour uses `currentColor`. Primary uncontained → legacy `--md-loading-indicator-color` → system primary; contained primary → that legacy control → system onPrimaryContainer; secondary/tertiary → matching system role or contained on-container role; inherit → `inherit`. |
-| `containerColor` | `--md-comp-loading-indicator-container-color` | Contained root background in **every** color; primary/inherit → legacy `--md-loading-indicator-container-color` → system primaryContainer; secondary/tertiary → matching system container. No surface is introduced in the uncontained variant.                                                                     |
-| `borderRadius`   | `--md-comp-loading-indicator-border-radius`   | Root corners → `--md-sys-shape-corner-full` → `9999px`; controls the optional contained surface, not the morph contour.                                                                                                                                                                                             |
+| Key              | CSS custom property                           | Target, state or fallback                                                                                                                                                                                                          |
+| ---------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`           | `--md-comp-loading-indicator-size`            | Square frame width, then legacy `--md-loading-indicator-size`, then `48px`. Percentages resolve against the parent width. The centered carrier spans 38/48 of the frame. Explicit `size` or root slot dimensions take precedence.  |
+| `color`          | `--md-comp-loading-indicator-color`           | Root ink in **every** color/variant; contour uses `currentColor`. Primary, secondary and tertiary use `--md-loading-indicator-color` before the matching system role or contained on-container role. `inherit` uses inherited ink. |
+| `containerColor` | `--md-comp-loading-indicator-container-color` | Contained root background in **every** color; `--md-loading-indicator-container-color` precedes the matching system container. `inherit` defaults to primaryContainer. No surface is introduced in the uncontained variant.        |
+| `borderRadius`   | `--md-comp-loading-indicator-border-radius`   | Root corners → `--md-sys-shape-corner-full` → `9999px`; controls the optional contained surface, not the morph contour.                                                                                                            |
 
 ## ProgressIndicator
 

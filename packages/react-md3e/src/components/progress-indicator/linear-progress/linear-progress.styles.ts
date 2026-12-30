@@ -76,6 +76,7 @@ const trackIntervals = {
 const root = {
   ...registrations,
   ...waves,
+  '--_linear-active-width': 'max(var(--_progress-thickness), calc(var(--_progress) * 1%))',
   [firstTail]: '0%',
   [firstHead]: '25%',
   [secondTail]: '110%',
@@ -92,11 +93,11 @@ const root = {
     },
   [`& :is(.${progressIndicatorClasses.bar1}, .${progressIndicatorClasses.bar2})` as const]: {
     x: 0,
-    width: 'calc(var(--_progress) * 1%)',
+    width: 'var(--_linear-active-width)',
   },
   [`& .${progressIndicatorClasses.track}` as const]: {
-    x: 'calc(var(--_progress) * 1% + 4px)',
-    width: 'max(0px, calc((100 - var(--_progress)) * 1% - 4px))',
+    x: 'calc(var(--_linear-active-width) + 4px)',
+    width: 'max(0px, calc(100% - var(--_linear-active-width) - 4px))',
   },
   [`&.${progressIndicatorClasses.indeterminate}` as const]: {
     ...trackIntervals,

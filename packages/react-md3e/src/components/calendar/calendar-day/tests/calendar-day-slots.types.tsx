@@ -122,3 +122,8 @@ export const wrongRef: CalendarDayComponentSlotProps = { root: { ref: createRef<
 export const wrongDecoration: CalendarDaySlotProps = { slots: { root: 'button' } };
 // @ts-expect-error Calendar owns the normalized day identity.
 export const wrongDay: CalendarDaySlotProps = { day: state.day };
+
+// @ts-expect-error #56 A date cannot submit the surrounding form.
+export const submitDay: CalendarDayComponentSlotProps = { root: { type: 'submit' } };
+// @ts-expect-error #56 Grid decorations cannot reset the surrounding form.
+export const resetDay: CalendarDaySlotProps = { type: 'reset' };

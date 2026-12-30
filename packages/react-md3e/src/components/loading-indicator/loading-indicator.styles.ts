@@ -33,10 +33,10 @@ const root = {
   'borderRadius': `var(${loadingIndicatorTokens.borderRadius}, var(--md-sys-shape-corner-full, 9999px))`,
   'color': `var(${loadingIndicatorTokens.color}, var(--md-loading-indicator-color, ${color('primary')}))`,
   [`&:where(.${loadingIndicatorClasses.colorSecondary})` as const]: {
-    color: `var(${loadingIndicatorTokens.color}, ${color('secondary')})`,
+    color: `var(${loadingIndicatorTokens.color}, var(--md-loading-indicator-color, ${color('secondary')}))`,
   },
   [`&:where(.${loadingIndicatorClasses.colorTertiary})` as const]: {
-    color: `var(${loadingIndicatorTokens.color}, ${color('tertiary')})`,
+    color: `var(${loadingIndicatorTokens.color}, var(--md-loading-indicator-color, ${color('tertiary')}))`,
   },
   [`&:where(.${loadingIndicatorClasses.colorInherit})` as const]: {
     color: `var(${loadingIndicatorTokens.color}, inherit)`,
@@ -46,12 +46,12 @@ const root = {
     color: `var(${loadingIndicatorTokens.color}, var(--md-loading-indicator-color, ${color('onPrimaryContainer')}))`,
   },
   [`&.${loadingIndicatorClasses.contained}:where(.${loadingIndicatorClasses.colorSecondary})` as const]: {
-    backgroundColor: `var(${loadingIndicatorTokens.containerColor}, ${color('secondaryContainer')})`,
-    color: `var(${loadingIndicatorTokens.color}, ${color('onSecondaryContainer')})`,
+    backgroundColor: `var(${loadingIndicatorTokens.containerColor}, var(--md-loading-indicator-container-color, ${color('secondaryContainer')}))`,
+    color: `var(${loadingIndicatorTokens.color}, var(--md-loading-indicator-color, ${color('onSecondaryContainer')}))`,
   },
   [`&.${loadingIndicatorClasses.contained}:where(.${loadingIndicatorClasses.colorTertiary})` as const]: {
-    backgroundColor: `var(${loadingIndicatorTokens.containerColor}, ${color('tertiaryContainer')})`,
-    color: `var(${loadingIndicatorTokens.color}, ${color('onTertiaryContainer')})`,
+    backgroundColor: `var(${loadingIndicatorTokens.containerColor}, var(--md-loading-indicator-container-color, ${color('tertiaryContainer')}))`,
+    color: `var(${loadingIndicatorTokens.color}, var(--md-loading-indicator-color, ${color('onTertiaryContainer')}))`,
   },
   [`&.${loadingIndicatorClasses.contained}:where(.${loadingIndicatorClasses.colorInherit})` as const]: {
     color: `var(${loadingIndicatorTokens.color}, inherit)`,

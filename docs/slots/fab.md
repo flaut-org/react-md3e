@@ -1,5 +1,7 @@
 # Fab slots
 
+Hover elevation applies only outside a press or visible keyboard focus. Native disabled buttons cannot start a ripple.
+
 | Slot | Default                                | Contract                                                                                       |
 | ---- | -------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | root | button, or a when own href is supplied | Actual Button/Base UI interactive root; native attrs, handlers, style/class and ref            |

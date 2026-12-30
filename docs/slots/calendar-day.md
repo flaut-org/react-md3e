@@ -36,6 +36,7 @@ non-button native replacements; registered library roots receive decorations in 
 
 Root classes merge with the compiled day class. Root styles may intentionally customize presentation.
 The date identity, selected/today/outside/range/preview data markers and `type="button"` remain owned.
+Only `button` is accepted for the root and calendar day slots. Date selection never submits or resets a form.
 Native root decorations cannot enable a semantically disabled day; they may disable an additional
 day. Use Calendar validation predicates for availability so keyboard searches also skip that date.
 The default 48px hit target, 40px circle/range bands, keyboard focus styling and range geometry are

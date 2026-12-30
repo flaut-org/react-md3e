@@ -135,11 +135,13 @@ export interface TabPanelOwnerState {
 
 export type TabPanelSlots = Slots<TabPanelElements>;
 
-/** Base UI owns the generated panel ID used for tab controls registration. */
-export type TabPanelRootSlotProps = Omit<SlotProps<'div'>, 'id'> & { readonly id?: never };
+/** A static ID replaces the generated ID in the matching tab's aria-controls. */
+export type TabPanelRootSlotProps = SlotProps<'div'>;
 
 export interface TabPanelSlotProps {
-  readonly root?: SlotPropsValue<TabPanelRootSlotProps, TabPanelOwnerState>;
+  readonly root?:
+    | TabPanelRootSlotProps
+    | ((ownerState: TabPanelOwnerState) => Omit<TabPanelRootSlotProps, 'id'> & { readonly id?: never });
 }
 
 export interface TabPanelProps {

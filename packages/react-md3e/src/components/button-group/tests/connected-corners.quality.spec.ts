@@ -7,14 +7,18 @@ import { expect, test } from '../../../../tests/browser/ui-quality/storybook';
 
 async function recordCorners(button: Locator, stepTransitions: boolean) {
   return button.evaluateHandle((node, step) => {
-    const frames: { time: number; radius: number; used: number }[] = [];
+    const frames: { time: number; radius: number; used: number; active: boolean }[] = [];
     let frame = 0;
-    const sample = () => {
+    const measure = () => {
       const { width, height } = node.getBoundingClientRect();
       const radius = parseFloat(getComputedStyle(node).borderTopLeftRadius);
       const used = Math.min(radius, width / 2, height / 2);
 
-      frames.push({ time: performance.now(), radius, used });
+      return { time: performance.now(), radius, used, active: node.matches(':active') };
+    };
+    const initial = measure();
+    const sample = () => {
+      frames.push(measure());
       frame = requestAnimationFrame(sample);
     };
 
@@ -62,7 +66,7 @@ async function recordCorners(button: Locator, stepTransitions: boolean) {
       await new Promise(requestAnimationFrame);
       cancelAnimationFrame(frame);
 
-      return frames;
+      return { frames, initial };
     };
   }, stepTransitions);
 }
@@ -96,7 +100,7 @@ test('[BGC-001] connected selection visibly rounds and restores the middle butto
       await page.locator(selectors[target]).click();
       await expect(middle).toHaveAttribute('aria-pressed', String(selected));
 
-      const frames = await corners.evaluate((stop) => stop());
+      const { frames, initial: beforePress } = await corners.evaluate((stop) => stop());
       const recording = await recorder.stop(testInfo, name);
       const initial = recording.frames[0]!.elements;
 
@@ -128,15 +132,36 @@ test('[BGC-001] connected selection visibly rounds and restores the middle butto
       const destination = selected ? pill : resting;
       const allowedRecoil = (pill - resting) * 0.1 + 0.5;
 
-      expect(radii[0]).toBe(selected ? resting : pill);
+      expect(beforePress.used).toBe(selected ? resting : pill);
+
+      if (!frames[0]!.active) {
+        expect(radii[0]).toBe(beforePress.used);
+      }
+
       expect(radii.at(-1)).toBe(destination);
-      expect(Math.min(...radii)).toBeGreaterThanOrEqual(resting - allowedRecoil);
+
+      const pressed = 4;
+
+      for (const frame of frames) {
+        if (frame.active) {
+          expect(selected).toBe(true);
+          expect(frame.used).toBeGreaterThanOrEqual(pressed - allowedRecoil);
+
+          if (reduced) {
+            expect(frame.used).toBe(pressed);
+          }
+        }
+      }
+
+      const selectionRadii = frames.filter((frame) => !frame.active).map((frame) => frame.used);
+
+      expect(Math.min(...selectionRadii)).toBeGreaterThanOrEqual(resting - allowedRecoil);
       expect(Math.max(...frames.slice(1).map(({ time }, index) => time - frames[index]!.time))).toBeLessThanOrEqual(
         100,
       );
 
       if (reduced) {
-        expect(new Set(radii)).toEqual(new Set([resting, pill]));
+        expect(new Set([beforePress.used, ...selectionRadii])).toEqual(new Set([resting, pill]));
         await expect(middle).toHaveCSS('transition-duration', '0s');
       } else {
         const interior = radii.filter((radius) => radius > resting + 0.5 && radius < pill - 0.5);
@@ -145,7 +170,7 @@ test('[BGC-001] connected selection visibly rounds and restores the middle butto
 
         let closest = pill - resting;
 
-        for (const radius of radii) {
+        for (const radius of selectionRadii) {
           const distance = Math.abs(radius - destination);
 
           expect(distance, 'Spring recoil must not restore the previous shape').toBeLessThanOrEqual(
@@ -161,7 +186,13 @@ test('[BGC-001] connected selection visibly rounds and restores the middle butto
 test('[BGC-001] connected corners follow button height and respect shape overrides', async ({ page, story }) => {
   await story('components-buttongroup--sizes');
 
-  for (const [size, height] of Object.entries({ extraSmall: 32, small: 40, medium: 56, large: 96, extraLarge: 136 })) {
+  for (const [size, height, inner] of [
+    ['extraSmall', 32, 4],
+    ['small', 40, 8],
+    ['medium', 56, 8],
+    ['large', 96, 16],
+    ['extraLarge', 136, 20],
+  ] as const) {
     const group = page.getByRole('group', { name: `Appearance ${size}`, exact: true });
     const selected = group.getByRole('button', { pressed: true });
     const neighbor = group.getByRole('button', { pressed: false });
@@ -169,7 +200,7 @@ test('[BGC-001] connected corners follow button height and respect shape overrid
     await expect(selected).toHaveCSS('height', `${height}px`);
     await expect(selected).toHaveCSS('border-top-right-radius', `${height / 2}px`);
     await expect(neighbor).toHaveCSS('border-top-right-radius', `${height / 2}px`);
-    await expect(neighbor).toHaveCSS('border-top-left-radius', '8px');
+    await expect(neighbor).toHaveCSS('border-top-left-radius', `${inner}px`);
   }
 
   const group = page.getByRole('group', { name: 'Appearance small', exact: true });

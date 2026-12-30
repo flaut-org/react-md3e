@@ -229,3 +229,46 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     });
   });
 }
+
+test.describe('touch input', () => {
+  test.use({ hasTouch: true });
+  test('[BUG-166] #166 compact touch pickers switch modes without shrinking days', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/date-pickers');
+
+    for (const trigger of [
+      page.getByTestId('open-fit-single-ordinary'),
+      page.getByRole('region', { name: 'Range examples' }).locator('button[aria-haspopup]').nth(1),
+    ]) {
+      await trigger.tap();
+
+      const paper = page.locator('[data-picker-mode]:visible');
+
+      for (const [width, height] of [
+        [320, 640],
+        [320, 700],
+        [360, 700],
+        [375, 700],
+        [390, 700],
+        [320, 700],
+      ] as const) {
+        await page.setViewportSize({ width, height });
+        await expect(paper).toHaveAttribute('data-picker-mode', width < 360 ? 'input' : 'calendar');
+        await settledPaper(paper);
+
+        if (width >= 360) {
+          await expectCompleteCalendars(paper, 360, width);
+
+          const day = paper.locator('[data-calendar-current] button[data-date]:not(:disabled)').nth(10);
+
+          await day.tap();
+        } else {
+          await expect(paper.getByRole('textbox').first()).toBeVisible();
+        }
+      }
+
+      await page.keyboard.press('Escape');
+      await expect(paper).toBeHidden();
+    }
+  });
+});

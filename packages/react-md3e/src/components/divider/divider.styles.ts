@@ -17,8 +17,7 @@ const styles = {
   },
   [`&.${dividerClasses.vertical}` as const]: {
     inlineSize: `var(${dividerTokens.thickness}, 1px)`,
-    blockSize: '100%',
-    minBlockSize: '1em',
+    blockSize: 'calc(100% - var(--_divider-insets, 0px))',
     alignSelf: 'stretch',
   },
   [`&.${dividerClasses.flexItem}.${dividerClasses.vertical}` as const]: { blockSize: 'auto' },
@@ -29,10 +28,12 @@ const styles = {
     marginInline: `var(${dividerTokens.insetSize}, 16px)`,
   },
   [`&.${dividerClasses.inset}.${dividerClasses.vertical}` as const]: {
-    marginBlockStart: `var(${dividerTokens.insetSize}, 16px)`,
+    '--_divider-insets': `var(${dividerTokens.insetSize}, 16px)`,
+    'marginBlockStart': `var(${dividerTokens.insetSize}, 16px)`,
   },
   [`&.${dividerClasses.middle}.${dividerClasses.vertical}` as const]: {
-    marginBlock: `var(${dividerTokens.insetSize}, 16px)`,
+    '--_divider-insets': `calc(2 * var(${dividerTokens.insetSize}, 16px))`,
+    'marginBlock': `var(${dividerTokens.insetSize}, 16px)`,
   },
   '@media (forced-colors: active)': { backgroundColor: 'CanvasText', forcedColorAdjust: 'none' },
 } satisfies StyleObject;

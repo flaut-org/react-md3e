@@ -43,7 +43,12 @@ export interface CalendarDaySlotElements {
 
 export type CalendarDaySlots = Slots<CalendarDaySlotElements>;
 /** CalendarDay's own root decorations, distinct from Calendar's semantic `slotProps.day`. */
-export type CalendarDayComponentSlotProps = SlotPropsMap<CalendarDaySlotElements, CalendarDayState>;
+export interface CalendarDayComponentSlotProps {
+  readonly root?: SlotPropsValue<
+    Omit<SlotProps<'button'>, 'type'> & { readonly type?: 'button' | undefined },
+    CalendarDayState
+  >;
+}
 
 export interface CalendarDayProps extends CalendarDayState {
   readonly children?: ReactNode;
@@ -52,7 +57,8 @@ export interface CalendarDayProps extends CalendarDayState {
 }
 
 /** Calendar day decorations route native props to the actual button, preserving semantic flags and content. */
-export type CalendarDaySlotProps = Omit<ComponentPropsWithRef<'button'>, 'value' | 'disabled' | 'style'> & {
+export type CalendarDaySlotProps = Omit<ComponentPropsWithRef<'button'>, 'value' | 'disabled' | 'style' | 'type'> & {
+  readonly type?: 'button' | undefined;
   readonly style?: CSSProperties | ComponentStyle | undefined;
 } & Partial<Omit<CalendarDayState, 'day'>> &
   Readonly<Record<`data-${string}`, string | number | boolean | undefined>>;

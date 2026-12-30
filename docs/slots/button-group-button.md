@@ -47,8 +47,8 @@ native-slot bridge. Native callbacks compose consumer first, refs retain cleanup
 identities/ARIA/focus state remain protected. The group's existing onChange cancellation contract
 and controlled/uncontrolled selection are unchanged. None mode remains an ordinary action with
 its onClick in slotProps.root. No hidden form field, extra grouped wrapper or public ripple slot
-is created. Child value remains the group identifier; an explicitly supplied slotProps.root.value
-is a separate native button attribute.
+is created. The child `value` identifies the selection and supplies the default native button value.
+Set `slotProps.root.value` to submit a different value without changing selection identity.
 
 Existing Button classes compose with consumer classes/styles; Button retains its required MD3
 appearance/loading/selection and decorative icon/loading markers. Replacements must forward

@@ -36,6 +36,8 @@ const skin = {
     [`&.${bottomSheetClasses.standard}` as const]: {
       'maxBlockSize': `var(${bottomSheetTokens.maxHeight}, none)`,
       'borderRadius': `var(${bottomSheetTokens.standardBorderRadius}, var(${bottomSheetTokens.borderRadius}, var(--md-sys-shape-corner-large, 16px)))`,
+      'borderStartStartRadius': `var(${bottomSheetTokens.standardBorderRadius}, var(${bottomSheetTokens.borderRadius}, var(--md-sys-shape-corner-extra-large, 28px)))`,
+      'borderStartEndRadius': `var(${bottomSheetTokens.standardBorderRadius}, var(${bottomSheetTokens.borderRadius}, var(--md-sys-shape-corner-extra-large, 28px)))`,
       'transform': 'none',
       '&[data-starting-style], &[data-ending-style]': { '--md3e-sheet-offset': '0px', 'transform': 'none' },
     },
@@ -77,6 +79,11 @@ const skin = {
     },
   },
   '@media (forced-colors: active)': {
+    [`&.${bottomSheetClasses.dragHandleIndicator}` as const]: {
+      backgroundColor: 'CanvasText',
+      forcedColorAdjust: 'none',
+      opacity: 1,
+    },
     [`&.${bottomSheetClasses.paper}` as const]: { backgroundColor: 'Canvas', color: 'CanvasText' },
   },
 } satisfies StyleObject;

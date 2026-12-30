@@ -29,24 +29,36 @@ export interface MenuOpenHandlers {
   readonly onOpenChange: MenuProps['onOpenChange'];
 }
 
+export function allowMenuChange(
+  next: boolean,
+  event: Event,
+  reason: string,
+  { disabled, onClose, onOpenChange }: MenuOpenHandlers,
+) {
+  const prevented = event.defaultPrevented;
+
+  if (
+    (next && disabled) ||
+    (!next && onClose?.(event, closeReason(reason, event)) === false) ||
+    (!prevented && event.defaultPrevented)
+  ) {
+    return false;
+  }
+
+  return onOpenChange?.(next, event) !== false && (prevented || !event.defaultPrevented);
+}
+
 export function requestMenuOpenChange(
   next: boolean,
   details: BaseMenu.Root.ChangeEventDetails,
-  { disabled, onClose, onOpenChange }: MenuOpenHandlers,
-  tabEvent: KeyboardEvent | null,
+  handlers: MenuOpenHandlers,
+  exitEvent: KeyboardEvent | FocusEvent | null,
 ) {
-  const event = tabEvent ?? details.event;
-  const prevented = event.defaultPrevented;
-  const closeCancelled = !next && onClose?.(event, closeReason(details.reason, event)) === false;
+  const event = exitEvent ?? details.event;
+  const reason = exitEvent?.type === 'focusout' ? 'focus-out' : details.reason;
 
-  if ((next && disabled) || closeCancelled || (!prevented && event.defaultPrevented)) {
+  if (!allowMenuChange(next, event, reason, handlers)) {
     details.cancel();
-  } else {
-    const changeCancelled = onOpenChange?.(next, event) === false;
-
-    if (changeCancelled || (!prevented && event.defaultPrevented)) {
-      details.cancel();
-    }
   }
 
   if (

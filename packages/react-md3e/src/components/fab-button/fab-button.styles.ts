@@ -24,7 +24,7 @@ const styles = {
     'minInlineSize': 0,
     'inlineSize': 'max-content',
     'interpolateSize': 'allow-keywords',
-    'transition': `inline-size ${motion('spatial')}, block-size ${motion('spatial')}, padding-inline ${motion('spatial')}, gap ${motion('spatial')}, border-radius ${motion('spatial')}, box-shadow ${motion('effects')}, background-color ${motion('effects')}, color ${motion('effects')}`,
+    'transition': `inline-size ${motion('spatial')}, min-block-size ${motion('spatial')}, padding-inline ${motion('spatial')}, gap ${motion('spatial')}, border-radius ${motion('spatial')}, box-shadow ${motion('effects')}, background-color ${motion('effects')}, color ${motion('effects')}`,
     '&::after': { insetInline: 'min(0px, calc((100% - 48px) / 2))' },
     [`&.${fabButtonClasses.sizeSmall}` as const]: {
       '--_height': componentValue([fabTokens.containerSize], '40px'),
@@ -101,15 +101,21 @@ const styles = {
       fill: 'currentColor',
     },
     '@media (hover: hover)': {
-      '&:hover:not(:disabled):not([aria-disabled="true"])': {
+      '&:hover:not(:active):not(:focus-visible):not(:disabled):not([aria-disabled="true"])': {
         '--_elevation': componentValue([fabTokens.hoverElevation, fabTokens.elevation], elevationShadow(4)),
       },
-      [`&.${fabButtonClasses.lowered}:hover:not(:disabled):not([aria-disabled="true"])` as const]: {
-        '--_elevation': componentValue(
-          [fabTokens.loweredHoverElevation, fabTokens.hoverElevation, fabTokens.loweredElevation, fabTokens.elevation],
-          elevationShadow(2),
-        ),
-      },
+      [`&.${fabButtonClasses.lowered}:hover:not(:active):not(:focus-visible):not(:disabled):not([aria-disabled="true"])` as const]:
+        {
+          '--_elevation': componentValue(
+            [
+              fabTokens.loweredHoverElevation,
+              fabTokens.hoverElevation,
+              fabTokens.loweredElevation,
+              fabTokens.elevation,
+            ],
+            elevationShadow(2),
+          ),
+        },
     },
     '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
     '@media (forced-colors: active)': {

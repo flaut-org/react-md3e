@@ -73,10 +73,9 @@ Fixed rows truncate long labels; use scrollable rows to preserve longer labels a
 Panels can contain streamed Server Components. The server renders a static underline for the selected tab
 with a 24px primary fallback. Base UI replaces it with a measured indicator after hydration.
 
-Base UI registers tab and panel associations after mounting. A Tab can supply a static root ID before
-registration. A live callback cannot change it. [TabPanel](../slots/tab-panel.md#generated-ids-and-explicit-naming)
-rejects custom root IDs because Base UI registers its own generated ID. Use a ref, `data-testid`, or an ID
-on a child instead. Use `aria-labelledby` or `aria-label` for an explicit panel name.
+Base UI registers tab and panel associations after mounting. Tab and
+[TabPanel](../slots/tab-panel.md#generated-ids-and-explicit-naming) accept a static
+`slotProps.root.id`. A live callback cannot change the ID. Use `aria-labelledby` or `aria-label` for an explicit panel name.
 
 Base UI measures the tabs. A `ResizeObserver` tracks label width as text and fonts change.
 Selection and focus scroll only the owning list, not its ancestors.

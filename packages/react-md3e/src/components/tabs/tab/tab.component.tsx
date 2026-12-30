@@ -1,7 +1,9 @@
 'use client';
 
+import { useContext } from 'react';
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import type { FocusEvent, MouseEvent } from 'react';
+import { PanelIdsContext } from '../panel-ids.context';
 import { useRipple } from '../../../internal/hooks/use-ripple.hook';
 import { mergeSlotProps } from '../../../internal/slots/merge-slot-props';
 import { mergeSlotRefs } from '../../../internal/slots/merge-slot-refs';
@@ -27,6 +29,7 @@ export function Tab({
   slotProps,
 }: TabProps) {
   const { ref: rippleRef, handlers } = useRipple(disabled || disableRipple);
+  const panelId = useContext(PanelIdsContext).get(value);
   const text = label ?? children;
   const rootValue = slotProps?.root;
   const staticRootProps = typeof rootValue === 'function' ? undefined : rootValue;
@@ -95,7 +98,9 @@ export function Tab({
             'disabled': 'disabled' in nativeProps ? nativeProps.disabled : undefined,
             'aria-selected': state.active,
             'aria-disabled': nativeProps['aria-disabled'],
-            'aria-controls': rootProps?.['aria-controls'] ?? nativeProps['aria-controls'],
+            'aria-controls':
+              rootProps?.['aria-controls'] ??
+              (nativeProps['aria-controls'] ? (panelId ?? nativeProps['aria-controls']) : undefined),
             'data-md3-tab': '',
             'data-with-icon': icon != null,
             'data-with-label': text != null,

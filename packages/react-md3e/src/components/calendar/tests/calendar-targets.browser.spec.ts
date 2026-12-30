@@ -180,3 +180,41 @@ test('CTS-001 week-number range panels wrap without shrinking or overlapping', a
     }
   }
 });
+
+test.describe('touch input', () => {
+  test.use({ hasTouch: true });
+  test('[BUG-054] #54 week numbers preserve date hit ownership at every edge', async ({ page }) => {
+    await page.goto('/calendar-slots');
+    await page.getByLabel('Target parent width', { exact: true }).selectOption('360');
+
+    for (const weeks of [false, true]) {
+      await page.getByLabel('Target week numbers', { exact: true }).setChecked(weeks);
+
+      for (const root of ['calendar-target-root', 'calendar-target-range']) {
+        const day = page.getByTestId(root).locator('[data-calendar-current] button[data-date="2024-02-07"]').first();
+
+        await day.scrollIntoViewIfNeeded();
+        await day.evaluate((node) => {
+          let hits = 0;
+
+          node.addEventListener('click', () => {
+            hits += 1;
+            node.setAttribute('data-hits', String(hits));
+          });
+        });
+
+        for (const [x, y] of [
+          [1, 24],
+          [47, 24],
+          [24, 1],
+          [24, 47],
+        ] as const) {
+          await day.click({ position: { x, y } });
+          await day.tap({ position: { x, y } });
+        }
+
+        await expect(day).toHaveAttribute('data-hits', '8');
+      }
+    }
+  });
+});

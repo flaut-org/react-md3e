@@ -36,17 +36,21 @@ export default function TabsPage() {
               }}
             >
               <Tab value="flights">Flights</Tab>
-              <Tab value="hotels">Hotels</Tab>
+              <Tab value="hotels" slotProps={{ root: { id: 'hotel-tab' } }}>
+                Hotels
+              </Tab>
               <Tab value="cars" disabled>
                 Cars
               </Tab>
             </TabList>
-            <TabPanel value="flights">
+            <TabPanel value="flights" slotProps={{ root: { id: 'flight-results' } }}>
               <Suspense fallback={<p>Loading tab content</p>}>
                 <StreamedPanel />
               </Suspense>
             </TabPanel>
-            <TabPanel value="hotels">Hotel search</TabPanel>
+            <TabPanel value="hotels" slotProps={{ root: { id: 'hotel-results' } }}>
+              Hotel search
+            </TabPanel>
             <TabPanel value="cars">Car rental</TabPanel>
           </Tabs>
         </section>

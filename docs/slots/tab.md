@@ -41,7 +41,7 @@ registration before invoking its live render callback; accepting callback IDs wo
 the panel relationship disagree. Types prohibit callback IDs, including structural callback return
 types, and untyped callback IDs throw with static-object guidance. Static IDs are passed to the
 primitive before registration. Base UI registers the matching [TabPanel](tab-panel.md) on the client.
-Omit `aria-controls` for this automatic association. TabPanel generates its own ID.
+Omit `aria-controls` for this automatic association. TabPanel accepts a static root ID or generates one.
 If you supply `aria-controls`, Tab preserves it, including during server rendering.
 You must ensure that the value references the intended panel.
 
@@ -88,6 +88,8 @@ See [the original Tabs design](../components/tabs.md) for dimensions, motion sou
 and the existing unverified Figma parity.
 
 <!-- customization-contract:start -->
+
+A tab disabled by a native fieldset uses the disabled color and shows no press or hover feedback.
 
 ## CSS customization
 

@@ -20,6 +20,9 @@ const densityClasses = {
 } satisfies Record<MenuDensity, string>;
 
 interface MenuPopupProps extends MenuSurfaceProps {
+  readonly onForwardTab?: (event: KeyboardEvent) => void;
+  readonly onFocusExit?: (event: FocusEvent) => void;
+  readonly rememberTab: (event: KeyboardEvent) => void;
   readonly open: boolean;
   readonly labelledBy: string;
   readonly side: 'top' | 'bottom' | 'left' | 'right' | 'inline-end';
@@ -33,6 +36,9 @@ interface MenuPopupProps extends MenuSurfaceProps {
 
 export function MenuPopup({
   open,
+  rememberTab,
+  onFocusExit,
+  onForwardTab,
   labelledBy,
   side,
   align,
@@ -74,7 +80,39 @@ export function MenuPopup({
   );
   const surfaceProps = mergeSlotProps<'div'>(
     {
-      onKeyDownCapture: () => setKeyboardNavigation(true),
+      onBlur: (event) => {
+        const { currentTarget, relatedTarget, nativeEvent } = event;
+        const portal = currentTarget.closest('[data-base-ui-portal]');
+
+        if (
+          !open ||
+          !onFocusExit ||
+          !(relatedTarget instanceof Element) ||
+          event.defaultPrevented ||
+          relatedTarget.id === labelledBy ||
+          relatedTarget.hasAttribute('data-base-ui-focus-guard') ||
+          portal?.contains(relatedTarget) ||
+          relatedTarget.closest('[data-md3-menu]')
+        ) {
+          return;
+        }
+
+        // The portal handles its own focus guards. A direct focus transfer can bypass them.
+        queueMicrotask(() => {
+          if (currentTarget.hasAttribute('data-open') && currentTarget.ownerDocument.activeElement === relatedTarget) {
+            onFocusExit(nativeEvent);
+          }
+        });
+      },
+      onKeyDown: (event) => {
+        if (event.key === 'Tab' && !event.shiftKey && !event.defaultPrevented) {
+          onForwardTab?.(event.nativeEvent);
+        }
+      },
+      onKeyDownCapture: (event) => {
+        rememberTab(event.nativeEvent);
+        setKeyboardNavigation(true);
+      },
       onPointerDownCapture: () => setKeyboardNavigation(false),
       onPointerMoveCapture: () => setKeyboardNavigation(false),
       className: [
